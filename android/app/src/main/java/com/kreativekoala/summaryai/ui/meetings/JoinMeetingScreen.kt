@@ -224,6 +224,13 @@ fun JoinMeetingScreen(
                     .fillMaxWidth()
                     .padding(top = 4.dp)
             )
+            uiState.suggestedLanguage?.let { suggested ->
+                MeetingLanguageSuggestion(
+                    languageName = meetingLanguageLabel(suggested, uiState.languageCatalog),
+                    onApply = viewModel::applySuggestedLanguage,
+                    enabled = !uiState.isJoining,
+                )
+            }
             if (showLanguageDialog) {
                 MeetingLanguageDialog(
                     selected = uiState.transcriptionLanguage,

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Rapat dalam bahasa %1$s? Ketuk untuk memakainya.</string>
+    <string name="meeting_language_suggest_note">Memilih bahasa mengunci transkrip akhir ke bahasa itu, dan teks langsung bisa tiba terlambat beberapa menit. Biarkan Deteksi otomatis untuk rapat dengan banyak bahasa.</string>
+</resources>

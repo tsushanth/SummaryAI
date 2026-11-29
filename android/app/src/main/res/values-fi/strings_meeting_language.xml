@@ -12,7 +12,8 @@
     <string name="meeting_language_switch_unavailable">Tämän kokouksen kieltä ei voi vaihtaa live-tilassa</string>
     <string name="meeting_language_switch_failed">Kielen vaihtaminen epäonnistui. Yritä uudelleen.</string>
     <string name="meeting_language_hint_auto_english_live">Automaattinen tunnistus löytää kielen lopullista litteraattia varten. Live-tekstitykset pysyvät englanniksi, ellet valitse kieltä.</string>
-    <string name="meeting_language_hint_delayed">Live-tekstitykset tällä kielellä voivat saapua %1$s minuuttia myöhässä. Lopullinen litteraatti ei vaikuta tähän.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Reaaliaikaiset tekstitykset tällä kielellä voivat viivästyä %1$s minuuttia. Lopullinen litterointi käyttää myös tätä kieltä, joten käytä automaattista tunnistusta, jos kokouksessa puhutaan useita kieliä.</string>
     <string name="meeting_language_reason_fixed">Live-kieli asetettiin botin liittyessä, eikä sitä voi vaihtaa tämän kokouksen aikana.</string>
     <string name="meeting_language_reason_not_live">Kielen voi vaihtaa vain, kun botti on kokouksessa.</string>
     <string name="meeting_language_switch_not_live">Botti ei ole tällä hetkellä kokouksessa, joten kieltä ei voi vaihtaa.</string>

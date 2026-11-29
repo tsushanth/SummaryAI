@@ -11,7 +11,8 @@
     <string name="meeting_language_switch_unavailable">การประชุมนี้เปลี่ยนภาษาไม่ได้ขณะถ่ายทอดสด</string>
     <string name="meeting_language_switch_failed">เปลี่ยนภาษาไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="meeting_language_hint_auto_english_live">การตรวจจับอัตโนมัติจะหาภาษาสำหรับข้อความถอดเสียงฉบับสุดท้าย คำบรรยายสดจะยังเป็นภาษาอังกฤษจนกว่าคุณจะเลือกภาษา</string>
-    <string name="meeting_language_hint_delayed">คำบรรยายสดในภาษานี้อาจมาช้า %1$s นาที ข้อความถอดเสียงฉบับสุดท้ายไม่ได้รับผลกระทบ</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">คำบรรยายสดในภาษานี้อาจมาช้า %1$s นาที ถอดความฉบับสุดท้ายก็ใช้ภาษานี้ด้วย หากประชุมหลายภาษาให้ใช้การตรวจจับอัตโนมัติ</string>
     <string name="meeting_language_reason_fixed">ภาษาของการถอดเสียงสดถูกกำหนดตอนบอทเข้าร่วม และเปลี่ยนไม่ได้ระหว่างการประชุมนี้</string>
     <string name="meeting_language_reason_not_live">เปลี่ยนภาษาได้เฉพาะตอนที่บอทอยู่ในการประชุม</string>
     <string name="meeting_language_switch_not_live">ตอนนี้บอทไม่ได้อยู่ในการประชุม จึงเปลี่ยนภาษาไม่ได้</string>

@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.LanguageCatalog
-import com.kreativekoala.summaryai.data.LanguageSeed
+import com.kreativekoala.summaryai.data.LanguageSuggestion
 import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
 import com.kreativekoala.summaryai.data.local.PreferencesManager
@@ -41,6 +41,8 @@ data class JoinMeetingUiState(
     val transcriptionLanguage: String = MeetingLanguages.AUTO,
     /** Backend-owned list (short built-in list until it loads). */
     val languageCatalog: LanguageCatalog = LanguageCatalog.FALLBACK,
+    /** A language to suggest (never applied until tapped), or null. See [LanguageSuggestion]. */
+    val suggestedLanguage: String? = null,
     // Coaching state
     val coachingEnabled: Boolean = false,
     val coachingPersona: CoachingPersonaKey = CoachingPersonaKey.SalesDiscovery,
@@ -72,13 +74,12 @@ class JoinMeetingViewModel @Inject constructor(
             if (!userPickedLanguage) _uiState.value = _uiState.value.copy(transcriptionLanguage = saved)
             val catalog = languagesRepository.refresh()
             _uiState.value = _uiState.value.copy(languageCatalog = catalog)
-            // Backend default wins; with none saved and the picker never touched, start on the phone/app language
-            // when the backend can transcribe it (LanguageSeed). Nothing is written to the backend.
-            val decision = LanguageSeed.decide(preferencesManager.meetingLanguageStored(), catalog, effectiveLocaleTags())
-            if (decision != null && !userPickedLanguage) {
-                _uiState.value = _uiState.value.copy(transcriptionLanguage = decision.language)
-                if (decision.persist) preferencesManager.setMeetingLanguage(decision.language, decision.source)
+            val sync = if (userPickedLanguage) null else syncServerDefault(catalog, saved)
+            if (sync != null) {
+                _uiState.value = _uiState.value.copy(transcriptionLanguage = sync.language)
+                if (sync.writeLocalCopy) preferencesManager.setMeetingLanguage(sync.language)
             }
+            refreshSuggestion()
         }
         billingManager.onCoachingSubscriptionPurchased = { productId, purchaseToken ->
             viewModelScope.launch {
@@ -117,11 +118,25 @@ class JoinMeetingViewModel @Inject constructor(
     fun setTranscriptionLanguage(code: String) {
         val normalized = MeetingLanguages.normalize(code)
         userPickedLanguage = true
-        _uiState.value = _uiState.value.copy(transcriptionLanguage = normalized)
-        viewModelScope.launch {
-            preferencesManager.setMeetingLanguage(normalized, LanguageSeed.SOURCE_USER)
-            languagesRepository.saveDefault(normalized)
-        }
+        _uiState.value = _uiState.value.copy(transcriptionLanguage = normalized, suggestedLanguage = null)
+        viewModelScope.launch { persistLanguagePick(normalized, preferencesManager, languagesRepository) }
+    }
+
+    /** The person tapped the suggestion: exactly an ordinary pick of that language. */
+    fun applySuggestedLanguage() {
+        _uiState.value.suggestedLanguage?.let { setTranscriptionLanguage(it) }
+    }
+
+    private fun refreshSuggestion() {
+        val state = _uiState.value
+        _uiState.value = state.copy(
+            suggestedLanguage = LanguageSuggestion.forJoin(
+                choice = state.transcriptionLanguage,
+                catalog = state.languageCatalog,
+                localeTags = effectiveLocaleTags(),
+                pickedThisVisit = userPickedLanguage,
+            )
+        )
     }
 
     fun joinMeeting() {
@@ -241,4 +256,27 @@ class JoinMeetingViewModel @Inject constructor(
             else -> "https://$trimmed"
         }
     }
+}
+
+/** What a language pick does: remembered on this device, then saved as the default on the backend (best effort). */
+internal suspend fun persistLanguagePick(
+    code: String,
+    preferences: PreferencesManager,
+    languages: TranscriptionLanguagesRepository,
+) {
+    preferences.setMeetingLanguage(code)
+    languages.saveDefault(code)
+}
+
+/** What the picker shows once the backend answered, and whether the local copy must change to match. */
+internal data class ServerDefaultSync(val language: String, val writeLocalCopy: Boolean)
+
+/**
+ * The backend's saved default wins. The local copy is written only when it differs, so opening the screen on a device
+ * with nothing saved and no backend default writes nothing. Null while the backend list is the built-in fallback.
+ */
+internal fun syncServerDefault(catalog: LanguageCatalog, localCopy: String): ServerDefaultSync? {
+    if (!catalog.fromServer) return null
+    val serverDefault = if (catalog.contains(catalog.defaultLanguage)) catalog.defaultLanguage else MeetingLanguages.AUTO
+    return ServerDefaultSync(serverDefault, writeLocalCopy = serverDefault != localCopy)
 }

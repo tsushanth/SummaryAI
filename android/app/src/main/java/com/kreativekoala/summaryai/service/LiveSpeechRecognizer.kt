@@ -60,8 +60,8 @@ class LiveSpeechRecognizer @Inject constructor(
 
     private var recognizer: SpeechRecognizer? = null
     private var currentLanguage: String = "en-US"
-    /** True once an unsupported picked language was replaced by the phone's locale for this session. */
-    private var fellBackToDeviceLocale = false
+    /** Replaces an unsupported picked language by the default locale, once per session. */
+    private var languageFallback = LiveCaptionLanguage.Fallback(java.util.Locale.getDefault().toLanguageTag())
     /** Accumulated final transcripts. Partials sit on top of this for display. */
     private var accumulated: String = ""
     /** Set to false in [stop] so the auto-restart loop knows to bail. */
@@ -91,7 +91,7 @@ class LiveSpeechRecognizer @Inject constructor(
         accumulated = ""
         _transcript.value = ""
         _errorMessage.value = null
-        fellBackToDeviceLocale = false
+        languageFallback = LiveCaptionLanguage.Fallback(java.util.Locale.getDefault().toLanguageTag())
         currentLanguage = languageTag ?: java.util.Locale.getDefault().toLanguageTag()
         shouldKeepListening = true
         _isRunning.value = true
@@ -197,15 +197,13 @@ class LiveSpeechRecognizer @Inject constructor(
         override fun onError(error: Int) {
             val description = errorDescription(error)
             Log.w(TAG, "Recognition error $error: $description")
-            val deviceTag = java.util.Locale.getDefault().toLanguageTag()
-            when {
-                // The picked language has no recognizer or pack on this phone: use the phone's locale instead of failing.
-                LiveCaptionLanguage.shouldFallBackToDeviceLocale(error, currentLanguage, deviceTag, fellBackToDeviceLocale) -> {
-                    fellBackToDeviceLocale = true
-                    currentLanguage = deviceTag
-                    scheduleRestart(delayMs = 300)
-                }
-                else -> handleError(error, description)
+            // The picked language has no recognizer or pack on this phone: use the default locale instead of failing.
+            val retryWith = languageFallback.onError(error, currentLanguage)
+            if (retryWith != null) {
+                currentLanguage = retryWith
+                scheduleRestart(delayMs = 300)
+            } else {
+                handleError(error, description)
             }
         }
 

@@ -12,7 +12,8 @@
     <string name="meeting_language_switch_unavailable">Această întâlnire nu poate schimba limba în timpul transmisiei live</string>
     <string name="meeting_language_switch_failed">Nu s-a putut schimba limba. Încearcă din nou.</string>
     <string name="meeting_language_hint_auto_english_live">Detectarea automată găsește limba pentru transcrierea finală. Subtitrările live rămân în engleză, cu excepția cazului în care alegi o limbă.</string>
-    <string name="meeting_language_hint_delayed">Subtitrările live în această limbă pot ajunge cu %1$s minute întârziere. Transcrierea finală nu este afectată.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Subtitrările live în această limbă pot ajunge cu o întârziere de %1$s minute. Și transcrierea finală folosește această limbă, deci păstrează detectarea automată pentru întâlnirile în mai multe limbi.</string>
     <string name="meeting_language_reason_fixed">Limba live a fost setată când botul a intrat în întâlnire și nu poate fi schimbată pe durata acestei întâlniri.</string>
     <string name="meeting_language_reason_not_live">Limba poate fi schimbată doar cât timp botul este în întâlnire.</string>
     <string name="meeting_language_switch_not_live">Botul nu este în întâlnire acum, așa că limba nu poate fi schimbată.</string>

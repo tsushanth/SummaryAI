@@ -68,4 +68,27 @@ class MessageStringsTest {
             }
         }
     }
+
+    @Test fun suggestionStringsExistInEveryLanguage() {
+        val en = strings(File(res, "values/strings_language_suggestion.xml"))
+        assertEquals(setOf("meeting_language_suggest_action", "meeting_language_suggest_note"), en.keys)
+        assertTrue(en.getValue("meeting_language_suggest_action").contains("%1\$s"))
+        val enHint = strings(File(res, "values/strings_meeting_language.xml")).getValue("meeting_language_hint_delayed")
+        assertTrue("honest hint: final transcript uses the chosen language", !enHint.contains("is not affected"))
+        val dirs = (res.listFiles { f -> f.isDirectory && f.name.startsWith("values-") } ?: emptyArray())
+            .filter { File(it, "strings_bot_cap.xml").exists() }
+        assertEquals(30, dirs.size)
+        for (dir in dirs) {
+            val file = File(dir, "strings_language_suggestion.xml")
+            assertTrue("${dir.name} lacks strings_language_suggestion.xml", file.exists())
+            val tr = strings(file)
+            assertEquals(en.keys, tr.keys)
+            for ((k, v) in tr) assertTrue("${dir.name}/$k is still English", v != en.getValue(k))
+            assertTrue("${dir.name}: language name placeholder", tr.getValue("meeting_language_suggest_action").contains("%1\$s"))
+            assertTrue("${dir.name} lacks the review marker", file.readText().contains("machine-translated, needs native review"))
+            val hint = strings(File(dir, "strings_meeting_language.xml")).getValue("meeting_language_hint_delayed")
+            assertTrue("${dir.name}: minutes placeholder kept", hint.contains("%1\$s"))
+            assertTrue("${dir.name}: hint not updated", hint != enHint)
+        }
+    }
 }

@@ -1,9 +1,7 @@
 package com.kreativekoala.summaryai.data
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class LiveCaptionLanguageTest {
@@ -45,12 +43,34 @@ class LiveCaptionLanguageTest {
         assertEquals("ru-RU", LiveCaptionLanguage.tagFor("ru-KZ", "ru-RU"))
     }
 
-    @Test fun unsupportedLanguageErrorsFallBackToThePhoneLocaleOnce() {
-        assertTrue(LiveCaptionLanguage.shouldFallBackToDeviceLocale(12, "ru", "en-US", false))
-        assertTrue(LiveCaptionLanguage.shouldFallBackToDeviceLocale(13, "ru", "en-US", false))
-        assertFalse("only once", LiveCaptionLanguage.shouldFallBackToDeviceLocale(13, "en-US", "en-US", true))
-        assertFalse("already the phone locale", LiveCaptionLanguage.shouldFallBackToDeviceLocale(12, "en-US", "en-US", false))
-        assertFalse("other errors are handled as before", LiveCaptionLanguage.shouldFallBackToDeviceLocale(7, "ru", "en-US", false))
-        assertFalse(LiveCaptionLanguage.shouldFallBackToDeviceLocale(5, "ru", "en-US", false))
+    @Test fun unsupportedLanguageErrorsFallBackToTheDefaultLocale() {
+        assertEquals("en-US", LiveCaptionLanguage.Fallback("en-US").onError(12, "ru"))
+        assertEquals("en-US", LiveCaptionLanguage.Fallback("en-US").onError(13, "ru"))
+    }
+
+    @Test fun theFallbackIsUsedOnlyOnce() {
+        // Without this a phone that cannot recognise even its own locale restarts every 300 ms forever.
+        val f = LiveCaptionLanguage.Fallback("en-US")
+        assertEquals("en-US", f.onError(13, "ru"))
+        assertNull(f.onError(13, "ru"))
+        assertNull(f.onError(12, "ru"))
+        assertNull(f.onError(13, "en-US"))
+    }
+
+    @Test fun aNewSessionGetsANewFallback() {
+        val first = LiveCaptionLanguage.Fallback("en-US")
+        first.onError(12, "ru")
+        assertEquals("en-US", LiveCaptionLanguage.Fallback("en-US").onError(12, "ru"))
+    }
+
+    @Test fun noFallbackWhenAlreadyOnTheDefaultLocaleOrForOtherErrors() {
+        val f = LiveCaptionLanguage.Fallback("en-US")
+        assertNull(f.onError(12, "en-US"))
+        assertNull(f.onError(7, "ru"))
+        assertNull(f.onError(5, "ru"))
+        assertNull(f.onError(11, "ru"))
+        assertNull(f.onError(14, "ru"))
+        // unrelated errors did not use up the single fallback
+        assertEquals("en-US", f.onError(12, "ru"))
     }
 }
