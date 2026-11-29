@@ -12,7 +12,8 @@
     <string name="meeting_language_switch_unavailable">Ennek a megbeszélésnek a nyelve élő közvetítés közben nem váltható</string>
     <string name="meeting_language_switch_failed">A nyelvet nem sikerült módosítani. Kérlek, próbáld újra.</string>
     <string name="meeting_language_hint_auto_english_live">Az automatikus felismerés megkeresi a nyelvet a végleges átirathoz. Az élő feliratok angolul maradnak, hacsak nem választasz nyelvet.</string>
-    <string name="meeting_language_hint_delayed">Az ezen a nyelven megjelenő élő feliratok %1$s percet késhetnek. A végleges átiratot ez nem érinti.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Az élő feliratok ezen a nyelven %1$s percet késhetnek. A végleges átirat is ezt a nyelvet használja, ezért vegyes nyelvű megbeszéléseknél maradjon az automatikus felismerésnél.</string>
     <string name="meeting_language_reason_fixed">Az élő nyelv a bot csatlakozásakor lett beállítva, és ennek a megbeszélésnek a során nem módosítható.</string>
     <string name="meeting_language_reason_not_live">A nyelv csak akkor módosítható, amíg a bot a megbeszélésen van.</string>
     <string name="meeting_language_switch_not_live">A bot jelenleg nincs a megbeszélésen, ezért a nyelv nem módosítható.</string>

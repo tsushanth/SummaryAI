@@ -11,7 +11,8 @@
     <string name="meeting_language_switch_unavailable">Mesyuarat ini tidak boleh menukar bahasa semasa siaran langsung</string>
     <string name="meeting_language_switch_failed">Tidak dapat menukar bahasa. Sila cuba lagi.</string>
     <string name="meeting_language_hint_auto_english_live">Pengesanan automatik mencari bahasa untuk transkrip akhir. Sari kata langsung kekal dalam bahasa Inggeris melainkan anda memilih bahasa.</string>
-    <string name="meeting_language_hint_delayed">Sari kata langsung dalam bahasa ini mungkin lewat %1$s minit. Transkrip akhir tidak terjejas.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Sari kata langsung dalam bahasa ini boleh tiba lewat %1$s minit. Transkrip akhir juga menggunakan bahasa ini, jadi kekalkan Pengesanan automatik untuk mesyuarat berbilang bahasa.</string>
     <string name="meeting_language_reason_fixed">Bahasa langsung ditetapkan semasa bot menyertai dan tidak boleh diubah semasa mesyuarat ini.</string>
     <string name="meeting_language_reason_not_live">Bahasa hanya boleh diubah semasa bot berada dalam mesyuarat.</string>
     <string name="meeting_language_switch_not_live">Bot tidak berada dalam mesyuarat sekarang, jadi bahasa tidak boleh diubah.</string>

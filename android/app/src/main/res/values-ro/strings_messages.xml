@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Pentru a asculta este necesară permisiunea pentru microfon.</string>
+    <string name="voice_heard_nothing">Nu am auzit nimic.</string>
+    <string name="voice_recognition_unavailable">Recunoașterea vocală nu este disponibilă pe acest telefon.</string>
+    <string name="voice_listening_failed">Ascultarea a eșuat. Încearcă din nou.</string>
+    <string name="speech_error_unavailable">Recunoașterea vocală nu este disponibilă pe acest dispozitiv</string>
+    <string name="coach_unlock_credits_failed">Nu s-au putut debloca creditele: %1$s</string>
+    <string name="coach_subscription_unavailable">Abonamentul nu este încă disponibil. Încearcă din nou peste puțin timp.</string>
+</resources>

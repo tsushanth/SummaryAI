@@ -113,6 +113,29 @@ Stitched fallback (`stitchStuckRecording`): `transcripts.language` is the run's 
 transcript really was English (`en`); for Soniox auto (or Recall detection) it is detected from the text (script, then stop words,
 default `en`) instead of the old hard-coded `en`.
 
+### Android: language suggestion and live caption (client only, no backend change)
+
+- **No default is seeded.** Auto stays Auto for everyone: choosing a language pins the final transcript to it and makes Recall live
+  captions arrive minutes late, while Auto detects the language and keeps captions fast (English). An earlier version of PR #153
+  seeded the picker from the phone language; it was removed because the premise holds only for bot live captions (final transcripts
+  auto-detect on every path), a seed reverses the "Auto stays English low-latency" decision, and it pinned the wrong language for
+  bilinguals.
+- **Suggestion.** The Join Meeting screen shows "Meeting in <language>? Tap to use it." plus one line (a language pins the final
+  transcript and live captions can arrive several minutes late; keep Auto for mixed-language meetings) ONLY when: the backend list
+  above was fetched (the 17-language built-in fallback never suggests); the picker is Auto and no default is saved on the backend;
+  the first language of the app UI / phone is not English and is in the backend list; and NO later phone language is English
+  (`[ru-RU, en-US]` gets nothing). It does not change the picker, store or send anything until tapped; a tap is an ordinary pick
+  (stored locally and saved as the backend default). Opening the screen writes nothing. Hidden after any pick in that visit.
+  `LanguageSuggestion`, `LanguageSuggestionTest`, `JoinLanguageTest`.
+- **Where it matters.** The language only reaches bot meetings. In-person recordings and uploads have no language field and go to
+  Deepgram with `detect_language=true` (see above), which is not English-tuned.
+- **Live caption (on-device `SpeechRecognizer`, recording screen and Live Caption screen).** The recognizer locale is the picker value when
+  it is a language (a saved or picked default), else `Locale.getDefault()` (the old behaviour; with a per-app language that is the
+  app language). Same language as the default locale keeps its region (`pt-PT`, `zh-Hant-TW`); bare `zh/pt/no/he` get
+  `zh-CN/pt-BR/nb-NO/he-IL`. On recognizer error 12 or 13 (language not supported / unavailable) it retries once with the default
+  locale (`LiveCaptionLanguage.Fallback`, tested), then shows the error. Calendar auto-joined bots follow the backend default.
+- **Wrong-pin detector (release watch).** Compare `transcripts.language` with the requested `bot_runs.transcription_language`.
+
 ## Soniox primary with automatic fallback (gates; off by default)
 
 Goal: Soniox is the live transcript for selected users (live latency p50 0.5 s against Recall's backlog), Recall is the fallback.

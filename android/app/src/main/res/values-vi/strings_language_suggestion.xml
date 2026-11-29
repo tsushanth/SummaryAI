@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Cuộc họp bằng %1$s? Chạm để dùng.</string>
+    <string name="meeting_language_suggest_note">Chọn một ngôn ngữ sẽ cố định bản ghi cuối cùng theo ngôn ngữ đó, và phụ đề trực tiếp có thể đến trễ vài phút. Hãy giữ Tự động phát hiện cho các cuộc họp nhiều ngôn ngữ.</string>
+</resources>

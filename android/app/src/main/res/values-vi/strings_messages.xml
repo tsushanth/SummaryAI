@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Cần quyền micrô để lắng nghe.</string>
+    <string name="voice_heard_nothing">Tôi không nghe thấy gì.</string>
+    <string name="voice_recognition_unavailable">Điện thoại này không hỗ trợ nhận dạng giọng nói.</string>
+    <string name="voice_listening_failed">Nghe không thành công. Hãy thử lại.</string>
+    <string name="speech_error_unavailable">Thiết bị này không hỗ trợ nhận dạng giọng nói</string>
+    <string name="coach_unlock_credits_failed">Không thể mở khóa tín dụng: %1$s</string>
+    <string name="coach_subscription_unavailable">Gói đăng ký chưa khả dụng. Vui lòng thử lại sau ít phút.</string>
+</resources>

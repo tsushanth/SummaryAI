@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Möte på %1$s? Tryck för att använda det.</string>
+    <string name="meeting_language_suggest_note">Om du väljer ett språk låses den slutliga transkriberingen till det språket, och livetexter kan komma flera minuter försenade. Behåll automatisk igenkänning för möten på flera språk.</string>
+</resources>

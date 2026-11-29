@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">बैठक %1$s में है? उपयोग करने के लिए टैप करें।</string>
+    <string name="meeting_language_suggest_note">भाषा चुनने से अंतिम ट्रांसक्रिप्ट उसी भाषा में तय हो जाता है, और लाइव कैप्शन कई मिनट देर से आ सकते हैं। मिली-जुली भाषाओं वाली बैठकों के लिए ऑटो-डिटेक्ट रखें।</string>
+</resources>

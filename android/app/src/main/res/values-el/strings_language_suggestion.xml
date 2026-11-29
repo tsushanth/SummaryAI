@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Σύσκεψη στα %1$s; Πατήστε για χρήση.</string>
+    <string name="meeting_language_suggest_note">Η επιλογή γλώσσας καθηλώνει την τελική απομαγνητοφώνηση σε αυτή τη γλώσσα και οι ζωντανοί υπότιτλοι μπορεί να καθυστερούν αρκετά λεπτά. Κρατήστε την αυτόματη ανίχνευση για συσκέψεις με μικτές γλώσσες.</string>
+</resources>

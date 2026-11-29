@@ -135,7 +135,13 @@ class RecordingViewModel @Inject constructor(
         val state = _uiState.value
         val shouldRun = state.liveTranscribeEnabled && state.recordingState.isRecording && !state.recordingState.isPaused
         if (shouldRun && !liveSpeech.isRunning.value) {
-            liveSpeech.start(languageTag = null)
+            // Caption language: the meeting language picker when set, else the phone's locale (LiveCaptionLanguage).
+            viewModelScope.launch {
+                val tag = liveSpeech.pickerLanguageTag()
+                val now = _uiState.value
+                val stillWanted = now.liveTranscribeEnabled && now.recordingState.isRecording && !now.recordingState.isPaused
+                if (stillWanted && !liveSpeech.isRunning.value) liveSpeech.start(languageTag = tag)
+            }
         } else if (!shouldRun && liveSpeech.isRunning.value) {
             liveSpeech.stop()
         }

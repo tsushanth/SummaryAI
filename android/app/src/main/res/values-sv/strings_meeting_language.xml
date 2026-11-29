@@ -12,7 +12,8 @@
     <string name="meeting_language_switch_unavailable">Det här mötet kan inte byta språk under pågående live-transkribering</string>
     <string name="meeting_language_switch_failed">Det gick inte att ändra språket. Försök igen.</string>
     <string name="meeting_language_hint_auto_english_live">Automatisk identifiering hittar språket för den slutliga transkriptionen. Live-undertexterna förblir på engelska om du inte väljer ett språk.</string>
-    <string name="meeting_language_hint_delayed">Live-undertexter på det här språket kan komma %1$s minuter för sent. Den slutliga transkriptionen påverkas inte.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Livetexter på det här språket kan komma %1$s minuter försenade. Den slutliga transkriberingen använder också det här språket, så behåll automatisk igenkänning för möten på flera språk.</string>
     <string name="meeting_language_reason_fixed">Live-språket ställdes in när boten anslöt och kan inte ändras under det här mötet.</string>
     <string name="meeting_language_reason_not_live">Språket kan bara ändras medan boten är med i mötet.</string>
     <string name="meeting_language_switch_not_live">Boten är inte med i mötet just nu, så språket kan inte ändras.</string>

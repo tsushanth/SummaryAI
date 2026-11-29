@@ -12,7 +12,8 @@
     <string name="meeting_language_switch_unavailable">Під час цієї зустрічі наживо змінити мову не можна</string>
     <string name="meeting_language_switch_failed">Не вдалося змінити мову. Спробуйте ще раз.</string>
     <string name="meeting_language_hint_auto_english_live">Автоматичне визначення знаходить мову для підсумкової транскрипції. Живі субтитри залишаються англійською, доки ви не виберете мову.</string>
-    <string name="meeting_language_hint_delayed">Живі субтитри цією мовою можуть надходити із запізненням на %1$s хв. Підсумкової транскрипції це не стосується.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Живі субтитри цією мовою можуть надходити із запізненням %1$s хв. Остаточна розшифровка також буде цією мовою, тому для зустрічей кількома мовами залиште автовизначення.</string>
     <string name="meeting_language_reason_fixed">Мову для живої транскрипції задано, коли бот приєднався, і її не можна змінити під час цієї зустрічі.</string>
     <string name="meeting_language_reason_not_live">Мову можна змінити лише тоді, коли бот перебуває на зустрічі.</string>
     <string name="meeting_language_switch_not_live">Бота зараз немає на зустрічі, тому змінити мову не можна.</string>
