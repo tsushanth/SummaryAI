@@ -3,6 +3,7 @@ package com.kreativekoala.summaryai.util
 import android.content.Context
 import android.content.res.Configuration
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 
 /**
  * [context] with the language the person picked in the app's language picker. Before Android 13 AppCompat applies that
@@ -56,4 +57,16 @@ fun preserveFrameworkAppLocales(context: Context) {
     } catch (_: Throwable) {
         // Worst case AppCompat runs its own sync, which is the previous behaviour.
     }
+}
+
+/**
+ * BCP-47 tags of the person's languages, most preferred first: the app's own language when one is set in the app
+ * language picker, else the phone's language list. Used to seed the transcription language. Never throws.
+ */
+fun effectiveLocaleTags(): List<String> = try {
+    val app = AppCompatDelegate.getApplicationLocales()
+    val list = if (app.isEmpty) LocaleListCompat.getAdjustedDefault() else app
+    (0 until list.size()).mapNotNull { list.get(it)?.toLanguageTag() }
+} catch (_: Throwable) {
+    emptyList()
 }

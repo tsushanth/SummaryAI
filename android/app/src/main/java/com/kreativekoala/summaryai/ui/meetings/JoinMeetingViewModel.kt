@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.LanguageCatalog
+import com.kreativekoala.summaryai.data.LanguageSeed
 import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
 import com.kreativekoala.summaryai.data.local.PreferencesManager
@@ -17,6 +18,8 @@ import com.kreativekoala.summaryai.data.repository.TranscriptionLanguagesReposit
 import com.kreativekoala.summaryai.service.BillingManager
 import com.kreativekoala.summaryai.ui.coaching.ActiveCoachingSession
 import com.kreativekoala.summaryai.util.ApiErrors
+import com.kreativekoala.summaryai.util.appLocaleContext
+import com.kreativekoala.summaryai.util.effectiveLocaleTags
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,10 +72,12 @@ class JoinMeetingViewModel @Inject constructor(
             if (!userPickedLanguage) _uiState.value = _uiState.value.copy(transcriptionLanguage = saved)
             val catalog = languagesRepository.refresh()
             _uiState.value = _uiState.value.copy(languageCatalog = catalog)
-            if (catalog.fromServer && !userPickedLanguage) {
-                val serverDefault = if (catalog.contains(catalog.defaultLanguage)) catalog.defaultLanguage else MeetingLanguages.AUTO
-                _uiState.value = _uiState.value.copy(transcriptionLanguage = serverDefault)
-                preferencesManager.setMeetingLanguage(serverDefault)
+            // Backend default wins; with none saved and the picker never touched, start on the phone/app language
+            // when the backend can transcribe it (LanguageSeed). Nothing is written to the backend.
+            val decision = LanguageSeed.decide(preferencesManager.meetingLanguageStored(), catalog, effectiveLocaleTags())
+            if (decision != null && !userPickedLanguage) {
+                _uiState.value = _uiState.value.copy(transcriptionLanguage = decision.language)
+                if (decision.persist) preferencesManager.setMeetingLanguage(decision.language, decision.source)
             }
         }
         billingManager.onCoachingSubscriptionPurchased = { productId, purchaseToken ->
@@ -88,7 +93,7 @@ class JoinMeetingViewModel @Inject constructor(
                     .onFailure { e ->
                         _uiState.value = _uiState.value.copy(
                             isLoadingCoachingCredits = false,
-                            coachingError = "Couldn't unlock credits: ${e.message}",
+                            coachingError = appLocaleContext(context).getString(R.string.coach_unlock_credits_failed, e.message.orEmpty()),
                         )
                     }
             }
@@ -114,7 +119,7 @@ class JoinMeetingViewModel @Inject constructor(
         userPickedLanguage = true
         _uiState.value = _uiState.value.copy(transcriptionLanguage = normalized)
         viewModelScope.launch {
-            preferencesManager.setMeetingLanguage(normalized)
+            preferencesManager.setMeetingLanguage(normalized, LanguageSeed.SOURCE_USER)
             languagesRepository.saveDefault(normalized)
         }
     }
@@ -220,7 +225,7 @@ class JoinMeetingViewModel @Inject constructor(
         val launched = billingManager.purchaseCoachingSubscription(activity)
         if (!launched) {
             _uiState.value = _uiState.value.copy(
-                coachingError = "Subscription not available yet — please try again in a moment.",
+                coachingError = appLocaleContext(context).getString(R.string.coach_subscription_unavailable),
             )
         }
         return launched

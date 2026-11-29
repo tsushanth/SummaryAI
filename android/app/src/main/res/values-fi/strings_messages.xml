@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Kuunteluun tarvitaan mikrofonin käyttöoikeus.</string>
+    <string name="voice_heard_nothing">En kuullut mitään.</string>
+    <string name="voice_recognition_unavailable">Puheentunnistus ei ole käytettävissä tässä puhelimessa.</string>
+    <string name="voice_listening_failed">Kuuntelu epäonnistui. Yritä uudelleen.</string>
+    <string name="speech_error_unavailable">Puheentunnistus ei ole käytettävissä tällä laitteella</string>
+    <string name="coach_unlock_credits_failed">Krediittejä ei voitu avata: %1$s</string>
+    <string name="coach_subscription_unavailable">Tilaus ei ole vielä saatavilla. Yritä hetken kuluttua uudelleen.</string>
+</resources>

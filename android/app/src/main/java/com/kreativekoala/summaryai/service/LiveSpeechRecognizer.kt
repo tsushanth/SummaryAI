@@ -1,6 +1,9 @@
 package com.kreativekoala.summaryai.service
 
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.data.LiveCaptionLanguage
+import com.kreativekoala.summaryai.data.local.PreferencesManager
+import com.kreativekoala.summaryai.util.appLocaleContext
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -16,6 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -41,7 +45,8 @@ private const val TAG = "LiveSpeechRecognizer"
  */
 @Singleton
 class LiveSpeechRecognizer @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val preferences: PreferencesManager,
 ) {
 
     private val _transcript = MutableStateFlow("")
@@ -55,6 +60,8 @@ class LiveSpeechRecognizer @Inject constructor(
 
     private var recognizer: SpeechRecognizer? = null
     private var currentLanguage: String = "en-US"
+    /** True once an unsupported picked language was replaced by the phone's locale for this session. */
+    private var fellBackToDeviceLocale = false
     /** Accumulated final transcripts. Partials sit on top of this for display. */
     private var accumulated: String = ""
     /** Set to false in [stop] so the auto-restart loop knows to bail. */
@@ -68,6 +75,14 @@ class LiveSpeechRecognizer @Inject constructor(
                 SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
 
     /**
+     * The locale for live captions: the language picked in the meeting language picker (a seeded or saved default
+     * counts), or null (the phone's default locale) when the picker is on Auto. Pass the result to [start].
+     */
+    suspend fun pickerLanguageTag(): String? = runCatching {
+        LiveCaptionLanguage.tagFor(preferences.meetingLanguage.first(), java.util.Locale.getDefault().toLanguageTag())
+    }.getOrNull()
+
+    /**
      * Start continuous recognition. [languageTag] is BCP-47 ("en-US", "es-ES",
      * etc.) — pass null to use the device default.
      */
@@ -76,6 +91,7 @@ class LiveSpeechRecognizer @Inject constructor(
         accumulated = ""
         _transcript.value = ""
         _errorMessage.value = null
+        fellBackToDeviceLocale = false
         currentLanguage = languageTag ?: java.util.Locale.getDefault().toLanguageTag()
         shouldKeepListening = true
         _isRunning.value = true
@@ -95,7 +111,7 @@ class LiveSpeechRecognizer @Inject constructor(
 
     private fun beginRecognition() {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            _errorMessage.value = "Speech recognition is not available on this device"
+            _errorMessage.value = appLocaleContext(context).getString(R.string.speech_error_unavailable)
             shouldKeepListening = false
             _isRunning.value = false
             return
@@ -181,6 +197,19 @@ class LiveSpeechRecognizer @Inject constructor(
         override fun onError(error: Int) {
             val description = errorDescription(error)
             Log.w(TAG, "Recognition error $error: $description")
+            val deviceTag = java.util.Locale.getDefault().toLanguageTag()
+            when {
+                // The picked language has no recognizer or pack on this phone: use the phone's locale instead of failing.
+                LiveCaptionLanguage.shouldFallBackToDeviceLocale(error, currentLanguage, deviceTag, fellBackToDeviceLocale) -> {
+                    fellBackToDeviceLocale = true
+                    currentLanguage = deviceTag
+                    scheduleRestart(delayMs = 300)
+                }
+                else -> handleError(error, description)
+            }
+        }
+
+        private fun handleError(error: Int, description: String) {
             when (error) {
                 // Recoverable / expected during normal use — just restart.
                 SpeechRecognizer.ERROR_NO_MATCH,

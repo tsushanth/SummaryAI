@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">聞き取るにはマイクの権限が必要です。</string>
+    <string name="voice_heard_nothing">何も聞こえませんでした。</string>
+    <string name="voice_recognition_unavailable">このスマートフォンでは音声認識を利用できません。</string>
+    <string name="voice_listening_failed">聞き取りに失敗しました。もう一度お試しください。</string>
+    <string name="speech_error_unavailable">このデバイスでは音声認識を利用できません</string>
+    <string name="coach_unlock_credits_failed">クレジットを有効にできませんでした：%1$s</string>
+    <string name="coach_subscription_unavailable">サブスクリプションはまだ利用できません。しばらくしてからもう一度お試しください。</string>
+</resources>

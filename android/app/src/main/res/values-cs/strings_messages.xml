@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">K poslechu je potřeba oprávnění k mikrofonu.</string>
+    <string name="voice_heard_nothing">Nic jsem neslyšel.</string>
+    <string name="voice_recognition_unavailable">Rozpoznávání řeči není v tomto telefonu k dispozici.</string>
+    <string name="voice_listening_failed">Poslech se nezdařil. Zkuste to znovu.</string>
+    <string name="speech_error_unavailable">Rozpoznávání řeči není v tomto zařízení k dispozici</string>
+    <string name="coach_unlock_credits_failed">Kredity se nepodařilo odemknout: %1$s</string>
+    <string name="coach_subscription_unavailable">Předplatné zatím není k dispozici. Zkuste to prosím za chvíli znovu.</string>
+</resources>

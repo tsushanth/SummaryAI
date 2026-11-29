@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">सुनने के लिए माइक्रोफ़ोन की अनुमति चाहिए।</string>
+    <string name="voice_heard_nothing">मुझे कुछ सुनाई नहीं दिया।</string>
+    <string name="voice_recognition_unavailable">इस फ़ोन पर वाणी पहचान उपलब्ध नहीं है।</string>
+    <string name="voice_listening_failed">सुनना विफल रहा। फिर से कोशिश करें।</string>
+    <string name="speech_error_unavailable">इस डिवाइस पर वाणी पहचान उपलब्ध नहीं है</string>
+    <string name="coach_unlock_credits_failed">क्रेडिट अनलॉक नहीं हो सके: %1$s</string>
+    <string name="coach_subscription_unavailable">सदस्यता अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद फिर कोशिश करें।</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">L\'autorisation du microphone est nécessaire pour écouter.</string>
+    <string name="voice_heard_nothing">Je n\'ai rien entendu.</string>
+    <string name="voice_recognition_unavailable">La reconnaissance vocale n\'est pas disponible sur ce téléphone.</string>
+    <string name="voice_listening_failed">Échec de l\'écoute. Réessayez.</string>
+    <string name="speech_error_unavailable">La reconnaissance vocale n\'est pas disponible sur cet appareil</string>
+    <string name="coach_unlock_credits_failed">Impossible de débloquer les crédits : %1$s</string>
+    <string name="coach_subscription_unavailable">L\'abonnement n\'est pas encore disponible. Réessayez dans un instant.</string>
+</resources>

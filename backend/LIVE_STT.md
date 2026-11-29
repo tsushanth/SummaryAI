@@ -113,6 +113,25 @@ Stitched fallback (`stitchStuckRecording`): `transcripts.language` is the run's 
 transcript really was English (`en`); for Soniox auto (or Recall detection) it is detected from the text (script, then stop words,
 default `en`) instead of the old hard-coded `en`.
 
+### Android: first-run language seed and live caption (client only, no backend change)
+
+- **Seed.** The Join Meeting picker starts on the phone/app language instead of Auto when ALL hold: the backend list above was fetched
+  (the 17-language built-in fallback never seeds); no default is saved on the backend; the picker was never touched on this device (no
+  stored value); and the FIRST language of the app UI (per-app language, else the phone's list) is not English and is in the backend
+  list. English, any other unsupported language (ar, fil/tl, bn, ur, fa, kk, uz ...) and an empty locale list keep Auto. Only the first
+  language counts: `[en-US, ru-RU]` stays Auto. The seed is stored on the device only (source `seed`), shown in the picker with the
+  usual "live captions arrive minutes late" hint, sent on the join, and replaced by any pick (source `user`) or any default saved on the
+  backend. Nothing is written to `profiles.preferences`, so calendar auto-joined bots still follow the saved default (Auto).
+  Devices that already wrote the picker (an older build, including an explicit Auto) are not seeded. Rules and tests: `LanguageSeed`,
+  `LanguageSeedTest`.
+- **Where it matters.** The language only reaches bot meetings. In-person recordings and uploads have no language field and go to
+  Deepgram with `detect_language=true` (see above), which is not English-tuned; the Russian-first claim is therefore about bot
+  meetings (live captions) and the pinned Deepgram final pass, not about in-person transcripts.
+- **Live caption (on-device `SpeechRecognizer`, recording screen and Live Caption screen).** The recognizer locale is the picker value when
+  it is a language (a saved, seeded or picked default), else the phone's default locale (the old behaviour). Same-language-as-phone keeps
+  the phone's region (`pt-PT`, `zh-Hant-TW`); bare `zh/pt/no/he` get `zh-CN/pt-BR/nb-NO/he-IL`. If the recognizer reports error 12 or 13
+  (language not supported / unavailable) it retries once with the phone's locale. `LiveCaptionLanguage` and `LiveCaptionLanguageTest`.
+
 ## Soniox primary with automatic fallback (gates; off by default)
 
 Goal: Soniox is the live transcript for selected users (live latency p50 0.5 s against Recall's backlog), Recall is the fallback.

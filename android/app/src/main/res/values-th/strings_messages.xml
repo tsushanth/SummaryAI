@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ต้องได้รับอนุญาตให้ใช้ไมโครโฟนเพื่อฟัง</string>
+    <string name="voice_heard_nothing">ฉันไม่ได้ยินอะไรเลย</string>
+    <string name="voice_recognition_unavailable">โทรศัพท์เครื่องนี้ไม่รองรับการรู้จำเสียงพูด</string>
+    <string name="voice_listening_failed">การฟังล้มเหลว โปรดลองอีกครั้ง</string>
+    <string name="speech_error_unavailable">อุปกรณ์นี้ไม่รองรับการรู้จำเสียงพูด</string>
+    <string name="coach_unlock_credits_failed">ปลดล็อกเครดิตไม่สำเร็จ: %1$s</string>
+    <string name="coach_subscription_unavailable">ยังไม่สามารถใช้การสมัครสมาชิกได้ โปรดลองอีกครั้งในอีกสักครู่</string>
+</resources>
