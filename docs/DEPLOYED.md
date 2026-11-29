@@ -5,7 +5,14 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v81 | `registry.fly.io/summary-ai-backend:deployment-01M8FXEAXFBGV1JXTDTJ72MJJ9` | `origin/main` at `8590ff1` (#150; `backend/` tree `5ac5af9dca46b0980c7b56b766f7de055df952f9`) | 2026-11-28 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v48 | `registry.fly.io/meeting-mind-web:deployment-01M8FRPN55VWW76VDD8TM76XGH` | `origin/main` at `338d04d` (#145, deployed by the web-deploy workflow; `web/` tree `f8558cb250ef3db0b035bfd221cbc6e67b15833c`) | 2026-11-28 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v49 | `registry.fly.io/meeting-mind-web:deployment-01M8JAZABJBNDT4VRMYR9GV66W` | `origin/main` at `e897297` (#149, deployed by the web-deploy workflow; `web/` tree `4a309290608f5817afcc9d1a5b5175aeac401201`) | 2026-11-29 (UTC) |
+
+## 2026-11-28 Web AI Coach (#149): web v49
+- The web app now has the AI Coach that Android has: a switch on the join form with sessions left (free sessions claimed when the form opens; no web purchase), a tips panel on the meeting and recording pages, reconnect, Stop, credit-returned messages. Web only: no backend, database, secret or Fly config change. It calls the existing `/api/coaching` routes (credits, claim-free, sessions, stream, end, recordings/:id/session) of the MeetingMind backend, which since backend v81 answers 5xx when the database cannot answer; the web retries those. It is unrelated to the Calldesk live coach.
+- Deployed by the web-deploy workflow on the merge (run 46206117032): tests, health baseline, deploy, 90 s settle and 5 health checks all passed. Checked afterwards: `/`, `/auth`, `/terms`, `/privacy` answer 200; `/meetings` redirects to `/auth` signed out; backend `/health` 200.
+- Checks before the merge (rebased on `ec131b5`): web 280 tests passing, `tsc --noEmit` clean, `next build` succeeds; no secret in the client bundle (only the public API URL and Supabase publishable key). `next lint` is not configured in this repo (it asks to create a config), so there is no lint result.
+- NOT verified: a real signed-in session against the production backend, a live meeting with the web coach, long-lived streaming through the production proxy, Safari and Firefox. Ended reasons `bot_not_in_meeting`, `ended_too_soon` and `no_suggestions` show the generic "AI Coach has ended." (same as Android).
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01M8FRPN55VWW76VDD8TM76XGH` (v48), then revert #149 on `main`, otherwise the next web change redeploys it.
 
 ## 2026-11-27 AI Coach failures answered as failures (#150): backend v81
 - A stop that cannot close the session, and a database error during a coach lookup or credit read, now answer 500 so the app and web retry; 404 stays for missing sessions or recordings.
