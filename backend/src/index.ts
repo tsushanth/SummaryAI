@@ -148,6 +148,8 @@ async function startServer(): Promise<void> {
     }).catch(() => undefined);
     // Rollup line for the live transcription counters (logs only when something changed; see LIVE_STT.md).
     import('./lib/liveSttMetrics.js').then((m) => m.startLiveSttMetricsLog()).catch(() => undefined);
+    // Offline country file for the profile country (only when USER_COUNTRY_ENABLED=true and USER_COUNTRY_IP_DB is set).
+    import('./services/userCountry.js').then((m) => m.startUserCountry()).catch((e) => console.error('[Country] init failed:', e instanceof Error ? e.message : 'error'));
     // Local testing against a real database must not start the recovery loops (they act on real users' meetings and bots).
     if (process.env.DISABLE_BACKGROUND_LOOPS === '1') {
       console.log('[startup] DISABLE_BACKGROUND_LOOPS=1: coaching recovery, stuck-meeting and bot reconcilers not started');
