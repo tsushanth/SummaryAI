@@ -68,7 +68,7 @@ Cost: loading takes about 1.4 s of CPU in the background after boot and peaks ne
 
 1. Merge the migration PR; **apply `041_profile_country.sql`** to the MeetingMind project (`mlofjzlmncgnhxbiuemf`), normally by asking session -af. Rollback: `rollbacks/041_profile_country_down.sql`.
 2. Merge the backend PR and deploy it from `main`. With no env set this changes nothing.
-3. Phase 1, device signals only: `flyctl secrets set USER_COUNTRY_ENABLED=true -a summary-ai-backend`. Setting a secret restarts the machine: do it when no meeting bot, coach session or phone call is open. This collects nothing new (the headers already arrive) and no IP is touched. Coverage: signed-in users on app 1.7.18+ who opened the app after this, which is a minority today.
+3. Phase 1, device signals only: `flyctl secrets set USER_COUNTRY_ENABLED=true -a summary-ai-backend`. Setting a secret restarts the machine: do it when no meeting bot, coach session or phone call is open. This collects nothing new (the headers already arrive) and no IP is touched. Coverage: signed-in users on app 1.7.18+ who opened the app after this, which is probably a minority today (not measured).
 4. Phase 2, adds the IP lookup for everyone including web: needs the privacy text below approved and live first. `flyctl secrets set USER_COUNTRY_IP_DB=auto -a summary-ai-backend` (another restart).
 5. Read the counts with `docs/user-country-counts.sql`. The first useful numbers come after users next sign in or open the app, not instantly.
 
