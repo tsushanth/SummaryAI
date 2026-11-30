@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kreativekoala.summaryai.BuildConfig
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.LanguageCatalog
 import com.kreativekoala.summaryai.data.LanguageSuggestion
@@ -16,6 +17,8 @@ import com.kreativekoala.summaryai.data.repository.MeetingsRepository
 import com.kreativekoala.summaryai.data.repository.buildBotCapMessage
 import com.kreativekoala.summaryai.data.repository.TranscriptionLanguagesRepository
 import com.kreativekoala.summaryai.service.BillingManager
+import com.kreativekoala.summaryai.service.activation.FunnelLanguages
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 import com.kreativekoala.summaryai.ui.coaching.ActiveCoachingSession
 import com.kreativekoala.summaryai.util.ApiErrors
 import com.kreativekoala.summaryai.util.appLocaleContext
@@ -158,6 +161,10 @@ class JoinMeetingViewModel @Inject constructor(
             result.fold(
                 onSuccess = { (meeting, recordingId) ->
                     preferencesManager.setLastMeetingLanguage(meeting.id, state.transcriptionLanguage)
+                    // Funnel fields only (build flag): one anonymous step with the chosen transcription language (auto or a catalog code).
+                    if (BuildConfig.FUNNEL_FIELDS_ENABLED) {
+                        RecordSteps.step("join_meeting", "rec_lang" to FunnelLanguages.rec(state.transcriptionLanguage))
+                    }
                     // Handed to the app-wide coach first: this screen (and its scope) closes as soon as we report the join.
                     if (state.coachingEnabled && recordingId != null) {
                         activeCoachingSession.start(meeting.id, recordingId, state.coachingPersona)

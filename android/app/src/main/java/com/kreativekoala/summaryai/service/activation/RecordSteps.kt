@@ -21,16 +21,21 @@ object RecordStepNames {
     const val CLICKED = "record_clicked"
     const val STARTED = "first_recording_started"
     const val DONE = "first_recording_done"
+    /** Funnel fields only: the install's first launch (with the install label) and its first sign-in. Both names exist on the server already. */
+    const val LANDED = "landed"
+    const val SIGNUP = "signup_done"
 }
 
 class RecordStepReporter(
     private val prefs: SharedPreferences,
     private val appVersion: String,
     private val testDevice: Boolean,
+    /** Added to every step (the app UI language when the funnel fields are on). Empty = steps are exactly what they always were. */
+    private val common: () -> Map<String, Any> = { emptyMap() },
     private val post: (String) -> Unit,
 ) {
     @Synchronized
-    private fun anonId(): String = prefs.getString(K_ANON_ID, null)
+    fun anonId(): String = prefs.getString(K_ANON_ID, null)
         ?: UUID.randomUUID().toString().also { prefs.edit().putString(K_ANON_ID, it).apply() }
 
     fun send(name: String, props: Map<String, Any>) {
@@ -41,7 +46,7 @@ class RecordStepReporter(
                     "name" to name,
                     "platform" to "android",
                     "app_version" to appVersion,
-                    "props" to props + ("test" to testDevice),
+                    "props" to props + common() + ("test" to testDevice),
                 )
             )
         )
@@ -60,6 +65,9 @@ object RecordSteps {
     fun track(name: String, vararg props: Pair<String, Any>) {
         try { reporter?.send(name, props.toMap()) } catch (_: Exception) { }
     }
+
+    /** The install's random id (for the account link); null before [install]. */
+    fun anonId(): String? = try { reporter?.anonId() } catch (_: Exception) { null }
 
     fun step(step: String, vararg props: Pair<String, Any>) =
         track(RecordStepNames.CLICKED, "step" to step, *props)

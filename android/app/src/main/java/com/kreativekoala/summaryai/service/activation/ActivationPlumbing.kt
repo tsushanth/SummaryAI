@@ -7,7 +7,13 @@ import android.util.Log
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.kreativekoala.summaryai.BuildConfig
+import com.kreativekoala.summaryai.data.api.SummaryAIApi
 import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
+import com.kreativekoala.summaryai.util.effectiveLocaleTags
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import com.kreativekoala.summaryai.util.TestInstall
 import okhttp3.Call
 import okhttp3.Callback
@@ -74,7 +80,9 @@ object ActivationBootstrap {
     fun init(context: Context) {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences(ActivationTracker.PREFS_NAME, Context.MODE_PRIVATE)
-        val tracker = ActivationTracker(prefs, FirebaseActivationSink)
+        // Funnel fields (install label, app language) only in a build made with -PfunnelFields=true; otherwise null and nothing changes.
+        val funnel = if (BuildConfig.FUNNEL_FIELDS_ENABLED) funnelHook() else null
+        val tracker = ActivationTracker(prefs, FirebaseActivationSink, funnel)
         Activation.install(tracker)
         val kind = try {
             val info = app.packageManager.getPackageInfo(app.packageName, 0)
@@ -82,9 +90,18 @@ object ActivationBootstrap {
         } catch (_: Exception) { "fresh" }
         tracker.onAppStart(kind, PlayReferrerFetcher(app))
         RecordSteps.install(
-            RecordStepReporter(prefs, BuildConfig.VERSION_NAME, TestInstall.isTest(app), ::postStep)
+            RecordStepReporter(
+                prefs, BuildConfig.VERSION_NAME, TestInstall.isTest(app),
+                common = { funnel?.let { mapOf("ui_lang" to it.uiLanguage()) }.orEmpty() },
+                post = ::postStep,
+            )
         )
     }
+
+    private fun funnelHook() = FunnelHook(
+        uiLanguageTag = { effectiveLocaleTags().firstOrNull() ?: java.util.Locale.getDefault().toLanguageTag() },
+        post = { name, props -> RecordSteps.track(name, *props.toList().toTypedArray()) },
+    )
 
     private val stepClient by lazy { OkHttpClient() }
 
@@ -97,5 +114,23 @@ object ActivationBootstrap {
             override fun onFailure(call: Call, e: IOException) = Unit
             override fun onResponse(call: Call, response: Response) = response.close()
         })
+    }
+}
+
+/**
+ * Funnel fields only: after a sign-in, ties this install's random id to the account with one authenticated call to the existing
+ * attribution endpoint (first write wins on the server), carrying only the install label and campaign tag. Runs outside the screen's
+ * scope so leaving the sign-in screen does not cancel it. A failure is silent and simply retried at the next sign-in.
+ */
+object AccountLink {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    fun send(api: SummaryAIApi) {
+        val tracker = Activation.current() ?: return
+        val anon = RecordSteps.anonId() ?: return
+        val body = tracker.accountLinkBody(anon) ?: return
+        scope.launch {
+            try { if (api.postActivationAttribution(body).isSuccessful) tracker.markLinked() } catch (_: Exception) { }
+        }
     }
 }
