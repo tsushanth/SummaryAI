@@ -292,6 +292,12 @@ interface SummaryAIApi {
     @DELETE("api/users/account")
     suspend fun deleteAccount(): Response<Unit>
 
+    // MARK: - Activation
+
+    /** First write wins on the server; carries the install id and the closed install label only (see AccountLink). */
+    @POST("api/activation/attribution")
+    suspend fun postActivationAttribution(@Body body: Map<String, @JvmSuppressWildcards Any>): Response<Unit>
+
     // MARK: - Phone calls
 
     @GET("api/phone/status")

@@ -55,6 +55,10 @@ android {
         // the server must also have the feature switched on for the account before any entry point is shown.
         val voiceActions = providers.gradleProperty("voiceActions").orNull?.lowercase() == "true"
         buildConfigField("boolean", "VOICE_ACTIONS_ENABLED", voiceActions.toString())
+        // Install label and language fields on the activation steps (docs/FUNNEL_BY_LANGUAGE.md). Off unless the build is made with
+        // -PfunnelFields=true; the backend must also have ACTIVATION_FUNNEL_FIELDS_ENABLED=true, or the extra fields are stored as sent.
+        val funnelFields = providers.gradleProperty("funnelFields").orNull?.lowercase() == "true"
+        buildConfigField("boolean", "FUNNEL_FIELDS_ENABLED", funnelFields.toString())
         // Google OAuth Web Client ID (from Google Cloud Console)
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"753424767416-54viqmpd45g10oohm7vug13o8tdhb8qp.apps.googleusercontent.com\"")
     }
