@@ -467,7 +467,8 @@ async function runTick(sessionId: string, persona: CoachingPersona): Promise<voi
       type: 'text',
       text: personaSystemPrompt(
         persona,
-        pickOutputLanguage(sessionLanguages.get(sessionId), (recording as { output_language?: string | null }).output_language)
+        pickOutputLanguage(sessionLanguages.get(sessionId), (recording as { output_language?: string | null }).output_language),
+        transcriptTail
       ),
       cache_control: { type: 'ephemeral' },
     }] as any,

@@ -80,8 +80,8 @@ export function getPersona(key: string): CoachingPersona | null {
 
 /**
  * The persona's system prompt with the output-language instruction appended when a language is known. With no language
- * the prompt is the persona's own, unchanged (old-client behaviour).
+ * the tips follow the transcript (named when the sample makes it clear).
  */
-export function personaSystemPrompt(persona: CoachingPersona, outputLanguage?: string | null): string {
-  return persona.system + languageInstruction(outputLanguage);
+export function personaSystemPrompt(persona: CoachingPersona, outputLanguage?: string | null, transcriptSample?: string | null): string {
+  return persona.system + languageInstruction(outputLanguage, { sample: transcriptSample });
 }

@@ -1,10 +1,12 @@
+import { detectLanguageName } from './languageDetect.js';
+
 /**
  * Output language for AI-written text (summaries, Q&A answers, live insights, coaching).
  *
  * Clients send a BCP-47 tag (Android: the user's preference, else the app locale; iOS: the picker). Everything that
  * prompts a model for user-facing text maps it to a language name here and appends one shared instruction, so the
- * behaviour is identical on every surface. No language (null, '', 'auto', or a code we do not know) means "no
- * instruction", which is exactly the behaviour old clients get.
+ * behaviour is identical on every surface. No language (null, '', 'auto', or a code we do not know) means "follow the
+ * content": the instruction then names the content's language when it can be told, else says "the language of the content".
  */
 
 /** Language subtag (lower case) -> English language name used in prompts. Covers every locale the Android app ships. */
@@ -108,13 +110,42 @@ export function summaryLanguageCode(
   return pickOutputLanguage(recording.output_language, isDocument ? null : detectedLanguage);
 }
 
+/** What the text to follow is: a meeting transcript, a stored summary, or the user's question (chat, Q&A). */
+export type LanguageSubject = 'transcript' | 'summary' | 'question';
+
+export interface LanguageInstructionOptions {
+  /** A piece of the content, used to NAME its language when no language code was chosen. */
+  sample?: string | null;
+  /** What the language is taken from. Default: the transcript. */
+  subject?: LanguageSubject;
+}
+
+const KEEP_MACHINE_PARTS =
+  'Keep JSON keys, enum values and ids exactly as specified above, and quote the transcript verbatim in its original language.';
+
 /**
- * Sentence appended to a system prompt so free-text output is written in the user's language. Returns '' when there is
- * no usable language, so callers can append it unconditionally and old-client prompts stay byte-identical.
+ * Sentence appended to a system prompt so free-text output is written in the right language.
+ *
+ * - A usable `code` (the user's choice, or the recording's stored language): write in that language.
+ * - No code ("Auto", old clients): follow the content. When `opts.sample` is clearly in one language, the prompt NAMES it,
+ *   because a generic "same language as the content" line leaves short fields (reasons, titles, one-line points) in English
+ *   next to English instructions. When the language is not clear, the generic line is used.
+ *
  * Machine-readable parts (JSON keys, enum values such as "now" or "verified", ids) must stay as the prompt specifies.
  */
-export function languageInstruction(code: string | null | undefined): string {
+export function languageInstruction(code: string | null | undefined, opts: LanguageInstructionOptions = {}): string {
   const name = languageNameForCode(code);
-  if (!name) return '';
-  return `\n\nWrite all user-facing text in ${name}, even if the transcript is in another language. Keep JSON keys, enum values and ids exactly as specified above, and quote the transcript verbatim in its original language.`;
+  if (name) {
+    return `\n\nWrite all user-facing text in ${name}, even if the transcript is in another language. ${KEEP_MACHINE_PARTS}`;
+  }
+  const subject = opts.subject ?? 'transcript';
+  const detected = detectLanguageName(opts.sample);
+  if (subject === 'question') {
+    const named = detected ? `The user's question is in ${detected}. ` : '';
+    return `\n\n${named}Write the answer in the language of the user's question, even though these instructions are in English and the sources may be in another language. ${KEEP_MACHINE_PARTS}`;
+  }
+  if (detected) {
+    return `\n\nThe ${subject} is in ${detected}. Write all user-facing text in ${detected}, including short fields such as reasons, titles and one-line items, even though these instructions are in English. ${KEEP_MACHINE_PARTS}`;
+  }
+  return `\n\nWrite all user-facing text, including short fields such as reasons, titles and one-line items, in the main language of the ${subject}, even though these instructions are in English. ${KEEP_MACHINE_PARTS}`;
 }

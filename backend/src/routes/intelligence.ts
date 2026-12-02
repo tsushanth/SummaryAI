@@ -239,7 +239,10 @@ router.post(
 
     const shown = displaySummary(summary, await speakerNamesOf(recordingId));
     const items = normalizeActionItems(shown.action_items);
+    // The email follows the language the summary was written in: the chosen one, else the one transcription detected.
+    const { data: tr } = await supabaseAdmin.from('transcripts').select('language').eq('recording_id', recordingId).maybeSingle();
     const { system, user } = buildFollowUpPrompt({
+      languageCode: summaryLanguageCode(recording, tr?.language),
       title: recording.title,
       summary: shown.summary,
       keyPoints: Array.isArray(shown.key_points) ? shown.key_points : [],
