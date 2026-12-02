@@ -277,7 +277,7 @@ export async function answerQuestion(
   options: {
     previousQA?: Array<{ question: string; answer: string }>;
     maxTokens?: number;
-    /** BCP-47 code the answer must be written in; absent/'auto' keeps the model default. */
+    /** BCP-47 code the answer must be written in; absent/'auto': the answer follows the language of the question. */
     outputLanguage?: string | null;
   } = {}
 ): Promise<QAResult> {
@@ -306,7 +306,7 @@ export async function answerQuestion(
   const response = await withFeature('qa', () => client.messages.create({
     model: config.ANTHROPIC_MODEL,
     max_tokens: config.ANTHROPIC_MAX_TOKENS,
-    system: QA_SYSTEM_PROMPT + languageInstruction(options.outputLanguage),
+    system: QA_SYSTEM_PROMPT + languageInstruction(options.outputLanguage, { subject: 'question', sample: question }),
     messages: [
       {
         role: 'user',
