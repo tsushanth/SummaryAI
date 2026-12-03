@@ -79,25 +79,11 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         enableEdgeToEdge()
 
-        // RatingKit — fires Play In-App Review prompt after sustained engagement.
+        // RatingKit records the first open. It never asks here: see ReviewAsk.
         RatingKit.trackAppOpen(this)
 
         // Initialize billing (connects to Play Billing, loads products, checks existing purchases)
         billingManager.initialize()
-
-        // Fire RatingKit's "purchase peak" whenever a subscription transitions
-        // to active during this session. StateFlow already de-dupes consecutive
-        // values; skipping the first emission avoids re-firing on cold start
-        // for already-subscribed users.
-        lifecycleScope.launch {
-            var first = true
-            billingManager.isSubscribed.collect { subscribed ->
-                if (subscribed && !first) {
-                    RatingKit.trackPurchase(this@MainActivity)
-                }
-                first = false
-            }
-        }
 
         setContent {
             val themeMode by themePreferences.themeMode.collectAsState(initial = ThemeMode.LIGHT)
