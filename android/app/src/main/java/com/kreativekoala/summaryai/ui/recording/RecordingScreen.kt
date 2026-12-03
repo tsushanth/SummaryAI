@@ -42,11 +42,9 @@ import com.kreativekoala.summaryai.ui.components.ConfirmDeleteAudioDialog
 import com.kreativekoala.summaryai.ui.components.LiveWaveform
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
 import com.kreativekoala.summaryai.ui.theme.RecordingRed
-import com.kreativekoala.ratingkit.RatingKit
+import com.kreativekoala.summaryai.service.review.ReviewAsk
 import com.kreativekoala.summaryai.service.activation.Activation
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.platform.LocalContext
-import android.app.Activity
 
 /**
  * Live Transcribe is hidden on Android for now: Android's audio system
@@ -82,12 +80,9 @@ fun RecordingScreen(
         if (promptVisible) Activation.track { firstRunPromptShown() }
     }
 
-    // Handle upload completion
-    val activity = LocalContext.current as? Activity
+    // Handle upload completion. No review ask here: there is no transcript or summary yet (see ReviewAsk).
     LaunchedEffect(uiState.uploadedRecordingId) {
         uiState.uploadedRecordingId?.let { recordingId ->
-            // Success peak — a recording made it all the way to the backend.
-            RatingKit.trackAction(activity)
             // Consume first: a first-run user has no list screen under Record, so Back from the detail returns here and
             // would otherwise re-fire this effect and bounce straight forward again.
             viewModel.onUploadedRecordingHandled(recordingId)
@@ -100,6 +95,7 @@ fun RecordingScreen(
     LaunchedEffect(uiState.error, recordingState.error) {
         val error = uiState.error ?: recordingState.error
         error?.let {
+            ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }

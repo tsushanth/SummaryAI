@@ -24,6 +24,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import android.app.Activity
+import kotlinx.coroutines.delay
+import com.kreativekoala.summaryai.domain.model.RecordingStatus
+import com.kreativekoala.summaryai.service.review.ReviewAsk
+import com.kreativekoala.summaryai.service.review.isOwnSummaryShown
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.util.serverTitle
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
@@ -70,6 +79,25 @@ fun RecordingDetailScreen(
     var showShareSheet by remember { mutableStateOf(false) }
     var showSpeakerEditor by remember { mutableStateOf(false) }
 
+    // Play review: once the user's own summary has stayed on screen, with nothing open over it, no audio playing and no
+    // live coach. Only while this screen is in front, so a summary that arrives in the background waits for the return.
+    val activity = LocalContext.current as? Activity
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val coachBusy = coachingState.phase == CoachingPhase.STARTING || coachingState.phase == CoachingPhase.LIVE ||
+        coachingState.phase == CoachingPhase.RECONNECTING
+    val summaryAtRest = isOwnSummaryShown(detail, isSample, uiState.selectedTab == DetailTab.SUMMARY) &&
+        !showDeleteDialog && !showMoreMenu && !showShareSheet && !showSpeakerEditor &&
+        !uiState.isDeleting && !uiState.audioPlayerState.isPlaying && !coachBusy
+    LaunchedEffect(summaryAtRest, recordingId, lifecycleOwner) {
+        if (!summaryAtRest) return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(ReviewAsk.SETTLE_MILLIS)
+            ReviewAsk.onSummaryOnScreen(activity, recordingId)
+        }
+    }
+    val processingFailed = detail?.recording?.status == RecordingStatus.FAILED
+    LaunchedEffect(processingFailed) { if (processingFailed) ReviewAsk.onVisibleError() }
+
     // Handle deletion
     LaunchedEffect(uiState.deleted) {
         if (uiState.deleted) {
@@ -82,6 +110,7 @@ fun RecordingDetailScreen(
     val scope = rememberCoroutineScope()
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
+            ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }

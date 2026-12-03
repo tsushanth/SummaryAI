@@ -8,7 +8,7 @@ import com.kreativekoala.summaryai.service.activation.ActivationBootstrap
 import com.kreativekoala.paywallkit.manager.ExperimentManager
 import com.kreativekoala.paywallkit.manager.PaywallManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
-import com.kreativekoala.ratingkit.RatingKit
+import com.kreativekoala.summaryai.service.review.ReviewAsk
 import com.kreativekoala.summaryai.util.preserveFrameworkAppLocales
 import dagger.hilt.android.HiltAndroidApp
 
@@ -42,7 +42,7 @@ class MeetingMindApplication : Application() {
         // Initialize Facebook SDK for Meta Ads attribution
         FacebookSDKHelper.initialize(this)
 
-        // Initialize RatingKit (Play In-App Review)
-        RatingKit.init(this, appId = "meetingmind")
+        // Play In-App Review (RatingKit): when it asks is decided in ReviewAsk
+        ReviewAsk.init(this)
     }
 }
