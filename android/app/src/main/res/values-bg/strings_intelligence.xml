@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Редактиране</string>
+    <string name="save">Запазване</string>
+    <string name="copy">Копиране</string>
+    <string name="todo_assignee">Изпълнител (по желание)</string>
+    <string name="todo_due_date">Срок (по желание)</string>
+    <string name="todo_due_date_pick">Избор на дата</string>
+    <string name="todo_due_date_clear">Изчистване на датата</string>
+    <string name="todo_due_chip">Срок: %1$s</string>
+    <string name="summary_template_title">Стил на резюмето</string>
+    <string name="summary_template_current">Текущ: %1$s</string>
+    <string name="summary_template_not_set">Не е зададен (използва се стандартният)</string>
+    <string name="summary_template_regenerate">Генериране на резюмето отново</string>
+    <string name="summary_template_regenerating">Генериране…</string>
+    <string name="summary_template_confirm_title">Да се генерира ли резюмето отново?</string>
+    <string name="summary_template_confirm_message">Това ще замени текущото резюме, ключовите точки и задачите за изпълнение с нова версия в стил %1$s. Действието не може да бъде отменено.</string>
+    <string name="summary_template_regenerate_confirm">Генерирай отново</string>
+    <string name="summary_template_failed">Резюмето не може да се генерира отново</string>
+    <string name="summary_template_done">Резюмето е генерирано отново</string>
+    <string name="summary_template_load_failed">Стиловете на резюме не могат да се заредят</string>
+    <string name="followup_email">Чернова на проследяващ имейл</string>
+    <string name="followup_email_title">Проследяващ имейл</string>
+    <string name="followup_email_subject">Тема</string>
+    <string name="followup_email_body">Текст</string>
+    <string name="followup_email_drafting">Съставяне…</string>
+    <string name="followup_email_failed">Имейлът не може да се състави</string>
+    <string name="followup_email_copied">Имейлът е копиран</string>
+    <string name="followup_email_send">Изпрати</string>
+    <string name="followup_email_no_app">Не е намерено приложение за имейл</string>
+    <string name="action_items_to_todos">Добави към моите задачи</string>
+    <string name="action_items_to_todos_adding">Добавяне…</string>
+    <string name="action_items_to_todos_added">Добавени към задачите: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Добавени към задачите: %1$d (%2$d вече съществуват)</string>
+    <string name="action_items_to_todos_none_new">Всички задачи за изпълнение вече са във вашите задачи</string>
+    <string name="action_items_to_todos_failed">Задачите за изпълнение не могат да се добавят към задачите</string>
+    <string name="chat_all_meetings">Питайте във всички срещи</string>
+    <string name="chat_all_meetings_title">Питайте срещите си</string>
+    <string name="chat_all_meetings_placeholder">напр. Какво решихме относно цените?</string>
+    <string name="chat_all_meetings_empty_title">Питайте във всички свои срещи</string>
+    <string name="chat_all_meetings_empty_message">Отговорите идват от вашите резюмета и преписи, с връзки към срещите, от които произлизат.</string>
+    <string name="chat_all_meetings_sources">Източници</string>
+    <string name="chat_all_meetings_failed">Не може да се получи отговор. Опитайте отново.</string>
+    <string name="chat_all_meetings_send">Изпрати</string>
+    <string name="settings_default_template">Стандартен стил на резюмето</string>
+    <string name="settings_default_template_hint">Използва се за нови записи, освен ако не изберете стил за конкретен запис</string>
+</resources>

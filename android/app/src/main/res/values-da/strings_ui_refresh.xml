@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Handlingspunkter</string>
+    <string name="ui_notes">Noter</string>
+    <string name="ui_loading">Indlæser</string>
+    <string name="ui_transcript_jump_to">Gå til %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s kl. %2$s: %3$s</string>
+    <string name="ui_speakers_label">Talere</string>
+    <string name="ui_no_recordings_title">Ingen optagelser endnu</string>
+    <string name="ui_no_results_title">Ingen matchende optagelser</string>
+    <string name="ui_clear_search">Ryd søgning</string>
+    <string name="ui_detailed_summary">Detaljeret resumé</string>
+</resources>

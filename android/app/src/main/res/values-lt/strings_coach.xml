@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Robotas jungiasi</string>
+    <string name="bot_status_joining_body">Paprastai tai trunka mažiau nei minutę.</string>
+    <string name="bot_status_waiting_title">Įleiskite robotą</string>
+    <string name="bot_status_waiting_body">Robotas laukia, kol bus įleistas. Savo susitikime priimkite Meeting Mind (arba jūsų pasirinktą roboto pavadinimą). Po 10 minučių jis atsisakys bandymo.</string>
+    <string name="bot_status_in_call_title">Beveik paruošta</string>
+    <string name="bot_status_in_call_body">Robotas yra susitikime ir dar neįrašinėja. Jei susitikime paklausiama, ar leidžiama įrašyti, leiskite.</string>
+    <string name="bot_failed_title">Robotas neįrašė šio susitikimo</string>
+    <string name="bot_failed_not_admitted">Niekas laiku neįleido roboto iš laukiamojo. Prisijunkite iš naujo ir priimkite jį, kai paprašys.</string>
+    <string name="bot_failed_removed_waiting">Robotas buvo pašalintas iš laukiamojo. Paprašykite vedėjo jį įleisti, tada prisijunkite iš naujo.</string>
+    <string name="bot_failed_not_started">Susitikimas dar nebuvo prasidėjęs. Pradėkite susitikimą, tada prisijunkite iš naujo.</string>
+    <string name="bot_failed_passcode">Susitikimo slaptakodis buvo neteisingas arba nenurodytas. Įklijuokite visą kvietimo nuorodą su slaptakodžiu ir prisijunkite iš naujo.</string>
+    <string name="bot_failed_link">Susitikimas nerastas. Patikrinkite nuorodą ir prisijunkite iš naujo.</string>
+    <string name="bot_failed_sign_in">Į šį susitikimą įleidžiami tik prisijungę arba užsiregistravę žmonės. Paprašykite vedėjo leisti svečius, tada prisijunkite iš naujo.</string>
+    <string name="bot_failed_blocked">Susitikimas neleido robotui prisijungti. Paprašykite vedėjo tai leisti, tada prisijunkite iš naujo.</string>
+    <string name="bot_failed_permission">Įrašyti nebuvo leista. Paprašykite vedėjo leisti įrašymą, tada prisijunkite iš naujo.</string>
+    <string name="bot_failed_generic">Robotas negalėjo prisijungti. Patikrinkite susitikimo nuorodą ir prisijunkite iš naujo.</string>
+    <string name="coach_starting">Paleidžiamas DI treneris…</string>
+    <string name="coach_listening_hint">Patarimai rodomi maždaug kas 30 sekundžių, kai robotas yra susitikime ir žmonės kalba.</string>
+    <string name="coach_reconnecting">Jungiamasi iš naujo…</string>
+    <string name="coach_stop">Stabdyti</string>
+    <string name="coach_ended">DI treneris baigė darbą.</string>
+    <string name="coach_ended_not_admitted">DI treneris sustojo, nes robotas nebuvo įleistas į susitikimą.</string>
+    <string name="coach_ended_bot_failed">DI treneris sustojo, nes robotas negalėjo prisijungti prie susitikimo.</string>
+    <string name="coach_ended_no_speech">DI treneris baigė darbą negirdėjęs jokios kalbos.</string>
+    <string name="coach_ended_model_failed">DI treneris negalėjo sukurti patarimų dėl mūsų pusės problemos.</string>
+    <string name="coach_credit_returned">Jūsų seanso kreditas buvo grąžintas.</string>
+    <string name="coach_no_credit_used">Kreditas nebuvo panaudotas.</string>
+    <string name="coach_error_no_credits">DI treneris nepasileido, nes nebeturite seansų.</string>
+    <string name="coach_error_meeting_over">DI treneris nepasileido, nes robotas nebėra susitikime.</string>
+    <string name="coach_error_generic">Nepavyko paleisti DI trenerio. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="coach_join_hint">Patarimai rodomi šioje programoje, susitikimo skirtuke Transkripcija. Priimkite robotą, kai jis paprašys prisijungti.</string>
+    <string name="coach_delayed_language">Šia kalba tiesioginė transkripcija ateina vėluodama kelias minutes, todėl patarimai taip pat vėluos.</string>
+</resources>

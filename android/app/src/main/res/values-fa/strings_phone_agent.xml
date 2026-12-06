@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">شماره من</string>
+    <string name="phone_own_title">شماره اختصاصی شما با عامل تلفنی</string>
+    <string name="phone_own_intro">یک شماره در ایالات متحده یا کانادا بگیرید. خواسته‌تان را با کلمات خودتان بنویسید تا یک عامل به تماس‌های آن پاسخ دهد. برای هر تماس خلاصه و رونوشت دریافت می‌کنید.</string>
+    <string name="phone_trial_offer">آزمایش رایگان: %1$d روز با %2$d دقیقه عامل. بدون نیاز به پرداخت.</string>
+    <string name="phone_number_country">کشور شماره</string>
+    <string name="phone_number_area_code">کد منطقه (اختیاری)</string>
+    <string name="phone_number_get">دریافت شماره</string>
+    <string name="phone_trial_confirm_title">آزمایش رایگان را شروع کنید؟</string>
+    <string name="phone_trial_confirm_body">یک شماره جدید همین حالا برای شما راه‌اندازی می‌شود. آزمایش %1$d روز طول می‌کشد و شامل %2$d دقیقه عامل است. وقتی آزمایش تمام شود یا دقایق مصرف شوند، شماره آزاد می‌شود و قابل بازیابی نیست.</string>
+    <string name="phone_trial_start">شروع آزمایش</string>
+    <string name="phone_trial_status">آزمایش رایگان تا %1$s. دقایق باقی‌مانده عامل: %2$d</string>
+    <string name="phone_plan_status">دقایق باقی‌مانده عامل: %1$d. دقایق باقی‌مانده تماس: %2$d</string>
+    <string name="phone_plan_includes">شامل %1$d دقیقه تماس و %2$d دقیقه عامل در هر دوره صورتحساب.</string>
+    <string name="phone_subscribe">اشتراک با %1$s</string>
+    <string name="phone_trial_end">پایان آزمایش</string>
+    <string name="phone_trial_end_title">آزمایش رایگان پایان یابد؟</string>
+    <string name="phone_trial_end_body">شماره و عامل شما همین حالا حذف می‌شوند. شماره قابل بازیابی نیست. تماس‌ها و ضبط‌های قبلی شما باقی می‌مانند.</string>
+    <string name="phone_trial_ended">آزمایش رایگان شما به پایان رسید. تماس‌ها و ضبط‌های قبلی شما در برنامه باقی می‌مانند.</string>
+    <string name="phone_number_removing">شماره شما در حال حذف شدن است.</string>
+    <string name="phone_own_number_label">شماره Meeting Mind شما</string>
+    <string name="phone_number_answers_agent">عامل شما به تماس‌های این شماره پاسخ می‌دهد.</string>
+    <string name="phone_number_rings_you">تماس‌های این شماره روی تلفن شما زنگ می‌خورد.</string>
+    <string name="phone_agent_title">عامل تلفنی</string>
+    <string name="phone_agent_prompt_label">عامل شما چه کاری انجام دهد؟</string>
+    <string name="phone_agent_prompt_hint">برای مثال: پیام را بگیر و نام تماس‌گیرنده و یک شماره برای تماس مجدد را بپرس.</string>
+    <string name="phone_agent_language">زبان گفتار عامل</string>
+    <string name="phone_agent_recording_note">تماس‌گیرندگان پیامی می‌شنوند که تماس ضبط می‌شود. تماس‌ها رونویسی و خلاصه می‌شوند و در ضبط‌های شما ذخیره می‌شوند. از عامل فقط در جایی استفاده کنید که مجاز به ضبط تماس هستید.</string>
+    <string name="phone_agent_create">ایجاد عامل</string>
+    <string name="phone_agent_saving">در حال راه‌اندازی عامل شما. ممکن است یک دقیقه یا بیشتر طول بکشد.</string>
+    <string name="phone_agent_delete">حذف عامل</string>
+    <string name="phone_agent_delete_title">این عامل حذف شود؟</string>
+    <string name="phone_agent_delete_body">به جای آن، تماس‌های شماره شما روی تلفن شما زنگ می‌خورد.</string>
+    <string name="phone_agent_left_out">عامل صحبت می‌کند، سؤال می‌پرسد و پیام می‌گیرد. موارد دیگر توضیحات شما کنار گذاشته شد.</string>
+    <string name="phone_agent_results_hint">تماس‌هایی که عامل شما پاسخ داده با رونوشتشان در زبانه تماس‌ها نمایش داده می‌شوند.</string>
+    <string name="phone_call_answered_by_agent">پاسخ‌داده‌شده توسط عامل شما</string>
+    <string name="phone_result_collected">جزئیات جمع‌آوری‌شده</string>
+    <string name="phone_result_agent">عامل</string>
+    <string name="phone_result_caller">تماس‌گیرنده</string>
+    <string name="phone_error_trial_used">آزمایش رایگان قبلاً استفاده شده است.</string>
+    <string name="phone_error_trial_full">در حال حاضر جای خالی برای آزمایش رایگان وجود ندارد. لطفاً بعداً دوباره بررسی کنید.</string>
+    <string name="phone_error_no_number_found">در آن منطقه شماره‌ای در دسترس نیست. کد منطقه دیگری را امتحان کنید.</string>
+    <string name="phone_error_number_pending">شماره شما در حال راه‌اندازی است. یک دقیقه دیگر دوباره بررسی کنید.</string>
+    <string name="phone_error_number_failed">شماره راه‌اندازی نشد. دوباره تلاش کنید.</string>
+    <string name="phone_error_agent_failed">عامل راه‌اندازی نشد. دوباره تلاش کنید.</string>
+    <string name="phone_error_agent_not_allowed">این توضیحات قابل استفاده نیست. آن را تغییر دهید و دوباره تلاش کنید.</string>
+    <string name="phone_error_agent_language">زبان دیگری برای عامل انتخاب کنید.</string>
+    <string name="phone_error_agent_limit">در حال حاضر امکان تغییر بیشتر عامل وجود ندارد. بعداً دوباره تلاش کنید.</string>
+    <string name="phone_error_purchase">خرید هنوز تأیید نشد. چند دقیقه دیگر این صفحه را دوباره باز کنید.</string>
+    <string name="phone_error_purchase_in_use">این خرید متعلق به حساب دیگری است.</string>
+</resources>

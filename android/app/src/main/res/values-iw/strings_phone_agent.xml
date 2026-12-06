@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">המספר שלי</string>
+    <string name="phone_own_title">מספר משלכם עם סוכן טלפוני</string>
+    <string name="phone_own_intro">קבלו מספר בארצות הברית או בקנדה. תארו במילים שלכם מה אתם רוצים, וסוכן יענה לשיחות. תקבלו סיכום ותמלול של כל שיחה.</string>
+    <string name="phone_trial_offer">ניסיון חינם: %1$d ימים עם %2$d דקות סוכן. אין צורך בתשלום.</string>
+    <string name="phone_number_country">מדינת המספר</string>
+    <string name="phone_number_area_code">קידומת אזור (לא חובה)</string>
+    <string name="phone_number_get">קבלת המספר שלי</string>
+    <string name="phone_trial_confirm_title">להתחיל את הניסיון החינמי?</string>
+    <string name="phone_trial_confirm_body">מספר חדש מוגדר עבורכם עכשיו. הניסיון נמשך %1$d ימים וכולל %2$d דקות סוכן. כשהניסיון מסתיים או כשהדקות נגמרות, המספר משוחרר ולא ניתן לשחזר אותו.</string>
+    <string name="phone_trial_start">התחלת ניסיון</string>
+    <string name="phone_trial_status">ניסיון חינם עד %1$s. דקות סוכן שנותרו: %2$d</string>
+    <string name="phone_plan_status">דקות סוכן שנותרו: %1$d. דקות שיחה שנותרו: %2$d</string>
+    <string name="phone_plan_includes">כולל %1$d דקות שיחה ו-%2$d דקות סוכן בכל תקופת חיוב.</string>
+    <string name="phone_subscribe">הרשמה תמורת %1$s</string>
+    <string name="phone_trial_end">סיום הניסיון</string>
+    <string name="phone_trial_end_title">לסיים את הניסיון החינמי?</string>
+    <string name="phone_trial_end_body">המספר והסוכן שלכם יוסרו עכשיו. לא ניתן לשחזר את המספר. השיחות וההקלטות הקודמות נשארות.</string>
+    <string name="phone_trial_ended">הניסיון החינמי הסתיים. השיחות וההקלטות הקודמות נשארות באפליקציה.</string>
+    <string name="phone_number_removing">המספר שלכם בתהליך הסרה.</string>
+    <string name="phone_own_number_label">מספר Meeting Mind שלכם</string>
+    <string name="phone_number_answers_agent">הסוכן שלכם עונה לשיחות למספר הזה.</string>
+    <string name="phone_number_rings_you">שיחות למספר הזה מצלצלות בטלפון שלכם.</string>
+    <string name="phone_agent_title">סוכן טלפוני</string>
+    <string name="phone_agent_prompt_label">מה הסוכן שלכם צריך לעשות?</string>
+    <string name="phone_agent_prompt_hint">לדוגמה: לקבל הודעה ולבקש את שם המתקשר ומספר לחזרה.</string>
+    <string name="phone_agent_language">השפה שבה הסוכן מדבר</string>
+    <string name="phone_agent_recording_note">המתקשרים שומעים הודעה על כך שהשיחה מוקלטת. השיחות מומללות, מסוכמות ונשמרות בהקלטות שלכם. השתמשו בסוכן רק במקום שבו מותר לכם להקליט שיחות.</string>
+    <string name="phone_agent_create">יצירת סוכן</string>
+    <string name="phone_agent_saving">מגדירים את הסוכן שלכם. זה עשוי לקחת דקה או יותר.</string>
+    <string name="phone_agent_delete">מחיקת הסוכן</string>
+    <string name="phone_agent_delete_title">למחוק את הסוכן?</string>
+    <string name="phone_agent_delete_body">שיחות למספר שלכם יצלצלו בטלפון שלכם במקום זאת.</string>
+    <string name="phone_agent_left_out">הסוכן מדבר, שואל שאלות ולוקח הודעות. דברים אחרים בתיאור שלכם הושמטו.</string>
+    <string name="phone_agent_results_hint">שיחות שהסוכן שלכם ענה להן מופיעות בלשונית השיחות יחד עם התמליל.</string>
+    <string name="phone_call_answered_by_agent">נענתה על ידי הסוכן שלכם</string>
+    <string name="phone_result_collected">פרטים שנאספו</string>
+    <string name="phone_result_agent">סוכן</string>
+    <string name="phone_result_caller">מתקשר</string>
+    <string name="phone_error_trial_used">הניסיון החינמי כבר נוצל.</string>
+    <string name="phone_error_trial_full">אין כרגע מקום פנוי לניסיון חינם. נסו שוב מאוחר יותר.</string>
+    <string name="phone_error_no_number_found">אין מספר זמין באזור הזה. נסו קידומת אזור אחרת.</string>
+    <string name="phone_error_number_pending">המספר שלכם בתהליך הגדרה. נסו שוב בעוד דקה.</string>
+    <string name="phone_error_number_failed">לא ניתן היה להגדיר את המספר. נסו שוב.</string>
+    <string name="phone_error_agent_failed">לא ניתן היה להגדיר את הנציג. נסו שוב.</string>
+    <string name="phone_error_agent_not_allowed">לא ניתן להשתמש בתיאור הזה. שנו אותו ונסו שוב.</string>
+    <string name="phone_error_agent_language">בחרו שפה אחרת עבור הנציג.</string>
+    <string name="phone_error_agent_limit">לא ניתן לבצע שינויים נוספים בנציג כרגע. נסו שוב מאוחר יותר.</string>
+    <string name="phone_error_purchase">עדיין לא ניתן היה לאשר את הרכישה. פתחו את המסך הזה שוב בעוד כמה דקות.</string>
+    <string name="phone_error_purchase_in_use">הרכישה הזו שייכת לחשבון אחר.</string>
+</resources>

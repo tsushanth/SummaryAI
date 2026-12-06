@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Ta opp 30 sekunder av hva som helst, selv bare deg selv som snakker, og se sammendraget ditt dukke opp.</string>
+    <string name="first_run_mic_note">Vi bruker bare mikrofonen mens du tar opp.</string>
+    <string name="first_run_record">Trykk for å ta opp</string>
+    <string name="first_run_see_sample">Eller se et eksempelmøte først</string>
+    <string name="sample_cta_title">Prøv nå med ditt eget</string>
+    <string name="sample_cta_button">Ta opp ditt eget</string>
+    <string name="sample_chat_locked">Ta opp ditt eget møte for å stille spørsmål om det.</string>
+    <string name="sample_badge">Eksempel, fiktivt</string>
+</resources>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">എന്റെ നമ്പർ</string>
+    <string name="phone_own_title">ഫോൺ ഏജന്റുള്ള നിങ്ങളുടെ സ്വന്തം നമ്പർ</string>
+    <string name="phone_own_intro">അമേരിക്കൻ ഐക്യനാടുകളിലോ കാനഡയിലോ ഒരു നമ്പർ നേടുക. നിങ്ങൾക്ക് വേണ്ടത് സ്വന്തം വാക്കുകളിൽ വിവരിക്കുക, ഒരു ഏജന്റ് അതിലെ കോളുകൾ എടുക്കും. ഓരോ കോളിന്റെയും സംഗ്രഹവും ട്രാൻസ്ക്രിപ്റ്റും നിങ്ങൾക്ക് ലഭിക്കും.</string>
+    <string name="phone_trial_offer">സൗജന്യ ട്രയൽ: %2$d ഏജന്റ് മിനിറ്റുകളോടെ %1$d ദിവസം. പേയ്മെന്റ് ആവശ്യമില്ല.</string>
+    <string name="phone_number_country">നമ്പറിന്റെ രാജ്യം</string>
+    <string name="phone_number_area_code">ഏരിയ കോഡ് (ഓപ്ഷണൽ)</string>
+    <string name="phone_number_get">എന്റെ നമ്പർ നേടുക</string>
+    <string name="phone_trial_confirm_title">സൗജന്യ ട്രയൽ ആരംഭിക്കണോ?</string>
+    <string name="phone_trial_confirm_body">നിങ്ങൾക്കായി ഇപ്പോൾ ഒരു പുതിയ നമ്പർ സജ്ജമാക്കും. ട്രയൽ %1$d ദിവസം നീണ്ടുനിൽക്കും, %2$d ഏജന്റ് മിനിറ്റുകൾ ഉൾപ്പെടുന്നു. ട്രയൽ അവസാനിക്കുമ്പോഴോ മിനിറ്റുകൾ തീരുമ്പോഴോ നമ്പർ റിലീസ് ചെയ്യപ്പെടും, അത് തിരികെ ലഭിക്കില്ല.</string>
+    <string name="phone_trial_start">ട്രയൽ ആരംഭിക്കുക</string>
+    <string name="phone_trial_status">%1$s വരെ സൗജന്യ ട്രയൽ. ശേഷിക്കുന്ന ഏജന്റ് മിനിറ്റുകൾ: %2$d</string>
+    <string name="phone_plan_status">ശേഷിക്കുന്ന ഏജന്റ് മിനിറ്റുകൾ: %1$d. ശേഷിക്കുന്ന കോൾ മിനിറ്റുകൾ: %2$d</string>
+    <string name="phone_plan_includes">ഓരോ ബില്ലിംഗ് കാലയളവിലും %1$d കോൾ മിനിറ്റുകളും %2$d ഏജന്റ് മിനിറ്റുകളും ഉൾപ്പെടുന്നു.</string>
+    <string name="phone_subscribe">%1$s-ന് സബ്സ്ക്രൈബ് ചെയ്യുക</string>
+    <string name="phone_trial_end">ട്രയൽ അവസാനിപ്പിക്കുക</string>
+    <string name="phone_trial_end_title">സൗജന്യ ട്രയൽ അവസാനിപ്പിക്കണോ?</string>
+    <string name="phone_trial_end_body">നിങ്ങളുടെ നമ്പറും ഏജന്റും ഇപ്പോൾ നീക്കം ചെയ്യപ്പെടും. നമ്പർ തിരികെ ലഭിക്കില്ല. നിങ്ങളുടെ മുൻ കോളുകളും റെക്കോർഡിംഗുകളും നിലനിൽക്കും.</string>
+    <string name="phone_trial_ended">നിങ്ങളുടെ സൗജന്യ ട്രയൽ അവസാനിച്ചു. നിങ്ങളുടെ മുൻ കോളുകളും റെക്കോർഡിംഗുകളും ആപ്പിൽ നിലനിൽക്കും.</string>
+    <string name="phone_number_removing">നിങ്ങളുടെ നമ്പർ നീക്കം ചെയ്യുകയാണ്.</string>
+    <string name="phone_own_number_label">നിങ്ങളുടെ Meeting Mind നമ്പർ</string>
+    <string name="phone_number_answers_agent">ഈ നമ്പറിലെ കോളുകൾ നിങ്ങളുടെ ഏജന്റ് എടുക്കും.</string>
+    <string name="phone_number_rings_you">ഈ നമ്പറിലേക്കുള്ള കോളുകൾ നിങ്ങളുടെ ഫോണിൽ റിംഗ് ചെയ്യും.</string>
+    <string name="phone_agent_title">ഫോൺ ഏജന്റ്</string>
+    <string name="phone_agent_prompt_label">നിങ്ങളുടെ ഏജന്റ് എന്താണ് ചെയ്യേണ്ടത്?</string>
+    <string name="phone_agent_prompt_hint">ഉദാഹരണത്തിന്: സന്ദേശം സ്വീകരിക്കുക, വിളിക്കുന്നയാളുടെ പേരും തിരികെ വിളിക്കാനുള്ള നമ്പറും ചോദിക്കുക.</string>
+    <string name="phone_agent_language">ഏജന്റ് സംസാരിക്കുന്ന ഭാഷ</string>
+    <string name="phone_agent_recording_note">കോൾ റെക്കോർഡ് ചെയ്യുന്നുവെന്ന അറിയിപ്പ് വിളിക്കുന്നവർ കേൾക്കും. കോളുകൾ ട്രാൻസ്ക്രൈബ് ചെയ്യുകയും സംഗ്രഹിക്കുകയും നിങ്ങളുടെ റെക്കോർഡിംഗുകളിൽ സേവ് ചെയ്യുകയും ചെയ്യും. കോളുകൾ റെക്കോർഡ് ചെയ്യാൻ അനുവാദമുള്ളിടത്ത് മാത്രം ഏജന്റിനെ ഉപയോഗിക്കുക.</string>
+    <string name="phone_agent_create">ഏജന്റിനെ സൃഷ്ടിക്കുക</string>
+    <string name="phone_agent_saving">നിങ്ങളുടെ ഏജന്റിനെ സജ്ജമാക്കുന്നു. ഇതിന് ഒരു മിനിറ്റോ അതിലധികമോ എടുത്തേക്കാം.</string>
+    <string name="phone_agent_delete">ഏജന്റിനെ ഇല്ലാതാക്കുക</string>
+    <string name="phone_agent_delete_title">ഈ ഏജന്റിനെ ഇല്ലാതാക്കണോ?</string>
+    <string name="phone_agent_delete_body">നിങ്ങളുടെ നമ്പറിലേക്കുള്ള കോളുകൾ പകരം നിങ്ങളുടെ ഫോണിൽ റിംഗ് ചെയ്യും.</string>
+    <string name="phone_agent_left_out">ഏജന്റ് സംസാരിക്കുകയും ചോദ്യങ്ങൾ ചോദിക്കുകയും സന്ദേശങ്ങൾ സ്വീകരിക്കുകയും ചെയ്യും. നിങ്ങളുടെ വിവരണത്തിലെ മറ്റ് കാര്യങ്ങൾ ഒഴിവാക്കി.</string>
+    <string name="phone_agent_results_hint">നിങ്ങളുടെ ഏജന്റ് എടുത്ത കോളുകൾ ട്രാൻസ്ക്രിപ്റ്റ് സഹിതം കോൾസ് ടാബിൽ ദൃശ്യമാകും.</string>
+    <string name="phone_call_answered_by_agent">നിങ്ങളുടെ ഏജന്റ് എടുത്തത്</string>
+    <string name="phone_result_collected">ശേഖരിച്ച വിവരങ്ങൾ</string>
+    <string name="phone_result_agent">ഏജന്റ്</string>
+    <string name="phone_result_caller">വിളിച്ചയാൾ</string>
+    <string name="phone_error_trial_used">സൗജന്യ ട്രയൽ ഇതിനകം ഉപയോഗിച്ചു.</string>
+    <string name="phone_error_trial_full">സൗജന്യ ട്രയലിന് ഇപ്പോൾ ഒഴിവില്ല. പിന്നീട് വീണ്ടും പരിശോധിക്കുക.</string>
+    <string name="phone_error_no_number_found">ആ ഏരിയയിൽ നമ്പറുകളൊന്നും ലഭ്യമല്ല. മറ്റൊരു ഏരിയ കോഡ് പരീക്ഷിക്കുക.</string>
+    <string name="phone_error_number_pending">നിങ്ങളുടെ നമ്പർ സജ്ജമാക്കുകയാണ്. ഒരു മിനിറ്റിനു ശേഷം വീണ്ടും പരിശോധിക്കുക.</string>
+    <string name="phone_error_number_failed">നമ്പർ സജ്ജീകരിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="phone_error_agent_failed">ഏജന്റിനെ സജ്ജീകരിക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="phone_error_agent_not_allowed">ഈ വിവരണം ഉപയോഗിക്കാൻ കഴിയില്ല. മാറ്റം വരുത്തി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="phone_error_agent_language">ഏജന്റിനായി മറ്റൊരു ഭാഷ തിരഞ്ഞെടുക്കുക.</string>
+    <string name="phone_error_agent_limit">ഇപ്പോൾ ഏജന്റിൽ കൂടുതൽ മാറ്റങ്ങൾ വരുത്താൻ കഴിയില്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="phone_error_purchase">വാങ്ങൽ ഇതുവരെ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. ഏതാനും മിനിറ്റുകൾക്ക് ശേഷം ഈ സ്ക്രീൻ വീണ്ടും തുറക്കുക.</string>
+    <string name="phone_error_purchase_in_use">ആ വാങ്ങൽ മറ്റൊരു അക്കൗണ്ടിന്റേതാണ്.</string>
+</resources>

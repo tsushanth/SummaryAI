@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">உள்நுழைவு ஏற்கப்படவில்லை (%1$s). மீண்டும் முயலவும்.</string>
+    <string name="calendar_return_connected">%1$s இணைக்கப்பட்டது.</string>
+    <string name="calendar_return_cancelled">நாட்காட்டி இணைக்கப்படவில்லை: அணுகல் வழங்கப்படவில்லை.</string>
+    <string name="calendar_return_expired">நாட்காட்டி இணைக்கப்படவில்லை: உள்நுழைவு அதிக நேரம் எடுத்தது அல்லது ஏற்கனவே பயன்படுத்தப்பட்டது. மீண்டும் இணைக்கவும்.</string>
+    <string name="calendar_return_admin_approval">உங்கள் பணி அல்லது பள்ளிக் கணக்கில் Meeting Mind-ஐ நிர்வாகி அங்கீகரிக்க வேண்டும். உங்கள் IT குழுவிடம் கேட்கவும் அல்லது தனிப்பட்ட கணக்கை இணைக்கவும்.</string>
+    <string name="calendar_return_failed">நாட்காட்டி இணைக்கப்படவில்லை. சில நிமிடங்களில் மீண்டும் முயலவும்.</string>
+    <string name="calendar_no_browser">உள்நுழைவுப் பக்கத்தைத் திறக்க இணைய உலாவி எதுவும் கிடைக்கவில்லை.</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">ভয়েসে যোগ করুন বা জিজ্ঞাসা করুন</string>
+    <string name="voice_entry_debrief">ডিব্রিফ শুনুন</string>
+    <string name="voice_sheet_title">হ্যান্ডস-ফ্রি</string>
+    <string name="voice_listening">শুনছি…</string>
+    <string name="voice_working">একটু অপেক্ষা করুন…</string>
+    <string name="voice_speaking">বলছি…</string>
+    <string name="voice_heard_label">আমি শুনেছি</string>
+    <string name="voice_save">সংরক্ষণ করুন</string>
+    <string name="voice_edit">সম্পাদনা করুন</string>
+    <string name="voice_cancel">বাতিল করুন</string>
+    <string name="voice_undo">আগের অবস্থায় ফিরুন</string>
+    <string name="voice_close">সম্পন্ন</string>
+    <string name="voice_add_to_calendar">ক্যালেন্ডারে যোগ করুন</string>
+    <string name="voice_email_this">এটি ইমেল করুন</string>
+    <string name="voice_outward_note">আপনার ক্যালেন্ডার বা মেইল অ্যাপ খুলবে। সেখানে আপনি ট্যাপ না করা পর্যন্ত কিছুই পাঠানো হবে না।</string>
+    <string name="voice_consent_title">আপনার কণ্ঠস্বর ব্যবহার করবেন?</string>
+    <string name="voice_consent_body">আপনার ফোনের স্পিচ রিকগনিশন কথাকে টেক্সটে রূপান্তর করে। অনেক ফোনে এটি ডিভাইসেই হয়; অন্যগুলোতে Google-এর সেবা অডিও প্রসেস করতে পারে। MeetingMind অডিও সংরক্ষণ করে না। আপনি হ্যাঁ না বলা বা সংরক্ষণ করুন-এ ট্যাপ না করা পর্যন্ত আপনার তালিকায় কিছুই সংরক্ষিত হয় না।</string>
+    <string name="voice_consent_accept">চালিয়ে যান</string>
+    <string name="voice_consent_decline">এখন নয়</string>
+    <string name="voice_try_hint">বলে দেখুন: \"শুক্রবারের মধ্যে ডেক পাঠানোর একটি অ্যাকশন আইটেম যোগ করো\", \"আমার খোলা অ্যাকশনগুলো কী কী\", অথবা \"বাজেট আইটেমটি সম্পন্ন করো\"।</string>
+    <string name="voice_no_calendar_app">কোনো ক্যালেন্ডার অ্যাপ পাওয়া যায়নি।</string>
+    <string name="voice_no_mail_app">কোনো মেইল অ্যাপ পাওয়া যায়নি।</string>
+</resources>

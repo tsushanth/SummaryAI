@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ఇది చాలా చిన్నది</string>
+    <string name="recording_check_short_message">%1$d సెకన్ల కంటే తక్కువ ఉన్న రికార్డింగ్‌లు అప్‌లోడ్ కావు. దీనికి జోడించడానికి కొనసాగించండి, లేదా దీన్ని భర్తీ చేయడానికి మళ్లీ రికార్డ్ చేయండి.</string>
+    <string name="recording_check_silent_title">మాకు ఏమీ వినిపించలేదు</string>
+    <string name="recording_check_silent_message">మైక్రోఫోన్‌ను ఏదీ కప్పి లేదని, అది ఆఫ్ చేసి లేదని సరిచూడండి. దీనికి జోడించడానికి కొనసాగించండి, లేదా దీన్ని భర్తీ చేయడానికి మళ్లీ రికార్డ్ చేయండి.</string>
+    <string name="recording_check_keep_going">కొనసాగించండి</string>
+    <string name="recording_check_record_again">మళ్లీ రికార్డ్ చేయండి</string>
+    <string name="recording_check_upload_anyway">ఏమైనా అప్‌లోడ్ చేయండి</string>
+    <string name="delete_audio_title">ఈ ఆడియోను తొలగించాలా?</string>
+    <string name="delete_audio_message">ఈ రికార్డింగ్ అప్‌లోడ్ కాలేదు. తొలగించిన తర్వాత దాన్ని తిరిగి పొందలేరు.</string>
+</resources>

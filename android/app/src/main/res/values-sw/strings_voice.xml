@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Ongeza au uliza kwa sauti</string>
+    <string name="voice_entry_debrief">Sikiliza muhtasari</string>
+    <string name="voice_sheet_title">Bila kushika simu</string>
+    <string name="voice_listening">Inasikiliza…</string>
+    <string name="voice_working">Subiri kidogo…</string>
+    <string name="voice_speaking">Inazungumza…</string>
+    <string name="voice_heard_label">Nimesikia</string>
+    <string name="voice_save">Hifadhi</string>
+    <string name="voice_edit">Hariri</string>
+    <string name="voice_cancel">Ghairi</string>
+    <string name="voice_undo">Tendua</string>
+    <string name="voice_close">Nimemaliza</string>
+    <string name="voice_add_to_calendar">Ongeza kwenye kalenda</string>
+    <string name="voice_email_this">Tuma hii kwa barua pepe</string>
+    <string name="voice_outward_note">Hufungua programu yako ya kalenda au barua pepe. Hakuna kinachotumwa hadi ugonge huko.</string>
+    <string name="voice_consent_title">Tumia sauti yako?</string>
+    <string name="voice_consent_body">Hotuba hubadilishwa kuwa maandishi na utambuzi wa usemi wa simu yako. Kwenye simu nyingi hii hufanyika kwenye kifaa; kwenye nyingine huduma ya Google inaweza kuchakata sauti. MeetingMind haihifadhi sauti. Hakuna kinachohifadhiwa kwenye orodha yako hadi useme ndiyo au ugonge Hifadhi.</string>
+    <string name="voice_consent_accept">Endelea</string>
+    <string name="voice_consent_decline">Si sasa</string>
+    <string name="voice_try_hint">Jaribu: \"ongeza kipengee cha kitendo cha kutuma wasilisho ifikapo Ijumaa\", \"vitendo vyangu vilivyo wazi ni vipi\", au \"weka alama kipengee cha bajeti kimekamilika\".</string>
+    <string name="voice_no_calendar_app">Hakuna programu ya kalenda iliyopatikana.</string>
+    <string name="voice_no_mail_app">Hakuna programu ya barua pepe iliyopatikana.</string>
+</resources>

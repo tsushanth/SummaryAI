@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Задачи за изпълнение</string>
+    <string name="ui_notes">Бележки</string>
+    <string name="ui_loading">Зареждане</string>
+    <string name="ui_transcript_jump_to">Преминаване към %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s в %2$s: %3$s</string>
+    <string name="ui_speakers_label">Говорители</string>
+    <string name="ui_no_recordings_title">Все още няма записи</string>
+    <string name="ui_no_results_title">Няма съвпадащи записи</string>
+    <string name="ui_clear_search">Изчистване на търсенето</string>
+    <string name="ui_detailed_summary">Подробно резюме</string>
+</resources>

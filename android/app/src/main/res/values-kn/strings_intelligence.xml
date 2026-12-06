@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ಸಂಪಾದಿಸಿ</string>
+    <string name="save">ಉಳಿಸಿ</string>
+    <string name="copy">ನಕಲಿಸಿ</string>
+    <string name="todo_assignee">ನಿಯೋಜಿತರು (ಐಚ್ಛಿಕ)</string>
+    <string name="todo_due_date">ಅಂತಿಮ ದಿನಾಂಕ (ಐಚ್ಛಿಕ)</string>
+    <string name="todo_due_date_pick">ದಿನಾಂಕ ಆರಿಸಿ</string>
+    <string name="todo_due_date_clear">ದಿನಾಂಕ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="todo_due_chip">ಅಂತಿಮ ದಿನ %1$s</string>
+    <string name="summary_template_title">ಸಾರಾಂಶ ಶೈಲಿ</string>
+    <string name="summary_template_current">ಪ್ರಸ್ತುತ: %1$s</string>
+    <string name="summary_template_not_set">ಹೊಂದಿಸಿಲ್ಲ (ನಿಮ್ಮ ಡೀಫಾಲ್ಟ್ ಬಳಸುತ್ತದೆ)</string>
+    <string name="summary_template_regenerate">ಸಾರಾಂಶವನ್ನು ಮರುರಚಿಸಿ</string>
+    <string name="summary_template_regenerating">ಮರುರಚಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="summary_template_confirm_title">ಸಾರಾಂಶವನ್ನು ಮರುರಚಿಸಬೇಕೇ?</string>
+    <string name="summary_template_confirm_message">ಇದು ಪ್ರಸ್ತುತ ಸಾರಾಂಶ, ಪ್ರಮುಖ ಅಂಶಗಳು ಮತ್ತು ಕ್ರಿಯಾ ಐಟಂಗಳನ್ನು ಹೊಸ %1$s ಆವೃತ್ತಿಯಿಂದ ಬದಲಾಯಿಸುತ್ತದೆ. ಇದನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="summary_template_regenerate_confirm">ಮರುರಚಿಸಿ</string>
+    <string name="summary_template_failed">ಸಾರಾಂಶವನ್ನು ಮರುರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="summary_template_done">ಸಾರಾಂಶವನ್ನು ಮರುರಚಿಸಲಾಗಿದೆ</string>
+    <string name="summary_template_load_failed">ಸಾರಾಂಶ ಶೈಲಿಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="followup_email">ಫಾಲೋ-ಅಪ್ ಇಮೇಲ್ ಕರಡು ಮಾಡಿ</string>
+    <string name="followup_email_title">ಫಾಲೋ-ಅಪ್ ಇಮೇಲ್</string>
+    <string name="followup_email_subject">ವಿಷಯ</string>
+    <string name="followup_email_body">ಮುಖ್ಯ ಭಾಗ</string>
+    <string name="followup_email_drafting">ಕರಡು ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+    <string name="followup_email_failed">ಇಮೇಲ್ ಕರಡು ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="followup_email_copied">ಇಮೇಲ್ ನಕಲಿಸಲಾಗಿದೆ</string>
+    <string name="followup_email_send">ಕಳುಹಿಸಿ</string>
+    <string name="followup_email_no_app">ಯಾವುದೇ ಇಮೇಲ್ ಆ್ಯಪ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="action_items_to_todos">ನನ್ನ ಟುಡೂಗಳಿಗೆ ಸೇರಿಸಿ</string>
+    <string name="action_items_to_todos_adding">ಸೇರಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="action_items_to_todos_added">ನಿಮ್ಮ ಟುಡೂಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="action_items_to_todos_added_skipped">ನಿಮ್ಮ ಟುಡೂಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ (%2$d ಈಗಾಗಲೇ ಇವೆ)</string>
+    <string name="action_items_to_todos_none_new">ಎಲ್ಲಾ ಕ್ರಿಯಾ ಐಟಂಗಳು ಈಗಾಗಲೇ ನಿಮ್ಮ ಟುಡೂಗಳಲ್ಲಿವೆ</string>
+    <string name="action_items_to_todos_failed">ಕ್ರಿಯಾ ಐಟಂಗಳನ್ನು ಟುಡೂಗಳಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="chat_all_meetings">ಎಲ್ಲಾ ಮೀಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕೇಳಿ</string>
+    <string name="chat_all_meetings_title">ನಿಮ್ಮ ಮೀಟಿಂಗ್‌ಗಳನ್ನು ಕೇಳಿ</string>
+    <string name="chat_all_meetings_placeholder">ಉದಾ. ಬೆಲೆ ನಿಗದಿ ಬಗ್ಗೆ ನಾವು ಏನು ನಿರ್ಧರಿಸಿದೆವು?</string>
+    <string name="chat_all_meetings_empty_title">ನಿಮ್ಮ ಎಲ್ಲಾ ಮೀಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕೇಳಿ</string>
+    <string name="chat_all_meetings_empty_message">ಉತ್ತರಗಳು ನಿಮ್ಮ ಸಾರಾಂಶಗಳು ಮತ್ತು ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್‌ಗಳಿಂದ ಬರುತ್ತವೆ, ಅವು ಬಂದ ಮೀಟಿಂಗ್‌ಗಳ ಲಿಂಕ್‌ಗಳೊಂದಿಗೆ.</string>
+    <string name="chat_all_meetings_sources">ಮೂಲಗಳು</string>
+    <string name="chat_all_meetings_failed">ಉತ್ತರ ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="chat_all_meetings_send">ಕಳುಹಿಸಿ</string>
+    <string name="settings_default_template">ಡೀಫಾಲ್ಟ್ ಸಾರಾಂಶ ಶೈಲಿ</string>
+    <string name="settings_default_template_hint">ನಿರ್ದಿಷ್ಟ ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ನೀವು ಬೇರೆ ಶೈಲಿ ಆರಿಸದ ಹೊರತು ಹೊಸ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಗೆ ಬಳಸಲಾಗುತ್ತದೆ</string>
+</resources>

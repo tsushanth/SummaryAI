@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Ierakstiet 30 sekundes jebkā, pat tikai savu runu, un vērojiet, kā parādās kopsavilkums.</string>
+    <string name="first_run_mic_note">Mikrofonu izmantojam tikai tad, kad veicat ierakstu.</string>
+    <string name="first_run_record">Pieskarieties, lai ierakstītu</string>
+    <string name="first_run_see_sample">Vai vispirms apskatiet parauga sapulci</string>
+    <string name="sample_cta_title">Tagad izmēģiniet savu</string>
+    <string name="sample_cta_button">Ierakstīt savu</string>
+    <string name="sample_chat_locked">Ierakstiet savu sapulci, lai varētu uzdot jautājumus par to.</string>
+    <string name="sample_badge">Paraugs, izdomāts</string>
+</resources>

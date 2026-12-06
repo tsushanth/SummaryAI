@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ഈ റെക്കോർഡിംഗ് കണ്ടെത്താനായില്ല.</string>
+    <string name="api_error_recording_not_transcribed">ഈ റെക്കോർഡിംഗ് ഇപ്പോഴും ട്രാൻസ്ക്രൈബ് ചെയ്യുകയാണ്. ദയവായി അൽപസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="api_error_transcript_unavailable">ഈ റെക്കോർഡിംഗിന് ഇതുവരെ ട്രാൻസ്ക്രിപ്റ്റ് ഇല്ല.</string>
+    <string name="api_error_todo_not_found">ഈ ടാസ്ക് കണ്ടെത്താനായില്ല.</string>
+    <string name="api_error_calendar_provider_unavailable">ഈ കലണ്ടർ ദാതാവ് ഇതുവരെ ലഭ്യമല്ല.</string>
+    <string name="api_error_not_found">നിങ്ങൾ ആവശ്യപ്പെട്ടത് കണ്ടെത്താനായില്ല.</string>
+    <string name="api_error_rate_limited">വളരെയധികം അഭ്യർത്ഥനകൾ. ദയവായി അൽപസമയം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="api_error_unauthorized">തുടരാൻ ദയവായി വീണ്ടും സൈൻ ഇൻ ചെയ്യുക.</string>
+    <string name="api_error_forbidden">ഇതിലേക്ക് നിങ്ങൾക്ക് ആക്സസ് ഇല്ല.</string>
+    <string name="api_error_invalid_request">ആ അഭ്യർത്ഥന ശരിയല്ല. ദയവായി പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="api_error_server">ഞങ്ങളുടെ ഭാഗത്ത് എന്തോ പിഴവ് സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="api_error_network">സെർവറിൽ എത്താനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="calendar_demo_mode_message">കലണ്ടർ ഇന്റഗ്രേഷന് Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യണം. ഈ ഫീച്ചർ ഉപയോഗിക്കാൻ ദയവായി സൈൻ ഔട്ട് ചെയ്ത് നിങ്ങളുടെ Google അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
+    <string name="server_title_call_with">%1$s ഉമായുള്ള കോൾ</string>
+    <string name="server_title_call_to">%1$s എന്ന നമ്പറിലേക്കുള്ള കോൾ</string>
+    <string name="server_speaker_numbered">സ്പീക്കർ %1$d</string>
+</resources>

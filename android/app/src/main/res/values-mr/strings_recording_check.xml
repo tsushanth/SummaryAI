@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">हे खूपच छोटे होते</string>
+    <string name="recording_check_short_message">%1$d सेकंदांपेक्षा कमी रेकॉर्डिंग अपलोड केली जात नाहीत. यात भर घालण्यासाठी सुरू ठेवा, किंवा बदलण्यासाठी पुन्हा रेकॉर्ड करा.</string>
+    <string name="recording_check_silent_title">आम्हाला काहीही ऐकू आले नाही</string>
+    <string name="recording_check_silent_message">मायक्रोफोनवर काहीही आडवे नाही आणि तो बंद केलेला नाही याची खात्री करा. यात भर घालण्यासाठी सुरू ठेवा, किंवा बदलण्यासाठी पुन्हा रेकॉर्ड करा.</string>
+    <string name="recording_check_keep_going">सुरू ठेवा</string>
+    <string name="recording_check_record_again">पुन्हा रेकॉर्ड करा</string>
+    <string name="recording_check_upload_anyway">तरीही अपलोड करा</string>
+    <string name="delete_audio_title">हा ऑडिओ हटवायचा?</string>
+    <string name="delete_audio_message">हे रेकॉर्डिंग अपलोड केलेले नाही. हटवल्यानंतर ते परत मिळवता येणार नाही.</string>
+</resources>

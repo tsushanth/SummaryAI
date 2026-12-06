@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Bot sa pripája</string>
+    <string name="bot_status_joining_body">Zvyčajne to trvá menej ako minútu.</string>
+    <string name="bot_status_waiting_title">Pustite bota dnu</string>
+    <string name="bot_status_waiting_body">Bot čaká na vpustenie. Na schôdzi povoľte vstup aplikácii Meeting Mind (alebo názvu bota, ktorý ste zvolili). Po 10 minútach to vzdá.</string>
+    <string name="bot_status_in_call_title">Takmer pripravené</string>
+    <string name="bot_status_in_call_body">Bot je na schôdzi a ešte nenahráva. Ak sa schôdza spýta, či môže nahrávať, povoľte to.</string>
+    <string name="bot_failed_title">Bot túto schôdzu nenahral</string>
+    <string name="bot_failed_not_admitted">Nikto nepustil bota z čakárne včas. Pripojte sa znova a povoľte mu vstup, keď oň požiada.</string>
+    <string name="bot_failed_removed_waiting">Bot bol odstránený z čakárne. Požiadajte hostiteľa, aby ho pustil dnu, a potom sa pripojte znova.</string>
+    <string name="bot_failed_not_started">Schôdza ešte nezačala. Začnite schôdzu a potom sa pripojte znova.</string>
+    <string name="bot_failed_passcode">Prístupový kód schôdze bol nesprávny alebo chýbal. Vložte celý odkaz na pozvánku s prístupovým kódom a pripojte sa znova.</string>
+    <string name="bot_failed_link">Schôdza sa nenašla. Skontrolujte odkaz a pripojte sa znova.</string>
+    <string name="bot_failed_sign_in">Na túto schôdzu sa dostanú iba prihlásení alebo registrovaní ľudia. Požiadajte hostiteľa, aby povolil hostí, a potom sa pripojte znova.</string>
+    <string name="bot_failed_blocked">Schôdza botovi nepovolila pripojenie. Požiadajte hostiteľa, aby ho povolil, a potom sa pripojte znova.</string>
+    <string name="bot_failed_permission">Nahrávanie nebolo povolené. Požiadajte hostiteľa, aby nahrávanie povolil, a potom sa pripojte znova.</string>
+    <string name="bot_failed_generic">Bot sa nemohol pripojiť. Skontrolujte odkaz na schôdzu a pripojte sa znova.</string>
+    <string name="coach_starting">Spúšťa sa AI Coach…</string>
+    <string name="coach_listening_hint">Tipy sa zobrazujú približne každých 30 sekúnd, keď je bot na schôdzi a ľudia hovoria.</string>
+    <string name="coach_reconnecting">Opätovné pripájanie…</string>
+    <string name="coach_stop">Zastaviť</string>
+    <string name="coach_ended">AI Coach skončil.</string>
+    <string name="coach_ended_not_admitted">AI Coach sa zastavil, pretože bota nepustili na schôdzu.</string>
+    <string name="coach_ended_bot_failed">AI Coach sa zastavil, pretože sa bot nemohol pripojiť na schôdzu.</string>
+    <string name="coach_ended_no_speech">AI Coach skončil bez toho, aby zachytil nejakú reč.</string>
+    <string name="coach_ended_model_failed">AI Coach nemohol vytvoriť tipy kvôli problému na našej strane.</string>
+    <string name="coach_credit_returned">Kredit za reláciu vám bol vrátený.</string>
+    <string name="coach_no_credit_used">Nebol použitý žiadny kredit.</string>
+    <string name="coach_error_no_credits">AI Coach sa nespustil, pretože vám nezostali žiadne relácie.</string>
+    <string name="coach_error_meeting_over">AI Coach sa nespustil, pretože bot už nie je na schôdzi.</string>
+    <string name="coach_error_generic">AI Coach sa nepodarilo spustiť. Skontrolujte pripojenie a skúste to znova.</string>
+    <string name="coach_join_hint">Tipy sa zobrazujú v tejto aplikácii na karte Prepis schôdze. Povoľte botovi vstup, keď o to požiada.</string>
+    <string name="coach_delayed_language">V tomto jazyku prichádza prepis naživo s oneskorením niekoľkých minút, takže aj tipy budú oneskorené.</string>
+</resources>

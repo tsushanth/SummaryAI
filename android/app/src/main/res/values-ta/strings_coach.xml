@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">போட் இணைகிறது</string>
+    <string name="bot_status_joining_body">இதற்கு பொதுவாக ஒரு நிமிடத்திற்கும் குறைவான நேரமே ஆகும்.</string>
+    <string name="bot_status_waiting_title">போட்டை அனுமதியுங்கள்</string>
+    <string name="bot_status_waiting_body">போட் அனுமதிக்காகக் காத்திருக்கிறது. உங்கள் கூட்டத்தில் Meeting Mind (அல்லது நீங்கள் தேர்ந்தெடுத்த போட் பெயர்) ஐ அனுமதியுங்கள். 10 நிமிடங்களுக்குப் பிறகு அது முயற்சியைக் கைவிடும்.</string>
+    <string name="bot_status_in_call_title">கிட்டத்தட்ட தயார்</string>
+    <string name="bot_status_in_call_body">போட் கூட்டத்தில் உள்ளது, ஆனால் இன்னும் பதிவு செய்யவில்லை. பதிவு செய்யலாமா என்று உங்கள் கூட்டம் கேட்டால், அனுமதியுங்கள்.</string>
+    <string name="bot_failed_title">போட் இந்தக் கூட்டத்தைப் பதிவு செய்யவில்லை</string>
+    <string name="bot_failed_not_admitted">காத்திருப்பு அறையிலிருந்து போட்டை உரிய நேரத்தில் யாரும் அனுமதிக்கவில்லை. மீண்டும் இணைந்து, அது கேட்கும்போது அனுமதியுங்கள்.</string>
+    <string name="bot_failed_removed_waiting">காத்திருப்பு அறையிலிருந்து போட் அகற்றப்பட்டது. நடத்துநரிடம் அனுமதிக்கச் சொல்லி, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_not_started">கூட்டம் இன்னும் தொடங்கவில்லை. கூட்டத்தைத் தொடங்கி, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_passcode">கூட்டத்தின் கடவுக்குறியீடு தவறாக இருந்தது அல்லது இல்லை. கடவுக்குறியீட்டுடன் முழு அழைப்பு இணைப்பையும் ஒட்டி, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_link">கூட்டம் கிடைக்கவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_sign_in">இந்தக் கூட்டத்தில் உள்நுழைந்தவர்கள் அல்லது பதிவு செய்தவர்கள் மட்டுமே அனுமதிக்கப்படுவார்கள். விருந்தினர்களை அனுமதிக்க நடத்துநரிடம் கேட்டு, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_blocked">போட் இணைவதை கூட்டம் அனுமதிக்கவில்லை. அனுமதிக்குமாறு நடத்துநரிடம் கேட்டு, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_permission">பதிவு செய்ய அனுமதி இல்லை. பதிவை அனுமதிக்குமாறு நடத்துநரிடம் கேட்டு, மீண்டும் இணையுங்கள்.</string>
+    <string name="bot_failed_generic">போட்டால் இணைய முடியவில்லை. கூட்ட இணைப்பைச் சரிபார்த்து மீண்டும் இணையுங்கள்.</string>
+    <string name="coach_starting">AI பயிற்சியாளர் தொடங்குகிறது…</string>
+    <string name="coach_listening_hint">போட் கூட்டத்தில் இணைந்து மக்கள் பேசத் தொடங்கியதும், ஏறக்குறைய ஒவ்வொரு 30 விநாடிக்கும் குறிப்புகள் தோன்றும்.</string>
+    <string name="coach_reconnecting">மீண்டும் இணைக்கிறது…</string>
+    <string name="coach_stop">நிறுத்து</string>
+    <string name="coach_ended">AI பயிற்சியாளர் முடிவடைந்தது.</string>
+    <string name="coach_ended_not_admitted">போட் கூட்டத்தில் அனுமதிக்கப்படாததால் AI பயிற்சியாளர் நிறுத்தப்பட்டது.</string>
+    <string name="coach_ended_bot_failed">போட்டால் கூட்டத்தில் இணைய முடியாததால் AI பயிற்சியாளர் நிறுத்தப்பட்டது.</string>
+    <string name="coach_ended_no_speech">எந்தப் பேச்சும் கேட்காமலேயே AI பயிற்சியாளர் முடிவடைந்தது.</string>
+    <string name="coach_ended_model_failed">எங்கள் பக்கத்தில் ஏற்பட்ட சிக்கலால் AI பயிற்சியாளரால் குறிப்புகளை உருவாக்க முடியவில்லை.</string>
+    <string name="coach_credit_returned">உங்கள் அமர்வு கிரெடிட் திருப்பி வழங்கப்பட்டது.</string>
+    <string name="coach_no_credit_used">எந்த கிரெடிட்டும் பயன்படுத்தப்படவில்லை.</string>
+    <string name="coach_error_no_credits">உங்களிடம் அமர்வுகள் எதுவும் மீதமில்லாததால் AI பயிற்சியாளர் தொடங்கவில்லை.</string>
+    <string name="coach_error_meeting_over">போட் இனி கூட்டத்தில் இல்லாததால் AI பயிற்சியாளர் தொடங்கவில்லை.</string>
+    <string name="coach_error_generic">AI பயிற்சியாளரைத் தொடங்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="coach_join_hint">குறிப்புகள் இந்த ஆப்ஸில், கூட்டத்தின் எழுத்துப்படி தாவலில் தோன்றும். போட் இணைய அனுமதி கேட்கும்போது அனுமதியுங்கள்.</string>
+    <string name="coach_delayed_language">இந்த மொழியில் நேரலை எழுத்துப்படி சில நிமிடங்கள் தாமதமாக வரும், எனவே குறிப்புகளும் தாமதமாகும்.</string>
+</resources>

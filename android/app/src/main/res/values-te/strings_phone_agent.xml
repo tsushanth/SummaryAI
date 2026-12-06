@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">నా నంబర్</string>
+    <string name="phone_own_title">ఫోన్ ఏజెంట్‌తో మీ స్వంత నంబర్</string>
+    <string name="phone_own_intro">యునైటెడ్ స్టేట్స్ లేదా కెనడాలో నంబర్ పొందండి. మీకు కావలసినదాన్ని మీ స్వంత మాటల్లో వివరించండి, ఏజెంట్ దాని కాల్స్‌కు సమాధానం ఇస్తుంది. ప్రతి కాల్ సారాంశం మరియు ట్రాన్స్‌క్రిప్ట్ మీకు లభిస్తాయి.</string>
+    <string name="phone_trial_offer">ఉచిత ట్రయల్: %1$d రోజులు, %2$d ఏజెంట్ నిమిషాలతో. చెల్లింపు అవసరం లేదు.</string>
+    <string name="phone_number_country">నంబర్ దేశం</string>
+    <string name="phone_number_area_code">ఏరియా కోడ్ (ఐచ్ఛికం)</string>
+    <string name="phone_number_get">నా నంబర్ పొందండి</string>
+    <string name="phone_trial_confirm_title">మీ ఉచిత ట్రయల్ ప్రారంభించాలా?</string>
+    <string name="phone_trial_confirm_body">ఇప్పుడు మీ కోసం కొత్త నంబర్ సెటప్ చేయబడుతుంది. ట్రయల్ %1$d రోజులు ఉంటుంది మరియు %2$d ఏజెంట్ నిమిషాలు కలిగి ఉంటుంది. ట్రయల్ ముగిసినప్పుడు లేదా నిమిషాలు అయిపోయినప్పుడు, నంబర్ విడుదల చేయబడుతుంది మరియు తిరిగి పొందలేము.</string>
+    <string name="phone_trial_start">ట్రయల్ ప్రారంభించు</string>
+    <string name="phone_trial_status">%1$s వరకు ఉచిత ట్రయల్. మిగిలిన ఏజెంట్ నిమిషాలు: %2$d</string>
+    <string name="phone_plan_status">మిగిలిన ఏజెంట్ నిమిషాలు: %1$d. మిగిలిన కాల్ నిమిషాలు: %2$d</string>
+    <string name="phone_plan_includes">ప్రతి బిల్లింగ్ వ్యవధిలో %1$d కాల్ నిమిషాలు మరియు %2$d ఏజెంట్ నిమిషాలు ఉంటాయి.</string>
+    <string name="phone_subscribe">%1$s కు సబ్‌స్క్రైబ్ చేయండి</string>
+    <string name="phone_trial_end">ట్రయల్ ముగించు</string>
+    <string name="phone_trial_end_title">ఉచిత ట్రయల్ ముగించాలా?</string>
+    <string name="phone_trial_end_body">మీ నంబర్ మరియు ఏజెంట్ ఇప్పుడు తీసివేయబడతాయి. నంబర్‌ను తిరిగి పొందలేరు. మీ గత కాల్స్ మరియు రికార్డింగ్‌లు అలాగే ఉంటాయి.</string>
+    <string name="phone_trial_ended">మీ ఉచిత ట్రయల్ ముగిసింది. మీ గత కాల్స్ మరియు రికార్డింగ్‌లు యాప్‌లో అలాగే ఉంటాయి.</string>
+    <string name="phone_number_removing">మీ నంబర్ తీసివేయబడుతోంది.</string>
+    <string name="phone_own_number_label">మీ Meeting Mind నంబర్</string>
+    <string name="phone_number_answers_agent">ఈ నంబర్‌కు వచ్చే కాల్స్‌కు మీ ఏజెంట్ సమాధానం ఇస్తుంది.</string>
+    <string name="phone_number_rings_you">ఈ నంబర్‌కు వచ్చే కాల్స్ మీ ఫోన్‌కు రింగ్ అవుతాయి.</string>
+    <string name="phone_agent_title">ఫోన్ ఏజెంట్</string>
+    <string name="phone_agent_prompt_label">మీ ఏజెంట్ ఏమి చేయాలి?</string>
+    <string name="phone_agent_prompt_hint">ఉదాహరణకు: సందేశం తీసుకోండి, కాలర్ పేరు మరియు తిరిగి కాల్ చేయడానికి నంబర్ అడగండి.</string>
+    <string name="phone_agent_language">ఏజెంట్ మాట్లాడే భాష</string>
+    <string name="phone_agent_recording_note">కాల్ రికార్డ్ అవుతోందని కాలర్లకు నోటీసు వినిపిస్తుంది. కాల్స్ ట్రాన్స్‌క్రైబ్ చేయబడి, సారాంశం రూపొందించి, మీ రికార్డింగ్‌లలో సేవ్ చేయబడతాయి. కాల్స్ రికార్డ్ చేయడానికి మీకు అనుమతి ఉన్న చోట మాత్రమే ఏజెంట్‌ను ఉపయోగించండి.</string>
+    <string name="phone_agent_create">ఏజెంట్‌ను సృష్టించు</string>
+    <string name="phone_agent_saving">మీ ఏజెంట్‌ను సెటప్ చేస్తోంది. దీనికి ఒక నిమిషం లేదా అంతకంటే ఎక్కువ సమయం పట్టవచ్చు.</string>
+    <string name="phone_agent_delete">ఏజెంట్‌ను తొలగించు</string>
+    <string name="phone_agent_delete_title">ఈ ఏజెంట్‌ను తొలగించాలా?</string>
+    <string name="phone_agent_delete_body">మీ నంబర్‌కు వచ్చే కాల్స్ బదులుగా మీ ఫోన్‌కు రింగ్ అవుతాయి.</string>
+    <string name="phone_agent_left_out">ఏజెంట్ మాట్లాడుతుంది, ప్రశ్నలు అడుగుతుంది మరియు సందేశాలు తీసుకుంటుంది. మీ వివరణలోని ఇతర విషయాలను వదిలివేయడం జరిగింది.</string>
+    <string name="phone_agent_results_hint">మీ ఏజెంట్ సమాధానం ఇచ్చిన కాల్స్ ట్రాన్స్‌క్రిప్ట్‌తో పాటు కాల్స్ ట్యాబ్‌లో కనిపిస్తాయి.</string>
+    <string name="phone_call_answered_by_agent">మీ ఏజెంట్ సమాధానం ఇచ్చింది</string>
+    <string name="phone_result_collected">సేకరించిన వివరాలు</string>
+    <string name="phone_result_agent">ఏజెంట్</string>
+    <string name="phone_result_caller">కాలర్</string>
+    <string name="phone_error_trial_used">ఉచిత ట్రయల్ ఇప్పటికే ఉపయోగించబడింది.</string>
+    <string name="phone_error_trial_full">ప్రస్తుతం ఉచిత ట్రయల్ స్థానం ఖాళీగా లేదు. దయచేసి తర్వాత మళ్లీ చూడండి.</string>
+    <string name="phone_error_no_number_found">ఆ ప్రాంతంలో నంబర్ అందుబాటులో లేదు. మరొక ఏరియా కోడ్ ప్రయత్నించండి.</string>
+    <string name="phone_error_number_pending">మీ నంబర్ సెటప్ అవుతోంది. ఒక నిమిషం తర్వాత మళ్లీ చూడండి.</string>
+    <string name="phone_error_number_failed">నంబర్‌ను సెటప్ చేయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="phone_error_agent_failed">ఏజెంట్‌ను సెటప్ చేయడం సాధ్యం కాలేదు. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="phone_error_agent_not_allowed">ఈ వివరణను ఉపయోగించడం సాధ్యం కాదు. దాన్ని మార్చి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="phone_error_agent_language">ఏజెంట్ కోసం మరో భాషను ఎంచుకోండి.</string>
+    <string name="phone_error_agent_limit">ప్రస్తుతం ఏజెంట్‌లో ఇంకా మార్పులు చేయడం సాధ్యం కాదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="phone_error_purchase">కొనుగోలును ఇంకా నిర్ధారించలేకపోయాం. కొన్ని నిమిషాల తర్వాత ఈ స్క్రీన్‌ను మళ్లీ తెరవండి.</string>
+    <string name="phone_error_purchase_in_use">ఆ కొనుగోలు మరో ఖాతాకు చెందినది.</string>
+</resources>

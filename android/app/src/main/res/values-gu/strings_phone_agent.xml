@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">મારો નંબર</string>
+    <string name="phone_own_title">ફોન એજન્ટ સાથે તમારો પોતાનો નંબર</string>
+    <string name="phone_own_intro">યુનાઇટેડ સ્ટેટ્સ અથવા કેનેડાનો નંબર મેળવો. તમે શું ઇચ્છો છો તે તમારા પોતાના શબ્દોમાં જણાવો, અને એજન્ટ તેના કૉલનો જવાબ આપશે. તમને દરેક કૉલનો સારાંશ અને ટ્રાન્સક્રિપ્ટ મળે છે.</string>
+    <string name="phone_trial_offer">મફત ટ્રાયલ: %1$d દિવસ અને %2$d એજન્ટ મિનિટ. ચુકવણીની જરૂર નથી.</string>
+    <string name="phone_number_country">નંબરનો દેશ</string>
+    <string name="phone_number_area_code">એરિયા કોડ (વૈકલ્પિક)</string>
+    <string name="phone_number_get">મારો નંબર મેળવો</string>
+    <string name="phone_trial_confirm_title">તમારી મફત ટ્રાયલ શરૂ કરવી છે?</string>
+    <string name="phone_trial_confirm_body">હવે તમારા માટે નવો નંબર સેટ કરવામાં આવશે. ટ્રાયલ %1$d દિવસ ચાલે છે અને તેમાં %2$d એજન્ટ મિનિટ શામેલ છે. ટ્રાયલ પૂરી થાય અથવા મિનિટો વપરાઈ જાય ત્યારે નંબર છોડી દેવામાં આવે છે અને પાછો મેળવી શકાતો નથી.</string>
+    <string name="phone_trial_start">ટ્રાયલ શરૂ કરો</string>
+    <string name="phone_trial_status">%1$s સુધી મફત ટ્રાયલ. બાકી એજન્ટ મિનિટ: %2$d</string>
+    <string name="phone_plan_status">બાકી એજન્ટ મિનિટ: %1$d. બાકી કૉલ મિનિટ: %2$d</string>
+    <string name="phone_plan_includes">દરેક બિલિંગ અવધિમાં %1$d કૉલ મિનિટ અને %2$d એજન્ટ મિનિટ શામેલ છે.</string>
+    <string name="phone_subscribe">%1$s માં સબ્સ્ક્રાઇબ કરો</string>
+    <string name="phone_trial_end">ટ્રાયલ સમાપ્ત કરો</string>
+    <string name="phone_trial_end_title">મફત ટ્રાયલ સમાપ્ત કરવી છે?</string>
+    <string name="phone_trial_end_body">તમારો નંબર અને એજન્ટ હવે દૂર કરવામાં આવશે. નંબર પાછો મેળવી શકાતો નથી. તમારા પહેલાંના કૉલ અને રેકોર્ડિંગ રહેશે.</string>
+    <string name="phone_trial_ended">તમારી મફત ટ્રાયલ સમાપ્ત થઈ ગઈ છે. તમારા પહેલાંના કૉલ અને રેકોર્ડિંગ એપમાં રહેશે.</string>
+    <string name="phone_number_removing">તમારો નંબર દૂર કરવામાં આવી રહ્યો છે.</string>
+    <string name="phone_own_number_label">તમારો Meeting Mind નંબર</string>
+    <string name="phone_number_answers_agent">આ નંબર પરના કૉલનો જવાબ તમારો એજન્ટ આપે છે.</string>
+    <string name="phone_number_rings_you">આ નંબર પરના કૉલ તમારા ફોન પર રિંગ વાગે છે.</string>
+    <string name="phone_agent_title">ફોન એજન્ટ</string>
+    <string name="phone_agent_prompt_label">તમારા એજન્ટે શું કરવું જોઈએ?</string>
+    <string name="phone_agent_prompt_hint">ઉદાહરણ તરીકે: સંદેશ લો, અને કૉલ કરનારનું નામ તથા પાછો કૉલ કરવા માટેનો નંબર પૂછો.</string>
+    <string name="phone_agent_language">એજન્ટ જે ભાષામાં બોલે છે</string>
+    <string name="phone_agent_recording_note">કૉલ કરનારાઓને કૉલ રેકોર્ડ થઈ રહ્યો છે એવી સૂચના સંભળાય છે. કૉલનું ટ્રાન્સક્રિપ્શન અને સારાંશ બને છે અને તે તમારા રેકોર્ડિંગમાં સાચવવામાં આવે છે. એજન્ટનો ઉપયોગ ફક્ત જ્યાં કૉલ રેકોર્ડ કરવાની મંજૂરી હોય ત્યાં જ કરો.</string>
+    <string name="phone_agent_create">એજન્ટ બનાવો</string>
+    <string name="phone_agent_saving">તમારો એજન્ટ સેટ કરવામાં આવી રહ્યો છે. તેમાં એક મિનિટ કે તેથી વધુ સમય લાગી શકે છે.</string>
+    <string name="phone_agent_delete">એજન્ટ ડિલીટ કરો</string>
+    <string name="phone_agent_delete_title">આ એજન્ટ ડિલીટ કરવો છે?</string>
+    <string name="phone_agent_delete_body">તમારા નંબર પરના કૉલ તેના બદલે તમારા ફોન પર રિંગ કરશે.</string>
+    <string name="phone_agent_left_out">એજન્ટ વાત કરે છે, પ્રશ્નો પૂછે છે અને સંદેશ લે છે. તમારા વર્ણનની અન્ય બાબતો બાકાત રાખવામાં આવી છે.</string>
+    <string name="phone_agent_results_hint">તમારા એજન્ટે જવાબ આપેલા કૉલ ટ્રાન્સક્રિપ્ટ સાથે કૉલ ટેબમાં દેખાય છે.</string>
+    <string name="phone_call_answered_by_agent">તમારા એજન્ટે જવાબ આપ્યો</string>
+    <string name="phone_result_collected">એકત્ર કરેલી વિગતો</string>
+    <string name="phone_result_agent">એજન્ટ</string>
+    <string name="phone_result_caller">કૉલ કરનાર</string>
+    <string name="phone_error_trial_used">મફત ટ્રાયલ પહેલેથી વપરાઈ ગઈ છે.</string>
+    <string name="phone_error_trial_full">હાલમાં મફત ટ્રાયલ માટે કોઈ જગ્યા ખાલી નથી. કૃપા કરીને થોડા સમય પછી ફરી તપાસો.</string>
+    <string name="phone_error_no_number_found">તે વિસ્તારમાં કોઈ નંબર ઉપલબ્ધ નથી. બીજો એરિયા કોડ અજમાવો.</string>
+    <string name="phone_error_number_pending">તમારો નંબર સેટ કરવામાં આવી રહ્યો છે. એક મિનિટ પછી ફરી તપાસો.</string>
+    <string name="phone_error_number_failed">નંબર સેટ કરી શકાયો નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="phone_error_agent_failed">એજન્ટ સેટ કરી શકાયો નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="phone_error_agent_not_allowed">આ વર્ણનનો ઉપયોગ કરી શકાતો નથી. તેને બદલો અને ફરી પ્રયાસ કરો.</string>
+    <string name="phone_error_agent_language">એજન્ટ માટે બીજી ભાષા પસંદ કરો.</string>
+    <string name="phone_error_agent_limit">હાલમાં એજન્ટમાં વધુ ફેરફાર શક્ય નથી. પછી ફરી પ્રયાસ કરો.</string>
+    <string name="phone_error_purchase">ખરીદીની પુષ્ટિ હજી થઈ શકી નથી. થોડી મિનિટો પછી આ સ્ક્રીન ફરી ખોલો.</string>
+    <string name="phone_error_purchase_in_use">તે ખરીદી બીજા એકાઉન્ટની છે.</string>
+</resources>

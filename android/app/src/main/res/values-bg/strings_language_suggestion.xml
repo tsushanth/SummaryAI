@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Среща на %1$s? Докоснете, за да го използвате.</string>
+    <string name="meeting_language_suggest_note">Изборът на език фиксира крайния препис на този език, а субтитрите на живо може да закъснеят с няколко минути. Оставете автоматичното разпознаване за срещи на смесени езици.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Odosielať zhrnutia inam</string>
+    <string name="integrations_desc">Po spracovaní každej schôdze môže MeetingMind odoslať zhrnutie a úlohy do služby Webhook, Slack alebo Notion. Tajné kľúče sa ukladajú šifrovane a už sa nikdy nezobrazia.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL webhooku (https)</string>
+    <string name="integration_webhook_secret">Podpisový tajný kľúč (voliteľné)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">URL prichádzajúceho webhooku Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Token integrácie Notion</string>
+    <string name="integration_notion_database">ID databázy Notion</string>
+    <string name="integration_connected">Pripojené</string>
+    <string name="integration_last_delivery">Posledné doručenie: %1$s</string>
+    <string name="integration_leave_to_keep">Zadajte novú hodnotu na nahradenie</string>
+    <string name="integration_save">Uložiť</string>
+    <string name="integration_test">Odoslať test</string>
+    <string name="integration_remove">Odstrániť</string>
+    <string name="integrations_saved">Uložené.</string>
+    <string name="integrations_removed">Odstránené.</string>
+    <string name="integrations_test_delivered">Test bol doručený.</string>
+    <string name="integrations_test_failed">Test zlyhal.</string>
+    <string name="integrations_load_failed">Integrácie sa nepodarilo načítať.</string>
+    <string name="integrations_save_failed">Nepodarilo sa uložiť.</string>
+    <string name="integrations_remove_failed">Nepodarilo sa odstrániť.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Nahrať schôdzu</string>
+    <string name="widget_record_label">Nahrať</string>
+    <string name="widget_description">Spustite nahrávanie z domovskej obrazovky</string>
+    <string name="analytics_title">Čas hovorenia</string>
+    <string name="analytics_questions">Otázky: %1$d</string>
+    <string name="analytics_words">Slová: %1$d</string>
+    <string name="analytics_longest_monologue">Najdlhší monológ: %1$s (%2$s)</string>
+</resources>

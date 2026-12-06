@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Prihlásenie nebolo prijaté (%1$s). Skúste to prosím znova.</string>
+    <string name="calendar_return_connected">%1$s je pripojený.</string>
+    <string name="calendar_return_cancelled">Kalendár nie je pripojený: prístup nebol udelený.</string>
+    <string name="calendar_return_expired">Kalendár nie je pripojený: prihlásenie trvalo príliš dlho alebo sa už použilo. Pripojte ho prosím znova.</string>
+    <string name="calendar_return_admin_approval">Váš pracovný alebo školský účet vyžaduje, aby Meeting Mind schválil správca. Obráťte sa na IT oddelenie alebo pripojte osobný účet.</string>
+    <string name="calendar_return_failed">Kalendár nie je pripojený. Skúste to prosím znova o niekoľko minút.</string>
+    <string name="calendar_no_browser">Nenašiel sa webový prehliadač na otvorenie prihlasovacej stránky.</string>
+</resources>

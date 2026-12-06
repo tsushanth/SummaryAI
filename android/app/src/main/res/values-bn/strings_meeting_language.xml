@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ট্রান্সক্রিপশনের ভাষা</string>
+    <string name="meeting_language_auto">স্বয়ংক্রিয় শনাক্তকরণ</string>
+    <string name="meeting_language_hint">স্বয়ংক্রিয় শনাক্তকরণ বেশির ভাগ মিটিংয়ে কাজ করে। ট্রান্সক্রিপ্ট ভুল এলে একটি ভাষা বেছে নিন। আপনার পছন্দ মনে রাখা হবে।</string>
+    <string name="meeting_language_dialog_title">ট্রান্সক্রিপশনের ভাষা</string>
+    <string name="meeting_language_change">ভাষা পরিবর্তন করুন</string>
+    <string name="meeting_language_active">ভাষা: %1$s</string>
+    <string name="meeting_language_changed">ট্রান্সক্রিপশনের ভাষা %1$s-এ সেট করা হয়েছে</string>
+    <string name="meeting_language_change_note">এখন থেকে বলা কথায় প্রযোজ্য হবে।</string>
+    <string name="meeting_language_switch_unavailable">লাইভ থাকা অবস্থায় এই মিটিংয়ে ভাষা পরিবর্তন করা যায় না</string>
+    <string name="meeting_language_switch_failed">ভাষা পরিবর্তন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="meeting_language_hint_auto_english_live">স্বয়ংক্রিয় শনাক্তকরণ চূড়ান্ত ট্রান্সক্রিপ্টের ভাষা খুঁজে নেয়। আপনি ভাষা না বাছলে লাইভ ক্যাপশন ইংরেজিতেই থাকবে।</string>
+    <string name="meeting_language_hint_delayed">এই ভাষায় লাইভ ক্যাপশন আসতে %1$s মিনিট দেরি হতে পারে। চূড়ান্ত ট্রান্সক্রিপ্টও এই ভাষা ব্যবহার করবে, তাই একাধিক ভাষার মিটিংয়ের জন্য স্বয়ংক্রিয় শনাক্তকরণ রাখুন।</string>
+    <string name="meeting_language_reason_fixed">বট যোগ দেওয়ার সময় লাইভ ভাষা সেট হয়েছে এবং এই মিটিংয়ের সময় তা পরিবর্তন করা যাবে না।</string>
+    <string name="meeting_language_reason_not_live">বট মিটিংয়ে থাকা অবস্থায় শুধু ভাষা পরিবর্তন করা যায়।</string>
+    <string name="meeting_language_switch_not_live">বট এখন মিটিংয়ে নেই, তাই ভাষা পরিবর্তন করা যাবে না।</string>
+    <string name="meeting_language_saved_not_live">চূড়ান্ত ট্রান্সক্রিপ্টের জন্য %1$s সংরক্ষিত হয়েছে, কিন্তু লাইভ ট্রান্সক্রিপ্ট এখন পরিবর্তন করা যায়নি।</string>
+</resources>

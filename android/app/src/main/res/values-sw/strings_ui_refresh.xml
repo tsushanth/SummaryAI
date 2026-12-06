@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Vipengee vya vitendo</string>
+    <string name="ui_notes">Maelezo</string>
+    <string name="ui_loading">Inapakia</string>
+    <string name="ui_transcript_jump_to">Ruka hadi %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s saa %2$s: %3$s</string>
+    <string name="ui_speakers_label">Wazungumzaji</string>
+    <string name="ui_no_recordings_title">Bado hakuna rekodi</string>
+    <string name="ui_no_results_title">Hakuna rekodi zinazolingana</string>
+    <string name="ui_clear_search">Futa utafutaji</string>
+    <string name="ui_detailed_summary">Muhtasari wa kina</string>
+</resources>

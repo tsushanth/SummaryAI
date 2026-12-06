@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">बॉट सहभागी होत आहे</string>
+    <string name="bot_status_joining_body">यासाठी साधारणपणे एका मिनिटापेक्षा कमी वेळ लागतो.</string>
+    <string name="bot_status_waiting_title">बॉटला आत घ्या</string>
+    <string name="bot_status_waiting_body">बॉट आत घेतले जाण्याची वाट पाहत आहे. तुमच्या मीटिंगमध्ये Meeting Mind (किंवा तुम्ही निवडलेले बॉटचे नाव) याला प्रवेश द्या. 10 मिनिटांनंतर तो प्रयत्न थांबवतो.</string>
+    <string name="bot_status_in_call_title">जवळजवळ तयार</string>
+    <string name="bot_status_in_call_body">बॉट मीटिंगमध्ये आहे आणि अजून रेकॉर्डिंग करत नाही. तुमच्या मीटिंगने रेकॉर्ड करण्याची परवानगी विचारल्यास, ती द्या.</string>
+    <string name="bot_failed_title">बॉटने ही मीटिंग रेकॉर्ड केली नाही</string>
+    <string name="bot_failed_not_admitted">प्रतीक्षा कक्षातून कोणीही वेळेत बॉटला आत घेतले नाही. पुन्हा सहभागी व्हा आणि विचारल्यावर त्याला प्रवेश द्या.</string>
+    <string name="bot_failed_removed_waiting">बॉटला प्रतीक्षा कक्षातून काढून टाकण्यात आले. होस्टला त्याला आत घेण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_not_started">मीटिंग सुरू झाली नव्हती. मीटिंग सुरू करा, मग पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_passcode">मीटिंगचा पासकोड चुकीचा होता किंवा दिला नव्हता. पासकोडसह संपूर्ण आमंत्रण लिंक पेस्ट करा आणि पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_link">मीटिंग सापडली नाही. लिंक तपासा आणि पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_sign_in">या मीटिंगमध्ये फक्त साइन इन केलेल्या किंवा नोंदणीकृत लोकांना प्रवेश मिळतो. होस्टला पाहुण्यांना परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_blocked">मीटिंगने बॉटला सहभागी होऊ दिले नाही. होस्टला परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_permission">रेकॉर्डिंगला परवानगी नव्हती. होस्टला रेकॉर्डिंगला परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
+    <string name="bot_failed_generic">बॉट सहभागी होऊ शकला नाही. मीटिंग लिंक तपासा आणि पुन्हा सहभागी व्हा.</string>
+    <string name="coach_starting">AI कोच सुरू होत आहे…</string>
+    <string name="coach_listening_hint">बॉट मीटिंगमध्ये आल्यावर आणि लोक बोलत असताना सुमारे दर 30 सेकंदांनी टिप्स दिसतात.</string>
+    <string name="coach_reconnecting">पुन्हा कनेक्ट होत आहे…</string>
+    <string name="coach_stop">थांबवा</string>
+    <string name="coach_ended">AI कोच संपला आहे.</string>
+    <string name="coach_ended_not_admitted">बॉटला मीटिंगमध्ये घेतले नसल्यामुळे AI कोच थांबला.</string>
+    <string name="coach_ended_bot_failed">बॉट मीटिंगमध्ये सहभागी होऊ न शकल्यामुळे AI कोच थांबला.</string>
+    <string name="coach_ended_no_speech">कोणतेही भाषण न ऐकताच AI कोच संपला.</string>
+    <string name="coach_ended_model_failed">आमच्या बाजूच्या समस्येमुळे AI कोच टिप्स तयार करू शकला नाही.</string>
+    <string name="coach_credit_returned">तुमचे सत्र क्रेडिट परत करण्यात आले.</string>
+    <string name="coach_no_credit_used">कोणतेही क्रेडिट वापरले गेले नाही.</string>
+    <string name="coach_error_no_credits">तुमची सत्रे शिल्लक नसल्यामुळे AI कोच सुरू झाला नाही.</string>
+    <string name="coach_error_meeting_over">बॉट आता मीटिंगमध्ये नसल्यामुळे AI कोच सुरू झाला नाही.</string>
+    <string name="coach_error_generic">AI कोच सुरू होऊ शकला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="coach_join_hint">टिप्स या अॅपमध्ये, मीटिंगच्या ट्रान्सक्रिप्ट टॅबवर दिसतात. बॉटने सहभागी होण्यास विचारल्यावर त्याला प्रवेश द्या.</string>
+    <string name="coach_delayed_language">या भाषेत लाइव्ह ट्रान्सक्रिप्ट काही मिनिटे उशिरा येते, त्यामुळे टिप्सही उशिरा येतील.</string>
+</resources>

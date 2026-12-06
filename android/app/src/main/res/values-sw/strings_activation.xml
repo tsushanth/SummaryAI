@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Rekodi sekunde 30 za chochote, hata ukiwa unaongea tu, kisha tazama muhtasari wako ukitokea.</string>
+    <string name="first_run_mic_note">Tunatumia maikrofoni tu unapokuwa unarekodi.</string>
+    <string name="first_run_record">Gusa ili kurekodi</string>
+    <string name="first_run_see_sample">Au tazama mkutano wa mfano kwanza</string>
+    <string name="sample_cta_title">Sasa jaribu wako</string>
+    <string name="sample_cta_button">Rekodi yako mwenyewe</string>
+    <string name="sample_chat_locked">Rekodi mkutano wako mwenyewe ili uulize maswali kuuhusu.</string>
+    <string name="sample_badge">Mfano, wa kubuni</string>
+</resources>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Tilføj eller spørg med stemmen</string>
+    <string name="voice_entry_debrief">Hør opsummering</string>
+    <string name="voice_sheet_title">Håndfri</string>
+    <string name="voice_listening">Lytter…</string>
+    <string name="voice_working">Et øjeblik…</string>
+    <string name="voice_speaking">Taler…</string>
+    <string name="voice_heard_label">Jeg hørte</string>
+    <string name="voice_save">Gem</string>
+    <string name="voice_edit">Rediger</string>
+    <string name="voice_cancel">Annuller</string>
+    <string name="voice_undo">Fortryd</string>
+    <string name="voice_close">Færdig</string>
+    <string name="voice_add_to_calendar">Føj til kalender</string>
+    <string name="voice_email_this">Send som e-mail</string>
+    <string name="voice_outward_note">Åbner din kalender- eller mailapp. Der sendes intet, før du trykker dér.</string>
+    <string name="voice_consent_title">Vil du bruge din stemme?</string>
+    <string name="voice_consent_body">Tale omdannes til tekst af din telefons talegenkendelse. På mange telefoner sker det på enheden; på andre kan Googles tjeneste behandle lyden. MeetingMind gemmer ikke lyden. Intet gemmes på din liste, før du siger ja eller trykker på Gem.</string>
+    <string name="voice_consent_accept">Fortsæt</string>
+    <string name="voice_consent_decline">Ikke nu</string>
+    <string name="voice_try_hint">Prøv: \"tilføj et handlingspunkt om at sende præsentationen inden fredag\", \"hvad er mine åbne handlinger\" eller \"markér budgetpunktet som færdigt\".</string>
+    <string name="voice_no_calendar_app">Ingen kalenderapp fundet.</string>
+    <string name="voice_no_mail_app">Ingen mailapp fundet.</string>
+</resources>

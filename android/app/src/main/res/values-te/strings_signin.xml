@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">సైన్ ఇన్ ఆమోదించబడలేదు (%1$s). దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="calendar_return_connected">%1$s కనెక్ట్ అయింది.</string>
+    <string name="calendar_return_cancelled">క్యాలెండర్ కనెక్ట్ కాలేదు: యాక్సెస్ ఇవ్వలేదు.</string>
+    <string name="calendar_return_expired">క్యాలెండర్ కనెక్ట్ కాలేదు: సైన్ ఇన్ చాలా సమయం తీసుకుంది లేదా ఇప్పటికే ఉపయోగించబడింది. దయచేసి మళ్లీ కనెక్ట్ చేయండి.</string>
+    <string name="calendar_return_admin_approval">మీ వర్క్ లేదా స్కూల్ ఖాతాలో Meeting Mind‌ను అడ్మినిస్ట్రేటర్ ఆమోదించాలి. మీ IT బృందాన్ని అడగండి, లేదా వ్యక్తిగత ఖాతాను కనెక్ట్ చేయండి.</string>
+    <string name="calendar_return_failed">క్యాలెండర్ కనెక్ట్ కాలేదు. దయచేసి కొన్ని నిమిషాల తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="calendar_no_browser">సైన్ ఇన్ పేజీని తెరవడానికి వెబ్ బ్రౌజర్ ఏదీ కనుగొనబడలేదు.</string>
+</resources>

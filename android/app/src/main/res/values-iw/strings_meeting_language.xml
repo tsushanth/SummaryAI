@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">שפת התמלול</string>
+    <string name="meeting_language_auto">זיהוי אוטומטי</string>
+    <string name="meeting_language_hint">זיהוי אוטומטי מתאים לרוב הפגישות. אם התמלול שגוי, אפשר לבחור שפה. הבחירה שלך נשמרת.</string>
+    <string name="meeting_language_dialog_title">שפת התמלול</string>
+    <string name="meeting_language_change">שינוי שפה</string>
+    <string name="meeting_language_active">שפה: %1$s</string>
+    <string name="meeting_language_changed">שפת התמלול הוגדרה ל%1$s</string>
+    <string name="meeting_language_change_note">חל על דיבור מעכשיו והלאה.</string>
+    <string name="meeting_language_switch_unavailable">לא ניתן להחליף שפה בפגישה זו בזמן שהיא פעילה</string>
+    <string name="meeting_language_switch_failed">לא ניתן לשנות את השפה. יש לנסות שוב.</string>
+    <string name="meeting_language_hint_auto_english_live">זיהוי אוטומטי מוצא את השפה לתמלול הסופי. כתוביות חיות יישארו באנגלית, אלא אם תבחרו שפה.</string>
+    <string name="meeting_language_hint_delayed">כתוביות חיות בשפה זו עשויות להגיע באיחור של %1$s דקות. התמלול הסופי משתמש גם הוא בשפה זו, לכן בפגישות עם כמה שפות מומלץ להשאיר זיהוי אוטומטי.</string>
+    <string name="meeting_language_reason_fixed">השפה בשידור חי נקבעה כשהבוט הצטרף ולא ניתן לשנות אותה במהלך הפגישה הזו.</string>
+    <string name="meeting_language_reason_not_live">ניתן לשנות את השפה רק כשהבוט נמצא בפגישה.</string>
+    <string name="meeting_language_switch_not_live">הבוט אינו נמצא כרגע בפגישה, ולכן לא ניתן לשנות את השפה.</string>
+    <string name="meeting_language_saved_not_live">%1$s נשמרה לתמלול הסופי, אך לא ניתן היה להחליף כעת את שפת התמלול החי.</string>
+</resources>

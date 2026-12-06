@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Dodaj ili pitaj glasom</string>
+    <string name="voice_entry_debrief">Poslušaj sažetak</string>
+    <string name="voice_sheet_title">Bez dodirivanja</string>
+    <string name="voice_listening">Slušam…</string>
+    <string name="voice_working">Trenutak…</string>
+    <string name="voice_speaking">Govorim…</string>
+    <string name="voice_heard_label">Čuo sam</string>
+    <string name="voice_save">Spremi</string>
+    <string name="voice_edit">Uredi</string>
+    <string name="voice_cancel">Odustani</string>
+    <string name="voice_undo">Poništi</string>
+    <string name="voice_close">Gotovo</string>
+    <string name="voice_add_to_calendar">Dodaj u kalendar</string>
+    <string name="voice_email_this">Pošalji e-poštom</string>
+    <string name="voice_outward_note">Otvara vaš kalendar ili aplikaciju za e-poštu. Ništa se ne šalje dok tamo ne dodirnete.</string>
+    <string name="voice_consent_title">Koristiti glas?</string>
+    <string name="voice_consent_body">Govor u tekst pretvara prepoznavanje govora na vašem telefonu. Na mnogim telefonima to se događa na uređaju, a na drugima zvuk može obrađivati Googleova usluga. MeetingMind ne pohranjuje zvuk. Ništa se ne sprema na vaš popis dok ne kažete da ili ne dodirnete Spremi.</string>
+    <string name="voice_consent_accept">Nastavi</string>
+    <string name="voice_consent_decline">Ne sada</string>
+    <string name="voice_try_hint">Pokušajte: \"dodaj zadatak slanje prezentacije do petka\", \"koji su mi otvoreni zadaci\" ili \"označi stavku proračuna kao gotovu\".</string>
+    <string name="voice_no_calendar_app">Aplikacija za kalendar nije pronađena.</string>
+    <string name="voice_no_mail_app">Aplikacija za e-poštu nije pronađena.</string>
+</resources>

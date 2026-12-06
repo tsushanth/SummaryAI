@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Reunió en %1$s? Toqueu per utilitzar-lo.</string>
+    <string name="meeting_language_suggest_note">Si trieu un idioma, la transcripció final es fixa en aquest idioma i els subtítols en directe poden arribar amb diversos minuts de retard. Mantingueu la detecció automàtica per a reunions en diversos idiomes.</string>
+</resources>

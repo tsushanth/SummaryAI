@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Mans numurs</string>
+    <string name="phone_own_title">Jūsu numurs ar tālruņa aģentu</string>
+    <string name="phone_own_intro">Iegūstiet numuru ASV vai Kanādā. Aprakstiet, ko vēlaties, savos vārdos, un aģents atbildēs uz zvaniem. Par katru zvanu saņemsiet kopsavilkumu un transkriptu.</string>
+    <string name="phone_trial_offer">Bezmaksas izmēģinājums: %1$d dienas ar %2$d aģenta minūtēm. Maksājums nav jāveic.</string>
+    <string name="phone_number_country">Numura valsts</string>
+    <string name="phone_number_area_code">Apgabala kods (neobligāti)</string>
+    <string name="phone_number_get">Iegūt manu numuru</string>
+    <string name="phone_trial_confirm_title">Sākt bezmaksas izmēģinājumu?</string>
+    <string name="phone_trial_confirm_body">Jums tagad tiks izveidots jauns numurs. Izmēģinājums ilgst %1$d dienas un ietver %2$d aģenta minūtes. Kad izmēģinājums beidzas vai minūtes ir izmantotas, numurs tiek atbrīvots un to nevar atgūt.</string>
+    <string name="phone_trial_start">Sākt izmēģinājumu</string>
+    <string name="phone_trial_status">Bezmaksas izmēģinājums līdz %1$s. Atlikušās aģenta minūtes: %2$d</string>
+    <string name="phone_plan_status">Atlikušās aģenta minūtes: %1$d. Atlikušās zvanu minūtes: %2$d</string>
+    <string name="phone_plan_includes">Katrā norēķinu periodā ietver %1$d zvanu minūtes un %2$d aģenta minūtes.</string>
+    <string name="phone_subscribe">Abonēt par %1$s</string>
+    <string name="phone_trial_end">Beigt izmēģinājumu</string>
+    <string name="phone_trial_end_title">Beigt bezmaksas izmēģinājumu?</string>
+    <string name="phone_trial_end_body">Jūsu numurs un aģents tiks noņemti tūlīt. Numuru nevar atgūt. Iepriekšējie zvani un ieraksti paliek.</string>
+    <string name="phone_trial_ended">Jūsu bezmaksas izmēģinājums ir beidzies. Iepriekšējie zvani un ieraksti paliek lietotnē.</string>
+    <string name="phone_number_removing">Jūsu numurs tiek noņemts.</string>
+    <string name="phone_own_number_label">Jūsu Meeting Mind numurs</string>
+    <string name="phone_number_answers_agent">Jūsu aģents atbild uz zvaniem šajā numurā.</string>
+    <string name="phone_number_rings_you">Zvani uz šo numuru zvana jūsu tālrunim.</string>
+    <string name="phone_agent_title">Tālruņa aģents</string>
+    <string name="phone_agent_prompt_label">Kas jūsu aģentam jādara?</string>
+    <string name="phone_agent_prompt_hint">Piemēram: pieņemt ziņojumu un pajautāt zvanītāja vārdu un numuru, uz kuru atzvanīt.</string>
+    <string name="phone_agent_language">Valoda, kurā aģents runā</string>
+    <string name="phone_agent_recording_note">Zvanītāji dzird paziņojumu, ka zvans tiek ierakstīts. Zvani tiek transkribēti, apkopoti un saglabāti jūsu ierakstos. Izmantojiet aģentu tikai tur, kur drīkstat ierakstīt zvanus.</string>
+    <string name="phone_agent_create">Izveidot aģentu</string>
+    <string name="phone_agent_saving">Notiek aģenta iestatīšana. Tas var aizņemt minūti vai ilgāk.</string>
+    <string name="phone_agent_delete">Dzēst aģentu</string>
+    <string name="phone_agent_delete_title">Dzēst šo aģentu?</string>
+    <string name="phone_agent_delete_body">Zvani uz jūsu numuru tā vietā zvanīs jūsu tālrunim.</string>
+    <string name="phone_agent_left_out">Aģents runā, uzdod jautājumus un pieņem ziņojumus. Citas jūsu aprakstā minētās lietas tika izlaistas.</string>
+    <string name="phone_agent_results_hint">Zvani, uz kuriem atbildējis jūsu aģents, ar transkriptu parādās cilnē Zvani.</string>
+    <string name="phone_call_answered_by_agent">Atbildēja jūsu aģents</string>
+    <string name="phone_result_collected">Savāktie dati</string>
+    <string name="phone_result_agent">Aģents</string>
+    <string name="phone_result_caller">Zvanītājs</string>
+    <string name="phone_error_trial_used">Bezmaksas izmēģinājums jau ir izmantots.</string>
+    <string name="phone_error_trial_full">Pašlaik nav brīvu vietu bezmaksas izmēģinājumam. Lūdzu, pārbaudiet vēlāk.</string>
+    <string name="phone_error_no_number_found">Šajā apgabalā nav pieejamu numuru. Izmēģiniet citu apgabala kodu.</string>
+    <string name="phone_error_number_pending">Jūsu numurs tiek iestatīts. Pārbaudiet vēlreiz pēc minūtes.</string>
+    <string name="phone_error_number_failed">Numuru neizdevās iestatīt. Mēģiniet vēlreiz.</string>
+    <string name="phone_error_agent_failed">Aģentu neizdevās iestatīt. Mēģiniet vēlreiz.</string>
+    <string name="phone_error_agent_not_allowed">Šo aprakstu nevar izmantot. Mainiet to un mēģiniet vēlreiz.</string>
+    <string name="phone_error_agent_language">Izvēlieties aģentam citu valodu.</string>
+    <string name="phone_error_agent_limit">Pašlaik aģenta izmaiņas vairs nav iespējamas. Mēģiniet vēlāk.</string>
+    <string name="phone_error_purchase">Pirkumu vēl neizdevās apstiprināt. Atveriet šo ekrānu vēlreiz pēc dažām minūtēm.</string>
+    <string name="phone_error_purchase_in_use">Šis pirkums pieder citam kontam.</string>
+</resources>

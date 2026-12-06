@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">פגישה ב%1$s? יש להקיש כדי להשתמש בשפה.</string>
+    <string name="meeting_language_suggest_note">בחירת שפה מקבעת את התמלול הסופי לשפה זו, וכתוביות חיות עשויות להגיע באיחור של כמה דקות. בפגישות עם כמה שפות מומלץ להשאיר זיהוי אוטומטי.</string>
+</resources>

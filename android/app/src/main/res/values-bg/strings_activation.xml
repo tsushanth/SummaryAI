@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Запишете 30 секунди от каквото и да е, дори само как говорите, и вижте как се появява резюмето ви.</string>
+    <string name="first_run_mic_note">Използваме микрофона само докато записвате.</string>
+    <string name="first_run_record">Докоснете, за да запишете</string>
+    <string name="first_run_see_sample">Или първо вижте примерна среща</string>
+    <string name="sample_cta_title">Сега опитайте със своя</string>
+    <string name="sample_cta_button">Запишете своя</string>
+    <string name="sample_chat_locked">Запишете своя среща, за да задавате въпроси за нея.</string>
+    <string name="sample_badge">Пример, измислен</string>
+</resources>

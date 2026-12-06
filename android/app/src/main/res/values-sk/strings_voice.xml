@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Pridajte alebo sa opýtajte hlasom</string>
+    <string name="voice_entry_debrief">Vypočuť si zhrnutie</string>
+    <string name="voice_sheet_title">Bez dotyku</string>
+    <string name="voice_listening">Počúvam…</string>
+    <string name="voice_working">Chvíľu strpenia…</string>
+    <string name="voice_speaking">Hovorím…</string>
+    <string name="voice_heard_label">Počul som</string>
+    <string name="voice_save">Uložiť</string>
+    <string name="voice_edit">Upraviť</string>
+    <string name="voice_cancel">Zrušiť</string>
+    <string name="voice_undo">Vrátiť späť</string>
+    <string name="voice_close">Hotovo</string>
+    <string name="voice_add_to_calendar">Pridať do kalendára</string>
+    <string name="voice_email_this">Poslať e-mailom</string>
+    <string name="voice_outward_note">Otvorí sa váš kalendár alebo aplikácia pošty. Nič sa neodošle, kým tam neklepnete.</string>
+    <string name="voice_consent_title">Použiť hlas?</string>
+    <string name="voice_consent_body">Reč sa premieňa na text rozpoznávaním reči vo vašom telefóne. Na mnohých telefónoch to prebieha priamo v zariadení, na iných môže zvuk spracovať služba od Google. MeetingMind zvuk neuchováva. Nič sa neuloží do zoznamu, kým nepoviete áno alebo neklepnete na Uložiť.</string>
+    <string name="voice_consent_accept">Pokračovať</string>
+    <string name="voice_consent_decline">Teraz nie</string>
+    <string name="voice_try_hint">Skúste: \"pridaj úlohu poslať prezentáciu do piatka\", \"aké sú moje otvorené úlohy\" alebo \"označ rozpočtovú úlohu ako hotovú\".</string>
+    <string name="voice_no_calendar_app">Nenašla sa aplikácia kalendára.</string>
+    <string name="voice_no_mail_app">Nenašla sa aplikácia pošty.</string>
+</resources>

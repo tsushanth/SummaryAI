@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ویرایش</string>
+    <string name="save">ذخیره</string>
+    <string name="copy">کپی</string>
+    <string name="todo_assignee">مسئول (اختیاری)</string>
+    <string name="todo_due_date">سررسید (اختیاری)</string>
+    <string name="todo_due_date_pick">انتخاب تاریخ</string>
+    <string name="todo_due_date_clear">پاک کردن تاریخ</string>
+    <string name="todo_due_chip">سررسید %1$s</string>
+    <string name="summary_template_title">سبک خلاصه</string>
+    <string name="summary_template_current">فعلی: %1$s</string>
+    <string name="summary_template_not_set">تنظیم نشده (از پیش‌فرض شما استفاده می‌شود)</string>
+    <string name="summary_template_regenerate">ساخت دوباره خلاصه</string>
+    <string name="summary_template_regenerating">در حال ساخت دوباره…</string>
+    <string name="summary_template_confirm_title">خلاصه دوباره ساخته شود؟</string>
+    <string name="summary_template_confirm_message">این کار خلاصه، نکات کلیدی و اقدام‌های فعلی را با یک نسخه جدید %1$s جایگزین می‌کند. این کار قابل بازگشت نیست.</string>
+    <string name="summary_template_regenerate_confirm">ساخت دوباره</string>
+    <string name="summary_template_failed">ساخت دوباره خلاصه ممکن نشد</string>
+    <string name="summary_template_done">خلاصه دوباره ساخته شد</string>
+    <string name="summary_template_load_failed">بارگذاری سبک‌های خلاصه ممکن نشد</string>
+    <string name="followup_email">پیش‌نویس ایمیل پیگیری</string>
+    <string name="followup_email_title">ایمیل پیگیری</string>
+    <string name="followup_email_subject">موضوع</string>
+    <string name="followup_email_body">متن</string>
+    <string name="followup_email_drafting">در حال نوشتن پیش‌نویس…</string>
+    <string name="followup_email_failed">نوشتن پیش‌نویس ایمیل ممکن نشد</string>
+    <string name="followup_email_copied">ایمیل کپی شد</string>
+    <string name="followup_email_send">ارسال</string>
+    <string name="followup_email_no_app">برنامه ایمیلی پیدا نشد</string>
+    <string name="action_items_to_todos">افزودن به کارهای من</string>
+    <string name="action_items_to_todos_adding">در حال افزودن…</string>
+    <string name="action_items_to_todos_added">%1$d مورد به کارهای شما اضافه شد</string>
+    <string name="action_items_to_todos_added_skipped">%1$d مورد به کارهای شما اضافه شد (%2$d مورد از قبل موجود بود)</string>
+    <string name="action_items_to_todos_none_new">همه اقدام‌ها از قبل در کارهای شما هستند</string>
+    <string name="action_items_to_todos_failed">افزودن اقدام‌ها به کارها ممکن نشد</string>
+    <string name="chat_all_meetings">پرسش از همه جلسه‌ها</string>
+    <string name="chat_all_meetings_title">از جلسه‌هایتان بپرسید</string>
+    <string name="chat_all_meetings_placeholder">مثلاً درباره قیمت‌گذاری چه تصمیمی گرفتیم؟</string>
+    <string name="chat_all_meetings_empty_title">از همه جلسه‌هایتان بپرسید</string>
+    <string name="chat_all_meetings_empty_message">پاسخ‌ها از خلاصه‌ها و متن‌های پیاده‌شده شما می‌آیند، همراه با پیوند به جلسه‌های مرتبط.</string>
+    <string name="chat_all_meetings_sources">منابع</string>
+    <string name="chat_all_meetings_failed">دریافت پاسخ ممکن نشد. دوباره تلاش کنید.</string>
+    <string name="chat_all_meetings_send">ارسال</string>
+    <string name="settings_default_template">سبک پیش‌فرض خلاصه</string>
+    <string name="settings_default_template_hint">برای ضبط‌های جدید استفاده می‌شود، مگر اینکه برای یک ضبط خاص سبکی انتخاب کنید</string>
+</resources>

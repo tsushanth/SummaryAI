@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">আমার নম্বর</string>
+    <string name="phone_own_title">ফোন এজেন্টসহ আপনার নিজের নম্বর</string>
+    <string name="phone_own_intro">যুক্তরাষ্ট্র বা কানাডার একটি নম্বর নিন। আপনি কী চান তা নিজের ভাষায় বর্ণনা করুন, আর একজন এজেন্ট কলগুলো ধরবে। প্রতিটি কলের সারাংশ ও ট্রান্সক্রিপ্ট পাবেন।</string>
+    <string name="phone_trial_offer">বিনামূল্যে ট্রায়াল: %1$d দিন, %2$d এজেন্ট মিনিটসহ। কোনো পেমেন্ট লাগবে না।</string>
+    <string name="phone_number_country">নম্বরের দেশ</string>
+    <string name="phone_number_area_code">এরিয়া কোড (ঐচ্ছিক)</string>
+    <string name="phone_number_get">আমার নম্বর নিন</string>
+    <string name="phone_trial_confirm_title">বিনামূল্যের ট্রায়াল শুরু করবেন?</string>
+    <string name="phone_trial_confirm_body">এখন আপনার জন্য একটি নতুন নম্বর সেট আপ করা হবে। ট্রায়াল %1$d দিন চলবে এবং এতে %2$d এজেন্ট মিনিট থাকবে। ট্রায়াল শেষ হলে বা মিনিট ব্যবহার হয়ে গেলে নম্বরটি ছেড়ে দেওয়া হবে এবং ফিরে পাওয়া যাবে না।</string>
+    <string name="phone_trial_start">ট্রায়াল শুরু করুন</string>
+    <string name="phone_trial_status">%1$s পর্যন্ত বিনামূল্যের ট্রায়াল। বাকি এজেন্ট মিনিট: %2$d</string>
+    <string name="phone_plan_status">বাকি এজেন্ট মিনিট: %1$d। বাকি কল মিনিট: %2$d</string>
+    <string name="phone_plan_includes">প্রতিটি বিলিং সময়কালে %1$d কল মিনিট ও %2$d এজেন্ট মিনিট অন্তর্ভুক্ত।</string>
+    <string name="phone_subscribe">%1$s-এ সাবস্ক্রাইব করুন</string>
+    <string name="phone_trial_end">ট্রায়াল শেষ করুন</string>
+    <string name="phone_trial_end_title">বিনামূল্যের ট্রায়াল শেষ করবেন?</string>
+    <string name="phone_trial_end_body">আপনার নম্বর ও এজেন্ট এখনই সরিয়ে দেওয়া হবে। নম্বরটি ফিরে পাওয়া যাবে না। আপনার আগের কল ও রেকর্ডিং থেকে যাবে।</string>
+    <string name="phone_trial_ended">আপনার বিনামূল্যের ট্রায়াল শেষ হয়েছে। আপনার আগের কল ও রেকর্ডিং অ্যাপে থেকে যাবে।</string>
+    <string name="phone_number_removing">আপনার নম্বরটি সরানো হচ্ছে।</string>
+    <string name="phone_own_number_label">আপনার Meeting Mind নম্বর</string>
+    <string name="phone_number_answers_agent">এই নম্বরে আসা কল আপনার এজেন্ট ধরবে।</string>
+    <string name="phone_number_rings_you">এই নম্বরে আসা কল আপনার ফোনে বাজবে।</string>
+    <string name="phone_agent_title">ফোন এজেন্ট</string>
+    <string name="phone_agent_prompt_label">আপনার এজেন্ট কী করবে?</string>
+    <string name="phone_agent_prompt_hint">যেমন: একটি বার্তা নিন এবং কলারের নাম ও ফিরতি কলের জন্য একটি নম্বর জিজ্ঞেস করুন।</string>
+    <string name="phone_agent_language">এজেন্ট যে ভাষায় কথা বলে</string>
+    <string name="phone_agent_recording_note">কলারেরা কল রেকর্ড হচ্ছে বলে একটি বিজ্ঞপ্তি শুনতে পাবেন। কলগুলো ট্রান্সক্রাইব ও সারাংশ করা হবে এবং আপনার রেকর্ডিংয়ে সংরক্ষিত হবে। যেখানে কল রেকর্ড করার অনুমতি আছে শুধুমাত্র সেখানেই এজেন্ট ব্যবহার করুন।</string>
+    <string name="phone_agent_create">এজেন্ট তৈরি করুন</string>
+    <string name="phone_agent_saving">আপনার এজেন্ট সেট আপ করা হচ্ছে। এতে এক মিনিট বা তার বেশি সময় লাগতে পারে।</string>
+    <string name="phone_agent_delete">এজেন্ট মুছুন</string>
+    <string name="phone_agent_delete_title">এই এজেন্ট মুছবেন?</string>
+    <string name="phone_agent_delete_body">আপনার নম্বরে আসা কল এর পরিবর্তে আপনার ফোনে বাজবে।</string>
+    <string name="phone_agent_left_out">এজেন্ট কথা বলে, প্রশ্ন করে এবং বার্তা নেয়। আপনার বর্ণনার অন্যান্য বিষয় বাদ দেওয়া হয়েছে।</string>
+    <string name="phone_agent_results_hint">আপনার এজেন্টের ধরা কলগুলো ট্রান্সক্রিপ্টসহ কল ট্যাবে দেখা যায়।</string>
+    <string name="phone_call_answered_by_agent">আপনার এজেন্ট ধরেছে</string>
+    <string name="phone_result_collected">সংগৃহীত তথ্য</string>
+    <string name="phone_result_agent">এজেন্ট</string>
+    <string name="phone_result_caller">কলার</string>
+    <string name="phone_error_trial_used">বিনামূল্যের ট্রায়াল ইতিমধ্যে ব্যবহার করা হয়েছে।</string>
+    <string name="phone_error_trial_full">এখন বিনামূল্যের ট্রায়ালের কোনো জায়গা খালি নেই। অনুগ্রহ করে পরে আবার দেখুন।</string>
+    <string name="phone_error_no_number_found">ওই এলাকায় কোনো নম্বর পাওয়া যাচ্ছে না। অন্য এরিয়া কোড চেষ্টা করুন।</string>
+    <string name="phone_error_number_pending">আপনার নম্বর সেট আপ করা হচ্ছে। এক মিনিট পরে আবার দেখুন।</string>
+    <string name="phone_error_number_failed">নম্বরটি সেট আপ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="phone_error_agent_failed">এজেন্ট সেট আপ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="phone_error_agent_not_allowed">এই বিবরণটি ব্যবহার করা যাবে না। এটি পরিবর্তন করে আবার চেষ্টা করুন।</string>
+    <string name="phone_error_agent_language">এজেন্টের জন্য অন্য একটি ভাষা বেছে নিন।</string>
+    <string name="phone_error_agent_limit">এখন এজেন্টে আর কোনো পরিবর্তন করা সম্ভব নয়। পরে আবার চেষ্টা করুন।</string>
+    <string name="phone_error_purchase">ক্রয়টি এখনও নিশ্চিত করা যায়নি। কয়েক মিনিট পরে এই স্ক্রিনটি আবার খুলুন।</string>
+    <string name="phone_error_purchase_in_use">ওই ক্রয়টি অন্য একটি অ্যাকাউন্টের।</string>
+</resources>

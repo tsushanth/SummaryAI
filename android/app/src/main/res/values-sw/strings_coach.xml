@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Boti inajiunga</string>
+    <string name="bot_status_joining_body">Hii kwa kawaida huchukua chini ya dakika moja.</string>
+    <string name="bot_status_waiting_title">Iruhusu boti iingie</string>
+    <string name="bot_status_waiting_body">Boti inasubiri kuruhusiwa kuingia. Katika mkutano wako, ikubali Meeting Mind (au jina la boti ulilochagua). Itaacha kusubiri baada ya dakika 10.</string>
+    <string name="bot_status_in_call_title">Karibu tayari</string>
+    <string name="bot_status_in_call_body">Boti iko kwenye mkutano na bado haijaanza kurekodi. Mkutano wako ukiuliza kama inaweza kurekodi, iruhusu.</string>
+    <string name="bot_failed_title">Boti haikurekodi mkutano huu</string>
+    <string name="bot_failed_not_admitted">Hakuna aliyeiruhusu boti kutoka chumba cha kusubiri kwa wakati. Jiunge tena kisha uikubali itakapoomba.</string>
+    <string name="bot_failed_removed_waiting">Boti iliondolewa kwenye chumba cha kusubiri. Mwombe mwenyeji airuhusu iingie, kisha ujiunge tena.</string>
+    <string name="bot_failed_not_started">Mkutano ulikuwa haujaanza. Anzisha mkutano, kisha ujiunge tena.</string>
+    <string name="bot_failed_passcode">Msimbo wa siri wa mkutano ulikuwa si sahihi au haukuwepo. Bandika kiungo kamili cha mwaliko, pamoja na msimbo wa siri, kisha ujiunge tena.</string>
+    <string name="bot_failed_link">Mkutano haukupatikana. Angalia kiungo kisha ujiunge tena.</string>
+    <string name="bot_failed_sign_in">Mkutano huu unakubali watu walioingia au waliosajiliwa pekee. Mwombe mwenyeji aruhusu wageni, kisha ujiunge tena.</string>
+    <string name="bot_failed_blocked">Mkutano haukuruhusu boti kujiunga. Mwombe mwenyeji airuhusu, kisha ujiunge tena.</string>
+    <string name="bot_failed_permission">Kurekodi hakukuruhusiwa. Mwombe mwenyeji aruhusu kurekodi, kisha ujiunge tena.</string>
+    <string name="bot_failed_generic">Boti haikuweza kujiunga. Angalia kiungo cha mkutano kisha ujiunge tena.</string>
+    <string name="coach_starting">Inaanzisha AI Coach…</string>
+    <string name="coach_listening_hint">Vidokezo huonekana takriban kila sekunde 30 boti ikishakuwa kwenye mkutano na watu wanapoongea.</string>
+    <string name="coach_reconnecting">Inaunganisha tena…</string>
+    <string name="coach_stop">Simamisha</string>
+    <string name="coach_ended">AI Coach imeisha.</string>
+    <string name="coach_ended_not_admitted">AI Coach imesimama kwa sababu boti haikuruhusiwa kuingia kwenye mkutano.</string>
+    <string name="coach_ended_bot_failed">AI Coach imesimama kwa sababu boti haikuweza kujiunga na mkutano.</string>
+    <string name="coach_ended_no_speech">AI Coach imeisha bila kusikia hotuba yoyote.</string>
+    <string name="coach_ended_model_failed">AI Coach haikuweza kuunda vidokezo kwa sababu ya tatizo upande wetu.</string>
+    <string name="coach_credit_returned">Salio la kipindi chako limerudishwa.</string>
+    <string name="coach_no_credit_used">Hakuna salio lililotumika.</string>
+    <string name="coach_error_no_credits">AI Coach haikuanza kwa sababu huna vipindi vilivyobaki.</string>
+    <string name="coach_error_meeting_over">AI Coach haikuanza kwa sababu boti haipo tena kwenye mkutano.</string>
+    <string name="coach_error_generic">AI Coach haikuweza kuanza. Angalia muunganisho wako kisha ujaribu tena.</string>
+    <string name="coach_join_hint">Vidokezo huonekana katika programu hii, kwenye kichupo cha Nakala cha mkutano. Ikubali boti inapoomba kujiunga.</string>
+    <string name="coach_delayed_language">Katika lugha hii nakala ya moja kwa moja huchelewa kwa dakika kadhaa, kwa hiyo vidokezo pia vitachelewa.</string>
+</resources>

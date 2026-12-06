@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Nahrajte 30 sekúnd čohokoľvek, aj keď len sami hovoríte, a sledujte, ako sa zobrazí vaše zhrnutie.</string>
+    <string name="first_run_mic_note">Mikrofón používame iba počas nahrávania.</string>
+    <string name="first_run_record">Klepnutím začnete nahrávať</string>
+    <string name="first_run_see_sample">Alebo si najprv pozrite ukážkovú schôdzu</string>
+    <string name="sample_cta_title">Teraz vyskúšajte svoju</string>
+    <string name="sample_cta_button">Nahrať vlastnú</string>
+    <string name="sample_chat_locked">Nahrajte vlastnú schôdzu, aby ste sa mohli pýtať otázky o nej.</string>
+    <string name="sample_badge">Ukážka, fiktívna</string>
+</resources>

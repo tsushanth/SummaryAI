@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">మీరు ఈ నెల మీటింగ్ బాట్ సమయాన్ని ఉపయోగించుకున్నారు. ఇది %1$s న రీసెట్ అవుతుంది. మీరు ఇప్పటికీ సమావేశాలను స్వయంగా రికార్డ్ చేయవచ్చు.</string>
+    <string name="error_bot_cap_reached_no_date">మీరు ఈ నెల మీటింగ్ బాట్ సమయాన్ని ఉపయోగించుకున్నారు. ఇది వచ్చే నెల ప్రారంభంలో రీసెట్ అవుతుంది. మీరు ఇప్పటికీ సమావేశాలను స్వయంగా రికార్డ్ చేయవచ్చు.</string>
+</resources>

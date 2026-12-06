@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">બૉટ જોડાઈ રહ્યો છે</string>
+    <string name="bot_status_joining_body">આમાં સામાન્ય રીતે એક મિનિટથી ઓછો સમય લાગે છે.</string>
+    <string name="bot_status_waiting_title">બૉટને અંદર આવવા દો</string>
+    <string name="bot_status_waiting_body">બૉટ અંદર આવવાની રાહ જોઈ રહ્યો છે. તમારી મીટિંગમાં Meeting Mind (અથવા તમે પસંદ કરેલા બૉટના નામ) ને પ્રવેશ આપો. તે 10 મિનિટ પછી પ્રયાસ છોડી દે છે.</string>
+    <string name="bot_status_in_call_title">લગભગ તૈયાર</string>
+    <string name="bot_status_in_call_body">બૉટ મીટિંગમાં છે અને હજી રેકોર્ડિંગ કરતો નથી. જો તમારી મીટિંગ રેકોર્ડ કરવાની પરવાનગી પૂછે, તો તેને મંજૂરી આપો.</string>
+    <string name="bot_failed_title">બૉટે આ મીટિંગ રેકોર્ડ કરી નથી</string>
+    <string name="bot_failed_not_admitted">વેઇટિંગ રૂમમાંથી કોઈએ સમયસર બૉટને અંદર આવવા દીધો નહીં. ફરી જોડાઓ અને તે પૂછે ત્યારે તેને પ્રવેશ આપો.</string>
+    <string name="bot_failed_removed_waiting">બૉટને વેઇટિંગ રૂમમાંથી દૂર કરવામાં આવ્યો હતો. હોસ્ટને તેને અંદર આવવા દેવા કહો, પછી ફરી જોડાઓ.</string>
+    <string name="bot_failed_not_started">મીટિંગ શરૂ થઈ નહોતી. મીટિંગ શરૂ કરો, પછી ફરી જોડાઓ.</string>
+    <string name="bot_failed_passcode">મીટિંગનો પાસકોડ ખોટો હતો અથવા ખૂટતો હતો. પાસકોડ સાથેની સંપૂર્ણ આમંત્રણ લિંક પેસ્ટ કરો અને ફરી જોડાઓ.</string>
+    <string name="bot_failed_link">મીટિંગ મળી નથી. લિંક તપાસો અને ફરી જોડાઓ.</string>
+    <string name="bot_failed_sign_in">આ મીટિંગમાં ફક્ત સાઇન ઇન કરેલા અથવા નોંધાયેલા લોકોને જ પ્રવેશ મળે છે. હોસ્ટને મહેમાનોને મંજૂરી આપવા કહો, પછી ફરી જોડાઓ.</string>
+    <string name="bot_failed_blocked">મીટિંગે બૉટને જોડાવાની મંજૂરી આપી નથી. હોસ્ટને તેને મંજૂરી આપવા કહો, પછી ફરી જોડાઓ.</string>
+    <string name="bot_failed_permission">રેકોર્ડિંગની મંજૂરી નહોતી. હોસ્ટને રેકોર્ડિંગની મંજૂરી આપવા કહો, પછી ફરી જોડાઓ.</string>
+    <string name="bot_failed_generic">બૉટ જોડાઈ શક્યો નહીં. મીટિંગની લિંક તપાસો અને ફરી જોડાઓ.</string>
+    <string name="coach_starting">AI કોચ શરૂ થઈ રહ્યો છે…</string>
+    <string name="coach_listening_hint">બૉટ મીટિંગમાં આવી જાય અને લોકો બોલતા હોય ત્યારે લગભગ દર 30 સેકન્ડે ટિપ્સ દેખાય છે.</string>
+    <string name="coach_reconnecting">ફરી કનેક્ટ થઈ રહ્યું છે…</string>
+    <string name="coach_stop">અટકાવો</string>
+    <string name="coach_ended">AI કોચ સમાપ્ત થયો છે.</string>
+    <string name="coach_ended_not_admitted">બૉટને મીટિંગમાં પ્રવેશ ન મળ્યો હોવાથી AI કોચ અટકી ગયો.</string>
+    <string name="coach_ended_bot_failed">બૉટ મીટિંગમાં જોડાઈ ન શક્યો હોવાથી AI કોચ અટકી ગયો.</string>
+    <string name="coach_ended_no_speech">AI કોચ કોઈ વાણી સાંભળ્યા વિના સમાપ્ત થયો.</string>
+    <string name="coach_ended_model_failed">અમારી તરફની સમસ્યાને કારણે AI કોચ ટિપ્સ બનાવી શક્યો નહીં.</string>
+    <string name="coach_credit_returned">તમારી સત્રની ક્રેડિટ પરત કરવામાં આવી છે.</string>
+    <string name="coach_no_credit_used">કોઈ ક્રેડિટ વપરાઈ નથી.</string>
+    <string name="coach_error_no_credits">તમારી પાસે કોઈ સત્ર બાકી ન હોવાથી AI કોચ શરૂ થયો નહીં.</string>
+    <string name="coach_error_meeting_over">બૉટ હવે મીટિંગમાં ન હોવાથી AI કોચ શરૂ થયો નહીં.</string>
+    <string name="coach_error_generic">AI કોચ શરૂ થઈ શક્યો નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="coach_join_hint">ટિપ્સ આ ઍપમાં, મીટિંગના ટ્રાન્સક્રિપ્ટ ટૅબ પર દેખાય છે. બૉટ જોડાવા માટે પૂછે ત્યારે તેને પ્રવેશ આપો.</string>
+    <string name="coach_delayed_language">આ ભાષામાં લાઇવ ટ્રાન્સક્રિપ્ટ કેટલીક મિનિટ મોડી આવે છે, તેથી ટિપ્સ પણ મોડી આવશે.</string>
+</resources>

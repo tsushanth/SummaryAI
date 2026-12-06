@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ట్రాన్స్‌క్రిప్షన్ భాష</string>
+    <string name="meeting_language_auto">ఆటో-డిటెక్ట్</string>
+    <string name="meeting_language_hint">ఆటో-డిటెక్ట్ చాలా మీటింగ్‌లకు సరిపోతుంది. ట్రాన్స్‌క్రిప్ట్ తప్పుగా వస్తే భాషను ఎంచుకోండి. మీ ఎంపిక గుర్తుంచుకోబడుతుంది.</string>
+    <string name="meeting_language_dialog_title">ట్రాన్స్‌క్రిప్షన్ భాష</string>
+    <string name="meeting_language_change">భాషను మార్చండి</string>
+    <string name="meeting_language_active">భాష: %1$s</string>
+    <string name="meeting_language_changed">ట్రాన్స్‌క్రిప్షన్ భాష %1$s కు సెట్ చేయబడింది</string>
+    <string name="meeting_language_change_note">ఇప్పటి నుండి మాటలకు వర్తిస్తుంది.</string>
+    <string name="meeting_language_switch_unavailable">ఈ మీటింగ్ లైవ్‌లో ఉన్నప్పుడు భాషను మార్చలేము</string>
+    <string name="meeting_language_switch_failed">భాషను మార్చలేకపోయాం. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="meeting_language_hint_auto_english_live">ఆటో-డిటెక్ట్ తుది ట్రాన్స్‌క్రిప్ట్ కోసం భాషను కనుగొంటుంది. మీరు భాషను ఎంచుకోకపోతే లైవ్ క్యాప్షన్‌లు ఇంగ్లీష్‌లోనే ఉంటాయి.</string>
+    <string name="meeting_language_hint_delayed">ఈ భాషలో లైవ్ క్యాప్షన్‌లు %1$s నిమిషాలు ఆలస్యంగా రావచ్చు. తుది ట్రాన్స్‌క్రిప్ట్ కూడా ఈ భాషనే ఉపయోగిస్తుంది, కాబట్టి మిశ్రమ భాషల మీటింగ్‌లకు ఆటో-డిటెక్ట్‌ను ఉంచండి.</string>
+    <string name="meeting_language_reason_fixed">బాట్ చేరినప్పుడే లైవ్ భాష సెట్ అయింది, ఈ మీటింగ్ సమయంలో దాన్ని మార్చలేము.</string>
+    <string name="meeting_language_reason_not_live">బాట్ మీటింగ్‌లో ఉన్నప్పుడు మాత్రమే భాషను మార్చగలం.</string>
+    <string name="meeting_language_switch_not_live">బాట్ ప్రస్తుతం మీటింగ్‌లో లేదు, కాబట్టి భాషను మార్చలేము.</string>
+    <string name="meeting_language_saved_not_live">తుది ట్రాన్స్‌క్రిప్ట్ కోసం %1$s సేవ్ చేయబడింది, కానీ లైవ్ ట్రాన్స్‌క్రిప్ట్‌ను ఇప్పుడు మార్చలేకపోయాం.</string>
+</resources>

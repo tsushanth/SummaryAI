@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">వాయిస్‌తో జోడించండి లేదా అడగండి</string>
+    <string name="voice_entry_debrief">డీబ్రీఫ్ వినండి</string>
+    <string name="voice_sheet_title">హ్యాండ్స్-ఫ్రీ</string>
+    <string name="voice_listening">వింటోంది…</string>
+    <string name="voice_working">ఒక్క క్షణం…</string>
+    <string name="voice_speaking">మాట్లాడుతోంది…</string>
+    <string name="voice_heard_label">నేను విన్నది</string>
+    <string name="voice_save">సేవ్ చేయండి</string>
+    <string name="voice_edit">సవరించండి</string>
+    <string name="voice_cancel">రద్దు చేయండి</string>
+    <string name="voice_undo">చర్యరద్దు</string>
+    <string name="voice_close">పూర్తయింది</string>
+    <string name="voice_add_to_calendar">క్యాలెండర్‌కు జోడించండి</string>
+    <string name="voice_email_this">దీన్ని ఇమెయిల్ చేయండి</string>
+    <string name="voice_outward_note">మీ క్యాలెండర్ లేదా మెయిల్ యాప్‌ను తెరుస్తుంది. మీరు అక్కడ ట్యాప్ చేసే వరకు ఏదీ పంపబడదు.</string>
+    <string name="voice_consent_title">మీ వాయిస్‌ను ఉపయోగించాలా?</string>
+    <string name="voice_consent_body">మీ ఫోన్ స్పీచ్ రికగ్నిషన్ ద్వారా మాట టెక్స్ట్‌గా మార్చబడుతుంది. చాలా ఫోన్‌లలో ఇది పరికరంలోనే జరుగుతుంది; ఇతర వాటిలో Google సేవ ఆడియోను ప్రాసెస్ చేయవచ్చు. MeetingMind ఆడియోను ఉంచుకోదు. మీరు అవును అని చెప్పే వరకు లేదా సేవ్ చేయండి నొక్కే వరకు మీ జాబితాలో ఏదీ సేవ్ కాదు.</string>
+    <string name="voice_consent_accept">కొనసాగించండి</string>
+    <string name="voice_consent_decline">ఇప్పుడు కాదు</string>
+    <string name="voice_try_hint">ప్రయత్నించండి: \"శుక్రవారంలోగా డెక్ పంపడానికి చర్య అంశం జోడించు\", \"నా పెండింగ్ చర్యలు ఏమిటి\", లేదా \"బడ్జెట్ అంశాన్ని పూర్తయినట్లు గుర్తించు\".</string>
+    <string name="voice_no_calendar_app">క్యాలెండర్ యాప్ కనుగొనబడలేదు.</string>
+    <string name="voice_no_mail_app">మెయిల్ యాప్ కనుగొనబడలేదు.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">زبان رونویسی</string>
+    <string name="meeting_language_auto">تشخیص خودکار</string>
+    <string name="meeting_language_hint">تشخیص خودکار برای بیشتر جلسه‌ها کار می‌کند. اگر متن نادرست بود، یک زبان انتخاب کنید. انتخاب شما به خاطر سپرده می‌شود.</string>
+    <string name="meeting_language_dialog_title">زبان رونویسی</string>
+    <string name="meeting_language_change">تغییر زبان</string>
+    <string name="meeting_language_active">زبان: %1$s</string>
+    <string name="meeting_language_changed">زبان رونویسی روی %1$s تنظیم شد</string>
+    <string name="meeting_language_change_note">از این لحظه به بعد روی گفتار اعمال می‌شود.</string>
+    <string name="meeting_language_switch_unavailable">این جلسه در حالت زنده امکان تغییر زبان ندارد</string>
+    <string name="meeting_language_switch_failed">تغییر زبان ممکن نشد. لطفاً دوباره تلاش کنید.</string>
+    <string name="meeting_language_hint_auto_english_live">تشخیص خودکار، زبان متن نهایی را پیدا می‌کند. زیرنویس زنده تا وقتی زبانی انتخاب نکنید انگلیسی می‌ماند.</string>
+    <string name="meeting_language_hint_delayed">زیرنویس زنده به این زبان ممکن است %1$s دقیقه با تأخیر برسد. متن نهایی هم از همین زبان استفاده می‌کند، پس برای جلسه‌های چندزبانه تشخیص خودکار را نگه دارید.</string>
+    <string name="meeting_language_reason_fixed">زبان زنده هنگام ورود ربات تنظیم شد و در طول این جلسه قابل تغییر نیست.</string>
+    <string name="meeting_language_reason_not_live">زبان فقط وقتی ربات در جلسه است قابل تغییر است.</string>
+    <string name="meeting_language_switch_not_live">ربات اکنون در جلسه نیست، بنابراین زبان قابل تغییر نیست.</string>
+    <string name="meeting_language_saved_not_live">%1$s برای متن نهایی ذخیره شد، اما اکنون تغییر زبان متن زنده ممکن نشد.</string>
+</resources>

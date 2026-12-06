@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Sūtīt kopsavilkumus citur</string>
+    <string name="integrations_desc">Pēc katras sapulces apstrādes MeetingMind var nosūtīt kopsavilkumu un uzdevumus uz Webhook, Slack vai Notion. Noslēpumi tiek glabāti šifrēti un vairs netiek rādīti.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Parakstīšanas noslēpums (neobligāts)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ienākošā webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion integrācijas token</string>
+    <string name="integration_notion_database">Notion datubāzes ID</string>
+    <string name="integration_connected">Pievienots</string>
+    <string name="integration_last_delivery">Pēdējā piegāde: %1$s</string>
+    <string name="integration_leave_to_keep">Ievadiet jaunu vērtību, lai aizstātu</string>
+    <string name="integration_save">Saglabāt</string>
+    <string name="integration_test">Nosūtīt testu</string>
+    <string name="integration_remove">Noņemt</string>
+    <string name="integrations_saved">Saglabāts.</string>
+    <string name="integrations_removed">Noņemts.</string>
+    <string name="integrations_test_delivered">Tests piegādāts.</string>
+    <string name="integrations_test_failed">Tests neizdevās.</string>
+    <string name="integrations_load_failed">Neizdevās ielādēt integrācijas.</string>
+    <string name="integrations_save_failed">Neizdevās saglabāt.</string>
+    <string name="integrations_remove_failed">Neizdevās noņemt.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Ierakstīt sapulci</string>
+    <string name="widget_record_label">Ierakstīt</string>
+    <string name="widget_description">Sāciet ierakstu no sākuma ekrāna</string>
+    <string name="analytics_title">Runas laiks</string>
+    <string name="analytics_questions">Jautājumi: %1$d</string>
+    <string name="analytics_words">Vārdi: %1$d</string>
+    <string name="analytics_longest_monologue">Garākais monologs: %1$s (%2$s)</string>
+</resources>

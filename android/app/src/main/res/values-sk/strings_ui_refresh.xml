@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Úlohy</string>
+    <string name="ui_notes">Poznámky</string>
+    <string name="ui_loading">Načítava sa</string>
+    <string name="ui_transcript_jump_to">Prejsť na %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s o %2$s: %3$s</string>
+    <string name="ui_speakers_label">Rečníci</string>
+    <string name="ui_no_recordings_title">Zatiaľ žiadne nahrávky</string>
+    <string name="ui_no_results_title">Žiadne zodpovedajúce nahrávky</string>
+    <string name="ui_clear_search">Vymazať hľadanie</string>
+    <string name="ui_detailed_summary">Podrobné zhrnutie</string>
+</resources>

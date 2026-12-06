@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">За слушане е необходимо разрешение за микрофона.</string>
+    <string name="voice_heard_nothing">Не чух нищо.</string>
+    <string name="voice_recognition_unavailable">Гласовото разпознаване не е налично на този телефон.</string>
+    <string name="voice_listening_failed">Слушането не успя. Опитайте отново.</string>
+    <string name="speech_error_unavailable">Гласовото разпознаване не е налично на това устройство</string>
+    <string name="coach_unlock_credits_failed">Кредитите не можаха да бъдат отключени: %1$s</string>
+    <string name="coach_subscription_unavailable">Абонаментът все още не е наличен. Моля, опитайте отново след малко.</string>
+</resources>

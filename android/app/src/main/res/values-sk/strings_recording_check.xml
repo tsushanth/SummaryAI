@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">To bolo veľmi krátke</string>
+    <string name="recording_check_short_message">Nahrávky kratšie ako %1$d s sa nenahrávajú na server. Pokračujte a pridajte k tejto nahrávke, alebo nahrajte znova a nahraďte ju.</string>
+    <string name="recording_check_silent_title">Nič sme nepočuli</string>
+    <string name="recording_check_silent_message">Skontrolujte, či mikrofón nič neprekrýva a či nie je vypnutý. Pokračujte a pridajte k tejto nahrávke, alebo nahrajte znova a nahraďte ju.</string>
+    <string name="recording_check_keep_going">Pokračovať</string>
+    <string name="recording_check_record_again">Nahrať znova</string>
+    <string name="recording_check_upload_anyway">Napriek tomu nahrať na server</string>
+    <string name="delete_audio_title">Odstrániť tento zvuk?</string>
+    <string name="delete_audio_message">Táto nahrávka nebola odovzdaná na server. Po odstránení sa nedá obnoviť.</string>
+</resources>

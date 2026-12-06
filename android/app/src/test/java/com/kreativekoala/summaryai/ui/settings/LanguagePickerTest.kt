@@ -39,6 +39,9 @@ class LanguagePickerTest {
         assertEquals("pt-BR", m("pt-BR"))
         assertEquals("pt", m("pt-PT"))
         assertEquals("de", m("de-AT"))
+        assertEquals("he", m("iw"))
+        assertEquals("nb", m("no-NO"))
+        assertEquals("sw", m("sw-KE"))
         assertEquals(null, m("xx"))
     }
 }

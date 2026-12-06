@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Moje číslo</string>
+    <string name="phone_own_title">Vaše vlastné číslo s telefonickým agentom</string>
+    <string name="phone_own_intro">Získajte číslo v Spojených štátoch alebo Kanade. Vlastnými slovami popíšte, čo chcete, a agent bude prijímať hovory. Zhrnutie a prepis dostanete z každého hovoru.</string>
+    <string name="phone_trial_offer">Bezplatná skúška: %1$d dní s %2$d minútami agenta. Platba nie je potrebná.</string>
+    <string name="phone_number_country">Krajina čísla</string>
+    <string name="phone_number_area_code">Smerové číslo (voliteľné)</string>
+    <string name="phone_number_get">Získať moje číslo</string>
+    <string name="phone_trial_confirm_title">Spustiť bezplatnú skúšku?</string>
+    <string name="phone_trial_confirm_body">Nové číslo sa teraz nastaví. Skúška trvá %1$d dní a zahŕňa %2$d minút agenta. Keď skúška skončí alebo sa minutia minúty, číslo sa uvoľní a nebude možné ho obnoviť.</string>
+    <string name="phone_trial_start">Spustiť skúšku</string>
+    <string name="phone_trial_status">Bezplatná skúška do %1$s. Zostávajúce minúty agenta: %2$d</string>
+    <string name="phone_plan_status">Zostávajúce minúty agenta: %1$d. Zostávajúce minúty hovorov: %2$d</string>
+    <string name="phone_plan_includes">V každom fakturačnom období je zahrnutých %1$d minút hovorov a %2$d minút agenta.</string>
+    <string name="phone_subscribe">Predplatiť za %1$s</string>
+    <string name="phone_trial_end">Ukončiť skúšku</string>
+    <string name="phone_trial_end_title">Ukončiť bezplatnú skúšku?</string>
+    <string name="phone_trial_end_body">Vaše číslo a agent sa teraz odstránia. Číslo nebude možné obnoviť. Vaše minulé hovory a nahrávky zostanú.</string>
+    <string name="phone_trial_ended">Vaša bezplatná skúška skončila. Vaše minulé hovory a nahrávky zostávajú v aplikácii.</string>
+    <string name="phone_number_removing">Vaše číslo sa odstraňuje.</string>
+    <string name="phone_own_number_label">Vaše číslo Meeting Mind</string>
+    <string name="phone_number_answers_agent">Hovory na toto číslo prijíma váš agent.</string>
+    <string name="phone_number_rings_you">Hovory na toto číslo zazvonia na vašom telefóne.</string>
+    <string name="phone_agent_title">Telefonický agent</string>
+    <string name="phone_agent_prompt_label">Čo má váš agent robiť?</string>
+    <string name="phone_agent_prompt_hint">Napríklad: Zober správu a požiadaj volajúceho o meno a číslo na spätné volanie.</string>
+    <string name="phone_agent_language">Jazyk, ktorým agent hovorí</string>
+    <string name="phone_agent_recording_note">Volajúci počujú upozornenie, že hovor sa nahráva. Hovory sa prepisujú, zhŕňajú a ukladajú do vašich nahrávok. Agenta používajte iba tam, kde máte povolené nahrávať hovory.</string>
+    <string name="phone_agent_create">Vytvoriť agenta</string>
+    <string name="phone_agent_saving">Nastavuje sa váš agent. Môže to trvať minútu alebo dlhšie.</string>
+    <string name="phone_agent_delete">Odstrániť agenta</string>
+    <string name="phone_agent_delete_title">Odstrániť tohto agenta?</string>
+    <string name="phone_agent_delete_body">Hovory na vaše číslo budú namiesto toho zvoniť na vašom telefóne.</string>
+    <string name="phone_agent_left_out">Agent hovorí, kladie otázky a preberá správy. Ostatné veci vo vašom popise boli vynechané.</string>
+    <string name="phone_agent_results_hint">Hovory prijaté vaším agentom sa zobrazia na karte Hovory spolu s prepisom.</string>
+    <string name="phone_call_answered_by_agent">Prijal váš agent</string>
+    <string name="phone_result_collected">Zozbierané údaje</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Volajúci</string>
+    <string name="phone_error_trial_used">Bezplatná skúška už bola využitá.</string>
+    <string name="phone_error_trial_full">Momentálne nie je voľné žiadne miesto na bezplatnú skúšku. Skúste to neskôr.</string>
+    <string name="phone_error_no_number_found">V tejto oblasti nie je dostupné žiadne číslo. Skúste iné smerové číslo.</string>
+    <string name="phone_error_number_pending">Vaše číslo sa nastavuje. Skúste to znova o minútu.</string>
+    <string name="phone_error_number_failed">Číslo sa nepodarilo nastaviť. Skúste to znova.</string>
+    <string name="phone_error_agent_failed">Agenta sa nepodarilo nastaviť. Skúste to znova.</string>
+    <string name="phone_error_agent_not_allowed">Tento popis sa nedá použiť. Upravte ho a skúste to znova.</string>
+    <string name="phone_error_agent_language">Vyberte pre agenta iný jazyk.</string>
+    <string name="phone_error_agent_limit">Momentálne už nie sú možné ďalšie zmeny agenta. Skúste to neskôr.</string>
+    <string name="phone_error_purchase">Nákup sa zatiaľ nepodarilo potvrdiť. Otvorte túto obrazovku znova o niekoľko minút.</string>
+    <string name="phone_error_purchase_in_use">Tento nákup patrí inému účtu.</string>
+</resources>

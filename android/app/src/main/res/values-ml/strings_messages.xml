@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">കേൾക്കാൻ മൈക്രോഫോൺ അനുമതി ആവശ്യമാണ്.</string>
+    <string name="voice_heard_nothing">എനിക്ക് ഒന്നും കേൾക്കാനായില്ല.</string>
+    <string name="voice_recognition_unavailable">ഈ ഫോണിൽ സ്പീച്ച് റെക്കഗ്നിഷൻ ലഭ്യമല്ല.</string>
+    <string name="voice_listening_failed">കേൾക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="speech_error_unavailable">ഈ ഉപകരണത്തിൽ സ്പീച്ച് റെക്കഗ്നിഷൻ ലഭ്യമല്ല</string>
+    <string name="coach_unlock_credits_failed">ക്രെഡിറ്റുകൾ അൺലോക്ക് ചെയ്യാൻ കഴിഞ്ഞില്ല: %1$s</string>
+    <string name="coach_subscription_unavailable">സബ്സ്ക്രിപ്ഷൻ ഇതുവരെ ലഭ്യമല്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

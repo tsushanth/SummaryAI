@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Kuingia hakukubaliwa (%1$s). Tafadhali jaribu tena.</string>
+    <string name="calendar_return_connected">%1$s imeunganishwa.</string>
+    <string name="calendar_return_cancelled">Kalenda haijaunganishwa: ruhusa haikutolewa.</string>
+    <string name="calendar_return_expired">Kalenda haijaunganishwa: kuingia kulichukua muda mrefu sana au tayari kulitumika. Tafadhali unganisha tena.</string>
+    <string name="calendar_return_admin_approval">Akaunti yako ya kazini au shuleni inahitaji msimamizi aidhinishe Meeting Mind. Muulize timu yako ya IT, au unganisha akaunti binafsi.</string>
+    <string name="calendar_return_failed">Kalenda haijaunganishwa. Tafadhali jaribu tena baada ya dakika chache.</string>
+    <string name="calendar_no_browser">Hakuna kivinjari cha wavuti kilichopatikana cha kufungua ukurasa wa kuingia.</string>
+</resources>

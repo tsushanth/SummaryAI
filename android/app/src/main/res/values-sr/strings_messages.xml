@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Потребна је дозвола за микрофон да бисте слушали.</string>
+    <string name="voice_heard_nothing">Ништа нисам чуо.</string>
+    <string name="voice_recognition_unavailable">Препознавање говора није доступно на овом телефону.</string>
+    <string name="voice_listening_failed">Слушање није успело. Покушајте поново.</string>
+    <string name="speech_error_unavailable">Препознавање говора није доступно на овом уређају</string>
+    <string name="coach_unlock_credits_failed">Откључавање кредита није успело: %1$s</string>
+    <string name="coach_subscription_unavailable">Претплата још није доступна. Покушајте поново за тренутак.</string>
+</resources>

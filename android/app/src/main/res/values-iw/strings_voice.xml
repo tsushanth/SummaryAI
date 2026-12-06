@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">הוספה או שאילתה בקול</string>
+    <string name="voice_entry_debrief">האזנה לסיכום</string>
+    <string name="voice_sheet_title">ללא ידיים</string>
+    <string name="voice_listening">מאזין…</string>
+    <string name="voice_working">רגע…</string>
+    <string name="voice_speaking">מדבר…</string>
+    <string name="voice_heard_label">שמעתי</string>
+    <string name="voice_save">שמירה</string>
+    <string name="voice_edit">עריכה</string>
+    <string name="voice_cancel">ביטול</string>
+    <string name="voice_undo">ביטול פעולה</string>
+    <string name="voice_close">סיום</string>
+    <string name="voice_add_to_calendar">הוספה ליומן</string>
+    <string name="voice_email_this">שליחה באימייל</string>
+    <string name="voice_outward_note">פותח את היומן או את אפליקציית הדואר. דבר לא נשלח עד שתלחצו שם.</string>
+    <string name="voice_consent_title">להשתמש בקול שלכם?</string>
+    <string name="voice_consent_body">הדיבור מומר לטקסט על ידי זיהוי הדיבור של הטלפון שלכם. בטלפונים רבים זה מתבצע במכשיר עצמו; באחרים ייתכן ששירות של Google יעבד את השמע. MeetingMind אינה שומרת את השמע. דבר לא נשמר ברשימה שלכם עד שתאמרו כן או תיגעו ב\"שמירה\".</string>
+    <string name="voice_consent_accept">המשך</string>
+    <string name="voice_consent_decline">לא עכשיו</string>
+    <string name="voice_try_hint">נסו: \"הוסף משימה לשלוח את המצגת עד יום שישי\", \"מהן המשימות הפתוחות שלי\" או \"סמן את משימת התקציב כבוצעה\".</string>
+    <string name="voice_no_calendar_app">לא נמצאה אפליקציית יומן.</string>
+    <string name="voice_no_mail_app">לא נמצאה אפליקציית דואר.</string>
+</resources>
