@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Kaj naj dela vaš agent?</string>
     <string name="phone_agent_prompt_hint">Na primer: Sprejmi sporočilo in prosi klicatelja za ime ter številko za povratni klic.</string>
     <string name="phone_agent_language">Jezik, v katerem govori agent</string>
-    <string name="phone_agent_recording_note">Klicatelji slišijo obvestilo, da se klic snema. Klici so prepisani, povzeti in shranjeni med vaše posnetke. Agenta uporabljajte samo tam, kjer smete snemati klice.</string>
     <string name="phone_agent_create">Ustvari agenta</string>
     <string name="phone_agent_saving">Agent se nastavlja. To lahko traja minuto ali več.</string>
     <string name="phone_agent_delete">Izbriši agenta</string>

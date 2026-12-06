@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">برای برقراری تماس تلفنی، برنامه را به‌روزرسانی کنید.</string>
     <string name="phone_error_account">برای برقراری تماس تلفنی، با حساب ایمیل، Google یا Apple وارد شوید.</string>
     <string name="phone_error_remove_failed">حذف شماره ممکن نشد. دوباره تلاش کنید.</string>
-    <string name="phone_consent_title">این تماس ضبط خواهد شد</string>
-    <string name="phone_consent_numbers">شما با %1$s تماس می‌گیرید و شماره خود، %2$s، را نشان می‌دهید.</string>
-    <string name="phone_consent_body">پیش از اینکه صحبت کنید، هر دوی شما پیامی صوتی می‌شنوید که تماس در حال ضبط است. تماس رونویسی و خلاصه می‌شود و در ضبط‌های شما ذخیره می‌شود.</string>
-    <string name="phone_consent_responsibility">فقط در صورتی ادامه دهید که مجاز به ضبط این تماس هستید. اگر طرف مقابل مخالفت کرد، تماس را قطع کنید.</string>
-    <string name="phone_consent_accept">ضبط و تماس</string>
     <string name="phone_no_emergency">با این برنامه نمی‌توان با خدمات اضطراری مانند 911 تماس گرفت. در شرایط اضطراری از برنامه تلفن خود استفاده کنید.</string>
-    <string name="phone_call_language">زبان پیام اطلاع‌رسانی ضبط</string>
-    <string name="phone_call_language_note">پس از پیام به زبان دیگر، همان پیام به انگلیسی پخش می‌شود.</string>
     <string name="phone_call_calling">در حال تماس…</string>
     <string name="phone_call_time_limit">این تماس حداکثر %1$d دقیقه می‌تواند طول بکشد</string>
     <string name="phone_call_saved_hint">ضبط و خلاصه تماس چند دقیقه دیگر در ضبط‌های شما نمایش داده می‌شود.</string>

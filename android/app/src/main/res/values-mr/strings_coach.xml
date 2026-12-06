@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">बॉटला आत घ्या</string>
     <string name="bot_status_waiting_body">बॉट आत घेतले जाण्याची वाट पाहत आहे. तुमच्या मीटिंगमध्ये Meeting Mind (किंवा तुम्ही निवडलेले बॉटचे नाव) याला प्रवेश द्या. 10 मिनिटांनंतर तो प्रयत्न थांबवतो.</string>
     <string name="bot_status_in_call_title">जवळजवळ तयार</string>
-    <string name="bot_status_in_call_body">बॉट मीटिंगमध्ये आहे आणि अजून रेकॉर्डिंग करत नाही. तुमच्या मीटिंगने रेकॉर्ड करण्याची परवानगी विचारल्यास, ती द्या.</string>
     <string name="bot_failed_title">बॉटने ही मीटिंग रेकॉर्ड केली नाही</string>
     <string name="bot_failed_not_admitted">प्रतीक्षा कक्षातून कोणीही वेळेत बॉटला आत घेतले नाही. पुन्हा सहभागी व्हा आणि विचारल्यावर त्याला प्रवेश द्या.</string>
     <string name="bot_failed_removed_waiting">बॉटला प्रतीक्षा कक्षातून काढून टाकण्यात आले. होस्टला त्याला आत घेण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">मीटिंग सापडली नाही. लिंक तपासा आणि पुन्हा सहभागी व्हा.</string>
     <string name="bot_failed_sign_in">या मीटिंगमध्ये फक्त साइन इन केलेल्या किंवा नोंदणीकृत लोकांना प्रवेश मिळतो. होस्टला पाहुण्यांना परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
     <string name="bot_failed_blocked">मीटिंगने बॉटला सहभागी होऊ दिले नाही. होस्टला परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
-    <string name="bot_failed_permission">रेकॉर्डिंगला परवानगी नव्हती. होस्टला रेकॉर्डिंगला परवानगी देण्यास सांगा, मग पुन्हा सहभागी व्हा.</string>
     <string name="bot_failed_generic">बॉट सहभागी होऊ शकला नाही. मीटिंग लिंक तपासा आणि पुन्हा सहभागी व्हा.</string>
     <string name="coach_starting">AI कोच सुरू होत आहे…</string>
     <string name="coach_listening_hint">बॉट मीटिंगमध्ये आल्यावर आणि लोक बोलत असताना सुमारे दर 30 सेकंदांनी टिप्स दिसतात.</string>

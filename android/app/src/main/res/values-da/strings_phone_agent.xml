@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Hvad skal din agent gøre?</string>
     <string name="phone_agent_prompt_hint">For eksempel: Tag imod en besked, og spørg efter den opringendes navn og et nummer at ringe tilbage til.</string>
     <string name="phone_agent_language">Sprog, agenten taler</string>
-    <string name="phone_agent_recording_note">Dem, der ringer, hører en besked om, at opkaldet optages. Opkald transskriberes, opsummeres og gemmes i dine optagelser. Brug kun agenten, hvor du har lov til at optage opkald.</string>
     <string name="phone_agent_create">Opret agent</string>
     <string name="phone_agent_saving">Din agent oprettes. Det kan tage et minut eller mere.</string>
     <string name="phone_agent_delete">Slet agent</string>

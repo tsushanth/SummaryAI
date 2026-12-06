@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Ką turėtų daryti jūsų agentas?</string>
     <string name="phone_agent_prompt_hint">Pavyzdžiui: Priimk žinutę ir paklausk skambinančiojo vardo bei numerio, kuriuo galima perskambinti.</string>
     <string name="phone_agent_language">Agento kalba</string>
-    <string name="phone_agent_recording_note">Skambinantieji išgirsta pranešimą, kad skambutis įrašomas. Skambučiai perrašomi į tekstą, apibendrinami ir išsaugomi jūsų įrašuose. Agentą naudokite tik ten, kur leidžiama įrašyti skambučius.</string>
     <string name="phone_agent_create">Sukurti agentą</string>
     <string name="phone_agent_saving">Nustatomas jūsų agentas. Tai gali užtrukti minutę ar ilgiau.</string>
     <string name="phone_agent_delete">Ištrinti agentą</string>

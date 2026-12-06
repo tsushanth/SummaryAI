@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Legg til i kalender</string>
     <string name="voice_email_this">Send dette på e-post</string>
     <string name="voice_outward_note">Åpner kalender- eller e-postappen din. Ingenting sendes før du trykker der.</string>
-    <string name="voice_consent_title">Bruke stemmen din?</string>
-    <string name="voice_consent_body">Tale gjøres om til tekst av telefonens talegjenkjenning. På mange telefoner skjer dette på enheten, på andre kan Googles tjeneste behandle lyden. MeetingMind lagrer ikke lyden. Ingenting lagres i listen din før du sier ja eller trykker Lagre.</string>
-    <string name="voice_consent_accept">Fortsett</string>
-    <string name="voice_consent_decline">Ikke nå</string>
     <string name="voice_try_hint">Prøv: \"legg til en oppgave om å sende presentasjonen innen fredag\", \"hva er de åpne oppgavene mine\" eller \"merk budsjettpunktet som ferdig\".</string>
     <string name="voice_no_calendar_app">Fant ingen kalenderapp.</string>
     <string name="voice_no_mail_app">Fant ingen e-postapp.</string>

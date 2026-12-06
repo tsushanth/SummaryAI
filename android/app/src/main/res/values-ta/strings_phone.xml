@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">ஃபோன் அழைப்புகளைச் செய்ய செயலியைப் புதுப்பிக்கவும்.</string>
     <string name="phone_error_account">ஃபோன் அழைப்புகளைச் செய்ய மின்னஞ்சல், Google அல்லது Apple கணக்கில் உள்நுழையவும்.</string>
     <string name="phone_error_remove_failed">எண்ணை அகற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
-    <string name="phone_consent_title">இந்த அழைப்பு பதிவு செய்யப்படும்</string>
-    <string name="phone_consent_numbers">நீங்கள் %1$s எண்ணை அழைத்து, உங்கள் எண் %2$s ஐக் காட்டுகிறீர்கள்.</string>
-    <string name="phone_consent_body">நீங்கள் பேசுவதற்கு முன், அழைப்பு பதிவு செய்யப்படுவதாக இருவருக்கும் குரல் அறிவிப்பு ஒலிக்கும். அழைப்பு எழுத்தாக்கம் செய்யப்பட்டு, சுருக்கப்பட்டு, உங்கள் பதிவுகளில் சேமிக்கப்படும்.</string>
-    <string name="phone_consent_responsibility">இந்த அழைப்பைப் பதிவு செய்ய உங்களுக்கு அனுமதி இருந்தால் மட்டுமே தொடரவும். மற்றவர் ஆட்சேபித்தால், அழைப்பைத் துண்டிக்கவும்.</string>
-    <string name="phone_consent_accept">பதிவு செய்து அழை</string>
     <string name="phone_no_emergency">இதன் மூலம் 911 போன்ற அவசரச் சேவைகளை அழைக்க முடியாது. அவசரநிலையில் உங்கள் ஃபோன் செயலியைப் பயன்படுத்தவும்.</string>
-    <string name="phone_call_language">பதிவு அறிவிப்பின் மொழி</string>
-    <string name="phone_call_language_note">வேறு மொழியில் உள்ள அறிவிப்பைத் தொடர்ந்து அதே அறிவிப்பு ஆங்கிலத்திலும் ஒலிக்கும்.</string>
     <string name="phone_call_calling">அழைக்கிறது…</string>
     <string name="phone_call_time_limit">இந்த அழைப்பு அதிகபட்சம் %1$d நிமிடம் நீடிக்கலாம்</string>
     <string name="phone_call_saved_hint">பதிவும் சுருக்கமும் சில நிமிடங்களில் உங்கள் பதிவுகளில் தோன்றும்.</string>

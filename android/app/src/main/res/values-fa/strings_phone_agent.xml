@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">عامل شما چه کاری انجام دهد؟</string>
     <string name="phone_agent_prompt_hint">برای مثال: پیام را بگیر و نام تماس‌گیرنده و یک شماره برای تماس مجدد را بپرس.</string>
     <string name="phone_agent_language">زبان گفتار عامل</string>
-    <string name="phone_agent_recording_note">تماس‌گیرندگان پیامی می‌شنوند که تماس ضبط می‌شود. تماس‌ها رونویسی و خلاصه می‌شوند و در ضبط‌های شما ذخیره می‌شوند. از عامل فقط در جایی استفاده کنید که مجاز به ضبط تماس هستید.</string>
     <string name="phone_agent_create">ایجاد عامل</string>
     <string name="phone_agent_saving">در حال راه‌اندازی عامل شما. ممکن است یک دقیقه یا بیشتر طول بکشد.</string>
     <string name="phone_agent_delete">حذف عامل</string>

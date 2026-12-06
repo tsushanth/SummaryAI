@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Шта треба да ради ваш агент?</string>
     <string name="phone_agent_prompt_hint">На пример: Прими поруку и питај позиваоца за име и број на који може да се врати позив.</string>
     <string name="phone_agent_language">Језик којим агент говори</string>
-    <string name="phone_agent_recording_note">Позиваоци чују обавештење да се позив снима. Позиви се транскрибују, резимирају и чувају у ваше снимке. Користите агента само тамо где смете да снимате позиве.</string>
     <string name="phone_agent_create">Направи агента</string>
     <string name="phone_agent_saving">Агент се подешава. Ово може трајати минут или више.</string>
     <string name="phone_agent_delete">Обриши агента</string>

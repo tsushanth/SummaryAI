@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Hva skal agenten din gjøre?</string>
     <string name="phone_agent_prompt_hint">For eksempel: Ta imot en beskjed, og spør om innringerens navn og et nummer å ringe tilbake til.</string>
     <string name="phone_agent_language">Språket agenten snakker</string>
-    <string name="phone_agent_recording_note">Innringere hører en melding om at samtalen blir tatt opp. Samtaler transkriberes, oppsummeres og lagres i opptakene dine. Bruk agenten bare der du har lov til å ta opp samtaler.</string>
     <string name="phone_agent_create">Opprett agent</string>
     <string name="phone_agent_saving">Setter opp agenten din. Dette kan ta et minutt eller mer.</string>
     <string name="phone_agent_delete">Slett agent</string>

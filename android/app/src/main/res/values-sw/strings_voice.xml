@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Ongeza kwenye kalenda</string>
     <string name="voice_email_this">Tuma hii kwa barua pepe</string>
     <string name="voice_outward_note">Hufungua programu yako ya kalenda au barua pepe. Hakuna kinachotumwa hadi ugonge huko.</string>
-    <string name="voice_consent_title">Tumia sauti yako?</string>
-    <string name="voice_consent_body">Hotuba hubadilishwa kuwa maandishi na utambuzi wa usemi wa simu yako. Kwenye simu nyingi hii hufanyika kwenye kifaa; kwenye nyingine huduma ya Google inaweza kuchakata sauti. MeetingMind haihifadhi sauti. Hakuna kinachohifadhiwa kwenye orodha yako hadi useme ndiyo au ugonge Hifadhi.</string>
-    <string name="voice_consent_accept">Endelea</string>
-    <string name="voice_consent_decline">Si sasa</string>
     <string name="voice_try_hint">Jaribu: \"ongeza kipengee cha kitendo cha kutuma wasilisho ifikapo Ijumaa\", \"vitendo vyangu vilivyo wazi ni vipi\", au \"weka alama kipengee cha bajeti kimekamilika\".</string>
     <string name="voice_no_calendar_app">Hakuna programu ya kalenda iliyopatikana.</string>
     <string name="voice_no_mail_app">Hakuna programu ya barua pepe iliyopatikana.</string>

@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Додај у календар</string>
     <string name="voice_email_this">Пошаљи е-поштом</string>
     <string name="voice_outward_note">Отвара апликацију за календар или пошту. Ништа се не шаље док тамо не додирнете.</string>
-    <string name="voice_consent_title">Користити глас?</string>
-    <string name="voice_consent_body">Govor се претвара у текст помоћу препознавања говора на вашем телефону. На многим телефонима то се дешава на уређају; на другима Google-ова услуга може обрадити звук. MeetingMind не чува звук. Ништа се не чува на вашој листи док не кажете да или не додирнете Сачувај.</string>
-    <string name="voice_consent_accept">Настави</string>
-    <string name="voice_consent_decline">Не сада</string>
     <string name="voice_try_hint">Покушајте: \"додај радну ставку да пошаљем презентацију до петка\", \"које су ми отворене радне ставке\" или \"означи ставку буџета као готову\".</string>
     <string name="voice_no_calendar_app">Апликација за календар није пронађена.</string>
     <string name="voice_no_mail_app">Апликација за пошту није пронађена.</string>

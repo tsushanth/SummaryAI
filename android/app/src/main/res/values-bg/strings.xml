@@ -17,7 +17,6 @@
     <string name="create_account">Създаване на профил</string>
     <string name="already_have_account">Вече имате профил? Вход</string>
     <string name="dont_have_account">Нямате профил? Създайте</string>
-    <string name="auth_terms_notice">С продължаването се съгласявате с Условията за ползване и Политиката за поверителност</string>
     <string name="recordings">Записи</string>
     <string name="todos">Задачи</string>
     <string name="meetings">Срещи</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Записът върви</string>
     <string name="recording_title">Заглавие на записа</string>
     <string name="untitled_recording">Запис без заглавие</string>
-    <string name="microphone_permission_rationale">Нуждаем се от достъп до микрофона, за да записваме аудио. Моля, дайте разрешение в настройките.</string>
     <string name="grant_permission">Дай разрешение</string>
     <string name="tap_to_start_recording">Докоснете, за да започнете запис</string>
     <string name="enter_title">Въведете заглавие</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Интеграции</string>
     <string name="legal">Правна информация</string>
     <string name="about">Относно</string>
-    <string name="privacy_policy">Политика за поверителност</string>
-    <string name="terms_of_service">Условия за ползване</string>
     <string name="version">Версия</string>
     <string name="build">Компилация</string>
     <string name="help_faq">Помощ &amp; ЧЗВ</string>

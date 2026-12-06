@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">Slipp inn boten</string>
     <string name="bot_status_waiting_body">Boten venter på å bli sluppet inn. Godta Meeting Mind (eller botnavnet du valgte) i møtet ditt. Den gir opp etter 10 minutter.</string>
     <string name="bot_status_in_call_title">Nesten klar</string>
-    <string name="bot_status_in_call_body">Boten er i møtet og tar ikke opp ennå. Hvis møtet spør om den får ta opp, tillat det.</string>
     <string name="bot_failed_title">Boten tok ikke opp dette møtet</string>
     <string name="bot_failed_not_admitted">Ingen slapp inn boten fra venterommet i tide. Bli med igjen og slipp den inn når den spør.</string>
     <string name="bot_failed_removed_waiting">Boten ble fjernet fra venterommet. Be verten slippe den inn, og bli med igjen.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">Fant ikke møtet. Sjekk lenken og bli med igjen.</string>
     <string name="bot_failed_sign_in">Dette møtet slipper bare inn påloggede eller registrerte personer. Be verten tillate gjester, og bli med igjen.</string>
     <string name="bot_failed_blocked">Møtet tillot ikke at boten ble med. Be verten tillate den, og bli med igjen.</string>
-    <string name="bot_failed_permission">Opptak var ikke tillatt. Be verten tillate opptak, og bli med igjen.</string>
     <string name="bot_failed_generic">Boten kunne ikke bli med. Sjekk møtelenken og bli med igjen.</string>
     <string name="coach_starting">Starter KI-coach…</string>
     <string name="coach_listening_hint">Tips vises omtrent hvert 30. sekund når boten er i møtet og folk snakker.</string>

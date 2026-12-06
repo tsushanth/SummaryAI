@@ -17,7 +17,6 @@
     <string name="create_account">Fungua Akaunti</string>
     <string name="already_have_account">Una akaunti tayari? Ingia</string>
     <string name="dont_have_account">Huna akaunti? Fungua moja</string>
-    <string name="auth_terms_notice">Kwa kuendelea, unakubali Masharti yetu ya Huduma na Sera ya Faragha</string>
     <string name="recordings">Rekodi</string>
     <string name="todos">Vitendo vya Kufanya</string>
     <string name="meetings">Mikutano</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Kurekodi kunaendelea</string>
     <string name="recording_title">Kichwa cha Rekodi</string>
     <string name="untitled_recording">Rekodi Isiyo na Kichwa</string>
-    <string name="microphone_permission_rationale">Tunahitaji ruhusa ya kutumia maikrofoni ili kurekodi sauti. Tafadhali toa ruhusa katika mipangilio.</string>
     <string name="grant_permission">Toa Ruhusa</string>
     <string name="tap_to_start_recording">Gusa Ili Kuanza Kurekodi</string>
     <string name="enter_title">Weka kichwa</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Miunganisho</string>
     <string name="legal">Kisheria</string>
     <string name="about">Kuhusu</string>
-    <string name="privacy_policy">Sera ya Faragha</string>
-    <string name="terms_of_service">Masharti ya Huduma</string>
     <string name="version">Toleo</string>
     <string name="build">Muundo</string>
     <string name="help_faq">Msaada na Maswali Yanayoulizwa Mara kwa Mara</string>

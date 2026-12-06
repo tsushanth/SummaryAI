@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">עדכנו את האפליקציה כדי לבצע שיחות טלפון.</string>
     <string name="phone_error_account">התחברו עם חשבון אימייל, Google או Apple כדי לבצע שיחות טלפון.</string>
     <string name="phone_error_remove_failed">לא ניתן היה להסיר את המספר. נסו שוב.</string>
-    <string name="phone_consent_title">השיחה הזו תוקלט</string>
-    <string name="phone_consent_numbers">אתם מתקשרים אל %1$s ומציגים את המספר שלכם %2$s.</string>
-    <string name="phone_consent_body">שניכם תשמעו הודעה קולית על כך שהשיחה מוקלטת לפני שתוכלו לדבר. השיחה תומלל, תסוכם ותישמר בהקלטות שלכם.</string>
-    <string name="phone_consent_responsibility">המשיכו רק אם מותר לכם להקליט את השיחה הזו. אם הצד השני מתנגד, נתקו.</string>
-    <string name="phone_consent_accept">הקלטה והתקשרות</string>
     <string name="phone_no_emergency">אי אפשר להתקשר דרך האפליקציה לשירותי חירום כמו 911. בשעת חירום השתמשו באפליקציית הטלפון.</string>
-    <string name="phone_call_language">שפת ההודעה על ההקלטה</string>
-    <string name="phone_call_language_note">אחרי הודעה בשפה אחרת תושמע אותה הודעה באנגלית.</string>
     <string name="phone_call_calling">מתקשרים…</string>
     <string name="phone_call_time_limit">השיחה הזו יכולה להימשך עד %1$d דקות</string>
     <string name="phone_call_saved_hint">ההקלטה והסיכום יופיעו בהקלטות שלכם בעוד כמה דקות.</string>

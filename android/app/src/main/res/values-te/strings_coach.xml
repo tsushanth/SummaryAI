@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">బాట్‌ను లోపలికి అనుమతించండి</string>
     <string name="bot_status_waiting_body">బాట్ లోపలికి అనుమతి కోసం వేచి ఉంది. మీ సమావేశంలో Meeting Mind (లేదా మీరు ఎంచుకున్న బాట్ పేరు)ను అనుమతించండి. ఇది 10 నిమిషాల తర్వాత ఆగిపోతుంది.</string>
     <string name="bot_status_in_call_title">దాదాపు సిద్ధం</string>
-    <string name="bot_status_in_call_body">బాట్ సమావేశంలో ఉంది కానీ ఇంకా రికార్డ్ చేయడం లేదు. రికార్డ్ చేయవచ్చా అని మీ సమావేశం అడిగితే, అనుమతించండి.</string>
     <string name="bot_failed_title">బాట్ ఈ సమావేశాన్ని రికార్డ్ చేయలేదు</string>
     <string name="bot_failed_not_admitted">వెయిటింగ్ రూమ్ నుండి సమయానికి ఎవరూ బాట్‌ను లోపలికి అనుమతించలేదు. మళ్లీ చేరి, అది అడిగినప్పుడు అనుమతించండి.</string>
     <string name="bot_failed_removed_waiting">బాట్‌ను వెయిటింగ్ రూమ్ నుండి తొలగించారు. దాన్ని లోపలికి అనుమతించమని హోస్ట్‌ను అడిగి, ఆపై మళ్లీ చేరండి.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">సమావేశం కనబడలేదు. లింక్‌ను తనిఖీ చేసి మళ్లీ చేరండి.</string>
     <string name="bot_failed_sign_in">ఈ సమావేశం సైన్ ఇన్ చేసిన లేదా నమోదు చేసుకున్న వారిని మాత్రమే అనుమతిస్తుంది. అతిథులను అనుమతించమని హోస్ట్‌ను అడిగి, ఆపై మళ్లీ చేరండి.</string>
     <string name="bot_failed_blocked">సమావేశం బాట్‌ను చేరడానికి అనుమతించలేదు. దాన్ని అనుమతించమని హోస్ట్‌ను అడిగి, ఆపై మళ్లీ చేరండి.</string>
-    <string name="bot_failed_permission">రికార్డింగ్‌కు అనుమతి లేదు. రికార్డింగ్‌ను అనుమతించమని హోస్ట్‌ను అడిగి, ఆపై మళ్లీ చేరండి.</string>
     <string name="bot_failed_generic">బాట్ చేరలేకపోయింది. సమావేశ లింక్‌ను తనిఖీ చేసి మళ్లీ చేరండి.</string>
     <string name="coach_starting">AI కోచ్ ప్రారంభమవుతోంది…</string>
     <string name="coach_listening_hint">బాట్ సమావేశంలో చేరి, ప్రజలు మాట్లాడుతున్నప్పుడు సుమారు ప్రతి 30 సెకన్లకు చిట్కాలు కనిపిస్తాయి.</string>

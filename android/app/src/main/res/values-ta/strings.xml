@@ -17,7 +17,6 @@
     <string name="create_account">கணக்கை உருவாக்கு</string>
     <string name="already_have_account">ஏற்கனவே கணக்கு உள்ளதா? உள்நுழைக</string>
     <string name="dont_have_account">கணக்கு இல்லையா? ஒன்றை உருவாக்குங்கள்</string>
-    <string name="auth_terms_notice">தொடர்வதன் மூலம், எங்கள் சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்</string>
     <string name="recordings">பதிவுகள்</string>
     <string name="todos">செயல் உருப்படிகள்</string>
     <string name="meetings">கூட்டங்கள்</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">பதிவு நடந்துகொண்டிருக்கிறது</string>
     <string name="recording_title">பதிவின் தலைப்பு</string>
     <string name="untitled_recording">தலைப்பில்லாத பதிவு</string>
-    <string name="microphone_permission_rationale">ஆடியோவைப் பதிவு செய்ய மைக்ரோஃபோன் அணுகல் தேவை. அமைப்புகளில் அனுமதி வழங்கவும்.</string>
     <string name="grant_permission">அனுமதி வழங்கு</string>
     <string name="tap_to_start_recording">பதிவைத் தொடங்கத் தட்டவும்</string>
     <string name="enter_title">தலைப்பை உள்ளிடவும்</string>
@@ -148,8 +146,6 @@
     <string name="integrations">ஒருங்கிணைப்புகள்</string>
     <string name="legal">சட்டப்பூர்வம்</string>
     <string name="about">பற்றி</string>
-    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
-    <string name="terms_of_service">சேவை விதிமுறைகள்</string>
     <string name="version">பதிப்பு</string>
     <string name="build">உருவாக்கம்</string>
     <string name="help_faq">உதவி &amp; கேள்விகள்</string>

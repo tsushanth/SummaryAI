@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Добави в календара</string>
     <string name="voice_email_this">Изпрати по имейл</string>
     <string name="voice_outward_note">Отваря календара или пощенското ви приложение. Нищо не се изпраща, докато не докоснете там.</string>
-    <string name="voice_consent_title">Да използвате ли гласа си?</string>
-    <string name="voice_consent_body">Речта се преобразува в текст от разпознаването на реч на телефона ви. На много телефони това става на устройството, а на други услугата на Google може да обработва аудиото. MeetingMind не съхранява аудиото. Нищо не се запазва в списъка ви, докато не кажете „да“ или не докоснете „Запази“.</string>
-    <string name="voice_consent_accept">Продължи</string>
-    <string name="voice_consent_decline">Не сега</string>
     <string name="voice_try_hint">Опитайте: \"добави задача да изпратя презентацията до петък\", \"кои са отворените ми задачи\" или \"отбележи задачата за бюджета като готова\".</string>
     <string name="voice_no_calendar_app">Не е намерено приложение за календар.</string>
     <string name="voice_no_mail_app">Не е намерено приложение за поща.</string>

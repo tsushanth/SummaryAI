@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">আপনার এজেন্ট কী করবে?</string>
     <string name="phone_agent_prompt_hint">যেমন: একটি বার্তা নিন এবং কলারের নাম ও ফিরতি কলের জন্য একটি নম্বর জিজ্ঞেস করুন।</string>
     <string name="phone_agent_language">এজেন্ট যে ভাষায় কথা বলে</string>
-    <string name="phone_agent_recording_note">কলারেরা কল রেকর্ড হচ্ছে বলে একটি বিজ্ঞপ্তি শুনতে পাবেন। কলগুলো ট্রান্সক্রাইব ও সারাংশ করা হবে এবং আপনার রেকর্ডিংয়ে সংরক্ষিত হবে। যেখানে কল রেকর্ড করার অনুমতি আছে শুধুমাত্র সেখানেই এজেন্ট ব্যবহার করুন।</string>
     <string name="phone_agent_create">এজেন্ট তৈরি করুন</string>
     <string name="phone_agent_saving">আপনার এজেন্ট সেট আপ করা হচ্ছে। এতে এক মিনিট বা তার বেশি সময় লাগতে পারে।</string>
     <string name="phone_agent_delete">এজেন্ট মুছুন</string>

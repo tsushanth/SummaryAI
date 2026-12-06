@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Pridėti į kalendorių</string>
     <string name="voice_email_this">Siųsti el. paštu</string>
     <string name="voice_outward_note">Atidaro kalendoriaus arba pašto programą. Nieko nesiunčiama, kol ten nepaliesite.</string>
-    <string name="voice_consent_title">Naudoti balsą?</string>
-    <string name="voice_consent_body">Kalbą į tekstą paverčia jūsų telefono kalbos atpažinimas. Daugelyje telefonų tai vyksta įrenginyje, kituose garsą gali apdoroti Google paslauga. MeetingMind garso įrašo nesaugo. Nieko neišsaugoma jūsų sąraše, kol nepasakysite „taip“ arba nepaliesite Išsaugoti.</string>
-    <string name="voice_consent_accept">Tęsti</string>
-    <string name="voice_consent_decline">Ne dabar</string>
     <string name="voice_try_hint">Pabandykite: \"pridėk veiksmų punktą išsiųsti skaidres iki penktadienio\", \"kokie mano neužbaigti veiksmai\" arba \"pažymėk biudžeto punktą kaip atliktą\".</string>
     <string name="voice_no_calendar_app">Kalendoriaus programa nerasta.</string>
     <string name="voice_no_mail_app">Pašto programa nerasta.</string>

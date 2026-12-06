@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Atnaujinkite programėlę, kad galėtumėte skambinti.</string>
     <string name="phone_error_account">Norėdami skambinti, prisijunkite el. paštu, „Google“ arba „Apple“ paskyra.</string>
     <string name="phone_error_remove_failed">Nepavyko pašalinti numerio. Bandykite dar kartą.</string>
-    <string name="phone_consent_title">Šis skambutis bus įrašomas</string>
-    <string name="phone_consent_numbers">Skambinate numeriu %1$s ir rodote savo numerį %2$s.</string>
-    <string name="phone_consent_body">Prieš pradedant kalbėti, abu išgirsite pranešimą, kad skambutis įrašomas. Skambutis perrašomas į tekstą, apibendrinamas ir išsaugomas jūsų įrašuose.</string>
-    <string name="phone_consent_responsibility">Tęskite tik jei turite teisę įrašyti šį skambutį. Jei kitas asmuo prieštarauja, padėkite ragelį.</string>
-    <string name="phone_consent_accept">Įrašyti ir skambinti</string>
     <string name="phone_no_emergency">Šiuo būdu negalima skambinti pagalbos tarnyboms, pvz., 911. Kritiniu atveju naudokite telefono programėlę.</string>
-    <string name="phone_call_language">Įrašymo pranešimo kalba</string>
-    <string name="phone_call_language_note">Po pranešimo kita kalba skamba tas pats pranešimas anglų kalba.</string>
     <string name="phone_call_calling">Skambinama…</string>
     <string name="phone_call_time_limit">Šis skambutis gali trukti iki %1$d min.</string>
     <string name="phone_call_saved_hint">Įrašas ir santrauka jūsų įrašuose pasirodys po kelių minučių.</string>

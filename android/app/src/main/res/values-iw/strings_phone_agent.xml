@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">מה הסוכן שלכם צריך לעשות?</string>
     <string name="phone_agent_prompt_hint">לדוגמה: לקבל הודעה ולבקש את שם המתקשר ומספר לחזרה.</string>
     <string name="phone_agent_language">השפה שבה הסוכן מדבר</string>
-    <string name="phone_agent_recording_note">המתקשרים שומעים הודעה על כך שהשיחה מוקלטת. השיחות מומללות, מסוכמות ונשמרות בהקלטות שלכם. השתמשו בסוכן רק במקום שבו מותר לכם להקליט שיחות.</string>
     <string name="phone_agent_create">יצירת סוכן</string>
     <string name="phone_agent_saving">מגדירים את הסוכן שלכם. זה עשוי לקחת דקה או יותר.</string>
     <string name="phone_agent_delete">מחיקת הסוכן</string>

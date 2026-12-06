@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Actualitza l\'aplicació per fer trucades.</string>
     <string name="phone_error_account">Inicia la sessió amb un compte de correu electrònic, Google o Apple per fer trucades.</string>
     <string name="phone_error_remove_failed">No s\'ha pogut eliminar el número. Torna-ho a provar.</string>
-    <string name="phone_consent_title">Aquesta trucada s\'enregistrarà</string>
-    <string name="phone_consent_numbers">Trucues a %1$s i mostres el teu número %2$s.</string>
-    <string name="phone_consent_body">Tots dos sentireu un avís parlat que la trucada s\'està enregistrant abans de poder parlar. La trucada es transcriu, es resumeix i es desa als teus enregistraments.</string>
-    <string name="phone_consent_responsibility">Continua només si tens permís per enregistrar aquesta trucada. Si l\'altra persona s\'hi oposa, penja.</string>
-    <string name="phone_consent_accept">Enregistra i truca</string>
     <string name="phone_no_emergency">Això no pot trucar als serveis d\'emergència, com el 911. Utilitza l\'aplicació de telèfon en cas d\'emergència.</string>
-    <string name="phone_call_language">Idioma de l\'avís d\'enregistrament</string>
-    <string name="phone_call_language_note">Un avís en un altre idioma va seguit del mateix avís en anglès.</string>
     <string name="phone_call_calling">Trucant…</string>
     <string name="phone_call_time_limit">Aquesta trucada pot durar fins a %1$d min</string>
     <string name="phone_call_saved_hint">L\'enregistrament i el resum apareixeran als teus enregistraments d\'aquí a uns minuts.</string>

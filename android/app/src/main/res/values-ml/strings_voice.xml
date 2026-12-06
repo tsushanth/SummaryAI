@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">കലണ്ടറിൽ ചേർക്കുക</string>
     <string name="voice_email_this">ഇത് ഇമെയിൽ ചെയ്യുക</string>
     <string name="voice_outward_note">നിങ്ങളുടെ കലണ്ടർ അല്ലെങ്കിൽ മെയിൽ ആപ്പ് തുറക്കും. അവിടെ നിങ്ങൾ ടാപ്പ് ചെയ്യുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.</string>
-    <string name="voice_consent_title">ശബ്ദം ഉപയോഗിക്കണോ?</string>
-    <string name="voice_consent_body">നിങ്ങളുടെ ഫോണിലെ സ്പീച്ച് റെക്കഗ്നിഷൻ സംഭാഷണത്തെ ടെക്സ്റ്റാക്കി മാറ്റുന്നു. പല ഫോണുകളിലും ഇത് ഉപകരണത്തിൽ തന്നെയാണ് നടക്കുന്നത്; മറ്റുള്ളവയിൽ Google-ന്റെ സേവനം ഓഡിയോ പ്രോസസ് ചെയ്തേക്കാം. MeetingMind ഓഡിയോ സൂക്ഷിക്കുന്നില്ല. നിങ്ങൾ സമ്മതം പറയുകയോ സേവ് ചെയ്യുക ടാപ്പ് ചെയ്യുകയോ ചെയ്യുന്നതുവരെ നിങ്ങളുടെ ലിസ്റ്റിൽ ഒന്നും സേവ് ചെയ്യില്ല.</string>
-    <string name="voice_consent_accept">തുടരുക</string>
-    <string name="voice_consent_decline">ഇപ്പോൾ വേണ്ട</string>
     <string name="voice_try_hint">ശ്രമിക്കുക: \"വെള്ളിയാഴ്ചയ്ക്കുള്ളിൽ ഡെക്ക് അയയ്ക്കാൻ ഒരു ആക്ഷൻ ഇനം ചേർക്കുക\", \"എന്റെ തുറന്ന ആക്ഷനുകൾ ഏതൊക്കെ\", അല്ലെങ്കിൽ \"ബജറ്റ് ഇനം പൂർത്തിയായതായി അടയാളപ്പെടുത്തുക\".</string>
     <string name="voice_no_calendar_app">കലണ്ടർ ആപ്പ് കണ്ടെത്തിയില്ല.</string>
     <string name="voice_no_mail_app">മെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല.</string>

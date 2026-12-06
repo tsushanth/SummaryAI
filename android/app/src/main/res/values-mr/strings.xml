@@ -17,7 +17,6 @@
     <string name="create_account">खाते तयार करा</string>
     <string name="already_have_account">आधीच खाते आहे? साइन इन करा</string>
     <string name="dont_have_account">खाते नाही? नवीन तयार करा</string>
-    <string name="auth_terms_notice">पुढे सुरू ठेवून, तुम्ही आमच्या सेवा अटी आणि गोपनीयता धोरणाशी सहमत आहात</string>
     <string name="recordings">रेकॉर्डिंग्ज</string>
     <string name="todos">कृती आयटम</string>
     <string name="meetings">मीटिंग्ज</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">रेकॉर्डिंग सुरू आहे</string>
     <string name="recording_title">रेकॉर्डिंगचे शीर्षक</string>
     <string name="untitled_recording">शीर्षकहीन रेकॉर्डिंग</string>
-    <string name="microphone_permission_rationale">ऑडिओ रेकॉर्ड करण्यासाठी आम्हाला मायक्रोफोन अ‍ॅक्सेस हवा आहे. कृपया सेटिंग्जमध्ये परवानगी द्या.</string>
     <string name="grant_permission">परवानगी द्या</string>
     <string name="tap_to_start_recording">रेकॉर्डिंग सुरू करण्यासाठी टॅप करा</string>
     <string name="enter_title">शीर्षक टाका</string>
@@ -148,8 +146,6 @@
     <string name="integrations">इंटिग्रेशन</string>
     <string name="legal">कायदेशीर</string>
     <string name="about">माहिती</string>
-    <string name="privacy_policy">गोपनीयता धोरण</string>
-    <string name="terms_of_service">सेवा अटी</string>
     <string name="version">आवृत्ती</string>
     <string name="build">बिल्ड</string>
     <string name="help_faq">मदत आणि FAQ</string>

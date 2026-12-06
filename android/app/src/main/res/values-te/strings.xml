@@ -17,7 +17,6 @@
     <string name="create_account">ఖాతా సృష్టించండి</string>
     <string name="already_have_account">ఇప్పటికే ఖాతా ఉందా? సైన్ ఇన్ చేయండి</string>
     <string name="dont_have_account">ఖాతా లేదా? ఒకటి సృష్టించండి</string>
-    <string name="auth_terms_notice">కొనసాగడం ద్వారా, మీరు మా సేవా నిబంధనలు మరియు గోప్యతా విధానానికి అంగీకరిస్తున్నారు</string>
     <string name="recordings">రికార్డింగ్‌లు</string>
     <string name="todos">చేయవలసిన పనులు</string>
     <string name="meetings">సమావేశాలు</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">రికార్డింగ్ జరుగుతోంది</string>
     <string name="recording_title">రికార్డింగ్ శీర్షిక</string>
     <string name="untitled_recording">శీర్షిక లేని రికార్డింగ్</string>
-    <string name="microphone_permission_rationale">ఆడియో రికార్డ్ చేయడానికి మాకు మైక్రోఫోన్ యాక్సెస్ అవసరం. దయచేసి సెట్టింగ్‌లలో అనుమతి ఇవ్వండి.</string>
     <string name="grant_permission">అనుమతి ఇవ్వండి</string>
     <string name="tap_to_start_recording">రికార్డింగ్ ప్రారంభించడానికి నొక్కండి</string>
     <string name="enter_title">శీర్షికను నమోదు చేయండి</string>
@@ -148,8 +146,6 @@
     <string name="integrations">ఇంటిగ్రేషన్‌లు</string>
     <string name="legal">చట్టపరమైనవి</string>
     <string name="about">గురించి</string>
-    <string name="privacy_policy">గోప్యతా విధానం</string>
-    <string name="terms_of_service">సేవా నిబంధనలు</string>
     <string name="version">వెర్షన్</string>
     <string name="build">బిల్డ్</string>
     <string name="help_faq">సహాయం &amp; FAQ</string>

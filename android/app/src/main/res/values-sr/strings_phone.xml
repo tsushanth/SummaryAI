@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Ажурирајте апликацију да бисте упућивали телефонске позиве.</string>
     <string name="phone_error_account">Пријавите се имејлом, Google или Apple налогом да бисте упућивали телефонске позиве.</string>
     <string name="phone_error_remove_failed">Број није могао да се уклони. Покушајте поново.</string>
-    <string name="phone_consent_title">Овај позив ће бити снимљен</string>
-    <string name="phone_consent_numbers">Позивате %1$s и приказујете свој број %2$s.</string>
-    <string name="phone_consent_body">Обоје чујете изговорено обавештење да се позив снима пре него што почнете да разговарате. Позив се транскрибује, резимира и чува у ваше снимке.</string>
-    <string name="phone_consent_responsibility">Наставите само ако имате дозволу да снимате овај позив. Ако друга особа приговори, прекините позив.</string>
-    <string name="phone_consent_accept">Сними и позови</string>
     <string name="phone_no_emergency">Ово не може да позове хитне службе као што је 911. У хитном случају користите апликацију за позиве на телефону.</string>
-    <string name="phone_call_language">Језик обавештења о снимању</string>
-    <string name="phone_call_language_note">Након обавештења на другом језику следи исто обавештење на енглеском.</string>
     <string name="phone_call_calling">Позивање…</string>
     <string name="phone_call_time_limit">Овај позив може трајати до %1$d мин</string>
     <string name="phone_call_saved_hint">Снимак и резиме ће се појавити у вашим снимцима за неколико минута.</string>

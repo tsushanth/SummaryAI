@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Za klicanje posodobite aplikacijo.</string>
     <string name="phone_error_account">Za klicanje se prijavite z e-poštnim računom, računom Google ali Apple.</string>
     <string name="phone_error_remove_failed">Številke ni bilo mogoče odstraniti. Poskusite znova.</string>
-    <string name="phone_consent_title">Ta klic bo posnet</string>
-    <string name="phone_consent_numbers">Kličete %1$s in prikazujete svojo številko %2$s.</string>
-    <string name="phone_consent_body">Oba boste pred pogovorom slišala govorjeno obvestilo, da se klic snema. Klic bo prepisan, povzet in shranjen med vaše posnetke.</string>
-    <string name="phone_consent_responsibility">Nadaljujte le, če smete snemati ta klic. Če drugi udeleženec ugovarja, prekinite klic.</string>
-    <string name="phone_consent_accept">Snemaj in pokliči</string>
     <string name="phone_no_emergency">S tem ni mogoče poklicati nujnih služb, kot je 911. V sili uporabite aplikacijo za klicanje v telefonu.</string>
-    <string name="phone_call_language">Jezik obvestila o snemanju</string>
-    <string name="phone_call_language_note">Obvestilu v drugem jeziku sledi isto obvestilo v angleščini.</string>
     <string name="phone_call_calling">Klicanje …</string>
     <string name="phone_call_time_limit">Ta klic lahko traja do %1$d min</string>
     <string name="phone_call_saved_hint">Posnetek in povzetek bosta med vašimi posnetki na voljo čez nekaj minut.</string>

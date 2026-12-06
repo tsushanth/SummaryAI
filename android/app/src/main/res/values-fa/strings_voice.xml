@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">افزودن به تقویم</string>
     <string name="voice_email_this">ارسال با ایمیل</string>
     <string name="voice_outward_note">برنامه تقویم یا ایمیل شما باز می‌شود. تا زمانی که در آن‌جا لمس نکنید، چیزی ارسال نمی‌شود.</string>
-    <string name="voice_consent_title">از صدای خود استفاده می‌کنید؟</string>
-    <string name="voice_consent_body">گفتار شما توسط تشخیص گفتار تلفن همراهتان به متن تبدیل می‌شود. در بسیاری از گوشی‌ها این کار روی خود دستگاه انجام می‌شود؛ در بقیه ممکن است سرویس Google صدا را پردازش کند. MeetingMind صدا را نگه نمی‌دارد. تا زمانی که بله نگویید یا ذخیره را لمس نکنید، چیزی در فهرست شما ذخیره نمی‌شود.</string>
-    <string name="voice_consent_accept">ادامه</string>
-    <string name="voice_consent_decline">فعلاً نه</string>
     <string name="voice_try_hint">امتحان کنید: «یک مورد اقدام برای ارسال اسلایدها تا جمعه اضافه کن»، «اقدام‌های باز من چیست» یا «مورد بودجه را انجام‌شده علامت بزن».</string>
     <string name="voice_no_calendar_app">برنامه تقویم پیدا نشد.</string>
     <string name="voice_no_mail_app">برنامه ایمیل پیدا نشد.</string>
