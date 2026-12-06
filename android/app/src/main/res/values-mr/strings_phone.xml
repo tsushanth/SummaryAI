@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">फोन कॉल करण्यासाठी अ‍ॅप अपडेट करा.</string>
     <string name="phone_error_account">फोन कॉल करण्यासाठी ईमेल, Google किंवा Apple खात्याने साइन इन करा.</string>
     <string name="phone_error_remove_failed">नंबर काढता आला नाही. पुन्हा प्रयत्न करा.</string>
-    <string name="phone_consent_title">हा कॉल रेकॉर्ड केला जाईल</string>
-    <string name="phone_consent_numbers">तुम्ही %1$s ला कॉल करत आहात आणि तुमचा नंबर %2$s दाखवत आहात.</string>
-    <string name="phone_consent_body">तुम्ही बोलण्यापूर्वी, कॉल रेकॉर्ड होत असल्याची बोललेली सूचना तुम्हा दोघांना ऐकू येते. कॉलचे ट्रान्सक्रिप्शन आणि सारांश केला जातो आणि तो तुमच्या रेकॉर्डिंगमध्ये सेव्ह होतो.</string>
-    <string name="phone_consent_responsibility">हा कॉल रेकॉर्ड करण्याची तुम्हाला परवानगी असेल तरच पुढे जा. समोरच्या व्यक्तीने हरकत घेतल्यास कॉल बंद करा.</string>
-    <string name="phone_consent_accept">रेकॉर्ड करा आणि कॉल करा</string>
     <string name="phone_no_emergency">यावरून 911 सारख्या आपत्कालीन सेवांना कॉल करता येत नाही. आणीबाणीत तुमचे फोन अ‍ॅप वापरा.</string>
-    <string name="phone_call_language">रेकॉर्डिंग सूचनेची भाषा</string>
-    <string name="phone_call_language_note">दुसऱ्या भाषेतील सूचनेनंतर तीच सूचना इंग्रजीत ऐकवली जाते.</string>
     <string name="phone_call_calling">कॉल करत आहे…</string>
     <string name="phone_call_time_limit">हा कॉल जास्तीत जास्त %1$d मिनिटे चालू शकतो</string>
     <string name="phone_call_saved_hint">रेकॉर्डिंग आणि सारांश काही मिनिटांत तुमच्या रेकॉर्डिंगमध्ये दिसेल.</string>

@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Dodaj v koledar</string>
     <string name="voice_email_this">Pošlji po e-pošti</string>
     <string name="voice_outward_note">Odpre aplikacijo za koledar ali e-pošto. Nič se ne pošlje, dokler tam ne tapnete.</string>
-    <string name="voice_consent_title">Želite uporabiti glas?</string>
-    <string name="voice_consent_body">Govor v besedilo pretvori prepoznavanje govora v vašem telefonu. Pri mnogih telefonih to poteka v napravi, pri drugih lahko zvok obdela Googlova storitev. MeetingMind zvoka ne hrani. Nič se ne shrani na vaš seznam, dokler ne rečete da ali tapnete Shrani.</string>
-    <string name="voice_consent_accept">Naprej</string>
-    <string name="voice_consent_decline">Ne zdaj</string>
     <string name="voice_try_hint">Poskusite: \"dodaj nalogo za pošiljanje predstavitve do petka\", \"katere so moje odprte naloge\" ali \"označi postavko proračuna kot opravljeno\".</string>
     <string name="voice_no_calendar_app">Aplikacije za koledar ni mogoče najti.</string>
     <string name="voice_no_mail_app">Aplikacije za e-pošto ni mogoče najti.</string>

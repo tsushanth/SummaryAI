@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Čo má váš agent robiť?</string>
     <string name="phone_agent_prompt_hint">Napríklad: Zober správu a požiadaj volajúceho o meno a číslo na spätné volanie.</string>
     <string name="phone_agent_language">Jazyk, ktorým agent hovorí</string>
-    <string name="phone_agent_recording_note">Volajúci počujú upozornenie, že hovor sa nahráva. Hovory sa prepisujú, zhŕňajú a ukladajú do vašich nahrávok. Agenta používajte iba tam, kde máte povolené nahrávať hovory.</string>
     <string name="phone_agent_create">Vytvoriť agenta</string>
     <string name="phone_agent_saving">Nastavuje sa váš agent. Môže to trvať minútu alebo dlhšie.</string>
     <string name="phone_agent_delete">Odstrániť agenta</string>

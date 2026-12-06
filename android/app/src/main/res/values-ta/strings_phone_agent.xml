@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">உங்கள் ஏஜென்ட் என்ன செய்ய வேண்டும்?</string>
     <string name="phone_agent_prompt_hint">எடுத்துக்காட்டு: செய்தியைப் பெற்றுக்கொண்டு, அழைப்பவரின் பெயரையும் மீண்டும் அழைக்க ஓர் எண்ணையும் கேளுங்கள்.</string>
     <string name="phone_agent_language">ஏஜென்ட் பேசும் மொழி</string>
-    <string name="phone_agent_recording_note">அழைப்பு பதிவு செய்யப்படுவதாக அழைப்பவர்களுக்கு அறிவிப்பு ஒலிக்கும். அழைப்புகள் எழுத்தாக்கம் செய்யப்பட்டு, சுருக்கப்பட்டு, உங்கள் பதிவுகளில் சேமிக்கப்படும். அழைப்புகளைப் பதிவு செய்ய அனுமதி உள்ள இடங்களில் மட்டுமே ஏஜென்ட்டைப் பயன்படுத்தவும்.</string>
     <string name="phone_agent_create">ஏஜென்ட்டை உருவாக்கு</string>
     <string name="phone_agent_saving">உங்கள் ஏஜென்ட் அமைக்கப்படுகிறது. இதற்கு ஒரு நிமிடம் அல்லது அதிக நேரம் ஆகலாம்.</string>
     <string name="phone_agent_delete">ஏஜென்ட்டை நீக்கு</string>

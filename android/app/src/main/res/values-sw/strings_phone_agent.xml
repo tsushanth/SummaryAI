@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Wakala wako afanye nini?</string>
     <string name="phone_agent_prompt_hint">Kwa mfano: Chukua ujumbe, na uulize jina la mpigaji na nambari ya kumpigia tena.</string>
     <string name="phone_agent_language">Lugha ambayo wakala anazungumza</string>
-    <string name="phone_agent_recording_note">Wapigaji wanasikia tangazo kwamba simu inarekodiwa. Simu zinanukuliwa, zinafupishwa na kuhifadhiwa kwenye rekodi zako. Tumia wakala tu mahali ambapo unaruhusiwa kurekodi simu.</string>
     <string name="phone_agent_create">Unda wakala</string>
     <string name="phone_agent_saving">Inaandaa wakala wako. Hii inaweza kuchukua dakika moja au zaidi.</string>
     <string name="phone_agent_delete">Futa wakala</string>

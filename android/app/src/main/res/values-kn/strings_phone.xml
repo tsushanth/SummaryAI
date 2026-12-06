@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">ಫೋನ್ ಕರೆಗಳನ್ನು ಮಾಡಲು ಆ್ಯಪ್ ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.</string>
     <string name="phone_error_account">ಫೋನ್ ಕರೆಗಳನ್ನು ಮಾಡಲು ಇಮೇಲ್, Google ಅಥವಾ Apple ಖಾತೆಯೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
     <string name="phone_error_remove_failed">ಸಂಖ್ಯೆಯನ್ನು ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
-    <string name="phone_consent_title">ಈ ಕರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುತ್ತದೆ</string>
-    <string name="phone_consent_numbers">ನೀವು %1$s ಗೆ ಕರೆ ಮಾಡುತ್ತಿದ್ದೀರಿ ಮತ್ತು ನಿಮ್ಮ ಸಂಖ್ಯೆ %2$s ಅನ್ನು ತೋರಿಸುತ್ತಿದ್ದೀರಿ.</string>
-    <string name="phone_consent_body">ನೀವು ಮಾತನಾಡುವ ಮೊದಲು ಕರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ ಎಂಬ ಧ್ವನಿ ಸೂಚನೆಯನ್ನು ನೀವಿಬ್ಬರೂ ಕೇಳುತ್ತೀರಿ. ಕರೆಯನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಿ, ಸಾರಾಂಶ ಮಾಡಿ ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ.</string>
-    <string name="phone_consent_responsibility">ಈ ಕರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲು ನಿಮಗೆ ಅನುಮತಿ ಇದ್ದರೆ ಮಾತ್ರ ಮುಂದುವರಿಸಿ. ಇನ್ನೊಬ್ಬರು ಆಕ್ಷೇಪಿಸಿದರೆ, ಕರೆಯನ್ನು ಕಟ್ ಮಾಡಿ.</string>
-    <string name="phone_consent_accept">ರೆಕಾರ್ಡ್ ಮಾಡಿ ಕರೆ ಮಾಡಿ</string>
     <string name="phone_no_emergency">ಇದು 911 ನಂತಹ ತುರ್ತು ಸೇವೆಗಳಿಗೆ ಕರೆ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ತುರ್ತು ಸಂದರ್ಭದಲ್ಲಿ ನಿಮ್ಮ ಫೋನ್ ಆ್ಯಪ್ ಬಳಸಿ.</string>
-    <string name="phone_call_language">ರೆಕಾರ್ಡಿಂಗ್ ಸೂಚನೆಯ ಭಾಷೆ</string>
-    <string name="phone_call_language_note">ಬೇರೆ ಭಾಷೆಯ ಸೂಚನೆಯ ನಂತರ ಅದೇ ಸೂಚನೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ.</string>
     <string name="phone_call_calling">ಕರೆ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
     <string name="phone_call_time_limit">ಈ ಕರೆ ಗರಿಷ್ಠ %1$d ನಿಮಿಷ ನಡೆಯಬಹುದು</string>
     <string name="phone_call_saved_hint">ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಸಾರಾಂಶ ಕೆಲವು ನಿಮಿಷಗಳಲ್ಲಿ ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.</string>

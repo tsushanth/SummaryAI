@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">നിങ്ങളുടെ ഏജന്റ് എന്താണ് ചെയ്യേണ്ടത്?</string>
     <string name="phone_agent_prompt_hint">ഉദാഹരണത്തിന്: സന്ദേശം സ്വീകരിക്കുക, വിളിക്കുന്നയാളുടെ പേരും തിരികെ വിളിക്കാനുള്ള നമ്പറും ചോദിക്കുക.</string>
     <string name="phone_agent_language">ഏജന്റ് സംസാരിക്കുന്ന ഭാഷ</string>
-    <string name="phone_agent_recording_note">കോൾ റെക്കോർഡ് ചെയ്യുന്നുവെന്ന അറിയിപ്പ് വിളിക്കുന്നവർ കേൾക്കും. കോളുകൾ ട്രാൻസ്ക്രൈബ് ചെയ്യുകയും സംഗ്രഹിക്കുകയും നിങ്ങളുടെ റെക്കോർഡിംഗുകളിൽ സേവ് ചെയ്യുകയും ചെയ്യും. കോളുകൾ റെക്കോർഡ് ചെയ്യാൻ അനുവാദമുള്ളിടത്ത് മാത്രം ഏജന്റിനെ ഉപയോഗിക്കുക.</string>
     <string name="phone_agent_create">ഏജന്റിനെ സൃഷ്ടിക്കുക</string>
     <string name="phone_agent_saving">നിങ്ങളുടെ ഏജന്റിനെ സജ്ജമാക്കുന്നു. ഇതിന് ഒരു മിനിറ്റോ അതിലധികമോ എടുത്തേക്കാം.</string>
     <string name="phone_agent_delete">ഏജന്റിനെ ഇല്ലാതാക്കുക</string>

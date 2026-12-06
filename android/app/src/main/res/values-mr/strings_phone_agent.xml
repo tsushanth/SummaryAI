@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">तुमच्या एजंटने काय करावे?</string>
     <string name="phone_agent_prompt_hint">उदाहरणार्थ: निरोप घ्या, आणि कॉल करणाऱ्याचे नाव व परत कॉल करण्यासाठी नंबर विचारा.</string>
     <string name="phone_agent_language">एजंट बोलतो ती भाषा</string>
-    <string name="phone_agent_recording_note">कॉल करणाऱ्यांना कॉल रेकॉर्ड होत असल्याची सूचना ऐकू येते. कॉलचे ट्रान्सक्रिप्शन आणि सारांश केला जातो आणि ते तुमच्या रेकॉर्डिंगमध्ये सेव्ह होतात. कॉल रेकॉर्ड करण्याची परवानगी असेल तेथेच एजंट वापरा.</string>
     <string name="phone_agent_create">एजंट तयार करा</string>
     <string name="phone_agent_saving">तुमचा एजंट सेट केला जात आहे. यास एक मिनिट किंवा जास्त वेळ लागू शकतो.</string>
     <string name="phone_agent_delete">एजंट हटवा</string>

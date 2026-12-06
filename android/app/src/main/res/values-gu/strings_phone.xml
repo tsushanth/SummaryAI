@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">ફોન કૉલ કરવા માટે એપ અપડેટ કરો.</string>
     <string name="phone_error_account">ફોન કૉલ કરવા માટે ઇમેઇલ, Google અથવા Apple એકાઉન્ટથી સાઇન ઇન કરો.</string>
     <string name="phone_error_remove_failed">નંબર દૂર કરી શકાયો નથી. ફરી પ્રયાસ કરો.</string>
-    <string name="phone_consent_title">આ કૉલ રેકોર્ડ કરવામાં આવશે</string>
-    <string name="phone_consent_numbers">તમે %1$s પર કૉલ કરી રહ્યા છો અને તમારો નંબર %2$s દેખાડી રહ્યા છો.</string>
-    <string name="phone_consent_body">તમે વાત કરો તે પહેલાં તમને બંનેને કૉલ રેકોર્ડ થઈ રહ્યો છે એવી બોલાયેલી સૂચના સંભળાશે. કૉલનું ટ્રાન્સક્રિપ્શન અને સારાંશ બને છે અને તે તમારા રેકોર્ડિંગમાં સાચવવામાં આવે છે.</string>
-    <string name="phone_consent_responsibility">આ કૉલ રેકોર્ડ કરવાની તમને મંજૂરી હોય તો જ આગળ વધો. જો સામેની વ્યક્તિ વાંધો ઉઠાવે, તો કૉલ કાપી નાખો.</string>
-    <string name="phone_consent_accept">રેકોર્ડ કરો અને કૉલ કરો</string>
     <string name="phone_no_emergency">આનાથી 911 જેવી ઇમરજન્સી સેવાઓને કૉલ થઈ શકતો નથી. ઇમરજન્સીમાં તમારી ફોન એપનો ઉપયોગ કરો.</string>
-    <string name="phone_call_language">રેકોર્ડિંગ સૂચનાની ભાષા</string>
-    <string name="phone_call_language_note">અન્ય ભાષામાં સૂચના પછી તે જ સૂચના અંગ્રેજીમાં સંભળાય છે.</string>
     <string name="phone_call_calling">કૉલ કરી રહ્યા છીએ…</string>
     <string name="phone_call_time_limit">આ કૉલ વધુમાં વધુ %1$d મિનિટ ચાલી શકે છે</string>
     <string name="phone_call_saved_hint">રેકોર્ડિંગ અને સારાંશ થોડી મિનિટોમાં તમારા રેકોર્ડિંગમાં દેખાશે.</string>

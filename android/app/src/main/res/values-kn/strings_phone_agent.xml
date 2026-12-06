@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">ನಿಮ್ಮ ಏಜೆಂಟ್ ಏನು ಮಾಡಬೇಕು?</string>
     <string name="phone_agent_prompt_hint">ಉದಾಹರಣೆಗೆ: ಸಂದೇಶವನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ, ಮತ್ತು ಕರೆ ಮಾಡಿದವರ ಹೆಸರು ಹಾಗೂ ಮರಳಿ ಕರೆ ಮಾಡಲು ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಕೇಳಿ.</string>
     <string name="phone_agent_language">ಏಜೆಂಟ್ ಮಾತನಾಡುವ ಭಾಷೆ</string>
-    <string name="phone_agent_recording_note">ಕರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ ಎಂಬ ಸೂಚನೆಯನ್ನು ಕರೆ ಮಾಡುವವರು ಕೇಳುತ್ತಾರೆ. ಕರೆಗಳನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಿ, ಸಾರಾಂಶ ಮಾಡಿ ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಕರೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲು ಅನುಮತಿ ಇರುವಲ್ಲಿ ಮಾತ್ರ ಏಜೆಂಟ್ ಅನ್ನು ಬಳಸಿ.</string>
     <string name="phone_agent_create">ಏಜೆಂಟ್ ರಚಿಸಿ</string>
     <string name="phone_agent_saving">ನಿಮ್ಮ ಏಜೆಂಟ್ ಅನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ. ಇದಕ್ಕೆ ಒಂದು ನಿಮಿಷ ಅಥವಾ ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಗಬಹುದು.</string>
     <string name="phone_agent_delete">ಏಜೆಂಟ್ ಅಳಿಸಿ</string>

@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Ažurirajte aplikaciju da biste mogli telefonirati.</string>
     <string name="phone_error_account">Prijavite se s računom e-pošte, Google ili Apple računom da biste mogli telefonirati.</string>
     <string name="phone_error_remove_failed">Broj nije bilo moguće ukloniti. Pokušajte ponovno.</string>
-    <string name="phone_consent_title">Ovaj poziv bit će snimljen</string>
-    <string name="phone_consent_numbers">Zovete %1$s i prikazujete svoj broj %2$s.</string>
-    <string name="phone_consent_body">Oboje čujete govorno obavještenje da se poziv snima prije nego što možete razgovarati. Poziv se transkribira, sažima i sprema u vaše snimke.</string>
-    <string name="phone_consent_responsibility">Nastavite samo ako smijete snimati ovaj poziv. Ako druga osoba prigovori, prekinite poziv.</string>
-    <string name="phone_consent_accept">Snimi i nazovi</string>
     <string name="phone_no_emergency">Ovim se ne mogu zvati hitne službe poput 911. U hitnim slučajevima koristite aplikaciju za telefon.</string>
-    <string name="phone_call_language">Jezik obavijesti o snimanju</string>
-    <string name="phone_call_language_note">Obavijest na drugom jeziku slijedi ista obavijest na engleskom.</string>
     <string name="phone_call_calling">Zovem…</string>
     <string name="phone_call_time_limit">Ovaj poziv može trajati do %1$d min</string>
     <string name="phone_call_saved_hint">Snimka i sažetak pojavit će se u vašim snimkama za nekoliko minuta.</string>

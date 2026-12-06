@@ -17,7 +17,6 @@
     <string name="create_account">ایجاد حساب</string>
     <string name="already_have_account">حساب دارید؟ وارد شوید</string>
     <string name="dont_have_account">حساب ندارید؟ یکی بسازید</string>
-    <string name="auth_terms_notice">با ادامه دادن، شرایط خدمات و سیاست حفظ حریم خصوصی را می‌پذیرید</string>
     <string name="recordings">ضبط‌ها</string>
     <string name="todos">اقدامات</string>
     <string name="meetings">جلسات</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">ضبط در حال انجام است</string>
     <string name="recording_title">عنوان ضبط</string>
     <string name="untitled_recording">ضبط بدون عنوان</string>
-    <string name="microphone_permission_rationale">برای ضبط صدا به دسترسی میکروفون نیاز داریم. لطفاً در تنظیمات مجوز را بدهید.</string>
     <string name="grant_permission">دادن مجوز</string>
     <string name="tap_to_start_recording">برای شروع ضبط ضربه بزنید</string>
     <string name="enter_title">عنوان را وارد کنید</string>
@@ -148,8 +146,6 @@
     <string name="integrations">یکپارچه‌سازی‌ها</string>
     <string name="legal">حقوقی</string>
     <string name="about">درباره</string>
-    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
-    <string name="terms_of_service">شرایط استفاده از خدمات</string>
     <string name="version">نسخه</string>
     <string name="build">بیلد</string>
     <string name="help_faq">راهنما و سؤالات متداول</string>

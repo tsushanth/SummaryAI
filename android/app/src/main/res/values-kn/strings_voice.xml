@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ</string>
     <string name="voice_email_this">ಇದನ್ನು ಇಮೇಲ್ ಮಾಡಿ</string>
     <string name="voice_outward_note">ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್ ಅಥವಾ ಮೇಲ್ ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ. ನೀವು ಅಲ್ಲಿ ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ಏನನ್ನೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.</string>
-    <string name="voice_consent_title">ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಬಳಸಬೇಕೆ?</string>
-    <string name="voice_consent_body">ನಿಮ್ಮ ಫೋನ್‌ನ ಸ್ಪೀಚ್ ರೆಕಗ್ನಿಷನ್ ಮಾತನ್ನು ಪಠ್ಯವಾಗಿ ಪರಿವರ್ತಿಸುತ್ತದೆ. ಅನೇಕ ಫೋನ್‌ಗಳಲ್ಲಿ ಇದು ಸಾಧನದಲ್ಲೇ ನಡೆಯುತ್ತದೆ; ಇತರ ಫೋನ್‌ಗಳಲ್ಲಿ Google ಸೇವೆ ಆಡಿಯೊವನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸಬಹುದು. MeetingMind ಆಡಿಯೊವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುವುದಿಲ್ಲ. ನೀವು ಹೌದು ಎಂದು ಹೇಳುವವರೆಗೆ ಅಥವಾ ಉಳಿಸಿ ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ನಿಮ್ಮ ಪಟ್ಟಿಗೆ ಏನನ್ನೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.</string>
-    <string name="voice_consent_accept">ಮುಂದುವರಿಸಿ</string>
-    <string name="voice_consent_decline">ಈಗ ಬೇಡ</string>
     <string name="voice_try_hint">ಪ್ರಯತ್ನಿಸಿ: \"ಶುಕ್ರವಾರದೊಳಗೆ ಡೆಕ್ ಕಳುಹಿಸಲು ಕ್ರಿಯಾ ಅಂಶ ಸೇರಿಸಿ\", \"ನನ್ನ ಬಾಕಿ ಕ್ರಿಯೆಗಳೇನು\", ಅಥವಾ \"ಬಜೆಟ್ ಅಂಶ ಮುಗಿದಿದೆ ಎಂದು ಗುರುತಿಸಿ\".</string>
     <string name="voice_no_calendar_app">ಯಾವುದೇ ಕ್ಯಾಲೆಂಡರ್ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ.</string>
     <string name="voice_no_mail_app">ಯಾವುದೇ ಮೇಲ್ ಆ್ಯಪ್ ಸಿಗಲಿಲ್ಲ.</string>

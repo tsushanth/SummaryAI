@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">ఫోన్ కాల్స్ చేయడానికి యాప్‌ను అప్‌డేట్ చేయండి.</string>
     <string name="phone_error_account">ఫోన్ కాల్స్ చేయడానికి ఇమెయిల్, Google లేదా Apple ఖాతాతో సైన్ ఇన్ చేయండి.</string>
     <string name="phone_error_remove_failed">నంబర్‌ను తీసివేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
-    <string name="phone_consent_title">ఈ కాల్ రికార్డ్ చేయబడుతుంది</string>
-    <string name="phone_consent_numbers">మీరు %1$s కు కాల్ చేస్తున్నారు, మీ నంబర్ %2$s చూపబడుతోంది.</string>
-    <string name="phone_consent_body">మీరు మాట్లాడే ముందు, కాల్ రికార్డ్ అవుతోందని మీ ఇద్దరికీ మాటల ద్వారా నోటీసు వినిపిస్తుంది. కాల్ ట్రాన్స్‌క్రైబ్ చేయబడి, సారాంశం రూపొందించి, మీ రికార్డింగ్‌లలో సేవ్ చేయబడుతుంది.</string>
-    <string name="phone_consent_responsibility">ఈ కాల్‌ను రికార్డ్ చేయడానికి మీకు అనుమతి ఉంటేనే కొనసాగండి. అవతలి వ్యక్తి అభ్యంతరం చెబితే కాల్ ముగించండి.</string>
-    <string name="phone_consent_accept">రికార్డ్ చేసి కాల్ చేయి</string>
     <string name="phone_no_emergency">దీని ద్వారా 911 వంటి అత్యవసర సేవలకు కాల్ చేయలేరు. అత్యవసర సమయంలో మీ ఫోన్ యాప్‌ను ఉపయోగించండి.</string>
-    <string name="phone_call_language">రికార్డింగ్ నోటీసు భాష</string>
-    <string name="phone_call_language_note">మరొక భాషలో నోటీసు తర్వాత అదే నోటీసు ఇంగ్లీష్‌లో వినిపిస్తుంది.</string>
     <string name="phone_call_calling">కాల్ చేస్తోంది…</string>
     <string name="phone_call_time_limit">ఈ కాల్ గరిష్టంగా %1$d నిమిషాలు ఉండవచ్చు</string>
     <string name="phone_call_saved_hint">రికార్డింగ్ మరియు సారాంశం కొన్ని నిమిషాల్లో మీ రికార్డింగ్‌లలో కనిపిస్తాయి.</string>

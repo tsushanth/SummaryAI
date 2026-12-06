@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Какво да прави агентът ви?</string>
     <string name="phone_agent_prompt_hint">Например: Приеми съобщение и попитай обаждащия се за името му и номер за обратно повикване.</string>
     <string name="phone_agent_language">Език, на който говори агентът</string>
-    <string name="phone_agent_recording_note">Обаждащите се чуват съобщение, че разговорът се записва. Разговорите се транскрибират, обобщават и се запазват във вашите записи. Използвайте агента само там, където имате право да записвате разговори.</string>
     <string name="phone_agent_create">Създай агент</string>
     <string name="phone_agent_saving">Агентът ви се настройва. Това може да отнеме минута или повече.</string>
     <string name="phone_agent_delete">Изтрий агента</string>

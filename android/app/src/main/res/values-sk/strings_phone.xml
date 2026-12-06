@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Ak chcete telefonovať, aktualizujte aplikáciu.</string>
     <string name="phone_error_account">Ak chcete telefonovať, prihláste sa e-mailom alebo účtom Google či Apple.</string>
     <string name="phone_error_remove_failed">Číslo sa nepodarilo odstrániť. Skúste to znova.</string>
-    <string name="phone_consent_title">Tento hovor sa bude nahrávať</string>
-    <string name="phone_consent_numbers">Voláte na číslo %1$s a zobrazuje sa vaše číslo %2$s.</string>
-    <string name="phone_consent_body">Vy obaja si pred začiatkom rozhovoru vypočujete hlasové upozornenie, že hovor sa nahráva. Hovor sa prepíše, zhrnie a uloží do vašich nahrávok.</string>
-    <string name="phone_consent_responsibility">Pokračujte, iba ak máte povolenie tento hovor nahrávať. Ak druhá osoba namieta, zložte.</string>
-    <string name="phone_consent_accept">Nahrávať a volať</string>
     <string name="phone_no_emergency">Tu nemožno volať záchranné služby, napríklad 911. V núdzi použite aplikáciu Telefón.</string>
-    <string name="phone_call_language">Jazyk upozornenia na nahrávanie</string>
-    <string name="phone_call_language_note">Po upozornení v inom jazyku nasleduje rovnaké upozornenie v angličtine.</string>
     <string name="phone_call_calling">Volanie…</string>
     <string name="phone_call_time_limit">Tento hovor môže trvať najviac %1$d min</string>
     <string name="phone_call_saved_hint">Nahrávka a zhrnutie sa zobrazia vo vašich nahrávkach o niekoľko minút.</string>

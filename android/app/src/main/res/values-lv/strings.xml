@@ -17,7 +17,6 @@
     <string name="create_account">Izveidot kontu</string>
     <string name="already_have_account">Jau ir konts? Pieteikties</string>
     <string name="dont_have_account">Nav konta? Izveidojiet</string>
-    <string name="auth_terms_notice">Turpinot jūs piekrītat mūsu pakalpojumu sniegšanas noteikumiem un privātuma politikai</string>
     <string name="recordings">Ieraksti</string>
     <string name="todos">Uzdevumi</string>
     <string name="meetings">Sapulces</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Notiek ierakstīšana</string>
     <string name="recording_title">Ieraksta nosaukums</string>
     <string name="untitled_recording">Ieraksts bez nosaukuma</string>
-    <string name="microphone_permission_rationale">Lai ierakstītu audio, mums nepieciešama piekļuve mikrofonam. Lūdzu, piešķiriet atļauju iestatījumos.</string>
     <string name="grant_permission">Piešķirt atļauju</string>
     <string name="tap_to_start_recording">Pieskarieties, lai sāktu ierakstīšanu</string>
     <string name="enter_title">Ievadiet nosaukumu</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Integrācijas</string>
     <string name="legal">Juridiskā informācija</string>
     <string name="about">Par lietotni</string>
-    <string name="privacy_policy">Privātuma politika</string>
-    <string name="terms_of_service">Pakalpojumu noteikumi</string>
     <string name="version">Versija</string>
     <string name="build">Būvējums</string>
     <string name="help_faq">Palīdzība un BUJ</string>

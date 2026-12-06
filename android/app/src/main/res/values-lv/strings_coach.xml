@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">Ielaidiet robotu</string>
     <string name="bot_status_waiting_body">Robots gaida, lai to ielaistu. Savā sapulcē apstipriniet Meeting Mind (vai jūsu izvēlēto robota nosaukumu). Pēc 10 minūtēm tas padosies.</string>
     <string name="bot_status_in_call_title">Gandrīz gatavs</string>
-    <string name="bot_status_in_call_body">Robots ir sapulcē, bet vēl neieraksta. Ja sapulcē tiek jautāts, vai drīkst ierakstīt, atļaujiet.</string>
     <string name="bot_failed_title">Robots šo sapulci neierakstīja</string>
     <string name="bot_failed_not_admitted">Neviens laikus neielaida robotu no uzgaidāmās telpas. Pievienojieties vēlreiz un apstipriniet robotu, kad tas lūgs.</string>
     <string name="bot_failed_removed_waiting">Robots tika izņemts no uzgaidāmās telpas. Palūdziet rīkotājam to ielaist un pievienojieties vēlreiz.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">Sapulce netika atrasta. Pārbaudiet saiti un pievienojieties vēlreiz.</string>
     <string name="bot_failed_sign_in">Šajā sapulcē tiek ielaisti tikai pierakstījušies vai reģistrēti cilvēki. Palūdziet rīkotājam atļaut viesus un pievienojieties vēlreiz.</string>
     <string name="bot_failed_blocked">Sapulce neļāva robotam pievienoties. Palūdziet rīkotājam to atļaut un pievienojieties vēlreiz.</string>
-    <string name="bot_failed_permission">Ierakstīšana netika atļauta. Palūdziet rīkotājam atļaut ierakstīšanu un pievienojieties vēlreiz.</string>
     <string name="bot_failed_generic">Robots nevarēja pievienoties. Pārbaudiet sapulces saiti un pievienojieties vēlreiz.</string>
     <string name="coach_starting">Startē MI treneri…</string>
     <string name="coach_listening_hint">Padomi parādās aptuveni ik pēc 30 sekundēm, kad robots ir sapulcē un cilvēki runā.</string>

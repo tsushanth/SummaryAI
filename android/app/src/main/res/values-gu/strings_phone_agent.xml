@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">તમારા એજન્ટે શું કરવું જોઈએ?</string>
     <string name="phone_agent_prompt_hint">ઉદાહરણ તરીકે: સંદેશ લો, અને કૉલ કરનારનું નામ તથા પાછો કૉલ કરવા માટેનો નંબર પૂછો.</string>
     <string name="phone_agent_language">એજન્ટ જે ભાષામાં બોલે છે</string>
-    <string name="phone_agent_recording_note">કૉલ કરનારાઓને કૉલ રેકોર્ડ થઈ રહ્યો છે એવી સૂચના સંભળાય છે. કૉલનું ટ્રાન્સક્રિપ્શન અને સારાંશ બને છે અને તે તમારા રેકોર્ડિંગમાં સાચવવામાં આવે છે. એજન્ટનો ઉપયોગ ફક્ત જ્યાં કૉલ રેકોર્ડ કરવાની મંજૂરી હોય ત્યાં જ કરો.</string>
     <string name="phone_agent_create">એજન્ટ બનાવો</string>
     <string name="phone_agent_saving">તમારો એજન્ટ સેટ કરવામાં આવી રહ્યો છે. તેમાં એક મિનિટ કે તેથી વધુ સમય લાગી શકે છે.</string>
     <string name="phone_agent_delete">એજન્ટ ડિલીટ કરો</string>

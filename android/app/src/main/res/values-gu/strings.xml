@@ -17,7 +17,6 @@
     <string name="create_account">એકાઉન્ટ બનાવો</string>
     <string name="already_have_account">પહેલેથી એકાઉન્ટ છે? સાઇન ઇન કરો</string>
     <string name="dont_have_account">એકાઉન્ટ નથી? એક બનાવો</string>
-    <string name="auth_terms_notice">ચાલુ રાખીને, તમે અમારી સેવાની શરતો અને ગોપનીયતા નીતિ સાથે સંમત થાઓ છો</string>
     <string name="recordings">રેકોર્ડિંગ્સ</string>
     <string name="todos">એક્શન આઇટમ્સ</string>
     <string name="meetings">મીટિંગ્સ</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">રેકોર્ડિંગ ચાલુ છે</string>
     <string name="recording_title">રેકોર્ડિંગનું શીર્ષક</string>
     <string name="untitled_recording">શીર્ષક વગરનું રેકોર્ડિંગ</string>
-    <string name="microphone_permission_rationale">ઑડિયો રેકોર્ડ કરવા માટે અમને માઇક્રોફોનની ઍક્સેસ જોઈએ છે. કૃપા કરીને સેટિંગ્સમાં પરવાનગી આપો.</string>
     <string name="grant_permission">પરવાનગી આપો</string>
     <string name="tap_to_start_recording">રેકોર્ડિંગ શરૂ કરવા ટૅપ કરો</string>
     <string name="enter_title">શીર્ષક દાખલ કરો</string>
@@ -148,8 +146,6 @@
     <string name="integrations">ઇન્ટિગ્રેશન</string>
     <string name="legal">કાનૂની</string>
     <string name="about">વિશે</string>
-    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
-    <string name="terms_of_service">સેવાની શરતો</string>
     <string name="version">વર્ઝન</string>
     <string name="build">બિલ્ડ</string>
     <string name="help_faq">મદદ અને FAQ</string>

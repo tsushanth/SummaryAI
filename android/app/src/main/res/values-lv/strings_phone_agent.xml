@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Kas jūsu aģentam jādara?</string>
     <string name="phone_agent_prompt_hint">Piemēram: pieņemt ziņojumu un pajautāt zvanītāja vārdu un numuru, uz kuru atzvanīt.</string>
     <string name="phone_agent_language">Valoda, kurā aģents runā</string>
-    <string name="phone_agent_recording_note">Zvanītāji dzird paziņojumu, ka zvans tiek ierakstīts. Zvani tiek transkribēti, apkopoti un saglabāti jūsu ierakstos. Izmantojiet aģentu tikai tur, kur drīkstat ierakstīt zvanus.</string>
     <string name="phone_agent_create">Izveidot aģentu</string>
     <string name="phone_agent_saving">Notiek aģenta iestatīšana. Tas var aizņemt minūti vai ilgāk.</string>
     <string name="phone_agent_delete">Dzēst aģentu</string>

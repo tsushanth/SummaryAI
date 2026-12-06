@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">நாட்காட்டியில் சேர்</string>
     <string name="voice_email_this">இதை மின்னஞ்சல் செய்</string>
     <string name="voice_outward_note">உங்கள் நாட்காட்டி அல்லது அஞ்சல் ஆப்ஸைத் திறக்கும். அங்கே நீங்கள் தட்டும் வரை எதுவும் அனுப்பப்படாது.</string>
-    <string name="voice_consent_title">உங்கள் குரலைப் பயன்படுத்தவா?</string>
-    <string name="voice_consent_body">உங்கள் ஃபோனின் பேச்சு அறிதல் மூலம் பேச்சு உரையாக மாற்றப்படுகிறது. பல ஃபோன்களில் இது சாதனத்திலேயே நடைபெறும்; மற்றவற்றில் Google சேவை ஆடியோவைச் செயலாக்கக்கூடும். MeetingMind ஆடியோவைச் சேமிப்பதில்லை. நீங்கள் ஆம் என்று சொல்லும் வரை அல்லது சேமி என்பதைத் தட்டும் வரை உங்கள் பட்டியலில் எதுவும் சேமிக்கப்படாது.</string>
-    <string name="voice_consent_accept">தொடர்</string>
-    <string name="voice_consent_decline">இப்போது வேண்டாம்</string>
     <string name="voice_try_hint">இவ்வாறு முயலவும்: \"வெள்ளிக்குள் டெக்கை அனுப்ப ஒரு செயல் உருப்படியைச் சேர்\", \"என் திறந்த செயல்கள் என்ன\", அல்லது \"பட்ஜெட் உருப்படியை முடிந்தது எனக் குறி\".</string>
     <string name="voice_no_calendar_app">நாட்காட்டி ஆப்ஸ் எதுவும் இல்லை.</string>
     <string name="voice_no_mail_app">அஞ்சல் ஆப்ஸ் எதுவும் இல்லை.</string>

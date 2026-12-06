@@ -17,7 +17,6 @@
     <string name="create_account">ಖಾತೆ ರಚಿಸಿ</string>
     <string name="already_have_account">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
     <string name="dont_have_account">ಖಾತೆ ಇಲ್ಲವೇ? ಒಂದನ್ನು ರಚಿಸಿ</string>
-    <string name="auth_terms_notice">ಮುಂದುವರಿಸುವ ಮೂಲಕ, ನೀವು ನಮ್ಮ ಸೇವಾ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ಒಪ್ಪುತ್ತೀರಿ</string>
     <string name="recordings">ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು</string>
     <string name="todos">ಕ್ರಿಯಾ ಅಂಶಗಳು</string>
     <string name="meetings">ಸಭೆಗಳು</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">ರೆಕಾರ್ಡಿಂಗ್ ನಡೆಯುತ್ತಿದೆ</string>
     <string name="recording_title">ರೆಕಾರ್ಡಿಂಗ್ ಶೀರ್ಷಿಕೆ</string>
     <string name="untitled_recording">ಶೀರ್ಷಿಕೆ ಇಲ್ಲದ ರೆಕಾರ್ಡಿಂಗ್</string>
-    <string name="microphone_permission_rationale">ಆಡಿಯೊ ರೆಕಾರ್ಡ್ ಮಾಡಲು ನಮಗೆ ಮೈಕ್ರೊಫೋನ್ ಪ್ರವೇಶ ಬೇಕು. ದಯವಿಟ್ಟು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಅನುಮತಿ ನೀಡಿ.</string>
     <string name="grant_permission">ಅನುಮತಿ ನೀಡಿ</string>
     <string name="tap_to_start_recording">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="enter_title">ಶೀರ್ಷಿಕೆ ನಮೂದಿಸಿ</string>
@@ -148,8 +146,6 @@
     <string name="integrations">ಇಂಟಿಗ್ರೇಶನ್‌ಗಳು</string>
     <string name="legal">ಕಾನೂನು</string>
     <string name="about">ಕುರಿತು</string>
-    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
-    <string name="terms_of_service">ಸೇವಾ ನಿಯಮಗಳು</string>
     <string name="version">ಆವೃತ್ತಿ</string>
     <string name="build">ಬಿಲ್ಡ್</string>
     <string name="help_faq">ಸಹಾಯ &amp; FAQ</string>

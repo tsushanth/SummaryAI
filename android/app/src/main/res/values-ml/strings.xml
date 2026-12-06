@@ -17,7 +17,6 @@
     <string name="create_account">അക്കൗണ്ട് സൃഷ്ടിക്കുക</string>
     <string name="already_have_account">ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ? സൈൻ ഇൻ ചെയ്യുക</string>
     <string name="dont_have_account">അക്കൗണ്ട് ഇല്ലേ? ഒന്ന് സൃഷ്ടിക്കുക</string>
-    <string name="auth_terms_notice">തുടരുന്നതിലൂടെ, ഞങ്ങളുടെ സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും നിങ്ങൾ അംഗീകരിക്കുന്നു</string>
     <string name="recordings">റെക്കോർഡിംഗുകൾ</string>
     <string name="todos">പ്രവർത്തന ഇനങ്ങൾ</string>
     <string name="meetings">മീറ്റിംഗുകൾ</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">റെക്കോർഡിംഗ് പുരോഗമിക്കുന്നു</string>
     <string name="recording_title">റെക്കോർഡിംഗ് ശീർഷകം</string>
     <string name="untitled_recording">പേരില്ലാത്ത റെക്കോർഡിംഗ്</string>
-    <string name="microphone_permission_rationale">ഓഡിയോ റെക്കോർഡ് ചെയ്യാൻ മൈക്രോഫോൺ ആക്‌സസ് ആവശ്യമാണ്. ദയവായി ക്രമീകരണങ്ങളിൽ അനുമതി നൽകുക.</string>
     <string name="grant_permission">അനുമതി നൽകുക</string>
     <string name="tap_to_start_recording">റെക്കോർഡിംഗ് തുടങ്ങാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="enter_title">ശീർഷകം നൽകുക</string>
@@ -148,8 +146,6 @@
     <string name="integrations">ഇന്റഗ്രേഷനുകൾ</string>
     <string name="legal">നിയമപരം</string>
     <string name="about">ആപ്പിനെക്കുറിച്ച്</string>
-    <string name="privacy_policy">സ്വകാര്യതാ നയം</string>
-    <string name="terms_of_service">സേവന നിബന്ധനകൾ</string>
     <string name="version">പതിപ്പ്</string>
     <string name="build">ബിൽഡ്</string>
     <string name="help_faq">സഹായവും പതിവുചോദ്യങ്ങളും</string>

@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">Пустите бота унутра</string>
     <string name="bot_status_waiting_body">Бот чека да буде пуштен. На састанку одобрите Meeting Mind (или име бота које сте изабрали). Одустаје после 10 минута.</string>
     <string name="bot_status_in_call_title">Скоро спремно</string>
-    <string name="bot_status_in_call_body">Бот је на састанку и још не снима. Ако састанак затражи дозволу за снимање, дозволите је.</string>
     <string name="bot_failed_title">Бот није снимио овај састанак</string>
     <string name="bot_failed_not_admitted">Нико није пустио бота из чекаонице на време. Придружите се поново и одобрите га када затражи.</string>
     <string name="bot_failed_removed_waiting">Бот је уклоњен из чекаонице. Замолите домаћина да га пусти, па се поново придружите.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">Састанак није пронађен. Проверите линк и поново се придружите.</string>
     <string name="bot_failed_sign_in">Овај састанак пушта само пријављене или регистроване особе. Замолите домаћина да дозволи госте, па се поново придружите.</string>
     <string name="bot_failed_blocked">Састанак није дозволио боту да се придружи. Замолите домаћина да то дозволи, па се поново придружите.</string>
-    <string name="bot_failed_permission">Снимање није дозвољено. Замолите домаћина да дозволи снимање, па се поново придружите.</string>
     <string name="bot_failed_generic">Бот се није могао придружити. Проверите линк састанка и поново се придружите.</string>
     <string name="coach_starting">Покретање AI тренера…</string>
     <string name="coach_listening_hint">Савети се појављују отприлике на сваких 30 секунди када је бот на састанку и људи говоре.</string>

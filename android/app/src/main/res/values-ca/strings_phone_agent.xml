@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">Què ha de fer el teu agent?</string>
     <string name="phone_agent_prompt_hint">Per exemple: Pren nota d\'un missatge i demana el nom de qui truca i un número de contacte.</string>
     <string name="phone_agent_language">Idioma que parla l\'agent</string>
-    <string name="phone_agent_recording_note">Qui truca sent un avís que la trucada s\'enregistra. Les trucades es transcriuen, es resumeixen i es desen als teus enregistraments. Utilitza l\'agent només on tinguis permís per enregistrar trucades.</string>
     <string name="phone_agent_create">Crea l\'agent</string>
     <string name="phone_agent_saving">S\'està configurant el teu agent. Pot trigar un minut o més.</string>
     <string name="phone_agent_delete">Elimina l\'agent</string>

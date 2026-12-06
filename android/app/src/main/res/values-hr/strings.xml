@@ -17,7 +17,6 @@
     <string name="create_account">Izradi račun</string>
     <string name="already_have_account">Već imate račun? Prijavite se</string>
     <string name="dont_have_account">Nemate račun? Izradite ga</string>
-    <string name="auth_terms_notice">Nastavkom prihvaćate naše Uvjete pružanja usluge i Pravila privatnosti</string>
     <string name="recordings">Snimke</string>
     <string name="todos">Zadaci</string>
     <string name="meetings">Sastanci</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Snimanje je u tijeku</string>
     <string name="recording_title">Naslov snimke</string>
     <string name="untitled_recording">Snimka bez naslova</string>
-    <string name="microphone_permission_rationale">Potreban nam je pristup mikrofonu za snimanje zvuka. Odobrite dozvolu u postavkama.</string>
     <string name="grant_permission">Odobri dozvolu</string>
     <string name="tap_to_start_recording">Dodirnite za početak snimanja</string>
     <string name="enter_title">Unesite naslov</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Integracije</string>
     <string name="legal">Pravne informacije</string>
     <string name="about">O aplikaciji</string>
-    <string name="privacy_policy">Pravila privatnosti</string>
-    <string name="terms_of_service">Uvjeti korištenja</string>
     <string name="version">Verzija</string>
     <string name="build">Izdanje</string>
     <string name="help_faq">Pomoć i česta pitanja</string>

@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Актуализирайте приложението, за да правите телефонни обаждания.</string>
     <string name="phone_error_account">Влезте с имейл, Google или Apple акаунт, за да правите телефонни обаждания.</string>
     <string name="phone_error_remove_failed">Номерът не можа да бъде премахнат. Опитайте отново.</string>
-    <string name="phone_consent_title">Това обаждане ще бъде записвано</string>
-    <string name="phone_consent_numbers">Обаждате се на %1$s и показвате своя номер %2$s.</string>
-    <string name="phone_consent_body">И двамата чувате гласово съобщение, че разговорът се записва, преди да можете да говорите. Разговорът се транскрибира, обобщава и се запазва във вашите записи.</string>
-    <string name="phone_consent_responsibility">Продължете само ако имате право да записвате това обаждане. Ако другият човек възразява, затворете.</string>
-    <string name="phone_consent_accept">Запиши и се обади</string>
     <string name="phone_no_emergency">Оттук не може да се позвъни на спешни служби като 911. При спешност използвайте приложението за телефон.</string>
-    <string name="phone_call_language">Език на съобщението за запис</string>
-    <string name="phone_call_language_note">След съобщение на друг език следва същото съобщение на английски.</string>
     <string name="phone_call_calling">Обаждане…</string>
     <string name="phone_call_time_limit">Това обаждане може да продължи до %1$d мин</string>
     <string name="phone_call_saved_hint">Записът и резюмето ще се появят във вашите записи след няколко минути.</string>

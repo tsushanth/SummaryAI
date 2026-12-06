@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Sasisha programu ili upige simu.</string>
     <string name="phone_error_account">Ingia kwa akaunti ya barua pepe, Google au Apple ili upige simu.</string>
     <string name="phone_error_remove_failed">Nambari haikuweza kuondolewa. Jaribu tena.</string>
-    <string name="phone_consent_title">Simu hii itarekodiwa</string>
-    <string name="phone_consent_numbers">Unapigia %1$s na unaonyesha nambari yako %2$s.</string>
-    <string name="phone_consent_body">Nyote wawili mnasikia tangazo la sauti kwamba simu inarekodiwa kabla ya kuanza kuzungumza. Simu inanukuliwa, inafupishwa na kuhifadhiwa kwenye rekodi zako.</string>
-    <string name="phone_consent_responsibility">Endelea tu ikiwa unaruhusiwa kurekodi simu hii. Mtu mwingine akipinga, kata simu.</string>
-    <string name="phone_consent_accept">Rekodi na upige simu</string>
     <string name="phone_no_emergency">Huduma hii haiwezi kupiga huduma za dharura kama 911. Tumia programu ya simu yako wakati wa dharura.</string>
-    <string name="phone_call_language">Lugha ya tangazo la kurekodi</string>
-    <string name="phone_call_language_note">Tangazo katika lugha nyingine hufuatwa na tangazo hilohilo kwa Kiingereza.</string>
     <string name="phone_call_calling">Inapiga simu…</string>
     <string name="phone_call_time_limit">Simu hii inaweza kudumu hadi dakika %1$d</string>
     <string name="phone_call_saved_hint">Rekodi na muhtasari vitaonekana kwenye rekodi zako baada ya dakika chache.</string>

@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">Slip botten ind</string>
     <string name="bot_status_waiting_body">Botten venter på at blive lukket ind. Optag Meeting Mind (eller det botnavn, du valgte) i dit møde. Den giver op efter 10 minutter.</string>
     <string name="bot_status_in_call_title">Næsten klar</string>
-    <string name="bot_status_in_call_body">Botten er i mødet og optager ikke endnu. Hvis dit møde spørger, om den må optage, så tillad det.</string>
     <string name="bot_failed_title">Botten optog ikke dette møde</string>
     <string name="bot_failed_not_admitted">Ingen lukkede botten ind fra ventelokalet i tide. Deltag igen, og slip den ind, når den beder om det.</string>
     <string name="bot_failed_removed_waiting">Botten blev fjernet fra ventelokalet. Bed værten om at lukke den ind, og deltag derefter igen.</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">Mødet blev ikke fundet. Tjek linket, og deltag igen.</string>
     <string name="bot_failed_sign_in">Dette møde lukker kun loggede eller registrerede personer ind. Bed værten om at tillade gæster, og deltag derefter igen.</string>
     <string name="bot_failed_blocked">Mødet tillod ikke botten at deltage. Bed værten om at tillade det, og deltag derefter igen.</string>
-    <string name="bot_failed_permission">Optagelse var ikke tilladt. Bed værten om at tillade optagelse, og deltag derefter igen.</string>
     <string name="bot_failed_generic">Botten kunne ikke deltage. Tjek mødelinket, og deltag igen.</string>
     <string name="coach_starting">Starter AI Coach…</string>
     <string name="coach_listening_hint">Tips vises cirka hvert 30. sekund, når botten er i mødet, og folk taler.</string>

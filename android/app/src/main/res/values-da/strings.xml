@@ -17,7 +17,6 @@
     <string name="create_account">Opret konto</string>
     <string name="already_have_account">Har du allerede en konto? Log ind</string>
     <string name="dont_have_account">Har du ikke en konto? Opret en</string>
-    <string name="auth_terms_notice">Ved at fortsætte accepterer du vores servicevilkår og privatlivspolitik</string>
     <string name="recordings">Optagelser</string>
     <string name="todos">Handlingspunkter</string>
     <string name="meetings">Møder</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Optagelse i gang</string>
     <string name="recording_title">Optagelsens titel</string>
     <string name="untitled_recording">Unavngivet optagelse</string>
-    <string name="microphone_permission_rationale">Vi har brug for adgang til mikrofonen for at optage lyd. Giv tilladelse i indstillingerne.</string>
     <string name="grant_permission">Giv tilladelse</string>
     <string name="tap_to_start_recording">Tryk for at starte optagelse</string>
     <string name="enter_title">Angiv titel</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Integrationer</string>
     <string name="legal">Jura</string>
     <string name="about">Om</string>
-    <string name="privacy_policy">Privatlivspolitik</string>
-    <string name="terms_of_service">Servicevilkår</string>
     <string name="version">Version</string>
     <string name="build">Build</string>
     <string name="help_faq">Hjælp &amp; FAQ</string>

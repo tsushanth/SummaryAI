@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Oppdater appen for å ringe.</string>
     <string name="phone_error_account">Logg inn med en e-post-, Google- eller Apple-konto for å ringe.</string>
     <string name="phone_error_remove_failed">Nummeret kunne ikke fjernes. Prøv igjen.</string>
-    <string name="phone_consent_title">Denne samtalen blir tatt opp</string>
-    <string name="phone_consent_numbers">Du ringer %1$s og viser nummeret ditt %2$s.</string>
-    <string name="phone_consent_body">Dere begge hører en talemelding om at samtalen blir tatt opp før dere kan snakke. Samtalen blir transkribert, oppsummert og lagret i opptakene dine.</string>
-    <string name="phone_consent_responsibility">Fortsett bare hvis du har lov til å ta opp denne samtalen. Hvis den andre personen protesterer, legg på.</string>
-    <string name="phone_consent_accept">Ta opp og ring</string>
     <string name="phone_no_emergency">Dette kan ikke ringe nødnumre som 911. Bruk telefonappen din i en nødssituasjon.</string>
-    <string name="phone_call_language">Språk for opptaksmeldingen</string>
-    <string name="phone_call_language_note">En melding på et annet språk etterfølges av den samme meldingen på engelsk.</string>
     <string name="phone_call_calling">Ringer…</string>
     <string name="phone_call_time_limit">Denne samtalen kan vare i opptil %1$d min</string>
     <string name="phone_call_saved_hint">Opptaket og sammendraget vises i opptakene dine om noen minutter.</string>

@@ -17,7 +17,6 @@
     <string name="create_account">יצירת חשבון</string>
     <string name="already_have_account">יש לך כבר חשבון? התחברות</string>
     <string name="dont_have_account">אין לך חשבון? צור חשבון</string>
-    <string name="auth_terms_notice">בהמשך, אתה מסכים לתנאי השירות ולמדיניות הפרטיות שלנו</string>
     <string name="recordings">הקלטות</string>
     <string name="todos">משימות</string>
     <string name="meetings">פגישות</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">מקליט כעת</string>
     <string name="recording_title">כותרת ההקלטה</string>
     <string name="untitled_recording">הקלטה ללא כותרת</string>
-    <string name="microphone_permission_rationale">אנחנו צריכים גישה למיקרופון כדי להקליט אודיו. יש לאשר את ההרשאה בהגדרות.</string>
     <string name="grant_permission">מתן הרשאה</string>
     <string name="tap_to_start_recording">הקש כדי להתחיל להקליט</string>
     <string name="enter_title">הזנת כותרת</string>
@@ -148,8 +146,6 @@
     <string name="integrations">שילובים</string>
     <string name="legal">מידע משפטי</string>
     <string name="about">אודות</string>
-    <string name="privacy_policy">מדיניות פרטיות</string>
-    <string name="terms_of_service">תנאי שימוש</string>
     <string name="version">גרסה</string>
     <string name="build">מהדורה</string>
     <string name="help_faq">עזרה ושאלות נפוצות</string>

@@ -16,10 +16,6 @@
     <string name="voice_add_to_calendar">Pievienot kalendāram</string>
     <string name="voice_email_this">Nosūtīt e-pastā</string>
     <string name="voice_outward_note">Atver kalendāra vai pasta lietotni. Nekas netiek nosūtīts, kamēr tur nepieskarsieties.</string>
-    <string name="voice_consent_title">Izmantot balsi?</string>
-    <string name="voice_consent_body">Runu pārvērš tekstā jūsu tālruņa runas atpazīšana. Daudzos tālruņos tas notiek ierīcē, citos audio var apstrādāt Google pakalpojums. MeetingMind neglabā audio. Nekas netiek saglabāts jūsu sarakstā, kamēr nepateiksiet jā vai nepieskarsieties Saglabāt.</string>
-    <string name="voice_consent_accept">Turpināt</string>
-    <string name="voice_consent_decline">Ne tagad</string>
     <string name="voice_try_hint">Mēģiniet: \"pievieno uzdevumu nosūtīt prezentāciju līdz piektdienai\", \"kādi ir mani atvērtie uzdevumi\" vai \"atzīmē budžeta uzdevumu kā paveiktu\".</string>
     <string name="voice_no_calendar_app">Kalendāra lietotne nav atrasta.</string>
     <string name="voice_no_mail_app">Pasta lietotne nav atrasta.</string>

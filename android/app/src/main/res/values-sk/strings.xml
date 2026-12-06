@@ -17,7 +17,6 @@
     <string name="create_account">Vytvoriť účet</string>
     <string name="already_have_account">Už máte účet? Prihláste sa</string>
     <string name="dont_have_account">Nemáte účet? Vytvorte si ho</string>
-    <string name="auth_terms_notice">Pokračovaním súhlasíte s našimi Podmienkami používania a Zásadami ochrany osobných údajov</string>
     <string name="recordings">Nahrávky</string>
     <string name="todos">Úlohy</string>
     <string name="meetings">Stretnutia</string>
@@ -33,7 +32,6 @@
     <string name="recording_in_progress">Prebieha nahrávanie</string>
     <string name="recording_title">Názov nahrávky</string>
     <string name="untitled_recording">Nahrávka bez názvu</string>
-    <string name="microphone_permission_rationale">Na nahrávanie zvuku potrebujeme prístup k mikrofónu. Udeľte oprávnenie v nastaveniach.</string>
     <string name="grant_permission">Udeliť oprávnenie</string>
     <string name="tap_to_start_recording">Klepnutím spustíte nahrávanie</string>
     <string name="enter_title">Zadajte názov</string>
@@ -148,8 +146,6 @@
     <string name="integrations">Integrácie</string>
     <string name="legal">Právne informácie</string>
     <string name="about">O aplikácii</string>
-    <string name="privacy_policy">Zásady ochrany osobných údajov</string>
-    <string name="terms_of_service">Podmienky služby</string>
     <string name="version">Verzia</string>
     <string name="build">Zostavenie</string>
     <string name="help_faq">Pomoc a časté otázky</string>

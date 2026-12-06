@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">ഫോൺ കോളുകൾ ചെയ്യാൻ ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക.</string>
     <string name="phone_error_account">ഫോൺ കോളുകൾ ചെയ്യാൻ ഇമെയിൽ, Google അല്ലെങ്കിൽ Apple അക്കൗണ്ട് ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.</string>
     <string name="phone_error_remove_failed">നമ്പർ നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="phone_consent_title">ഈ കോൾ റെക്കോർഡ് ചെയ്യപ്പെടും</string>
-    <string name="phone_consent_numbers">നിങ്ങൾ %1$s എന്ന നമ്പറിലേക്ക് വിളിക്കുകയും നിങ്ങളുടെ നമ്പർ %2$s കാണിക്കുകയും ചെയ്യുന്നു.</string>
-    <string name="phone_consent_body">സംസാരിക്കുന്നതിന് മുമ്പ് കോൾ റെക്കോർഡ് ചെയ്യുന്നുവെന്ന ശബ്ദ അറിയിപ്പ് നിങ്ങൾ രണ്ടുപേരും കേൾക്കും. കോൾ ട്രാൻസ്ക്രൈബ് ചെയ്യുകയും സംഗ്രഹിക്കുകയും നിങ്ങളുടെ റെക്കോർഡിംഗുകളിൽ സേവ് ചെയ്യുകയും ചെയ്യും.</string>
-    <string name="phone_consent_responsibility">ഈ കോൾ റെക്കോർഡ് ചെയ്യാൻ നിങ്ങൾക്ക് അനുവാദമുണ്ടെങ്കിൽ മാത്രം തുടരുക. മറ്റേയാൾ എതിർത്താൽ കോൾ അവസാനിപ്പിക്കുക.</string>
-    <string name="phone_consent_accept">റെക്കോർഡ് ചെയ്ത് വിളിക്കുക</string>
     <string name="phone_no_emergency">ഇതിൽ നിന്ന് 911 പോലുള്ള അടിയന്തര സേവനങ്ങളെ വിളിക്കാനാകില്ല. അടിയന്തര സാഹചര്യത്തിൽ നിങ്ങളുടെ ഫോൺ ആപ്പ് ഉപയോഗിക്കുക.</string>
-    <string name="phone_call_language">റെക്കോർഡിംഗ് അറിയിപ്പിന്റെ ഭാഷ</string>
-    <string name="phone_call_language_note">മറ്റൊരു ഭാഷയിലുള്ള അറിയിപ്പിന് ശേഷം അതേ അറിയിപ്പ് ഇംഗ്ലീഷിലും കേൾപ്പിക്കും.</string>
     <string name="phone_call_calling">വിളിക്കുന്നു…</string>
     <string name="phone_call_time_limit">ഈ കോൾ പരമാവധി %1$d മിനിറ്റ് നീണ്ടുനിൽക്കാം</string>
     <string name="phone_call_saved_hint">റെക്കോർഡിംഗും സംഗ്രഹവും കുറച്ച് മിനിറ്റുകൾക്കുള്ളിൽ നിങ്ങളുടെ റെക്കോർഡിംഗുകളിൽ ദൃശ്യമാകും.</string>

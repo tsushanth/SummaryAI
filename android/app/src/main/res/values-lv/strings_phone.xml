@@ -40,14 +40,7 @@
     <string name="phone_error_update_app">Atjauniniet lietotni, lai veiktu tālruņa zvanus.</string>
     <string name="phone_error_account">Lai veiktu tālruņa zvanus, pierakstieties ar e-pasta, Google vai Apple kontu.</string>
     <string name="phone_error_remove_failed">Numuru neizdevās noņemt. Mēģiniet vēlreiz.</string>
-    <string name="phone_consent_title">Šis zvans tiks ierakstīts</string>
-    <string name="phone_consent_numbers">Jūs zvanāt uz %1$s un rādāt savu numuru %2$s.</string>
-    <string name="phone_consent_body">Pirms sarunas abi dzirdēsiet runātu paziņojumu, ka zvans tiek ierakstīts. Zvans tiek transkribēts, apkopots un saglabāts jūsu ierakstos.</string>
-    <string name="phone_consent_responsibility">Turpiniet tikai tad, ja drīkstat ierakstīt šo zvanu. Ja otra persona iebilst, beidziet zvanu.</string>
-    <string name="phone_consent_accept">Ierakstīt un zvanīt</string>
     <string name="phone_no_emergency">Ar šo nevar zvanīt uz neatliekamās palīdzības dienestiem, piemēram, 911. Ārkārtas situācijā izmantojiet tālruņa lietotni.</string>
-    <string name="phone_call_language">Ieraksta paziņojuma valoda</string>
-    <string name="phone_call_language_note">Paziņojumam citā valodā seko tas pats paziņojums angļu valodā.</string>
     <string name="phone_call_calling">Zvana…</string>
     <string name="phone_call_time_limit">Šis zvans var ilgt līdz %1$d min</string>
     <string name="phone_call_saved_hint">Ieraksts un kopsavilkums parādīsies jūsu ierakstos pēc dažām minūtēm.</string>

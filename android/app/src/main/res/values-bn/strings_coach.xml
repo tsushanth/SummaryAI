@@ -6,7 +6,6 @@
     <string name="bot_status_waiting_title">বটকে ঢুকতে দিন</string>
     <string name="bot_status_waiting_body">বট ঢোকার অনুমতির অপেক্ষায় আছে। আপনার মিটিংয়ে Meeting Mind (বা আপনার দেওয়া বটের নাম) কে অনুমতি দিন। ১০ মিনিট পরে এটি চেষ্টা বন্ধ করে দেবে।</string>
     <string name="bot_status_in_call_title">প্রায় প্রস্তুত</string>
-    <string name="bot_status_in_call_body">বট মিটিংয়ে আছে, কিন্তু এখনও রেকর্ড করছে না। মিটিং রেকর্ড করার অনুমতি চাইলে অনুমতি দিন।</string>
     <string name="bot_failed_title">বট এই মিটিং রেকর্ড করেনি</string>
     <string name="bot_failed_not_admitted">অপেক্ষা কক্ষ থেকে সময়মতো কেউ বটকে ঢুকতে দেয়নি। আবার যোগ দিন এবং অনুমতি চাইলে অনুমতি দিন।</string>
     <string name="bot_failed_removed_waiting">বটকে অপেক্ষা কক্ষ থেকে সরিয়ে দেওয়া হয়েছে। হোস্টকে ঢুকতে দিতে বলুন, তারপর আবার যোগ দিন।</string>
@@ -15,7 +14,6 @@
     <string name="bot_failed_link">মিটিংটি খুঁজে পাওয়া যায়নি। লিংকটি পরীক্ষা করে আবার যোগ দিন।</string>
     <string name="bot_failed_sign_in">এই মিটিংয়ে শুধু সাইন ইন করা বা নিবন্ধিত ব্যক্তিরা ঢুকতে পারেন। হোস্টকে অতিথিদের অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
     <string name="bot_failed_blocked">মিটিং বটকে যোগ দিতে দেয়নি। হোস্টকে অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
-    <string name="bot_failed_permission">রেকর্ডিংয়ের অনুমতি দেওয়া হয়নি। হোস্টকে রেকর্ডিংয়ের অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
     <string name="bot_failed_generic">বট যোগ দিতে পারেনি। মিটিং লিংকটি পরীক্ষা করে আবার যোগ দিন।</string>
     <string name="coach_starting">AI কোচ শুরু হচ্ছে…</string>
     <string name="coach_listening_hint">বট মিটিংয়ে ঢোকার পর এবং লোকজন কথা বললে প্রায় প্রতি ৩০ সেকেন্ডে টিপস দেখা যায়।</string>

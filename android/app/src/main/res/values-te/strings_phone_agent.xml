@@ -27,7 +27,6 @@
     <string name="phone_agent_prompt_label">మీ ఏజెంట్ ఏమి చేయాలి?</string>
     <string name="phone_agent_prompt_hint">ఉదాహరణకు: సందేశం తీసుకోండి, కాలర్ పేరు మరియు తిరిగి కాల్ చేయడానికి నంబర్ అడగండి.</string>
     <string name="phone_agent_language">ఏజెంట్ మాట్లాడే భాష</string>
-    <string name="phone_agent_recording_note">కాల్ రికార్డ్ అవుతోందని కాలర్లకు నోటీసు వినిపిస్తుంది. కాల్స్ ట్రాన్స్‌క్రైబ్ చేయబడి, సారాంశం రూపొందించి, మీ రికార్డింగ్‌లలో సేవ్ చేయబడతాయి. కాల్స్ రికార్డ్ చేయడానికి మీకు అనుమతి ఉన్న చోట మాత్రమే ఏజెంట్‌ను ఉపయోగించండి.</string>
     <string name="phone_agent_create">ఏజెంట్‌ను సృష్టించు</string>
     <string name="phone_agent_saving">మీ ఏజెంట్‌ను సెటప్ చేస్తోంది. దీనికి ఒక నిమిషం లేదా అంతకంటే ఎక్కువ సమయం పట్టవచ్చు.</string>
     <string name="phone_agent_delete">ఏజెంట్‌ను తొలగించు</string>
