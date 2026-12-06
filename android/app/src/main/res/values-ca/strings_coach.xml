@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">El bot s\'està unint</string>
+    <string name="bot_status_joining_body">Normalment triga menys d\'un minut.</string>
+    <string name="bot_status_waiting_title">Deixa entrar el bot</string>
+    <string name="bot_status_waiting_body">El bot està esperant que el deixin entrar. A la reunió, admet Meeting Mind (o el nom de bot que hagis triat). Es rendeix al cap de 10 minuts.</string>
+    <string name="bot_status_in_call_title">Gairebé a punt</string>
+    <string name="bot_status_in_call_body">El bot és a la reunió i encara no grava. Si la reunió et demana si pot gravar, permet-ho.</string>
+    <string name="bot_failed_title">El bot no ha gravat aquesta reunió</string>
+    <string name="bot_failed_not_admitted">Ningú no ha deixat entrar el bot des de la sala d\'espera a temps. Torna-t\'hi a unir i admet-lo quan ho demani.</string>
+    <string name="bot_failed_removed_waiting">El bot ha estat eliminat de la sala d\'espera. Demana a l\'amfitrió que el deixi entrar i torna-t\'hi a unir.</string>
+    <string name="bot_failed_not_started">La reunió no havia començat. Inicia la reunió i torna-t\'hi a unir.</string>
+    <string name="bot_failed_passcode">El codi d\'accés de la reunió era incorrecte o no hi era. Enganxa l\'enllaç complet de la invitació, amb el codi d\'accés, i torna-t\'hi a unir.</string>
+    <string name="bot_failed_link">No s\'ha trobat la reunió. Comprova l\'enllaç i torna-t\'hi a unir.</string>
+    <string name="bot_failed_sign_in">Aquesta reunió només admet persones registrades o amb la sessió iniciada. Demana a l\'amfitrió que permeti els convidats i torna-t\'hi a unir.</string>
+    <string name="bot_failed_blocked">La reunió no ha permès que el bot s\'hi unís. Demana a l\'amfitrió que ho permeti i torna-t\'hi a unir.</string>
+    <string name="bot_failed_permission">No s\'ha permès la gravació. Demana a l\'amfitrió que permeti gravar i torna-t\'hi a unir.</string>
+    <string name="bot_failed_generic">El bot no s\'ha pogut unir. Comprova l\'enllaç de la reunió i torna-t\'hi a unir.</string>
+    <string name="coach_starting">Iniciant el Coach d\'IA…</string>
+    <string name="coach_listening_hint">Els consells apareixen cada 30 segons aproximadament quan el bot és a la reunió i la gent parla.</string>
+    <string name="coach_reconnecting">Tornant a connectar…</string>
+    <string name="coach_stop">Atura</string>
+    <string name="coach_ended">El Coach d\'IA ha acabat.</string>
+    <string name="coach_ended_not_admitted">El Coach d\'IA s\'ha aturat perquè no han deixat entrar el bot a la reunió.</string>
+    <string name="coach_ended_bot_failed">El Coach d\'IA s\'ha aturat perquè el bot no s\'ha pogut unir a la reunió.</string>
+    <string name="coach_ended_no_speech">El Coach d\'IA ha acabat sense sentir cap parla.</string>
+    <string name="coach_ended_model_failed">El Coach d\'IA no ha pogut crear consells a causa d\'un problema per la nostra banda.</string>
+    <string name="coach_credit_returned">S\'ha retornat el crèdit de la sessió.</string>
+    <string name="coach_no_credit_used">No s\'ha utilitzat cap crèdit.</string>
+    <string name="coach_error_no_credits">El Coach d\'IA no s\'ha iniciat perquè no et queden sessions.</string>
+    <string name="coach_error_meeting_over">El Coach d\'IA no s\'ha iniciat perquè el bot ja no és a la reunió.</string>
+    <string name="coach_error_generic">El Coach d\'IA no s\'ha pogut iniciar. Comprova la connexió i torna-ho a provar.</string>
+    <string name="coach_join_hint">Els consells apareixen en aquesta aplicació, a la pestanya Transcripció de la reunió. Admet el bot quan demani unir-s\'hi.</string>
+    <string name="coach_delayed_language">En aquest idioma la transcripció en directe arriba amb minuts de retard, així que els consells també arribaran tard.</string>
+</resources>

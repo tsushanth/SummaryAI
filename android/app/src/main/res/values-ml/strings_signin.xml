@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">സൈൻ ഇൻ സ്വീകരിച്ചില്ല (%1$s). ദയവായി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="calendar_return_connected">%1$s കണക്റ്റ് ചെയ്തു.</string>
+    <string name="calendar_return_cancelled">കലണ്ടർ കണക്റ്റ് ചെയ്തില്ല: ആക്സസ് നൽകിയില്ല.</string>
+    <string name="calendar_return_expired">കലണ്ടർ കണക്റ്റ് ചെയ്തില്ല: സൈൻ ഇൻ ഏറെ സമയമെടുത്തു അല്ലെങ്കിൽ ഇതിനകം ഉപയോഗിച്ചു. ദയവായി വീണ്ടും കണക്റ്റ് ചെയ്യുക.</string>
+    <string name="calendar_return_admin_approval">നിങ്ങളുടെ ജോലി അല്ലെങ്കിൽ സ്കൂൾ അക്കൗണ്ടിൽ Meeting Mind അംഗീകരിക്കാൻ ഒരു അഡ്മിനിസ്ട്രേറ്റർ ആവശ്യമാണ്. നിങ്ങളുടെ IT ടീമിനോട് ചോദിക്കുക, അല്ലെങ്കിൽ ഒരു വ്യക്തിഗത അക്കൗണ്ട് കണക്റ്റ് ചെയ്യുക.</string>
+    <string name="calendar_return_failed">കലണ്ടർ കണക്റ്റ് ചെയ്തില്ല. ഏതാനും മിനിറ്റുകൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="calendar_no_browser">സൈൻ ഇൻ പേജ് തുറക്കാൻ വെബ് ബ്രൗസർ കണ്ടെത്തിയില്ല.</string>
+</resources>

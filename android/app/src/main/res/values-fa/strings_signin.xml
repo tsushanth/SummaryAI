@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">ورود پذیرفته نشد (%1$s). لطفاً دوباره تلاش کنید.</string>
+    <string name="calendar_return_connected">%1$s متصل شد.</string>
+    <string name="calendar_return_cancelled">تقویم متصل نشد: دسترسی داده نشد.</string>
+    <string name="calendar_return_expired">تقویم متصل نشد: ورود بیش از حد طول کشید یا قبلاً استفاده شده بود. لطفاً دوباره متصل شوید.</string>
+    <string name="calendar_return_admin_approval">حساب کاری یا مدرسه شما برای تأیید Meeting Mind به مدیر نیاز دارد. از تیم فناوری اطلاعات خود بپرسید یا یک حساب شخصی متصل کنید.</string>
+    <string name="calendar_return_failed">تقویم متصل نشد. لطفاً چند دقیقه دیگر دوباره تلاش کنید.</string>
+    <string name="calendar_no_browser">مرورگر وبی برای باز کردن صفحه ورود پیدا نشد.</string>
+</resources>

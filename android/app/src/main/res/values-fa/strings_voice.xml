@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">افزودن یا پرسیدن با صدا</string>
+    <string name="voice_entry_debrief">شنیدن گزارش</string>
+    <string name="voice_sheet_title">بدون دست</string>
+    <string name="voice_listening">در حال گوش دادن…</string>
+    <string name="voice_working">لحظه‌ای…</string>
+    <string name="voice_speaking">در حال صحبت…</string>
+    <string name="voice_heard_label">شنیدم</string>
+    <string name="voice_save">ذخیره</string>
+    <string name="voice_edit">ویرایش</string>
+    <string name="voice_cancel">لغو</string>
+    <string name="voice_undo">بازگردانی</string>
+    <string name="voice_close">تمام</string>
+    <string name="voice_add_to_calendar">افزودن به تقویم</string>
+    <string name="voice_email_this">ارسال با ایمیل</string>
+    <string name="voice_outward_note">برنامه تقویم یا ایمیل شما باز می‌شود. تا زمانی که در آن‌جا لمس نکنید، چیزی ارسال نمی‌شود.</string>
+    <string name="voice_consent_title">از صدای خود استفاده می‌کنید؟</string>
+    <string name="voice_consent_body">گفتار شما توسط تشخیص گفتار تلفن همراهتان به متن تبدیل می‌شود. در بسیاری از گوشی‌ها این کار روی خود دستگاه انجام می‌شود؛ در بقیه ممکن است سرویس Google صدا را پردازش کند. MeetingMind صدا را نگه نمی‌دارد. تا زمانی که بله نگویید یا ذخیره را لمس نکنید، چیزی در فهرست شما ذخیره نمی‌شود.</string>
+    <string name="voice_consent_accept">ادامه</string>
+    <string name="voice_consent_decline">فعلاً نه</string>
+    <string name="voice_try_hint">امتحان کنید: «یک مورد اقدام برای ارسال اسلایدها تا جمعه اضافه کن»، «اقدام‌های باز من چیست» یا «مورد بودجه را انجام‌شده علامت بزن».</string>
+    <string name="voice_no_calendar_app">برنامه تقویم پیدا نشد.</string>
+    <string name="voice_no_mail_app">برنامه ایمیل پیدا نشد.</string>
+</resources>

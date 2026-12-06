@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Prijava nije prihvaćena (%1$s). Pokušajte ponovno.</string>
+    <string name="calendar_return_connected">%1$s je povezan.</string>
+    <string name="calendar_return_cancelled">Kalendar nije povezan: pristup nije odobren.</string>
+    <string name="calendar_return_expired">Kalendar nije povezan: prijava je trajala predugo ili je već iskorištena. Povežite ponovno.</string>
+    <string name="calendar_return_admin_approval">Vaš poslovni ili školski račun zahtijeva da administrator odobri Meeting Mind. Obratite se IT timu ili povežite osobni račun.</string>
+    <string name="calendar_return_failed">Kalendar nije povezan. Pokušajte ponovno za nekoliko minuta.</string>
+    <string name="calendar_no_browser">Nije pronađen web-preglednik za otvaranje stranice za prijavu.</string>
+</resources>

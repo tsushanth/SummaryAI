@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">El meu número</string>
+    <string name="phone_own_title">El teu propi número amb un agent telefònic</string>
+    <string name="phone_own_intro">Aconsegueix un número als Estats Units o al Canadà. Descriu amb les teves paraules què vols i un agent respon les seves trucades. Rebràs un resum i una transcripció de cada trucada.</string>
+    <string name="phone_trial_offer">Prova gratuïta: %1$d dies amb %2$d minuts d\'agent. No cal pagar.</string>
+    <string name="phone_number_country">País del número</string>
+    <string name="phone_number_area_code">Prefix d\'àrea (opcional)</string>
+    <string name="phone_number_get">Obtén el meu número</string>
+    <string name="phone_trial_confirm_title">Vols començar la prova gratuïta?</string>
+    <string name="phone_trial_confirm_body">Ara es configura un número nou per a tu. La prova dura %1$d dies i inclou %2$d minuts d\'agent. Quan acabi la prova o s\'esgotin els minuts, el número s\'alliberarà i no es podrà recuperar.</string>
+    <string name="phone_trial_start">Comença la prova</string>
+    <string name="phone_trial_status">Prova gratuïta fins al %1$s. Minuts d\'agent restants: %2$d</string>
+    <string name="phone_plan_status">Minuts d\'agent restants: %1$d. Minuts de trucada restants: %2$d</string>
+    <string name="phone_plan_includes">Inclou %1$d minuts de trucada i %2$d minuts d\'agent cada període de facturació.</string>
+    <string name="phone_subscribe">Subscriu-te per %1$s</string>
+    <string name="phone_trial_end">Finalitza la prova</string>
+    <string name="phone_trial_end_title">Vols finalitzar la prova gratuïta?</string>
+    <string name="phone_trial_end_body">El teu número i l\'agent s\'eliminen ara. El número no es pot recuperar. Les trucades i els enregistraments anteriors es conserven.</string>
+    <string name="phone_trial_ended">La prova gratuïta ha acabat. Les trucades i els enregistraments anteriors es conserven a l\'aplicació.</string>
+    <string name="phone_number_removing">S\'està eliminant el teu número.</string>
+    <string name="phone_own_number_label">El teu número de Meeting Mind</string>
+    <string name="phone_number_answers_agent">El teu agent respon les trucades a aquest número.</string>
+    <string name="phone_number_rings_you">Les trucades a aquest número sonen al teu telèfon.</string>
+    <string name="phone_agent_title">Agent telefònic</string>
+    <string name="phone_agent_prompt_label">Què ha de fer el teu agent?</string>
+    <string name="phone_agent_prompt_hint">Per exemple: Pren nota d\'un missatge i demana el nom de qui truca i un número de contacte.</string>
+    <string name="phone_agent_language">Idioma que parla l\'agent</string>
+    <string name="phone_agent_recording_note">Qui truca sent un avís que la trucada s\'enregistra. Les trucades es transcriuen, es resumeixen i es desen als teus enregistraments. Utilitza l\'agent només on tinguis permís per enregistrar trucades.</string>
+    <string name="phone_agent_create">Crea l\'agent</string>
+    <string name="phone_agent_saving">S\'està configurant el teu agent. Pot trigar un minut o més.</string>
+    <string name="phone_agent_delete">Elimina l\'agent</string>
+    <string name="phone_agent_delete_title">Vols eliminar aquest agent?</string>
+    <string name="phone_agent_delete_body">Les trucades al teu número sonaran al teu telèfon.</string>
+    <string name="phone_agent_left_out">L\'agent parla, fa preguntes i pren missatges. Les altres coses de la teva descripció s\'han omès.</string>
+    <string name="phone_agent_results_hint">Les trucades que respon el teu agent apareixen a la pestanya Trucades amb la transcripció.</string>
+    <string name="phone_call_answered_by_agent">Respost pel teu agent</string>
+    <string name="phone_result_collected">Dades recollides</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Qui truca</string>
+    <string name="phone_error_trial_used">La prova gratuïta ja s\'ha utilitzat.</string>
+    <string name="phone_error_trial_full">Ara mateix no hi ha cap plaça de prova gratuïta disponible. Torna-ho a comprovar més tard.</string>
+    <string name="phone_error_no_number_found">No hi ha cap número disponible en aquesta zona. Prova un altre prefix d\'àrea.</string>
+    <string name="phone_error_number_pending">El teu número s\'està configurant. Torna-ho a comprovar d\'aquí a un minut.</string>
+    <string name="phone_error_number_failed">No s\'ha pogut configurar el número. Torna-ho a provar.</string>
+    <string name="phone_error_agent_failed">No s\'ha pogut configurar l\'agent. Torna-ho a provar.</string>
+    <string name="phone_error_agent_not_allowed">Aquesta descripció no es pot utilitzar. Canvia-la i torna-ho a provar.</string>
+    <string name="phone_error_agent_language">Tria un altre idioma per a l\'agent.</string>
+    <string name="phone_error_agent_limit">Ara mateix no es poden fer més canvis a l\'agent. Torna-ho a provar més tard.</string>
+    <string name="phone_error_purchase">Encara no s\'ha pogut confirmar la compra. Torna a obrir aquesta pantalla d\'aquí a uns minuts.</string>
+    <string name="phone_error_purchase_in_use">Aquesta compra pertany a un altre compte.</string>
+</resources>

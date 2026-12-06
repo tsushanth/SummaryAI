@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ربات در حال پیوستن است</string>
+    <string name="bot_status_joining_body">این کار معمولاً کمتر از یک دقیقه طول می‌کشد.</string>
+    <string name="bot_status_waiting_title">ربات را وارد کنید</string>
+    <string name="bot_status_waiting_body">ربات منتظر ورود است. در جلسه خود، Meeting Mind (یا نام رباتی که انتخاب کرده‌اید) را بپذیرید. بعد از 10 دقیقه منصرف می‌شود.</string>
+    <string name="bot_status_in_call_title">تقریباً آماده است</string>
+    <string name="bot_status_in_call_body">ربات در جلسه حضور دارد و هنوز ضبط نمی‌کند. اگر جلسه شما پرسید که آیا اجازه ضبط دارد، اجازه دهید.</string>
+    <string name="bot_failed_title">ربات این جلسه را ضبط نکرد</string>
+    <string name="bot_failed_not_admitted">هیچ‌کس ربات را به‌موقع از اتاق انتظار وارد نکرد. دوباره بپیوندید و وقتی درخواست ورود داد، آن را بپذیرید.</string>
+    <string name="bot_failed_removed_waiting">ربات از اتاق انتظار حذف شد. از میزبان بخواهید آن را وارد کند، سپس دوباره بپیوندید.</string>
+    <string name="bot_failed_not_started">جلسه هنوز شروع نشده بود. جلسه را شروع کنید، سپس دوباره بپیوندید.</string>
+    <string name="bot_failed_passcode">گذرواژه جلسه اشتباه بود یا وارد نشده بود. پیوند کامل دعوت را همراه با گذرواژه جای‌گذاری کنید و دوباره بپیوندید.</string>
+    <string name="bot_failed_link">جلسه پیدا نشد. پیوند را بررسی کنید و دوباره بپیوندید.</string>
+    <string name="bot_failed_sign_in">این جلسه فقط افراد واردشده یا ثبت‌نام‌شده را می‌پذیرد. از میزبان بخواهید مهمان‌ها را مجاز کند، سپس دوباره بپیوندید.</string>
+    <string name="bot_failed_blocked">جلسه اجازه پیوستن ربات را نداد. از میزبان بخواهید اجازه دهد، سپس دوباره بپیوندید.</string>
+    <string name="bot_failed_permission">ضبط مجاز نبود. از میزبان بخواهید ضبط را مجاز کند، سپس دوباره بپیوندید.</string>
+    <string name="bot_failed_generic">ربات نتوانست بپیوندد. پیوند جلسه را بررسی کنید و دوباره بپیوندید.</string>
+    <string name="coach_starting">در حال راه‌اندازی مربی هوش مصنوعی…</string>
+    <string name="coach_listening_hint">وقتی ربات در جلسه حضور داشته باشد و افراد صحبت کنند، نکته‌ها تقریباً هر 30 ثانیه نمایش داده می‌شوند.</string>
+    <string name="coach_reconnecting">در حال اتصال مجدد…</string>
+    <string name="coach_stop">توقف</string>
+    <string name="coach_ended">مربی هوش مصنوعی پایان یافت.</string>
+    <string name="coach_ended_not_admitted">مربی هوش مصنوعی متوقف شد زیرا ربات به جلسه وارد نشد.</string>
+    <string name="coach_ended_bot_failed">مربی هوش مصنوعی متوقف شد زیرا ربات نتوانست به جلسه بپیوندد.</string>
+    <string name="coach_ended_no_speech">مربی هوش مصنوعی بدون شنیدن هیچ گفتاری پایان یافت.</string>
+    <string name="coach_ended_model_failed">مربی هوش مصنوعی به دلیل مشکلی از سمت ما نتوانست نکته‌ای ایجاد کند.</string>
+    <string name="coach_credit_returned">اعتبار جلسه شما بازگردانده شد.</string>
+    <string name="coach_no_credit_used">هیچ اعتباری استفاده نشد.</string>
+    <string name="coach_error_no_credits">مربی هوش مصنوعی شروع نشد زیرا جلسه‌ای برای شما باقی نمانده است.</string>
+    <string name="coach_error_meeting_over">مربی هوش مصنوعی شروع نشد زیرا ربات دیگر در جلسه نیست.</string>
+    <string name="coach_error_generic">مربی هوش مصنوعی شروع نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="coach_join_hint">نکته‌ها در این برنامه و در زبانه رونوشت جلسه نمایش داده می‌شوند. وقتی ربات درخواست پیوستن داد، آن را بپذیرید.</string>
+    <string name="coach_delayed_language">در این زبان، رونوشت زنده با چند دقیقه تأخیر می‌رسد، بنابراین نکته‌ها هم با تأخیر نمایش داده می‌شوند.</string>
+</resources>

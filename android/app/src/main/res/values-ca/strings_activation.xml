@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Grava 30 segons de qualsevol cosa, fins i tot només tu parlant, i mira com apareix el resum.</string>
+    <string name="first_run_mic_note">Només fem servir el micròfon mentre graves.</string>
+    <string name="first_run_record">Toca per gravar</string>
+    <string name="first_run_see_sample">O mira primer una reunió d\'exemple</string>
+    <string name="sample_cta_title">Ara prova-ho amb la teva</string>
+    <string name="sample_cta_button">Grava la teva reunió</string>
+    <string name="sample_chat_locked">Grava la teva pròpia reunió per fer-hi preguntes.</string>
+    <string name="sample_badge">Exemple fictici</string>
+</resources>

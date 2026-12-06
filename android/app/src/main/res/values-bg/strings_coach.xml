@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Ботът се присъединява</string>
+    <string name="bot_status_joining_body">Обикновено отнема по-малко от минута.</string>
+    <string name="bot_status_waiting_title">Допуснете бота</string>
+    <string name="bot_status_waiting_body">Ботът чака да бъде допуснат. В срещата си допуснете Meeting Mind (или избраното от вас име на бота). Той се отказва след 10 минути.</string>
+    <string name="bot_status_in_call_title">Почти готово</string>
+    <string name="bot_status_in_call_body">Ботът е в срещата, но още не записва. Ако срещата попита дали може да записва, разрешете.</string>
+    <string name="bot_failed_title">Ботът не записа тази среща</string>
+    <string name="bot_failed_not_admitted">Никой не допусна бота от чакалнята навреме. Присъединете се отново и го допуснете, когато поиска.</string>
+    <string name="bot_failed_removed_waiting">Ботът беше премахнат от чакалнята. Помолете домакина да го допусне, след което се присъединете отново.</string>
+    <string name="bot_failed_not_started">Срещата не беше започнала. Започнете срещата, след което се присъединете отново.</string>
+    <string name="bot_failed_passcode">Паролата на срещата беше грешна или липсваше. Поставете пълната покана с връзка, заедно с паролата, и се присъединете отново.</string>
+    <string name="bot_failed_link">Срещата не беше намерена. Проверете връзката и се присъединете отново.</string>
+    <string name="bot_failed_sign_in">Тази среща допуска само влезли в профила си или регистрирани хора. Помолете домакина да разреши гости, след което се присъединете отново.</string>
+    <string name="bot_failed_blocked">Срещата не позволи на бота да се присъедини. Помолете домакина да го разреши, след което се присъединете отново.</string>
+    <string name="bot_failed_permission">Записът не беше разрешен. Помолете домакина да разреши записването, след което се присъединете отново.</string>
+    <string name="bot_failed_generic">Ботът не успя да се присъедини. Проверете връзката към срещата и се присъединете отново.</string>
+    <string name="coach_starting">Стартиране на AI треньор…</string>
+    <string name="coach_listening_hint">Съветите се появяват на около всеки 30 секунди, след като ботът е в срещата и хората говорят.</string>
+    <string name="coach_reconnecting">Повторно свързване…</string>
+    <string name="coach_stop">Стоп</string>
+    <string name="coach_ended">AI треньорът приключи.</string>
+    <string name="coach_ended_not_admitted">AI треньорът спря, защото ботът не беше допуснат в срещата.</string>
+    <string name="coach_ended_bot_failed">AI треньорът спря, защото ботът не успя да се присъедини към срещата.</string>
+    <string name="coach_ended_no_speech">AI треньорът приключи, без да чуе реч.</string>
+    <string name="coach_ended_model_failed">AI треньорът не успя да създаде съвети поради проблем от наша страна.</string>
+    <string name="coach_credit_returned">Кредитът за сесията ви беше върнат.</string>
+    <string name="coach_no_credit_used">Не е използван кредит.</string>
+    <string name="coach_error_no_credits">AI треньорът не стартира, защото нямате оставащи сесии.</string>
+    <string name="coach_error_meeting_over">AI треньорът не стартира, защото ботът вече не е в срещата.</string>
+    <string name="coach_error_generic">AI треньорът не можа да стартира. Проверете връзката си и опитайте отново.</string>
+    <string name="coach_join_hint">Съветите се появяват в това приложение, в раздела „Транскрипция“ на срещата. Допуснете бота, когато поиска да се присъедини.</string>
+    <string name="coach_delayed_language">На този език транскрипцията на живо пристига с минути закъснение, така че и съветите ще закъсняват.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Den var veldig kort</string>
+    <string name="recording_check_short_message">Opptak under %1$d sekunder lastes ikke opp. Fortsett for å legge til i dette opptaket, eller ta opp på nytt for å erstatte det.</string>
+    <string name="recording_check_silent_title">Vi hørte ingenting</string>
+    <string name="recording_check_silent_message">Kontroller at ingenting dekker mikrofonen, og at den ikke er slått av. Fortsett for å legge til i dette opptaket, eller ta opp på nytt for å erstatte det.</string>
+    <string name="recording_check_keep_going">Fortsett</string>
+    <string name="recording_check_record_again">Ta opp på nytt</string>
+    <string name="recording_check_upload_anyway">Last opp likevel</string>
+    <string name="delete_audio_title">Slette dette lydopptaket?</string>
+    <string name="delete_audio_message">Dette opptaket er ikke lastet opp. Når det er slettet, kan det ikke gjenopprettes.</string>
+</resources>

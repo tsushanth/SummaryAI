@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">செயல் உருப்படிகள்</string>
+    <string name="ui_notes">குறிப்புகள்</string>
+    <string name="ui_loading">ஏற்றுகிறது</string>
+    <string name="ui_transcript_jump_to">%1$s க்குச் செல்</string>
+    <string name="ui_transcript_speaker_line">%2$s மணித்துளியில் %1$s: %3$s</string>
+    <string name="ui_speakers_label">பேச்சாளர்கள்</string>
+    <string name="ui_no_recordings_title">இன்னும் பதிவுகள் இல்லை</string>
+    <string name="ui_no_results_title">பொருந்தும் பதிவுகள் இல்லை</string>
+    <string name="ui_clear_search">தேடலை அழி</string>
+    <string name="ui_detailed_summary">விரிவான சுருக்கம்</string>
+</resources>

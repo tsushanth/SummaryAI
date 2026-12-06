@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s માં મીટિંગ છે? વાપરવા માટે ટૅપ કરો.</string>
+    <string name="meeting_language_suggest_note">ભાષા પસંદ કરવાથી અંતિમ ટ્રાન્સક્રિપ્ટ તે ભાષામાં જ નક્કી થઈ જાય છે, અને લાઇવ કૅપ્શન કેટલીક મિનિટ મોડા આવી શકે છે. મિશ્ર ભાષાની મીટિંગ માટે ઑટો-ડિટેક્ટ રાખો.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">கேட்பதற்கு மைக்ரோஃபோன் அனுமதி தேவை.</string>
+    <string name="voice_heard_nothing">எதுவும் கேட்கவில்லை.</string>
+    <string name="voice_recognition_unavailable">இந்த ஃபோனில் பேச்சு அறிதல் கிடைக்கவில்லை.</string>
+    <string name="voice_listening_failed">கேட்க முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="speech_error_unavailable">இந்தச் சாதனத்தில் பேச்சு அறிதல் கிடைக்கவில்லை</string>
+    <string name="coach_unlock_credits_failed">கிரெடிட்களைத் திறக்க முடியவில்லை: %1$s</string>
+    <string name="coach_subscription_unavailable">சந்தா இன்னும் கிடைக்கவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Влизането не беше прието (%1$s). Опитайте отново.</string>
+    <string name="calendar_return_connected">%1$s е свързан.</string>
+    <string name="calendar_return_cancelled">Календарът не е свързан: достъпът не беше разрешен.</string>
+    <string name="calendar_return_expired">Календарът не е свързан: влизането отне твърде дълго или вече е използвано. Моля, свържете отново.</string>
+    <string name="calendar_return_admin_approval">Вашият служебен или училищен акаунт изисква администратор да одобри Meeting Mind. Обърнете се към ИТ екипа си или свържете личен акаунт.</string>
+    <string name="calendar_return_failed">Календарът не е свързан. Опитайте отново след няколко минути.</string>
+    <string name="calendar_no_browser">Не е намерен уеб браузър, който да отвори страницата за вход.</string>
+</resources>

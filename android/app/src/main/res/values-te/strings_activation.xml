@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ఏదైనా 30 సెకన్లు రికార్డ్ చేయండి, మీరు మాట్లాడినా సరే, మీ సారాంశం కనిపించడాన్ని చూడండి.</string>
+    <string name="first_run_mic_note">మీరు రికార్డ్ చేస్తున్నప్పుడు మాత్రమే మేము మైక్రోఫోన్‌ను ఉపయోగిస్తాము.</string>
+    <string name="first_run_record">రికార్డ్ చేయడానికి నొక్కండి</string>
+    <string name="first_run_see_sample">లేదా ముందుగా నమూనా సమావేశాన్ని చూడండి</string>
+    <string name="sample_cta_title">ఇప్పుడు మీ స్వంతం ప్రయత్నించండి</string>
+    <string name="sample_cta_button">మీ స్వంతం రికార్డ్ చేయండి</string>
+    <string name="sample_chat_locked">దాని గురించి ప్రశ్నలు అడగడానికి మీ స్వంత సమావేశాన్ని రికార్డ్ చేయండి.</string>
+    <string name="sample_badge">నమూనా, కల్పితం</string>
+</resources>

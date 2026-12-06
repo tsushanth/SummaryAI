@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">कृती आयटम</string>
+    <string name="ui_notes">नोट्स</string>
+    <string name="ui_loading">लोड होत आहे</string>
+    <string name="ui_transcript_jump_to">%1$s वर जा</string>
+    <string name="ui_transcript_speaker_line">%2$s वाजता %1$s: %3$s</string>
+    <string name="ui_speakers_label">स्पीकर</string>
+    <string name="ui_no_recordings_title">अजून कोणतेही रेकॉर्डिंग नाही</string>
+    <string name="ui_no_results_title">जुळणारे रेकॉर्डिंग नाही</string>
+    <string name="ui_clear_search">शोध साफ करा</string>
+    <string name="ui_detailed_summary">सविस्तर सारांश</string>
+</resources>

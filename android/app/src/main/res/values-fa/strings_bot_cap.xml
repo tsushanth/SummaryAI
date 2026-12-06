@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">زمان ربات جلسه این ماه شما تمام شده است. در تاریخ %1$s بازنشانی می‌شود. همچنان می‌توانید جلسه‌ها را خودتان ضبط کنید.</string>
+    <string name="error_bot_cap_reached_no_date">زمان ربات جلسه این ماه شما تمام شده است. در ابتدای ماه آینده بازنشانی می‌شود. همچنان می‌توانید جلسه‌ها را خودتان ضبط کنید.</string>
+</resources>

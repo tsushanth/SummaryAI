@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ऐकण्यासाठी मायक्रोफोनची परवानगी आवश्यक आहे.</string>
+    <string name="voice_heard_nothing">मला काहीही ऐकू आले नाही.</string>
+    <string name="voice_recognition_unavailable">या फोनवर स्पीच रेकग्निशन उपलब्ध नाही.</string>
+    <string name="voice_listening_failed">ऐकणे अयशस्वी झाले. पुन्हा प्रयत्न करा.</string>
+    <string name="speech_error_unavailable">या डिव्हाइसवर स्पीच रेकग्निशन उपलब्ध नाही</string>
+    <string name="coach_unlock_credits_failed">क्रेडिट अनलॉक करता आले नाहीत: %1$s</string>
+    <string name="coach_subscription_unavailable">सबस्क्रिप्शन अजून उपलब्ध नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+</resources>

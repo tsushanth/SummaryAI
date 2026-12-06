@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">ಕ್ರಿಯಾ ಅಂಶಗಳು</string>
+    <string name="ui_notes">ಟಿಪ್ಪಣಿಗಳು</string>
+    <string name="ui_loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ</string>
+    <string name="ui_transcript_jump_to">%1$s ಗೆ ಹೋಗಿ</string>
+    <string name="ui_transcript_speaker_line">%2$s ಕ್ಕೆ %1$s: %3$s</string>
+    <string name="ui_speakers_label">ಸ್ಪೀಕರ್‌ಗಳು</string>
+    <string name="ui_no_recordings_title">ಇನ್ನೂ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಲ್ಲ</string>
+    <string name="ui_no_results_title">ಹೊಂದುವ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಿಲ್ಲ</string>
+    <string name="ui_clear_search">ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="ui_detailed_summary">ವಿವರವಾದ ಸಾರಾಂಶ</string>
+</resources>

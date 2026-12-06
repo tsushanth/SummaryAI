@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Tega posnetka ni mogoče najti.</string>
+    <string name="api_error_recording_not_transcribed">Ta posnetek se še prepisuje. Poskusite znova čez trenutek.</string>
+    <string name="api_error_transcript_unavailable">Za ta posnetek še ni prepisa.</string>
+    <string name="api_error_todo_not_found">Te naloge ni mogoče najti.</string>
+    <string name="api_error_calendar_provider_unavailable">Ta ponudnik koledarja še ni na voljo.</string>
+    <string name="api_error_not_found">Zahtevanega nismo našli.</string>
+    <string name="api_error_rate_limited">Preveč zahtev. Počakajte trenutek in poskusite znova.</string>
+    <string name="api_error_unauthorized">Za nadaljevanje se znova prijavite.</string>
+    <string name="api_error_forbidden">Nimate dostopa do tega.</string>
+    <string name="api_error_invalid_request">Zahteva ni bila veljavna. Preverite jo in poskusite znova.</string>
+    <string name="api_error_server">Pri nas je prišlo do napake. Poskusite znova.</string>
+    <string name="api_error_network">Strežnika ni mogoče doseči. Preverite povezavo in poskusite znova.</string>
+    <string name="calendar_demo_mode_message">Integracija koledarja zahteva prijavo z Googlom. Odjavite se in se prijavite s svojim računom Google, da boste lahko uporabljali to funkcijo.</string>
+    <string name="server_title_call_with">Klic z uporabnikom %1$s</string>
+    <string name="server_title_call_to">Klic na %1$s</string>
+    <string name="server_speaker_numbered">Govorec %1$d</string>
+</resources>

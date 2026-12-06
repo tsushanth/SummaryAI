@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Моят номер</string>
+    <string name="phone_own_title">Вашият собствен номер с телефонен агент</string>
+    <string name="phone_own_intro">Вземете номер в САЩ или Канада. Опишете със свои думи какво искате и агент ще отговаря на обажданията. Получавате резюме и транскрипция на всяко обаждане.</string>
+    <string name="phone_trial_offer">Безплатен пробен период: %1$d дни с %2$d минути за агента. Не е нужно плащане.</string>
+    <string name="phone_number_country">Държава на номера</string>
+    <string name="phone_number_area_code">Код на района (по избор)</string>
+    <string name="phone_number_get">Вземи номер</string>
+    <string name="phone_trial_confirm_title">Да започне ли безплатният пробен период?</string>
+    <string name="phone_trial_confirm_body">Сега ще ви бъде създаден нов номер. Пробният период е %1$d дни и включва %2$d минути за агента. Когато пробният период свърши или минутите се изразходват, номерът се освобождава и не може да бъде възстановен.</string>
+    <string name="phone_trial_start">Започни пробния период</string>
+    <string name="phone_trial_status">Безплатен пробен период до %1$s. Оставащи минути за агента: %2$d</string>
+    <string name="phone_plan_status">Оставащи минути за агента: %1$d. Оставащи минути за обаждания: %2$d</string>
+    <string name="phone_plan_includes">Включва %1$d минути за обаждания и %2$d минути за агента във всеки период на таксуване.</string>
+    <string name="phone_subscribe">Абонирайте се за %1$s</string>
+    <string name="phone_trial_end">Прекрати пробния период</string>
+    <string name="phone_trial_end_title">Да се прекрати ли безплатният пробен период?</string>
+    <string name="phone_trial_end_body">Вашият номер и агент се премахват сега. Номерът не може да бъде възстановен. Предишните ви обаждания и записи остават.</string>
+    <string name="phone_trial_ended">Безплатният ви пробен период приключи. Предишните ви обаждания и записи остават в приложението.</string>
+    <string name="phone_number_removing">Номерът ви се премахва.</string>
+    <string name="phone_own_number_label">Вашият номер в Meeting Mind</string>
+    <string name="phone_number_answers_agent">Вашият агент отговаря на обажданията към този номер.</string>
+    <string name="phone_number_rings_you">Обажданията към този номер звънят на вашия телефон.</string>
+    <string name="phone_agent_title">Телефонен агент</string>
+    <string name="phone_agent_prompt_label">Какво да прави агентът ви?</string>
+    <string name="phone_agent_prompt_hint">Например: Приеми съобщение и попитай обаждащия се за името му и номер за обратно повикване.</string>
+    <string name="phone_agent_language">Език, на който говори агентът</string>
+    <string name="phone_agent_recording_note">Обаждащите се чуват съобщение, че разговорът се записва. Разговорите се транскрибират, обобщават и се запазват във вашите записи. Използвайте агента само там, където имате право да записвате разговори.</string>
+    <string name="phone_agent_create">Създай агент</string>
+    <string name="phone_agent_saving">Агентът ви се настройва. Това може да отнеме минута или повече.</string>
+    <string name="phone_agent_delete">Изтрий агента</string>
+    <string name="phone_agent_delete_title">Да се изтрие ли този агент?</string>
+    <string name="phone_agent_delete_body">Обажданията към вашия номер ще звънят на телефона ви.</string>
+    <string name="phone_agent_left_out">Агентът говори, задава въпроси и приема съобщения. Други неща от вашето описание бяха пропуснати.</string>
+    <string name="phone_agent_results_hint">Обажданията, на които е отговорил вашият агент, се показват в раздела Обаждания заедно с транскрипцията им.</string>
+    <string name="phone_call_answered_by_agent">Отговорено от вашия агент</string>
+    <string name="phone_result_collected">Събрани данни</string>
+    <string name="phone_result_agent">Агент</string>
+    <string name="phone_result_caller">Обаждащ се</string>
+    <string name="phone_error_trial_used">Безплатният пробен период вече е използван.</string>
+    <string name="phone_error_trial_full">В момента няма свободно място за безплатен пробен период. Проверете отново по-късно.</string>
+    <string name="phone_error_no_number_found">В този район няма наличен номер. Опитайте с друг код на района.</string>
+    <string name="phone_error_number_pending">Номерът ви се настройва. Проверете отново след минута.</string>
+    <string name="phone_error_number_failed">Номерът не можа да бъде настроен. Опитайте отново.</string>
+    <string name="phone_error_agent_failed">Агентът не можа да бъде настроен. Опитайте отново.</string>
+    <string name="phone_error_agent_not_allowed">Това описание не може да бъде използвано. Променете го и опитайте отново.</string>
+    <string name="phone_error_agent_language">Изберете друг език за агента.</string>
+    <string name="phone_error_agent_limit">В момента не са възможни повече промени на агента. Опитайте отново по-късно.</string>
+    <string name="phone_error_purchase">Покупката все още не можа да бъде потвърдена. Отворете този екран отново след няколко минути.</string>
+    <string name="phone_error_purchase_in_use">Тази покупка принадлежи на друг акаунт.</string>
+</resources>

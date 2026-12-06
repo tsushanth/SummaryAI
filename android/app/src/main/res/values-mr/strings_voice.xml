@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">आवाजाने जोडा किंवा विचारा</string>
+    <string name="voice_entry_debrief">डीब्रीफ ऐका</string>
+    <string name="voice_sheet_title">हँड्स-फ्री</string>
+    <string name="voice_listening">ऐकत आहे…</string>
+    <string name="voice_working">एक क्षण…</string>
+    <string name="voice_speaking">बोलत आहे…</string>
+    <string name="voice_heard_label">मी ऐकले</string>
+    <string name="voice_save">सेव्ह करा</string>
+    <string name="voice_edit">संपादित करा</string>
+    <string name="voice_cancel">रद्द करा</string>
+    <string name="voice_undo">पूर्ववत करा</string>
+    <string name="voice_close">पूर्ण</string>
+    <string name="voice_add_to_calendar">कॅलेंडरमध्ये जोडा</string>
+    <string name="voice_email_this">हे ईमेल करा</string>
+    <string name="voice_outward_note">तुमचे कॅलेंडर किंवा मेल अ‍ॅप उघडते. तिथे तुम्ही टॅप करेपर्यंत काहीही पाठवले जात नाही.</string>
+    <string name="voice_consent_title">आवाज वापरायचा?</string>
+    <string name="voice_consent_body">तुमच्या फोनच्या स्पीच रेकग्निशनद्वारे बोलण्याचे मजकुरात रूपांतर केले जाते. अनेक फोनवर हे डिव्हाइसवरच होते; इतरांवर Google ची सेवा ऑडिओवर प्रक्रिया करू शकते. MeetingMind ऑडिओ साठवत नाही. तुम्ही होय म्हणेपर्यंत किंवा सेव्ह करा वर टॅप करेपर्यंत तुमच्या यादीत काहीही सेव्ह होत नाही.</string>
+    <string name="voice_consent_accept">सुरू ठेवा</string>
+    <string name="voice_consent_decline">आत्ता नको</string>
+    <string name="voice_try_hint">असे म्हणून पहा: \"शुक्रवारपर्यंत डेक पाठवण्याचा कृती आयटम जोडा\", \"माझ्या प्रलंबित कृती कोणत्या आहेत\", किंवा \"बजेट आयटम पूर्ण झाला म्हणून चिन्हांकित करा\".</string>
+    <string name="voice_no_calendar_app">कॅलेंडर अ‍ॅप सापडले नाही.</string>
+    <string name="voice_no_mail_app">मेल अ‍ॅप सापडले नाही.</string>
+</resources>

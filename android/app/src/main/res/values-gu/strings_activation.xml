@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">કંઈપણ 30 સેકન્ડ રેકોર્ડ કરો, ભલે ફક્ત તમે બોલતા હો, અને તમારો સારાંશ દેખાતો જુઓ.</string>
+    <string name="first_run_mic_note">અમે માઇક્રોફોનનો ઉપયોગ ફક્ત તમે રેકોર્ડ કરતા હો ત્યારે જ કરીએ છીએ.</string>
+    <string name="first_run_record">રેકોર્ડ કરવા ટૅપ કરો</string>
+    <string name="first_run_see_sample">અથવા પહેલા નમૂનારૂપ મીટિંગ જુઓ</string>
+    <string name="sample_cta_title">હવે તમારી અજમાવો</string>
+    <string name="sample_cta_button">તમારી પોતાની રેકોર્ડ કરો</string>
+    <string name="sample_chat_locked">પ્રશ્નો પૂછવા માટે તમારી પોતાની મીટિંગ રેકોર્ડ કરો.</string>
+    <string name="sample_badge">નમૂનો, કાલ્પનિક</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">సారాంశాలను మరెక్కడైనా పంపండి</string>
+    <string name="integrations_desc">ప్రతి సమావేశం ప్రాసెస్ అయిన తర్వాత, MeetingMind సారాంశాన్ని మరియు చేయవలసిన పనులను Webhook, Slack లేదా Notionకు పంపగలదు. రహస్యాలు ఎన్‌క్రిప్ట్ చేసి నిల్వ చేయబడతాయి మరియు మళ్లీ ఎప్పటికీ చూపబడవు.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) చిరునామా</string>
+    <string name="integration_webhook_secret">సైనింగ్ సీక్రెట్ (ఐచ్ఛికం)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ఇన్‌కమింగ్ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ఇంటిగ్రేషన్ టోకెన్</string>
+    <string name="integration_notion_database">Notion డేటాబేస్ ID</string>
+    <string name="integration_connected">కనెక్ట్ అయింది</string>
+    <string name="integration_last_delivery">చివరి డెలివరీ: %1$s</string>
+    <string name="integration_leave_to_keep">మార్చడానికి కొత్త విలువను నమోదు చేయండి</string>
+    <string name="integration_save">సేవ్ చేయి</string>
+    <string name="integration_test">పరీక్ష పంపు</string>
+    <string name="integration_remove">తొలగించు</string>
+    <string name="integrations_saved">సేవ్ అయింది.</string>
+    <string name="integrations_removed">తొలగించబడింది.</string>
+    <string name="integrations_test_delivered">పరీక్ష డెలివర్ అయింది.</string>
+    <string name="integrations_test_failed">పరీక్ష విఫలమైంది.</string>
+    <string name="integrations_load_failed">ఇంటిగ్రేషన్‌లను లోడ్ చేయలేకపోయాం.</string>
+    <string name="integrations_save_failed">సేవ్ చేయలేకపోయాం.</string>
+    <string name="integrations_remove_failed">తొలగించలేకపోయాం.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">మీటింగ్ రికార్డ్ చేయి</string>
+    <string name="widget_record_label">రికార్డ్</string>
+    <string name="widget_description">మీ హోమ్ స్క్రీన్ నుండి రికార్డింగ్ ప్రారంభించండి</string>
+    <string name="analytics_title">మాట్లాడిన సమయం</string>
+    <string name="analytics_questions">ప్రశ్నలు: %1$d</string>
+    <string name="analytics_words">పదాలు: %1$d</string>
+    <string name="analytics_longest_monologue">అతి పొడవైన ఏకపాత్ర: %1$s (%2$s)</string>
+</resources>

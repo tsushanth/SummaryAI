@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Bot se pridružuje</string>
+    <string name="bot_status_joining_body">To običajno traja manj kot minuto.</string>
+    <string name="bot_status_waiting_title">Spustite bota noter</string>
+    <string name="bot_status_waiting_body">Bot čaka, da ga spustite noter. Na sestanku sprejmite Meeting Mind (ali ime bota, ki ste ga izbrali). Po 10 minutah odneha.</string>
+    <string name="bot_status_in_call_title">Skoraj pripravljeno</string>
+    <string name="bot_status_in_call_body">Bot je na sestanku, vendar še ne snema. Če sestanek vpraša, ali sme snemati, to dovolite.</string>
+    <string name="bot_failed_title">Bot ni posnel tega sestanka</string>
+    <string name="bot_failed_not_admitted">Nihče ni pravočasno spustil bota iz čakalnice. Pridružite se znova in ga sprejmite, ko vpraša.</string>
+    <string name="bot_failed_removed_waiting">Bot je bil odstranjen iz čakalnice. Prosite gostitelja, naj ga spusti noter, nato se znova pridružite.</string>
+    <string name="bot_failed_not_started">Sestanek se še ni začel. Začnite sestanek in se nato znova pridružite.</string>
+    <string name="bot_failed_passcode">Geslo sestanka je bilo napačno ali manjka. Prilepite celotno povezavo z vabilom, skupaj z geslom, in se znova pridružite.</string>
+    <string name="bot_failed_link">Sestanka ni bilo mogoče najti. Preverite povezavo in se znova pridružite.</string>
+    <string name="bot_failed_sign_in">Ta sestanek spusti noter samo prijavljene ali registrirane osebe. Prosite gostitelja, naj dovoli goste, nato se znova pridružite.</string>
+    <string name="bot_failed_blocked">Sestanek botu ni dovolil pridružitve. Prosite gostitelja, naj mu jo dovoli, nato se znova pridružite.</string>
+    <string name="bot_failed_permission">Snemanje ni bilo dovoljeno. Prosite gostitelja, naj dovoli snemanje, nato se znova pridružite.</string>
+    <string name="bot_failed_generic">Bot se ni mogel pridružiti. Preverite povezavo sestanka in se znova pridružite.</string>
+    <string name="coach_starting">Zagon trenerja z umetno inteligenco …</string>
+    <string name="coach_listening_hint">Nasveti se prikažejo približno vsakih 30 sekund, ko je bot na sestanku in ljudje govorijo.</string>
+    <string name="coach_reconnecting">Vnovično povezovanje …</string>
+    <string name="coach_stop">Ustavi</string>
+    <string name="coach_ended">Trener z umetno inteligenco se je končal.</string>
+    <string name="coach_ended_not_admitted">Trener z umetno inteligenco se je ustavil, ker bot ni bil spuščen na sestanek.</string>
+    <string name="coach_ended_bot_failed">Trener z umetno inteligenco se je ustavil, ker se bot ni mogel pridružiti sestanku.</string>
+    <string name="coach_ended_no_speech">Trener z umetno inteligenco se je končal, ne da bi zaznal govor.</string>
+    <string name="coach_ended_model_failed">Trener z umetno inteligenco ni mogel ustvariti nasvetov zaradi težave na naši strani.</string>
+    <string name="coach_credit_returned">Kredit za vašo sejo je bil vrnjen.</string>
+    <string name="coach_no_credit_used">Noben kredit ni bil porabljen.</string>
+    <string name="coach_error_no_credits">Trener z umetno inteligenco se ni zagnal, ker nimate več sej.</string>
+    <string name="coach_error_meeting_over">Trener z umetno inteligenco se ni zagnal, ker bota ni več na sestanku.</string>
+    <string name="coach_error_generic">Trenerja z umetno inteligenco ni bilo mogoče zagnati. Preverite povezavo in poskusite znova.</string>
+    <string name="coach_join_hint">Nasveti se prikažejo v tej aplikaciji, na zavihku Prepis sestanka. Sprejmite bota, ko zaprosi za pridružitev.</string>
+    <string name="coach_delayed_language">V tem jeziku prepis v živo prispe z več minutami zamude, zato bodo tudi nasveti zamujali.</string>
+</resources>

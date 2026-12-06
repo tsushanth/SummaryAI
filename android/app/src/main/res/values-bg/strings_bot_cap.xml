@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Използвахте времето на бота за срещи за този месец. То се нулира на %1$s. Все още можете да записвате срещи сами.</string>
+    <string name="error_bot_cap_reached_no_date">Използвахте времето на бота за срещи за този месец. То се нулира в началото на следващия месец. Все още можете да записвате срещи сами.</string>
+</resources>

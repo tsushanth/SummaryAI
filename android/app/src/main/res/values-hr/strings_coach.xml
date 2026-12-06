@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Bot se pridružuje</string>
+    <string name="bot_status_joining_body">To obično traje manje od minute.</string>
+    <string name="bot_status_waiting_title">Pustite bota unutra</string>
+    <string name="bot_status_waiting_body">Bot čeka da ga se pusti unutra. U svom sastanku prihvatite Meeting Mind (ili ime bota koje ste odabrali). Odustaje nakon 10 minuta.</string>
+    <string name="bot_status_in_call_title">Gotovo spremno</string>
+    <string name="bot_status_in_call_body">Bot je na sastanku, ali još ne snima. Ako sastanak pita smije li snimati, dopustite to.</string>
+    <string name="bot_failed_title">Bot nije snimio ovaj sastanak</string>
+    <string name="bot_failed_not_admitted">Nitko nije na vrijeme pustio bota iz čekaonice. Pridružite se ponovno i prihvatite ga kad zatraži.</string>
+    <string name="bot_failed_removed_waiting">Bot je uklonjen iz čekaonice. Zamolite domaćina da ga pusti unutra, a zatim se pridružite ponovno.</string>
+    <string name="bot_failed_not_started">Sastanak nije bio započeo. Započnite sastanak, a zatim se pridružite ponovno.</string>
+    <string name="bot_failed_passcode">Lozinka sastanka bila je pogrešna ili je nedostajala. Zalijepite cijelu poveznicu pozivnice s lozinkom i pridružite se ponovno.</string>
+    <string name="bot_failed_link">Sastanak nije pronađen. Provjerite poveznicu i pridružite se ponovno.</string>
+    <string name="bot_failed_sign_in">Ovaj sastanak prima samo prijavljene ili registrirane osobe. Zamolite domaćina da dopusti goste, a zatim se pridružite ponovno.</string>
+    <string name="bot_failed_blocked">Sastanak nije dopustio botu da se pridruži. Zamolite domaćina da to dopusti, a zatim se pridružite ponovno.</string>
+    <string name="bot_failed_permission">Snimanje nije bilo dopušteno. Zamolite domaćina da dopusti snimanje, a zatim se pridružite ponovno.</string>
+    <string name="bot_failed_generic">Bot se nije mogao pridružiti. Provjerite poveznicu sastanka i pridružite se ponovno.</string>
+    <string name="coach_starting">Pokretanje AI trenera…</string>
+    <string name="coach_listening_hint">Savjeti se pojavljuju otprilike svakih 30 sekundi kad bot uđe na sastanak i ljudi govore.</string>
+    <string name="coach_reconnecting">Ponovno povezivanje…</string>
+    <string name="coach_stop">Zaustavi</string>
+    <string name="coach_ended">AI trener je završio.</string>
+    <string name="coach_ended_not_admitted">AI trener je zaustavljen jer bot nije pušten na sastanak.</string>
+    <string name="coach_ended_bot_failed">AI trener je zaustavljen jer se bot nije mogao pridružiti sastanku.</string>
+    <string name="coach_ended_no_speech">AI trener je završio bez prepoznatog govora.</string>
+    <string name="coach_ended_model_failed">AI trener nije mogao izraditi savjete zbog problema na našoj strani.</string>
+    <string name="coach_credit_returned">Kredit za vašu sesiju je vraćen.</string>
+    <string name="coach_no_credit_used">Kredit nije iskorišten.</string>
+    <string name="coach_error_no_credits">AI trener nije pokrenut jer nemate preostalih sesija.</string>
+    <string name="coach_error_meeting_over">AI trener nije pokrenut jer bot više nije na sastanku.</string>
+    <string name="coach_error_generic">AI trener se nije mogao pokrenuti. Provjerite vezu i pokušajte ponovno.</string>
+    <string name="coach_join_hint">Savjeti se pojavljuju u ovoj aplikaciji, na kartici Transkript sastanka. Prihvatite bota kad zatraži pridruživanje.</string>
+    <string name="coach_delayed_language">Na ovom jeziku transkript uživo stiže s kašnjenjem od nekoliko minuta, pa će i savjeti kasniti.</string>
+</resources>

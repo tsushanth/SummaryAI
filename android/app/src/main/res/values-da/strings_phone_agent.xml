@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Mit nummer</string>
+    <string name="phone_own_title">Dit eget nummer med en telefonagent</string>
+    <string name="phone_own_intro">Få et nummer i USA eller Canada. Beskriv med dine egne ord, hvad du ønsker, og en agent besvarer opkaldene. Du får et resumé og en transskription af hvert opkald.</string>
+    <string name="phone_trial_offer">Gratis prøveperiode: %1$d dage med %2$d agentminutter. Ingen betaling nødvendig.</string>
+    <string name="phone_number_country">Nummerets land</string>
+    <string name="phone_number_area_code">Områdekode (valgfrit)</string>
+    <string name="phone_number_get">Få mit nummer</string>
+    <string name="phone_trial_confirm_title">Start din gratis prøveperiode?</string>
+    <string name="phone_trial_confirm_body">Et nyt nummer oprettes til dig nu. Prøveperioden varer %1$d dage og inkluderer %2$d agentminutter. Når prøveperioden slutter, eller minutterne er brugt, frigives nummeret og kan ikke gendannes.</string>
+    <string name="phone_trial_start">Start prøveperiode</string>
+    <string name="phone_trial_status">Gratis prøveperiode til %1$s. Agentminutter tilbage: %2$d</string>
+    <string name="phone_plan_status">Agentminutter tilbage: %1$d. Opkaldsminutter tilbage: %2$d</string>
+    <string name="phone_plan_includes">Inkluderer %1$d opkaldsminutter og %2$d agentminutter pr. faktureringsperiode.</string>
+    <string name="phone_subscribe">Abonnér for %1$s</string>
+    <string name="phone_trial_end">Afslut prøveperiode</string>
+    <string name="phone_trial_end_title">Afslut den gratis prøveperiode?</string>
+    <string name="phone_trial_end_body">Dit nummer og din agent fjernes nu. Nummeret kan ikke gendannes. Dine tidligere opkald og optagelser bevares.</string>
+    <string name="phone_trial_ended">Din gratis prøveperiode er slut. Dine tidligere opkald og optagelser forbliver i appen.</string>
+    <string name="phone_number_removing">Dit nummer bliver fjernet.</string>
+    <string name="phone_own_number_label">Dit Meeting Mind-nummer</string>
+    <string name="phone_number_answers_agent">Din agent besvarer opkald til dette nummer.</string>
+    <string name="phone_number_rings_you">Opkald til dette nummer ringer på din telefon.</string>
+    <string name="phone_agent_title">Telefonagent</string>
+    <string name="phone_agent_prompt_label">Hvad skal din agent gøre?</string>
+    <string name="phone_agent_prompt_hint">For eksempel: Tag imod en besked, og spørg efter den opringendes navn og et nummer at ringe tilbage til.</string>
+    <string name="phone_agent_language">Sprog, agenten taler</string>
+    <string name="phone_agent_recording_note">Dem, der ringer, hører en besked om, at opkaldet optages. Opkald transskriberes, opsummeres og gemmes i dine optagelser. Brug kun agenten, hvor du har lov til at optage opkald.</string>
+    <string name="phone_agent_create">Opret agent</string>
+    <string name="phone_agent_saving">Din agent oprettes. Det kan tage et minut eller mere.</string>
+    <string name="phone_agent_delete">Slet agent</string>
+    <string name="phone_agent_delete_title">Slet denne agent?</string>
+    <string name="phone_agent_delete_body">Opkald til dit nummer ringer i stedet på din telefon.</string>
+    <string name="phone_agent_left_out">Agenten taler, stiller spørgsmål og tager imod beskeder. Andre ting i din beskrivelse blev udeladt.</string>
+    <string name="phone_agent_results_hint">Opkald, som din agent har besvaret, vises under fanen Opkald sammen med deres transskription.</string>
+    <string name="phone_call_answered_by_agent">Besvaret af din agent</string>
+    <string name="phone_result_collected">Indsamlede oplysninger</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Opringer</string>
+    <string name="phone_error_trial_used">Den gratis prøveperiode er allerede brugt.</string>
+    <string name="phone_error_trial_full">Der er ingen ledig plads til gratis prøveperiode lige nu. Prøv igen senere.</string>
+    <string name="phone_error_no_number_found">Der er ikke noget nummer tilgængeligt i det område. Prøv en anden områdekode.</string>
+    <string name="phone_error_number_pending">Dit nummer bliver oprettet. Tjek igen om et øjeblik.</string>
+    <string name="phone_error_number_failed">Nummeret kunne ikke oprettes. Prøv igen.</string>
+    <string name="phone_error_agent_failed">Agenten kunne ikke oprettes. Prøv igen.</string>
+    <string name="phone_error_agent_not_allowed">Denne beskrivelse kan ikke bruges. Ret den, og prøv igen.</string>
+    <string name="phone_error_agent_language">Vælg et andet sprog til agenten.</string>
+    <string name="phone_error_agent_limit">Der kan ikke foretages flere ændringer af agenten lige nu. Prøv igen senere.</string>
+    <string name="phone_error_purchase">Købet kunne ikke bekræftes endnu. Åbn denne skærm igen om et par minutter.</string>
+    <string name="phone_error_purchase_in_use">Det køb tilhører en anden konto.</string>
+</resources>

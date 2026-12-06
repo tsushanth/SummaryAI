@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Login blev ikke accepteret (%1$s). Prøv igen.</string>
+    <string name="calendar_return_connected">%1$s er forbundet.</string>
+    <string name="calendar_return_cancelled">Kalenderen er ikke forbundet: der blev ikke givet adgang.</string>
+    <string name="calendar_return_expired">Kalenderen er ikke forbundet: login tog for lang tid eller er allerede blevet brugt. Forbind igen.</string>
+    <string name="calendar_return_admin_approval">Din arbejds- eller skolekonto kræver, at en administrator godkender Meeting Mind. Spørg din IT-afdeling, eller forbind en personlig konto.</string>
+    <string name="calendar_return_failed">Kalenderen er ikke forbundet. Prøv igen om et par minutter.</string>
+    <string name="calendar_no_browser">Der blev ikke fundet nogen webbrowser til at åbne loginsiden.</string>
+</resources>

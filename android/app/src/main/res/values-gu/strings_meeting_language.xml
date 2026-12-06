@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ટ્રાન્સક્રિપ્શન ભાષા</string>
+    <string name="meeting_language_auto">ઑટો-ડિટેક્ટ</string>
+    <string name="meeting_language_hint">ઑટો-ડિટેક્ટ મોટાભાગની મીટિંગ માટે કામ કરે છે. ટ્રાન્સક્રિપ્ટ ખોટી આવે તો ભાષા પસંદ કરો. તમારી પસંદગી યાદ રાખવામાં આવે છે.</string>
+    <string name="meeting_language_dialog_title">ટ્રાન્સક્રિપ્શન ભાષા</string>
+    <string name="meeting_language_change">ભાષા બદલો</string>
+    <string name="meeting_language_active">ભાષા: %1$s</string>
+    <string name="meeting_language_changed">ટ્રાન્સક્રિપ્શન ભાષા %1$s પર સેટ કરી</string>
+    <string name="meeting_language_change_note">હવેથી બોલાતી વાણીને લાગુ પડશે.</string>
+    <string name="meeting_language_switch_unavailable">આ મીટિંગ લાઇવ હોય ત્યારે ભાષા બદલી શકાતી નથી</string>
+    <string name="meeting_language_switch_failed">ભાષા બદલી શકાઈ નથી. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="meeting_language_hint_auto_english_live">ઑટો-ડિટેક્ટ અંતિમ ટ્રાન્સક્રિપ્ટ માટે ભાષા શોધે છે. તમે ભાષા પસંદ ન કરો ત્યાં સુધી લાઇવ કૅપ્શન અંગ્રેજીમાં રહે છે.</string>
+    <string name="meeting_language_hint_delayed">આ ભાષામાં લાઇવ કૅપ્શન %1$s મિનિટ મોડા આવી શકે છે. અંતિમ ટ્રાન્સક્રિપ્ટ પણ આ ભાષા વાપરે છે, તેથી મિશ્ર ભાષાની મીટિંગ માટે ઑટો-ડિટેક્ટ રાખો.</string>
+    <string name="meeting_language_reason_fixed">લાઇવ ભાષા બૉટ જોડાયો ત્યારે સેટ થઈ હતી અને આ મીટિંગ દરમિયાન બદલી શકાતી નથી.</string>
+    <string name="meeting_language_reason_not_live">ભાષા ફક્ત બૉટ મીટિંગમાં હોય ત્યારે જ બદલી શકાય છે.</string>
+    <string name="meeting_language_switch_not_live">બૉટ હાલમાં મીટિંગમાં નથી, તેથી ભાષા બદલી શકાતી નથી.</string>
+    <string name="meeting_language_saved_not_live">અંતિમ ટ્રાન્સક્રિપ્ટ માટે %1$s સાચવ્યું, પરંતુ લાઇવ ટ્રાન્સક્રિપ્ટ હાલમાં બદલી શકાયું નથી.</string>
+</resources>

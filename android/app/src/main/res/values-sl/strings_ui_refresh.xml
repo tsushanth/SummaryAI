@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Naloge</string>
+    <string name="ui_notes">Zapiski</string>
+    <string name="ui_loading">Nalaganje</string>
+    <string name="ui_transcript_jump_to">Skoči na %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s ob %2$s: %3$s</string>
+    <string name="ui_speakers_label">Govorci</string>
+    <string name="ui_no_recordings_title">Še ni posnetkov</string>
+    <string name="ui_no_results_title">Ni ustreznih posnetkov</string>
+    <string name="ui_clear_search">Počisti iskanje</string>
+    <string name="ui_detailed_summary">Podroben povzetek</string>
+</resources>

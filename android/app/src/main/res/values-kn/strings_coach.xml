@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ಬಾಟ್ ಸೇರುತ್ತಿದೆ</string>
+    <string name="bot_status_joining_body">ಇದಕ್ಕೆ ಸಾಮಾನ್ಯವಾಗಿ ಒಂದು ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಸಮಯ ಬೇಕಾಗುತ್ತದೆ.</string>
+    <string name="bot_status_waiting_title">ಬಾಟ್ ಅನ್ನು ಒಳಗೆ ಬಿಡಿ</string>
+    <string name="bot_status_waiting_body">ಬಾಟ್ ಒಳಗೆ ಪ್ರವೇಶಿಸಲು ಕಾಯುತ್ತಿದೆ. ನಿಮ್ಮ ಸಭೆಯಲ್ಲಿ Meeting Mind ಅನ್ನು (ಅಥವಾ ನೀವು ಆರಿಸಿದ ಬಾಟ್ ಹೆಸರನ್ನು) ಅನುಮತಿಸಿ. ಇದು 10 ನಿಮಿಷಗಳ ನಂತರ ಪ್ರಯತ್ನ ಕೈಬಿಡುತ್ತದೆ.</string>
+    <string name="bot_status_in_call_title">ಬಹುತೇಕ ಸಿದ್ಧ</string>
+    <string name="bot_status_in_call_body">ಬಾಟ್ ಸಭೆಯಲ್ಲಿದೆ ಮತ್ತು ಇನ್ನೂ ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿಲ್ಲ. ರೆಕಾರ್ಡ್ ಮಾಡಲು ಅನುಮತಿ ಇದೆಯೇ ಎಂದು ನಿಮ್ಮ ಸಭೆ ಕೇಳಿದರೆ, ಅನುಮತಿಸಿ.</string>
+    <string name="bot_failed_title">ಬಾಟ್ ಈ ಸಭೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಿಲ್ಲ</string>
+    <string name="bot_failed_not_admitted">ಕಾಯುವ ಕೊಠಡಿಯಿಂದ ಬಾಟ್ ಅನ್ನು ಸಮಯಕ್ಕೆ ಯಾರೂ ಒಳಗೆ ಬಿಡಲಿಲ್ಲ. ಮತ್ತೆ ಸೇರಿ ಮತ್ತು ಅದು ಕೇಳಿದಾಗ ಅನುಮತಿಸಿ.</string>
+    <string name="bot_failed_removed_waiting">ಬಾಟ್ ಅನ್ನು ಕಾಯುವ ಕೊಠಡಿಯಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ. ಅದನ್ನು ಒಳಗೆ ಬಿಡುವಂತೆ ಹೋಸ್ಟ್‌ಗೆ ಹೇಳಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_not_started">ಸಭೆ ಇನ್ನೂ ಪ್ರಾರಂಭವಾಗಿರಲಿಲ್ಲ. ಸಭೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_passcode">ಸಭೆಯ ಪಾಸ್‌ಕೋಡ್ ತಪ್ಪಾಗಿತ್ತು ಅಥವಾ ಇರಲಿಲ್ಲ. ಪಾಸ್‌ಕೋಡ್ ಸಹಿತ ಪೂರ್ಣ ಆಹ್ವಾನ ಲಿಂಕ್ ಅನ್ನು ಅಂಟಿಸಿ ಮತ್ತು ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_link">ಸಭೆ ಕಂಡುಬಂದಿಲ್ಲ. ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_sign_in">ಈ ಸಭೆಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿದ ಅಥವಾ ನೋಂದಾಯಿತ ಜನರಿಗೆ ಮಾತ್ರ ಪ್ರವೇಶವಿದೆ. ಅತಿಥಿಗಳಿಗೆ ಅನುಮತಿಸುವಂತೆ ಹೋಸ್ಟ್‌ಗೆ ಹೇಳಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_blocked">ಸಭೆಯು ಬಾಟ್‌ಗೆ ಸೇರಲು ಅನುಮತಿಸಲಿಲ್ಲ. ಅನುಮತಿಸುವಂತೆ ಹೋಸ್ಟ್‌ಗೆ ಹೇಳಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_permission">ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಅನುಮತಿ ಇರಲಿಲ್ಲ. ರೆಕಾರ್ಡಿಂಗ್ ಅನುಮತಿಸುವಂತೆ ಹೋಸ್ಟ್‌ಗೆ ಹೇಳಿ, ನಂತರ ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="bot_failed_generic">ಬಾಟ್‌ಗೆ ಸೇರಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸಭೆಯ ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಸೇರಿ.</string>
+    <string name="coach_starting">AI ತರಬೇತುದಾರ ಪ್ರಾರಂಭವಾಗುತ್ತಿದೆ…</string>
+    <string name="coach_listening_hint">ಬಾಟ್ ಸಭೆಯಲ್ಲಿದ್ದು ಜನರು ಮಾತನಾಡುತ್ತಿರುವಾಗ ಸುಮಾರು ಪ್ರತಿ 30 ಸೆಕೆಂಡುಗಳಿಗೊಮ್ಮೆ ಸಲಹೆಗಳು ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="coach_reconnecting">ಮರುಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="coach_stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="coach_ended">AI ತರಬೇತುದಾರ ಕೊನೆಗೊಂಡಿದೆ.</string>
+    <string name="coach_ended_not_admitted">ಬಾಟ್ ಅನ್ನು ಸಭೆಯೊಳಗೆ ಬಿಡದ ಕಾರಣ AI ತರಬೇತುದಾರ ನಿಂತುಹೋಯಿತು.</string>
+    <string name="coach_ended_bot_failed">ಬಾಟ್‌ಗೆ ಸಭೆಗೆ ಸೇರಲು ಸಾಧ್ಯವಾಗದ ಕಾರಣ AI ತರಬೇತುದಾರ ನಿಂತುಹೋಯಿತು.</string>
+    <string name="coach_ended_no_speech">ಯಾವುದೇ ಮಾತು ಕೇಳಿಸದೆ AI ತರಬೇತುದಾರ ಕೊನೆಗೊಂಡಿತು.</string>
+    <string name="coach_ended_model_failed">ನಮ್ಮ ಕಡೆಯ ಸಮಸ್ಯೆಯಿಂದಾಗಿ AI ತರಬೇತುದಾರನಿಗೆ ಸಲಹೆಗಳನ್ನು ರಚಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="coach_credit_returned">ನಿಮ್ಮ ಸೆಷನ್ ಕ್ರೆಡಿಟ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸಲಾಗಿದೆ.</string>
+    <string name="coach_no_credit_used">ಯಾವುದೇ ಕ್ರೆಡಿಟ್ ಬಳಸಲಾಗಿಲ್ಲ.</string>
+    <string name="coach_error_no_credits">ನಿಮಗೆ ಯಾವುದೇ ಸೆಷನ್‌ಗಳು ಉಳಿದಿಲ್ಲದ ಕಾರಣ AI ತರಬೇತುದಾರ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.</string>
+    <string name="coach_error_meeting_over">ಬಾಟ್ ಇನ್ನು ಸಭೆಯಲ್ಲಿ ಇಲ್ಲದ ಕಾರಣ AI ತರಬೇತುದಾರ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ.</string>
+    <string name="coach_error_generic">AI ತರಬೇತುದಾರ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="coach_join_hint">ಸಲಹೆಗಳು ಈ ಆ್ಯಪ್‌ನಲ್ಲಿ, ಸಭೆಯ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ. ಬಾಟ್ ಸೇರಲು ಕೇಳಿದಾಗ ಅದನ್ನು ಅನುಮತಿಸಿ.</string>
+    <string name="coach_delayed_language">ಈ ಭಾಷೆಯಲ್ಲಿ ಲೈವ್ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ನಿಮಿಷಗಳ ಕಾಲ ತಡವಾಗಿ ಬರುತ್ತದೆ, ಆದ್ದರಿಂದ ಸಲಹೆಗಳೂ ತಡವಾಗುತ್ತವೆ.</string>
+</resources>

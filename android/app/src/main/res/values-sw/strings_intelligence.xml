@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Hariri</string>
+    <string name="save">Hifadhi</string>
+    <string name="copy">Nakili</string>
+    <string name="todo_assignee">Aliyekabidhiwa (si lazima)</string>
+    <string name="todo_due_date">Tarehe ya mwisho (si lazima)</string>
+    <string name="todo_due_date_pick">Chagua tarehe</string>
+    <string name="todo_due_date_clear">Futa tarehe</string>
+    <string name="todo_due_chip">Mwisho %1$s</string>
+    <string name="summary_template_title">Mtindo wa muhtasari</string>
+    <string name="summary_template_current">Wa sasa: %1$s</string>
+    <string name="summary_template_not_set">Haujawekwa (hutumia chaguomsingi lako)</string>
+    <string name="summary_template_regenerate">Zalisha upya muhtasari</string>
+    <string name="summary_template_regenerating">Inazalisha upya…</string>
+    <string name="summary_template_confirm_title">Zalisha upya muhtasari?</string>
+    <string name="summary_template_confirm_message">Hii itabadilisha muhtasari wa sasa, hoja kuu na vipengee vya hatua kwa toleo jipya la %1$s. Kitendo hiki hakiwezi kutenduliwa.</string>
+    <string name="summary_template_regenerate_confirm">Zalisha upya</string>
+    <string name="summary_template_failed">Imeshindwa kuzalisha upya muhtasari</string>
+    <string name="summary_template_done">Muhtasari umezalishwa upya</string>
+    <string name="summary_template_load_failed">Imeshindwa kupakia mitindo ya muhtasari</string>
+    <string name="followup_email">Andaa barua pepe ya ufuatiliaji</string>
+    <string name="followup_email_title">Barua pepe ya ufuatiliaji</string>
+    <string name="followup_email_subject">Mada</string>
+    <string name="followup_email_body">Maudhui</string>
+    <string name="followup_email_drafting">Inaandaa…</string>
+    <string name="followup_email_failed">Imeshindwa kuandaa barua pepe</string>
+    <string name="followup_email_copied">Barua pepe imenakiliwa</string>
+    <string name="followup_email_send">Tuma</string>
+    <string name="followup_email_no_app">Hakuna programu ya barua pepe iliyopatikana</string>
+    <string name="action_items_to_todos">Ongeza kwenye majukumu yangu</string>
+    <string name="action_items_to_todos_adding">Inaongeza…</string>
+    <string name="action_items_to_todos_added">Imeongeza %1$d kwenye majukumu yako</string>
+    <string name="action_items_to_todos_added_skipped">Imeongeza %1$d kwenye majukumu yako (%2$d tayari zipo)</string>
+    <string name="action_items_to_todos_none_new">Vipengee vyote vya hatua tayari viko kwenye majukumu yako</string>
+    <string name="action_items_to_todos_failed">Imeshindwa kuongeza vipengee vya hatua kwenye majukumu</string>
+    <string name="chat_all_meetings">Uliza kwenye mikutano yote</string>
+    <string name="chat_all_meetings_title">Uliza mikutano yako</string>
+    <string name="chat_all_meetings_placeholder">k.m. Tuliamua nini kuhusu bei?</string>
+    <string name="chat_all_meetings_empty_title">Uliza kwenye mikutano yako yote</string>
+    <string name="chat_all_meetings_empty_message">Majibu hutoka kwenye muhtasari na manukuu yako, pamoja na viungo vya mikutano yaliyotoka.</string>
+    <string name="chat_all_meetings_sources">Vyanzo</string>
+    <string name="chat_all_meetings_failed">Imeshindwa kupata jibu. Jaribu tena.</string>
+    <string name="chat_all_meetings_send">Tuma</string>
+    <string name="settings_default_template">Mtindo chaguomsingi wa muhtasari</string>
+    <string name="settings_default_template_hint">Hutumika kwa rekodi mpya isipokuwa ukichagua mtindo kwa rekodi mahususi</string>
+</resources>

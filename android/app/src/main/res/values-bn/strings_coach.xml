@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">বট যোগ দিচ্ছে</string>
+    <string name="bot_status_joining_body">এতে সাধারণত এক মিনিটেরও কম সময় লাগে।</string>
+    <string name="bot_status_waiting_title">বটকে ঢুকতে দিন</string>
+    <string name="bot_status_waiting_body">বট ঢোকার অনুমতির অপেক্ষায় আছে। আপনার মিটিংয়ে Meeting Mind (বা আপনার দেওয়া বটের নাম) কে অনুমতি দিন। ১০ মিনিট পরে এটি চেষ্টা বন্ধ করে দেবে।</string>
+    <string name="bot_status_in_call_title">প্রায় প্রস্তুত</string>
+    <string name="bot_status_in_call_body">বট মিটিংয়ে আছে, কিন্তু এখনও রেকর্ড করছে না। মিটিং রেকর্ড করার অনুমতি চাইলে অনুমতি দিন।</string>
+    <string name="bot_failed_title">বট এই মিটিং রেকর্ড করেনি</string>
+    <string name="bot_failed_not_admitted">অপেক্ষা কক্ষ থেকে সময়মতো কেউ বটকে ঢুকতে দেয়নি। আবার যোগ দিন এবং অনুমতি চাইলে অনুমতি দিন।</string>
+    <string name="bot_failed_removed_waiting">বটকে অপেক্ষা কক্ষ থেকে সরিয়ে দেওয়া হয়েছে। হোস্টকে ঢুকতে দিতে বলুন, তারপর আবার যোগ দিন।</string>
+    <string name="bot_failed_not_started">মিটিং শুরু হয়নি। মিটিং শুরু করে আবার যোগ দিন।</string>
+    <string name="bot_failed_passcode">মিটিংয়ের পাসকোড ভুল ছিল বা দেওয়া হয়নি। পাসকোডসহ পুরো আমন্ত্রণ লিংকটি পেস্ট করে আবার যোগ দিন।</string>
+    <string name="bot_failed_link">মিটিংটি খুঁজে পাওয়া যায়নি। লিংকটি পরীক্ষা করে আবার যোগ দিন।</string>
+    <string name="bot_failed_sign_in">এই মিটিংয়ে শুধু সাইন ইন করা বা নিবন্ধিত ব্যক্তিরা ঢুকতে পারেন। হোস্টকে অতিথিদের অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
+    <string name="bot_failed_blocked">মিটিং বটকে যোগ দিতে দেয়নি। হোস্টকে অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
+    <string name="bot_failed_permission">রেকর্ডিংয়ের অনুমতি দেওয়া হয়নি। হোস্টকে রেকর্ডিংয়ের অনুমতি দিতে বলুন, তারপর আবার যোগ দিন।</string>
+    <string name="bot_failed_generic">বট যোগ দিতে পারেনি। মিটিং লিংকটি পরীক্ষা করে আবার যোগ দিন।</string>
+    <string name="coach_starting">AI কোচ শুরু হচ্ছে…</string>
+    <string name="coach_listening_hint">বট মিটিংয়ে ঢোকার পর এবং লোকজন কথা বললে প্রায় প্রতি ৩০ সেকেন্ডে টিপস দেখা যায়।</string>
+    <string name="coach_reconnecting">আবার সংযোগ হচ্ছে…</string>
+    <string name="coach_stop">বন্ধ করুন</string>
+    <string name="coach_ended">AI কোচ শেষ হয়েছে।</string>
+    <string name="coach_ended_not_admitted">বটকে মিটিংয়ে ঢুকতে দেওয়া হয়নি বলে AI কোচ বন্ধ হয়ে গেছে।</string>
+    <string name="coach_ended_bot_failed">বট মিটিংয়ে যোগ দিতে পারেনি বলে AI কোচ বন্ধ হয়ে গেছে।</string>
+    <string name="coach_ended_no_speech">কোনো কথা শোনা ছাড়াই AI কোচ শেষ হয়েছে।</string>
+    <string name="coach_ended_model_failed">আমাদের দিকের একটি সমস্যার কারণে AI কোচ টিপস তৈরি করতে পারেনি।</string>
+    <string name="coach_credit_returned">আপনার সেশন ক্রেডিট ফেরত দেওয়া হয়েছে।</string>
+    <string name="coach_no_credit_used">কোনো ক্রেডিট ব্যবহার হয়নি।</string>
+    <string name="coach_error_no_credits">আপনার কোনো সেশন বাকি নেই বলে AI কোচ শুরু হয়নি।</string>
+    <string name="coach_error_meeting_over">বট আর মিটিংয়ে নেই বলে AI কোচ শুরু হয়নি।</string>
+    <string name="coach_error_generic">AI কোচ শুরু করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="coach_join_hint">টিপস এই অ্যাপে, মিটিংয়ের ট্রান্সক্রিপ্ট ট্যাবে দেখা যায়। বট যোগ দিতে চাইলে তাকে অনুমতি দিন।</string>
+    <string name="coach_delayed_language">এই ভাষায় লাইভ ট্রান্সক্রিপ্ট কয়েক মিনিট দেরিতে আসে, তাই টিপসও দেরিতে আসবে।</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ബോട്ട് ചേരുകയാണ്</string>
+    <string name="bot_status_joining_body">ഇതിന് സാധാരണയായി ഒരു മിനിറ്റിൽ താഴെ മാത്രമേ എടുക്കൂ.</string>
+    <string name="bot_status_waiting_title">ബോട്ടിനെ പ്രവേശിപ്പിക്കുക</string>
+    <string name="bot_status_waiting_body">ബോട്ട് പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു. നിങ്ങളുടെ മീറ്റിംഗിൽ Meeting Mind (അല്ലെങ്കിൽ നിങ്ങൾ തിരഞ്ഞെടുത്ത ബോട്ട് പേര്) അനുവദിക്കുക. 10 മിനിറ്റിന് ശേഷം ഇത് ശ്രമം ഉപേക്ഷിക്കും.</string>
+    <string name="bot_status_in_call_title">ഏതാണ്ട് തയ്യാർ</string>
+    <string name="bot_status_in_call_body">ബോട്ട് മീറ്റിംഗിലുണ്ട്, പക്ഷേ ഇതുവരെ റെക്കോർഡ് ചെയ്യുന്നില്ല. റെക്കോർഡ് ചെയ്യാമോ എന്ന് നിങ്ങളുടെ മീറ്റിംഗ് ചോദിച്ചാൽ അനുവദിക്കുക.</string>
+    <string name="bot_failed_title">ബോട്ട് ഈ മീറ്റിംഗ് റെക്കോർഡ് ചെയ്തില്ല</string>
+    <string name="bot_failed_not_admitted">കാത്തിരിപ്പ് മുറിയിൽ നിന്ന് സമയത്തിനുള്ളിൽ ആരും ബോട്ടിനെ പ്രവേശിപ്പിച്ചില്ല. വീണ്ടും ചേരുക, ബോട്ട് ആവശ്യപ്പെടുമ്പോൾ അനുവദിക്കുക.</string>
+    <string name="bot_failed_removed_waiting">കാത്തിരിപ്പ് മുറിയിൽ നിന്ന് ബോട്ടിനെ നീക്കം ചെയ്തു. ഹോസ്റ്റിനോട് പ്രവേശിപ്പിക്കാൻ ആവശ്യപ്പെട്ട ശേഷം വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_not_started">മീറ്റിംഗ് ആരംഭിച്ചിരുന്നില്ല. മീറ്റിംഗ് ആരംഭിച്ച ശേഷം വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_passcode">മീറ്റിംഗ് പാസ്‌കോഡ് തെറ്റായിരുന്നു അല്ലെങ്കിൽ നൽകിയിരുന്നില്ല. പാസ്‌കോഡ് സഹിതമുള്ള പൂർണ്ണ ക്ഷണ ലിങ്ക് പേസ്റ്റ് ചെയ്ത് വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_link">മീറ്റിംഗ് കണ്ടെത്താനായില്ല. ലിങ്ക് പരിശോധിച്ച് വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_sign_in">ഈ മീറ്റിംഗിൽ സൈൻ ഇൻ ചെയ്തവരെയോ രജിസ്റ്റർ ചെയ്തവരെയോ മാത്രമേ പ്രവേശിപ്പിക്കൂ. അതിഥികളെ അനുവദിക്കാൻ ഹോസ്റ്റിനോട് ആവശ്യപ്പെട്ട ശേഷം വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_blocked">ബോട്ടിനെ ചേരാൻ മീറ്റിംഗ് അനുവദിച്ചില്ല. അനുവദിക്കാൻ ഹോസ്റ്റിനോട് ആവശ്യപ്പെട്ട ശേഷം വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_permission">റെക്കോർഡിംഗ് അനുവദിച്ചില്ല. റെക്കോർഡിംഗ് അനുവദിക്കാൻ ഹോസ്റ്റിനോട് ആവശ്യപ്പെട്ട ശേഷം വീണ്ടും ചേരുക.</string>
+    <string name="bot_failed_generic">ബോട്ടിന് ചേരാനായില്ല. മീറ്റിംഗ് ലിങ്ക് പരിശോധിച്ച് വീണ്ടും ചേരുക.</string>
+    <string name="coach_starting">AI കോച്ച് ആരംഭിക്കുന്നു…</string>
+    <string name="coach_listening_hint">ബോട്ട് മീറ്റിംഗിൽ എത്തുകയും ആളുകൾ സംസാരിക്കുകയും ചെയ്താൽ ഏകദേശം ഓരോ 30 സെക്കൻഡിലും നുറുങ്ങുകൾ ദൃശ്യമാകും.</string>
+    <string name="coach_reconnecting">വീണ്ടും കണക്റ്റ് ചെയ്യുന്നു…</string>
+    <string name="coach_stop">നിർത്തുക</string>
+    <string name="coach_ended">AI കോച്ച് അവസാനിച്ചു.</string>
+    <string name="coach_ended_not_admitted">ബോട്ടിനെ മീറ്റിംഗിൽ പ്രവേശിപ്പിക്കാത്തതിനാൽ AI കോച്ച് നിർത്തി.</string>
+    <string name="coach_ended_bot_failed">ബോട്ടിന് മീറ്റിംഗിൽ ചേരാൻ കഴിയാത്തതിനാൽ AI കോച്ച് നിർത്തി.</string>
+    <string name="coach_ended_no_speech">ഒരു സംസാരവും കേൾക്കാതെ AI കോച്ച് അവസാനിച്ചു.</string>
+    <string name="coach_ended_model_failed">ഞങ്ങളുടെ ഭാഗത്തെ ഒരു പ്രശ്നം കാരണം AI കോച്ചിന് നുറുങ്ങുകൾ സൃഷ്ടിക്കാനായില്ല.</string>
+    <string name="coach_credit_returned">നിങ്ങളുടെ സെഷൻ ക്രെഡിറ്റ് തിരികെ നൽകി.</string>
+    <string name="coach_no_credit_used">ക്രെഡിറ്റ് ഒന്നും ഉപയോഗിച്ചില്ല.</string>
+    <string name="coach_error_no_credits">നിങ്ങൾക്ക് സെഷനുകൾ ബാക്കിയില്ലാത്തതിനാൽ AI കോച്ച് ആരംഭിച്ചില്ല.</string>
+    <string name="coach_error_meeting_over">ബോട്ട് ഇപ്പോൾ മീറ്റിംഗിൽ ഇല്ലാത്തതിനാൽ AI കോച്ച് ആരംഭിച്ചില്ല.</string>
+    <string name="coach_error_generic">AI കോച്ച് ആരംഭിക്കാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="coach_join_hint">നുറുങ്ങുകൾ ഈ ആപ്പിൽ, മീറ്റിംഗിന്റെ ട്രാൻസ്ക്രിപ്റ്റ് ടാബിൽ ദൃശ്യമാകും. ചേരാൻ ബോട്ട് ആവശ്യപ്പെടുമ്പോൾ അനുവദിക്കുക.</string>
+    <string name="coach_delayed_language">ഈ ഭാഷയിൽ തത്സമയ ട്രാൻസ്ക്രിപ്റ്റ് മിനിറ്റുകൾ വൈകിയാണ് എത്തുന്നത്, അതിനാൽ നുറുങ്ങുകളും വൈകും.</string>
+</resources>

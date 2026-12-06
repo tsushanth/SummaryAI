@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ನನ್ನ ಸಂಖ್ಯೆ</string>
+    <string name="phone_own_title">ಫೋನ್ ಏಜೆಂಟ್‌ನೊಂದಿಗೆ ನಿಮ್ಮದೇ ಸಂಖ್ಯೆ</string>
+    <string name="phone_own_intro">ಅಮೆರಿಕ ಸಂಯುಕ್ತ ಸಂಸ್ಥಾನ ಅಥವಾ ಕೆನಡಾದ ಸಂಖ್ಯೆಯನ್ನು ಪಡೆಯಿರಿ. ನಿಮಗೆ ಏನು ಬೇಕೆಂದು ನಿಮ್ಮ ಸ್ವಂತ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ, ಏಜೆಂಟ್ ಅದರ ಕರೆಗಳಿಗೆ ಉತ್ತರಿಸುತ್ತದೆ. ಪ್ರತಿ ಕರೆಯ ಸಾರಾಂಶ ಮತ್ತು ಲಿಪ್ಯಂತರ ನಿಮಗೆ ಸಿಗುತ್ತದೆ.</string>
+    <string name="phone_trial_offer">ಉಚಿತ ಪ್ರಯೋಗ: %2$d ಏಜೆಂಟ್ ನಿಮಿಷಗಳೊಂದಿಗೆ %1$d ದಿನಗಳು. ಪಾವತಿ ಅಗತ್ಯವಿಲ್ಲ.</string>
+    <string name="phone_number_country">ಸಂಖ್ಯೆಯ ದೇಶ</string>
+    <string name="phone_number_area_code">ಏರಿಯಾ ಕೋಡ್ (ಐಚ್ಛಿಕ)</string>
+    <string name="phone_number_get">ನನ್ನ ಸಂಖ್ಯೆ ಪಡೆಯಿರಿ</string>
+    <string name="phone_trial_confirm_title">ನಿಮ್ಮ ಉಚಿತ ಪ್ರಯೋಗವನ್ನು ಪ್ರಾರಂಭಿಸಬೇಕೇ?</string>
+    <string name="phone_trial_confirm_body">ಈಗ ನಿಮಗಾಗಿ ಹೊಸ ಸಂಖ್ಯೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತದೆ. ಪ್ರಯೋಗ %1$d ದಿನಗಳವರೆಗೆ ಇರುತ್ತದೆ ಮತ್ತು %2$d ಏಜೆಂಟ್ ನಿಮಿಷಗಳನ್ನು ಒಳಗೊಂಡಿದೆ. ಪ್ರಯೋಗ ಮುಗಿದಾಗ ಅಥವಾ ನಿಮಿಷಗಳು ಬಳಕೆಯಾದಾಗ, ಸಂಖ್ಯೆಯನ್ನು ಬಿಡುಗಡೆ ಮಾಡಲಾಗುತ್ತದೆ ಮತ್ತು ಅದನ್ನು ಮರಳಿ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="phone_trial_start">ಪ್ರಯೋಗ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="phone_trial_status">%1$s ವರೆಗೆ ಉಚಿತ ಪ್ರಯೋಗ. ಉಳಿದಿರುವ ಏಜೆಂಟ್ ನಿಮಿಷಗಳು: %2$d</string>
+    <string name="phone_plan_status">ಉಳಿದಿರುವ ಏಜೆಂಟ್ ನಿಮಿಷಗಳು: %1$d. ಉಳಿದಿರುವ ಕರೆ ನಿಮಿಷಗಳು: %2$d</string>
+    <string name="phone_plan_includes">ಪ್ರತಿ ಬಿಲ್ಲಿಂಗ್ ಅವಧಿಗೆ %1$d ಕರೆ ನಿಮಿಷಗಳು ಮತ್ತು %2$d ಏಜೆಂಟ್ ನಿಮಿಷಗಳನ್ನು ಒಳಗೊಂಡಿದೆ.</string>
+    <string name="phone_subscribe">%1$s ಗೆ ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ</string>
+    <string name="phone_trial_end">ಪ್ರಯೋಗ ಕೊನೆಗೊಳಿಸಿ</string>
+    <string name="phone_trial_end_title">ಉಚಿತ ಪ್ರಯೋಗವನ್ನು ಕೊನೆಗೊಳಿಸಬೇಕೇ?</string>
+    <string name="phone_trial_end_body">ನಿಮ್ಮ ಸಂಖ್ಯೆ ಮತ್ತು ಏಜೆಂಟ್ ಅನ್ನು ಈಗ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ. ಸಂಖ್ಯೆಯನ್ನು ಮರಳಿ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಹಿಂದಿನ ಕರೆಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="phone_trial_ended">ನಿಮ್ಮ ಉಚಿತ ಪ್ರಯೋಗ ಮುಗಿದಿದೆ. ನಿಮ್ಮ ಹಿಂದಿನ ಕರೆಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಆ್ಯಪ್‌ನಲ್ಲಿ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="phone_number_removing">ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗುತ್ತಿದೆ.</string>
+    <string name="phone_own_number_label">ನಿಮ್ಮ Meeting Mind ಸಂಖ್ಯೆ</string>
+    <string name="phone_number_answers_agent">ಈ ಸಂಖ್ಯೆಗೆ ಬರುವ ಕರೆಗಳಿಗೆ ನಿಮ್ಮ ಏಜೆಂಟ್ ಉತ್ತರಿಸುತ್ತದೆ.</string>
+    <string name="phone_number_rings_you">ಈ ಸಂಖ್ಯೆಗೆ ಬರುವ ಕರೆಗಳು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ರಿಂಗ್ ಆಗುತ್ತವೆ.</string>
+    <string name="phone_agent_title">ಫೋನ್ ಏಜೆಂಟ್</string>
+    <string name="phone_agent_prompt_label">ನಿಮ್ಮ ಏಜೆಂಟ್ ಏನು ಮಾಡಬೇಕು?</string>
+    <string name="phone_agent_prompt_hint">ಉದಾಹರಣೆಗೆ: ಸಂದೇಶವನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ, ಮತ್ತು ಕರೆ ಮಾಡಿದವರ ಹೆಸರು ಹಾಗೂ ಮರಳಿ ಕರೆ ಮಾಡಲು ಒಂದು ಸಂಖ್ಯೆಯನ್ನು ಕೇಳಿ.</string>
+    <string name="phone_agent_language">ಏಜೆಂಟ್ ಮಾತನಾಡುವ ಭಾಷೆ</string>
+    <string name="phone_agent_recording_note">ಕರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ ಎಂಬ ಸೂಚನೆಯನ್ನು ಕರೆ ಮಾಡುವವರು ಕೇಳುತ್ತಾರೆ. ಕರೆಗಳನ್ನು ಲಿಪ್ಯಂತರ ಮಾಡಿ, ಸಾರಾಂಶ ಮಾಡಿ ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಕರೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಲು ಅನುಮತಿ ಇರುವಲ್ಲಿ ಮಾತ್ರ ಏಜೆಂಟ್ ಅನ್ನು ಬಳಸಿ.</string>
+    <string name="phone_agent_create">ಏಜೆಂಟ್ ರಚಿಸಿ</string>
+    <string name="phone_agent_saving">ನಿಮ್ಮ ಏಜೆಂಟ್ ಅನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ. ಇದಕ್ಕೆ ಒಂದು ನಿಮಿಷ ಅಥವಾ ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಗಬಹುದು.</string>
+    <string name="phone_agent_delete">ಏಜೆಂಟ್ ಅಳಿಸಿ</string>
+    <string name="phone_agent_delete_title">ಈ ಏಜೆಂಟ್ ಅನ್ನು ಅಳಿಸಬೇಕೇ?</string>
+    <string name="phone_agent_delete_body">ನಿಮ್ಮ ಸಂಖ್ಯೆಗೆ ಬರುವ ಕರೆಗಳು ಬದಲಿಗೆ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ರಿಂಗ್ ಆಗುತ್ತವೆ.</string>
+    <string name="phone_agent_left_out">ಏಜೆಂಟ್ ಮಾತನಾಡುತ್ತದೆ, ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತದೆ ಮತ್ತು ಸಂದೇಶಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮ ವಿವರಣೆಯಲ್ಲಿನ ಇತರ ವಿಷಯಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ.</string>
+    <string name="phone_agent_results_hint">ನಿಮ್ಮ ಏಜೆಂಟ್ ಉತ್ತರಿಸಿದ ಕರೆಗಳು ಲಿಪ್ಯಂತರದೊಂದಿಗೆ ಕರೆಗಳ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="phone_call_answered_by_agent">ನಿಮ್ಮ ಏಜೆಂಟ್ ಉತ್ತರಿಸಿದೆ</string>
+    <string name="phone_result_collected">ಸಂಗ್ರಹಿಸಿದ ವಿವರಗಳು</string>
+    <string name="phone_result_agent">ಏಜೆಂಟ್</string>
+    <string name="phone_result_caller">ಕರೆ ಮಾಡಿದವರು</string>
+    <string name="phone_error_trial_used">ಉಚಿತ ಪ್ರಯೋಗವನ್ನು ಈಗಾಗಲೇ ಬಳಸಲಾಗಿದೆ.</string>
+    <string name="phone_error_trial_full">ಈಗ ಯಾವುದೇ ಉಚಿತ ಪ್ರಯೋಗ ಸ್ಥಾನ ಖಾಲಿ ಇಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="phone_error_no_number_found">ಆ ಪ್ರದೇಶದಲ್ಲಿ ಯಾವುದೇ ಸಂಖ್ಯೆ ಲಭ್ಯವಿಲ್ಲ. ಬೇರೆ ಏರಿಯಾ ಕೋಡ್ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="phone_error_number_pending">ನಿಮ್ಮ ಸಂಖ್ಯೆಯನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ. ಒಂದು ನಿಮಿಷದ ನಂತರ ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="phone_error_number_failed">ಸಂಖ್ಯೆಯನ್ನು ಸೆಟ್ ಅಪ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="phone_error_agent_failed">ಏಜೆಂಟ್ ಅನ್ನು ಸೆಟ್ ಅಪ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="phone_error_agent_not_allowed">ಈ ವಿವರಣೆಯನ್ನು ಬಳಸಲಾಗುವುದಿಲ್ಲ. ಅದನ್ನು ಬದಲಾಯಿಸಿ ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="phone_error_agent_language">ಏಜೆಂಟ್‌ಗೆ ಬೇರೆ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="phone_error_agent_limit">ಈಗ ಏಜೆಂಟ್‌ಗೆ ಹೆಚ್ಚಿನ ಬದಲಾವಣೆಗಳನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="phone_error_purchase">ಖರೀದಿಯನ್ನು ಇನ್ನೂ ದೃಢೀಕರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಈ ಪರದೆಯನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
+    <string name="phone_error_purchase_in_use">ಆ ಖರೀದಿ ಬೇರೆ ಖಾತೆಗೆ ಸೇರಿದೆ.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ההקלטה קצרה מאוד</string>
+    <string name="recording_check_short_message">הקלטות קצרות מ-%1$d שניות אינן מועלות. המשיכו כדי להוסיף להקלטה הזו, או הקליטו שוב כדי להחליף אותה.</string>
+    <string name="recording_check_silent_title">לא הצלחנו לשמוע דבר</string>
+    <string name="recording_check_silent_message">ודאוששום דבר לא מכסה את המיקרופון ושהוא לא כבוי. המשיכו כדי להוסיף להקלטה הזו, או הקליטו שוב כדי להחליף אותה.</string>
+    <string name="recording_check_keep_going">להמשיך</string>
+    <string name="recording_check_record_again">להקליט שוב</string>
+    <string name="recording_check_upload_anyway">להעלות בכל זאת</string>
+    <string name="delete_audio_title">למחוק את השמע הזה?</string>
+    <string name="delete_audio_message">ההקלטה הזו לא הועלתה. לאחר המחיקה לא ניתן יהיה לשחזר אותה.</string>
+</resources>

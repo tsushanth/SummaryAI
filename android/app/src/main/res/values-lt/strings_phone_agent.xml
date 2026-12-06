@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Mano numeris</string>
+    <string name="phone_own_title">Jūsų numeris su telefono agentu</string>
+    <string name="phone_own_intro">Gaukite JAV arba Kanados numerį. Savais žodžiais apibūdinkite, ko norite, ir agentas atsilieps į skambučius. Gausite kiekvieno skambučio santrauką ir nuorašą.</string>
+    <string name="phone_trial_offer">Nemokamas bandomasis laikotarpis: %1$d d. ir %2$d agento min. Mokėti nereikia.</string>
+    <string name="phone_number_country">Numerio šalis</string>
+    <string name="phone_number_area_code">Zonos kodas (neprivaloma)</string>
+    <string name="phone_number_get">Gauti numerį</string>
+    <string name="phone_trial_confirm_title">Pradėti nemokamą bandomąjį laikotarpį?</string>
+    <string name="phone_trial_confirm_body">Dabar jums bus sukurtas naujas numeris. Bandomasis laikotarpis trunka %1$d d. ir apima %2$d agento min. Pasibaigus laikotarpiui arba išnaudojus minutes numeris atsisakomas ir jo atkurti nebus galima.</string>
+    <string name="phone_trial_start">Pradėti bandomąjį</string>
+    <string name="phone_trial_status">Nemokamas laikotarpis iki %1$s. Liko agento minučių: %2$d</string>
+    <string name="phone_plan_status">Liko agento minučių: %1$d. Liko skambučių minučių: %2$d</string>
+    <string name="phone_plan_includes">Kiekvienu atsiskaitymo laikotarpiu įtraukta %1$d skambučių min. ir %2$d agento min.</string>
+    <string name="phone_subscribe">Prenumeruoti už %1$s</string>
+    <string name="phone_trial_end">Baigti bandomąjį laikotarpį</string>
+    <string name="phone_trial_end_title">Baigti nemokamą bandomąjį laikotarpį?</string>
+    <string name="phone_trial_end_body">Jūsų numeris ir agentas dabar bus pašalinti. Numerio atkurti nebus galima. Ankstesni skambučiai ir įrašai išliks.</string>
+    <string name="phone_trial_ended">Nemokamas bandomasis laikotarpis baigėsi. Ankstesni skambučiai ir įrašai lieka programėlėje.</string>
+    <string name="phone_number_removing">Jūsų numeris šalinamas.</string>
+    <string name="phone_own_number_label">Jūsų Meeting Mind numeris</string>
+    <string name="phone_number_answers_agent">Į skambučius šiuo numeriu atsako jūsų agentas.</string>
+    <string name="phone_number_rings_you">Skambučiai šiuo numeriu skamba jūsų telefone.</string>
+    <string name="phone_agent_title">Telefono agentas</string>
+    <string name="phone_agent_prompt_label">Ką turėtų daryti jūsų agentas?</string>
+    <string name="phone_agent_prompt_hint">Pavyzdžiui: Priimk žinutę ir paklausk skambinančiojo vardo bei numerio, kuriuo galima perskambinti.</string>
+    <string name="phone_agent_language">Agento kalba</string>
+    <string name="phone_agent_recording_note">Skambinantieji išgirsta pranešimą, kad skambutis įrašomas. Skambučiai perrašomi į tekstą, apibendrinami ir išsaugomi jūsų įrašuose. Agentą naudokite tik ten, kur leidžiama įrašyti skambučius.</string>
+    <string name="phone_agent_create">Sukurti agentą</string>
+    <string name="phone_agent_saving">Nustatomas jūsų agentas. Tai gali užtrukti minutę ar ilgiau.</string>
+    <string name="phone_agent_delete">Ištrinti agentą</string>
+    <string name="phone_agent_delete_title">Ištrinti šį agentą?</string>
+    <string name="phone_agent_delete_body">Skambučiai jūsų numeriu skambės jūsų telefone.</string>
+    <string name="phone_agent_left_out">Agentas kalbasi, uždavinėja klausimus ir priima žinutes. Kita, kas buvo jūsų aprašyme, praleista.</string>
+    <string name="phone_agent_results_hint">Jūsų agento atsilieptus skambučius su nuorašu rasite skirtuke Skambučiai.</string>
+    <string name="phone_call_answered_by_agent">Atsiliepė jūsų agentas</string>
+    <string name="phone_result_collected">Surinkta informacija</string>
+    <string name="phone_result_agent">Agentas</string>
+    <string name="phone_result_caller">Skambinantysis</string>
+    <string name="phone_error_trial_used">Nemokamas bandomasis laikotarpis jau panaudotas.</string>
+    <string name="phone_error_trial_full">Šiuo metu laisvų nemokamo laikotarpio vietų nėra. Patikrinkite vėliau.</string>
+    <string name="phone_error_no_number_found">Toje zonoje numerių nėra. Išbandykite kitą zonos kodą.</string>
+    <string name="phone_error_number_pending">Jūsų numeris nustatomas. Patikrinkite po minutės.</string>
+    <string name="phone_error_number_failed">Numerio nepavyko nustatyti. Bandykite dar kartą.</string>
+    <string name="phone_error_agent_failed">Agento nepavyko nustatyti. Bandykite dar kartą.</string>
+    <string name="phone_error_agent_not_allowed">Šio aprašymo naudoti negalima. Pakeiskite jį ir bandykite dar kartą.</string>
+    <string name="phone_error_agent_language">Pasirinkite kitą agento kalbą.</string>
+    <string name="phone_error_agent_limit">Šiuo metu agento keisti nebegalima. Bandykite vėliau.</string>
+    <string name="phone_error_purchase">Pirkimo dar nepavyko patvirtinti. Atidarykite šį ekraną iš naujo po kelių minučių.</string>
+    <string name="phone_error_purchase_in_use">Šis pirkimas priklauso kitai paskyrai.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ارسال خلاصه‌ها به جای دیگر</string>
+    <string name="integrations_desc">پس از پردازش هر جلسه، MeetingMind می‌تواند خلاصه و اقدام‌های لازم را به Webhook، Slack یا Notion ارسال کند. رمزها به‌صورت رمزگذاری‌شده ذخیره می‌شوند و دیگر نمایش داده نخواهند شد.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL وب‌هوک (https)</string>
+    <string name="integration_webhook_secret">رمز امضا (اختیاری)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">نشانی URL وب‌هوک ورودی Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">توکن یکپارچه‌سازی Notion</string>
+    <string name="integration_notion_database">شناسه ID پایگاه داده Notion</string>
+    <string name="integration_connected">متصل شد</string>
+    <string name="integration_last_delivery">آخرین ارسال: %1$s</string>
+    <string name="integration_leave_to_keep">برای جایگزینی، مقدار جدید را وارد کنید</string>
+    <string name="integration_save">ذخیره</string>
+    <string name="integration_test">ارسال آزمایشی</string>
+    <string name="integration_remove">حذف</string>
+    <string name="integrations_saved">ذخیره شد.</string>
+    <string name="integrations_removed">حذف شد.</string>
+    <string name="integrations_test_delivered">پیام آزمایشی ارسال شد.</string>
+    <string name="integrations_test_failed">ارسال آزمایشی ناموفق بود.</string>
+    <string name="integrations_load_failed">بارگذاری یکپارچه‌سازی‌ها ممکن نشد.</string>
+    <string name="integrations_save_failed">ذخیره ممکن نشد.</string>
+    <string name="integrations_remove_failed">حذف ممکن نشد.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ضبط جلسه</string>
+    <string name="widget_record_label">ضبط</string>
+    <string name="widget_description">ضبط را از صفحه اصلی شروع کنید</string>
+    <string name="analytics_title">زمان صحبت</string>
+    <string name="analytics_questions">پرسش‌ها: %1$d</string>
+    <string name="analytics_words">کلمات: %1$d</string>
+    <string name="analytics_longest_monologue">طولانی‌ترین تک‌گویی: %1$s (%2$s)</string>
+</resources>

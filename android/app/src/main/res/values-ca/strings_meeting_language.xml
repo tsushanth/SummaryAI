@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Idioma de transcripció</string>
+    <string name="meeting_language_auto">Detecció automàtica</string>
+    <string name="meeting_language_hint">La detecció automàtica funciona en la majoria de reunions. Trieu un idioma si la transcripció surt malament. Es recordarà la vostra elecció.</string>
+    <string name="meeting_language_dialog_title">Idioma de transcripció</string>
+    <string name="meeting_language_change">Canvia l\'idioma</string>
+    <string name="meeting_language_active">Idioma: %1$s</string>
+    <string name="meeting_language_changed">Idioma de transcripció definit a %1$s</string>
+    <string name="meeting_language_change_note">S\'aplica a la parla a partir d\'ara.</string>
+    <string name="meeting_language_switch_unavailable">Aquesta reunió no pot canviar d\'idioma mentre és en directe</string>
+    <string name="meeting_language_switch_failed">No s\'ha pogut canviar l\'idioma. Torneu-ho a provar.</string>
+    <string name="meeting_language_hint_auto_english_live">La detecció automàtica troba l\'idioma per a la transcripció final. Els subtítols en directe es mantenen en anglès tret que trieu un idioma.</string>
+    <string name="meeting_language_hint_delayed">Els subtítols en directe en aquest idioma poden arribar amb %1$s minuts de retard. La transcripció final també utilitza aquest idioma, així que mantingueu la detecció automàtica per a reunions en diversos idiomes.</string>
+    <string name="meeting_language_reason_fixed">L\'idioma en directe es va definir quan el bot es va unir i no es pot canviar durant aquesta reunió.</string>
+    <string name="meeting_language_reason_not_live">L\'idioma només es pot canviar mentre el bot és a la reunió.</string>
+    <string name="meeting_language_switch_not_live">El bot no és a la reunió ara mateix, així que no es pot canviar l\'idioma.</string>
+    <string name="meeting_language_saved_not_live">S\'ha desat %1$s per a la transcripció final, però ara no s\'ha pogut canviar la transcripció en directe.</string>
+</resources>

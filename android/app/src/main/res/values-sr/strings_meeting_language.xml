@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Језик транскрипције</string>
+    <string name="meeting_language_auto">Аутоматско откривање</string>
+    <string name="meeting_language_hint">Аутоматско откривање ради за већину састанака. Изаберите језик ако транскрипт буде погрешан. Ваш избор се памти.</string>
+    <string name="meeting_language_dialog_title">Језик транскрипције</string>
+    <string name="meeting_language_change">Промени језик</string>
+    <string name="meeting_language_active">Језик: %1$s</string>
+    <string name="meeting_language_changed">Језик транскрипције је постављен на: %1$s</string>
+    <string name="meeting_language_change_note">Односи се на говор од сада.</string>
+    <string name="meeting_language_switch_unavailable">Овај састанак не може да промени језик док је уживо</string>
+    <string name="meeting_language_switch_failed">Промена језика није успела. Покушајте поново.</string>
+    <string name="meeting_language_hint_auto_english_live">Аутоматско откривање проналази језик за коначни транскрипт. Титлови уживо остају на енглеском осим ако не изаберете језик.</string>
+    <string name="meeting_language_hint_delayed">Титлови уживо на овом језику могу стићи са закашњењем од %1$s мин. Коначни транскрипт такође користи овај језик, па за састанке на више језика оставите аутоматско откривање.</string>
+    <string name="meeting_language_reason_fixed">Језик уживо је постављен када се бот придружио и не може се мењати током овог састанка.</string>
+    <string name="meeting_language_reason_not_live">Језик се може променити само док је бот на састанку.</string>
+    <string name="meeting_language_switch_not_live">Бот тренутно није на састанку, па се језик не може променити.</string>
+    <string name="meeting_language_saved_not_live">Језик %1$s је сачуван за коначни транскрипт, али транскрипт уживо тренутно није могао да се пребаци.</string>
+</resources>

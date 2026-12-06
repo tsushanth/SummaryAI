@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Nambari yangu</string>
+    <string name="phone_own_title">Nambari yako mwenyewe yenye wakala wa simu</string>
+    <string name="phone_own_intro">Pata nambari ya Marekani au Kanada. Eleza unachotaka kwa maneno yako mwenyewe, na wakala atapokea simu zake. Unapata muhtasari na nakala ya kila simu.</string>
+    <string name="phone_trial_offer">Jaribio la bila malipo: siku %1$d na dakika %2$d za wakala. Hakuna malipo yanayohitajika.</string>
+    <string name="phone_number_country">Nchi ya nambari</string>
+    <string name="phone_number_area_code">Msimbo wa eneo (si lazima)</string>
+    <string name="phone_number_get">Pata nambari yangu</string>
+    <string name="phone_trial_confirm_title">Anza jaribio lako la bila malipo?</string>
+    <string name="phone_trial_confirm_body">Nambari mpya inaandaliwa kwa ajili yako sasa. Jaribio hudumu siku %1$d na linajumuisha dakika %2$d za wakala. Jaribio likiisha au dakika zikitumika, nambari inaachiliwa na haiwezi kurejeshwa.</string>
+    <string name="phone_trial_start">Anza jaribio</string>
+    <string name="phone_trial_status">Jaribio la bila malipo hadi %1$s. Dakika za wakala zilizobaki: %2$d</string>
+    <string name="phone_plan_status">Dakika za wakala zilizobaki: %1$d. Dakika za simu zilizobaki: %2$d</string>
+    <string name="phone_plan_includes">Inajumuisha dakika %1$d za simu na dakika %2$d za wakala kila kipindi cha malipo.</string>
+    <string name="phone_subscribe">Jiandikishe kwa %1$s</string>
+    <string name="phone_trial_end">Maliza jaribio</string>
+    <string name="phone_trial_end_title">Kumaliza jaribio la bila malipo?</string>
+    <string name="phone_trial_end_body">Nambari yako na wakala wako wanaondolewa sasa. Nambari haiwezi kurejeshwa. Simu na rekodi zako za awali zitabaki.</string>
+    <string name="phone_trial_ended">Jaribio lako la bila malipo limeisha. Simu na rekodi zako za awali zinabaki kwenye programu.</string>
+    <string name="phone_number_removing">Nambari yako inaondolewa.</string>
+    <string name="phone_own_number_label">Nambari yako ya Meeting Mind</string>
+    <string name="phone_number_answers_agent">Wakala wako anapokea simu za nambari hii.</string>
+    <string name="phone_number_rings_you">Simu za nambari hii zinaita kwenye simu yako.</string>
+    <string name="phone_agent_title">Wakala wa simu</string>
+    <string name="phone_agent_prompt_label">Wakala wako afanye nini?</string>
+    <string name="phone_agent_prompt_hint">Kwa mfano: Chukua ujumbe, na uulize jina la mpigaji na nambari ya kumpigia tena.</string>
+    <string name="phone_agent_language">Lugha ambayo wakala anazungumza</string>
+    <string name="phone_agent_recording_note">Wapigaji wanasikia tangazo kwamba simu inarekodiwa. Simu zinanukuliwa, zinafupishwa na kuhifadhiwa kwenye rekodi zako. Tumia wakala tu mahali ambapo unaruhusiwa kurekodi simu.</string>
+    <string name="phone_agent_create">Unda wakala</string>
+    <string name="phone_agent_saving">Inaandaa wakala wako. Hii inaweza kuchukua dakika moja au zaidi.</string>
+    <string name="phone_agent_delete">Futa wakala</string>
+    <string name="phone_agent_delete_title">Kufuta wakala huyu?</string>
+    <string name="phone_agent_delete_body">Simu za nambari yako zitaita kwenye simu yako badala yake.</string>
+    <string name="phone_agent_left_out">Wakala huzungumza, huuliza maswali na huchukua ujumbe. Mambo mengine katika maelezo yako yameachwa.</string>
+    <string name="phone_agent_results_hint">Simu zilizopokelewa na wakala wako zinaonekana kwenye kichupo cha Simu pamoja na nakala yake.</string>
+    <string name="phone_call_answered_by_agent">Imepokelewa na wakala wako</string>
+    <string name="phone_result_collected">Maelezo yaliyokusanywa</string>
+    <string name="phone_result_agent">Wakala</string>
+    <string name="phone_result_caller">Mpigaji</string>
+    <string name="phone_error_trial_used">Jaribio la bila malipo limeshatumika.</string>
+    <string name="phone_error_trial_full">Hakuna nafasi ya jaribio la bila malipo kwa sasa. Tafadhali angalia tena baadaye.</string>
+    <string name="phone_error_no_number_found">Hakuna nambari inayopatikana katika eneo hilo. Jaribu msimbo mwingine wa eneo.</string>
+    <string name="phone_error_number_pending">Nambari yako inaandaliwa. Angalia tena baada ya dakika moja.</string>
+    <string name="phone_error_number_failed">Namba haikuweza kusanidiwa. Jaribu tena.</string>
+    <string name="phone_error_agent_failed">Wakala hakuweza kusanidiwa. Jaribu tena.</string>
+    <string name="phone_error_agent_not_allowed">Maelezo haya hayawezi kutumika. Yabadilishe kisha ujaribu tena.</string>
+    <string name="phone_error_agent_language">Chagua lugha nyingine kwa ajili ya wakala.</string>
+    <string name="phone_error_agent_limit">Mabadiliko zaidi ya wakala hayawezekani kwa sasa. Jaribu tena baadaye.</string>
+    <string name="phone_error_purchase">Ununuzi haukuweza kuthibitishwa bado. Fungua skrini hii tena baada ya dakika chache.</string>
+    <string name="phone_error_purchase_in_use">Ununuzi huo ni wa akaunti nyingine.</string>
+</resources>

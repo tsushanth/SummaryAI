@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Sapulce valodā: %1$s? Pieskarieties, lai to izmantotu.</string>
+    <string name="meeting_language_suggest_note">Izvēloties valodu, galīgā transkripcija tiks fiksēta šajā valodā, un tiešraides subtitri var kavēties vairākas minūtes. Sapulcēm ar vairākām valodām atstājiet automātisko noteikšanu.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Rediger</string>
+    <string name="save">Lagre</string>
+    <string name="copy">Kopier</string>
+    <string name="todo_assignee">Ansvarlig (valgfritt)</string>
+    <string name="todo_due_date">Frist (valgfritt)</string>
+    <string name="todo_due_date_pick">Velg dato</string>
+    <string name="todo_due_date_clear">Fjern dato</string>
+    <string name="todo_due_chip">Frist %1$s</string>
+    <string name="summary_template_title">Sammendragsstil</string>
+    <string name="summary_template_current">Gjeldende: %1$s</string>
+    <string name="summary_template_not_set">Ikke angitt (bruker standarden din)</string>
+    <string name="summary_template_regenerate">Generer sammendrag på nytt</string>
+    <string name="summary_template_regenerating">Genererer på nytt…</string>
+    <string name="summary_template_confirm_title">Generere sammendrag på nytt?</string>
+    <string name="summary_template_confirm_message">Dette erstatter gjeldende sammendrag, hovedpunkter og oppgaver med en ny %1$s-versjon. Dette kan ikke angres.</string>
+    <string name="summary_template_regenerate_confirm">Generer på nytt</string>
+    <string name="summary_template_failed">Kunne ikke generere sammendraget på nytt</string>
+    <string name="summary_template_done">Sammendraget er generert på nytt</string>
+    <string name="summary_template_load_failed">Kunne ikke laste sammendragsstiler</string>
+    <string name="followup_email">Skriv utkast til oppfølgings-e-post</string>
+    <string name="followup_email_title">Oppfølgings-e-post</string>
+    <string name="followup_email_subject">Emne</string>
+    <string name="followup_email_body">Innhold</string>
+    <string name="followup_email_drafting">Skriver utkast…</string>
+    <string name="followup_email_failed">Kunne ikke skrive e-postutkastet</string>
+    <string name="followup_email_copied">E-posten er kopiert</string>
+    <string name="followup_email_send">Send</string>
+    <string name="followup_email_no_app">Fant ingen e-postapp</string>
+    <string name="action_items_to_todos">Legg til i oppgavene mine</string>
+    <string name="action_items_to_todos_adding">Legger til…</string>
+    <string name="action_items_to_todos_added">La til %1$d i oppgavene dine</string>
+    <string name="action_items_to_todos_added_skipped">La til %1$d i oppgavene dine (%2$d fantes allerede)</string>
+    <string name="action_items_to_todos_none_new">Alle oppgavene ligger allerede i oppgavelisten din</string>
+    <string name="action_items_to_todos_failed">Kunne ikke legge til oppgavene i oppgavelisten</string>
+    <string name="chat_all_meetings">Spør på tvers av alle møter</string>
+    <string name="chat_all_meetings_title">Spør møtene dine</string>
+    <string name="chat_all_meetings_placeholder">f.eks. Hva bestemte vi om prising?</string>
+    <string name="chat_all_meetings_empty_title">Spør på tvers av alle møtene dine</string>
+    <string name="chat_all_meetings_empty_message">Svarene hentes fra sammendragene og transkripsjonene dine, med lenker til møtene de kommer fra.</string>
+    <string name="chat_all_meetings_sources">Kilder</string>
+    <string name="chat_all_meetings_failed">Kunne ikke hente et svar. Prøv igjen.</string>
+    <string name="chat_all_meetings_send">Send</string>
+    <string name="settings_default_template">Standard sammendragsstil</string>
+    <string name="settings_default_template_hint">Brukes for nye opptak, med mindre du velger en stil for et bestemt opptak</string>
+</resources>

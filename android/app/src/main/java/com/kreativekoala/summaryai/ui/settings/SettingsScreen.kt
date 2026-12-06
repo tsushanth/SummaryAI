@@ -512,7 +512,9 @@ private fun ThemeOption(
 internal val SUPPORTED_LANGUAGE_TAGS = listOf(
     "en", "es", "fr", "de", "ja", "zh-CN", "ko", "pt-BR", "it", "hi",
     "ar", "id", "ms", "nl", "pl", "ru", "th", "tl", "tr", "vi",
-    "cs", "el", "fi", "hu", "ro", "sv", "uk", "pt", "zh-TW", "zh-HK"
+    "cs", "el", "fi", "hu", "ro", "sv", "uk", "pt", "zh-TW", "zh-HK",
+    "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv",
+    "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw"
 )
 
 /**
@@ -530,8 +532,10 @@ internal fun matchSupportedTag(device: Locale): String? {
             else -> "zh-CN" // i18n-ok: locale tag
         }
     }
-    return SUPPORTED_LANGUAGE_TAGS.firstOrNull { it == device.language }
-        ?: SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.substringBefore('-') == device.language }
+    // Legacy codes: Hebrew is "iw" and Norwegian "no" on older Android/Java.
+    val language = when (device.language) { "iw" -> "he"; "no" -> "nb"; else -> device.language } // i18n-ok: locale tag
+    return SUPPORTED_LANGUAGE_TAGS.firstOrNull { it == language }
+        ?: SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.substringBefore('-') == language }
 }
 
 /** Chinese variants are named by script, because the system's display name ("中文 (台灣)") hides which script is used. */

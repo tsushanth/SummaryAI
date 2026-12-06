@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Schôdza v jazyku %1$s? Klepnutím ho použijete.</string>
+    <string name="meeting_language_suggest_note">Výberom jazyka sa konečný prepis zafixuje na tento jazyk a živé titulky môžu prísť o niekoľko minút neskôr. Pri schôdzach vo viacerých jazykoch ponechajte automatické rozpoznanie.</string>
+</resources>

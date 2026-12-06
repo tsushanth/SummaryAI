@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ಈ ರೆಕಾರ್ಡಿಂಗ್ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="api_error_recording_not_transcribed">ಈ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಇನ್ನೂ ಲಿಪ್ಯಂತರ ಮಾಡಲಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="api_error_transcript_unavailable">ಈ ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಇನ್ನೂ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಇಲ್ಲ.</string>
+    <string name="api_error_todo_not_found">ಈ ಕಾರ್ಯ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="api_error_calendar_provider_unavailable">ಈ ಕ್ಯಾಲೆಂಡರ್ ಪೂರೈಕೆದಾರ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="api_error_not_found">ನೀವು ಕೇಳಿದ್ದು ನಮಗೆ ಸಿಗಲಿಲ್ಲ.</string>
+    <string name="api_error_rate_limited">ತುಂಬಾ ವಿನಂತಿಗಳು. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="api_error_unauthorized">ಮುಂದುವರಿಯಲು ದಯವಿಟ್ಟು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="api_error_forbidden">ಇದಕ್ಕೆ ನಿಮಗೆ ಪ್ರವೇಶವಿಲ್ಲ.</string>
+    <string name="api_error_invalid_request">ಆ ವಿನಂತಿ ಮಾನ್ಯವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="api_error_server">ನಮ್ಮ ಕಡೆಯಿಂದ ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="api_error_network">ಸರ್ವರ್ ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="calendar_demo_mode_message">ಕ್ಯಾಲೆಂಡರ್ ಏಕೀಕರಣಕ್ಕೆ Google ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡುವುದು ಅಗತ್ಯ. ಈ ವೈಶಿಷ್ಟ್ಯವನ್ನು ಬಳಸಲು ದಯವಿಟ್ಟು ಸೈನ್ ಔಟ್ ಮಾಡಿ ಮತ್ತು ನಿಮ್ಮ Google ಖಾತೆಯಿಂದ ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="server_title_call_with">%1$s ಜೊತೆ ಕರೆ</string>
+    <string name="server_title_call_to">%1$s ಗೆ ಕರೆ</string>
+    <string name="server_speaker_numbered">ಮಾತನಾಡುವವರು %1$d</string>
+</resources>

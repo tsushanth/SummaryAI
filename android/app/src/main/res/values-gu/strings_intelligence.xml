@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">સંપાદિત કરો</string>
+    <string name="save">સાચવો</string>
+    <string name="copy">કૉપિ કરો</string>
+    <string name="todo_assignee">સોંપેલ વ્યક્તિ (વૈકલ્પિક)</string>
+    <string name="todo_due_date">નિયત તારીખ (વૈકલ્પિક)</string>
+    <string name="todo_due_date_pick">તારીખ પસંદ કરો</string>
+    <string name="todo_due_date_clear">તારીખ સાફ કરો</string>
+    <string name="todo_due_chip">નિયત તારીખ %1$s</string>
+    <string name="summary_template_title">સારાંશ શૈલી</string>
+    <string name="summary_template_current">હાલની: %1$s</string>
+    <string name="summary_template_not_set">સેટ નથી (તમારી ડિફૉલ્ટ વપરાશે)</string>
+    <string name="summary_template_regenerate">સારાંશ ફરી બનાવો</string>
+    <string name="summary_template_regenerating">ફરી બનાવી રહ્યા છીએ…</string>
+    <string name="summary_template_confirm_title">સારાંશ ફરી બનાવવો?</string>
+    <string name="summary_template_confirm_message">આ હાલના સારાંશ, મુખ્ય મુદ્દાઓ અને એક્શન આઇટમને નવા %1$s સંસ્કરણથી બદલી નાખશે. આ પૂર્વવત્ કરી શકાશે નહીં.</string>
+    <string name="summary_template_regenerate_confirm">ફરી બનાવો</string>
+    <string name="summary_template_failed">સારાંશ ફરી બનાવી શકાયો નથી</string>
+    <string name="summary_template_done">સારાંશ ફરી બનાવ્યો</string>
+    <string name="summary_template_load_failed">સારાંશ શૈલીઓ લોડ કરી શકાઈ નથી</string>
+    <string name="followup_email">ફોલો-અપ ઇમેઇલ તૈયાર કરો</string>
+    <string name="followup_email_title">ફોલો-અપ ઇમેઇલ</string>
+    <string name="followup_email_subject">વિષય</string>
+    <string name="followup_email_body">મુખ્ય લખાણ</string>
+    <string name="followup_email_drafting">તૈયાર કરી રહ્યા છીએ…</string>
+    <string name="followup_email_failed">ઇમેઇલ તૈયાર કરી શકાયો નથી</string>
+    <string name="followup_email_copied">ઇમેઇલ કૉપિ કર્યો</string>
+    <string name="followup_email_send">મોકલો</string>
+    <string name="followup_email_no_app">કોઈ ઇમેઇલ ઍપ મળી નથી</string>
+    <string name="action_items_to_todos">મારા ટૂ-ડૂમાં ઉમેરો</string>
+    <string name="action_items_to_todos_adding">ઉમેરી રહ્યા છીએ…</string>
+    <string name="action_items_to_todos_added">તમારા ટૂ-ડૂમાં %1$d ઉમેર્યા</string>
+    <string name="action_items_to_todos_added_skipped">તમારા ટૂ-ડૂમાં %1$d ઉમેર્યા (%2$d પહેલેથી છે)</string>
+    <string name="action_items_to_todos_none_new">બધી એક્શન આઇટમ પહેલેથી તમારા ટૂ-ડૂમાં છે</string>
+    <string name="action_items_to_todos_failed">એક્શન આઇટમ ટૂ-ડૂમાં ઉમેરી શકાઈ નથી</string>
+    <string name="chat_all_meetings">બધી મીટિંગમાં પૂછો</string>
+    <string name="chat_all_meetings_title">તમારી મીટિંગ વિશે પૂછો</string>
+    <string name="chat_all_meetings_placeholder">દા.ત. કિંમત વિશે આપણે શું નક્કી કર્યું?</string>
+    <string name="chat_all_meetings_empty_title">તમારી બધી મીટિંગમાં પૂછો</string>
+    <string name="chat_all_meetings_empty_message">જવાબો તમારા સારાંશ અને ટ્રાન્સક્રિપ્ટમાંથી મળે છે, સાથે જે મીટિંગમાંથી આવ્યા તેની લિંક પણ હોય છે.</string>
+    <string name="chat_all_meetings_sources">સ્રોતો</string>
+    <string name="chat_all_meetings_failed">જવાબ મળી શક્યો નથી. ફરી પ્રયાસ કરો.</string>
+    <string name="chat_all_meetings_send">મોકલો</string>
+    <string name="settings_default_template">ડિફૉલ્ટ સારાંશ શૈલી</string>
+    <string name="settings_default_template_hint">નવા રેકોર્ડિંગ માટે વપરાય છે, સિવાય કે તમે કોઈ ચોક્કસ રેકોર્ડિંગ માટે શૈલી પસંદ કરો</string>
+</resources>

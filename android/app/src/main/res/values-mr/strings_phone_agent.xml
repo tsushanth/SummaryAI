@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">माझा नंबर</string>
+    <string name="phone_own_title">फोन एजंटसह तुमचा स्वतःचा नंबर</string>
+    <string name="phone_own_intro">युनायटेड स्टेट्स किंवा कॅनडाचा नंबर मिळवा. तुम्हाला काय हवे ते तुमच्या शब्दांत सांगा, आणि एजंट त्यावरील कॉलना उत्तर देतो. प्रत्येक कॉलचा सारांश आणि ट्रान्सक्रिप्ट तुम्हाला मिळतो.</string>
+    <string name="phone_trial_offer">मोफत ट्रायल: %1$d दिवस आणि %2$d एजंट मिनिटे. पेमेंटची गरज नाही.</string>
+    <string name="phone_number_country">नंबरचा देश</string>
+    <string name="phone_number_area_code">एरिया कोड (पर्यायी)</string>
+    <string name="phone_number_get">माझा नंबर मिळवा</string>
+    <string name="phone_trial_confirm_title">मोफत ट्रायल सुरू करायची?</string>
+    <string name="phone_trial_confirm_body">आता तुमच्यासाठी नवीन नंबर सेट केला जाईल. ट्रायल %1$d दिवस चालते आणि त्यात %2$d एजंट मिनिटे आहेत. ट्रायल संपल्यावर किंवा मिनिटे वापरून झाल्यावर नंबर सोडला जातो आणि परत मिळवता येत नाही.</string>
+    <string name="phone_trial_start">ट्रायल सुरू करा</string>
+    <string name="phone_trial_status">%1$s पर्यंत मोफत ट्रायल. उरलेली एजंट मिनिटे: %2$d</string>
+    <string name="phone_plan_status">उरलेली एजंट मिनिटे: %1$d. उरलेली कॉल मिनिटे: %2$d</string>
+    <string name="phone_plan_includes">प्रत्येक बिलिंग कालावधीत %1$d कॉल मिनिटे आणि %2$d एजंट मिनिटे समाविष्ट.</string>
+    <string name="phone_subscribe">%1$s मध्ये सबस्क्राइब करा</string>
+    <string name="phone_trial_end">ट्रायल संपवा</string>
+    <string name="phone_trial_end_title">मोफत ट्रायल संपवायची?</string>
+    <string name="phone_trial_end_body">तुमचा नंबर आणि एजंट आता काढले जातील. नंबर परत मिळवता येत नाही. तुमचे जुने कॉल आणि रेकॉर्डिंग राहतील.</string>
+    <string name="phone_trial_ended">तुमची मोफत ट्रायल संपली आहे. तुमचे जुने कॉल आणि रेकॉर्डिंग अ‍ॅपमध्ये राहतील.</string>
+    <string name="phone_number_removing">तुमचा नंबर काढला जात आहे.</string>
+    <string name="phone_own_number_label">तुमचा Meeting Mind नंबर</string>
+    <string name="phone_number_answers_agent">या नंबरवरील कॉलना तुमचा एजंट उत्तर देतो.</string>
+    <string name="phone_number_rings_you">या नंबरवरील कॉल तुमच्या फोनवर वाजतात.</string>
+    <string name="phone_agent_title">फोन एजंट</string>
+    <string name="phone_agent_prompt_label">तुमच्या एजंटने काय करावे?</string>
+    <string name="phone_agent_prompt_hint">उदाहरणार्थ: निरोप घ्या, आणि कॉल करणाऱ्याचे नाव व परत कॉल करण्यासाठी नंबर विचारा.</string>
+    <string name="phone_agent_language">एजंट बोलतो ती भाषा</string>
+    <string name="phone_agent_recording_note">कॉल करणाऱ्यांना कॉल रेकॉर्ड होत असल्याची सूचना ऐकू येते. कॉलचे ट्रान्सक्रिप्शन आणि सारांश केला जातो आणि ते तुमच्या रेकॉर्डिंगमध्ये सेव्ह होतात. कॉल रेकॉर्ड करण्याची परवानगी असेल तेथेच एजंट वापरा.</string>
+    <string name="phone_agent_create">एजंट तयार करा</string>
+    <string name="phone_agent_saving">तुमचा एजंट सेट केला जात आहे. यास एक मिनिट किंवा जास्त वेळ लागू शकतो.</string>
+    <string name="phone_agent_delete">एजंट हटवा</string>
+    <string name="phone_agent_delete_title">हा एजंट हटवायचा?</string>
+    <string name="phone_agent_delete_body">तुमच्या नंबरवरील कॉल त्याऐवजी तुमच्या फोनवर वाजतील.</string>
+    <string name="phone_agent_left_out">एजंट बोलतो, प्रश्न विचारतो आणि निरोप घेतो. तुमच्या वर्णनातील इतर गोष्टी वगळल्या आहेत.</string>
+    <string name="phone_agent_results_hint">तुमच्या एजंटने उत्तर दिलेले कॉल ट्रान्सक्रिप्टसह कॉल टॅबमध्ये दिसतात.</string>
+    <string name="phone_call_answered_by_agent">तुमच्या एजंटने उत्तर दिले</string>
+    <string name="phone_result_collected">गोळा केलेले तपशील</string>
+    <string name="phone_result_agent">एजंट</string>
+    <string name="phone_result_caller">कॉल करणारा</string>
+    <string name="phone_error_trial_used">मोफत ट्रायल आधीच वापरली गेली आहे.</string>
+    <string name="phone_error_trial_full">सध्या मोफत ट्रायलसाठी जागा उपलब्ध नाही. कृपया नंतर पुन्हा तपासा.</string>
+    <string name="phone_error_no_number_found">त्या भागात नंबर उपलब्ध नाही. दुसरा एरिया कोड वापरून पहा.</string>
+    <string name="phone_error_number_pending">तुमचा नंबर सेट केला जात आहे. एका मिनिटाने पुन्हा तपासा.</string>
+    <string name="phone_error_number_failed">नंबर सेट करता आला नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="phone_error_agent_failed">एजंट सेट करता आला नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="phone_error_agent_not_allowed">हे वर्णन वापरता येणार नाही. ते बदला आणि पुन्हा प्रयत्न करा.</string>
+    <string name="phone_error_agent_language">एजंटसाठी दुसरी भाषा निवडा.</string>
+    <string name="phone_error_agent_limit">सध्या एजंटमध्ये आणखी बदल करता येणार नाहीत. नंतर पुन्हा प्रयत्न करा.</string>
+    <string name="phone_error_purchase">खरेदीची अद्याप खात्री झाली नाही. काही मिनिटांनी ही स्क्रीन पुन्हा उघडा.</string>
+    <string name="phone_error_purchase_in_use">ती खरेदी दुसऱ्या खात्याची आहे.</string>
+</resources>

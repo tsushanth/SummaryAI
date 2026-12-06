@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">הבוט מצטרף</string>
+    <string name="bot_status_joining_body">בדרך כלל זה אורך פחות מדקה.</string>
+    <string name="bot_status_waiting_title">אשרו את הבוט</string>
+    <string name="bot_status_waiting_body">הבוט ממתין לאישור כניסה. בפגישה שלכם, אשרו את Meeting Mind (או את שם הבוט שבחרתם). הוא יוותר אחרי 10 דקות.</string>
+    <string name="bot_status_in_call_title">כמעט מוכן</string>
+    <string name="bot_status_in_call_body">הבוט נמצא בפגישה ועדיין אינו מקליט. אם הפגישה שואלת אם מותר להקליט, אשרו זאת.</string>
+    <string name="bot_failed_title">הבוט לא הקליט את הפגישה הזו</string>
+    <string name="bot_failed_not_admitted">אף אחד לא אישר את כניסת הבוט מחדר ההמתנה בזמן. הצטרפו שוב ואשרו אותו כשהוא מבקש.</string>
+    <string name="bot_failed_removed_waiting">הבוט הוסר מחדר ההמתנה. בקשו מהמארח לאשר אותו, ואז הצטרפו שוב.</string>
+    <string name="bot_failed_not_started">הפגישה עדיין לא התחילה. התחילו את הפגישה ואז הצטרפו שוב.</string>
+    <string name="bot_failed_passcode">קוד הגישה לפגישה שגוי או חסר. הדביקו את קישור ההזמנה המלא, כולל קוד הגישה, והצטרפו שוב.</string>
+    <string name="bot_failed_link">הפגישה לא נמצאה. בדקו את הקישור והצטרפו שוב.</string>
+    <string name="bot_failed_sign_in">הפגישה הזו מאשרת כניסה רק למשתמשים מחוברים או רשומים. בקשו מהמארח לאפשר אורחים, ואז הצטרפו שוב.</string>
+    <string name="bot_failed_blocked">הפגישה לא אפשרה לבוט להצטרף. בקשו מהמארח לאפשר זאת, ואז הצטרפו שוב.</string>
+    <string name="bot_failed_permission">ההקלטה לא הותרה. בקשו מהמארח לאפשר הקלטה, ואז הצטרפו שוב.</string>
+    <string name="bot_failed_generic">הבוט לא הצליח להצטרף. בדקו את קישור הפגישה והצטרפו שוב.</string>
+    <string name="coach_starting">מפעיל את מאמן ה-AI…</string>
+    <string name="coach_listening_hint">טיפים מופיעים בערך כל 30 שניות לאחר שהבוט בפגישה ואנשים מדברים.</string>
+    <string name="coach_reconnecting">מתחבר מחדש…</string>
+    <string name="coach_stop">עצור</string>
+    <string name="coach_ended">מאמן ה-AI הסתיים.</string>
+    <string name="coach_ended_not_admitted">מאמן ה-AI נעצר כי הבוט לא התקבל לפגישה.</string>
+    <string name="coach_ended_bot_failed">מאמן ה-AI נעצר כי הבוט לא הצליח להצטרף לפגישה.</string>
+    <string name="coach_ended_no_speech">מאמן ה-AI הסתיים בלי לשמוע דיבור.</string>
+    <string name="coach_ended_model_failed">מאמן ה-AI לא הצליח ליצור טיפים בגלל בעיה בצד שלנו.</string>
+    <string name="coach_credit_returned">קרדיט ההפעלה שלכם הוחזר.</string>
+    <string name="coach_no_credit_used">לא נעשה שימוש בקרדיט.</string>
+    <string name="coach_error_no_credits">מאמן ה-AI לא הופעל כי לא נותרו לכם הפעלות.</string>
+    <string name="coach_error_meeting_over">מאמן ה-AI לא הופעל כי הבוט כבר אינו בפגישה.</string>
+    <string name="coach_error_generic">לא ניתן היה להפעיל את מאמן ה-AI. בדקו את החיבור ונסו שוב.</string>
+    <string name="coach_join_hint">טיפים מופיעים באפליקציה זו, בלשונית התמלול של הפגישה. אשרו את הבוט כשהוא מבקש להצטרף.</string>
+    <string name="coach_delayed_language">בשפה הזו התמלול החי מגיע באיחור של דקות, ולכן גם הטיפים יאחרו.</string>
+</resources>
