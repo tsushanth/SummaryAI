@@ -23,6 +23,24 @@ class LocalizationParityTest {
      */
     private val pendingTranslation: Set<String> = emptySet()
 
+    /**
+     * The 20 languages added in 1.7.21 (wave 1, machine translated). Owner decision 2026-12-06: their privacy, terms and
+     * recording-consent texts are NOT shipped in machine translation, so those keys are deliberately absent from these
+     * folders and Android falls back to the English default. Existing languages are unaffected.
+     */
+    private val wave1Languages: Set<String> = setOf(
+        "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv", "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw"
+    )
+
+    /** Keys left to the English default in [wave1Languages]. Remove a key here only when a reviewed translation is added. */
+    private val englishFallbackKeysForWave1: Set<String> = setOf(
+        "privacy_policy", "terms_of_service", "auth_terms_notice", "microphone_permission_rationale",
+        "phone_consent_title", "phone_consent_numbers", "phone_consent_body", "phone_consent_responsibility", "phone_consent_accept",
+        "voice_consent_title", "voice_consent_body", "voice_consent_accept", "voice_consent_decline",
+        "phone_call_language", "phone_call_language_note", "phone_agent_recording_note",
+        "bot_failed_permission", "bot_status_in_call_body"
+    )
+
     private class Entry(val plural: Boolean, val items: Map<String, String>)
 
     private fun parse(dir: File): Map<String, Entry> {
@@ -148,10 +166,29 @@ class LocalizationParityTest {
         for (dir in localeDirs()) {
             if (tag(dir.name) in pendingTranslation) continue
             val have = parse(dir).keys
-            val missing = default.keys.filter { it !in have }
+            val exempt = if (tag(dir.name) in wave1Languages) englishFallbackKeysForWave1 else emptySet()
+            val missing = default.keys.filter { it !in have && it !in exempt }
             if (missing.isNotEmpty()) problems += "${dir.name}: ${missing.size} missing, first: ${missing.take(5)}"
         }
         assertTrue("untranslated strings (add the language to pendingTranslation only while it is being written): $problems", problems.isEmpty())
+    }
+
+    @Test fun privacyAndConsentTextStaysEnglishInTheWave1Languages() {
+        val default = parse(File(res, "values"))
+        val problems = ArrayList<String>()
+        for (key in englishFallbackKeysForWave1) if (key !in default) problems += "allow-list key not in values/: $key"
+        val dirs = localeDirs().associateBy { tag(it.name) }
+        for (lang in wave1Languages) {
+            val dir = dirs[lang]
+            if (dir == null) { problems += "$lang folder missing"; continue }
+            val have = parse(dir).keys
+            for (key in englishFallbackKeysForWave1) if (key in have) problems += "${dir.name}: $key is translated but must fall back to English"
+        }
+        for ((lang, dir) in dirs) if (lang !in wave1Languages) {
+            val have = parse(dir).keys
+            for (key in englishFallbackKeysForWave1) if (key !in have) problems += "${dir.name}: $key missing in an existing language"
+        }
+        assertTrue("privacy/consent fall-back mismatch: $problems", problems.isEmpty())
     }
 
     @Test fun traditionalChineseIsShippedForTaiwanHongKongAndTheHantFallback() {
