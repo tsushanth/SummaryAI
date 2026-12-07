@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
@@ -68,19 +69,24 @@ internal fun SummaryTab(
                         title = stringResource(R.string.overview),
                         icon = Icons.Default.AutoAwesome
                     )
-                    summary.keyPoints.forEach { point ->
-                        Row(verticalAlignment = Alignment.Top) {
-                            Box(
-                                modifier = Modifier
-                                    .padding(top = 8.dp, end = 10.dp)
-                                    .size(6.dp)
-                                    .clip(CircleShape)
-                                    .background(MaterialTheme.colorScheme.primary)
-                            )
-                            Text(
-                                text = point.applyingSpeakerNames(speakerNames),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
+                    // Selectable so people can long-press to copy a single point
+                    SelectionContainer {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            summary.keyPoints.forEach { point ->
+                                Row(verticalAlignment = Alignment.Top) {
+                                    Box(
+                                        modifier = Modifier
+                                            .padding(top = 8.dp, end = 10.dp)
+                                            .size(6.dp)
+                                            .clip(CircleShape)
+                                            .background(MaterialTheme.colorScheme.primary)
+                                    )
+                                    Text(
+                                        text = point.applyingSpeakerNames(speakerNames),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -91,24 +97,29 @@ internal fun SummaryTab(
             MmCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MmSectionHeader(title = stringResource(R.string.ui_action_items), icon = Icons.Default.Checklist)
-                    summary.actionItems.forEach { item ->
-                        Row(verticalAlignment = Alignment.Top) {
-                            // Neutral marker: a filled check reads as "completed", which these are not
-                            Box(
-                                modifier = Modifier.size(22.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(10.dp)
-                                        .border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant, CircleShape)
-                                )
+                    // Only the items are selectable; the footer stays outside so its buttons keep their taps
+                    SelectionContainer {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            summary.actionItems.forEach { item ->
+                                Row(verticalAlignment = Alignment.Top) {
+                                    // Neutral marker: a filled check reads as "completed", which these are not
+                                    Box(
+                                        modifier = Modifier.size(22.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(10.dp)
+                                                .border(1.5.dp, MaterialTheme.colorScheme.onSurfaceVariant, CircleShape)
+                                        )
+                                    }
+                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Text(
+                                        text = item.applyingSpeakerNames(speakerNames),
+                                        style = MaterialTheme.typography.bodyMedium
+                                    )
+                                }
                             }
-                            Spacer(modifier = Modifier.width(12.dp))
-                            Text(
-                                text = item.applyingSpeakerNames(speakerNames),
-                                style = MaterialTheme.typography.bodyMedium
-                            )
                         }
                     }
                     actionItemsFooter?.invoke()
@@ -123,7 +134,9 @@ internal fun SummaryTab(
             MmCard {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MmSectionHeader(title = stringResource(R.string.summary), icon = Icons.AutoMirrored.Filled.Notes)
-                    Text(text = text, style = MaterialTheme.typography.bodyMedium)
+                    SelectionContainer {
+                        Text(text = text, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
         }
@@ -134,8 +147,12 @@ internal fun SummaryTab(
                         title = stringResource(R.string.ui_detailed_summary),
                         icon = Icons.Default.AutoAwesome
                     )
-                    detailedText.applyingSpeakerNames(speakerNames).split(Regex("\n{2,}")).forEach { para ->
-                        Text(text = para.trim(), style = MaterialTheme.typography.bodyMedium)
+                    SelectionContainer {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            detailedText.applyingSpeakerNames(speakerNames).split(Regex("\n{2,}")).forEach { para ->
+                                Text(text = para.trim(), style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
                     }
                 }
             }
