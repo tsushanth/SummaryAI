@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">ການປະຊຸມເປັນພາສາ %1$s ບໍ? ແຕະເພື່ອໃຊ້.</string>
+    <string name="meeting_language_suggest_note">ການເລືອກພາສາຈະກຳນົດບົດຖອດຄວາມສຸດທ້າຍເປັນພາສານັ້ນ ແລະ ຄຳບັນຍາຍສົດອາດມາຊ້າຫຼາຍນາທີ. ໃຫ້ໃຊ້ ກວດຫາອັດຕະໂນມັດ ສຳລັບການປະຊຸມທີ່ມີຫຼາຍພາສາ.</string>
+</resources>

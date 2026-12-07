@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">លេខរបស់ខ្ញុំ</string>
+    <string name="phone_own_title">លេខផ្ទាល់ខ្លួនរបស់អ្នកជាមួយភ្នាក់ងារទូរសព្ទ</string>
+    <string name="phone_own_intro">ទទួលបានលេខនៅសហរដ្ឋអាមេរិក ឬកាណាដា។ ពណ៌នាអ្វីដែលអ្នកចង់បានដោយពាក្យរបស់អ្នកផ្ទាល់ ហើយភ្នាក់ងារនឹងទទួលការហៅ។ អ្នកនឹងទទួលបានសេចក្ដីសង្ខេប និងអត្ថបទចម្លងនៃរាល់ការហៅ។</string>
+    <string name="phone_trial_offer">ការសាកល្បងឥតគិតថ្លៃ៖ %1$d ថ្ងៃ ជាមួយនាទីភ្នាក់ងារ %2$d នាទី។ មិនចាំបាច់បង់ប្រាក់ទេ។</string>
+    <string name="phone_number_country">ប្រទេសរបស់លេខ</string>
+    <string name="phone_number_area_code">លេខកូដតំបន់ (ស្រេចចិត្ត)</string>
+    <string name="phone_number_get">ទទួលលេខរបស់ខ្ញុំ</string>
+    <string name="phone_trial_confirm_title">ចាប់ផ្ដើមការសាកល្បងឥតគិតថ្លៃឬ?</string>
+    <string name="phone_trial_confirm_body">លេខថ្មីមួយនឹងត្រូវបានរៀបចំសម្រាប់អ្នកឥឡូវនេះ។ ការសាកល្បងមានរយៈពេល %1$d ថ្ងៃ និងរួមបញ្ចូលនាទីភ្នាក់ងារ %2$d នាទី។ នៅពេលការសាកល្បងបញ្ចប់ ឬនាទីប្រើអស់ លេខនឹងត្រូវបានបញ្ចេញ ហើយមិនអាចយកមកវិញបានទេ។</string>
+    <string name="phone_trial_start">ចាប់ផ្ដើមការសាកល្បង</string>
+    <string name="phone_trial_status">ការសាកល្បងឥតគិតថ្លៃរហូតដល់ %1$s។ នាទីភ្នាក់ងារនៅសល់៖ %2$d</string>
+    <string name="phone_plan_status">នាទីភ្នាក់ងារនៅសល់៖ %1$d។ នាទីហៅនៅសល់៖ %2$d</string>
+    <string name="phone_plan_includes">រួមបញ្ចូល %1$d នាទីហៅ និង %2$d នាទីភ្នាក់ងារ ក្នុងមួយរយៈពេលចេញវិក្កយបត្រ។</string>
+    <string name="phone_subscribe">ជាវក្នុងតម្លៃ %1$s</string>
+    <string name="phone_trial_end">បញ្ចប់ការសាកល្បង</string>
+    <string name="phone_trial_end_title">បញ្ចប់ការសាកល្បងឥតគិតថ្លៃឬ?</string>
+    <string name="phone_trial_end_body">លេខ និងភ្នាក់ងាររបស់អ្នកនឹងត្រូវលុបឥឡូវនេះ។ លេខនេះមិនអាចយកមកវិញបានទេ។ ការហៅ និងការថតពីមុនរបស់អ្នកនៅតែមាន។</string>
+    <string name="phone_trial_ended">ការសាកល្បងឥតគិតថ្លៃរបស់អ្នកបានបញ្ចប់។ ការហៅ និងការថតពីមុនរបស់អ្នកនៅតែមាននៅក្នុងកម្មវិធី។</string>
+    <string name="phone_number_removing">លេខរបស់អ្នកកំពុងត្រូវបានលុប។</string>
+    <string name="phone_own_number_label">លេខ Meeting Mind របស់អ្នក</string>
+    <string name="phone_number_answers_agent">ភ្នាក់ងាររបស់អ្នកទទួលការហៅមកកាន់លេខនេះ។</string>
+    <string name="phone_number_rings_you">ការហៅមកកាន់លេខនេះនឹងរោទ៍ទូរសព្ទរបស់អ្នក។</string>
+    <string name="phone_agent_title">ភ្នាក់ងារទូរសព្ទ</string>
+    <string name="phone_agent_prompt_label">តើភ្នាក់ងាររបស់អ្នកគួរធ្វើអ្វី?</string>
+    <string name="phone_agent_prompt_hint">ឧទាហរណ៍៖ ទទួលសារ ហើយសួរឈ្មោះអ្នកហៅ និងលេខសម្រាប់ហៅត្រឡប់វិញ។</string>
+    <string name="phone_agent_language">ភាសាដែលភ្នាក់ងារនិយាយ</string>
+    <string name="phone_agent_create">បង្កើតភ្នាក់ងារ</string>
+    <string name="phone_agent_saving">កំពុងរៀបចំភ្នាក់ងាររបស់អ្នក។ ការនេះអាចចំណាយពេលមួយនាទី ឬច្រើនជាងនេះ។</string>
+    <string name="phone_agent_delete">លុបភ្នាក់ងារ</string>
+    <string name="phone_agent_delete_title">លុបភ្នាក់ងារនេះឬ?</string>
+    <string name="phone_agent_delete_body">ការហៅមកកាន់លេខរបស់អ្នកនឹងរោទ៍ទូរសព្ទរបស់អ្នកជំនួសវិញ។</string>
+    <string name="phone_agent_left_out">ភ្នាក់ងារនិយាយ សួរសំណួរ និងទទួលសារ។ អ្វីផ្សេងទៀតក្នុងការពណ៌នារបស់អ្នកត្រូវបានលុបចោល។</string>
+    <string name="phone_agent_results_hint">ការហៅដែលភ្នាក់ងាររបស់អ្នកទទួល នឹងបង្ហាញក្នុងផ្ទាំងការហៅ ជាមួយអត្ថបទចម្លងរបស់វា។</string>
+    <string name="phone_call_answered_by_agent">ទទួលដោយភ្នាក់ងាររបស់អ្នក</string>
+    <string name="phone_result_collected">ព័ត៌មានលម្អិតដែលបានប្រមូល</string>
+    <string name="phone_result_agent">ភ្នាក់ងារ</string>
+    <string name="phone_result_caller">អ្នកហៅ</string>
+    <string name="phone_error_trial_used">ការសាកល្បងឥតគិតថ្លៃត្រូវបានប្រើរួចហើយ។</string>
+    <string name="phone_error_trial_full">មិនមានកន្លែងសាកល្បងឥតគិតថ្លៃទំនេរនៅពេលនេះទេ។ សូមពិនិត្យម្ដងទៀតនៅពេលក្រោយ។</string>
+    <string name="phone_error_no_number_found">មិនមានលេខនៅតំបន់នោះទេ។ សូមសាកល្បងលេខកូដតំបន់ផ្សេង។</string>
+    <string name="phone_error_number_pending">លេខរបស់អ្នកកំពុងត្រូវបានរៀបចំ។ សូមពិនិត្យម្ដងទៀតក្នុងរយៈពេលមួយនាទី។</string>
+    <string name="phone_error_number_failed">មិនអាចរៀបចំលេខបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="phone_error_agent_failed">មិនអាចរៀបចំភ្នាក់ងារបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="phone_error_agent_not_allowed">មិនអាចប្រើការពិពណ៌នានេះបានទេ។ សូមកែប្រែ ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="phone_error_agent_language">សូមជ្រើសរើសភាសាផ្សេងសម្រាប់ភ្នាក់ងារ។</string>
+    <string name="phone_error_agent_limit">បច្ចុប្បន្នមិនអាចផ្លាស់ប្តូរភ្នាក់ងារបានទៀតទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="phone_error_purchase">មិនទាន់អាចបញ្ជាក់ការទិញបានទេ។ សូមបើកអេក្រង់នេះម្តងទៀតក្នុងរយៈពេលប៉ុន្មាននាទីទៀត។</string>
+    <string name="phone_error_purchase_in_use">ការទិញនោះជាកម្មសិទ្ធិរបស់គណនីផ្សេង។</string>
+</resources>

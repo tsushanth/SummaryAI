@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">ስብሰባው በ%1$s ነው? ለመጠቀም ይንኩ።</string>
+    <string name="meeting_language_suggest_note">ቋንቋ መምረጥ የመጨረሻውን ግልባጭ በዚያ ቋንቋ ይወስነዋል፣ የቀጥታ ጽሑፍ ማብራሪያዎችም ከበርካታ ደቂቃዎች በኋላ ሊደርሱ ይችላሉ። ለድብልቅ ቋንቋ ስብሰባዎች በራስ-ሰር ፈልግን ያቆዩ።</string>
+</resources>

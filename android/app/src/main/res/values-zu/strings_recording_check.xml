@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Lokho bekufushane kakhulu</string>
+    <string name="recording_check_short_message">Okuqoshiwe okungaphansi kwemizuzwana engu-%1$d akwentshontshwa. Qhubeka ukuze ungeze kulokhu, noma uqoshe futhi ukuze ufake esikhundleni.</string>
+    <string name="recording_check_silent_title">Asikwazanga ukuzwa lutho</string>
+    <string name="recording_check_silent_message">Hlola ukuthi akukho okumboze imakrofoni nokuthi ayivalwanga. Qhubeka ukuze ungeze kulokhu, noma uqoshe futhi ukuze ufake esikhundleni.</string>
+    <string name="recording_check_keep_going">Qhubeka</string>
+    <string name="recording_check_record_again">Qopha futhi</string>
+    <string name="recording_check_upload_anyway">Layisha noma kunjalo</string>
+    <string name="delete_audio_title">Susa lolu suku lomsindo?</string>
+    <string name="delete_audio_message">Lokhu okuqoshiwe akukalayishwa. Uma sekususiwe, akunakubuyiswa.</string>
+</resources>

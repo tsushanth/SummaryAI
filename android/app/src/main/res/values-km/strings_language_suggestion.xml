@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">ការប្រជុំជាភាសា %1$s? ចុចដើម្បីប្រើ។</string>
+    <string name="meeting_language_suggest_note">ការជ្រើសរើសភាសាធ្វើឱ្យប្រតិចារិកចុងក្រោយជាប់នឹងភាសានោះ ហើយអក្សររត់ផ្ទាល់អាចមកយឺតច្រើននាទី។ សូមរក្សា រកឃើញដោយស្វ័យប្រវត្តិ សម្រាប់ការប្រជុំច្រើនភាសា។</string>
+</resources>

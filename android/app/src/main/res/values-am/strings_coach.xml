@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ቦቱ እየገባ ነው</string>
+    <string name="bot_status_joining_body">ይህ ብዙውን ጊዜ ከአንድ ደቂቃ ያነሰ ጊዜ ይወስዳል።</string>
+    <string name="bot_status_waiting_title">ቦቱን ያስገቡት</string>
+    <string name="bot_status_waiting_body">ቦቱ እንዲገባ እየጠበቀ ነው። በስብሰባዎ ውስጥ Meeting Mindን (ወይም የመረጡትን የቦት ስም) ይፍቀዱ። ከ10 ደቂቃ በኋላ ይተወዋል።</string>
+    <string name="bot_status_in_call_title">ሊዘጋጅ ተቃርቧል</string>
+    <string name="bot_failed_title">ቦቱ ይህን ስብሰባ አልቀረጸም</string>
+    <string name="bot_failed_not_admitted">ማንም ቦቱን ከመጠበቂያ ክፍል በጊዜ አላስገባውም። እንደገና ይቀላቀሉና ሲጠይቅ ይፍቀዱለት።</string>
+    <string name="bot_failed_removed_waiting">ቦቱ ከመጠበቂያ ክፍል ተወግዷል። አስተናጋጁን እንዲያስገባው ጠይቀው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_not_started">ስብሰባው አልተጀመረም ነበር። ስብሰባውን ጀምረው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_passcode">የስብሰባው የይለፍ ኮድ የተሳሳተ ወይም የጎደለ ነበር። የይለፍ ኮዱን ጨምሮ ሙሉውን የግብዣ አገናኝ ለጥፈው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_link">ስብሰባው አልተገኘም። አገናኙን ፈትሸው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_sign_in">ይህ ስብሰባ የገቡ ወይም የተመዘገቡ ሰዎችን ብቻ ያስገባል። አስተናጋጁን እንግዶችን እንዲፈቅድ ጠይቀው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_blocked">ስብሰባው ቦቱ እንዲገባ አልፈቀደም። አስተናጋጁን እንዲፈቅድ ጠይቀው እንደገና ይቀላቀሉ።</string>
+    <string name="bot_failed_generic">ቦቱ መግባት አልቻለም። የስብሰባውን አገናኝ ፈትሸው እንደገና ይቀላቀሉ።</string>
+    <string name="coach_starting">AI አሰልጣኝ በመጀመር ላይ…</string>
+    <string name="coach_listening_hint">ቦቱ ስብሰባው ውስጥ ከገባና ሰዎች ከተናገሩ በኋላ ምክሮች በየ30 ሰከንዱ ገደማ ይታያሉ።</string>
+    <string name="coach_reconnecting">እንደገና በመገናኘት ላይ…</string>
+    <string name="coach_stop">አቁም</string>
+    <string name="coach_ended">AI አሰልጣኝ ተጠናቅቋል።</string>
+    <string name="coach_ended_not_admitted">ቦቱ ወደ ስብሰባው ስላልገባ AI አሰልጣኝ ቆሟል።</string>
+    <string name="coach_ended_bot_failed">ቦቱ ስብሰባውን መቀላቀል ስላልቻለ AI አሰልጣኝ ቆሟል።</string>
+    <string name="coach_ended_no_speech">AI አሰልጣኝ ምንም ንግግር ሳይሰማ ተጠናቅቋል።</string>
+    <string name="coach_ended_model_failed">በእኛ በኩል በተፈጠረ ችግር ምክንያት AI አሰልጣኝ ምክሮችን መፍጠር አልቻለም።</string>
+    <string name="coach_credit_returned">የክፍለ ጊዜ ክሬዲትዎ ተመልሷል።</string>
+    <string name="coach_no_credit_used">ምንም ክሬዲት አልተጠቀመም።</string>
+    <string name="coach_error_no_credits">ምንም ቀሪ ክፍለ ጊዜ ስለሌለዎት AI አሰልጣኝ አልተጀመረም።</string>
+    <string name="coach_error_meeting_over">ቦቱ ከአሁን በኋላ በስብሰባው ውስጥ ስለሌለ AI አሰልጣኝ አልተጀመረም።</string>
+    <string name="coach_error_generic">AI አሰልጣኝ መጀመር አልቻለም። ግንኙነትዎን ፈትሸው እንደገና ይሞክሩ።</string>
+    <string name="coach_join_hint">ምክሮች በዚህ መተግበሪያ ውስጥ በስብሰባው የጽሑፍ ትር ላይ ይታያሉ። ቦቱ ለመግባት ሲጠይቅ ይፍቀዱለት።</string>
+    <string name="coach_delayed_language">በዚህ ቋንቋ የቀጥታ ጽሑፉ በደቂቃዎች ዘግይቶ ይደርሳል፣ ስለዚህ ምክሮችም ይዘገያሉ።</string>
+</resources>

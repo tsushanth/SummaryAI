@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ဘော့ ဝင်ရောက်နေသည်</string>
+    <string name="bot_status_joining_body">များသောအားဖြင့် တစ်မိနစ်မပြည့်ပါ။</string>
+    <string name="bot_status_waiting_title">ဘော့ကို ဝင်ခွင့်ပေးပါ</string>
+    <string name="bot_status_waiting_body">ဘော့သည် ဝင်ခွင့်စောင့်နေသည်။ သင့်အစည်းအဝေးတွင် Meeting Mind (သို့မဟုတ် သင်ရွေးထားသော ဘော့အမည်) ကို လက်ခံပေးပါ။ ၁၀ မိနစ်ကြာလျှင် ရပ်လိုက်ပါမည်။</string>
+    <string name="bot_status_in_call_title">ဆိုင်ရာ ပြင်ဆင်မှု ပြီးခါနီးပြီ</string>
+    <string name="bot_failed_title">ဘော့က ဤအစည်းအဝေးကို အသံမသွင်းခဲ့ပါ</string>
+    <string name="bot_failed_not_admitted">စောင့်ဆိုင်းခန်းမှ ဘော့ကို အချိန်မီ ဝင်ခွင့် မပေးခဲ့ပါ။ ထပ်မံဝင်ရောက်ပြီး တောင်းဆိုလာသည့်အခါ လက်ခံပေးပါ။</string>
+    <string name="bot_failed_removed_waiting">ဘော့ကို စောင့်ဆိုင်းခန်းမှ ဖယ်ရှားလိုက်သည်။ ကျင်းပသူကို ဝင်ခွင့်ပေးရန် ပြောပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_not_started">အစည်းအဝေး မစတင်သေးပါ။ အစည်းအဝေးကို စတင်ပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_passcode">အစည်းအဝေး ပတ်စ်ကုဒ် မှားနေသည် သို့မဟုတ် မပါပါ။ ပတ်စ်ကုဒ်ပါသော ဖိတ်ကြားလင့်ခ် အပြည့်အစုံကို ကူးထည့်ပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_link">အစည်းအဝေးကို မတွေ့ပါ။ လင့်ခ်ကို စစ်ဆေးပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_sign_in">ဤအစည်းအဝေးသည် လော့ဂ်အင်ဝင်ထားသူ သို့မဟုတ် စာရင်းသွင်းထားသူများကိုသာ လက်ခံသည်။ ကျင်းပသူကိုဧည့်သည်များ ခွင့်ပြုရန် ပြောပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_blocked">အစည်းအဝေးက ဘော့ကို ဝင်ခွင့် မပေးခဲ့ပါ။ ကျင်းပသူကို ခွင့်ပြုရန် ပြောပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="bot_failed_generic">ဘော့ ဝင်ရောက်၍ မရခဲ့ပါ။ အစည်းအဝေးလင့်ခ်ကို စစ်ဆေးပြီး ထပ်မံဝင်ရောက်ပါ။</string>
+    <string name="coach_starting">AI နည်းပြကို စတင်နေသည်…</string>
+    <string name="coach_listening_hint">ဘော့သည် အစည်းအဝေးထဲရောက်ပြီး လူများ စကားပြောနေပါက အကြံပြုချက်များ ၃၀ စက္ကန့်ခန့်တစ်ခါ ပေါ်လာပါမည်။</string>
+    <string name="coach_reconnecting">ပြန်လည်ချိတ်ဆက်နေသည်…</string>
+    <string name="coach_stop">ရပ်ရန်</string>
+    <string name="coach_ended">AI နည်းပြ ပြီးဆုံးသွားပါပြီ။</string>
+    <string name="coach_ended_not_admitted">ဘော့ကို အစည်းအဝေးထဲ ဝင်ခွင့် မပေးသောကြောင့် AI နည်းပြ ရပ်သွားသည်။</string>
+    <string name="coach_ended_bot_failed">ဘော့ အစည်းအဝေးသို့ ဝင်ရောက်၍ မရသောကြောင့် AI နည်းပြ ရပ်သွားသည်။</string>
+    <string name="coach_ended_no_speech">AI နည်းပြသည် စကားသံ မကြားရဘဲ ပြီးဆုံးသွားသည်။</string>
+    <string name="coach_ended_model_failed">ကျွန်ုပ်တို့ဘက်မှ ပြဿနာကြောင့် AI နည်းပြ အကြံပြုချက်များ မဖန်တီးနိုင်ပါ။</string>
+    <string name="coach_credit_returned">သင့်စက်ရှင် ခရက်ဒစ်ကို ပြန်အမ်းပြီးပါပြီ။</string>
+    <string name="coach_no_credit_used">ခရက်ဒစ် မသုံးခဲ့ပါ။</string>
+    <string name="coach_error_no_credits">စက်ရှင် မကျန်တော့သောကြောင့် AI နည်းပြ မစတင်ခဲ့ပါ။</string>
+    <string name="coach_error_meeting_over">ဘော့သည် အစည်းအဝေးထဲတွင် မရှိတော့သောကြောင့် AI နည်းပြ မစတင်ခဲ့ပါ။</string>
+    <string name="coach_error_generic">AI နည်းပြ မစတင်နိုင်ပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="coach_join_hint">အကြံပြုချက်များသည် ဤအက်ပ်ရှိ အစည်းအဝေး၏ စာသားမှတ်တမ်းတက်ဘ်တွင် ပေါ်လာပါမည်။ ဘော့က ဝင်ခွင့်တောင်းလာလျှင် လက်ခံပေးပါ။</string>
+    <string name="coach_delayed_language">ဤဘာသာစကားတွင် တိုက်ရိုက်စာသားမှတ်တမ်းသည် မိနစ်များစွာ နောက်ကျလာသောကြောင့် အကြံပြုချက်များလည်း နောက်ကျပါမည်။</string>
+</resources>

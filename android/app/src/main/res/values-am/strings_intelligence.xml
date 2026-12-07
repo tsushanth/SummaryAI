@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">አርትዕ</string>
+    <string name="save">አስቀምጥ</string>
+    <string name="copy">ቅዳ</string>
+    <string name="todo_assignee">ተመዳቢ (አማራጭ)</string>
+    <string name="todo_due_date">የማለቂያ ቀን (አማራጭ)</string>
+    <string name="todo_due_date_pick">ቀን ምረጥ</string>
+    <string name="todo_due_date_clear">ቀኑን አጥራ</string>
+    <string name="todo_due_chip">የሚያበቃው %1$s</string>
+    <string name="summary_template_title">የማጠቃለያ ዘይቤ</string>
+    <string name="summary_template_current">የአሁኑ፦ %1$s</string>
+    <string name="summary_template_not_set">አልተቀናበረም (ነባሪዎን ይጠቀማል)</string>
+    <string name="summary_template_regenerate">ማጠቃለያውን እንደገና አመንጭ</string>
+    <string name="summary_template_regenerating">እንደገና በማመንጨት ላይ…</string>
+    <string name="summary_template_confirm_title">ማጠቃለያውን እንደገና ይመንጭ?</string>
+    <string name="summary_template_confirm_message">ይህ አሁን ያለውን ማጠቃለያ፣ ዋና ነጥቦች እና የተግባር ንጥሎች በአዲስ %1$s ስሪት ይተካል። ይህ ሊመለስ አይችልም።</string>
+    <string name="summary_template_regenerate_confirm">እንደገና አመንጭ</string>
+    <string name="summary_template_failed">ማጠቃለያውን እንደገና ማመንጨት አልተቻለም</string>
+    <string name="summary_template_done">ማጠቃለያው እንደገና ተመንጭቷል</string>
+    <string name="summary_template_load_failed">የማጠቃለያ ዘይቤዎችን መጫን አልተቻለም</string>
+    <string name="followup_email">የክትትል ኢሜይል ረቂቅ አዘጋጅ</string>
+    <string name="followup_email_title">የክትትል ኢሜይል</string>
+    <string name="followup_email_subject">ርዕስ</string>
+    <string name="followup_email_body">አካል</string>
+    <string name="followup_email_drafting">ረቂቅ በማዘጋጀት ላይ…</string>
+    <string name="followup_email_failed">ኢሜይሉን ማዘጋጀት አልተቻለም</string>
+    <string name="followup_email_copied">ኢሜይሉ ተቀድቷል</string>
+    <string name="followup_email_send">ላክ</string>
+    <string name="followup_email_no_app">ምንም የኢሜይል መተግበሪያ አልተገኘም</string>
+    <string name="action_items_to_todos">ወደ ተግባሮቼ አክል</string>
+    <string name="action_items_to_todos_adding">በማከል ላይ…</string>
+    <string name="action_items_to_todos_added">%1$d ወደ ተግባሮችዎ ታክሏል</string>
+    <string name="action_items_to_todos_added_skipped">%1$d ወደ ተግባሮችዎ ታክሏል (%2$d አስቀድሞ አለ)</string>
+    <string name="action_items_to_todos_none_new">ሁሉም የተግባር ንጥሎች አስቀድመው በተግባሮችዎ ውስጥ አሉ</string>
+    <string name="action_items_to_todos_failed">የተግባር ንጥሎችን ወደ ተግባሮች ማከል አልተቻለም</string>
+    <string name="chat_all_meetings">በሁሉም ስብሰባዎች ውስጥ ጠይቅ</string>
+    <string name="chat_all_meetings_title">ስብሰባዎችዎን ይጠይቁ</string>
+    <string name="chat_all_meetings_placeholder">ለምሳሌ፦ ስለ ዋጋ ምን ወስነናል?</string>
+    <string name="chat_all_meetings_empty_title">በሁሉም ስብሰባዎችዎ ውስጥ ይጠይቁ</string>
+    <string name="chat_all_meetings_empty_message">መልሶች የሚመጡት ከማጠቃለያዎችዎ እና ከጽሑፍ ግልባጮችዎ ሲሆን፣ ከመጡበት ስብሰባዎች አገናኞች ጋር ነው።</string>
+    <string name="chat_all_meetings_sources">ምንጮች</string>
+    <string name="chat_all_meetings_failed">መልስ ማግኘት አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="chat_all_meetings_send">ላክ</string>
+    <string name="settings_default_template">ነባሪ የማጠቃለያ ዘይቤ</string>
+    <string name="settings_default_template_hint">ለአንድ የተወሰነ ቀረጻ ዘይቤ ካልመረጡ በስተቀር ለአዳዲስ ቀረጻዎች ጥቅም ላይ ይውላል</string>
+</resources>

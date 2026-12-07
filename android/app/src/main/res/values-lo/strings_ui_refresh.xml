@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">ລາຍການທີ່ຕ້ອງດຳເນີນການ</string>
+    <string name="ui_notes">ບັນທຶກ</string>
+    <string name="ui_loading">ກຳລັງໂຫຼດ</string>
+    <string name="ui_transcript_jump_to">ໄປທີ່ %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s ເວລາ %2$s: %3$s</string>
+    <string name="ui_speakers_label">ຜູ້ເວົ້າ</string>
+    <string name="ui_no_recordings_title">ຍັງບໍ່ມີການບັນທຶກ</string>
+    <string name="ui_no_results_title">ບໍ່ພົບການບັນທຶກທີ່ກົງກັນ</string>
+    <string name="ui_clear_search">ລຶບການຄົ້ນຫາ</string>
+    <string name="ui_detailed_summary">ສະຫຼຸບແບບລະອຽດ</string>
+</resources>

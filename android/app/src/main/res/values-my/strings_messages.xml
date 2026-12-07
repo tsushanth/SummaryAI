@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">နားထောင်ရန် မိုက်ခရိုဖုန်း ခွင့်ပြုချက် လိုအပ်သည်။</string>
+    <string name="voice_heard_nothing">ဘာမျှ မကြားရပါ။</string>
+    <string name="voice_recognition_unavailable">ဤဖုန်းတွင် စကားသံ မှတ်သားမှု မရနိုင်ပါ။</string>
+    <string name="voice_listening_failed">နားထောင်၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="speech_error_unavailable">ဤစက်တွင် စကားသံ မှတ်သားမှု မရနိုင်ပါ</string>
+    <string name="coach_unlock_credits_failed">ခရက်ဒစ်များကို ဖွင့်၍ မရပါ- %1$s</string>
+    <string name="coach_subscription_unavailable">စာရင်းသွင်းမှု မရနိုင်သေးပါ။ ခဏနောက် ထပ်စမ်းကြည့်ပါ။</string>
+</resources>

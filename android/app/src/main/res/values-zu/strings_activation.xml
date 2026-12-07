@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Rekhoda imizuzwana engu-30 yanoma yini, ngisho wena ukhuluma wedwa, ubuke isifinyezo sakho sivela.</string>
+    <string name="first_run_mic_note">Siyisebenzisa imakrofoni kuphela ngenkathi urekhoda.</string>
+    <string name="first_run_record">Thinta ukuze urekhode</string>
+    <string name="first_run_see_sample">Noma ubone kuqala umhlangano wesibonelo</string>
+    <string name="sample_cta_title">Manje zama owakho</string>
+    <string name="sample_cta_button">Rekhoda owakho</string>
+    <string name="sample_chat_locked">Rekhoda umhlangano wakho ukuze ubuze imibuzo ngawo.</string>
+    <string name="sample_badge">Isibonelo, eqanjiwe</string>
+</resources>

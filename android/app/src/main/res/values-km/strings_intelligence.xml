@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">កែសម្រួល</string>
+    <string name="save">រក្សាទុក</string>
+    <string name="copy">ចម្លង</string>
+    <string name="todo_assignee">អ្នកទទួលខុសត្រូវ (ស្រេចចិត្ត)</string>
+    <string name="todo_due_date">ថ្ងៃកំណត់ (ស្រេចចិត្ត)</string>
+    <string name="todo_due_date_pick">ជ្រើសរើសកាលបរិច្ឆេទ</string>
+    <string name="todo_due_date_clear">សម្អាតកាលបរិច្ឆេទ</string>
+    <string name="todo_due_chip">ត្រូវធ្វើនៅ %1$s</string>
+    <string name="summary_template_title">រចនាបថសេចក្ដីសង្ខេប</string>
+    <string name="summary_template_current">បច្ចុប្បន្ន៖ %1$s</string>
+    <string name="summary_template_not_set">មិនទាន់កំណត់ (ប្រើលំនាំដើមរបស់អ្នក)</string>
+    <string name="summary_template_regenerate">បង្កើតសេចក្ដីសង្ខេបឡើងវិញ</string>
+    <string name="summary_template_regenerating">កំពុងបង្កើតឡើងវិញ…</string>
+    <string name="summary_template_confirm_title">បង្កើតសេចក្ដីសង្ខេបឡើងវិញ?</string>
+    <string name="summary_template_confirm_message">សកម្មភាពនេះនឹងជំនួសសេចក្ដីសង្ខេប ចំណុចសំខាន់ៗ និងធាតុសកម្មភាពបច្ចុប្បន្ន ដោយកំណែថ្មីជា %1$s។ មិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="summary_template_regenerate_confirm">បង្កើតឡើងវិញ</string>
+    <string name="summary_template_failed">មិនអាចបង្កើតសេចក្ដីសង្ខេបឡើងវិញបានទេ</string>
+    <string name="summary_template_done">បានបង្កើតសេចក្ដីសង្ខេបឡើងវិញ</string>
+    <string name="summary_template_load_failed">មិនអាចផ្ទុករចនាបថសេចក្ដីសង្ខេបបានទេ</string>
+    <string name="followup_email">ព្រាងអ៊ីមែលតាមដាន</string>
+    <string name="followup_email_title">អ៊ីមែលតាមដាន</string>
+    <string name="followup_email_subject">ប្រធានបទ</string>
+    <string name="followup_email_drafting">កំពុងធ្វើសេចក្ដីព្រាង…</string>
+    <string name="followup_email_failed">មិនអាចធ្វើសេចក្ដីព្រាងអ៊ីមែលបានទេ</string>
+    <string name="followup_email_copied">បានចម្លងអ៊ីមែល</string>
+    <string name="followup_email_send">ផ្ញើ</string>
+    <string name="followup_email_no_app">រកមិនឃើញកម្មវិធីអ៊ីមែលទេ</string>
+    <string name="action_items_to_todos">បន្ថែមទៅកិច្ចការរបស់ខ្ញុំ</string>
+    <string name="action_items_to_todos_adding">កំពុងបន្ថែម…</string>
+    <string name="action_items_to_todos_added">បានបន្ថែម %1$d ទៅកិច្ចការរបស់អ្នក</string>
+    <string name="action_items_to_todos_added_skipped">បានបន្ថែម %1$d ទៅកិច្ចការរបស់អ្នក (មានរួចហើយ %2$d)</string>
+    <string name="action_items_to_todos_none_new">ធាតុសកម្មភាពទាំងអស់មានក្នុងកិច្ចការរបស់អ្នករួចហើយ</string>
+    <string name="action_items_to_todos_failed">មិនអាចបន្ថែមធាតុសកម្មភាពទៅកិច្ចការបានទេ</string>
+    <string name="chat_all_meetings">សួរក្នុងការប្រជុំទាំងអស់</string>
+    <string name="chat_all_meetings_title">សួរអំពីការប្រជុំរបស់អ្នក</string>
+    <string name="chat_all_meetings_placeholder">ឧ. តើយើងបានសម្រេចអ្វីអំពីតម្លៃ?</string>
+    <string name="chat_all_meetings_empty_title">សួរក្នុងការប្រជុំទាំងអស់របស់អ្នក</string>
+    <string name="chat_all_meetings_empty_message">ចម្លើយមកពីសេចក្ដីសង្ខេប និងប្រតិចារិករបស់អ្នក ព្រមទាំងតំណភ្ជាប់ទៅការប្រជុំដែលវាមកពី។</string>
+    <string name="chat_all_meetings_sources">ប្រភព</string>
+    <string name="chat_all_meetings_failed">មិនអាចទទួលបានចម្លើយទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="chat_all_meetings_send">ផ្ញើ</string>
+    <string name="settings_default_template">រចនាបថសេចក្ដីសង្ខេបលំនាំដើម</string>
+    <string name="settings_default_template_hint">ប្រើសម្រាប់ការថតថ្មី លុះត្រាតែអ្នកជ្រើសរើសរចនាបថសម្រាប់ការថតណាមួយ</string>
+    <string name="followup_email_body">ខ្លឹមសារ</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Thumela izifinyezo kwenye indawo</string>
+    <string name="integrations_desc">Ngemva kokuthi umhlangano ngamunye usukucutshungulwe, MeetingMind ingathumela isifinyezo nezinto zokwenza ku-Webhook, Slack noma Notion. Izimfihlo ziqoshwa zifihliwe futhi azisoze zaboniswa futhi.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">I-URL ye-Webhook (https)</string>
+    <string name="integration_webhook_secret">Imfihlo yokusayina (ayiphoqelekile)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">I-URL ye-Slack incoming webhook</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Thokheni yokuhlanganisa ye-Notion</string>
+    <string name="integration_notion_database">I-ID yesizindalwazi se-Notion</string>
+    <string name="integration_connected">Kuxhunyiwe</string>
+    <string name="integration_last_delivery">Ukulethwa kokugcina: %1$s</string>
+    <string name="integration_leave_to_keep">Faka inani elisha ukuze ushintshe</string>
+    <string name="integration_save">Gcina</string>
+    <string name="integration_test">Thumela isivivinyo</string>
+    <string name="integration_remove">Susa</string>
+    <string name="integrations_saved">Kugciniwe.</string>
+    <string name="integrations_removed">Kususiwe.</string>
+    <string name="integrations_test_delivered">Isivivinyo silethiwe.</string>
+    <string name="integrations_test_failed">Isivivinyo asiphumelelanga.</string>
+    <string name="integrations_load_failed">Ayikwazanga ukulayisha ukuhlanganisa.</string>
+    <string name="integrations_save_failed">Ayikwazanga ukugcina.</string>
+    <string name="integrations_remove_failed">Ayikwazanga ukususa.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Rekhoda umhlangano</string>
+    <string name="widget_record_label">Rekhoda</string>
+    <string name="widget_description">Qala ukurekhoda esikrinini sakho sasekhaya</string>
+    <string name="analytics_title">Isikhathi sokukhuluma</string>
+    <string name="analytics_questions">Imibuzo: %1$d</string>
+    <string name="analytics_words">Amagama: %1$d</string>
+    <string name="analytics_longest_monologue">Inkulumo ende kunazo zonke: %1$s (%2$s)</string>
+</resources>

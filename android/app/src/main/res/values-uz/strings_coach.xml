@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Bot qo\'shilmoqda</string>
+    <string name="bot_status_joining_body">Bu odatda bir daqiqadan kam vaqt oladi.</string>
+    <string name="bot_status_waiting_title">Botni kiriting</string>
+    <string name="bot_status_waiting_body">Bot kirishga ruxsat kutmoqda. Yig\'ilishingizda Meeting Mind\'ni (yoki siz tanlagan bot nomini) qabul qiling. U 10 daqiqadan keyin urinishni to\'xtatadi.</string>
+    <string name="bot_status_in_call_title">Deyarli tayyor</string>
+    <string name="bot_failed_title">Bot bu yig\'ilishni yozib olmadi</string>
+    <string name="bot_failed_not_admitted">Hech kim botni kutish xonasidan o\'z vaqtida kiritmadi. Qaytadan qo\'shiling va so\'raganda uni qabul qiling.</string>
+    <string name="bot_failed_removed_waiting">Bot kutish xonasidan chiqarib yuborildi. Mezbondan uni kiritishni so\'rang, so\'ng qaytadan qo\'shiling.</string>
+    <string name="bot_failed_not_started">Yig\'ilish hali boshlanmagan edi. Yig\'ilishni boshlang, so\'ng qaytadan qo\'shiling.</string>
+    <string name="bot_failed_passcode">Yig\'ilish parolini noto\'g\'ri kiritilgan yoki kiritilmagan. Parol bilan birga to\'liq taklif havolasini joylang va qaytadan qo\'shiling.</string>
+    <string name="bot_failed_link">Yig\'ilish topilmadi. Havolani tekshirib, qaytadan qo\'shiling.</string>
+    <string name="bot_failed_sign_in">Bu yig\'ilishga faqat tizimga kirgan yoki ro\'yxatdan o\'tgan odamlar kira oladi. Mezbondan mehmonlarga ruxsat berishni so\'rang, so\'ng qaytadan qo\'shiling.</string>
+    <string name="bot_failed_blocked">Yig\'ilish botning qo\'shilishiga ruxsat bermadi. Mezbondan ruxsat berishni so\'rang, so\'ng qaytadan qo\'shiling.</string>
+    <string name="bot_failed_generic">Bot qo\'shila olmadi. Yig\'ilish havolasini tekshirib, qaytadan qo\'shiling.</string>
+    <string name="coach_starting">AI Murabbiy ishga tushmoqda…</string>
+    <string name="coach_listening_hint">Bot yig\'ilishga kirib, odamlar gaplashayotganda maslahatlar taxminan har 30 soniyada paydo bo\'ladi.</string>
+    <string name="coach_reconnecting">Qayta ulanmoqda…</string>
+    <string name="coach_stop">To\'xtatish</string>
+    <string name="coach_ended">AI Murabbiy tugadi.</string>
+    <string name="coach_ended_not_admitted">Bot yig\'ilishga kiritilmagani uchun AI Murabbiy to\'xtadi.</string>
+    <string name="coach_ended_bot_failed">Bot yig\'ilishga qo\'shila olmagani uchun AI Murabbiy to\'xtadi.</string>
+    <string name="coach_ended_no_speech">AI Murabbiy hech qanday nutqni eshitmasdan tugadi.</string>
+    <string name="coach_ended_model_failed">AI Murabbiy bizning tomondagi muammo tufayli maslahat yarata olmadi.</string>
+    <string name="coach_credit_returned">Seans krediti qaytarildi.</string>
+    <string name="coach_no_credit_used">Kredit sarflanmadi.</string>
+    <string name="coach_error_no_credits">Seanslaringiz qolmagani uchun AI Murabbiy ishga tushmadi.</string>
+    <string name="coach_error_meeting_over">Bot endi yig\'ilishda bo\'lmagani uchun AI Murabbiy ishga tushmadi.</string>
+    <string name="coach_error_generic">AI Murabbiy ishga tushmadi. Ulanishni tekshirib, qayta urinib ko\'ring.</string>
+    <string name="coach_join_hint">Maslahatlar shu ilovada, yig\'ilishning Transkript yorlig\'ida paydo bo\'ladi. Bot qo\'shilishni so\'raganda uni qabul qiling.</string>
+    <string name="coach_delayed_language">Bu tilda jonli transkript bir necha daqiqa kechikib keladi, shuning uchun maslahatlar ham kechikadi.</string>
+</resources>

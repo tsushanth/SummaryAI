@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Usebenzise isikhathi sebhothi yomhlangano salokhu kwenyanga. Siqala kabusha ngo-%1$s. Usengakwazi ukurekhoda imihlangano ngokwakho.</string>
+    <string name="error_bot_cap_reached_no_date">Usebenzise isikhathi sebhothi yomhlangano salokhu kwenyanga. Siqala kabusha ekuqaleni kwenyanga ezayo. Usengakwazi ukurekhoda imihlangano ngokwakho.</string>
+</resources>

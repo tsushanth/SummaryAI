@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ማጠቃለያዎችን ወደ ሌላ ቦታ ይላኩ</string>
+    <string name="integrations_desc">እያንዳንዱ ስብሰባ ከተሰራ በኋላ MeetingMind ማጠቃለያውንና የድርጊት ንጥሎችን ወደ Webhook፣ Slack ወይም Notion መላክ ይችላል። ሚስጥሮች ተመስጥረው ይቀመጣሉ እና ዳግም አይታዩም።</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL አድራሻ (https)</string>
+    <string name="integration_webhook_secret">የመፈረሚያ ሚስጥር (አማራጭ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack የገቢ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion የውህደት ቶከን</string>
+    <string name="integration_notion_database">Notion የመረጃ ቋት ID</string>
+    <string name="integration_connected">ተገናኝቷል</string>
+    <string name="integration_last_delivery">የመጨረሻ ርክክብ፦ %1$s</string>
+    <string name="integration_leave_to_keep">ለመተካት አዲስ እሴት ያስገቡ</string>
+    <string name="integration_save">አስቀምጥ</string>
+    <string name="integration_test">ሙከራ ላክ</string>
+    <string name="integration_remove">አስወግድ</string>
+    <string name="integrations_saved">ተቀምጧል።</string>
+    <string name="integrations_removed">ተወግዷል።</string>
+    <string name="integrations_test_delivered">ሙከራው ደርሷል።</string>
+    <string name="integrations_test_failed">ሙከራው አልተሳካም።</string>
+    <string name="integrations_load_failed">ውህደቶችን መጫን አልተቻለም።</string>
+    <string name="integrations_save_failed">ማስቀመጥ አልተቻለም።</string>
+    <string name="integrations_remove_failed">ማስወገድ አልተቻለም።</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ስብሰባ ቅዳ</string>
+    <string name="widget_record_label">ቅዳ</string>
+    <string name="widget_description">ከመነሻ ማያ ገጽዎ ቀረጻ ይጀምሩ</string>
+    <string name="analytics_title">የንግግር ጊዜ</string>
+    <string name="analytics_questions">ጥያቄዎች፦ %1$d</string>
+    <string name="analytics_words">ቃላት፦ %1$d</string>
+    <string name="analytics_longest_monologue">ረጅሙ ነጠላ ንግግር፦ %1$s (%2$s)</string>
+</resources>

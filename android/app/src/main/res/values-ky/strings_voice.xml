@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Үн менен кошуу же суроо</string>
+    <string name="voice_entry_debrief">Жыйынтыкты угуу</string>
+    <string name="voice_sheet_title">Колсуз башкаруу</string>
+    <string name="voice_listening">Угуп жатам…</string>
+    <string name="voice_working">Бир мүнөт…</string>
+    <string name="voice_speaking">Сүйлөп жатам…</string>
+    <string name="voice_heard_label">Мен уктум</string>
+    <string name="voice_save">Сактоо</string>
+    <string name="voice_edit">Түзөтүү</string>
+    <string name="voice_cancel">Жокко чыгаруу</string>
+    <string name="voice_undo">Кайтаруу</string>
+    <string name="voice_close">Даяр</string>
+    <string name="voice_add_to_calendar">Календарга кошуу</string>
+    <string name="voice_email_this">Электрондук почта аркылуу жиберүү</string>
+    <string name="voice_outward_note">Календарыңызды же почта колдонмоңузду ачат. Сиз ошол жерде таптамайынча эч нерсе жөнөтүлбөйт.</string>
+    <string name="voice_try_hint">Мисалы: \"жума күнүнө чейин презентацияны жөнөтүү боюнча иш-аракет кош\", \"ачык иш-аракеттерим кандай\" же \"бюджет пунктун аткарылды деп белгиле\".</string>
+    <string name="voice_no_calendar_app">Календарь колдонмосу табылган жок.</string>
+    <string name="voice_no_mail_app">Почта колдонмосу табылган жок.</string>
+</resources>

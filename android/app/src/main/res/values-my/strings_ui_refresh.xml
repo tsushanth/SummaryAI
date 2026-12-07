@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">လုပ်ဆောင်ရန် အချက်များ</string>
+    <string name="ui_notes">မှတ်စုများ</string>
+    <string name="ui_loading">ဖွင့်နေသည်</string>
+    <string name="ui_transcript_jump_to">%1$s သို့ ကူးရန်</string>
+    <string name="ui_transcript_speaker_line">%2$s တွင် %1$s: %3$s</string>
+    <string name="ui_speakers_label">စကားပြောသူများ</string>
+    <string name="ui_no_recordings_title">အသံဖမ်းချက် မရှိသေးပါ</string>
+    <string name="ui_no_results_title">ကိုက်ညီသော အသံဖမ်းချက် မရှိပါ</string>
+    <string name="ui_clear_search">ရှာဖွေမှု ရှင်းရန်</string>
+    <string name="ui_detailed_summary">အသေးစိတ် အနှစ်ချုပ်</string>
+</resources>
