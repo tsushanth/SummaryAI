@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Адпраўляць рэзюмэ ў іншыя месцы</string>
+    <string name="integrations_desc">Пасля апрацоўкі кожнай сустрэчы MeetingMind можа адправіць рэзюмэ і спіс задач у Webhook, Slack або Notion. Сакрэты захоўваюцца ў зашыфраваным выглядзе і больш ніколі не паказваюцца.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL-адрас Webhook (https)</string>
+    <string name="integration_webhook_secret">Сакрэт для подпісу (неабавязкова)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">URL уваходнага вэбхука Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Токен інтэграцыі Notion</string>
+    <string name="integration_notion_database">ID базы даных Notion</string>
+    <string name="integration_connected">Падключана</string>
+    <string name="integration_last_delivery">Апошняя дастаўка: %1$s</string>
+    <string name="integration_leave_to_keep">Увядзіце новае значэнне, каб замяніць</string>
+    <string name="integration_save">Захаваць</string>
+    <string name="integration_test">Адправіць тэст</string>
+    <string name="integration_remove">Выдаліць</string>
+    <string name="integrations_saved">Захавана.</string>
+    <string name="integrations_removed">Выдалена.</string>
+    <string name="integrations_test_delivered">Тэст дастаўлены.</string>
+    <string name="integrations_test_failed">Тэст не ўдаўся.</string>
+    <string name="integrations_load_failed">Не ўдалося загрузіць інтэграцыі.</string>
+    <string name="integrations_save_failed">Не ўдалося захаваць.</string>
+    <string name="integrations_remove_failed">Не ўдалося выдаліць.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Запісаць сустрэчу</string>
+    <string name="widget_record_label">Запіс</string>
+    <string name="widget_description">Пачніце запіс з галоўнага экрана</string>
+    <string name="analytics_title">Час гаворкі</string>
+    <string name="analytics_questions">Пытанні: %1$d</string>
+    <string name="analytics_words">Словы: %1$d</string>
+    <string name="analytics_longest_monologue">Найдаўжэйшы маналог: %1$s (%2$s)</string>
+</resources>

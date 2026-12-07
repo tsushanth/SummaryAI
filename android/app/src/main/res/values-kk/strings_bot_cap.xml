@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Осы айдағы жиналыс боты уақытын толық пайдаландыңыз. Ол %1$s күні қалпына келеді. Жиналыстарды өзіңіз жаза аласыз.</string>
+    <string name="error_bot_cap_reached_no_date">Осы айдағы жиналыс боты уақытын толық пайдаландыңыз. Ол келесі айдың басында қалпына келеді. Жиналыстарды өзіңіз жаза аласыз.</string>
+</resources>

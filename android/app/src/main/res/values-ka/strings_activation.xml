@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ჩაიწერეთ 30 წამი ნებისმიერი რამ, თუნდაც მხოლოდ თქვენი საუბარი, და უყურეთ, როგორ გამოჩნდება თქვენი შეჯამება.</string>
+    <string name="first_run_mic_note">მიკროფონს მხოლოდ ჩაწერისას ვიყენებთ.</string>
+    <string name="first_run_record">შეეხეთ ჩასაწერად</string>
+    <string name="first_run_see_sample">ან ჯერ ნახეთ სანიმუშო შეხვედრა</string>
+    <string name="sample_cta_title">ახლა სცადეთ თქვენი</string>
+    <string name="sample_cta_button">ჩაიწერეთ საკუთარი</string>
+    <string name="sample_chat_locked">ჩაიწერეთ საკუთარი შეხვედრა, რომ მის შესახებ კითხვები დასვათ.</string>
+    <string name="sample_badge">სანიმუშო, გამოგონილი</string>
+</resources>

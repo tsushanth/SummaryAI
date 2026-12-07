@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Mitt númer</string>
+    <string name="phone_own_title">Þitt eigið númer með símaþjóni</string>
+    <string name="phone_own_intro">Fáðu númer í Bandaríkjunum eða Kanada. Lýstu því sem þú vilt með þínum eigin orðum og þjónn svarar símtölunum. Þú færð samantekt og afrit af hverju símtali.</string>
+    <string name="phone_trial_offer">Ókeypis prufuáskrift: %1$d dagar með %2$d þjónsmínútum. Engin greiðsla nauðsynleg.</string>
+    <string name="phone_number_country">Land númersins</string>
+    <string name="phone_number_area_code">Svæðisnúmer (valfrjálst)</string>
+    <string name="phone_number_get">Fá númerið mitt</string>
+    <string name="phone_trial_confirm_title">Hefja ókeypis prufuáskrift?</string>
+    <string name="phone_trial_confirm_body">Nýtt númer er sett upp fyrir þig núna. Prufuáskriftin varir í %1$d daga og inniheldur %2$d þjónsmínútur. Þegar prufuáskriftinni lýkur eða mínúturnar eru búnar er númerinu skilað og ekki er hægt að endurheimta það.</string>
+    <string name="phone_trial_start">Hefja prufuáskrift</string>
+    <string name="phone_trial_status">Ókeypis prufuáskrift til %1$s. Þjónsmínútur eftir: %2$d</string>
+    <string name="phone_plan_status">Þjónsmínútur eftir: %1$d. Símtalamínútur eftir: %2$d</string>
+    <string name="phone_plan_includes">Inniheldur %1$d símtalamínútur og %2$d þjónsmínútur á hverju greiðslutímabili.</string>
+    <string name="phone_subscribe">Gerast áskrifandi fyrir %1$s</string>
+    <string name="phone_trial_end">Ljúka prufuáskrift</string>
+    <string name="phone_trial_end_title">Ljúka ókeypis prufuáskrift?</string>
+    <string name="phone_trial_end_body">Númerið þitt og þjónninn eru fjarlægð núna. Ekki er hægt að endurheimta númerið. Fyrri símtöl og upptökur haldast.</string>
+    <string name="phone_trial_ended">Ókeypis prufuáskriftinni þinni er lokið. Fyrri símtöl og upptökur haldast í appinu.</string>
+    <string name="phone_number_removing">Verið er að fjarlægja númerið þitt.</string>
+    <string name="phone_own_number_label">Meeting Mind númerið þitt</string>
+    <string name="phone_number_answers_agent">Þjónninn þinn svarar símtölum í þetta númer.</string>
+    <string name="phone_number_rings_you">Símtöl í þetta númer hringja í símann þinn.</string>
+    <string name="phone_agent_title">Símaþjónn</string>
+    <string name="phone_agent_prompt_label">Hvað á þjónninn þinn að gera?</string>
+    <string name="phone_agent_prompt_hint">Til dæmis: Taktu skilaboð og spurðu um nafn þess sem hringir og númer til að hringja til baka.</string>
+    <string name="phone_agent_language">Tungumál sem þjónninn talar</string>
+    <string name="phone_agent_create">Búa til þjón</string>
+    <string name="phone_agent_saving">Verið er að setja upp þjóninn þinn. Þetta getur tekið eina mínútu eða lengur.</string>
+    <string name="phone_agent_delete">Eyða þjóni</string>
+    <string name="phone_agent_delete_title">Eyða þessum þjóni?</string>
+    <string name="phone_agent_delete_body">Símtöl í númerið þitt hringja þá í símann þinn.</string>
+    <string name="phone_agent_left_out">Þjónninn talar, spyr spurninga og tekur skilaboð. Öðru í lýsingunni þinni var sleppt.</string>
+    <string name="phone_agent_results_hint">Símtöl sem þjónninn þinn svarar birtast í flipanum Símtöl ásamt afriti.</string>
+    <string name="phone_call_answered_by_agent">Svarað af þjóninum þínum</string>
+    <string name="phone_result_collected">Safnaðar upplýsingar</string>
+    <string name="phone_result_agent">Þjónn</string>
+    <string name="phone_result_caller">Þeir sem hringir</string>
+    <string name="phone_error_trial_used">Ókeypis prufuáskriftin hefur þegar verið notuð.</string>
+    <string name="phone_error_trial_full">Ekkert pláss fyrir ókeypis prufuáskrift er laust núna. Athugaðu aftur síðar.</string>
+    <string name="phone_error_no_number_found">Ekkert númer er í boði á því svæði. Prófaðu annað svæðisnúmer.</string>
+    <string name="phone_error_number_pending">Verið er að setja upp númerið þitt. Athugaðu aftur eftir eina mínútu.</string>
+    <string name="phone_error_number_failed">Ekki tókst að setja númerið upp. Reyndu aftur.</string>
+    <string name="phone_error_agent_failed">Ekki tókst að setja fulltrúann upp. Reyndu aftur.</string>
+    <string name="phone_error_agent_not_allowed">Ekki er hægt að nota þessa lýsingu. Breyttu henni og reyndu aftur.</string>
+    <string name="phone_error_agent_language">Veldu annað tungumál fyrir fulltrúann.</string>
+    <string name="phone_error_agent_limit">Ekki er hægt að gera fleiri breytingar á fulltrúanum núna. Reyndu aftur síðar.</string>
+    <string name="phone_error_purchase">Ekki tókst að staðfesta kaupin enn. Opnaðu þessa skjámynd aftur eftir nokkrar mínútur.</string>
+    <string name="phone_error_purchase_in_use">Þessi kaup tilheyra öðrum reikningi.</string>
+</resources>

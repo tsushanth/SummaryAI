@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Wysig</string>
+    <string name="save">Stoor</string>
+    <string name="copy">Kopieer</string>
+    <string name="todo_assignee">Toegewysde (opsioneel)</string>
+    <string name="todo_due_date">Sperdatum (opsioneel)</string>
+    <string name="todo_due_date_pick">Kies datum</string>
+    <string name="todo_due_date_clear">Vee datum uit</string>
+    <string name="todo_due_chip">Sperdatum %1$s</string>
+    <string name="summary_template_title">Opsommingstyl</string>
+    <string name="summary_template_current">Huidig: %1$s</string>
+    <string name="summary_template_not_set">Nie gestel nie (gebruik jou verstek)</string>
+    <string name="summary_template_regenerate">Genereer opsomming weer</string>
+    <string name="summary_template_regenerating">Genereer tans weer…</string>
+    <string name="summary_template_confirm_title">Genereer opsomming weer?</string>
+    <string name="summary_template_confirm_message">Dit vervang die huidige opsomming, kernpunte en aksiepunte met \'n nuwe %1$s-weergawe. Dit kan nie ongedaan gemaak word nie.</string>
+    <string name="summary_template_regenerate_confirm">Genereer weer</string>
+    <string name="summary_template_failed">Kon nie die opsomming weer genereer nie</string>
+    <string name="summary_template_done">Opsomming weer gegenereer</string>
+    <string name="summary_template_load_failed">Kon nie opsommingstyle laai nie</string>
+    <string name="followup_email">Stel opvolg-e-pos op</string>
+    <string name="followup_email_title">Opvolg-e-pos</string>
+    <string name="followup_email_subject">Onderwerp</string>
+    <string name="followup_email_body">Inhoud</string>
+    <string name="followup_email_drafting">Stel tans op…</string>
+    <string name="followup_email_failed">Kon nie die e-pos opstel nie</string>
+    <string name="followup_email_copied">E-pos gekopieer</string>
+    <string name="followup_email_send">Stuur</string>
+    <string name="followup_email_no_app">Geen e-pos-app gevind nie</string>
+    <string name="action_items_to_todos">Voeg by my taaklys</string>
+    <string name="action_items_to_todos_adding">Voeg tans by…</string>
+    <string name="action_items_to_todos_added">%1$d by jou taaklys gevoeg</string>
+    <string name="action_items_to_todos_added_skipped">%1$d by jou taaklys gevoeg (%2$d reeds daar)</string>
+    <string name="action_items_to_todos_none_new">Alle aksiepunte is reeds in jou taaklys</string>
+    <string name="action_items_to_todos_failed">Kon nie aksiepunte by die taaklys voeg nie</string>
+    <string name="chat_all_meetings">Vra oor al die vergaderings</string>
+    <string name="chat_all_meetings_title">Vra jou vergaderings</string>
+    <string name="chat_all_meetings_placeholder">bv. Wat het ons oor pryse besluit?</string>
+    <string name="chat_all_meetings_empty_title">Vra oor al jou vergaderings</string>
+    <string name="chat_all_meetings_empty_message">Antwoorde kom uit jou opsommings en transkripsies, met skakels na die vergaderings waaruit hulle kom.</string>
+    <string name="chat_all_meetings_sources">Bronne</string>
+    <string name="chat_all_meetings_failed">Kon nie \'n antwoord kry nie. Probeer weer.</string>
+    <string name="chat_all_meetings_send">Stuur</string>
+    <string name="settings_default_template">Verstek-opsommingstyl</string>
+    <string name="settings_default_template_hint">Word vir nuwe opnames gebruik, tensy jy \'n styl vir \'n spesifieke een kies</string>
+</resources>

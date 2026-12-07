@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">आवाजबाट थप्नुहोस् वा सोध्नुहोस्</string>
+    <string name="voice_entry_debrief">डिब्रिफ सुन्नुहोस्</string>
+    <string name="voice_sheet_title">हातविना प्रयोग</string>
+    <string name="voice_listening">सुन्दै छ…</string>
+    <string name="voice_working">एकछिन…</string>
+    <string name="voice_speaking">बोल्दै छ…</string>
+    <string name="voice_heard_label">मैले सुनेको</string>
+    <string name="voice_save">सुरक्षित गर्नुहोस्</string>
+    <string name="voice_edit">सम्पादन गर्नुहोस्</string>
+    <string name="voice_cancel">रद्द गर्नुहोस्</string>
+    <string name="voice_undo">पूर्ववत् गर्नुहोस्</string>
+    <string name="voice_close">सम्पन्न</string>
+    <string name="voice_add_to_calendar">क्यालेन्डरमा थप्नुहोस्</string>
+    <string name="voice_email_this">यो इमेल गर्नुहोस्</string>
+    <string name="voice_outward_note">तपाईंको क्यालेन्डर वा मेल एप खुल्छ। त्यहाँ ट्याप नगरेसम्म केही पठाइँदैन।</string>
+    <string name="voice_try_hint">यस्तो प्रयास गर्नुहोस्: \"शुक्रबारसम्म डेक पठाउने कार्य थप्नुहोस्\", \"मेरा खुला कार्यहरू के के छन्\", वा \"बजेटको कार्य सम्पन्न चिन्ह लगाउनुहोस्\"।</string>
+    <string name="voice_no_calendar_app">क्यालेन्डर एप भेटिएन।</string>
+    <string name="voice_no_mail_app">मेल एप भेटिएन।</string>
+</resources>

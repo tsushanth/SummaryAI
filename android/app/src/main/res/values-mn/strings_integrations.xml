@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Хураангуйг өөр газар илгээх</string>
+    <string name="integrations_desc">Уулзалт бүрийг боловсруулсны дараа MeetingMind хураангуй болон хийх ажлуудыг webhook, Slack эсвэл Notion руу илгээж чадна. Нууц түлхүүрүүд шифрлэгдэн хадгалагдах бөгөөд дахин харагдахгүй.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL хаяг (https)</string>
+    <string name="integration_webhook_secret">Гарын үсгийн нууц түлхүүр (заавал биш)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack-ийн ирсэн Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion интеграцийн токен</string>
+    <string name="integration_notion_database">Notion өгөгдлийн сангийн ID</string>
+    <string name="integration_connected">Холбогдсон</string>
+    <string name="integration_last_delivery">Сүүлд илгээсэн: %1$s</string>
+    <string name="integration_leave_to_keep">Солихын тулд шинэ утга оруулна уу</string>
+    <string name="integration_save">Хадгалах</string>
+    <string name="integration_test">Туршилт илгээх</string>
+    <string name="integration_remove">Устгах</string>
+    <string name="integrations_saved">Хадгалагдлаа.</string>
+    <string name="integrations_removed">Устгагдлаа.</string>
+    <string name="integrations_test_delivered">Туршилт амжилттай илгээгдлээ.</string>
+    <string name="integrations_test_failed">Туршилт амжилтгүй боллоо.</string>
+    <string name="integrations_load_failed">Интеграцийг ачаалж чадсангүй.</string>
+    <string name="integrations_save_failed">Хадгалж чадсангүй.</string>
+    <string name="integrations_remove_failed">Устгаж чадсангүй.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Уулзалт бичих</string>
+    <string name="widget_record_label">Бичих</string>
+    <string name="widget_description">Үндсэн дэлгэцээсээ бичлэг эхлүүлэх</string>
+    <string name="analytics_title">Ярианы хугацаа</string>
+    <string name="analytics_questions">Асуулт: %1$d</string>
+    <string name="analytics_words">Үг: %1$d</string>
+    <string name="analytics_longest_monologue">Хамгийн урт монолог: %1$s (%2$s)</string>
+</resources>

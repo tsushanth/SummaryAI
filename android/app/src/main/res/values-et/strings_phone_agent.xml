@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Minu number</string>
+    <string name="phone_own_title">Teie enda number koos telefoniagendiga</string>
+    <string name="phone_own_intro">Hankige number USA-s või Kanadas. Kirjeldage oma sõnadega, mida soovite, ja agent vastab selle numbri kõnedele. Iga kõne kohta saate kokkuvõtte ja transkriptsiooni.</string>
+    <string name="phone_trial_offer">Tasuta prooviperiood: %1$d päeva ja %2$d agendiminutit. Makset pole vaja.</string>
+    <string name="phone_number_country">Numbri riik</string>
+    <string name="phone_number_area_code">Piirkonnakood (valikuline)</string>
+    <string name="phone_number_get">Hangi mu number</string>
+    <string name="phone_trial_confirm_title">Kas alustada tasuta prooviperioodi?</string>
+    <string name="phone_trial_confirm_body">Teile seadistatakse nüüd uus number. Prooviperiood kestab %1$d päeva ja sisaldab %2$d agendiminutit. Kui prooviperiood lõpeb või minutid saavad otsa, number vabastatakse ja seda ei saa taastada.</string>
+    <string name="phone_trial_start">Alusta prooviperioodi</string>
+    <string name="phone_trial_status">Tasuta prooviperiood kuni %1$s. Agendiminuteid alles: %2$d</string>
+    <string name="phone_plan_status">Agendiminuteid alles: %1$d. Kõneminuteid alles: %2$d</string>
+    <string name="phone_plan_includes">Sisaldab igal arveldusperioodil %1$d kõneminutit ja %2$d agendiminutit.</string>
+    <string name="phone_subscribe">Telli hinnaga %1$s</string>
+    <string name="phone_trial_end">Lõpeta prooviperiood</string>
+    <string name="phone_trial_end_title">Kas lõpetada tasuta prooviperiood?</string>
+    <string name="phone_trial_end_body">Teie number ja agent eemaldatakse nüüd. Numbrit ei saa taastada. Varasemad kõned ja salvestised jäävad alles.</string>
+    <string name="phone_trial_ended">Teie tasuta prooviperiood on lõppenud. Varasemad kõned ja salvestised jäävad rakendusse alles.</string>
+    <string name="phone_number_removing">Teie numbrit eemaldatakse.</string>
+    <string name="phone_own_number_label">Teie Meeting Mind number</string>
+    <string name="phone_number_answers_agent">Teie agent vastab sellele numbrile tehtud kõnedele.</string>
+    <string name="phone_number_rings_you">Sellele numbrile tehtud kõned helisevad teie telefonis.</string>
+    <string name="phone_agent_title">Telefoniagent</string>
+    <string name="phone_agent_prompt_label">Mida peaks teie agent tegema?</string>
+    <string name="phone_agent_prompt_hint">Näiteks: võta sõnum vastu ning küsi helistaja nime ja numbrit tagasihelistamiseks.</string>
+    <string name="phone_agent_language">Agendi kõnekeel</string>
+    <string name="phone_agent_create">Loo agent</string>
+    <string name="phone_agent_saving">Agenti seadistatakse. See võib võtta minuti või kauem.</string>
+    <string name="phone_agent_delete">Kustuta agent</string>
+    <string name="phone_agent_delete_title">Kas kustutada see agent?</string>
+    <string name="phone_agent_delete_body">Teie numbrile tehtud kõned hakkavad selle asemel helisema teie telefonis.</string>
+    <string name="phone_agent_left_out">Agent räägib, esitab küsimusi ja võtab sõnumeid vastu. Muu teie kirjelduses jäeti välja.</string>
+    <string name="phone_agent_results_hint">Agendi vastatud kõned ilmuvad vahekaardil Kõned koos transkriptsiooniga.</string>
+    <string name="phone_call_answered_by_agent">Vastas teie agent</string>
+    <string name="phone_result_collected">Kogutud andmed</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Helistaja</string>
+    <string name="phone_error_trial_used">Tasuta prooviperiood on juba kasutatud.</string>
+    <string name="phone_error_trial_full">Tasuta prooviperioodi kohti pole praegu vabu. Kontrollige hiljem uuesti.</string>
+    <string name="phone_error_no_number_found">Selles piirkonnas pole numbrit saadaval. Proovige teist piirkonnakoodi.</string>
+    <string name="phone_error_number_pending">Teie numbrit seadistatakse. Kontrollige minuti pärast uuesti.</string>
+    <string name="phone_error_number_failed">Numbri seadistamine ebaõnnestus. Proovige uuesti.</string>
+    <string name="phone_error_agent_failed">Agendi seadistamine ebaõnnestus. Proovige uuesti.</string>
+    <string name="phone_error_agent_not_allowed">Seda kirjeldust ei saa kasutada. Muutke seda ja proovige uuesti.</string>
+    <string name="phone_error_agent_language">Valige agendile mõni muu keel.</string>
+    <string name="phone_error_agent_limit">Agendi muudatusi ei saa praegu rohkem teha. Proovige hiljem uuesti.</string>
+    <string name="phone_error_purchase">Ostu ei saanud veel kinnitada. Avage see vaade mõne minuti pärast uuesti.</string>
+    <string name="phone_error_purchase_in_use">See ost kuulub teisele kontole.</string>
+</resources>

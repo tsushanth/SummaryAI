@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">میرا نمبر</string>
+    <string name="phone_own_title">فون ایجنٹ کے ساتھ آپ کا اپنا نمبر</string>
+    <string name="phone_own_intro">امریکہ یا کینیڈا کا نمبر حاصل کریں۔ اپنے الفاظ میں بتائیں کہ آپ کیا چاہتے ہیں، اور ایک ایجنٹ اس کی کالز کا جواب دے گا۔ ہر کال کا خلاصہ اور تحریر آپ کو ملتی ہے۔</string>
+    <string name="phone_trial_offer">مفت آزمائش: %1$d دن اور %2$d ایجنٹ منٹ۔ ادائیگی کی ضرورت نہیں۔</string>
+    <string name="phone_number_country">نمبر کا ملک</string>
+    <string name="phone_number_area_code">ایریا کوڈ (اختیاری)</string>
+    <string name="phone_number_get">میرا نمبر حاصل کریں</string>
+    <string name="phone_trial_confirm_title">اپنی مفت آزمائش شروع کریں؟</string>
+    <string name="phone_trial_confirm_body">آپ کے لیے ابھی ایک نیا نمبر سیٹ اپ کیا جا رہا ہے۔ آزمائش %1$d دن کی ہے اور اس میں %2$d ایجنٹ منٹ شامل ہیں۔ آزمائش ختم ہونے یا منٹ استعمال ہو جانے پر نمبر واپس لے لیا جاتا ہے اور بحال نہیں کیا جا سکتا۔</string>
+    <string name="phone_trial_start">آزمائش شروع کریں</string>
+    <string name="phone_trial_status">%1$s تک مفت آزمائش۔ باقی ایجنٹ منٹ: %2$d</string>
+    <string name="phone_plan_status">باقی ایجنٹ منٹ: %1$d۔ باقی کال منٹ: %2$d</string>
+    <string name="phone_plan_includes">ہر بلنگ مدت میں %1$d کال منٹ اور %2$d ایجنٹ منٹ شامل ہیں۔</string>
+    <string name="phone_subscribe">%1$s میں سبسکرائب کریں</string>
+    <string name="phone_trial_end">آزمائش ختم کریں</string>
+    <string name="phone_trial_end_title">مفت آزمائش ختم کریں؟</string>
+    <string name="phone_trial_end_body">آپ کا نمبر اور ایجنٹ ابھی ہٹا دیے جائیں گے۔ نمبر بحال نہیں کیا جا سکتا۔ آپ کی پچھلی کالز اور ریکارڈنگز محفوظ رہیں گی۔</string>
+    <string name="phone_trial_ended">آپ کی مفت آزمائش ختم ہو گئی ہے۔ آپ کی پچھلی کالز اور ریکارڈنگز ایپ میں محفوظ رہتی ہیں۔</string>
+    <string name="phone_number_removing">آپ کا نمبر ہٹایا جا رہا ہے۔</string>
+    <string name="phone_own_number_label">آپ کا Meeting Mind نمبر</string>
+    <string name="phone_number_answers_agent">آپ کا ایجنٹ اس نمبر پر آنے والی کالز کا جواب دیتا ہے۔</string>
+    <string name="phone_number_rings_you">اس نمبر پر آنے والی کالز آپ کے فون پر بجتی ہیں۔</string>
+    <string name="phone_agent_title">فون ایجنٹ</string>
+    <string name="phone_agent_prompt_label">آپ کا ایجنٹ کیا کرے؟</string>
+    <string name="phone_agent_prompt_hint">مثلاً: پیغام لیں، اور کال کرنے والے کا نام اور واپس کال کے لیے نمبر پوچھیں۔</string>
+    <string name="phone_agent_language">ایجنٹ کی بولنے کی زبان</string>
+    <string name="phone_agent_create">ایجنٹ بنائیں</string>
+    <string name="phone_agent_saving">آپ کا ایجنٹ سیٹ اپ ہو رہا ہے۔ اس میں ایک منٹ یا زیادہ لگ سکتا ہے۔</string>
+    <string name="phone_agent_delete">ایجنٹ حذف کریں</string>
+    <string name="phone_agent_delete_title">یہ ایجنٹ حذف کریں؟</string>
+    <string name="phone_agent_delete_body">آپ کے نمبر پر آنے والی کالز اس کی جگہ آپ کے فون پر بجیں گی۔</string>
+    <string name="phone_agent_left_out">ایجنٹ بات کرتا ہے، سوال پوچھتا ہے اور پیغامات لیتا ہے۔ آپ کی تفصیل کی دوسری باتیں شامل نہیں کی گئیں۔</string>
+    <string name="phone_agent_results_hint">آپ کے ایجنٹ کی جواب دی ہوئی کالز تحریر کے ساتھ کالز ٹیب میں نظر آتی ہیں۔</string>
+    <string name="phone_call_answered_by_agent">آپ کے ایجنٹ نے جواب دیا</string>
+    <string name="phone_result_collected">جمع کی گئی تفصیلات</string>
+    <string name="phone_result_agent">ایجنٹ</string>
+    <string name="phone_result_caller">کال کرنے والا</string>
+    <string name="phone_error_trial_used">مفت آزمائش پہلے ہی استعمال ہو چکی ہے۔</string>
+    <string name="phone_error_trial_full">اس وقت مفت آزمائش کی کوئی جگہ خالی نہیں ہے۔ براہ کرم بعد میں دوبارہ دیکھیں۔</string>
+    <string name="phone_error_no_number_found">اس علاقے میں کوئی نمبر دستیاب نہیں ہے۔ دوسرا ایریا کوڈ آزمائیں۔</string>
+    <string name="phone_error_number_pending">آپ کا نمبر سیٹ اپ ہو رہا ہے۔ ایک منٹ بعد دوبارہ دیکھیں۔</string>
+    <string name="phone_error_number_failed">نمبر سیٹ اپ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="phone_error_agent_failed">ایجنٹ سیٹ اپ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="phone_error_agent_not_allowed">یہ تفصیل استعمال نہیں کی جا سکتی۔ اسے تبدیل کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="phone_error_agent_language">ایجنٹ کے لیے کوئی دوسری زبان منتخب کریں۔</string>
+    <string name="phone_error_agent_limit">اس وقت ایجنٹ میں مزید تبدیلیاں ممکن نہیں ہیں۔ بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="phone_error_purchase">خریداری کی تصدیق ابھی نہیں ہو سکی۔ کچھ منٹ بعد یہ اسکرین دوبارہ کھولیں۔</string>
+    <string name="phone_error_purchase_in_use">یہ خریداری کسی دوسرے اکاؤنٹ کی ہے۔</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Для праслухоўвання патрэбны дазвол на выкарыстанне мікрафона.</string>
+    <string name="voice_heard_nothing">Я нічога не пачула.</string>
+    <string name="voice_recognition_unavailable">Распазнаванне маўлення недаступнае на гэтым тэлефоне.</string>
+    <string name="voice_listening_failed">Не ўдалося праслухаць. Паспрабуйце яшчэ раз.</string>
+    <string name="speech_error_unavailable">Распазнаванне маўлення недаступнае на гэтай прыладзе</string>
+    <string name="coach_unlock_credits_failed">Не ўдалося разблакіраваць крэдыты: %1$s</string>
+    <string name="coach_subscription_unavailable">Падпіска пакуль недаступная. Паспрабуйце крыху пазней.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Уулзалт %1$s хэлтэй юу? Ашиглахын тулд товшино уу.</string>
+    <string name="meeting_language_suggest_note">Хэл сонговол эцсийн бичвэр тэр хэлээр хадгалагдах бөгөөд шууд тайлбар хэдэн минут хоцорч ирж болно. Холимог хэлтэй уулзалтад Автоматаар илрүүлэхийг үлдээнэ үү.</string>
+</resources>

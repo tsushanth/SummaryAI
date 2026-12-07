@@ -514,7 +514,9 @@ internal val SUPPORTED_LANGUAGE_TAGS = listOf(
     "ar", "id", "ms", "nl", "pl", "ru", "th", "tl", "tr", "vi",
     "cs", "el", "fi", "hu", "ro", "sv", "uk", "pt", "zh-TW", "zh-HK",
     "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv",
-    "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw"
+    "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw",
+    "af", "az", "be", "bs", "et", "eu", "gl", "hy", "is", "ka",
+    "kk", "mk", "mn", "ne", "pa", "si", "sq", "ur"
 )
 
 /**

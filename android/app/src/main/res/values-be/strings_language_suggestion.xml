@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Сустрэча на мове: %1$s? Націсніце, каб выбраць.</string>
+    <string name="meeting_language_suggest_note">Выбар мовы замацоўвае яе для канчатковай транскрыпцыі, а жывыя субтытры могуць спазняцца на некалькі хвілін. Для сустрэч на некалькіх мовах пакіньце аўтавызначэнне.</string>
+</resources>

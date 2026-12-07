@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Мојот број</string>
+    <string name="phone_own_title">Ваш личен број со телефонски агент</string>
+    <string name="phone_own_intro">Добијте број во Соединетите Американски Држави или Канада. Опишете што сакате со свои зборови, а агент одговара на повиците. Добивате резиме и транскрипт од секој повик.</string>
+    <string name="phone_trial_offer">Бесплатна проба: %1$d дена со %2$d минути за агентот. Не е потребно плаќање.</string>
+    <string name="phone_number_country">Држава на бројот</string>
+    <string name="phone_number_area_code">Повикувачки код на подрачјето (по избор)</string>
+    <string name="phone_number_get">Добиј мој број</string>
+    <string name="phone_trial_confirm_title">Да започне ли бесплатната проба?</string>
+    <string name="phone_trial_confirm_body">Сега се подготвува нов број за вас. Пробата трае %1$d дена и вклучува %2$d минути за агентот. Кога пробата ќе заврши или минутите ќе се искористат, бројот се ослободува и не може да се врати.</string>
+    <string name="phone_trial_start">Започни проба</string>
+    <string name="phone_trial_status">Бесплатна проба до %1$s. Преостанати минути за агентот: %2$d</string>
+    <string name="phone_plan_status">Преостанати минути за агентот: %1$d. Преостанати минути за повици: %2$d</string>
+    <string name="phone_plan_includes">Вклучува %1$d минути за повици и %2$d минути за агентот во секој период на наплата.</string>
+    <string name="phone_subscribe">Претплати се за %1$s</string>
+    <string name="phone_trial_end">Заврши проба</string>
+    <string name="phone_trial_end_title">Да заврши ли бесплатната проба?</string>
+    <string name="phone_trial_end_body">Вашиот број и агент се отстрануваат сега. Бројот не може да се врати. Вашите минати повици и снимки остануваат.</string>
+    <string name="phone_trial_ended">Вашата бесплатна проба заврши. Вашите минати повици и снимки остануваат во апликацијата.</string>
+    <string name="phone_number_removing">Вашиот број се отстранува.</string>
+    <string name="phone_own_number_label">Вашиот број од Meeting Mind</string>
+    <string name="phone_number_answers_agent">Вашиот агент одговара на повиците до овој број.</string>
+    <string name="phone_number_rings_you">Повиците до овој број ѕвонат на вашиот телефон.</string>
+    <string name="phone_agent_title">Телефонски агент</string>
+    <string name="phone_agent_prompt_label">Што треба да прави вашиот агент?</string>
+    <string name="phone_agent_prompt_hint">На пример: Прими порака и побарај го името на повикувачот и број за повратен повик.</string>
+    <string name="phone_agent_language">Јазик на кој зборува агентот</string>
+    <string name="phone_agent_create">Создади агент</string>
+    <string name="phone_agent_saving">Агентот се подготвува. Ова може да потрае минута или повеќе.</string>
+    <string name="phone_agent_delete">Избриши агент</string>
+    <string name="phone_agent_delete_title">Да се избрише ли овој агент?</string>
+    <string name="phone_agent_delete_body">Повиците до вашиот број наместо тоа ќе ѕвонат на вашиот телефон.</string>
+    <string name="phone_agent_left_out">Агентот разговара, поставува прашања и прима пораки. Другите работи од вашиот опис беа изоставени.</string>
+    <string name="phone_agent_results_hint">Повиците на кои одговорил вашиот агент се појавуваат во табот Повици заедно со нивниот транскрипт.</string>
+    <string name="phone_call_answered_by_agent">Одговорено од вашиот агент</string>
+    <string name="phone_result_collected">Собрани податоци</string>
+    <string name="phone_result_agent">Агент</string>
+    <string name="phone_result_caller">Повикувач</string>
+    <string name="phone_error_trial_used">Бесплатната проба е веќе искористена.</string>
+    <string name="phone_error_trial_full">Моментално нема слободно место за бесплатна проба. Проверете повторно подоцна.</string>
+    <string name="phone_error_no_number_found">Нема достапен број во тоа подрачје. Обидете се со друг повикувачки код на подрачје.</string>
+    <string name="phone_error_number_pending">Вашиот број се подготвува. Проверете повторно за една минута.</string>
+    <string name="phone_error_number_failed">Бројот не можеше да се постави. Обидете се повторно.</string>
+    <string name="phone_error_agent_failed">Агентот не можеше да се постави. Обидете се повторно.</string>
+    <string name="phone_error_agent_not_allowed">Овој опис не може да се користи. Променете го и обидете се повторно.</string>
+    <string name="phone_error_agent_language">Изберете друг јазик за агентот.</string>
+    <string name="phone_error_agent_limit">Моментално не се можни повеќе промени на агентот. Обидете се подоцна.</string>
+    <string name="phone_error_purchase">Купувањето сè уште не може да се потврди. Отворете го овој екран повторно за неколку минути.</string>
+    <string name="phone_error_purchase_in_use">Тоа купување припаѓа на друга сметка.</string>
+</resources>

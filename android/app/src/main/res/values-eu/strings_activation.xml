@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Grabatu 30 segundo edozer gauzarekin, zu hizketan bakarrik bada ere, eta ikusi nola agertzen den zure laburpena.</string>
+    <string name="first_run_mic_note">Mikrofonoa grabatzen ari zarenean bakarrik erabiltzen dugu.</string>
+    <string name="first_run_record">Sakatu grabatzeko</string>
+    <string name="first_run_see_sample">Edo ikusi lehenik adibide-bilera bat</string>
+    <string name="sample_cta_title">Orain probatu zurea</string>
+    <string name="sample_cta_button">Grabatu zurea</string>
+    <string name="sample_chat_locked">Grabatu zure bilera bat horri buruzko galderak egiteko.</string>
+    <string name="sample_badge">Adibidea, fikziozkoa</string>
+</resources>

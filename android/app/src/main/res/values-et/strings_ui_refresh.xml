@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Tegevuspunktid</string>
+    <string name="ui_notes">Märkmed</string>
+    <string name="ui_loading">Laadimine</string>
+    <string name="ui_transcript_jump_to">Hüppa kohta %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s kell %2$s: %3$s</string>
+    <string name="ui_speakers_label">Kõnelejad</string>
+    <string name="ui_no_recordings_title">Salvestisi veel pole</string>
+    <string name="ui_no_results_title">Sobivaid salvestisi ei leitud</string>
+    <string name="ui_clear_search">Tühjenda otsing</string>
+    <string name="ui_detailed_summary">Üksikasjalik kokkuvõte</string>
+</resources>

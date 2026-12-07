@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Nömrəm</string>
+    <string name="phone_own_title">Telefon agenti olan öz nömrəniz</string>
+    <string name="phone_own_intro">ABŞ və ya Kanada nömrəsi əldə edin. İstədiyinizi öz sözlərinizlə təsvir edin, agent isə zənglərə cavab versin. Hər zəngin xülasəsini və mətnini alırsınız.</string>
+    <string name="phone_trial_offer">Pulsuz sınaq: %1$d gün və %2$d agent dəqiqəsi. Ödəniş tələb olunmur.</string>
+    <string name="phone_number_country">Nömrənin ölkəsi</string>
+    <string name="phone_number_area_code">Region kodu (istəyə bağlı)</string>
+    <string name="phone_number_get">Nömrəmi əldə et</string>
+    <string name="phone_trial_confirm_title">Pulsuz sınaq başladılsın?</string>
+    <string name="phone_trial_confirm_body">Sizin üçün indi yeni nömrə quraşdırılır. Sınaq %1$d gün davam edir və %2$d agent dəqiqəsini əhatə edir. Sınaq bitdikdə və ya dəqiqələr istifadə olunduqda nömrə buraxılır və bərpa edilə bilməz.</string>
+    <string name="phone_trial_start">Sınağı başlat</string>
+    <string name="phone_trial_status">Pulsuz sınaq %1$s tarixinədək. Qalan agent dəqiqələri: %2$d</string>
+    <string name="phone_plan_status">Qalan agent dəqiqələri: %1$d. Qalan zəng dəqiqələri: %2$d</string>
+    <string name="phone_plan_includes">Hər ödəniş dövrünə %1$d zəng dəqiqəsi və %2$d agent dəqiqəsi daxildir.</string>
+    <string name="phone_subscribe">%1$s qiymətinə abunə ol</string>
+    <string name="phone_trial_end">Sınağı bitir</string>
+    <string name="phone_trial_end_title">Pulsuz sınaq bitirilsin?</string>
+    <string name="phone_trial_end_body">Nömrəniz və agentiniz indi silinir. Nömrə bərpa edilə bilməz. Keçmiş zəngləriniz və yazılarınız qalır.</string>
+    <string name="phone_trial_ended">Pulsuz sınağınız bitdi. Keçmiş zəngləriniz və yazılarınız tətbiqdə qalır.</string>
+    <string name="phone_number_removing">Nömrəniz silinir.</string>
+    <string name="phone_own_number_label">Sizin Meeting Mind nömrəniz</string>
+    <string name="phone_number_answers_agent">Agentiniz bu nömrəyə gələn zənglərə cavab verir.</string>
+    <string name="phone_number_rings_you">Bu nömrəyə gələn zənglər telefonunuzda çalır.</string>
+    <string name="phone_agent_title">Telefon agenti</string>
+    <string name="phone_agent_prompt_label">Agentiniz nə etməlidir?</string>
+    <string name="phone_agent_prompt_hint">Məsələn: Mesaj qəbul et, zəng edənin adını və geri zəng üçün nömrəni soruş.</string>
+    <string name="phone_agent_language">Agentin danışdığı dil</string>
+    <string name="phone_agent_create">Agent yarat</string>
+    <string name="phone_agent_saving">Agentiniz quraşdırılır. Bu, bir dəqiqə və ya daha çox çəkə bilər.</string>
+    <string name="phone_agent_delete">Agenti sil</string>
+    <string name="phone_agent_delete_title">Bu agent silinsin?</string>
+    <string name="phone_agent_delete_body">Nömrənizə gələn zənglər əvəzinə telefonunuzda çalacaq.</string>
+    <string name="phone_agent_left_out">Agent danışır, sual verir və mesaj qəbul edir. Təsvirinizdəki digər şeylər nəzərə alınmadı.</string>
+    <string name="phone_agent_results_hint">Agentinizin cavab verdiyi zənglər mətni ilə birlikdə Zənglər nişanında görünür.</string>
+    <string name="phone_call_answered_by_agent">Agentiniz cavab verdi</string>
+    <string name="phone_result_collected">Toplanmış məlumatlar</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Zəng edən</string>
+    <string name="phone_error_trial_used">Pulsuz sınaq artıq istifadə olunub.</string>
+    <string name="phone_error_trial_full">Hazırda pulsuz sınaq üçün boş yer yoxdur. Daha sonra yenidən yoxlayın.</string>
+    <string name="phone_error_no_number_found">Bu bölgədə əlçatan nömrə yoxdur. Başqa region kodu sınayın.</string>
+    <string name="phone_error_number_pending">Nömrəniz quraşdırılır. Bir dəqiqə sonra yenidən yoxlayın.</string>
+    <string name="phone_error_number_failed">Nömrəni quraşdırmaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="phone_error_agent_failed">Agenti quraşdırmaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="phone_error_agent_not_allowed">Bu təsvirdən istifadə etmək olmaz. Onu dəyişib yenidən cəhd edin.</string>
+    <string name="phone_error_agent_language">Agent üçün başqa dil seçin.</string>
+    <string name="phone_error_agent_limit">Hazırda agentdə daha dəyişiklik etmək mümkün deyil. Sonra yenidən cəhd edin.</string>
+    <string name="phone_error_purchase">Alış hələ təsdiqlənə bilmədi. Bir neçə dəqiqəyə bu ekranı yenidən açın.</string>
+    <string name="phone_error_purchase_in_use">Bu alış başqa hesaba aiddir.</string>
+</resources>

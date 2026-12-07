@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">შესვლა არ დადასტურდა (%1$s). გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="calendar_return_connected">%1$s დაკავშირებულია.</string>
+    <string name="calendar_return_cancelled">კალენდარი არ არის დაკავშირებული: წვდომა არ მიცემულა.</string>
+    <string name="calendar_return_expired">კალენდარი არ არის დაკავშირებული: შესვლამ ძალიან დიდხანს გასტანა ან უკვე გამოყენებულია. გთხოვთ, დაკავშირდეთ ხელახლა.</string>
+    <string name="calendar_return_admin_approval">თქვენი სამსახურის ან სასწავლებლის ანგარიშისთვის Meeting Mind-ის დასამტკიცებლად ადმინისტრატორია საჭირო. მიმართეთ თქვენს IT გუნდს ან დააკავშირეთ პირადი ანგარიში.</string>
+    <string name="calendar_return_failed">კალენდარი არ არის დაკავშირებული. გთხოვთ, რამდენიმე წუთში სცადოთ ხელახლა.</string>
+    <string name="calendar_no_browser">შესვლის გვერდის გასახსნელად ვებბრაუზერი ვერ მოიძებნა.</string>
+</resources>

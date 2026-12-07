@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Bilera %1$s hizkuntzan? Sakatu hura erabiltzeko.</string>
+    <string name="meeting_language_suggest_note">Hizkuntza bat aukeratzeak azken transkripzioa hizkuntza horretan finkatzen du, eta zuzeneko azpitituluak minutu batzuk berandu iritsi daitezke. Mantendu Auto-detect hizkuntza nahasiko bileretarako.</string>
+</resources>

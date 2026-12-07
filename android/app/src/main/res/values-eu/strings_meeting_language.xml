@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripzio-hizkuntza</string>
+    <string name="meeting_language_auto">Auto-detektatu</string>
+    <string name="meeting_language_hint">Auto-detektatzeak bilera gehienetan funtzionatzen du. Aukeratu hizkuntza bat transkripzioa gaizki ateratzen bada. Zure aukera gogoratzen da.</string>
+    <string name="meeting_language_dialog_title">Transkripzio-hizkuntza</string>
+    <string name="meeting_language_change">Aldatu hizkuntza</string>
+    <string name="meeting_language_active">Hizkuntza: %1$s</string>
+    <string name="meeting_language_changed">Transkripzio-hizkuntza %1$s ezarri da</string>
+    <string name="meeting_language_change_note">Hemendik aurrerako hizketari aplikatzen zaio.</string>
+    <string name="meeting_language_switch_unavailable">Bilera honek ezin du hizkuntza aldatu zuzenean dagoen bitartean</string>
+    <string name="meeting_language_switch_failed">Ezin izan da hizkuntza aldatu. Saiatu berriro.</string>
+    <string name="meeting_language_hint_auto_english_live">Auto-detektatzeak azken transkripziorako hizkuntza aurkitzen du. Zuzeneko azpitituluak ingelesez geratzen dira, hizkuntza bat aukeratzen ez baduzu.</string>
+    <string name="meeting_language_hint_delayed">Hizkuntza honetako zuzeneko azpitituluak %1$s minutu berandu iritsi daitezke. Azken transkripzioak hizkuntza hau ere erabiltzen du, beraz mantendu Auto-detektatu hizkuntza nahasiko bileretarako.</string>
+    <string name="meeting_language_reason_fixed">Zuzeneko hizkuntza botak bilerara sartu zenean ezarri zen eta ezin da bilera honetan aldatu.</string>
+    <string name="meeting_language_reason_not_live">Hizkuntza botak bileran dagoenean soilik alda daiteke.</string>
+    <string name="meeting_language_switch_not_live">Botak ez dago bileran orain, beraz ezin da hizkuntza aldatu.</string>
+    <string name="meeting_language_saved_not_live">%1$s gorde da azken transkripziorako, baina zuzeneko transkripzioa ezin izan da orain aldatu.</string>
+</resources>

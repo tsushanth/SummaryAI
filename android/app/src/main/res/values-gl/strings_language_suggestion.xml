@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Reunión en %1$s? Toca para usalo.</string>
+    <string name="meeting_language_suggest_note">Ao escoller un idioma, a transcrición final fíxase nese idioma e as lendas en directo poden chegar con varios minutos de atraso. Mantén a detección automática para reunións con varios idiomas.</string>
+</resources>

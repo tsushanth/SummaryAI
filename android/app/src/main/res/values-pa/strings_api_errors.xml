@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ਇਹ ਰਿਕਾਰਡਿੰਗ ਨਹੀਂ ਮਿਲ ਸਕੀ।</string>
+    <string name="api_error_recording_not_transcribed">ਇਸ ਰਿਕਾਰਡਿੰਗ ਦੀ ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਅਜੇ ਜਾਰੀ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="api_error_transcript_unavailable">ਇਸ ਰਿਕਾਰਡਿੰਗ ਲਈ ਅਜੇ ਕੋਈ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਨਹੀਂ ਹੈ।</string>
+    <string name="api_error_todo_not_found">ਇਹ ਕੰਮ ਨਹੀਂ ਮਿਲ ਸਕਿਆ।</string>
+    <string name="api_error_calendar_provider_unavailable">ਇਹ ਕੈਲੰਡਰ ਪ੍ਰਦਾਤਾ ਅਜੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="api_error_not_found">ਤੁਸੀਂ ਜੋ ਮੰਗਿਆ ਸੀ ਉਹ ਸਾਨੂੰ ਨਹੀਂ ਮਿਲਿਆ।</string>
+    <string name="api_error_rate_limited">ਬਹੁਤ ਜ਼ਿਆਦਾ ਬੇਨਤੀਆਂ। ਕਿਰਪਾ ਕਰਕੇ ਥੋੜ੍ਹੀ ਦੇਰ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="api_error_unauthorized">ਜਾਰੀ ਰੱਖਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
+    <string name="api_error_forbidden">ਤੁਹਾਡੇ ਕੋਲ ਇਸ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਹੈ।</string>
+    <string name="api_error_invalid_request">ਉਹ ਬੇਨਤੀ ਵੈਧ ਨਹੀਂ ਸੀ। ਕਿਰਪਾ ਕਰਕੇ ਜਾਂਚ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="api_error_server">ਸਾਡੇ ਪਾਸੇ ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="api_error_network">ਸਰਵਰ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕੇ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="calendar_demo_mode_message">ਕੈਲੰਡਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲਈ Google ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਨਾ ਲੋੜੀਂਦਾ ਹੈ। ਇਹ ਸਹੂਲਤ ਵਰਤਣ ਲਈ ਕਿਰਪਾ ਕਰਕੇ ਸਾਈਨ ਆਊਟ ਕਰੋ ਅਤੇ ਆਪਣੇ Google ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।</string>
+    <string name="server_title_call_with">%1$s ਨਾਲ ਕਾਲ</string>
+    <string name="server_title_call_to">%1$s ਨੂੰ ਕਾਲ</string>
+    <string name="server_speaker_numbered">ਬੁਲਾਰਾ %1$d</string>
+</resources>

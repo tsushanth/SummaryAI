@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ਸੁਣਨ ਲਈ ਮਾਈਕ੍ਰੋਫੋਨ ਦੀ ਇਜਾਜ਼ਤ ਚਾਹੀਦੀ ਹੈ।</string>
+    <string name="voice_heard_nothing">ਮੈਨੂੰ ਕੁਝ ਵੀ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ।</string>
+    <string name="voice_recognition_unavailable">ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਬੋਲੀ ਪਛਾਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="voice_listening_failed">ਸੁਣਨਾ ਅਸਫਲ ਰਿਹਾ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="speech_error_unavailable">ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਬੋਲੀ ਪਛਾਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
+    <string name="coach_unlock_credits_failed">ਕ੍ਰੈਡਿਟ ਅਨਲੌਕ ਨਹੀਂ ਹੋ ਸਕੇ: %1$s</string>
+    <string name="coach_subscription_unavailable">ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

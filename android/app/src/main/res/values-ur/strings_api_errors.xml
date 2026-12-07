@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">یہ ریکارڈنگ نہیں مل سکی۔</string>
+    <string name="api_error_recording_not_transcribed">اس ریکارڈنگ کی ٹرانسکرپشن ابھی جاری ہے۔ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="api_error_transcript_unavailable">اس ریکارڈنگ کا ابھی کوئی ٹرانسکرپٹ موجود نہیں ہے۔</string>
+    <string name="api_error_todo_not_found">یہ کام نہیں مل سکا۔</string>
+    <string name="api_error_calendar_provider_unavailable">یہ کیلنڈر فراہم کنندہ ابھی دستیاب نہیں ہے۔</string>
+    <string name="api_error_not_found">آپ نے جو مانگا وہ ہمیں نہیں مل سکا۔</string>
+    <string name="api_error_rate_limited">بہت زیادہ درخواستیں۔ براہ کرم کچھ دیر انتظار کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="api_error_unauthorized">جاری رکھنے کے لیے براہ کرم دوبارہ سائن ان کریں۔</string>
+    <string name="api_error_forbidden">آپ کو اس تک رسائی حاصل نہیں ہے۔</string>
+    <string name="api_error_invalid_request">وہ درخواست درست نہیں تھی۔ براہ کرم اسے چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="api_error_server">ہماری طرف سے کوئی مسئلہ پیش آ گیا۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="api_error_network">سرور تک رسائی نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="calendar_demo_mode_message">کیلنڈر انٹیگریشن کے لیے Google سے سائن ان ضروری ہے۔ اس فیچر کو استعمال کرنے کے لیے براہ کرم سائن آؤٹ کریں اور اپنے Google اکاؤنٹ سے سائن ان کریں۔</string>
+    <string name="server_title_call_with">%1$s کے ساتھ کال</string>
+    <string name="server_title_call_to">%1$s کو کال</string>
+    <string name="server_speaker_numbered">اسپیکر %1$d</string>
+</resources>

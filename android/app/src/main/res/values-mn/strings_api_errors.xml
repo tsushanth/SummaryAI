@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Энэ бичлэг олдсонгүй.</string>
+    <string name="api_error_recording_not_transcribed">Энэ бичлэгийг одоо бичвэрлэж байна. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="api_error_transcript_unavailable">Энэ бичлэгт одоогоор бичвэр алга.</string>
+    <string name="api_error_todo_not_found">Энэ даалгавар олдсонгүй.</string>
+    <string name="api_error_calendar_provider_unavailable">Энэ календарийн үйлчилгээ одоогоор боломжгүй байна.</string>
+    <string name="api_error_not_found">Таны хүссэн зүйл олдсонгүй.</string>
+    <string name="api_error_rate_limited">Хэт олон хүсэлт илгээлээ. Түр хүлээгээд дахин оролдоно уу.</string>
+    <string name="api_error_unauthorized">Үргэлжлүүлэхийн тулд дахин нэвтэрнэ үү.</string>
+    <string name="api_error_forbidden">Танд үүнд хандах эрх алга.</string>
+    <string name="api_error_invalid_request">Хүсэлт буруу байна. Шалгаад дахин оролдоно уу.</string>
+    <string name="api_error_server">Манай талд алдаа гарлаа. Дахин оролдоно уу.</string>
+    <string name="api_error_network">Сервертэй холбогдож чадсангүй. Интернэт холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="calendar_demo_mode_message">Календарийн интеграци Google-ээр нэвтэрсэн байхыг шаардана. Энэ боломжийг ашиглахын тулд гараад, Google бүртгэлээрээ дахин нэвтэрнэ үү.</string>
+    <string name="server_title_call_with">%1$s-тай хийсэн дуудлага</string>
+    <string name="server_title_call_to">%1$s руу хийсэн дуудлага</string>
+    <string name="server_speaker_numbered">Ярьсан хүн %1$d</string>
+</resources>

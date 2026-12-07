@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Транскрипция тілі</string>
+    <string name="meeting_language_auto">Авто анықтау</string>
+    <string name="meeting_language_hint">Авто анықтау көпшілік кездесулерге жарайды. Транскрипт қате шықса, тілді таңдаңыз. Таңдауыңыз есте сақталады.</string>
+    <string name="meeting_language_dialog_title">Транскрипция тілі</string>
+    <string name="meeting_language_change">Тілді өзгерту</string>
+    <string name="meeting_language_active">Тіл: %1$s</string>
+    <string name="meeting_language_changed">Транскрипция тілі %1$s болып орнатылды</string>
+    <string name="meeting_language_change_note">Бұдан былайғы сөйлеуге қолданылады.</string>
+    <string name="meeting_language_switch_unavailable">Бұл кездесуде тікелей эфир кезінде тілді ауыстыру мүмкін емес</string>
+    <string name="meeting_language_switch_failed">Тілді өзгерту мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="meeting_language_hint_auto_english_live">Авто анықтау қорытынды транскрипт үшін тілді анықтайды. Тілді таңдамасаңыз, тікелей субтитрлер ағылшын тілінде қалады.</string>
+    <string name="meeting_language_hint_delayed">Осы тілдегі тікелей субтитрлер %1$s минутқа кешігуі мүмкін. Қорытынды транскрипт те осы тілді қолданады, сондықтан аралас тілдегі кездесулер үшін Авто анықтауды қалдырыңыз.</string>
+    <string name="meeting_language_reason_fixed">Тікелей эфир тілі бот қосылған кезде орнатылды және осы кездесу кезінде өзгертілмейді.</string>
+    <string name="meeting_language_reason_not_live">Тілді бот кездесуде болған кезде ғана өзгертуге болады.</string>
+    <string name="meeting_language_switch_not_live">Бот қазір кездесуде жоқ, сондықтан тілді өзгерту мүмкін емес.</string>
+    <string name="meeting_language_saved_not_live">Қорытынды транскрипт үшін %1$s сақталды, бірақ тікелей транскрипті қазір ауыстыру мүмкін болмады.</string>
+</resources>

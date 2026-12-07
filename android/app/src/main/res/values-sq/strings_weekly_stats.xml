@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="weekly_stats_title">7 ditët e fundit</string>
+    <string name="weekly_stats_meetings">Takimet</string>
+    <string name="weekly_stats_hours">Orë të regjistruara</string>
+    <string name="weekly_stats_action_items">Veprimet</string>
+</resources>

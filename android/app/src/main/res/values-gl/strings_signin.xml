@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Non se aceptou o inicio de sesión (%1$s). Téntao de novo.</string>
+    <string name="calendar_return_connected">%1$s conectado.</string>
+    <string name="calendar_return_cancelled">Calendario non conectado: non se concedeu o acceso.</string>
+    <string name="calendar_return_expired">Calendario non conectado: o inicio de sesión tardou demasiado ou xa se usou. Volve conectar.</string>
+    <string name="calendar_return_admin_approval">A túa conta de traballo ou de estudos precisa que un administrador aprobe Meeting Mind. Consulta co teu equipo de TI ou conecta unha conta persoal.</string>
+    <string name="calendar_return_failed">Calendario non conectado. Téntao de novo dentro duns minutos.</string>
+    <string name="calendar_no_browser">Non se atopou ningún navegador web para abrir a páxina de inicio de sesión.</string>
+</resources>

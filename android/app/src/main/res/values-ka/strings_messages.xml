@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">მოსასმენად საჭიროა მიკროფონის ნებართვა.</string>
+    <string name="voice_heard_nothing">არაფერი გამიგია.</string>
+    <string name="voice_recognition_unavailable">მეტყველების ამოცნობა ამ ტელეფონზე მიუწვდომელია.</string>
+    <string name="voice_listening_failed">მოსმენა ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="speech_error_unavailable">მეტყველების ამოცნობა ამ მოწყობილობაზე მიუწვდომელია</string>
+    <string name="coach_unlock_credits_failed">კრედიტების განბლოკვა ვერ მოხერხდა: %1$s</string>
+    <string name="coach_subscription_unavailable">გამოწერა ჯერ მიუწვდომელია. გთხოვთ, ცოტა ხანში სცადოთ ხელახლა.</string>
+</resources>

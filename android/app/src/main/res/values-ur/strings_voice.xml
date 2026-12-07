@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">آواز سے شامل کریں یا پوچھیں</string>
+    <string name="voice_entry_debrief">بریفنگ سنیں</string>
+    <string name="voice_sheet_title">ہینڈز فری</string>
+    <string name="voice_listening">سن رہا ہے…</string>
+    <string name="voice_working">ایک لمحہ…</string>
+    <string name="voice_speaking">بول رہا ہے…</string>
+    <string name="voice_heard_label">میں نے سنا</string>
+    <string name="voice_save">محفوظ کریں</string>
+    <string name="voice_edit">ترمیم کریں</string>
+    <string name="voice_cancel">منسوخ کریں</string>
+    <string name="voice_undo">واپس کریں</string>
+    <string name="voice_close">مکمل</string>
+    <string name="voice_add_to_calendar">کیلنڈر میں شامل کریں</string>
+    <string name="voice_email_this">اسے ای میل کریں</string>
+    <string name="voice_outward_note">آپ کی کیلنڈر یا میل ایپ کھلتی ہے۔ جب تک آپ وہاں ٹیپ نہ کریں کچھ نہیں بھیجا جاتا۔</string>
+    <string name="voice_try_hint">کہہ کر دیکھیں: \"جمعہ تک ڈیک بھیجنے کا ایکشن آئٹم شامل کریں\"، \"میرے کھلے ایکشنز کون سے ہیں\"، یا \"بجٹ والا آئٹم مکمل کریں\"۔</string>
+    <string name="voice_no_calendar_app">کوئی کیلنڈر ایپ نہیں ملی۔</string>
+    <string name="voice_no_mail_app">کوئی میل ایپ نہیں ملی۔</string>
+</resources>

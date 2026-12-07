@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">Бот қосылып жатыр</string>
+    <string name="bot_status_joining_body">Бұл әдетте бір минуттан аз уақыт алады.</string>
+    <string name="bot_status_waiting_title">Ботты кіргізіңіз</string>
+    <string name="bot_status_waiting_body">Бот кіргізуді күтіп тұр. Жиналыста Meeting Mind ботын (немесе өзіңіз таңдаған бот атауын) қабылдаңыз. Ол 10 минуттан кейін күтуді тоқтатады.</string>
+    <string name="bot_status_in_call_title">Дерлік дайын</string>
+    <string name="bot_failed_title">Бот бұл жиналысты жазбады</string>
+    <string name="bot_failed_not_admitted">Күту бөлмесінен ботты уақытында ешкім кіргізбеді. Қайта қосылып, бот сұраған кезде кіргізіңіз.</string>
+    <string name="bot_failed_removed_waiting">Бот күту бөлмесінен шығарылды. Жүргізушіден оны кіргізуді сұраңыз, содан кейін қайта қосылыңыз.</string>
+    <string name="bot_failed_not_started">Жиналыс әлі басталмаған. Жиналысты бастап, қайта қосылыңыз.</string>
+    <string name="bot_failed_passcode">Жиналыс рұқсат коды қате немесе жоқ. Рұқсат коды бар толық шақыру сілтемесін қойып, қайта қосылыңыз.</string>
+    <string name="bot_failed_link">Жиналыс табылмады. Сілтемені тексеріп, қайта қосылыңыз.</string>
+    <string name="bot_failed_sign_in">Бұл жиналысқа тек жүйеге кірген немесе тіркелген адамдар кіре алады. Жүргізушіден қонақтарға рұқсат беруді сұраңыз, содан кейін қайта қосылыңыз.</string>
+    <string name="bot_failed_blocked">Жиналыс ботқа қосылуға рұқсат бермеді. Жүргізушіден рұқсат беруді сұраңыз, содан кейін қайта қосылыңыз.</string>
+    <string name="bot_failed_generic">Бот қосыла алмады. Жиналыс сілтемесін тексеріп, қайта қосылыңыз.</string>
+    <string name="coach_starting">ЖИ жаттықтырушысы іске қосылуда…</string>
+    <string name="coach_listening_hint">Бот жиналысқа кіріп, адамдар сөйлей бастағаннан кейін кеңестер шамамен әр 30 секунд сайын пайда болады.</string>
+    <string name="coach_reconnecting">Қайта қосылуда…</string>
+    <string name="coach_stop">Тоқтату</string>
+    <string name="coach_ended">ЖИ жаттықтырушысы аяқталды.</string>
+    <string name="coach_ended_not_admitted">Бот жиналысқа кіргізілмегендіктен, ЖИ жаттықтырушысы тоқтады.</string>
+    <string name="coach_ended_bot_failed">Бот жиналысқа қосыла алмағандықтан, ЖИ жаттықтырушысы тоқтады.</string>
+    <string name="coach_ended_no_speech">ЖИ жаттықтырушысы ешқандай сөйлеуді естімей аяқталды.</string>
+    <string name="coach_ended_model_failed">Біздің тараптағы ақау салдарынан ЖИ жаттықтырушысы кеңес жасай алмады.</string>
+    <string name="coach_credit_returned">Сеанс кредитіңіз қайтарылды.</string>
+    <string name="coach_no_credit_used">Кредит жұмсалған жоқ.</string>
+    <string name="coach_error_no_credits">Сеанстарыңыз қалмағандықтан, ЖИ жаттықтырушысы іске қосылмады.</string>
+    <string name="coach_error_meeting_over">Бот жиналыста енді жоқ болғандықтан, ЖИ жаттықтырушысы іске қосылмады.</string>
+    <string name="coach_error_generic">ЖИ жаттықтырушысын іске қосу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="coach_join_hint">Кеңестер осы қолданбадағы жиналыстың Транскрипт қойындысында пайда болады. Бот қосылуды сұраған кезде оны кіргізіңіз.</string>
+    <string name="coach_delayed_language">Бұл тілде тікелей транскрипт бірнеше минутқа кешігіп келеді, сондықтан кеңестер де кешігеді.</string>
+</resources>

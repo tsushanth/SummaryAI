@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">შეხვედრა %1$s ენაზეა? შეხებით გამოიყენეთ.</string>
+    <string name="meeting_language_suggest_note">ენის არჩევა საბოლოო ტრანსკრიპტს ამ ენას მიამაგრებს, ხოლო პირდაპირი სუბტიტრები რამდენიმე წუთით შეიძლება დაგვიანდეს. შერეულენოვანი შეხვედრებისთვის დატოვეთ ავტომატური ამოცნობა.</string>
+</resources>

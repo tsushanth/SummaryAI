@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripsiya dili</string>
+    <string name="meeting_language_auto">Avtomatik aşkarlama</string>
+    <string name="meeting_language_hint">Avtomatik aşkarlama əksər görüşlər üçün işləyir. Transkript səhv çıxarsa, dil seçin. Seçiminiz yadda saxlanılır.</string>
+    <string name="meeting_language_dialog_title">Transkripsiya dili</string>
+    <string name="meeting_language_change">Dili dəyiş</string>
+    <string name="meeting_language_active">Dil: %1$s</string>
+    <string name="meeting_language_changed">Transkripsiya dili %1$s olaraq təyin edildi</string>
+    <string name="meeting_language_change_note">Bundan sonrakı nitqə tətbiq olunur.</string>
+    <string name="meeting_language_switch_unavailable">Bu görüş canlı olarkən dili dəyişmək mümkün deyil</string>
+    <string name="meeting_language_switch_failed">Dili dəyişmək mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="meeting_language_hint_auto_english_live">Avtomatik aşkarlama yekun transkript üçün dili müəyyən edir. Dil seçmədikcə canlı subtitrlər ingiliscə qalır.</string>
+    <string name="meeting_language_hint_delayed">Bu dildə canlı subtitrlər %1$s dəqiqə gecikə bilər. Yekun transkript də bu dildən istifadə edir, buna görə qarışıq dilli görüşlər üçün Avtomatik aşkarlamanı saxlayın.</string>
+    <string name="meeting_language_reason_fixed">Canlı dil bot qoşulanda təyin edilib və bu görüş zamanı dəyişdirilə bilməz.</string>
+    <string name="meeting_language_reason_not_live">Dil yalnız bot görüşdə olduqda dəyişdirilə bilər.</string>
+    <string name="meeting_language_switch_not_live">Bot hazırda görüşdə deyil, ona görə dili dəyişmək mümkün deyil.</string>
+    <string name="meeting_language_saved_not_live">Yekun transkript üçün %1$s yadda saxlanıldı, lakin canlı transkript hazırda dəyişdirilə bilmədi.</string>
+</resources>

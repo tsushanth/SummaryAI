@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Дадаць або спытаць голасам</string>
+    <string name="voice_entry_debrief">Праслухаць падсумаванне</string>
+    <string name="voice_sheet_title">Без рук</string>
+    <string name="voice_listening">Слухаю…</string>
+    <string name="voice_working">Адзін момант…</string>
+    <string name="voice_speaking">Гавару…</string>
+    <string name="voice_heard_label">Я пачула</string>
+    <string name="voice_save">Захаваць</string>
+    <string name="voice_edit">Правіць</string>
+    <string name="voice_cancel">Скасаваць</string>
+    <string name="voice_undo">Адрабіць</string>
+    <string name="voice_close">Гатова</string>
+    <string name="voice_add_to_calendar">Дадаць у календар</string>
+    <string name="voice_email_this">Адправіць па пошце</string>
+    <string name="voice_outward_note">Адкрывае календар або паштовую праграму. Нічога не будзе адпраўлена, пакуль вы не націснеце там.</string>
+    <string name="voice_try_hint">Паспрабуйце: \"дадай задачу адправіць презентацыю да пятніцы\", \"якія ў мяне адкрытыя задачы\" або \"адзнач пункт пра бюджэт выкананым\".</string>
+    <string name="voice_no_calendar_app">Праграму календара не знойдзена.</string>
+    <string name="voice_no_mail_app">Паштовую праграму не знойдзена.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ترمیم کریں</string>
+    <string name="save">محفوظ کریں</string>
+    <string name="copy">کاپی کریں</string>
+    <string name="todo_assignee">ذمہ دار (اختیاری)</string>
+    <string name="todo_due_date">آخری تاریخ (اختیاری)</string>
+    <string name="todo_due_date_pick">تاریخ منتخب کریں</string>
+    <string name="todo_due_date_clear">تاریخ صاف کریں</string>
+    <string name="todo_due_chip">آخری تاریخ %1$s</string>
+    <string name="summary_template_title">خلاصے کا انداز</string>
+    <string name="summary_template_current">موجودہ: %1$s</string>
+    <string name="summary_template_not_set">سیٹ نہیں ہے (آپ کا ڈیفالٹ استعمال ہوگا)</string>
+    <string name="summary_template_regenerate">خلاصہ دوبارہ بنائیں</string>
+    <string name="summary_template_regenerating">دوبارہ بنایا جا رہا ہے…</string>
+    <string name="summary_template_confirm_title">خلاصہ دوبارہ بنائیں؟</string>
+    <string name="summary_template_confirm_message">یہ موجودہ خلاصے، اہم نکات اور ایکشن آئٹمز کو نئے %1$s ورژن سے بدل دے گا۔ اسے واپس نہیں کیا جا سکتا۔</string>
+    <string name="summary_template_regenerate_confirm">دوبارہ بنائیں</string>
+    <string name="summary_template_failed">خلاصہ دوبارہ نہیں بنایا جا سکا</string>
+    <string name="summary_template_done">خلاصہ دوبارہ بنا دیا گیا</string>
+    <string name="summary_template_load_failed">خلاصے کے انداز لوڈ نہیں ہو سکے</string>
+    <string name="followup_email">فالو اپ ای میل کا مسودہ بنائیں</string>
+    <string name="followup_email_title">فالو اپ ای میل</string>
+    <string name="followup_email_subject">موضوع</string>
+    <string name="followup_email_body">متن</string>
+    <string name="followup_email_drafting">مسودہ بنایا جا رہا ہے…</string>
+    <string name="followup_email_failed">ای میل کا مسودہ نہیں بن سکا</string>
+    <string name="followup_email_copied">ای میل کاپی ہو گئی</string>
+    <string name="followup_email_send">بھیجیں</string>
+    <string name="followup_email_no_app">کوئی ای میل ایپ نہیں ملی</string>
+    <string name="action_items_to_todos">میرے ٹو ڈوز میں شامل کریں</string>
+    <string name="action_items_to_todos_adding">شامل کیا جا رہا ہے…</string>
+    <string name="action_items_to_todos_added">%1$d آپ کے ٹو ڈوز میں شامل کر دیے گئے</string>
+    <string name="action_items_to_todos_added_skipped">%1$d آپ کے ٹو ڈوز میں شامل کر دیے گئے (%2$d پہلے سے موجود ہیں)</string>
+    <string name="action_items_to_todos_none_new">تمام ایکشن آئٹمز پہلے ہی آپ کے ٹو ڈوز میں موجود ہیں</string>
+    <string name="action_items_to_todos_failed">ایکشن آئٹمز ٹو ڈوز میں شامل نہیں ہو سکے</string>
+    <string name="chat_all_meetings">تمام میٹنگز میں پوچھیں</string>
+    <string name="chat_all_meetings_title">اپنی میٹنگز سے پوچھیں</string>
+    <string name="chat_all_meetings_placeholder">مثلاً: قیمتوں کے بارے میں ہم نے کیا فیصلہ کیا؟</string>
+    <string name="chat_all_meetings_empty_title">اپنی تمام میٹنگز میں پوچھیں</string>
+    <string name="chat_all_meetings_empty_message">جوابات آپ کے خلاصوں اور ٹرانسکرپٹس سے آتے ہیں، ساتھ ان میٹنگز کے لنکس کے ساتھ جہاں سے وہ لیے گئے۔</string>
+    <string name="chat_all_meetings_sources">ذرائع</string>
+    <string name="chat_all_meetings_failed">جواب حاصل نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="chat_all_meetings_send">بھیجیں</string>
+    <string name="settings_default_template">خلاصے کا ڈیفالٹ انداز</string>
+    <string name="settings_default_template_hint">نئی ریکارڈنگز کے لیے استعمال ہوگا، جب تک آپ کسی مخصوص ریکارڈنگ کے لیے انداز منتخب نہ کریں</string>
+</resources>

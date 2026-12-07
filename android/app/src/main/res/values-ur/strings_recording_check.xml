@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">یہ بہت مختصر تھی</string>
+    <string name="recording_check_short_message">%1$d سیکنڈ سے کم کی ریکارڈنگز اپ لوڈ نہیں کی جاتیں۔ اس میں اضافہ کرنے کے لیے جاری رکھیں، یا اسے بدلنے کے لیے دوبارہ ریکارڈ کریں۔</string>
+    <string name="recording_check_silent_title">ہمیں کچھ سنائی نہیں دیا</string>
+    <string name="recording_check_silent_message">دیکھیں کہ مائیکروفون کسی چیز سے ڈھکا ہوا نہ ہو اور بند نہ ہو۔ اس میں اضافہ کرنے کے لیے جاری رکھیں، یا اسے بدلنے کے لیے دوبارہ ریکارڈ کریں۔</string>
+    <string name="recording_check_keep_going">جاری رکھیں</string>
+    <string name="recording_check_record_again">دوبارہ ریکارڈ کریں</string>
+    <string name="recording_check_upload_anyway">پھر بھی اپ لوڈ کریں</string>
+    <string name="delete_audio_title">یہ آڈیو حذف کریں؟</string>
+    <string name="delete_audio_message">یہ ریکارڈنگ اپ لوڈ نہیں ہوئی ہے۔ حذف ہونے کے بعد اسے بحال نہیں کیا جا سکتا۔</string>
+</resources>

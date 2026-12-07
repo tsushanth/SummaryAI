@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ਸੋਧੋ</string>
+    <string name="save">ਸੰਭਾਲੋ</string>
+    <string name="copy">ਕਾਪੀ ਕਰੋ</string>
+    <string name="todo_assignee">ਜ਼ਿੰਮੇਵਾਰ ਵਿਅਕਤੀ (ਵਿਕਲਪਿਕ)</string>
+    <string name="todo_due_date">ਆਖਰੀ ਤਾਰੀਖ (ਵਿਕਲਪਿਕ)</string>
+    <string name="todo_due_date_pick">ਤਾਰੀਖ ਚੁਣੋ</string>
+    <string name="todo_due_date_clear">ਤਾਰੀਖ ਹਟਾਓ</string>
+    <string name="todo_due_chip">ਆਖਰੀ ਤਾਰੀਖ %1$s</string>
+    <string name="summary_template_title">ਸਾਰ ਦੀ ਸ਼ੈਲੀ</string>
+    <string name="summary_template_current">ਮੌਜੂਦਾ: %1$s</string>
+    <string name="summary_template_not_set">ਸੈੱਟ ਨਹੀਂ ਹੈ (ਤੁਹਾਡੀ ਡਿਫਾਲਟ ਵਰਤੀ ਜਾਵੇਗੀ)</string>
+    <string name="summary_template_regenerate">ਸਾਰ ਦੁਬਾਰਾ ਬਣਾਓ</string>
+    <string name="summary_template_regenerating">ਦੁਬਾਰਾ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="summary_template_confirm_title">ਸਾਰ ਦੁਬਾਰਾ ਬਣਾਉਣਾ ਹੈ?</string>
+    <string name="summary_template_confirm_message">ਇਹ ਮੌਜੂਦਾ ਸਾਰ, ਮੁੱਖ ਨੁਕਤਿਆਂ ਅਤੇ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਨੂੰ ਨਵੇਂ %1$s ਵਰਜਨ ਨਾਲ ਬਦਲ ਦੇਵੇਗਾ। ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</string>
+    <string name="summary_template_regenerate_confirm">ਦੁਬਾਰਾ ਬਣਾਓ</string>
+    <string name="summary_template_failed">ਸਾਰ ਦੁਬਾਰਾ ਨਹੀਂ ਬਣਾਇਆ ਜਾ ਸਕਿਆ</string>
+    <string name="summary_template_done">ਸਾਰ ਦੁਬਾਰਾ ਬਣ ਗਿਆ</string>
+    <string name="summary_template_load_failed">ਸਾਰ ਦੀਆਂ ਸ਼ੈਲੀਆਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ</string>
+    <string name="followup_email">ਫਾਲੋ-ਅੱਪ ਈਮੇਲ ਦਾ ਖਰੜਾ ਬਣਾਓ</string>
+    <string name="followup_email_title">ਫਾਲੋ-ਅੱਪ ਈਮੇਲ</string>
+    <string name="followup_email_subject">ਵਿਸ਼ਾ</string>
+    <string name="followup_email_body">ਮੁੱਖ ਹਿੱਸਾ</string>
+    <string name="followup_email_drafting">ਖਰੜਾ ਬਣ ਰਿਹਾ ਹੈ…</string>
+    <string name="followup_email_failed">ਈਮੇਲ ਦਾ ਖਰੜਾ ਨਹੀਂ ਬਣ ਸਕਿਆ</string>
+    <string name="followup_email_copied">ਈਮੇਲ ਕਾਪੀ ਹੋ ਗਈ</string>
+    <string name="followup_email_send">ਭੇਜੋ</string>
+    <string name="followup_email_no_app">ਕੋਈ ਈਮੇਲ ਐਪ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="action_items_to_todos">ਮੇਰੇ ਕੰਮਾਂ ਵਿੱਚ ਜੋੜੋ</string>
+    <string name="action_items_to_todos_adding">ਜੋੜਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
+    <string name="action_items_to_todos_added">ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ</string>
+    <string name="action_items_to_todos_added_skipped">ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ (%2$d ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ)</string>
+    <string name="action_items_to_todos_none_new">ਸਾਰੀਆਂ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ ਹਨ</string>
+    <string name="action_items_to_todos_failed">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਕੰਮਾਂ ਵਿੱਚ ਨਹੀਂ ਜੋੜੀਆਂ ਜਾ ਸਕੀਆਂ</string>
+    <string name="chat_all_meetings">ਸਾਰੀਆਂ ਮੀਟਿੰਗਾਂ ਵਿੱਚੋਂ ਪੁੱਛੋ</string>
+    <string name="chat_all_meetings_title">ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਬਾਰੇ ਪੁੱਛੋ</string>
+    <string name="chat_all_meetings_placeholder">ਜਿਵੇਂ ਕਿ ਕੀਮਤਾਂ ਬਾਰੇ ਅਸੀਂ ਕੀ ਫੈਸਲਾ ਕੀਤਾ ਸੀ?</string>
+    <string name="chat_all_meetings_empty_title">ਆਪਣੀਆਂ ਸਾਰੀਆਂ ਮੀਟਿੰਗਾਂ ਵਿੱਚੋਂ ਪੁੱਛੋ</string>
+    <string name="chat_all_meetings_empty_message">ਜਵਾਬ ਤੁਹਾਡੇ ਸਾਰਾਂ ਅਤੇ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟਾਂ ਤੋਂ ਆਉਂਦੇ ਹਨ, ਨਾਲ ਹੀ ਉਹਨਾਂ ਮੀਟਿੰਗਾਂ ਦੇ ਲਿੰਕ ਵੀ ਹੁੰਦੇ ਹਨ ਜਿੱਥੋਂ ਉਹ ਲਏ ਗਏ ਹਨ।</string>
+    <string name="chat_all_meetings_sources">ਸਰੋਤ</string>
+    <string name="chat_all_meetings_failed">ਜਵਾਬ ਨਹੀਂ ਮਿਲ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="chat_all_meetings_send">ਭੇਜੋ</string>
+    <string name="settings_default_template">ਡਿਫਾਲਟ ਸਾਰ ਸ਼ੈਲੀ</string>
+    <string name="settings_default_template_hint">ਨਵੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ, ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਕਿਸੇ ਖਾਸ ਰਿਕਾਰਡਿੰਗ ਲਈ ਸ਼ੈਲੀ ਨਾ ਚੁਣੋ</string>
+</resources>
