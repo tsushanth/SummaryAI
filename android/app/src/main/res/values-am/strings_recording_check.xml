@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ይህ በጣም አጭር ነበር</string>
+    <string name="recording_check_short_message">ከ%1$d ሰከንዶች በታች የሆኑ ቀረጻዎች አይሰቀሉም። በዚህ ላይ ለመጨመር ይቀጥሉ፣ ወይም ለመተካት እንደገና ይቅዱ።</string>
+    <string name="recording_check_silent_title">ምንም ነገር መስማት አልቻልንም</string>
+    <string name="recording_check_silent_message">ማይክሮፎኑን ምንም ነገር እንዳልሸፈነው እና እንዳልጠፋ ያረጋግጡ። በዚህ ላይ ለመጨመር ይቀጥሉ፣ ወይም ለመተካት እንደገና ይቅዱ።</string>
+    <string name="recording_check_keep_going">ቀጥል</string>
+    <string name="recording_check_record_again">እንደገና ቅዳ</string>
+    <string name="recording_check_upload_anyway">ያም ሆኖ ስቀል</string>
+    <string name="delete_audio_title">ይህ ኦዲዮ ይሰረዝ?</string>
+    <string name="delete_audio_message">ይህ ቀረጻ አልተሰቀለም። አንዴ ከተሰረዘ መልሶ ማግኘት አይቻልም።</string>
+</resources>

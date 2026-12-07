@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ថតអ្វីក៏បាន 30 វិនាទី សូម្បីតែអ្នកនិយាយម្នាក់ឯង ហើយមើលសេចក្តីសង្ខេបរបស់អ្នកបង្ហាញឡើង។</string>
+    <string name="first_run_mic_note">យើងប្រើមីក្រូហ្វូនតែពេលអ្នកកំពុងថតប៉ុណ្ណោះ។</string>
+    <string name="first_run_record">ចុចដើម្បីថត</string>
+    <string name="first_run_see_sample">ឬមើលការប្រជុំគំរូជាមុនសិន</string>
+    <string name="sample_cta_title">ឥឡូវសាកល្បងរបស់អ្នក</string>
+    <string name="sample_cta_button">ថតរបស់អ្នកផ្ទាល់</string>
+    <string name="sample_chat_locked">ថតការប្រជុំរបស់អ្នកផ្ទាល់ ដើម្បីសួរសំណួរអំពីវា។</string>
+    <string name="sample_badge">គំរូ ប្រឌិត</string>
+</resources>

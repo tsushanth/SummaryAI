@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Tinglash uchun mikrofon ruxsati kerak.</string>
+    <string name="voice_heard_nothing">Hech narsa eshitmadim.</string>
+    <string name="voice_recognition_unavailable">Bu telefonda nutqni aniqlash mavjud emas.</string>
+    <string name="voice_listening_failed">Tinglab bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="speech_error_unavailable">Bu qurilmada nutqni aniqlash mavjud emas</string>
+    <string name="coach_unlock_credits_failed">Kreditlarni ochib bo\'lmadi: %1$s</string>
+    <string name="coach_subscription_unavailable">Obuna hozircha mavjud emas. Iltimos, birozdan so\'ng qayta urinib ko\'ring.</string>
+</resources>

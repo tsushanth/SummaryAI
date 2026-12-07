@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Бул айдагы жолугушуу ботунун убактысын түгөттүңүз. Ал %1$s күнү жаңырат. Жолугушууларды өзүңүз жаза берсеңиз болот.</string>
+    <string name="error_bot_cap_reached_no_date">Бул айдагы жолугушуу ботунун убактысын түгөттүңүз. Ал кийинки айдын башында жаңырат. Жолугушууларды өзүңүз жаза берсеңиз болот.</string>
+</resources>

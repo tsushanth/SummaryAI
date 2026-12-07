@@ -40,7 +40,7 @@ class MessageStringsTest {
     @Test fun everyShippedLanguageTranslatesEveryMessage() {
         val dirs = (res.listFiles { f -> f.isDirectory && f.name.startsWith("values-") } ?: emptyArray())
             .filter { File(it, "strings_bot_cap.xml").exists() } // the language folders (not density or night qualifiers)
-        assertEquals("language folders", 68, dirs.size)
+        assertEquals("language folders", 75, dirs.size)
         val en = strings(File(res, "values/strings_messages.xml"))
         for (dir in dirs) {
             val file = File(dir, "strings_messages.xml")
@@ -77,7 +77,7 @@ class MessageStringsTest {
         assertTrue("honest hint: final transcript uses the chosen language", !enHint.contains("is not affected"))
         val dirs = (res.listFiles { f -> f.isDirectory && f.name.startsWith("values-") } ?: emptyArray())
             .filter { File(it, "strings_bot_cap.xml").exists() }
-        assertEquals(68, dirs.size)
+        assertEquals(75, dirs.size)
         for (dir in dirs) {
             val file = File(dir, "strings_language_suggestion.xml")
             assertTrue("${dir.name} lacks strings_language_suggestion.xml", file.exists())

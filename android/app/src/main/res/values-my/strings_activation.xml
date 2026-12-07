@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ဘာကိုမဆို ၃၀ စက္ကန့် အသံသွင်းပါ၊ သင်တစ်ယောက်တည်း ပြောသည်ဖြစ်စေ၊ အကျဉ်းချုပ် ပေါ်လာသည်ကို ကြည့်ပါ။</string>
+    <string name="first_run_mic_note">သင်အသံသွင်းနေစဉ်အတွင်းသာ မိုက်ခရိုဖုန်းကို အသုံးပြုပါသည်။</string>
+    <string name="first_run_record">အသံသွင်းရန် နှိပ်ပါ</string>
+    <string name="first_run_see_sample">သို့မဟုတ် နမူနာအစည်းအဝေးကို အရင်ကြည့်ပါ</string>
+    <string name="sample_cta_title">ယခု သင့်ကိုယ်ပိုင် စမ်းကြည့်ပါ</string>
+    <string name="sample_cta_button">ကိုယ်တိုင် အသံသွင်းရန်</string>
+    <string name="sample_chat_locked">မေးခွန်းများမေးရန် သင့်ကိုယ်ပိုင်အစည်းအဝေးကို အသံသွင်းပါ။</string>
+    <string name="sample_badge">နမူနာ၊ စိတ်ကူးယဉ်</string>
+</resources>

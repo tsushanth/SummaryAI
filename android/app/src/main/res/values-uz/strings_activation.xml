@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Istalgan narsani 30 soniya yozib oling, hatto o\'zingiz gapirsangiz ham, va xulosangiz paydo bo\'lishini kuzating.</string>
+    <string name="first_run_mic_note">Mikrofondan faqat siz yozib olayotganda foydalanamiz.</string>
+    <string name="first_run_record">Yozishni boshlash uchun bosing</string>
+    <string name="first_run_see_sample">Yoki avval namunaviy yig\'ilishni ko\'ring</string>
+    <string name="sample_cta_title">Endi o\'zingiznikini sinab ko\'ring</string>
+    <string name="sample_cta_button">O\'zingiznikini yozing</string>
+    <string name="sample_chat_locked">Savollar berish uchun o\'z yig\'ilishingizni yozib oling.</string>
+    <string name="sample_badge">Namuna, xayoliy</string>
+</resources>

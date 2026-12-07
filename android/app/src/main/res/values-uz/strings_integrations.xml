@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Xulosalarni boshqa joyga yuborish</string>
+    <string name="integrations_desc">Har bir yig\'ilish qayta ishlangach, MeetingMind xulosa va vazifalarni Webhook, Slack yoki Notion\'ga yuborishi mumkin. Maxfiy kalitlar shifrlangan holda saqlanadi va qayta ko\'rsatilmaydi.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Imzo uchun maxfiy kalit (ixtiyoriy)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack incoming webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion integratsiya tokeni</string>
+    <string name="integration_notion_database">Notion database ID</string>
+    <string name="integration_connected">Ulangan</string>
+    <string name="integration_last_delivery">Oxirgi yetkazish: %1$s</string>
+    <string name="integration_leave_to_keep">Almashtirish uchun yangi qiymat kiriting</string>
+    <string name="integration_save">Saqlash</string>
+    <string name="integration_test">Sinov yuborish</string>
+    <string name="integration_remove">Olib tashlash</string>
+    <string name="integrations_saved">Saqlandi.</string>
+    <string name="integrations_removed">Olib tashlandi.</string>
+    <string name="integrations_test_delivered">Sinov yetkazildi.</string>
+    <string name="integrations_test_failed">Sinov muvaffaqiyatsiz tugadi.</string>
+    <string name="integrations_load_failed">Integratsiyalarni yuklab bo\'lmadi.</string>
+    <string name="integrations_save_failed">Saqlab bo\'lmadi.</string>
+    <string name="integrations_remove_failed">Olib tashlab bo\'lmadi.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Uchrashuvni yozib olish</string>
+    <string name="widget_record_label">Yozib olish</string>
+    <string name="widget_description">Bosh ekrandan yozib olishni boshlang</string>
+    <string name="analytics_title">Gapirish vaqti</string>
+    <string name="analytics_questions">Savollar: %1$d</string>
+    <string name="analytics_words">So\'zlar: %1$d</string>
+    <string name="analytics_longest_monologue">Eng uzun monolog: %1$s (%2$s)</string>
+</resources>

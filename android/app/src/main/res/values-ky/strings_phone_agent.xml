@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Менин номерим</string>
+    <string name="phone_own_title">Телефон агенти бар өз номериңиз</string>
+    <string name="phone_own_intro">Америка Кошмо Штаттарынын же Канаданын номерин алыңыз. Эмне каалаганыңызды өз сөзүңүз менен сүрөттөңүз, агент чалууларга жооп берет. Ар бир чалуунун кыскача баяндамасын жана транскрипциясын аласыз.</string>
+    <string name="phone_trial_offer">Акысыз сынак: %1$d күн жана %2$d агент мүнөтү. Төлөм талап кылынбайт.</string>
+    <string name="phone_number_country">Номердин өлкөсү</string>
+    <string name="phone_number_area_code">Аймак коду (милдеттүү эмес)</string>
+    <string name="phone_number_get">Номер алуу</string>
+    <string name="phone_trial_confirm_title">Акысыз сынакты баштайсызбы?</string>
+    <string name="phone_trial_confirm_body">Сиз үчүн азыр жаңы номер түзүлөт. Сынак %1$d күнгө созулат жана %2$d агент мүнөтүн камтыйт. Сынак аяктаганда же мүнөттөр түгөнгөндө номер бошотулат жана аны кайтарып алууга болбойт.</string>
+    <string name="phone_trial_start">Сынакты баштоо</string>
+    <string name="phone_trial_status">Акысыз сынак %1$s чейин. Калган агент мүнөттөрү: %2$d</string>
+    <string name="phone_plan_status">Калган агент мүнөттөрү: %1$d. Калган чалуу мүнөттөрү: %2$d</string>
+    <string name="phone_plan_includes">Ар бир төлөм мезгилине %1$d чалуу мүнөтү жана %2$d агент мүнөтү кирет.</string>
+    <string name="phone_subscribe">%1$s үчүн жазылуу</string>
+    <string name="phone_trial_end">Сынакты токтотуу</string>
+    <string name="phone_trial_end_title">Акысыз сынак токтотулсунбу?</string>
+    <string name="phone_trial_end_body">Номериңиз жана агентиңиз азыр өчүрүлөт. Номерди кайтарып алууга болбойт. Мурунку чалууларыңыз жана жазууларыңыз сакталат.</string>
+    <string name="phone_trial_ended">Акысыз сынагыңыз аяктады. Мурунку чалууларыңыз жана жазууларыңыз колдонмодо сакталат.</string>
+    <string name="phone_number_removing">Номериңиз өчүрүлүп жатат.</string>
+    <string name="phone_own_number_label">Сиздин Meeting Mind номериңиз</string>
+    <string name="phone_number_answers_agent">Бул номерге болгон чалууларга агентиңиз жооп берет.</string>
+    <string name="phone_number_rings_you">Бул номерге болгон чалуулар телефонуңузга келет.</string>
+    <string name="phone_agent_title">Телефон агенти</string>
+    <string name="phone_agent_prompt_label">Агентиңиз эмне кылышы керек?</string>
+    <string name="phone_agent_prompt_hint">Мисалы: Билдирүү кабыл алып, чалуучунун атын жана кайра чалуу үчүн номерин сураңыз.</string>
+    <string name="phone_agent_language">Агент сүйлөгөн тил</string>
+    <string name="phone_agent_create">Агент түзүү</string>
+    <string name="phone_agent_saving">Агентиңиз даярдалып жатат. Бул бир мүнөт же андан көп убакыт алышы мүмкүн.</string>
+    <string name="phone_agent_delete">Агентти өчүрүү</string>
+    <string name="phone_agent_delete_title">Бул агент өчүрүлсүнбү?</string>
+    <string name="phone_agent_delete_body">Номериңизге болгон чалуулар анын ордуна телефонуңузга келет.</string>
+    <string name="phone_agent_left_out">Агент сүйлөшөт, суроолорду берет жана билдирүүлөрдү кабыл алат. Сүрөттөмөңүздөгү башка нерселер алынган жок.</string>
+    <string name="phone_agent_results_hint">Агентиңиз жооп берген чалуулар транскрипциясы менен Чалуулар өтмөгүндө көрүнөт.</string>
+    <string name="phone_call_answered_by_agent">Агентиңиз жооп берди</string>
+    <string name="phone_result_collected">Чогултулган маалымат</string>
+    <string name="phone_result_agent">Агент</string>
+    <string name="phone_result_caller">Чалуучу</string>
+    <string name="phone_error_trial_used">Акысыз сынак буга чейин колдонулган.</string>
+    <string name="phone_error_trial_full">Азыр акысыз сынак үчүн бош орун жок. Кийинчерээк кайра текшерип көрүңүз.</string>
+    <string name="phone_error_no_number_found">Бул аймакта номер жок. Башка аймак кодун byrүңүз.</string>
+    <string name="phone_error_number_pending">Номериңиз даярдалып жатат. Бир мүнөттөн кийин кайра текшериңиз.</string>
+    <string name="phone_error_number_failed">Номерди орнотуу мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="phone_error_agent_failed">Агентти орнотуу мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="phone_error_agent_not_allowed">Бул сүрөттөмөнү колдонууга болбойт. Аны өзгөртүп, кайра аракет кылыңыз.</string>
+    <string name="phone_error_agent_language">Агент үчүн башка тилди тандаңыз.</string>
+    <string name="phone_error_agent_limit">Азыр агентке башка өзгөртүү киргизүүгө болбойт. Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="phone_error_purchase">Сатып алуу азырынча ырасталган жок. Бул экранды бир нече мүнөттөн кийин кайра ачыңыз.</string>
+    <string name="phone_error_purchase_in_use">Бул сатып алуу башка аккаунтка таандык.</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">បន្ថែម ឬសួរដោយសំឡេង</string>
+    <string name="voice_entry_debrief">ស្តាប់របាយការណ៍សង្ខេប</string>
+    <string name="voice_sheet_title">ឥតប្រើដៃ</string>
+    <string name="voice_listening">កំពុងស្តាប់…</string>
+    <string name="voice_working">មួយស្របក់…</string>
+    <string name="voice_speaking">កំពុងនិយាយ…</string>
+    <string name="voice_heard_label">ខ្ញុំបានឮ</string>
+    <string name="voice_save">រក្សាទុក</string>
+    <string name="voice_edit">កែសម្រួល</string>
+    <string name="voice_cancel">បោះបង់</string>
+    <string name="voice_undo">មិនធ្វើវិញ</string>
+    <string name="voice_close">រួចរាល់</string>
+    <string name="voice_add_to_calendar">បន្ថែមទៅប្រតិទិន</string>
+    <string name="voice_email_this">ផ្ញើអ៊ីមែលនេះ</string>
+    <string name="voice_outward_note">នឹងបើកកម្មវិធីប្រតិទិន ឬអ៊ីមែលរបស់អ្នក។ គ្មានអ្វីត្រូវបានផ្ញើទេ រហូតដល់អ្នកចុចនៅទីនោះ។</string>
+    <string name="voice_try_hint">សាកល្បង៖ \"បន្ថែមធាតុសកម្មភាពដើម្បីផ្ញើឯកសារបទបង្ហាញត្រឹមថ្ងៃសុក្រ\", \"តើសកម្មភាពដែលនៅបើកមានអ្វីខ្លះ\" ឬ \"សម្គាល់ធាតុថវិកាថារួចរាល់\"។</string>
+    <string name="voice_no_calendar_app">រកមិនឃើញកម្មវិធីប្រតិទិនទេ។</string>
+    <string name="voice_no_mail_app">រកមិនឃើញកម្មវិធីអ៊ីមែលទេ។</string>
+</resources>

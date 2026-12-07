@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">ဤလအတွက် အစည်းအဝေးဘော့ အချိန်ကို အသုံးပြုပြီးပါပြီ။ %1$s တွင် ပြန်လည်သတ်မှတ်ပါမည်။ အစည်းအဝေးများကို ကိုယ်တိုင် အသံသွင်းနိုင်ပါသေးသည်။</string>
+    <string name="error_bot_cap_reached_no_date">ဤလအတွက် အစည်းအဝေးဘော့ အချိန်ကို အသုံးပြုပြီးပါပြီ။ နောက်လအစတွင် ပြန်လည်သတ်မှတ်ပါမည်။ အစည်းအဝေးများကို ကိုယ်တိုင် အသံသွင်းနိုင်ပါသေးသည်။</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">អ្នកបានប្រើពេលបូតប្រជុំរបស់ខែនេះអស់ហើយ។ វានឹងកំណត់ឡើងវិញនៅថ្ងៃ %1$s។ អ្នកនៅតែអាចថតការប្រជុំដោយខ្លួនឯងបាន។</string>
+    <string name="error_bot_cap_reached_no_date">អ្នកបានប្រើពេលបូតប្រជុំរបស់ខែនេះអស់ហើយ។ វានឹងកំណត់ឡើងវិញនៅដើមខែក្រោយ។ អ្នកនៅតែអាចថតការប្រជុំដោយខ្លួនឯងបាន។</string>
+</resources>
