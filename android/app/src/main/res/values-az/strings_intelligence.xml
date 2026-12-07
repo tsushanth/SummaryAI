@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Redaktə et</string>
+    <string name="save">Yadda saxla</string>
+    <string name="copy">Kopyala</string>
+    <string name="todo_assignee">Məsul şəxs (istəyə bağlı)</string>
+    <string name="todo_due_date">Son tarix (istəyə bağlı)</string>
+    <string name="todo_due_date_pick">Tarix seçin</string>
+    <string name="todo_due_date_clear">Tarixi təmizlə</string>
+    <string name="todo_due_chip">Son tarix: %1$s</string>
+    <string name="summary_template_title">Xülasə üslubu</string>
+    <string name="summary_template_current">Cari: %1$s</string>
+    <string name="summary_template_not_set">Təyin edilməyib (defolt istifadə olunur)</string>
+    <string name="summary_template_regenerate">Xülasəni yenidən yarat</string>
+    <string name="summary_template_regenerating">Yenidən yaradılır…</string>
+    <string name="summary_template_confirm_title">Xülasə yenidən yaradılsın?</string>
+    <string name="summary_template_confirm_message">Bu, cari xülasəni, əsas məqamları və tapşırıqları yeni %1$s versiyası ilə əvəz edəcək. Bu əməliyyatı geri qaytarmaq mümkün deyil.</string>
+    <string name="summary_template_regenerate_confirm">Yenidən yarat</string>
+    <string name="summary_template_failed">Xülasəni yenidən yaratmaq mümkün olmadı</string>
+    <string name="summary_template_done">Xülasə yenidən yaradıldı</string>
+    <string name="summary_template_load_failed">Xülasə üslubları yüklənmədi</string>
+    <string name="followup_email">Təqib e-poçtu hazırla</string>
+    <string name="followup_email_title">Təqib e-poçtu</string>
+    <string name="followup_email_subject">Mövzu</string>
+    <string name="followup_email_body">Mətn</string>
+    <string name="followup_email_drafting">Hazırlanır…</string>
+    <string name="followup_email_failed">E-poçtu hazırlamaq mümkün olmadı</string>
+    <string name="followup_email_copied">E-poçt kopyalandı</string>
+    <string name="followup_email_send">Göndər</string>
+    <string name="followup_email_no_app">E-poçt tətbiqi tapılmadı</string>
+    <string name="action_items_to_todos">Tapşırıqlarıma əlavə et</string>
+    <string name="action_items_to_todos_adding">Əlavə edilir…</string>
+    <string name="action_items_to_todos_added">%1$d tapşırığınıza əlavə edildi</string>
+    <string name="action_items_to_todos_added_skipped">%1$d tapşırığınıza əlavə edildi (%2$d artıq var)</string>
+    <string name="action_items_to_todos_none_new">Bütün tapşırıqlar artıq siyahınızdadır</string>
+    <string name="action_items_to_todos_failed">Tapşırıqları siyahıya əlavə etmək mümkün olmadı</string>
+    <string name="chat_all_meetings">Bütün görüşlər üzrə soruşun</string>
+    <string name="chat_all_meetings_title">Görüşlərinizdən soruşun</string>
+    <string name="chat_all_meetings_placeholder">məs. Qiymətlər barədə nə qərar verdik?</string>
+    <string name="chat_all_meetings_empty_title">Bütün görüşlərinizdən soruşun</string>
+    <string name="chat_all_meetings_empty_message">Cavablar xülasələrinizdən və transkriptlərinizdən götürülür, mənbə görüşlərə keçidlərlə birlikdə.</string>
+    <string name="chat_all_meetings_sources">Mənbələr</string>
+    <string name="chat_all_meetings_failed">Cavab almaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="chat_all_meetings_send">Göndər</string>
+    <string name="settings_default_template">Defolt xülasə üslubu</string>
+    <string name="settings_default_template_hint">Konkret yazı üçün üslub seçmədiyiniz halda yeni yazılarda istifadə olunur</string>
+</resources>

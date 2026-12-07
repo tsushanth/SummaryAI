@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Սղագրության լեզու</string>
+    <string name="meeting_language_auto">Ինքնորոշում</string>
+    <string name="meeting_language_hint">Ինքնորոշումը հարմար է հանդիպումների մեծ մասի համար։ Ընտրեք լեզու, եթե սղագրությունը սխալ է ստացվել։ Ձեր ընտրությունը հիշվում է։</string>
+    <string name="meeting_language_dialog_title">Սղագրության լեզու</string>
+    <string name="meeting_language_change">Փոխել լեզուն</string>
+    <string name="meeting_language_active">Լեզու՝ %1$s</string>
+    <string name="meeting_language_changed">Սղագրության լեզուն սահմանվեց՝ %1$s</string>
+    <string name="meeting_language_change_note">Կիրառվում է այսուհետ խոսքի նկատմամբ։</string>
+    <string name="meeting_language_switch_unavailable">Այս հանդիպման ժամանակ լեզուն հնարավոր չէ փոխել ուղիղ եթերում</string>
+    <string name="meeting_language_switch_failed">Չհաջողվեց փոխել լեզուն։ Խնդրում ենք նորից փորձել։</string>
+    <string name="meeting_language_hint_auto_english_live">Ինքնորոշումը գտնում է լեզուն վերջնական սղագրության համար։ Ուղիղ ենթագրերը մնում են անգլերեն, եթե լեզու չընտրեք։</string>
+    <string name="meeting_language_hint_delayed">Այս լեզվով ուղիղ ենթագրերը կարող են %1$s րոպե ուշանալ։ Վերջնական սղագրությունը ևս օգտագործում է այս լեզուն, ուստի բազմալեզու հանդիպումների համար թողեք Ինքնորոշումը։</string>
+    <string name="meeting_language_reason_fixed">Ուղիղ եթերի լեզուն սահմանվել է բոտի միանալու պահին և այս հանդիպման ընթացքում չի կարող փոխվել։</string>
+    <string name="meeting_language_reason_not_live">Լեզուն կարելի է փոխել միայն այն ժամանակ, երբ բոտը հանդիպման մեջ է։</string>
+    <string name="meeting_language_switch_not_live">Բոտն այս պահին հանդիպման մեջ չէ, ուստի լեզուն հնարավոր չէ փոխել։</string>
+    <string name="meeting_language_saved_not_live">%1$s լեզուն պահպանվեց վերջնական սղագրության համար, բայց ուղիղ սղագրությունն այս պահին հնարավոր չէր փոխել։</string>
+</resources>

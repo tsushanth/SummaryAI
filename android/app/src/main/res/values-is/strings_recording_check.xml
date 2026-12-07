@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Þetta var mjög stutt</string>
+    <string name="recording_check_short_message">Upptökur sem eru styttri en %1$d sekúndur eru ekki sendar inn. Haltu áfram til að bæta við þessa upptöku eða taktu upp aftur til að skipta henni út.</string>
+    <string name="recording_check_silent_title">Við heyrðum ekkert</string>
+    <string name="recording_check_silent_message">Athugaðu að ekkert hylji hljóðnemann og að slökkt sé ekki á honum. Haltu áfram til að bæta við þessa upptöku eða taktu upp aftur til að skipta henni út.</string>
+    <string name="recording_check_keep_going">Halda áfram</string>
+    <string name="recording_check_record_again">Taka upp aftur</string>
+    <string name="recording_check_upload_anyway">Senda samt inn</string>
+    <string name="delete_audio_title">Eyða þessu hljóði?</string>
+    <string name="delete_audio_message">Þessi upptaka hefur ekki verið send inn. Þegar henni hefur verið eytt er ekki hægt að endurheimta hana.</string>
+</resources>

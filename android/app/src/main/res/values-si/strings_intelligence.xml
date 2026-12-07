@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">සංස්කරණය</string>
+    <string name="save">සුරකින්න</string>
+    <string name="copy">පිටපත් කරන්න</string>
+    <string name="todo_assignee">පවරන ලද්දා (විකල්ප)</string>
+    <string name="todo_due_date">නියමිත දිනය (විකල්ප)</string>
+    <string name="todo_due_date_pick">දිනය තෝරන්න</string>
+    <string name="todo_due_date_clear">දිනය ඉවත් කරන්න</string>
+    <string name="todo_due_chip">නියමිත දිනය %1$s</string>
+    <string name="summary_template_title">සාරාංශ විලාසය</string>
+    <string name="summary_template_current">වත්මන්: %1$s</string>
+    <string name="summary_template_not_set">සකසා නැත (ඔබේ පෙරනිමිය භාවිතා වේ)</string>
+    <string name="summary_template_regenerate">සාරාංශය නැවත සාදන්න</string>
+    <string name="summary_template_regenerating">නැවත සාදමින්…</string>
+    <string name="summary_template_confirm_title">සාරාංශය නැවත සාදන්නද?</string>
+    <string name="summary_template_confirm_message">මෙය වත්මන් සාරාංශය, ප්‍රධාන කරුණු සහ ක්‍රියාකාරී අයිතම නව %1$s අනුවාදයකින් ප්‍රතිස්ථාපනය කරයි. මෙය ආපසු හැරවිය නොහැක.</string>
+    <string name="summary_template_regenerate_confirm">නැවත සාදන්න</string>
+    <string name="summary_template_failed">සාරාංශය නැවත සෑදීමට නොහැකි විය</string>
+    <string name="summary_template_done">සාරාංශය නැවත සාදන ලදී</string>
+    <string name="summary_template_load_failed">සාරාංශ විලාස පූරණය කළ නොහැකි විය</string>
+    <string name="followup_email">පසු විපරම් ඊමේල් කෙටුම්පතක් සාදන්න</string>
+    <string name="followup_email_title">පසු විපරම් ඊමේල්</string>
+    <string name="followup_email_subject">විෂය</string>
+    <string name="followup_email_body">ප්‍රධාන කොටස</string>
+    <string name="followup_email_drafting">කෙටුම්පත් කරමින්…</string>
+    <string name="followup_email_failed">ඊමේල් කෙටුම්පත සෑදීමට නොහැකි විය</string>
+    <string name="followup_email_copied">ඊමේල් පිටපත් කරන ලදී</string>
+    <string name="followup_email_send">යවන්න</string>
+    <string name="followup_email_no_app">ඊමේල් යෙදුමක් හමු නොවීය</string>
+    <string name="action_items_to_todos">මගේ කළ යුතු දෑට එක් කරන්න</string>
+    <string name="action_items_to_todos_adding">එක් කරමින්…</string>
+    <string name="action_items_to_todos_added">ඔබේ කළ යුතු දෑට %1$d ක් එක් කරන ලදී</string>
+    <string name="action_items_to_todos_added_skipped">ඔබේ කළ යුතු දෑට %1$d ක් එක් කරන ලදී (%2$d ක් දැනටමත් ඇත)</string>
+    <string name="action_items_to_todos_none_new">සියලුම ක්‍රියාකාරී අයිතම දැනටමත් ඔබේ කළ යුතු දෑ අතර ඇත</string>
+    <string name="action_items_to_todos_failed">ක්‍රියාකාරී අයිතම කළ යුතු දෑට එක් කිරීමට නොහැකි විය</string>
+    <string name="chat_all_meetings">සියලු රැස්වීම් පුරා ඇසීම</string>
+    <string name="chat_all_meetings_title">ඔබේ රැස්වීම්වලින් ඇසීම</string>
+    <string name="chat_all_meetings_placeholder">උදා: මිල ගණන් පිළිබඳව අප තීරණය කළේ කුමක්ද?</string>
+    <string name="chat_all_meetings_empty_title">ඔබේ සියලු රැස්වීම් පුරා ඇසීම</string>
+    <string name="chat_all_meetings_empty_message">පිළිතුරු ලැබෙන්නේ ඔබේ සාරාංශ සහ පිටපත් වලිනි, ඒවා පැමිණි රැස්වීම් වෙත සබැඳි සමඟින්.</string>
+    <string name="chat_all_meetings_sources">මූලාශ්‍ර</string>
+    <string name="chat_all_meetings_failed">පිළිතුරක් ලබා ගත නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="chat_all_meetings_send">යවන්න</string>
+    <string name="settings_default_template">පෙරනිමි සාරාංශ විලාසය</string>
+    <string name="settings_default_template_hint">ඔබ නිශ්චිත පටිගත කිරීමකට විලාසයක් තෝරන්නේ නැත්නම් නව පටිගත කිරීම් සඳහා භාවිතා වේ</string>
+</resources>

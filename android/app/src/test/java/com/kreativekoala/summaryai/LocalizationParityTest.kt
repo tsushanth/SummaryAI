@@ -32,6 +32,14 @@ class LocalizationParityTest {
         "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv", "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw"
     )
 
+    /**
+     * The 18 languages added in wave 2 (machine translated). Same owner decision as wave 1: privacy, terms and recording-consent
+     * texts fall back to the English default ([englishFallbackKeysForWave1], the same keys).
+     */
+    private val wave2Languages: Set<String> = setOf(
+        "af", "az", "be", "bs", "et", "eu", "gl", "hy", "is", "ka", "kk", "mk", "mn", "ne", "pa", "si", "sq", "ur"
+    )
+
     /** Keys left to the English default in [wave1Languages]. Remove a key here only when a reviewed translation is added. */
     private val englishFallbackKeysForWave1: Set<String> = setOf(
         "privacy_policy", "terms_of_service", "auth_terms_notice", "microphone_permission_rationale",
@@ -113,7 +121,8 @@ class LocalizationParityTest {
         "th" to setOf("other"), "vi" to setOf("other"), "id" to setOf("other"), "ms" to setOf("other"),
         "he" to setOf("one", "two", "many", "other"), "hr" to setOf("one", "few", "other"), "sr" to setOf("one", "few", "other"),
         "sk" to setOf("one", "few", "many", "other"), "lt" to setOf("one", "few", "many", "other"),
-        "sl" to setOf("one", "two", "few", "other"), "lv" to setOf("zero", "one", "other"), "ca" to setOf("one", "many", "other")
+        "sl" to setOf("one", "two", "few", "other"), "lv" to setOf("zero", "one", "other"), "ca" to setOf("one", "many", "other"),
+        "be" to setOf("one", "few", "many", "other"), "bs" to setOf("one", "few", "other")
     )
 
     @Test fun localesConfigListsExactlyTheShippedLanguages() {
@@ -166,7 +175,7 @@ class LocalizationParityTest {
         for (dir in localeDirs()) {
             if (tag(dir.name) in pendingTranslation) continue
             val have = parse(dir).keys
-            val exempt = if (tag(dir.name) in wave1Languages) englishFallbackKeysForWave1 else emptySet()
+            val exempt = if (tag(dir.name) in wave1Languages || tag(dir.name) in wave2Languages) englishFallbackKeysForWave1 else emptySet()
             val missing = default.keys.filter { it !in have && it !in exempt }
             if (missing.isNotEmpty()) problems += "${dir.name}: ${missing.size} missing, first: ${missing.take(5)}"
         }
@@ -178,13 +187,13 @@ class LocalizationParityTest {
         val problems = ArrayList<String>()
         for (key in englishFallbackKeysForWave1) if (key !in default) problems += "allow-list key not in values/: $key"
         val dirs = localeDirs().associateBy { tag(it.name) }
-        for (lang in wave1Languages) {
+        for (lang in wave1Languages + wave2Languages) {
             val dir = dirs[lang]
             if (dir == null) { problems += "$lang folder missing"; continue }
             val have = parse(dir).keys
             for (key in englishFallbackKeysForWave1) if (key in have) problems += "${dir.name}: $key is translated but must fall back to English"
         }
-        for ((lang, dir) in dirs) if (lang !in wave1Languages) {
+        for ((lang, dir) in dirs) if (lang !in wave1Languages && lang !in wave2Languages) {
             val have = parse(dir).keys
             for (key in englishFallbackKeysForWave1) if (key !in have) problems += "${dir.name}: $key missing in an existing language"
         }

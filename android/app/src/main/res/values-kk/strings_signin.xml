@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Кіру қабылданбады (%1$s). Қайталап көріңіз.</string>
+    <string name="calendar_return_connected">%1$s қосылды.</string>
+    <string name="calendar_return_cancelled">Күнтізбе қосылмады: рұқсат берілмеді.</string>
+    <string name="calendar_return_expired">Күнтізбе қосылмады: кіру тым ұзаққа созылды немесе бұрын пайдаланылған. Қайта қосыңыз.</string>
+    <string name="calendar_return_admin_approval">Жұмыс немесе оқу аккаунтыңыз үшін әкімші Meeting Mind қолданбасын бекітуі керек. IT бөліміне хабарласыңыз немесе жеке аккаунтты қосыңыз.</string>
+    <string name="calendar_return_failed">Күнтізбе қосылмады. Бірнеше минуттан кейін қайталап көріңіз.</string>
+    <string name="calendar_no_browser">Кіру бетін ашатын веб-браузер табылмады.</string>
+</resources>

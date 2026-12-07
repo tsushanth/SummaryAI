@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Koosolek keeles %1$s? Puuduta, et seda kasutada.</string>
+    <string name="meeting_language_suggest_note">Keele valimine fikseerib lõpliku transkriptsiooni selles keeles ja reaalajas subtiitrid võivad hilineda mitu minutit. Mitmekeelsete koosolekute jaoks jäta automaatne tuvastus.</string>
+</resources>

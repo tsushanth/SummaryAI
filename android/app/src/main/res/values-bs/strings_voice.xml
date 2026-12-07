@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Dodaj ili pitaj glasom</string>
+    <string name="voice_entry_debrief">Poslušaj izvještaj</string>
+    <string name="voice_sheet_title">Bez ruku</string>
+    <string name="voice_listening">Slušam…</string>
+    <string name="voice_working">Trenutak…</string>
+    <string name="voice_speaking">Govorim…</string>
+    <string name="voice_heard_label">Čuo sam</string>
+    <string name="voice_save">Sačuvaj</string>
+    <string name="voice_edit">Uredi</string>
+    <string name="voice_cancel">Otkaži</string>
+    <string name="voice_undo">Poništi</string>
+    <string name="voice_close">Gotovo</string>
+    <string name="voice_add_to_calendar">Dodaj u kalendar</string>
+    <string name="voice_email_this">Pošalji e-poštom</string>
+    <string name="voice_outward_note">Otvara vaš kalendar ili aplikaciju za e-poštu. Ništa se ne šalje dok ne dodirnete tamo.</string>
+    <string name="voice_try_hint">Probajte: \"dodaj zadatak da pošaljem prezentaciju do petka\", \"koji su mi otvoreni zadaci\" ili \"označi budžetski zadatak kao završen\".</string>
+    <string name="voice_no_calendar_app">Nije pronađena aplikacija kalendara.</string>
+    <string name="voice_no_mail_app">Nije pronađena aplikacija za e-poštu.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">सारांश अन्यत्र पठाउनुहोस्</string>
+    <string name="integrations_desc">प्रत्येक बैठक प्रशोधन भएपछि, MeetingMind ले सारांश र कार्य सूची Webhook, Slack वा Notion मा पठाउन सक्छ। गोप्य कुञ्जीहरू इन्क्रिप्ट गरेर राखिन्छन् र फेरि कहिल्यै देखाइँदैनन्।</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) को ठेगाना</string>
+    <string name="integration_webhook_secret">साइनिङ सिक्रेट (ऐच्छिक)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack इनकमिङ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion इन्टिग्रेसन टोकन</string>
+    <string name="integration_notion_database">Notion डाटाबेस ID</string>
+    <string name="integration_connected">जोडिएको</string>
+    <string name="integration_last_delivery">पछिल्लो डेलिभरी: %1$s</string>
+    <string name="integration_leave_to_keep">बदल्न नयाँ मान हाल्नुहोस्</string>
+    <string name="integration_save">सुरक्षित गर्नुहोस्</string>
+    <string name="integration_test">परीक्षण पठाउनुहोस्</string>
+    <string name="integration_remove">हटाउनुहोस्</string>
+    <string name="integrations_saved">सुरक्षित गरियो।</string>
+    <string name="integrations_removed">हटाइयो।</string>
+    <string name="integrations_test_delivered">परीक्षण पठाइयो।</string>
+    <string name="integrations_test_failed">परीक्षण असफल भयो।</string>
+    <string name="integrations_load_failed">इन्टिग्रेसनहरू लोड गर्न सकिएन।</string>
+    <string name="integrations_save_failed">सुरक्षित गर्न सकिएन।</string>
+    <string name="integrations_remove_failed">हटाउन सकिएन।</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">मिटिङ रेकर्ड गर्नुहोस्</string>
+    <string name="widget_record_label">रेकर्ड</string>
+    <string name="widget_description">आफ्नो होम स्क्रिनबाट रेकर्डिङ सुरु गर्नुहोस्</string>
+    <string name="analytics_title">बोल्ने समय</string>
+    <string name="analytics_questions">प्रश्नहरू: %1$d</string>
+    <string name="analytics_words">शब्दहरू: %1$d</string>
+    <string name="analytics_longest_monologue">सबैभन्दा लामो एकालाप: %1$s (%2$s)</string>
+</resources>

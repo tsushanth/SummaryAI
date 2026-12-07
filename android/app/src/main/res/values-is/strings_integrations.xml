@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Sendu samantektir annað</string>
+    <string name="integrations_desc">Eftir að hver fundur hefur verið unninn getur MeetingMind sent samantektina og verkefnin á Webhook, Slack eða Notion. Leyndarmál eru geymd dulkóðuð og eru aldrei sýnd aftur.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Undirritunarlykill (valfrjálst)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack Incoming Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion samþættingarlykill</string>
+    <string name="integration_notion_database">Notion gagnagrunns-ID</string>
+    <string name="integration_connected">Tengt</string>
+    <string name="integration_last_delivery">Síðasta sending: %1$s</string>
+    <string name="integration_leave_to_keep">Sláðu inn nýtt gildi til að skipta út</string>
+    <string name="integration_save">Vista</string>
+    <string name="integration_test">Senda prufu</string>
+    <string name="integration_remove">Fjarlægja</string>
+    <string name="integrations_saved">Vistað.</string>
+    <string name="integrations_removed">Fjarlægt.</string>
+    <string name="integrations_test_delivered">Prufa send.</string>
+    <string name="integrations_test_failed">Prufa mistókst.</string>
+    <string name="integrations_load_failed">Tókst ekki að hlaða samþættingum.</string>
+    <string name="integrations_save_failed">Tókst ekki að vista.</string>
+    <string name="integrations_remove_failed">Tókst ekki að fjarlægja.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Taka upp fund</string>
+    <string name="widget_record_label">Taka upp</string>
+    <string name="widget_description">Byrjaðu upptöku af heimaskjánum</string>
+    <string name="analytics_title">Taltími</string>
+    <string name="analytics_questions">Spurningar: %1$d</string>
+    <string name="analytics_words">Orð: %1$d</string>
+    <string name="analytics_longest_monologue">Lengsta einræða: %1$s (%2$s)</string>
+</resources>

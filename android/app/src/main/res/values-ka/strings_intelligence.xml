@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">რედაქტირება</string>
+    <string name="save">შენახვა</string>
+    <string name="copy">kopირება</string>
+    <string name="todo_assignee">პასუხისმგებელი (არასავალდებულო)</string>
+    <string name="todo_due_date">ვადა (არასავალდებულო)</string>
+    <string name="todo_due_date_pick">თარიღის არჩევა</string>
+    <string name="todo_due_date_clear">თარიღის გასუფთავება</string>
+    <string name="todo_due_chip">ვადა: %1$s</string>
+    <string name="summary_template_title">რეზიუმეს სტილი</string>
+    <string name="summary_template_current">მიმდინარე: %1$s</string>
+    <string name="summary_template_not_set">არ არის არჩეული (გამოიყენება ნაგულისხმევი)</string>
+    <string name="summary_template_regenerate">რეზიუმეს ხელახლა გენერირება</string>
+    <string name="summary_template_regenerating">მიმდინარეობს ხელახლა გენერირება…</string>
+    <string name="summary_template_confirm_title">რეზიუმე ხელახლა დაგენერირდეს?</string>
+    <string name="summary_template_confirm_message">ეს ჩაანაცვლებს მიმდინარე რეზიუმეს, ძირითად პუნქტებს და სამოქმედო საკითხებს ახალი %1$s ვერსიით. მოქმედების გაუქმება შეუძლებელია.</string>
+    <string name="summary_template_regenerate_confirm">ხელახლა გენერირება</string>
+    <string name="summary_template_failed">რეზიუმეს ხელახლა გენერირება ვერ მოხერხდა</string>
+    <string name="summary_template_done">რეზიუმე ხელახლა დაგენერირდა</string>
+    <string name="summary_template_load_failed">რეზიუმეს სტილების ჩატვირთვა ვერ მოხერხდა</string>
+    <string name="followup_email">შემდგომი წერილის მომზადება</string>
+    <string name="followup_email_title">შემდგომი წერილი</string>
+    <string name="followup_email_subject">თემა</string>
+    <string name="followup_email_body">ტექსტი</string>
+    <string name="followup_email_drafting">მზადდება…</string>
+    <string name="followup_email_failed">წერილის მომზადება ვერ მოხერხდა</string>
+    <string name="followup_email_copied">წერილი დაკოპირდა</string>
+    <string name="followup_email_send">გაგზავნა</string>
+    <string name="followup_email_no_app">ელფოსტის აპი ვერ მოიძებნა</string>
+    <string name="action_items_to_todos">ჩემს ამოცანებში დამატება</string>
+    <string name="action_items_to_todos_adding">ემატება…</string>
+    <string name="action_items_to_todos_added">თქვენს ამოცანებში დაემატა: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">თქვენს ამოცანებში დაემატა: %1$d (უკვე არსებობს: %2$d)</string>
+    <string name="action_items_to_todos_none_new">ყველა სამოქმედო საკითხი უკვე თქვენს ამოცანებშია</string>
+    <string name="action_items_to_todos_failed">სამოქმედო საკითხების ამოცანებში დამატება ვერ მოხერხდა</string>
+    <string name="chat_all_meetings">კითხვა ყველა შეხვედრაზე</string>
+    <string name="chat_all_meetings_title">ჰკითხეთ თქვენს შეხვედრებს</string>
+    <string name="chat_all_meetings_placeholder">მაგ.: რა გადავწყვიტეთ ფასების შესახებ?</string>
+    <string name="chat_all_meetings_empty_title">ჰკითხეთ ყველა თქვენს შეხვედრას</string>
+    <string name="chat_all_meetings_empty_message">პასუხები მომდინარეობს თქვენი რეზიუმეებიდან და ტრანსკრიპტებიდან, შეხვედრების ბმულებით, საიდანაც ისინი აღებულია.</string>
+    <string name="chat_all_meetings_sources">წყაროები</string>
+    <string name="chat_all_meetings_failed">პასუხის მიღება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="chat_all_meetings_send">გაგზავნა</string>
+    <string name="settings_default_template">რეზიუმეს ნაგულისხმევი სტილი</string>
+    <string name="settings_default_template_hint">გამოიყენება ახალი ჩანაწერებისთვის, თუ კონკრეტულისთვის სხვა სტილს არ აირჩევთ</string>
+</resources>

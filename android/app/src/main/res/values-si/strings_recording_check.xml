@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">එය ඉතා කෙටි විය</string>
+    <string name="recording_check_short_message">තත්පර %1$d ට අඩු පටිගත කිරීම් උඩුගත නොකෙරේ. මෙයට එක් කිරීමට දිගටම කරන්න, නැතහොත් මෙය ප්‍රතිස්ථාපනය කිරීමට නැවත පටිගත කරන්න.</string>
+    <string name="recording_check_silent_title">අපට කිසිවක් ඇසුණේ නැත</string>
+    <string name="recording_check_silent_message">මයික්‍රෆෝනය කිසිවකින් වැසී නොමැති බවත් එය ක්‍රියාවිරහිත කර නොමැති බවත් පරීක්ෂා කරන්න. මෙයට එක් කිරීමට දිගටම කරන්න, නැතහොත් මෙය ප්‍රතිස්ථාපනය කිරීමට නැවත පටිගත කරන්න.</string>
+    <string name="recording_check_keep_going">දිගටම කරන්න</string>
+    <string name="recording_check_record_again">නැවත පටිගත කරන්න</string>
+    <string name="recording_check_upload_anyway">කෙසේ වුවත් උඩුගත කරන්න</string>
+    <string name="delete_audio_title">මෙම ශ්‍රව්‍ය මකන්නද?</string>
+    <string name="delete_audio_message">මෙම පටිගත කිරීම උඩුගත කර නොමැත. මකා දැමූ පසු එය ප්‍රකිරීමට නොහැක.</string>
+</resources>

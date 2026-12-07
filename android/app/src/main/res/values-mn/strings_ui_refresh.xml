@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Хийх ажлууд</string>
+    <string name="ui_notes">Тэмдэглэл</string>
+    <string name="ui_loading">Ачаалж байна</string>
+    <string name="ui_transcript_jump_to">%1$s руу очих</string>
+    <string name="ui_transcript_speaker_line">%1$s, %2$s: %3$s</string>
+    <string name="ui_speakers_label">Ярианы оролцогчид</string>
+    <string name="ui_no_recordings_title">Бичлэг алга</string>
+    <string name="ui_no_results_title">Тохирох бичлэг олдсонгүй</string>
+    <string name="ui_clear_search">Хайлтыг арилгах</string>
+    <string name="ui_detailed_summary">Дэлгэрэнгүй хураангуй</string>
+</resources>

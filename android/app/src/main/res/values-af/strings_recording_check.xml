@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Dit was baie kort</string>
+    <string name="recording_check_short_message">Opnames van minder as %1$d sekondes word nie opgelaai nie. Gaan voort om by hierdie een by te voeg, of neem weer op om dit te vervang.</string>
+    <string name="recording_check_silent_title">Ons kon niks hoor nie</string>
+    <string name="recording_check_silent_message">Maak seker niks bedek die mikrofoon nie en dat dit nie afgeskakel is nie. Gaan voort om by hierdie een by te voeg, of neem weer op om dit te vervang.</string>
+    <string name="recording_check_keep_going">Gaan voort</string>
+    <string name="recording_check_record_again">Neem weer op</string>
+    <string name="recording_check_upload_anyway">Laai tog op</string>
+    <string name="delete_audio_title">Vee hierdie oudio uit?</string>
+    <string name="delete_audio_message">Hierdie opname is nie opgelaai nie. Sodra dit uitgevee is, kan dit nie herstel word nie.</string>
+</resources>

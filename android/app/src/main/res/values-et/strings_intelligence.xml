@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Muuda</string>
+    <string name="save">Salvesta</string>
+    <string name="copy">Kopeeri</string>
+    <string name="todo_assignee">Vastutaja (valikuline)</string>
+    <string name="todo_due_date">Tähtaeg (valikuline)</string>
+    <string name="todo_due_date_pick">Vali kuupäev</string>
+    <string name="todo_due_date_clear">Tühjenda kuupäev</string>
+    <string name="todo_due_chip">Tähtaeg %1$s</string>
+    <string name="summary_template_title">Kokkuvõtte stiil</string>
+    <string name="summary_template_current">Praegune: %1$s</string>
+    <string name="summary_template_not_set">Määramata (kasutatakse vaikimisi stiili)</string>
+    <string name="summary_template_regenerate">Loo kokkuvõte uuesti</string>
+    <string name="summary_template_regenerating">Loon uuesti…</string>
+    <string name="summary_template_confirm_title">Kas luua kokkuvõte uuesti?</string>
+    <string name="summary_template_confirm_message">See asendab praeguse kokkuvõtte, põhipunktid ja tegevusülesanded uue versiooniga (%1$s). Seda ei saa tagasi võtta.</string>
+    <string name="summary_template_regenerate_confirm">Loo uuesti</string>
+    <string name="summary_template_failed">Kokkuvõtte uuesti loomine ebaõnnestus</string>
+    <string name="summary_template_done">Kokkuvõte loodi uuesti</string>
+    <string name="summary_template_load_failed">Kokkuvõtte stiile ei õnnestunud laadida</string>
+    <string name="followup_email">Koosta järelmeil</string>
+    <string name="followup_email_title">Järelmeil</string>
+    <string name="followup_email_subject">Teema</string>
+    <string name="followup_email_body">Sisu</string>
+    <string name="followup_email_drafting">Koostan…</string>
+    <string name="followup_email_failed">Meili koostamine ebaõnnestus</string>
+    <string name="followup_email_copied">Meil kopeeritud</string>
+    <string name="followup_email_send">Saada</string>
+    <string name="followup_email_no_app">Meilirakendust ei leitud</string>
+    <string name="action_items_to_todos">Lisa minu ülesannetesse</string>
+    <string name="action_items_to_todos_adding">Lisan…</string>
+    <string name="action_items_to_todos_added">Lisati %1$d ülesannet sinu ülesannetesse</string>
+    <string name="action_items_to_todos_added_skipped">Lisati %1$d ülesannet sinu ülesannetesse (%2$d oli juba olemas)</string>
+    <string name="action_items_to_todos_none_new">Kõik tegevusülesanded on juba sinu ülesannete hulgas</string>
+    <string name="action_items_to_todos_failed">Tegevusülesannete lisamine ülesannetesse ebaõnnestus</string>
+    <string name="chat_all_meetings">Küsi kõigi koosolekute kohta</string>
+    <string name="chat_all_meetings_title">Küsi oma koosolekute kohta</string>
+    <string name="chat_all_meetings_placeholder">nt Mida me hinnastamise kohta otsustasime?</string>
+    <string name="chat_all_meetings_empty_title">Küsi kõigi oma koosolekute kohta</string>
+    <string name="chat_all_meetings_empty_message">Vastused põhinevad sinu kokkuvõtetel ja transkriptsioonidel ning sisaldavad linke koosolekutele, kust need pärinevad.</string>
+    <string name="chat_all_meetings_sources">Allikad</string>
+    <string name="chat_all_meetings_failed">Vastust ei õnnestunud saada. Proovi uuesti.</string>
+    <string name="chat_all_meetings_send">Saada</string>
+    <string name="settings_default_template">Kokkuvõtte vaikestiil</string>
+    <string name="settings_default_template_hint">Kasutatakse uutel salvestustel, kui sa ei vali konkreetsele salvestusele muud stiili</string>
+</resources>

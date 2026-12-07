@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Nevojitet leja e mikrofonit për të dëgjuar.</string>
+    <string name="voice_heard_nothing">Nuk dëgjova asgjë.</string>
+    <string name="voice_recognition_unavailable">Njohja e të folurit nuk është e disponueshme në këtë telefon.</string>
+    <string name="voice_listening_failed">Dëgjimi dështoi. Provoni përsëri.</string>
+    <string name="speech_error_unavailable">Njohja e të folurit nuk është e disponueshme në këtë pajisje</string>
+    <string name="coach_unlock_credits_failed">Kreditet nuk u zhbllokuan dot: %1$s</string>
+    <string name="coach_subscription_unavailable">Abonimi nuk është ende i disponueshëm. Provoni përsëri pas pak.</string>
+</resources>

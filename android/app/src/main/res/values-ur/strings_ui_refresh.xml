@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">ایکشن آئٹمز</string>
+    <string name="ui_notes">نوٹس</string>
+    <string name="ui_loading">لوڈ ہو رہا ہے</string>
+    <string name="ui_transcript_jump_to">%1$s پر جائیں</string>
+    <string name="ui_transcript_speaker_line">%1$s، %2$s پر: %3$s</string>
+    <string name="ui_speakers_label">اسپیکرز</string>
+    <string name="ui_no_recordings_title">ابھی تک کوئی ریکارڈنگ نہیں ہے</string>
+    <string name="ui_no_results_title">کوئی مطابقت رکھنے والی ریکارڈنگ نہیں ملی</string>
+    <string name="ui_clear_search">تلاش صاف کریں</string>
+    <string name="ui_detailed_summary">تفصیلی خلاصہ</string>
+</resources>

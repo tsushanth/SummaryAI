@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Enviar resumos a outros lugares</string>
+    <string name="integrations_desc">Despois de procesar cada reunión, MeetingMind pode enviar o resumo e as tarefas pendentes a un Webhook, Slack ou Notion. Os segredos gárdanse cifrados e non se volven mostrar.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL do Webhook (https)</string>
+    <string name="integration_webhook_secret">Segredo de sinatura (opcional)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">URL do Webhook entrante de Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Token de integración de Notion</string>
+    <string name="integration_notion_database">ID da base de datos de Notion</string>
+    <string name="integration_connected">Conectado</string>
+    <string name="integration_last_delivery">Última entrega: %1$s</string>
+    <string name="integration_leave_to_keep">Introduce un novo valor para substituír</string>
+    <string name="integration_save">Gardar</string>
+    <string name="integration_test">Enviar proba</string>
+    <string name="integration_remove">Eliminar</string>
+    <string name="integrations_saved">Gardado.</string>
+    <string name="integrations_removed">Eliminado.</string>
+    <string name="integrations_test_delivered">Proba entregada.</string>
+    <string name="integrations_test_failed">A proba fallou.</string>
+    <string name="integrations_load_failed">Non se puideron cargar as integracións.</string>
+    <string name="integrations_save_failed">Non se puido gardar.</string>
+    <string name="integrations_remove_failed">Non se puido eliminar.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Gravar reunión</string>
+    <string name="widget_record_label">Gravar</string>
+    <string name="widget_description">Inicia unha gravación desde a pantalla de inicio</string>
+    <string name="analytics_title">Tempo de intervención</string>
+    <string name="analytics_questions">Preguntas: %1$d</string>
+    <string name="analytics_words">Palabras: %1$d</string>
+    <string name="analytics_longest_monologue">Monólogo máis longo: %1$s (%2$s)</string>
+</resources>

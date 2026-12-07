@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">साइन इन स्वीकार गरिएन (%1$s)। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="calendar_return_connected">%1$s जोडियो।</string>
+    <string name="calendar_return_cancelled">क्यालेन्डर जोडिएन: पहुँच दिइएन।</string>
+    <string name="calendar_return_expired">क्यालेन्डर जोडिएन: साइन इन गर्न धेरै समय लाग्यो वा यो पहिले नै प्रयोग भइसकेको थियो। कृपया फेरि जोड्नुहोस्।</string>
+    <string name="calendar_return_admin_approval">तपाईंको कार्यालय वा विद्यालयको खातामा Meeting Mind स्वीकृत गर्न प्रशासक चाहिन्छ। आफ्नो IT टोलीलाई सोध्नुहोस्, वा व्यक्तिगत खाता जोड्नुहोस्।</string>
+    <string name="calendar_return_failed">क्यालेन्डर जोडिएन। कृपया केही मिनेटपछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="calendar_no_browser">साइन इन पेज खोल्न कुनै वेब ब्राउजर फेला परेन।</string>
+</resources>

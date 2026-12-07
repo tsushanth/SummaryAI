@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Bæta við eða spyrja með röddu</string>
+    <string name="voice_entry_debrief">Hlusta á samantekt</string>
+    <string name="voice_sheet_title">Handfrjálst</string>
+    <string name="voice_listening">Hlusta…</string>
+    <string name="voice_working">Augnablik…</string>
+    <string name="voice_speaking">Tala…</string>
+    <string name="voice_heard_label">Ég heyrði</string>
+    <string name="voice_save">Vista</string>
+    <string name="voice_edit">Breyta</string>
+    <string name="voice_cancel">Hætta við</string>
+    <string name="voice_undo">Afturkalla</string>
+    <string name="voice_close">Lokið</string>
+    <string name="voice_add_to_calendar">Bæta í dagatal</string>
+    <string name="voice_email_this">Senda þetta í tölvupósti</string>
+    <string name="voice_outward_note">Opnar dagatals- eða póstforritið þitt. Ekkert er sent fyrr en þú ýtir á hnapp þar.</string>
+    <string name="voice_try_hint">Prófaðu: \"bættu við aðgerðaatriði um að senda kynninguna fyrir föstudag\", \"hver eru opnu verkefnin mín\" eða \"merktu fjárhagsáætlunaratriðið sem lokið\".</string>
+    <string name="voice_no_calendar_app">Ekkert dagatalsforrit fannst.</string>
+    <string name="voice_no_mail_app">Ekkert póstforrit fannst.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Јазик на транскрипција</string>
+    <string name="meeting_language_auto">Автоматско откривање</string>
+    <string name="meeting_language_hint">Автоматското откривање работи за повеќето состаноци. Изберете јазик ако транскриптот не е точен. Вашиот избор се паметi.</string>
+    <string name="meeting_language_dialog_title">Јазик на транскрипција</string>
+    <string name="meeting_language_change">Промени јазик</string>
+    <string name="meeting_language_active">Јазик: %1$s</string>
+    <string name="meeting_language_changed">Јазикот на транскрипција е поставен на %1$s</string>
+    <string name="meeting_language_change_note">Важи за говорот од сега натаму.</string>
+    <string name="meeting_language_switch_unavailable">Јазикот на овој состанок не може да се промени во живо</string>
+    <string name="meeting_language_switch_failed">Јазикот не можеше да се промени. Обидете се повторно.</string>
+    <string name="meeting_language_hint_auto_english_live">Автоматското откривање го наоѓа јазикот за конечниот транскрипт. Титловите во живо остануваат на англиски, освен ако не изберете јазик.</string>
+    <string name="meeting_language_hint_delayed">Титловите во живо на овој јазик може да задocнат %1$s минути. Конечниот транскрипт го користи истиот јазик, па за состаноци со мешани јазици оставете Автоматско откривање.</string>
+    <string name="meeting_language_reason_fixed">Јазикот во живо беше поставен кога ботот се приклучи и не може да се менува за време на овој состанок.</string>
+    <string name="meeting_language_reason_not_live">Јазикот може да се менува само додека ботот е на состанокот.</string>
+    <string name="meeting_language_switch_not_live">Ботот моментално не е на состанокот, па јазикот не може да се промени.</string>
+    <string name="meeting_language_saved_not_live">Зачуван е %1$s за конечниот транскрипт, но транскриптот во живо не можеше да се префрли сега.</string>
+</resources>

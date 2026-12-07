@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">सुन्नका लागि माइक्रोफोनको अनुमति चाहिन्छ।</string>
+    <string name="voice_heard_nothing">मैले केही सुनिनँ।</string>
+    <string name="voice_recognition_unavailable">यो फोनमा स्पीच रिकग्निसन उपलब्ध छैन।</string>
+    <string name="voice_listening_failed">सुन्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="speech_error_unavailable">यो यन्त्रमा स्पीच रिकग्निसन उपलब्ध छैन</string>
+    <string name="coach_unlock_credits_failed">क्रेडिट अनलक गर्न सकिएन: %1$s</string>
+    <string name="coach_subscription_unavailable">सदस्यता अहिले उपलब्ध छैन। कृपया केही समयपछि फेरि प्रयास गर्नुहोस्।</string>
+</resources>

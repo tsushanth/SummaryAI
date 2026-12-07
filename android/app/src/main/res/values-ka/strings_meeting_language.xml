@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ტრანსკრიფციის ენა</string>
+    <string name="meeting_language_auto">ავტომატური ამოცნობა</string>
+    <string name="meeting_language_hint">ავტომატური ამოცნობა უმეტეს შეხვედრას შეესაბამება. თუ ტრანსკრიპტი არასწორია, აირჩიეთ ენა. თქვენი არჩევანი დამახსოვრებულია.</string>
+    <string name="meeting_language_dialog_title">ტრანსკრიფციის ენა</string>
+    <string name="meeting_language_change">ენის შეცვლა</string>
+    <string name="meeting_language_active">ენა: %1$s</string>
+    <string name="meeting_language_changed">ტრანსკრიფციის ენად დაყენდა %1$s</string>
+    <string name="meeting_language_change_note">ვრცელდება მომავალ საუბარზე.</string>
+    <string name="meeting_language_switch_unavailable">ამ შეხვედრაში ენის შეცვლა პირდაპირი ეთერის დროს შეუძლებელია</string>
+    <string name="meeting_language_switch_failed">ენის შეცვლა ვერ მოხერხდა. გთხოვთ, სცადოთ ხელახლა.</string>
+    <string name="meeting_language_hint_auto_english_live">ავტომატური ამოცნობა საბოლოო ტრანსკრიპტისთვის ენას თავად პოულობს. პირდაპირი სუბტიტრები ინგლისურად რჩება, სანამ ენას არ აირჩევთ.</string>
+    <string name="meeting_language_hint_delayed">ამ ენაზე პირდაპირი სუბტიტრები შეიძლება %1$s წუთით დაგვიანდეს. საბოლოო ტრანსკრიპტიც ამ ენას გამოიყენებს, ამიტომ შერეულენოვანი შეხვედრებისთვის დატოვეთ ავტომატური ამოცნობა.</string>
+    <string name="meeting_language_reason_fixed">პირდაპირი ენა დაყენდა ბოტის შეერთებისას და ამ შეხვედრის დროს ვერ შეიცვლება.</string>
+    <string name="meeting_language_reason_not_live">ენის შეცვლა მხოლოდ მაშინ შეიძლება, როცა ბოტი შეხვედრაშია.</string>
+    <string name="meeting_language_switch_not_live">ბოტი ახლა შეხვედრაში არ არის, ამიტომ ენის შეცვლა შეუძლებელია.</string>
+    <string name="meeting_language_saved_not_live">%1$s შენახულია საბოლოო ტრანსკრიპტისთვის, მაგრამ პირდაპირი ტრანსკრიპტის გადართვა ახლა ვერ მოხერხდა.</string>
+</resources>

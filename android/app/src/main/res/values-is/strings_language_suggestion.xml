@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Fundur á %1$s? Ýttu til að nota það.</string>
+    <string name="meeting_language_suggest_note">Ef þú velur tungumál er lokaafritið fest við það tungumál og textun í beinni getur borist nokkrum mínútum of seint. Haltu sjálfvirkri greiningu fyrir fundi á blönduðum tungumálum.</string>
+</resources>

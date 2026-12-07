@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Оваа снимка не може да се најде.</string>
+    <string name="api_error_recording_not_transcribed">Оваа снимка сè уште се транскрибира. Обидете се повторно по малку.</string>
+    <string name="api_error_transcript_unavailable">Сè уште нема транскрипт за оваа снимка.</string>
+    <string name="api_error_todo_not_found">Оваа задача не може да се најде.</string>
+    <string name="api_error_calendar_provider_unavailable">Овој давател на календар сè уште не е достапен.</string>
+    <string name="api_error_not_found">Не го најдовме тоа што го побаравте.</string>
+    <string name="api_error_rate_limited">Премногу барања. Почекајте малку и обидете се повторно.</string>
+    <string name="api_error_unauthorized">Најавете се повторно за да продолжите.</string>
+    <string name="api_error_forbidden">Немате пристап до ова.</string>
+    <string name="api_error_invalid_request">Барањето не беше важечко. Проверете го и обидете се повторно.</string>
+    <string name="api_error_server">Настана грешка кај нас. Обидете се повторно.</string>
+    <string name="api_error_network">Серверот не може да се достигне. Проверете ја врската и обидете се повторно.</string>
+    <string name="calendar_demo_mode_message">Интеграцијата со календарот бара најава со Google. Одјавете се и најавете се со вашата сметка на Google за да ја користите оваа функција.</string>
+    <string name="server_title_call_with">Повик со %1$s</string>
+    <string name="server_title_call_to">Повик до %1$s</string>
+    <string name="server_speaker_numbered">Говорник %1$d</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">İstənilən şeyi 30 saniyə qeyd edin, hətta sadəcə danışın, və xülasənizin necə yarandığını izləyin.</string>
+    <string name="first_run_mic_note">Mikrofondan yalnız siz qeydə aldıqda istifadə edirik.</string>
+    <string name="first_run_record">Qeydə almaq üçün toxunun</string>
+    <string name="first_run_see_sample">Və ya əvvəlcə nümunə görüşə baxın</string>
+    <string name="sample_cta_title">İndi özünüz cəhd edin</string>
+    <string name="sample_cta_button">Özünüz qeyd edin</string>
+    <string name="sample_chat_locked">Sual vermək üçün öz görüşünüzü qeyd edin.</string>
+    <string name="sample_badge">Nümunə, uydurmadır</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Hierdie opname kon nie gevind word nie.</string>
+    <string name="api_error_recording_not_transcribed">Hierdie opname word nog getranskribeer. Probeer asseblief oor \'n oomblik weer.</string>
+    <string name="api_error_transcript_unavailable">Daar is nog nie \'n transkripsie vir hierdie opname nie.</string>
+    <string name="api_error_todo_not_found">Hierdie taak kon nie gevind word nie.</string>
+    <string name="api_error_calendar_provider_unavailable">Hierdie kalenderverskaffer is nog nie beskikbaar nie.</string>
+    <string name="api_error_not_found">Ons kon nie vind waarna jy gevra het nie.</string>
+    <string name="api_error_rate_limited">Te veel versoeke. Wag asseblief \'n oomblik en probeer weer.</string>
+    <string name="api_error_unauthorized">Meld asseblief weer aan om voort te gaan.</string>
+    <string name="api_error_forbidden">Jy het nie toegang hiertoe nie.</string>
+    <string name="api_error_invalid_request">Daardie versoek was nie geldig nie. Kontroleer dit asseblief en probeer weer.</string>
+    <string name="api_error_server">Iets het aan ons kant verkeerd gegaan. Probeer asseblief weer.</string>
+    <string name="api_error_network">Kon nie die bediener bereik nie. Kontroleer jou verbinding en probeer weer.</string>
+    <string name="calendar_demo_mode_message">Kalenderintegrasie vereis aanmelding met Google. Meld asseblief af en meld aan met jou Google-rekening om hierdie funksie te gebruik.</string>
+    <string name="server_title_call_with">Oproep met %1$s</string>
+    <string name="server_title_call_to">Oproep na %1$s</string>
+    <string name="server_speaker_numbered">Spreker %1$d</string>
+</resources>

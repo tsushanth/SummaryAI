@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ਬੋਟ ਸ਼ਾਮਲ ਹੋ ਰਿਹਾ ਹੈ</string>
+    <string name="bot_status_joining_body">ਇਸ ਵਿੱਚ ਆਮ ਤੌਰ \'ਤੇ ਇੱਕ ਮਿੰਟ ਤੋਂ ਘੱਟ ਲੱਗਦਾ ਹੈ।</string>
+    <string name="bot_status_waiting_title">ਬੋਟ ਨੂੰ ਅੰਦਰ ਆਉਣ ਦਿਓ</string>
+    <string name="bot_status_waiting_body">ਬੋਟ ਅੰਦਰ ਆਉਣ ਦੀ ਉਡੀਕ ਕਰ ਰਿਹਾ ਹੈ। ਆਪਣੀ ਮੀਟਿੰਗ ਵਿੱਚ Meeting Mind (ਜਾਂ ਤੁਹਾਡੇ ਚੁਣੇ ਬੋਟ ਦਾ ਨਾਮ) ਨੂੰ ਦਾਖ਼ਲ ਕਰੋ। ਇਹ 10 ਮਿੰਟ ਬਾਅਦ ਹਾਰ ਮੰਨ ਲੈਂਦਾ ਹੈ।</string>
+    <string name="bot_status_in_call_title">ਲਗਭਗ ਤਿਆਰ</string>
+    <string name="bot_failed_title">ਬੋਟ ਨੇ ਇਹ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਨਹੀਂ ਕੀਤੀ</string>
+    <string name="bot_failed_not_admitted">ਕਿਸੇ ਨੇ ਵੇਟਿੰਗ ਰੂਮ ਤੋਂ ਬੋਟ ਨੂੰ ਸਮੇਂ ਸਿਰ ਅੰਦਰ ਨਹੀਂ ਆਉਣ ਦਿੱਤਾ। ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ ਅਤੇ ਜਦੋਂ ਇਹ ਪੁੱਛੇ ਤਾਂ ਇਸਨੂੰ ਦਾਖ਼ਲ ਕਰੋ।</string>
+    <string name="bot_failed_removed_waiting">ਬੋਟ ਨੂੰ ਵੇਟਿੰਗ ਰੂਮ ਵਿੱਚੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ। ਮੇਜ਼ਬਾਨ ਨੂੰ ਇਸਨੂੰ ਅੰਦਰ ਆਉਣ ਦੇਣ ਲਈ ਕਹੋ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_not_started">ਮੀਟਿੰਗ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ ਸੀ। ਮੀਟਿੰਗ ਸ਼ੁਰੂ ਕਰੋ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_passcode">ਮੀਟਿੰਗ ਦਾ ਪਾਸਕੋਡ ਗਲਤ ਸੀ ਜਾਂ ਮੌਜੂਦ ਨਹੀਂ ਸੀ। ਪਾਸਕੋਡ ਸਮੇਤ ਪੂਰਾ ਸੱਦਾ ਲਿੰਕ ਪੇਸਟ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_link">ਮੀਟਿੰਗ ਨਹੀਂ ਮਿਲੀ। ਲਿੰਕ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_sign_in">ਇਹ ਮੀਟਿੰਗ ਸਿਰਫ਼ ਸਾਈਨ ਇਨ ਕੀਤੇ ਜਾਂ ਰਜਿਸਟਰਡ ਲੋਕਾਂ ਨੂੰ ਹੀ ਦਾਖ਼ਲ ਹੋਣ ਦਿੰਦੀ ਹੈ। ਮੇਜ਼ਬਾਨ ਨੂੰ ਮਹਿਮਾਨਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਕਹੋ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_blocked">ਮੀਟਿੰਗ ਨੇ ਬੋਟ ਨੂੰ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਦਿੱਤੀ। ਮੇਜ਼ਬਾਨ ਨੂੰ ਇਜਾਜ਼ਤ ਦੇਣ ਲਈ ਕਹੋ, ਫਿਰ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="bot_failed_generic">ਬੋਟ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਮੀਟਿੰਗ ਲਿੰਕ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਸ਼ਾਮਲ ਹੋਵੋ।</string>
+    <string name="coach_starting">AI ਕੋਚ ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="coach_listening_hint">ਜਦੋਂ ਬੋਟ ਮੀਟਿੰਗ ਵਿੱਚ ਹੋਵੇ ਅਤੇ ਲੋਕ ਬੋਲ ਰਹੇ ਹੋਣ, ਤਾਂ ਲਗਭਗ ਹਰ 30 ਸਕਿੰਟ ਬਾਅਦ ਸੁਝਾਅ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ।</string>
+    <string name="coach_reconnecting">ਦੁਬਾਰਾ ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="coach_stop">ਬੰਦ ਕਰੋ</string>
+    <string name="coach_ended">AI ਕੋਚ ਸਮਾਪਤ ਹੋ ਗਿਆ ਹੈ।</string>
+    <string name="coach_ended_not_admitted">AI ਕੋਚ ਬੰਦ ਹੋ ਗਿਆ ਕਿਉਂਕਿ ਬੋਟ ਨੂੰ ਮੀਟਿੰਗ ਵਿੱਚ ਅੰਦਰ ਨਹੀਂ ਆਉਣ ਦਿੱਤਾ ਗਿਆ।</string>
+    <string name="coach_ended_bot_failed">AI ਕੋਚ ਬੰਦ ਹੋ ਗਿਆ ਕਿਉਂਕਿ ਬੋਟ ਮੀਟਿੰਗ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋ ਸਕਿਆ।</string>
+    <string name="coach_ended_no_speech">AI ਕੋਚ ਕੋਈ ਬੋਲਚਾਲ ਸੁਣੇ ਬਿਨਾਂ ਸਮਾਪਤ ਹੋ ਗਿਆ।</string>
+    <string name="coach_ended_model_failed">ਸਾਡੇ ਪਾਸੇ ਦੀ ਸਮੱਸਿਆ ਕਾਰਨ AI ਕੋਚ ਸੁਝਾਅ ਨਹੀਂ ਬਣਾ ਸਕਿਆ।</string>
+    <string name="coach_credit_returned">ਤੁਹਾਡਾ ਸੈਸ਼ਨ ਕ੍ਰੈਡਿਟ ਵਾਪਸ ਕਰ ਦਿੱਤਾ ਗਿਆ।</string>
+    <string name="coach_no_credit_used">ਕੋਈ ਕ੍ਰੈਡਿਟ ਨਹੀਂ ਵਰਤਿਆ ਗਿਆ।</string>
+    <string name="coach_error_no_credits">AI ਕੋਚ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ ਕਿਉਂਕਿ ਤੁਹਾਡੇ ਕੋਲ ਕੋਈ ਸੈਸ਼ਨ ਬਾਕੀ ਨਹੀਂ ਹੈ।</string>
+    <string name="coach_error_meeting_over">AI ਕੋਚ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ ਕਿਉਂਕਿ ਬੋਟ ਹੁਣ ਮੀਟਿੰਗ ਵਿੱਚ ਨਹੀਂ ਹੈ।</string>
+    <string name="coach_error_generic">AI ਕੋਚ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="coach_join_hint">ਸੁਝਾਅ ਇਸ ਐਪ ਵਿੱਚ, ਮੀਟਿੰਗ ਦੇ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਟੈਬ \'ਤੇ ਦਿਖਾਈ ਦਿੰਦੇ ਹਨ। ਜਦੋਂ ਬੋਟ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਪੁੱਛੇ ਤਾਂ ਉਸਨੂੰ ਦਾਖ਼ਲ ਕਰੋ।</string>
+    <string name="coach_delayed_language">ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਲਾਈਵ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਕਈ ਮਿੰਟ ਦੇਰੀ ਨਾਲ ਆਉਂਦੀ ਹੈ, ਇਸ ਲਈ ਸੁਝਾਅ ਵੀ ਦੇਰ ਨਾਲ ਆਉਣਗੇ।</string>
+</resources>
