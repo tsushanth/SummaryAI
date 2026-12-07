@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -24,6 +26,11 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -83,7 +90,28 @@ internal fun TranscriptTab(
             } else {
                 -1
             }
+            val listState = rememberLazyListState()
+            var following by remember { mutableStateOf(true) }
+            // A hand drag pauses following; programmatic scrolls emit no drag interactions.
+            LaunchedEffect(listState) {
+                listState.interactionSource.interactions.collect {
+                    if (it is DragInteraction.Start) following = false
+                }
+            }
+            LaunchedEffect(activeIndex, following) {
+                val layout = listState.layoutInfo
+                val lastFullyVisible = layout.visibleItemsInfo
+                    .lastOrNull { it.offset + it.size <= layout.viewportEndOffset }?.index ?: -1
+                val target = transcriptAutoScrollTarget(
+                    activeIndex = activeIndex,
+                    following = following,
+                    firstVisibleIndex = listState.firstVisibleItemIndex,
+                    lastFullyVisibleIndex = lastFullyVisible
+                )
+                if (target != null) listState.animateScrollToItem(target)
+            }
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -94,12 +122,32 @@ internal fun TranscriptTab(
                         speakerNames = transcript.speakerNames,
                         isActive = index == activeIndex,
                         canSeek = canSeek,
-                        onSeek = { onSeekTo((segment.startTime * 1000).toLong()) }
+                        onSeek = {
+                            following = true
+                            onSeekTo((segment.startTime * 1000).toLong())
+                        }
                     )
                 }
             }
         }
     }
+}
+
+/**
+ * The list index to scroll to so the playing segment comes into view, or null when no
+ * scroll is needed: following is paused, nothing is playing, or the segment is already
+ * fully visible. Scrolls to [contextAbove] rows before it so the lead-in stays on screen.
+ */
+internal fun transcriptAutoScrollTarget(
+    activeIndex: Int,
+    following: Boolean,
+    firstVisibleIndex: Int,
+    lastFullyVisibleIndex: Int,
+    contextAbove: Int = 1
+): Int? {
+    if (!following || activeIndex < 0) return null
+    if (activeIndex in firstVisibleIndex..lastFullyVisibleIndex) return null
+    return (activeIndex - contextAbove).coerceAtLeast(0)
 }
 
 @Composable
