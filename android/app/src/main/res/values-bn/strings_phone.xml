@@ -28,7 +28,7 @@
     <string name="phone_error_too_soon">আরেকটি কলের অনুরোধ করার আগে এক মিনিট অপেক্ষা করুন।</string>
     <string name="phone_error_verify_limit">যাচাইকরণ কল অনেক বেশি হয়ে গেছে। আগামীকাল আবার চেষ্টা করুন।</string>
     <string name="phone_error_number_busy">এই নম্বরে একটি যাচাইকরণ কল ইতিমধ্যে চলছে। ১০ মিনিট পরে আবার চেষ্টা করুন।</string>
-    <string name="phone_error_unavailable">ফোন কল এখন उपलब्ध নয়। পরে আবার চেষ্টা করুন।</string>
+    <string name="phone_error_unavailable">এখন ফোন কল উপলব্ধ নেই। পরে আবার চেষ্টা করুন।</string>
     <string name="phone_error_minutes_used">এই মাসের জন্য আপনার বিনামূল্যের কল মিনিট শেষ হয়ে গেছে।</string>
     <string name="phone_error_number_in_use">এই নম্বরটি ইতিমধ্যে অন্য একটি অ্যাকাউন্টে নিবন্ধিত। এটি আপনার হলে সহায়তার সাথে যোগাযোগ করুন।</string>
     <string name="phone_error_already_verified">এই নম্বরটি ইতিমধ্যে যাচাই করা হয়েছে।</string>
