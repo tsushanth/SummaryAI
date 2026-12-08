@@ -4,6 +4,8 @@ import './globals.css';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import WebFailureReporter from '@/components/WebFailureReporter'
 import { OutreachCapture } from '@/components/OutreachAttribution'
+import GaugemintTag from '@/components/analytics/GaugemintTag'
+import FirstSourceCapture from '@/components/analytics/FirstSourceCapture'
 
 // UI + headings: a grotesk with newsroom roots. Reading text (summaries, transcripts): a text serif.
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -55,6 +57,8 @@ export default function RootLayout({
       <body className={`${sans.variable} ${serif.variable} font-sans`}>
         <WebFailureReporter />
         <OutreachCapture />
+        <FirstSourceCapture />
+        <GaugemintTag />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
