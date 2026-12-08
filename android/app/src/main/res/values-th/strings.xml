@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">โหลดการตั้งค่านี้ไม่ได้ โปรดตรวจสอบการเชื่อมต่อของคุณ</string>
     <string name="voice_assistant_save_error">บันทึกการเปลี่ยนแปลงของคุณไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="onboarding_transcribe_desc">ได้ข้อความถอดเสียงที่แม่นยำพร้อมระบุตัวผู้พูดในกว่า 30 ภาษา</string>
+
+    <string name="update_ready">อัปเดตพร้อมแล้ว</string>
+    <string name="update_restart">เริ่มใหม่</string>
 </resources>

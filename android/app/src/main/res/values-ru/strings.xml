@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">Не удалось загрузить эту настройку. Проверьте подключение.</string>
     <string name="voice_assistant_save_error">Не удалось сохранить изменение. Проверьте подключение и повторите попытку.</string>
     <string name="onboarding_transcribe_desc">Получайте точные расшифровки с определением говорящих более чем на 30 языках</string>
+
+    <string name="update_ready">Обновление готово</string>
+    <string name="update_restart">Перезапустить</string>
 </resources>

@@ -150,6 +150,10 @@ fun MeetingMindNavGraph(
     phoneEnabled: Boolean = false,
     // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
     calendarReturnPending: Boolean = false,
+    // Where app-wide banners (the "Update ready" prompt) are shown; null = none.
+    snackbarHostState: SnackbarHostState? = null,
+    // Told whenever the visible screen changes (null while the graph is not ready).
+    onRouteChanged: (String?) -> Unit = {},
     navController: NavHostController = rememberNavController()
 ) {
     // Only compute startDestination once on initial composition.
@@ -212,6 +216,7 @@ fun MeetingMindNavGraph(
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+    LaunchedEffect(currentDestination?.route) { onRouteChanged(currentDestination?.route) }
 
     // The NavHost below sets its graph only once the Scaffold lays it out; a link that starts the app arrives earlier.
     val graphReady = navBackStackEntry != null
@@ -253,6 +258,7 @@ fun MeetingMindNavGraph(
     CompositionLocalProvider(LocalTabReselection provides tabReselectionState) {
         Scaffold(
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
             bottomBar = {
                 if (showBottomNav) {
                     NavigationBar {

@@ -241,4 +241,7 @@
     <string name="language_portuguese">ພາສາໂປຕຸເກັດ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ພາສາຮິນດີ</string>
+
+    <string name="update_ready">ອັບເດດພ້ອມແລ້ວ</string>
+    <string name="update_restart">ເລີ່ມໃໝ່</string>
 </resources>

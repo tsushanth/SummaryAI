@@ -245,4 +245,7 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+
+    <string name="update_ready">A frissítés készen áll</string>
+    <string name="update_restart">Újraindítás</string>
 </resources>

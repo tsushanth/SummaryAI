@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">Không thể tải cài đặt này. Hãy kiểm tra kết nối của bạn.</string>
     <string name="voice_assistant_save_error">Không thể lưu thay đổi của bạn. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="onboarding_transcribe_desc">Nhận bản chép lời chính xác kèm nhận diện người nói bằng hơn 30 ngôn ngữ</string>
+
+    <string name="update_ready">Bản cập nhật đã sẵn sàng</string>
+    <string name="update_restart">Khởi động lại</string>
 </resources>
