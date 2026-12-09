@@ -22,6 +22,12 @@
  * language outside the set discards its result. Both cases use Deepgram (or, where Deepgram is unavailable, keep going with the
  * candidate rather than fail the recording).
  *
+ * NO_SPEECH_SONIOX_RETRY=true (default off; only 'true' or '1' turn it on) applies to the default Deepgram mode only: when Deepgram returns an
+ * EMPTY transcript for audio of NO_SPEECH_RETRY_MIN_SECONDS (120 s) or more, ONE Soniox call is made. Words from Soniox are used (the stored
+ * provider is then soniox); if Soniox is also empty, errors, or is not configured, the original empty Deepgram result is returned unchanged
+ * (the caller then writes NO_SPEECH exactly as before). Never retried when STT_PROVIDER is soniox / readaloud / shadow (soniox and readaloud
+ * already fall back to Deepgram on an empty result; shadow would send the audio to Soniox a second time). No loop: at most one retry.
+ *
  * Other env: SONIOX_API_KEY, READALOUD_STT_URL, READALOUD_STT_TOKEN, READALOUD_STT_TIMEOUT_MS, STT_SHADOW_TIMEOUT_MS (default
  * 900000), STT_SHADOW_SAMPLE_RATE (0..1, default 1), STT_SHADOW_MAX_RUNS (stop shadowing once the table has this many rows;
  * default unlimited).
@@ -51,6 +57,8 @@ export interface SttResult {
   /** The provider that actually produced `transcript` (after any fallback). */
   provider: string;
   model: string;
+  /** Every provider that was called for this recording, in order (more than one after a fallback or the NO_SPEECH retry). Absent on the single-call paths. */
+  providersCalled?: string[];
 }
 export interface SttDeps {
   deepgram: SttProvider;
@@ -134,7 +142,50 @@ export async function transcribeAudio(
   if (mode === 'soniox') return transcribeWithCandidate(d, sonioxCandidate(d), fileData, filePath, opts);
   if (mode === 'readaloud') return transcribeWithCandidate(d, readaloudCandidate(d, durationHintSeconds), fileData, filePath, opts);
   if (mode === 'shadow') return transcribeWithShadow(d, fileData, filePath, opts, recordingId, userId, durationHintSeconds);
-  return toResult(d.deepgram, await d.deepgram.transcribe(fileData, filePath, opts));
+  return transcribeDeepgramWithEmptyRetry(d, fileData, filePath, opts, durationHintSeconds);
+}
+
+/** Audio at least this long that Deepgram returns no words for gets one Soniox retry (when NO_SPEECH_SONIOX_RETRY is on). */
+export const NO_SPEECH_RETRY_MIN_SECONDS = 120;
+
+/** NO_SPEECH_SONIOX_RETRY: default OFF; only 'true' or '1' (any case) turn it on. */
+export function isNoSpeechSonioxRetryEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  const v = String(env.NO_SPEECH_SONIOX_RETRY ?? '').trim().toLowerCase();
+  return v === 'true' || v === '1';
+}
+
+/**
+ * Default (Deepgram) mode. Deepgram first, exactly as before. Only when the flag is on, Deepgram's transcript is empty, the audio is at
+ * least NO_SPEECH_RETRY_MIN_SECONDS long and Soniox is configured: ONE Soniox call. Any Soniox failure or empty result returns Deepgram's
+ * original empty result, so the outcome is never worse than today's NO_SPEECH. Called only from the 'deepgram' mode branch of
+ * transcribeAudio, so the retry cannot recurse or repeat.
+ */
+async function transcribeDeepgramWithEmptyRetry(d: SttDeps, fileData: Blob, filePath: string, opts: SttOptions, durationHintSeconds?: number): Promise<SttResult> {
+  const primary = await d.deepgram.transcribe(fileData, filePath, opts);
+  if (!isEmpty(primary) || !isNoSpeechSonioxRetryEnabled(d.env)) return toResult(d.deepgram, primary);
+
+  // Provider-measured length first (the client-reported one may be missing or wrong); unknown length = no retry.
+  const measured = primary.durationSeconds;
+  const seconds = typeof measured === 'number' && measured > 0 ? measured : Number(durationHintSeconds);
+  if (!Number.isFinite(seconds) || seconds < NO_SPEECH_RETRY_MIN_SECONDS) return toResult(d.deepgram, primary);
+  if (!hasSonioxKey(d.env)) {
+    console.warn('[STT] NO_SPEECH_SONIOX_RETRY is on but SONIOX_API_KEY is not set; keeping the empty Deepgram result');
+    return toResult(d.deepgram, primary);
+  }
+
+  const secs = Math.round(seconds);
+  console.log(`[STT] deepgram returned no words for ${secs}s of audio; retrying once with soniox`);
+  try {
+    const retry = await d.soniox.transcribe(fileData, filePath, opts);
+    if (!isEmpty(retry)) {
+      console.log(`[STT] no-speech retry: transcript from soniox (${retry.wordCount} words, ${secs}s audio); providers called: deepgram, soniox`);
+      return { ...toResult(d.soniox, retry), providersCalled: [d.deepgram.name, d.soniox.name] };
+    }
+    console.log(`[STT] no-speech retry: soniox also returned no words (${secs}s audio); keeping the deepgram result`);
+  } catch (e) {
+    console.warn(`[STT] no-speech retry: soniox failed (${classifyProviderError(e)}); keeping the deepgram result`);
+  }
+  return { ...toResult(d.deepgram, primary), providersCalled: [d.deepgram.name, d.soniox.name] };
 }
 
 interface Candidate {
