@@ -41,11 +41,13 @@ data class RecordingUiState(
     /** Brand-new user who has not started a recording yet: the Record screen shows its one-line prompt. */
     val firstRun: Boolean = false,
     /** Set when Stop found a recording not worth uploading; the recorder is paused until the user chooses. */
-    val held: HeldRecording? = null
+    val held: HeldRecording? = null,
+    /** A recording in progress has read exactly zero for [RecordingCheck.LIVE_SILENCE_SECONDS]: the mic gives nothing. */
+    val silenceWarning: Boolean = false
 )
 
-data class HeldRecording(val problem: RecordingProblem, val durationSeconds: Int) {
-    val canUploadAnyway: Boolean get() = RecordingCheck.canUploadAnyway(problem, durationSeconds)
+data class HeldRecording(val problem: RecordingProblem, val durationSeconds: Int, val peak: Int? = null) {
+    val canUploadAnyway: Boolean get() = RecordingCheck.canUploadAnyway(problem, durationSeconds, peak)
 }
 
 @HiltViewModel
@@ -66,6 +68,9 @@ class RecordingViewModel @Inject constructor(
     private var isBound = false
     /** Set by a record tap; consumed when the service actually reports recording (a failed start never counts). */
     private var startRequested = false
+    /** A record tap that had to ask for the microphone first: the grant answer then starts the recording. */
+    private val startAfterGrant = StartAfterGrant()
+    private var silenceWarningReported = false
     private var recordingObserverJob: Job? = null
     private var uploadObserverJob: Job? = null
 
@@ -84,8 +89,16 @@ class RecordingViewModel @Inject constructor(
                         RecordSteps.track(RecordStepNames.STARTED, "again" to false)
                         firstRunState.finish()
                     }
+                    val silent = state.isRecording && RecordingCheck.liveSilenceWarning(state.durationSeconds, state.peak)
+                    if (silent && !silenceWarningReported) {
+                        silenceWarningReported = true
+                        RecordSteps.step("live_silent_warning", "seconds" to state.durationSeconds)
+                    } else if (state.durationSeconds < RecordingCheck.LIVE_SILENCE_SECONDS) {
+                        silenceWarningReported = false // a new recording (first start or "Record again")
+                    }
                     _uiState.value = _uiState.value.copy(
                         recordingState = state,
+                        silenceWarning = silent,
                         // A recording stopped from the notification has nothing left to ask about.
                         held = _uiState.value.held.takeIf { state.isRecording }
                     )
@@ -156,16 +169,27 @@ class RecordingViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(title = title)
     }
 
-    /** The user tapped a record button (funnel event only; the caller then starts or requests permission). */
-    fun onRecordTapped() {
+    /**
+     * The user tapped a record button (funnel event; the caller then starts, or requests the microphone first).
+     * [needsPermission] is true when the caller is about to show the system permission dialog for this tap.
+     */
+    fun onRecordTapped(needsPermission: Boolean = false) {
         Activation.track { recordTapped() }
         RecordSteps.step("tap")
+        if (needsPermission) startAfterGrant.request()
     }
 
-    /** The microphone permission answer. Granting it never starts a recording by itself. */
+    /**
+     * The microphone permission answer. A grant that answers a record tap starts the recording (the user already
+     * asked for it); any other grant, such as the "Grant permission" button, only allows it. A denial never starts.
+     */
     fun onMicPermission(granted: Boolean) {
         Activation.track { micPermission(granted) }
         RecordSteps.step(if (granted) "mic_granted" else "mic_denied")
+        if (startAfterGrant.onPermissionResult(granted)) {
+            RecordSteps.step("auto_start")
+            startRecording()
+        }
     }
 
     fun startRecording() {
@@ -212,7 +236,7 @@ class RecordingViewModel @Inject constructor(
         if (problem != null) {
             // Pause only: the audio is not finalised, uploaded or deleted until the user chooses.
             if (!service.recordingState.value.isPaused) service.pauseRecording()
-            _uiState.value = _uiState.value.copy(held = HeldRecording(problem, duration))
+            _uiState.value = _uiState.value.copy(held = HeldRecording(problem, duration, peak))
             RecordSteps.step(
                 if (problem == RecordingProblem.TOO_SHORT) "held_short" else "held_silent",
                 "seconds" to duration,

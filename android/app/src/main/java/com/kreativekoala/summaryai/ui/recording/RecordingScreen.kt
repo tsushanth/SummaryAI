@@ -23,7 +23,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -68,7 +70,8 @@ fun RecordingScreen(
 
     var micDenied by rememberSaveable { mutableStateOf(false) }
 
-    // Permission handling. Allowing the microphone only allows it: recording starts on the record button.
+    // Permission handling. A grant that answers a record tap starts the recording (the view model remembers the tap);
+    // the separate "Grant permission" button only allows the microphone.
     val microphonePermission = rememberPermissionState(Manifest.permission.RECORD_AUDIO) { granted ->
         viewModel.onMicPermission(granted)
         micDenied = !granted
@@ -167,7 +170,7 @@ fun RecordingScreen(
             if (!microphonePermission.status.isGranted && uiState.firstRun && !micDenied) {
                 FirstRunRecordPrompt(
                     onRecord = {
-                        viewModel.onRecordTapped()
+                        viewModel.onRecordTapped(needsPermission = true)
                         microphonePermission.launchPermissionRequest()
                     },
                     onOpenSample = onOpenSample
@@ -201,6 +204,7 @@ fun RecordingScreen(
                     amplitudes = recordingState.amplitudes,
                     title = uiState.title,
                     pulseScale = if (!recordingState.isPaused) pulseScale else 1f,
+                    silenceWarning = uiState.silenceWarning,
                     liveTranscribeEnabled = uiState.liveTranscribeEnabled,
                     liveTranscript = uiState.liveTranscript,
                     liveTranscribeError = uiState.liveTranscribeError,
@@ -257,8 +261,8 @@ private fun RecordingCheckDialog(
 
 /**
  * First run, microphone not yet allowed: one line saying what to do, one big record button, one short consent line
- * and a way to see the product's output first. Tapping record asks for the microphone; the Record screen that follows
- * starts the recording.
+ * and a way to see the product's output first. Tapping record asks for the microphone; once allowed, the recording starts
+ * (see RecordingViewModel.onMicPermission).
  */
 @Composable
 private fun FirstRunRecordPrompt(
@@ -496,6 +500,7 @@ private fun RecordingContent(
     amplitudes: List<Float>,
     title: String,
     pulseScale: Float,
+    silenceWarning: Boolean,
     liveTranscribeEnabled: Boolean,
     liveTranscript: String,
     liveTranscribeError: String?,
@@ -567,6 +572,25 @@ private fun RecordingContent(
                 text = formatDuration(durationSeconds),
                 style = MaterialTheme.typography.displayMedium
             )
+
+            // Exactly-zero level for ~10 s: the microphone gives nothing. Wording is pending owner approval.
+            if (silenceWarning) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.errorContainer
+                ) {
+                    Text(
+                        text = RecordingCheck.LIVE_SILENCE_WARNING_TEXT,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(if (typing) 8.dp else 32.dp))
 
