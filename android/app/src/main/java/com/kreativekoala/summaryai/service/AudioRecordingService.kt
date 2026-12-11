@@ -47,6 +47,8 @@ data class RecordingState(
     val isPaused: Boolean = false,
     val durationSeconds: Int = 0,
     val amplitudes: List<Float> = emptyList(),
+    /** Loudest level so far (0..32767); null until enough readings exist to say. Drives the live silence warning. */
+    val peak: Int? = null,
     val outputFile: File? = null,
     val error: String? = null
 )
@@ -334,8 +336,10 @@ class AudioRecordingService : Service() {
     /** Loudest level of the recording in progress (0..32767), or null when it was never measured. */
     fun peakAmplitude(): Int? {
         readLevel()
-        return peakLevel.takeIf { levelSamples >= RecordingCheck.MIN_LEVEL_SAMPLES }
+        return measuredPeak()
     }
+
+    private fun measuredPeak(): Int? = peakLevel.takeIf { levelSamples >= RecordingCheck.MIN_LEVEL_SAMPLES }
 
     /** MediaRecorder reports the loudest level since the previous read, so no sound is missed between reads. */
     private fun readLevel(): Int? = runCatching { mediaRecorder?.maxAmplitude }.getOrNull()?.also {
@@ -573,7 +577,8 @@ class AudioRecordingService : Service() {
                     }
 
                     _recordingState.value = _recordingState.value.copy(
-                        amplitudes = currentAmplitudes
+                        amplitudes = currentAmplitudes,
+                        peak = measuredPeak()
                     )
                 } catch (e: Exception) {
                     // Ignore amplitude errors
