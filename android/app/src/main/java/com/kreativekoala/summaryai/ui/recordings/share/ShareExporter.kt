@@ -20,6 +20,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
+import java.util.concurrent.TimeUnit
 import java.util.Locale
 
 /**
@@ -285,21 +286,56 @@ object ShareExporter {
 
     // ----- Audio download -----
 
+    /**
+     * One client for every audio share. Timeouts are generous so long recordings
+     * on slow networks still download, but a stalled signed URL can't spin forever.
+     */
+    internal val audioClient: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .readTimeout(60, TimeUnit.SECONDS)
+            .callTimeout(10, TimeUnit.MINUTES)
+            .build()
+    }
+
     private suspend fun downloadAudio(context: Context, title: String, url: String): File =
         withContext(Dispatchers.IO) {
-            val client = OkHttpClient()
-            val response = client.newCall(Request.Builder().url(url).build()).execute()
-            if (!response.isSuccessful) throw IllegalStateException(context.getString(R.string.share_error_audio_download, response.code))
-
-            // Pick extension carefully: signed URLs end with a JWT (...?token=eyJ.payload.sig)
-            // where the last `.` is in the token, not the filename. Strip the query first.
-            val ext = audioExtensionFor(url, response.header("Content-Type"))
-            val outFile = sharedFile(context, "${safeTitle(context, title)}.$ext")
-            response.body?.byteStream()?.use { input ->
-                FileOutputStream(outFile).use { output -> input.copyTo(output) }
-            } ?: throw IllegalStateException(context.getString(R.string.share_error_audio_empty))
-            outFile
+            downloadTo(
+                client = audioClient,
+                url = url,
+                // Pick extension carefully: signed URLs end with a JWT (...?token=eyJ.payload.sig)
+                // where the last `.` is in the token, not the filename. Strip the query first.
+                outFileFor = { contentType ->
+                    sharedFile(context, "${safeTitle(context, title)}.${audioExtensionFor(url, contentType)}")
+                },
+                httpError = { code -> IllegalStateException(context.getString(R.string.share_error_audio_download, code)) },
+                emptyError = { IllegalStateException(context.getString(R.string.share_error_audio_empty)) },
+            )
         }
+
+    /**
+     * Downloads [url] into the file chosen by [outFileFor]. The response is closed on
+     * every path, and a download that fails partway leaves no truncated file behind.
+     */
+    internal fun downloadTo(
+        client: OkHttpClient,
+        url: String,
+        outFileFor: (contentType: String?) -> File,
+        httpError: (code: Int) -> Exception,
+        emptyError: () -> Exception,
+    ): File = client.newCall(Request.Builder().url(url).build()).execute().use { response ->
+        if (!response.isSuccessful) throw httpError(response.code)
+        val body = response.body ?: throw emptyError()
+        val outFile = outFileFor(response.header("Content-Type"))
+        try {
+            body.byteStream().use { input ->
+                FileOutputStream(outFile).use { output -> input.copyTo(output) }
+            }
+        } catch (t: Throwable) {
+            outFile.delete()
+            throw t
+        }
+        outFile
+    }
 
     private fun audioExtensionFor(url: String, contentType: String?): String {
         // 1. Try the URL path (strip query first).
