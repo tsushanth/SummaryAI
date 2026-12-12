@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
+import { posthogKey } from '@/lib/analytics';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Meeting Mind',
   description: 'Meeting Mind Privacy Policy - How we collect, use, and protect your information.',
 };
+
+// The PostHog sentences ship only in a build that has the PostHog key, the same condition that switches PostHog on (lib/analytics.ts posthogKey).
+const POSTHOG_ON = !!posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: process.env.NEXT_PUBLIC_POSTHOG_KEY });
 
 export default function PrivacyPage() {
   return (
@@ -35,7 +39,10 @@ export default function PrivacyPage() {
           <h3 className="text-lg font-medium text-foreground/80 mb-3">Information Collected Automatically</h3>
           <ul className="list-disc list-inside text-muted-foreground space-y-2">
             <li><strong>Analytics (Android):</strong> app usage events and device identifiers collected through Firebase Analytics.</li>
-            <li><strong>Website visits (this site&apos;s public home page):</strong> we count visits with Gaugemint, our own analytics. It sets no cookies and stores no IP address. It records the page address, the referring page, your browser and your country.</li>
+            <li><strong>Website visits (the public pages of this site):</strong> we count visits with Gaugemint, our own analytics. It sets no cookies and stores no IP address. It records the page address, the referring page, your browser and your country.</li>
+            {POSTHOG_ON && (
+              <li><strong>Product analytics on the signed-in website (PostHog):</strong> When you are signed in on the website, we use PostHog to count which pages are opened and which errors happen. PostHog receives your Meeting Mind account ID (not your email address), the address of each page you open, error details, your browser and device type, your approximate location worked out from your IP address, and, if you arrived through a link with a source tag, the source tag, the name of the site that referred you and the first page you opened. It stores an identifier in your browser, in a cookie and in local storage. It does not record your screen, and it does not receive your recordings, transcripts, summaries or what you type. We do not run PostHog on the public pages of the website.</li>
+            )}
             <li><strong>Website steps:</strong> when you sign up and use this website, we count a few steps (page opened, sign-up started and finished, recording started and finished, summary viewed). They carry a random identifier kept in your browser and, once you sign up, are linked to your account with the page or campaign that brought you here. They hold no audio, text or file names, and are not sent when your browser asks not to be tracked (Do Not Track or Global Privacy Control).</li>
             <li><strong>Android app steps:</strong> The Android app also sends a few recording steps to our server (record tapped, microphone allowed or not, recording started, held back as too short or silent, upload finished or failed). They carry a random identifier created on your phone and the app version, are not linked to your account, and hold no audio, text or file names.</li>
             <li><strong>Country, for phone calls:</strong> When the app checks whether phone calls are available, and when you use them, it sends the country of your SIM card and mobile network, or your device&apos;s region setting if there is neither. We use it to decide whether to offer calling, and we keep the country with our counts of how the phone feature is used.</li>
@@ -95,6 +102,7 @@ export default function PrivacyPage() {
           <h3 className="text-lg font-medium text-foreground/80 mb-3">Analytics, Sign-in and Calendar</h3>
           <ul className="list-disc list-inside text-muted-foreground space-y-2">
             <li><strong>Google Firebase Analytics</strong> &mdash; usage analytics in the Android app</li>
+            {POSTHOG_ON && <li><strong>PostHog</strong> (posthog.com) &mdash; product analytics on the signed-in website, as described above</li>}
             <li><strong>Meta and TikTok</strong> &mdash; The Android app includes the Meta SDK and the TikTok Business SDK for advertising measurement. They receive app events, such as the screens you open, sign-up and purchase events, and when a recording is started, finished or uploaded, together with device identifiers, including your Android advertising ID where your phone provides one, and your approximate location through your IP address.</li>
             <li><strong>Google and Microsoft</strong> &mdash; Google sign-in, and read-only calendar access if you connect Google Calendar or Outlook</li>
             <li><strong>Slack, Notion or a webhook you set up</strong> &mdash; receive a recording&apos;s title, summary and action items only if you turn on that integration</li>
