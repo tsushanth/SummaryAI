@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">Impossible de charger ce réglage. Vérifie ta connexion.</string>
     <string name="voice_assistant_save_error">Impossible d’enregistrer ta modification. Vérifie ta connexion et réessaie.</string>
     <string name="onboarding_transcribe_desc">Obtiens des transcriptions précises avec identification des intervenants dans plus de 30 langues</string>
+
+    <string name="update_ready">Mise à jour prête</string>
+    <string name="update_restart">Redémarrer</string>
 </resources>

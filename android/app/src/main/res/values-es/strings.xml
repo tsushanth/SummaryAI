@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">No se pudo cargar este ajuste. Comprueba tu conexión.</string>
     <string name="voice_assistant_save_error">No se pudo guardar el cambio. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="onboarding_transcribe_desc">Obtén transcripciones precisas con identificación de hablantes en más de 30 idiomas</string>
+
+    <string name="update_ready">Actualización lista</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>

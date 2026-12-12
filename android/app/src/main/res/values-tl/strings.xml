@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">Hindi ma-load ang setting na ito. Suriin ang iyong koneksyon.</string>
     <string name="voice_assistant_save_error">Hindi na-save ang pagbabago mo. Suriin ang iyong koneksyon at subukan muli.</string>
     <string name="onboarding_transcribe_desc">Makakuha ng tumpak na mga transcript na may pagkilala sa nagsasalita sa mahigit 30 wika</string>
+
+    <string name="update_ready">Handa na ang update</string>
+    <string name="update_restart">I-restart</string>
 </resources>

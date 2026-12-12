@@ -180,6 +180,9 @@ dependencies {
     // Play Billing
     implementation("com.android.billingclient:billing-ktx:8.0.0")
 
+    // Play in-app updates (flexible prompt, see update/InAppUpdateManager)
+    implementation(libs.play.app.update.ktx)
+
     // Supabase
     implementation(libs.supabase.gotrue)
     implementation(libs.supabase.postgrest)

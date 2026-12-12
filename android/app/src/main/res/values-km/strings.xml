@@ -241,4 +241,7 @@
     <string name="language_portuguese">ព័រទុយហ្គាល់</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ហិណ្ឌី</string>
+
+    <string name="update_ready">បច្ចុប្បន្នភាពរួចរាល់</string>
+    <string name="update_restart">ចាប់ផ្តើមឡើងវិញ</string>
 </resources>

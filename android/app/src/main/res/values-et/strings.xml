@@ -241,4 +241,7 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+
+    <string name="update_ready">Värskendus on valmis</string>
+    <string name="update_restart">Taaskäivita</string>
 </resources>

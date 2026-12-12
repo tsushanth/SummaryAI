@@ -241,4 +241,7 @@
     <string name="language_portuguese">پرتغالی</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">هندی</string>
+
+    <string name="update_ready">به‌روزرسانی آماده است</string>
+    <string name="update_restart">راه‌اندازی مجدد</string>
 </resources>

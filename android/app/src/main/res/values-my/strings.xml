@@ -241,4 +241,7 @@
     <string name="language_portuguese">ပေါ်တူဂီ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ဟိန္ဒီ</string>
+
+    <string name="update_ready">အပ်ဒိတ် အဆင်သင့်ဖြစ်ပါပြီ</string>
+    <string name="update_restart">ပြန်စတင်ရန်</string>
 </resources>
