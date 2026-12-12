@@ -1,7 +1,9 @@
 package com.kreativekoala.summaryai.ui.recordings.share
 
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.util.LocaleDates
 import com.kreativekoala.summaryai.util.ServerText
+import com.kreativekoala.summaryai.util.ServerTime
 import android.content.Context
 import android.content.Intent
 import android.graphics.Paint
@@ -18,6 +20,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
+import java.util.Locale
 
 /**
  * Builds shareable artifacts (text, PDF, downloaded audio) for a recording and
@@ -106,8 +109,24 @@ object ShareExporter {
 
     // ----- Content generators (markdown-compatible plain text) -----
 
+    /**
+     * When the meeting happened, as locale-aware date and time text. A [createdAt] that is not a server timestamp
+     * is returned as is, so an unexpected backend format still shows something instead of failing the export.
+     */
+    internal fun exportDateText(createdAt: String, locale: Locale = Locale.getDefault()): String =
+        ServerTime.date(createdAt)?.let { LocaleDates.format(it, "yMMMdjm", "MMM d, yyyy, h:mm a", locale) } ?: createdAt.trim()
+
+    /** The italic date and duration line shown under an export's title. */
+    private fun metadataLine(context: Context, recording: Recording): String {
+        val date = exportDateText(recording.createdAt)
+        val text = if (date.isEmpty()) recording.formattedDuration
+            else context.getString(R.string.share_export_meta, date, recording.formattedDuration)
+        return "_${text}_"
+    }
+
     private fun summaryMarkdown(context: Context, recording: Recording, summary: Summary, names: Map<String, String>?): String = buildString {
         appendLine("# ${recording.title}").appendLine()
+        appendLine(metadataLine(context, recording)).appendLine()
         appendLine("## " + context.getString(R.string.share_export_heading_summary)).appendLine(summary.shortSummary.applyingSpeakerNames(names))
         summary.detailedSummary?.takeIf { it.isNotBlank() }?.let {
             appendLine().appendLine(it.applyingSpeakerNames(names))
@@ -129,6 +148,7 @@ object ShareExporter {
     private fun transcriptMarkdown(context: Context, recording: Recording, transcript: Transcript): String = buildString {
         val names = transcript.speakerNames
         appendLine("# " + context.getString(R.string.share_export_title_transcript, recording.title)).appendLine()
+        appendLine(metadataLine(context, recording)).appendLine()
         transcript.segments.forEach { seg ->
             val speaker = speakerDisplayLabel(seg.speaker, seg.speakerIndex, names)?.let { ServerText.speakerLabel(context, it) }
                 ?: context.getString(R.string.share_export_speaker)
