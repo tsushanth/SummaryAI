@@ -44,36 +44,38 @@ object ShareExporter {
         transcript: Transcript?,
         liveTranscript: com.kreativekoala.summaryai.data.api.models.StitchedLiveTranscriptResponse? = null,
     ): Result<Unit> = runCatching {
+        // Text building and PDF layout run off the main thread (withContext below);
+        // shareText / shareFile (startActivity) stay on the caller's (main) thread.
         when (type) {
             ExportType.SUMMARY_TEXT -> {
-                val text = summary?.let { summaryMarkdown(context, recording, it, transcript?.speakerNames) }
+                val text = withContext(Dispatchers.Default) { summary?.let { summaryMarkdown(context, recording, it, transcript?.speakerNames) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_summary_not_ready))
                 shareText(context, text)
             }
             ExportType.SUMMARY_PDF -> {
-                val text = summary?.let { summaryMarkdown(context, recording, it, transcript?.speakerNames) }
+                val text = withContext(Dispatchers.Default) { summary?.let { summaryMarkdown(context, recording, it, transcript?.speakerNames) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_summary_not_ready))
                 val file = writePdf(context, context.getString(R.string.share_export_title_summary, safeTitle(context, recording.title)), text)
                 shareFile(context, file, "application/pdf")
             }
             ExportType.TRANSCRIPT_TEXT -> {
-                val text = transcript?.let { transcriptMarkdown(context, recording, it) }
+                val text = withContext(Dispatchers.Default) { transcript?.let { transcriptMarkdown(context, recording, it) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_transcript_not_ready))
                 shareText(context, text)
             }
             ExportType.TRANSCRIPT_PDF -> {
-                val text = transcript?.let { transcriptMarkdown(context, recording, it) }
+                val text = withContext(Dispatchers.Default) { transcript?.let { transcriptMarkdown(context, recording, it) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_transcript_not_ready))
                 val file = writePdf(context, context.getString(R.string.share_export_title_transcript, safeTitle(context, recording.title)), text)
                 shareFile(context, file, "application/pdf")
             }
             ExportType.LIVE_TRANSCRIPT_TEXT -> {
-                val text = liveTranscript?.let { liveTranscriptMarkdown(context, recording, it) }
+                val text = withContext(Dispatchers.Default) { liveTranscript?.let { liveTranscriptMarkdown(context, recording, it) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_live_not_ready))
                 shareText(context, text)
             }
             ExportType.LIVE_TRANSCRIPT_PDF -> {
-                val text = liveTranscript?.let { liveTranscriptMarkdown(context, recording, it) }
+                val text = withContext(Dispatchers.Default) { liveTranscript?.let { liveTranscriptMarkdown(context, recording, it) } }
                     ?: throw IllegalStateException(context.getString(R.string.share_error_live_not_ready))
                 val file = writePdf(context, context.getString(R.string.share_export_title_live_transcript, safeTitle(context, recording.title)), text)
                 shareFile(context, file, "application/pdf")
@@ -136,7 +138,20 @@ object ShareExporter {
 
     // ----- PDF rendering with pagination -----
 
-    private fun writePdf(context: Context, title: String, body: String): File {
+    private suspend fun writePdf(context: Context, title: String, body: String): File {
+        val document = withContext(Dispatchers.Default) { layoutPdf(context, title, body) }
+        try {
+            return withContext(Dispatchers.IO) {
+                val outFile = sharedFile(context, "${safeTitle(context, title)}.pdf")
+                FileOutputStream(outFile).use { document.writeTo(it) }
+                outFile
+            }
+        } finally {
+            document.close()
+        }
+    }
+
+    private fun layoutPdf(context: Context, title: String, body: String): PdfDocument {
         val document = PdfDocument()
         val pageWidth = 612
         val pageHeight = 792
@@ -184,7 +199,7 @@ object ShareExporter {
                 }
                 else -> { paint = bodyPaint; stripped = raw }
             }
-            val wrapped = wrapToLines(stripped, paint, maxWidth)
+            val wrapped = wrapToLines(stripped, maxWidth) { paint.measureText(it) }
             wrapped.forEachIndexed { idx, w ->
                 lines.add(TypedLine(w, paint, if (idx == 0) topGap else 0f))
             }
@@ -217,28 +232,25 @@ object ShareExporter {
             document.finishPage(page)
             pageNumber++
         }
-
-        val outFile = sharedFile(context, "${safeTitle(context, title)}.pdf")
-        FileOutputStream(outFile).use { document.writeTo(it) }
-        document.close()
-        return outFile
+        return document
     }
 
-    private fun wrapToLines(text: String, paint: Paint, maxWidth: Float): List<String> {
+    /** Greedy word wrap; [measure] returns the rendered width of a string (Paint.measureText in production). */
+    internal fun wrapToLines(text: String, maxWidth: Float, measure: (String) -> Float): List<String> {
         if (text.isEmpty()) return listOf("")
         val out = mutableListOf<String>()
         val words = text.split(' ')
         var current = StringBuilder()
         for (word in words) {
             val candidate = if (current.isEmpty()) word else "$current $word"
-            if (paint.measureText(candidate) <= maxWidth) {
+            if (measure(candidate) <= maxWidth) {
                 current = StringBuilder(candidate)
             } else {
                 if (current.isNotEmpty()) out.add(current.toString())
-                if (paint.measureText(word) > maxWidth) {
+                if (measure(word) > maxWidth) {
                     var chunk = StringBuilder()
                     for (ch in word) {
-                        if (paint.measureText("$chunk$ch") > maxWidth) {
+                        if (measure("$chunk$ch") > maxWidth) {
                             if (chunk.isNotEmpty()) out.add(chunk.toString())
                             chunk = StringBuilder("$ch")
                         } else chunk.append(ch)
