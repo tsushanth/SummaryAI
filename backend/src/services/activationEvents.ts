@@ -7,6 +7,8 @@
  * Free text, URLs, emails, titles and transcripts are never accepted; IPs and user agents are never stored.
  */
 
+import { AUTO_LANGUAGE, normalizeTranscriptionLanguage } from '../lib/transcriptionLanguage.js';
+
 export const ACTIVATION_EVENT_NAMES = [
   'landed',
   'signup_started',
@@ -30,6 +32,55 @@ export const MAX_PROP_KEYS = 8;
 
 export const IP_LIMIT = { limit: 60, windowMs: 60_000 };
 export const ANON_LIMIT = { limit: 300, windowMs: 3_600_000 };
+
+// ---- Funnel fields by install source and language (docs/FUNNEL_BY_LANGUAGE.md) -----------------------------------------
+// Closed lists only. Off unless ACTIVATION_FUNNEL_FIELDS_ENABLED=true; off, nothing below runs and events are stored exactly as before.
+
+export const funnelFieldsEnabled = (env: Record<string, string | undefined> = process.env): boolean => env.ACTIVATION_FUNNEL_FIELDS_ENABLED === 'true';
+
+/** Install source label. The same list as RiddleVerse's install-referrer scheme and backend/test/fixtures/install-referrer-labels.json. */
+export const INSTALL_LABELS = ['none', 'organic', 'invite', 'share', 'web', 'ads', 'other'] as const;
+/** Experiment campaign tags the app may send with the label. 'none' is always allowed. Add a tag here, in the app and in the doc together. */
+export const CAMPAIGN_TAGS = ['exp100_m'] as const;
+/** Base language tags of the app's own UI locales (android res/xml/locales_config.xml, region dropped). A test keeps the two in step. */
+export const UI_LANGUAGES = [
+  'ar', 'cs', 'de', 'el', 'en', 'es', 'fi', 'fr', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+] as const;
+export const INSTALL_KINDS = ['fresh', 'update'] as const;
+export const REFERRER_MEDIUM = 'play_referrer';
+
+const LABEL_SET = new Set<string>(INSTALL_LABELS);
+const TAG_SET = new Set<string>(CAMPAIGN_TAGS);
+const UI_SET = new Set<string>(UI_LANGUAGES);
+const KIND_SET = new Set<string>(INSTALL_KINDS);
+const UI_ALIASES: Record<string, string> = { iw: 'he', in: 'id', fil: 'tl' };
+
+/** 'xx' from 'xx', 'xx-YY' or 'xx_YY', old codes mapped; anything outside the UI list is 'other'. */
+export function normalizeUiLanguage(v: unknown): string {
+  if (typeof v !== 'string') return 'other';
+  const base = v.trim().toLowerCase().split(/[-_]/)[0];
+  const mapped = UI_ALIASES[base] ?? base;
+  return UI_SET.has(mapped) ? mapped : 'other';
+}
+
+/**
+ * Closes the funnel fields of already-sanitised props. A client can never set `country` (it is derived from the profile, never
+ * sent), every other funnel field is one of its closed values, and an unknown value becomes 'other' (campaign: 'none') so the
+ * event still counts. Keys that are not funnel fields pass through untouched.
+ */
+export function closeFunnelProps(props: Record<string, number | boolean | string>): Record<string, number | boolean | string> {
+  const out = { ...props };
+  delete out.country;
+  if ('ref' in out) out.ref = typeof out.ref === 'string' && LABEL_SET.has(out.ref.toLowerCase()) ? out.ref.toLowerCase() : 'other';
+  if ('camp' in out) out.camp = typeof out.camp === 'string' && (TAG_SET.has(out.camp.toLowerCase()) || out.camp.toLowerCase() === 'none') ? out.camp.toLowerCase() : 'none';
+  if ('ui_lang' in out) out.ui_lang = normalizeUiLanguage(out.ui_lang);
+  if ('rec_lang' in out) out.rec_lang = (typeof out.rec_lang === 'string' && normalizeTranscriptionLanguage(out.rec_lang)) || 'other';
+  if ('kind' in out) {
+    if (typeof out.kind === 'string' && KIND_SET.has(out.kind.toLowerCase())) out.kind = out.kind.toLowerCase();
+    else delete out.kind;
+  }
+  return out;
+}
 
 export interface ActivationEventRow {
   anon_id: string;
@@ -55,14 +106,15 @@ export function sanitizeProps(raw: unknown): Record<string, number | boolean | s
 }
 
 /** Returns the row to insert, or null when the payload is not a valid event (caller answers 400). */
-export function validateEvent(body: unknown, userId: string | null): ActivationEventRow | null {
+export function validateEvent(body: unknown, userId: string | null, opts: { funnelFields?: boolean } = {}): ActivationEventRow | null {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
   const b = body as Record<string, unknown>;
   if (typeof b.anon_id !== 'string' || !ANON_ID_RE.test(b.anon_id)) return null;
   if (typeof b.name !== 'string' || !NAME_SET.has(b.name)) return null;
   const platform = typeof b.platform === 'string' && PLATFORMS.has(b.platform) ? b.platform : 'web';
   const app_version = typeof b.app_version === 'string' && VERSION_RE.test(b.app_version) ? b.app_version : null;
-  const props = sanitizeProps(b.props);
+  const sanitized = sanitizeProps(b.props);
+  const props = opts.funnelFields ? closeFunnelProps(sanitized) : sanitized;
   // The sender's "this is a test" mark (migration 039 acts on it) must survive the key limit.
   if ((b.props as { test?: unknown } | null | undefined)?.test === true) props.test = true;
   return { anon_id: b.anon_id, user_id: userId, name: b.name as ActivationEventName, props, platform, app_version };
@@ -107,7 +159,7 @@ const clean = (v: unknown, max: number, re: RegExp): string | null => {
 };
 
 /** Short [a-z0-9._-] strings only; the landing path is a bare path (no query string, no fragment). Null when nothing usable is left. */
-export function validateAttribution(body: unknown, userId: string): AttributionRow | null {
+export function validateAttribution(body: unknown, userId: string, opts: { funnelFields?: boolean } = {}): AttributionRow | null {
   const b = (body && typeof body === 'object' && !Array.isArray(body) ? body : {}) as Record<string, unknown>;
   const tag = /^[a-z0-9._-]+$/;
   const row: AttributionRow = {
@@ -120,6 +172,14 @@ export function validateAttribution(body: unknown, userId: string): AttributionR
     landing_path: clean(b.landing_path, 64, /^\/[a-z0-9/_-]*$/),
     platform: typeof b.platform === 'string' && PLATFORMS.has(b.platform) ? b.platform : 'web',
   };
+  if (opts.funnelFields && row.platform === 'android') {
+    // The Android install label, closed: source is one of the labels, medium is the fixed word, campaign is a listed tag. No host or path.
+    row.utm_source = row.utm_source ? (LABEL_SET.has(row.utm_source) ? row.utm_source : 'other') : null;
+    row.utm_medium = row.utm_medium === REFERRER_MEDIUM ? row.utm_medium : null;
+    row.utm_campaign = row.utm_campaign && TAG_SET.has(row.utm_campaign) ? row.utm_campaign : null;
+    row.referrer_host = null;
+    row.landing_path = null;
+  }
   const any = row.anon_id || row.utm_source || row.utm_medium || row.utm_campaign || row.referrer_host || row.landing_path;
   return any ? row : null;
 }
