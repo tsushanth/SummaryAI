@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Thêm thời gian bot</string>
+    <string name="bot_plan_includes">Gói bot cho bạn %1$d phút bot cuộc họp mỗi tháng, gồm cả %2$d phút miễn phí. Phút chưa dùng sẽ không được chuyển sang tháng sau.</string>
+    <string name="bot_plan_still_free">Bạn vẫn có thể tự ghi âm cuộc họp, xem bản phiên âm và bản tóm tắt miễn phí mà không cần gói này.</string>
+    <string name="bot_plan_terms">%1$s mỗi tháng. Tự động gia hạn hằng tháng cho đến khi bạn hủy trong Google Play.</string>
+    <string name="bot_plan_buy">Đăng ký với giá %1$s mỗi tháng</string>
+    <string name="bot_plan_not_now">Để sau</string>
+    <string name="bot_plan_active">Gói bot của bạn đang bật. Số phút bot còn lại trong tháng này: %1$d.</string>
+    <string name="bot_plan_pending">Google Play vẫn đang xử lý khoản thanh toán của bạn. Bạn sẽ nhận được phút bot khi thanh toán hoàn tất.</string>
+    <string name="bot_plan_store_error">Google Play không thể hoàn tất giao dịch mua. Hãy thử lại sau.</string>
+    <string name="bot_plan_not_confirmed">Google Play đã ghi nhận giao dịch mua của bạn, nhưng chúng tôi chưa thể xác nhận. Hãy mở lại màn hình này sau vài phút.</string>
+    <string name="bot_plan_other_account">Gói đăng ký Google Play này thuộc về một tài khoản MeetingMind khác.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Więcej czasu bota</string>
+    <string name="bot_plan_includes">Plan bota daje Ci %1$d minut bota spotkań miesięcznie, w tym %2$d bezpłatnych. Niewykorzystane minuty nie przechodzą na kolejny miesiąc.</string>
+    <string name="bot_plan_still_free">Samodzielne nagrywanie spotkań, transkrypcje i podsumowania pozostają bezpłatne bez tego planu.</string>
+    <string name="bot_plan_terms">%1$s miesięcznie. Odnawia się co miesiąc, dopóki go nie anulujesz w Google Play.</string>
+    <string name="bot_plan_buy">Subskrybuj za %1$s miesięcznie</string>
+    <string name="bot_plan_not_now">Nie teraz</string>
+    <string name="bot_plan_active">Twój plan bota jest aktywny. Pozostałe minuty bota w tym miesiącu: %1$d.</string>
+    <string name="bot_plan_pending">Google Play nadal przetwarza Twoją płatność. Minuty bota otrzymasz, gdy zostanie zrealizowana.</string>
+    <string name="bot_plan_store_error">Google Play nie mogło dokończyć zakupu. Spróbuj ponownie później.</string>
+    <string name="bot_plan_not_confirmed">Google Play ma Twój zakup, ale nie udało nam się go jeszcze potwierdzić. Otwórz ten ekran ponownie za kilka minut.</string>
+    <string name="bot_plan_other_account">Ta subskrypcja Google Play należy do innego konta MeetingMind.</string>
+</resources>

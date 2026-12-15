@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Բոտի ավելի շատ ժամանակ</string>
+    <string name="bot_plan_includes">Բոտի փաթեթը ձեզ տալիս է ամսական %1$d րոպե հանդիպման բոտի ժամանակ, ներառյալ %2$d անվճար րոպեները։ Չօգտագործված րոպեները չեն փոխանցվում։</string>
+    <string name="bot_plan_still_free">Հանդիպումները ինքներդ ձայնագրելը, տառադարձումները և ամփոփումները առանց դրա մնում են անվճար։</string>
+    <string name="bot_plan_terms">%1$s ամսական։ Նորացվում է ամեն ամիս, մինչև չեղարկեք Google Play-ում։</string>
+    <string name="bot_plan_buy">Բաժանորդագրվել՝ %1$s ամսական</string>
+    <string name="bot_plan_not_now">Ոչ հիմա</string>
+    <string name="bot_plan_active">Ձեր բոտի փաթեթը միացված է։ Այս ամսվա բոտի մնացած րոպեները՝ %1$d։</string>
+    <string name="bot_plan_pending">Google Play-ը դեռ մշակում է ձեր վճարումը։ Բոտի րոպեները կստանաք, երբ այն ավարտվի։</string>
+    <string name="bot_plan_store_error">Google Play-ը չկարողացավ ավարտել գնումը։ Փորձեք ավելի ուշ։</string>
+    <string name="bot_plan_not_confirmed">Google Play-ում ձեր գնումը կա, բայց մենք դեռ չկարողացանք հաստատել այն։ Մի քանի րոպեից նորից բացեք այս էկրանը։</string>
+    <string name="bot_plan_other_account">Այս Google Play բաժանորդագրությունը պատկանում է MeetingMind-ի մեկ այլ հաշվի։</string>
+</resources>

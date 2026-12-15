@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Több botidő</string>
+    <string name="bot_plan_includes">A botcsomaggal havonta %1$d megbeszélés-botpercet kapsz, benne a %2$d ingyenes perccel. A fel nem használt percek nem vihetők át.</string>
+    <string name="bot_plan_still_free">A megbeszélések saját felvétele, az átiratok és az összefoglalók enélkül is ingyenesek maradnak.</string>
+    <string name="bot_plan_terms">%1$s havonta. Minden hónapban megújul, amíg le nem mondod a Google Playben.</string>
+    <string name="bot_plan_buy">Előfizetés: %1$s havonta</string>
+    <string name="bot_plan_not_now">Most nem</string>
+    <string name="bot_plan_active">A botcsomagod be van kapcsolva. Ebben a hónapban hátralévő botpercek: %1$d.</string>
+    <string name="bot_plan_pending">A Google Play még feldolgozza a fizetésedet. A botperceket megkapod, amint sikerül.</string>
+    <string name="bot_plan_store_error">A Google Play nem tudta befejezni a vásárlást. Próbáld újra később.</string>
+    <string name="bot_plan_not_confirmed">A Google Playnél megvan a vásárlásod, de még nem tudtuk megerősíteni. Nyisd meg újra ezt a képernyőt néhány perc múlva.</string>
+    <string name="bot_plan_other_account">Ez a Google Play-előfizetés egy másik MeetingMind-fiókhoz tartozik.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">更多機器人時長</string>
+    <string name="bot_plan_includes">機器人方案每月提供 %1$d 分鐘的會議機器人時長，其中包含 %2$d 分鐘免費時長。未用完的時長不會順延。</string>
+    <string name="bot_plan_still_free">自己錄製會議、逐字稿和摘要不需要此方案，仍然免費。</string>
+    <string name="bot_plan_terms">每月 %1$s。每月自動續訂，直到您在 Google Play 取消為止。</string>
+    <string name="bot_plan_buy">訂閱，每月 %1$s</string>
+    <string name="bot_plan_not_now">暫時不要</string>
+    <string name="bot_plan_active">您的機器人方案已啟用。本月剩餘的會議機器人時長：%1$d 分鐘。</string>
+    <string name="bot_plan_pending">Google Play 仍在處理您的付款。付款完成後，您就會獲得會議機器人時長。</string>
+    <string name="bot_plan_store_error">Google Play 無法完成購買。請稍後再試。</string>
+    <string name="bot_plan_not_confirmed">Google Play 已收到您的購買，但我們暫時無法確認。請幾分鐘後再開啟此畫面。</string>
+    <string name="bot_plan_other_account">此 Google Play 訂閱屬於另一個 MeetingMind 帳號。</string>
+</resources>

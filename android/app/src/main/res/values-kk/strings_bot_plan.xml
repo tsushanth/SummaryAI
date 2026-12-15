@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Қосымша бот уақыты</string>
+    <string name="bot_plan_includes">Бот тарифі сізге айына %1$d жиналыс боты минутын береді, оның ішінде %2$d тегін минут бар. Пайдаланылмаған минуттар келесі айға ауыспайды.</string>
+    <string name="bot_plan_still_free">Жиналыстарды өзіңіз жазу, транскрипциялар және қысқаша мазмұндар онсыз да тегін болып қалады.</string>
+    <string name="bot_plan_terms">Айына %1$s. Google Play-де бас тартқанша ай сайын жаңарады.</string>
+    <string name="bot_plan_buy">Айына %1$s төлеп жазылу</string>
+    <string name="bot_plan_not_now">Қазір емес</string>
+    <string name="bot_plan_active">Бот тарифіңіз қосулы. Осы айда қалған бот минуттары: %1$d.</string>
+    <string name="bot_plan_pending">Google Play төлеміңізді әлі өңдеп жатыр. Төлем өткен соң бот минуттарын аласыз.</string>
+    <string name="bot_plan_store_error">Google Play сатып алуды аяқтай алмады. Кейінірек қайталап көріңіз.</string>
+    <string name="bot_plan_not_confirmed">Сатып алуыңыз Google Play-де бар, бірақ оны әлі растай алмадық. Бұл экранды бірнеше минуттан кейін қайта ашыңыз.</string>
+    <string name="bot_plan_other_account">Бұл Google Play жазылымы басқа MeetingMind аккаунтына тиесілі.</string>
+</resources>

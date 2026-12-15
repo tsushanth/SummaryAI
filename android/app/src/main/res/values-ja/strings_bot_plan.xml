@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">ボットの時間を追加</string>
+    <string name="bot_plan_includes">ボットプランでは、無料の%2$d分を含めて、毎月%1$d分のミーティングボットの時間を利用できます。使わなかった分は繰り越されません。</string>
+    <string name="bot_plan_still_free">ミーティングを自分で録音すること、文字起こし、要約は、プランなしでも引き続き無料です。</string>
+    <string name="bot_plan_terms">月額%1$s。Google Playで解約するまで毎月更新されます。</string>
+    <string name="bot_plan_buy">月額%1$sで登録</string>
+    <string name="bot_plan_not_now">今はしない</string>
+    <string name="bot_plan_active">ボットプランは有効です。今月のボットの残り時間: %1$d分。</string>
+    <string name="bot_plan_pending">Google Playでお支払いを処理中です。完了するとボットの時間が追加されます。</string>
+    <string name="bot_plan_store_error">Google Playで購入を完了できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="bot_plan_not_confirmed">Google Playで購入は受け付けられていますが、まだ確認できていません。数分後にもう一度この画面を開いてください。</string>
+    <string name="bot_plan_other_account">このGoogle Playの定期購入は、別のMeetingMindアカウントのものです。</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Lisää kokousbotin aikaa</string>
+    <string name="bot_plan_includes">Kokousbottipaketti antaa sinulle %1$d kokousbotin minuuttia kuukaudessa, joista %2$d on ilmaisia. Käyttämättömät minuutit eivät siirry seuraavalle kuukaudelle.</string>
+    <string name="bot_plan_still_free">Kokousten tallentaminen itse, litteroinnit ja yhteenvedot pysyvät ilmaisina ilman pakettia.</string>
+    <string name="bot_plan_terms">%1$s kuukaudessa. Uusiutuu joka kuukausi, kunnes peruutat tilauksen Google Playssa.</string>
+    <string name="bot_plan_buy">Tilaa hintaan %1$s kuukaudessa</string>
+    <string name="bot_plan_not_now">Ei nyt</string>
+    <string name="bot_plan_active">Kokousbottipakettisi on käytössä. Kokousbotin minuutteja jäljellä tässä kuussa: %1$d.</string>
+    <string name="bot_plan_pending">Google Play käsittelee vielä maksuasi. Saat kokousbotin minuutit, kun maksu on mennyt läpi.</string>
+    <string name="bot_plan_store_error">Google Play ei voinut viimeistellä ostoa. Yritä myöhemmin uudelleen.</string>
+    <string name="bot_plan_not_confirmed">Google Playssa on ostoksesi, mutta emme voineet vielä vahvistaa sitä. Avaa tämä näkymä uudelleen muutaman minuutin kuluttua.</string>
+    <string name="bot_plan_other_account">Tämä Google Play -tilaus kuuluu toiselle MeetingMind-tilille.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Lebih masa bot</string>
+    <string name="bot_plan_includes">Pelan bot memberi anda %1$d minit bot mesyuarat sebulan, termasuk %2$d minit percuma. Minit yang tidak digunakan tidak dibawa ke bulan berikutnya.</string>
+    <string name="bot_plan_still_free">Merakam mesyuarat sendiri, transkrip dan ringkasan kekal percuma tanpa pelan ini.</string>
+    <string name="bot_plan_terms">%1$s sebulan. Diperbaharui setiap bulan sehingga anda membatalkannya dalam Google Play.</string>
+    <string name="bot_plan_buy">Langgan dengan %1$s sebulan</string>
+    <string name="bot_plan_not_now">Bukan sekarang</string>
+    <string name="bot_plan_active">Pelan bot anda aktif. Minit bot yang tinggal bulan ini: %1$d.</string>
+    <string name="bot_plan_pending">Google Play masih memproses pembayaran anda. Anda akan mendapat minit bot selepas pembayaran berjaya.</string>
+    <string name="bot_plan_store_error">Google Play tidak dapat melengkapkan pembelian. Cuba lagi nanti.</string>
+    <string name="bot_plan_not_confirmed">Google Play telah menerima pembelian anda, tetapi kami belum dapat mengesahkannya. Buka skrin ini semula dalam beberapa minit.</string>
+    <string name="bot_plan_other_account">Langganan Google Play ini milik akaun MeetingMind yang lain.</string>
+</resources>

@@ -37,6 +37,8 @@ data class JoinMeetingUiState(
     val joinedMeetingId: String? = null,
     val joinedRecordingId: String? = null,
     val error: String? = null,
+    /** [error] is about the used-up monthly bot time. */
+    val errorIsBotCap: Boolean = false,
     /** "auto" or a primary subtag; starts from the remembered default. */
     val transcriptionLanguage: String = MeetingLanguages.AUTO,
     /** Backend-owned list (short built-in list until it loads). */
@@ -172,6 +174,7 @@ class JoinMeetingViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isJoining = false,
+                        errorIsBotCap = error is BotCapReachedException,
                         error = if (error is BotCapReachedException) {
                             buildBotCapMessage(
                                 resetsAt = error.resetsAt,

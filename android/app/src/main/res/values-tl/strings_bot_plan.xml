@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Dagdag na oras ng bot</string>
+    <string name="bot_plan_includes">Ang bot plan ay nagbibigay sa iyo ng %1$d minuto ng bot sa pulong kada buwan, kasama ang %2$d na libre. Ang mga hindi nagamit na minuto ay hindi madadala sa susunod na buwan.</string>
+    <string name="bot_plan_still_free">Mananatiling libre ang pag-record ng mga pulong nang mag-isa, ang mga transcript, at ang mga buod kahit wala nito.</string>
+    <string name="bot_plan_terms">%1$s kada buwan. Nagre-renew bawat buwan hanggang kanselahin mo sa Google Play.</string>
+    <string name="bot_plan_buy">Mag-subscribe sa halagang %1$s kada buwan</string>
+    <string name="bot_plan_not_now">Huwag muna</string>
+    <string name="bot_plan_active">Naka-on ang iyong bot plan. Natitirang minuto ng bot ngayong buwan: %1$d.</string>
+    <string name="bot_plan_pending">Piniproseso pa ng Google Play ang iyong bayad. Makukuha mo ang mga minuto ng bot kapag natuloy ito.</string>
+    <string name="bot_plan_store_error">Hindi nakumpleto ng Google Play ang pagbili. Subukan ulit mamaya.</string>
+    <string name="bot_plan_not_confirmed">Hawak ng Google Play ang iyong pagbili, pero hindi pa namin ito makumpirma. Buksan ulit ang screen na ito pagkatapos ng ilang minuto.</string>
+    <string name="bot_plan_other_account">Ang subscription na ito sa Google Play ay pag-aari ng ibang account sa MeetingMind.</string>
+</resources>

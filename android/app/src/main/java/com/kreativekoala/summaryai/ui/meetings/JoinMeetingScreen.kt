@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.ui.botplan.BotPlanSection
+import com.kreativekoala.summaryai.ui.botplan.BotPlanViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,9 +32,11 @@ fun JoinMeetingScreen(
     viewModel: JoinMeetingViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
     onMeetingJoined: (recordingId: String?) -> Unit,
-    showAsTab: Boolean = false
+    showAsTab: Boolean = false,
+    botPlan: BotPlanViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(Unit) { botPlan.opened() }
 
     LaunchedEffect(Unit) {
         viewModel.loadCoachingState()
@@ -47,7 +51,8 @@ fun JoinMeetingScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
+            // Out of free bot time: the offer says the same and more. Everybody else gets the message as before.
+            if (!uiState.errorIsBotCap || !botPlan.refused()) snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }
     }
@@ -118,6 +123,9 @@ fun JoinMeetingScreen(
             )
 
             Spacer(modifier = Modifier.height(32.dp))
+
+            // Draws nothing unless this month's bot time is used up and the plan is switched on.
+            BotPlanSection(botPlan)
 
             // Meeting URL input
             Text(
