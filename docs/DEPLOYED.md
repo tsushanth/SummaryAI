@@ -4,8 +4,15 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v88 | `registry.fly.io/summary-ai-backend:deployment-01M9XP54Z22FZH5H3KVSZHTB1R` | `origin/main` at `f39c8d5` (#192; `backend/` tree `ab408131bd708c06193c9b37b727dffd3435e41a`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v89 | `registry.fly.io/summary-ai-backend:deployment-01M9XX2Q366SFPDPEC40F96NT4` | `origin/main` at `4b65328` (#223; `backend/` tree `6f72dab02a6c1e2b7085a7dc8212fb3321b5921b`) | 2026-12-15 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v52 | `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y` | `origin/main` at `1fcc355` (#215, deployed by the web-deploy workflow; `web/` tree `a2de84a3eabf5dc7fa2aea8a29d8926070f903c8`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) A person whose action keeps failing is named in the owner's digest (#223): backend v89
+- Refused actions (4xx) of signed-in people, recordings that end with nothing to read, and the success after them go to app-failure-reporter with the opaque account id. It stores them, mails none of them, and lists a person who keeps failing in the daily digest (Worker `d3cd9fae`). Every `recording_failed` report now carries the account id (#220 did so for two causes).
+- The id is on in code for this app (`REPORT_USER_REF` is not used): the privacy texts already name it. No migration, secret or setting.
+- Tests: 1860 pass, `tsc` clean. Deployed from a clean checkout of `4b65328`; no bot or recording was in progress. `/health/detailed` healthy, no stale loop.
+- Verified live with a throwaway example.com account, since deleted: two refused recordings answered 400 as before and sent no report (test accounts are left out). NOT verified live: a report about a real person; unit tests cover it.
+- Rollback image: v88 `registry.fly.io/summary-ai-backend:deployment-01M9XP54Z22FZH5H3KVSZHTB1R`.
 
 ## 2026-12-15 (UTC) Long recordings with no words: backend v87 (#219, #220), then v88 (#192)
 - A long recording (2 minutes or more) in which auto-detect heard less than one word a minute is tried once more in the person's saved transcription language; whichever heard more is kept. "Too short" is no longer shown for such recordings.
