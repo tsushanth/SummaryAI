@@ -191,6 +191,9 @@ async function startServer(): Promise<void> {
     // Finishes account deletions whose Recall/Twilio/storage cleanup failed the first time (ledger-driven, backoff).
     import('./services/accountPurgeAdapters.js').then(m => m.startAccountPurgeRetryLoop())
       .catch(e => { console.error('[AccountPurge] init failed:', e); reportLoopInitFailure('AccountPurgeRetry'); });
+    // Deletes the Recall.ai copy of deleted recordings and meetings, retrying until Recall confirms.
+    import('./services/recallMediaDeletion.js').then(m => m.startRecallMediaDeletionLoop())
+      .catch(e => { console.error('[RecallMediaDeletion] init failed:', e); reportLoopInitFailure('RecallMediaDeletion'); });
     // Backstop for scheduleBotJoin's in-memory setTimeout getting dropped by
     // a Fly.io machine restart between scheduling and join time.
     import('./services/botSchedulerService.js').then(m => m.startBotJoinReconcilerLoop())

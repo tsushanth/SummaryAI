@@ -259,17 +259,7 @@ export class RecallService {
   }
 
   /**
-   * Cancel/delete a bot
-   */
-  static async cancelBot(botId: string): Promise<void> {
-    await this.request(`/bot/${botId}`, {
-      method: 'DELETE',
-    });
-    console.log(`[Recall] Cancelled bot: ${botId}`);
-  }
-
-  /**
-   * Account purge: permanently delete all recording media Recall stores for a bot
+   * Account purge and recording/meeting deletion: permanently delete all recording media Recall stores for a bot
    * (POST /bot/{id}/delete_media/). Documented responses: 200 ok, 400 bot still in progress, 409 deletion already
    * running. 404 (bot unknown / already purged) counts as done. 'in_progress' means "try again later".
    * Direct fetch on purpose: the shared request() alerts on every non-2xx, and 400/404/409 are expected here.
@@ -279,6 +269,7 @@ export class RecallService {
     const response = await fetch(`${RECALL_API_BASE}/bot/${botId}/delete_media/`, {
       method: 'POST',
       headers: { Authorization: `Token ${this.apiKey}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30_000),
     });
     if (response.ok) return 'deleted';
     if (response.status === 404) return 'not_found';
@@ -288,7 +279,7 @@ export class RecallService {
   }
 
   /**
-   * Account purge: best-effort stop. Cancels a bot that has not joined yet and asks a live bot to leave, so a deleted
+   * Account purge and recording/meeting deletion: best-effort stop. Cancels a bot that has not joined yet and asks a live bot to leave, so a deleted
    * account's bot does not keep recording. Never throws: a bot that already finished answers 4xx.
    */
   static async stopBot(botId: string): Promise<void> {
@@ -296,7 +287,7 @@ export class RecallService {
     const headers = { Authorization: `Token ${this.apiKey}`, 'Content-Type': 'application/json' };
     for (const [method, path] of [['DELETE', `/bot/${botId}`], ['POST', `/bot/${botId}/leave_call/`]] as const) {
       try {
-        await fetch(`${RECALL_API_BASE}${path}`, { method, headers });
+        await fetch(`${RECALL_API_BASE}${path}`, { method, headers, signal: AbortSignal.timeout(30_000) });
       } catch {
         /* best effort */
       }
@@ -604,7 +595,16 @@ export async function fetchRecallMediaUrl(recallBotId: string): Promise<string |
 
 export type FinalizeBotRecordingResult =
   | { outcome: 'finalized'; recordingId: string }
-  | { outcome: 'no_media' };
+  | { outcome: 'no_media' }
+  /** The person deleted the recording (or the meeting) meanwhile: nothing was kept. */
+  | { outcome: 'deleted' };
+
+async function recordingWasDeleted(botRunId: string): Promise<boolean> {
+  const { data, error } = await supabaseAdmin.from('bot_runs').select('status, error_code').eq('id', botRunId).maybeSingle();
+  if (error) throw new Error(`Failed to read the bot run: ${error.message}`);
+  // No row: the meeting was deleted, and its runs with it.
+  return !data || (data.status === 'cancelled' && data.error_code === 'recording_deleted');
+}
 
 /**
  * Finalize a bot-sourced recording: fetch the media URL from Recall, download
@@ -628,6 +628,7 @@ export async function finalizeBotRecording(
   const mediaUrl = await fetchRecallMediaUrl(botRun.recall_bot_id);
 
   if (!mediaUrl) {
+    if (await recordingWasDeleted(botRun.id)) return { outcome: 'deleted' };
     console.error(`[Recall] No media URL found for bot ${botRun.id}`);
     return { outcome: 'no_media' };
   }
@@ -637,6 +638,13 @@ export async function finalizeBotRecording(
     meeting.user_id,
     meeting.id
   );
+
+  // A long download leaves time for the person to delete the recording: do not bring it back.
+  if (await recordingWasDeleted(botRun.id)) {
+    const { error } = await supabaseAdmin.storage.from(config.STORAGE_BUCKET_AUDIO).remove([storagePath]);
+    if (error) throw new Error(`Failed to remove the file of a deleted recording: ${error.message}`);
+    return { outcome: 'deleted' };
+  }
 
   const finalDuration = durationSecondsHint || durationSeconds;
 

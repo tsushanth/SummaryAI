@@ -5,6 +5,8 @@ export class FakeDb {
   tables: Record<string, Row[]> = {};
   /** 'table.column' that "does not exist" (migration not applied): selects/inserts/updates naming it fail like Postgres. */
   missing = new Set<string>();
+  /** Tables that "do not exist". */
+  missingTables = new Set<string>();
   log: Array<{ table: string; op: string; payload?: any }> = [];
   private n = 0;
 
@@ -18,7 +20,9 @@ export class FakeDb {
 
   from = (table: string) => {
     const db = this;
-    let op: 'select' | 'insert' | 'update' | 'delete' = 'select';
+    let op: 'select' | 'insert' | 'update' | 'delete' | 'upsert' = 'select';
+    let conflictCol = 'id';
+    let upsertRows: Row[] = [];
     let cols: string[] = ['*'];
     let payload: Row = {};
     const filters: Array<(r: Row) => boolean> = [];
@@ -29,6 +33,12 @@ export class FakeDb {
 
     const exec = (): { data: any; error: any } => {
       db.log.push({ table, op, payload: op === 'select' ? undefined : payload });
+      if (db.missingTables.has(table)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table '${table}' in the schema cache` } };
+      if (op === 'upsert') {
+        // ignoreDuplicates only
+        for (const r of upsertRows) if (!db.rows(table).some((x) => x[conflictCol] === r[conflictCol])) db.seed(table, { ...r });
+        return { data: null, error: null };
+      }
       const touched = op === 'select' ? (cols[0] === '*' ? [] : cols) : Object.keys(payload);
       const bad = db.missingIn(table, touched);
       if (bad) return { data: null, error: { code: '42703', message: `column "${bad}" of relation "${table}" does not exist` } };
@@ -51,6 +61,7 @@ export class FakeDb {
     const q: any = {
       select: (c?: string) => { if (op === 'select') cols = (c ?? '*').split(',').map((s) => s.trim()); else returning = true; return q; },
       insert: (row: Row) => { op = 'insert'; payload = row; return q; },
+      upsert: (rows: Row | Row[], o: { onConflict: string; ignoreDuplicates: true }) => { op = 'upsert'; upsertRows = Array.isArray(rows) ? rows : [rows]; payload = rows; conflictCol = o.onConflict; return q; },
       update: (p: Row) => { op = 'update'; payload = p; return q; },
       delete: () => { op = 'delete'; return q; },
       eq: (c: string, v: any) => { filters.push((r) => r[c] === v); return q; },
@@ -60,6 +71,7 @@ export class FakeDb {
       range: (from: number, to: number) => { lim = to - from + 1; return q; },
       in: (c: string, vs: any[]) => { filters.push((r) => vs.includes(r[c])); return q; },
       gte: (c: string, v: any) => { filters.push((r) => r[c] != null && r[c] >= v); return q; },
+      lte: (c: string, v: any) => { filters.push((r) => r[c] != null && r[c] <= v); return q; },
       lt: (c: string, v: any) => { filters.push((r) => r[c] != null && r[c] < v); return q; },
       order: (c: string, o?: { ascending?: boolean }) => { orderBy = { col: c, asc: o?.ascending !== false }; return q; },
       limit: (n: number) => { lim = n; return q; },
