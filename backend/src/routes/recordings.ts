@@ -21,6 +21,7 @@ import {
   type UploadRow,
 } from '../services/uploadAttempts.js';
 import { isMissingColumn } from '../services/meetingLanguage.js';
+import { botRunsOfRecording, closeRunsOfDeletedRecording, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { SUMMARY_TEMPLATE_IDS } from '../services/summaryTemplates.js';
 import { normalizeActionItems } from '../services/summaryService.js';
 import { computeMeetingAnalytics } from '../services/meetingAnalytics.js';
@@ -726,7 +727,7 @@ router.delete(
     // Fetch recording to get file path
     const { data: recording } = await supabaseAdmin
       .from('recordings')
-      .select('id, user_id, file_path')
+      .select('id, user_id, file_path, meeting_id, created_at')
       .eq('id', recordingId)
       .eq('user_id', userId)
       .single();
@@ -734,29 +735,38 @@ router.delete(
     if (!recording) {
       throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
+
+    // A meeting recording also exists at Recall.ai. Queued before anything of ours goes, so that copy is never forgotten.
+    const botRuns = await botRunsOfRecording(userId, recording);
+    await queueMediaDeletion(botRuns, 'recording_deleted');
+    await closeRunsOfDeletedRecording(botRuns);
     await removeLeftoverAttempts(recording as UploadRow);
 
-    // Delete from storage
-    const { error: storageError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .remove([recording.file_path]);
+    // Delete from storage (a meeting whose bot has not finished has no file yet)
+    if (recording.file_path) {
+      const { error: storageError } = await supabaseAdmin.storage
+        .from(config.STORAGE_BUCKET_AUDIO)
+        .remove([recording.file_path]);
 
-    if (storageError) {
-      console.warn('Failed to delete audio file:', storageError);
-      // Continue with database deletion even if storage fails
+      if (storageError) {
+        console.warn('Failed to delete audio file:', storageError);
+        // Continue with database deletion even if storage fails
+      }
     }
 
     // Delete from database (cascades to transcripts, summaries, qa_history)
     const { error: deleteError } = await supabaseAdmin
       .from('recordings')
       .delete()
-      .eq('id', recordingId);
+      .eq('id', recordingId)
+      .eq('user_id', userId);
 
     if (deleteError) {
       console.error('Failed to delete recording:', deleteError);
       throw Errors.internal('Failed to delete recording', 'RECORDING_DELETE_FAILED');
     }
 
+    startMediaDeletion(botRuns);
     res.status(204).send();
   })
 );

@@ -233,7 +233,9 @@ class RecordingsRepository @Inject constructor(
             return@withContext Result.success(Unit)
         }
         try {
-            api.deleteRecording(id)
+            val response = api.deleteRecording(id)
+            // 404: already gone, which is what the person asked for. Any other refusal must not look like a delete.
+            if (!response.isSuccessful && response.code() != 404) throw HttpException(response)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

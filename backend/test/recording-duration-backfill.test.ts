@@ -1,6 +1,7 @@
 // The recording's stored length (recordings.duration_seconds, what the web/Android detail pages show) stayed NULL for clips whose
 // client sent no duration (the web app never did), although the transcription provider had measured it. After transcription the
 // measured value is now stored when the client value is missing; a valid client value is never overwritten.
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const anthropicCreate = vi.fn();
@@ -32,7 +33,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => ({ data: new Blob(['x']), error: null }) }) },
+    storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['x']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({
