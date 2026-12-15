@@ -29,6 +29,7 @@ vi.mock('../src/lib/loopMonitor.js', () => ({
 }));
 
 const reportRecordingFailure = vi.fn();
+vi.mock('../src/services/testTraffic.js', () => ({ testAccountsAmong: async () => new Set() }));
 vi.mock('../src/lib/recordingFailure.js', () => ({ reportRecordingFailure: (...a: any[]) => reportRecordingFailure(...a) }));
 
 const { sweepStuckUploadsWithDuration, STUCK_WITH_DURATION_HOURS, ABANDONED_UPLOAD_CODE } =
@@ -61,11 +62,11 @@ describe('sweepStuckUploadsWithDuration', () => {
 
   it('reports an upload whose audio never arrived, with its size and length', async () => {
     selectResult = { data: [{ id: 'gone', file_path: 'u1/gone.mp4' }], error: null };
-    updateResult = { data: [{ id: 'gone', file_size_bytes: 4582381, duration_seconds: 369, content_type: 'audio/mp4' }], error: null };
+    updateResult = { data: [{ id: 'gone', user_id: 'u1', file_size_bytes: 4582381, duration_seconds: 369, content_type: 'audio/mp4' }], error: null };
     await sweepStuckUploadsWithDuration(NOW);
     expect(reportRecordingFailure.mock.calls).toEqual([['FAILED_UPLOAD', {
       source: 'upload', stage: 'uploading', reason: 'AUDIO_NEVER_ARRIVED', sizeBytes: 4582381, durationSeconds: 369, contentType: 'audio/mp4',
-    }]]);
+    }, 'u1']]);
   });
 
   it('marks a row failed only when storage shows no object for it', async () => {

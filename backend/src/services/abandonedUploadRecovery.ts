@@ -27,6 +27,7 @@ import { registerLoop, runLoopPass, reportLoopScanError } from '../lib/loopMonit
 import { getRecordingLimits, type RecordingLimits } from '../config/recordingLimits.js';
 import { FAILED_UPLOAD_CODE, FAILED_UPLOAD_MESSAGE } from './shortRecordingGuard.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
+import { testAccountsAmong } from './testTraffic.js';
 
 export const ABANDONED_UPLOAD_CODE = FAILED_UPLOAD_CODE;
 export const ABANDONED_UPLOAD_MESSAGE = FAILED_UPLOAD_MESSAGE;
@@ -37,9 +38,12 @@ const TAG = '[AbandonedUploads]';
 const REPORT_COLUMNS = 'id, user_id, file_size_bytes, duration_seconds, content_type';
 interface FailedUploadRow { user_id?: string | null; file_size_bytes?: number | null; duration_seconds?: number | null; content_type?: string | null }
 
-/** One report per upload given up on: the user lost it, and nothing else on the server notices. */
-function reportFailedUploads(rows: unknown, reason: 'NOT_COMPLETED_NO_LENGTH' | 'AUDIO_NEVER_ARRIVED'): void {
-  for (const r of (Array.isArray(rows) ? rows : []) as FailedUploadRow[]) {
+/** One report per upload given up on, naming the account: the person lost it, and nothing else on the server notices. */
+async function reportFailedUploads(rows: unknown, reason: 'NOT_COMPLETED_NO_LENGTH' | 'AUDIO_NEVER_ARRIVED'): Promise<void> {
+  const lost = (Array.isArray(rows) ? rows : []) as FailedUploadRow[];
+  const testers = await testAccountsAmong(lost.map((r) => r.user_id));
+  for (const r of lost) {
+    if (r.user_id && testers.has(r.user_id)) continue;
     reportRecordingFailure('FAILED_UPLOAD', {
       source: 'upload',
       stage: 'uploading',
@@ -47,8 +51,7 @@ function reportFailedUploads(rows: unknown, reason: 'NOT_COMPLETED_NO_LENGTH' | 
       sizeBytes: r.file_size_bytes,
       durationSeconds: r.duration_seconds,
       contentType: r.content_type,
-      userId: r.user_id,
-    });
+    }, r.user_id ?? undefined);
   }
 }
 
@@ -78,7 +81,7 @@ export async function sweepAbandonedUploads(
   }
   const n = Array.isArray(data) ? data.length : 0;
   if (n > 0) console.log(`${TAG} marked ${n} abandoned upload(s) failed (older than ${limits.abandonedUploadHours} h, no duration)`);
-  reportFailedUploads(data, 'NOT_COMPLETED_NO_LENGTH');
+  await reportFailedUploads(data, 'NOT_COMPLETED_NO_LENGTH');
   return n;
 }
 
@@ -142,7 +145,7 @@ export async function sweepStuckUploadsWithDuration(now: number = Date.now()): P
   }
   const n = Array.isArray(updated) ? updated.length : 0;
   if (n > 0) console.log(`${TAG} marked ${n} stuck upload(s) with a length failed (older than ${STUCK_WITH_DURATION_HOURS} h, no audio object)`);
-  reportFailedUploads(updated, 'AUDIO_NEVER_ARRIVED');
+  await reportFailedUploads(updated, 'AUDIO_NEVER_ARRIVED');
   return n;
 }
 

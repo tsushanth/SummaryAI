@@ -1,8 +1,9 @@
 /**
  * Signals to the failure reporter when a recording ends up 'failed' (or is auto-retried).
  * Context holds ONLY non-content strings: code, source, audio_minutes, stage, and for uploads reason, size and type. The message is
- * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles,
- * transcript text or emails; the account id goes only in the report's own user field. Fire-and-forget: never throws.
+ * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles, transcript text or emails.
+ * The affected person's opaque account id goes in the separate `userRef` (as in firstRecordingAlert), never in the
+ * context, so that a person it keeps happening to can be found (app-failure-reporter, "people who are stuck"). Fire-and-forget: never throws.
  */
 import { supabaseAdmin } from './supabase.js';
 import { reportFailure } from './failureReporter.js';
@@ -15,7 +16,9 @@ export type RecordingFailureCode =
   | 'BOT_NEVER_RECORDED'
   | 'RECORDING_PERMISSION_DENIED'
   | 'BOT_RECORDING_FAILED'
-  | 'FAILED_UPLOAD';
+  | 'FAILED_UPLOAD'
+  /** A long recording in which (almost) nothing was heard. The row itself ends 'completed'. */
+  | 'LONG_NO_SPEECH';
 
 export interface RecordingFailureMeta {
   source?: string | null;
@@ -25,8 +28,6 @@ export interface RecordingFailureMeta {
   reason?: string | null;
   sizeBytes?: number | null;
   contentType?: string | null;
-  /** The affected account's opaque id: sent as the report's user, never in the context. */
-  userId?: string | null;
 }
 
 const MEDIA_TYPE = /^[a-z]{1,20}\/[a-z0-9.+-]{1,60}$/i;
@@ -44,9 +45,9 @@ function buildContext(code: string, meta: RecordingFailureMeta): Record<string, 
   };
 }
 
-export function reportRecordingFailure(code: RecordingFailureCode, meta: RecordingFailureMeta = {}): void {
+export function reportRecordingFailure(code: RecordingFailureCode, meta: RecordingFailureMeta = {}, userRef?: string): void {
   try {
-    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta), meta.userId ?? undefined);
+    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta), userRef);
   } catch { /* reporting must never cause a failure of its own */ }
 }
 
@@ -55,8 +56,7 @@ export function reportRecordingRetry(meta: RecordingFailureMeta = {}): void {
     reportFailure(
       'recording_recovery_retry',
       new Error('Recording processing retried after interruption'),
-      buildContext('RECOVERY_RETRY_1', meta),
-      meta.userId ?? undefined
+      buildContext('RECOVERY_RETRY_1', meta)
     );
   } catch { /* never throws */ }
 }
@@ -70,14 +70,18 @@ export function botFailureCode(errorMessage: string): RecordingFailureCode {
 export function reportRecordingFailureById(recordingId: string, code: RecordingFailureCode): void {
   void (async () => {
     let meta: RecordingFailureMeta = { source: 'meeting_bot' };
+    let userRef: string | undefined;
     try {
       const { data } = await supabaseAdmin
         .from('recordings')
         .select('source, duration_seconds, user_id')
         .eq('id', recordingId)
         .maybeSingle();
-      if (data) meta = { source: data.source, durationSeconds: data.duration_seconds, userId: data.user_id };
+      if (data) {
+        meta = { source: data.source, durationSeconds: data.duration_seconds };
+        userRef = data.user_id ?? undefined;
+      }
     } catch { /* report without metadata */ }
-    reportRecordingFailure(code, meta);
+    reportRecordingFailure(code, meta, userRef);
   })();
 }

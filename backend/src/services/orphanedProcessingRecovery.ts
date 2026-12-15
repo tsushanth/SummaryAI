@@ -62,7 +62,7 @@ interface OrphanRow {
 }
 
 const short = (id: string) => id.slice(0, 8);
-const meta = (r: OrphanRow) => ({ userId: r.user_id, source: r.source, durationSeconds: r.duration_seconds, stage: r.status });
+const meta = (r: OrphanRow) => ({ source: r.source, durationSeconds: r.duration_seconds, stage: r.status });
 
 export async function recoverOrphanedProcessing(now: number = Date.now()): Promise<void> {
   const cutoffIso = new Date(now - ORPHAN_MIN_AGE_MS).toISOString();
@@ -140,7 +140,7 @@ export async function recoverOrphanedProcessing(now: number = Date.now()): Promi
         continue;
       }
       console.log(`${TAG} ${tag} decision=mark_failed reason=${alreadyRetried ? 'already_retried' : 'older_than_24h'}`);
-      reportRecordingFailure(INTERRUPTED_CODE, meta(r));
+      reportRecordingFailure(INTERRUPTED_CODE, meta(r), r.user_id);
     } catch (e: any) {
       console.error(`${TAG} ${tag} decision=error message=${e?.message || e}`);
       reportAlert('recording_recovery_failed', 'ORPHAN_RECOVERY_ERROR', { loop: 'OrphanRecovery' });

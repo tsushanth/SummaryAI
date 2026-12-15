@@ -46,8 +46,14 @@ describe('evaluateSummaryEligibility', () => {
   });
   it('under 25 words is too_short whatever the length, even a very dense-looking short clip rule cannot save it', () => {
     expect(ok(600, 24)).toMatchObject({ eligible: false, reason: 'too_short' });
-    expect(ok(600, 1)).toMatchObject({ eligible: false, reason: 'too_short' });
     expect(ok(5, 24)).toMatchObject({ eligible: false, reason: 'too_short' });
+  });
+  it('a long recording with less than a word a minute is no_speech, not "say a little more"', () => {
+    expect(ok(10147, 3)).toMatchObject({ eligible: false, reason: 'no_speech', code: NO_SPEECH_CODE });
+    expect(ok(600, 1)).toMatchObject({ eligible: false, reason: 'no_speech' });
+    expect(ok(600, 10)).toMatchObject({ eligible: false, reason: 'too_short' });
+    expect(ok(119, 1)).toMatchObject({ eligible: false, reason: 'too_short' });
+    expect(ok(10147, 25)).toEqual({ eligible: true });
   });
   it('30 s or longer with 25+ words is eligible (boundaries inclusive)', () => {
     expect(ok(30, 25)).toEqual({ eligible: true });
