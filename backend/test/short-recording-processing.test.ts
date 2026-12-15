@@ -1,4 +1,5 @@
 // processRecordingAsync (via triggerProcessing): short / empty recordings skip the LLM and the summaries row.
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const anthropicCreate = vi.fn();
@@ -22,7 +23,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => ({ data: new Blob(['x']), error: null }) }) },
+    storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['x']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({

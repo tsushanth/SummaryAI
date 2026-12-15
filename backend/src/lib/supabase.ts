@@ -4,6 +4,7 @@
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { config } from '../config/index.js';
+import { fetchWithoutBodyCopy } from './streamingFetch.js';
 
 /**
  * Supabase client with service role key for admin operations
@@ -17,6 +18,7 @@ export const supabaseAdmin: SupabaseClient = createClient(
       autoRefreshToken: false,
       persistSession: false,
     },
+    global: { fetch: fetchWithoutBodyCopy },
   }
 );
 
