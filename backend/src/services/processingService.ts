@@ -16,6 +16,7 @@ import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { normalizeActionItems, summaryWithStoredSpeakers, type ParsedSummary } from './summaryService.js';
 import { generateSummary, type CompleteFn } from './summaryGeneration.js';
 import { resolveSummaryTemplate } from './summaryTemplates.js';
+import { noteRecordingResult } from '../lib/personalFailures.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
 import { reportAlert } from '../lib/alerts.js';
 import { getRecordingLimits } from '../config/recordingLimits.js';
@@ -242,6 +243,7 @@ async function processRecordingAsync(
         throw new Error(`Failed to update recording status: ${shortError.message}`);
       }
       console.log(`[Processing] ${jobId}: ${eligibility.code} (${transcript.wordCount} words), summary skipped, status -> completed`);
+      noteRecordingResult(userId, eligibility.code, recording.source);
       await reportLongSilence(transcript, recording, userId);
       // No integration dispatch: there is no summary to deliver.
       return;
@@ -327,6 +329,8 @@ async function processRecordingAsync(
 
     console.log(`[Processing] ${jobId}: Completed successfully, status updated to 'completed'`);
 
+    noteRecordingResult(userId, null);
+
     // Outreach attribution: first completed recording = activation. Fire and forget, off unless OUTREACH_EVENTS_URL is set.
     noteRecordingCompleted(recording.user_id ?? userId);
 
@@ -338,7 +342,7 @@ async function processRecordingAsync(
 
     // Report first and independently of the database write below: if Supabase is the thing that is down, the
     // update can throw and, before, no report was ever sent (and the rejection was only logged by triggerProcessing).
-    reportRecordingFailure('PROCESSING_ERROR', reportMeta);
+    reportRecordingFailure('PROCESSING_ERROR', reportMeta, userId);
 
     // Mark as failed
     try {

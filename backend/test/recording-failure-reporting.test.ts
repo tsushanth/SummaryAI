@@ -72,7 +72,9 @@ describe('processing failure reporting', () => {
     expect(flow).toBe('recording_failed');
     expect(err.message).toBe('Recording failed: PROCESSING_ERROR');
     expect(ctx).toEqual({ code: 'PROCESSING_ERROR', source: 'upload', audio_minutes: '30', stage: 'transcribing' });
-    const blob = JSON.stringify(reportFailure.mock.calls[0]);
+    // The account id travels only as the report's user, never in the message or context.
+    expect(reportFailure.mock.calls[0]![3]).toBe('user-secret-id');
+    const blob = JSON.stringify(reportFailure.mock.calls[0]!.slice(0, 3));
     for (const secret of ['rec-secret-id', 'user-secret-id', 'Secret board meeting', 'title-secret', '123456']) {
       expect(blob).not.toContain(secret);
     }

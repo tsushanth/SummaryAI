@@ -3,7 +3,7 @@
  * Context holds ONLY non-content strings: code, source, audio_minutes, stage, and for uploads reason, size and type. The message is
  * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles, transcript text or emails.
  * The affected person's opaque account id goes in the separate `userRef` (as in firstRecordingAlert), never in the
- * context, and only for codes where they lost something we may be able to help them get back. Fire-and-forget: never throws.
+ * context, so that a person it keeps happening to can be found (app-failure-reporter, "people who are stuck"). Fire-and-forget: never throws.
  */
 import { supabaseAdmin } from './supabase.js';
 import { reportFailure } from './failureReporter.js';
@@ -70,14 +70,18 @@ export function botFailureCode(errorMessage: string): RecordingFailureCode {
 export function reportRecordingFailureById(recordingId: string, code: RecordingFailureCode): void {
   void (async () => {
     let meta: RecordingFailureMeta = { source: 'meeting_bot' };
+    let userRef: string | undefined;
     try {
       const { data } = await supabaseAdmin
         .from('recordings')
-        .select('source, duration_seconds')
+        .select('source, duration_seconds, user_id')
         .eq('id', recordingId)
         .maybeSingle();
-      if (data) meta = { source: data.source, durationSeconds: data.duration_seconds };
+      if (data) {
+        meta = { source: data.source, durationSeconds: data.duration_seconds };
+        userRef = data.user_id ?? undefined;
+      }
     } catch { /* report without metadata */ }
-    reportRecordingFailure(code, meta);
+    reportRecordingFailure(code, meta, userRef);
   })();
 }
