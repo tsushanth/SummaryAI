@@ -4,8 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v85 | `registry.fly.io/summary-ai-backend:deployment-01M9XG9P21PVXNPN1NKBDHTYKH` | `origin/main` at `1fcc355` (#215; `backend/` tree `d8cc0059eca6888bb1db904bb319c080963ed9c3`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v87 | `registry.fly.io/summary-ai-backend:deployment-01M9XNXZGZAW0VMN2D8SB57DGQ` | `origin/main` at `95076b1` (#192, #219, #220; `backend/` tree `fd2632291710cfc81f1b4be597d9726fa67b676c`) | 2026-12-15 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v52 | `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y` | `origin/main` at `1fcc355` (#215, deployed by the web-deploy workflow; `web/` tree `a2de84a3eabf5dc7fa2aea8a29d8926070f903c8`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Long recordings with no words (#192, #219, #220): backend v87
+- A long recording (2 minutes or more) in which auto-detect heard less than one word a minute is tried once more in the person's saved transcription language; whichever heard more is kept. "Too short" is no longer shown for such recordings.
+- Reports of lost uploads and of long recordings without words carry the opaque account id (never in the context), so the person can be helped. Test accounts are left out.
+- `NO_SPEECH_SONIOX_RETRY` (one try with Soniox when Deepgram hears nothing in 2 minutes or more) is in the code and NOT set, so off. Waits for the owner.
+- Tests: `tsc` clean; only `output-language.test.ts` fails, as before on main. Deployed from a clean checkout of `95076b1`; no bot or recording was in progress; `/health/detailed` healthy.
+- NOT verified: a real recording through the retry. Four people's recordings without words (7 min to 2.8 h) are still stored and have not been processed again.
+- Rollback image: v86 runs the v85 image `registry.fly.io/summary-ai-backend:deployment-01M9XG9P21PVXNPN1NKBDHTYKH`.
 
 ## 2026-12-15 (UTC) Recordings up to 8 hours are accepted (Fly setting only, backend v86)
 - `MAX_RECORDING_DURATION_SECONDS` on `summary-ai-backend` changed from 14400 to 28800 on the owner's instruction ("yes to 59"). Same image and code as v85. To undo: set it back to 14400.
