@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">तपाईंको अर्को बैठक पनि रेकर्ड गर्ने?</string>
+    <string name="next_meeting_body">%1$s: मिटिङ बट सहभागी भएर यसलाई रेकर्ड गर्न सक्छ। बैठकमा भएका सबैले बट देख्न सक्छन्।</string>
+    <string name="next_meeting_minutes">यस महिना बाँकी बट मिनेट: %1$d / %2$d।</string>
+    <string name="next_meeting_accept">यो बैठक रेकर्ड गर्नुहोस्</string>
+    <string name="next_meeting_connect_body">आफ्नो क्यालेन्डर जोड्नुहोस् र मिटिङ बटले रेकर्ड गर्नुपर्ने बैठकहरू छान्नुहोस्। यो तपाईंले छानेका बैठकमा मात्र सहभागी हुन्छ।</string>
+    <string name="next_meeting_scheduled">मिटिङ बट सहभागी हुनेछ: %1$s। तपाईं बैठकहरूको सूचीमा गएर यसलाई बन्द गर्न सक्नुहुन्छ।</string>
+    <string name="next_meeting_failed">यो बैठकका लागि मिटिङ बट सेट गर्न सकिएन। बैठकहरूको सूचीबाट फेरि प्रयास गर्नुहोस्।</string>
+</resources>

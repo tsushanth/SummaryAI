@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">உங்கள் அடுத்த கூட்டத்தையும் பதிவு செய்யலாமா?</string>
+    <string name="next_meeting_body">%1$s: கூட்ட போட் இதில் சேர்ந்து பதிவு செய்ய முடியும். கூட்டத்தில் உள்ள அனைவரும் போட்டைப் பார்க்க முடியும்.</string>
+    <string name="next_meeting_minutes">இந்த மாதம் மீதமுள்ள போட் நிமிடங்கள்: %2$d இல் %1$d.</string>
+    <string name="next_meeting_accept">இந்தக் கூட்டத்தைப் பதிவு செய்யுங்கள்</string>
+    <string name="next_meeting_connect_body">உங்கள் நாட்காட்டியை இணைத்து, கூட்ட போட் பதிவு செய்ய வேண்டிய கூட்டங்களைத் தேர்ந்தெடுங்கள். நீங்கள் தேர்ந்தெடுப்பவற்றில் மட்டுமே அது சேரும்.</string>
+    <string name="next_meeting_scheduled">கூட்ட போட் சேரும்: %1$s. உங்கள் கூட்டங்களின் பட்டியலில் இதை அணைக்கலாம்.</string>
+    <string name="next_meeting_failed">இந்தக் கூட்டத்திற்குக் கூட்ட போட்டை அமைக்க முடியவில்லை. உங்கள் கூட்டங்களின் பட்டியலிலிருந்து மீண்டும் முயலுங்கள்.</string>
+</resources>

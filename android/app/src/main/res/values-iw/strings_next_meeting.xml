@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">להקליט גם את הפגישה הבאה שלכם?</string>
+    <string name="next_meeting_body">%1$s: הבוט יכול להצטרף ולהקליט אותה. כל המשתתפים בפגישה יכולים לראות את הבוט.</string>
+    <string name="next_meeting_minutes">דקות בוט שנותרו החודש: %1$d מתוך %2$d.</string>
+    <string name="next_meeting_accept">הקלטת הפגישה הזו</string>
+    <string name="next_meeting_connect_body">חברו את היומן ובחרו את הפגישות שהבוט יקליט. הוא מצטרף רק לאלה שתבחרו.</string>
+    <string name="next_meeting_scheduled">הבוט יצטרף: %1$s. אפשר לכבות זאת ברשימת הפגישות שלכם.</string>
+    <string name="next_meeting_failed">לא הצלחנו להגדיר את הבוט לפגישה הזו. נסו שוב מרשימת הפגישות שלכם.</string>
+</resources>

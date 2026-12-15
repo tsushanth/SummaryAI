@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Rekam rapat Anda berikutnya juga?</string>
+    <string name="next_meeting_body">%1$s: bot rapat dapat bergabung dan merekamnya. Semua orang di rapat dapat melihat bot tersebut.</string>
+    <string name="next_meeting_minutes">Sisa menit bot bulan ini: %1$d dari %2$d.</string>
+    <string name="next_meeting_accept">Rekam rapat ini</string>
+    <string name="next_meeting_connect_body">Hubungkan kalender Anda dan pilih rapat yang harus direkam bot. Bot hanya bergabung ke rapat yang Anda pilih.</string>
+    <string name="next_meeting_scheduled">Bot akan bergabung: %1$s. Anda dapat menonaktifkannya di daftar rapat Anda.</string>
+    <string name="next_meeting_failed">Bot tidak dapat disiapkan untuk rapat ini. Coba lagi dari daftar rapat Anda.</string>
+</resources>

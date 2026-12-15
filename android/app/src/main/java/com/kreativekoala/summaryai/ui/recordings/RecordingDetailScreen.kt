@@ -49,6 +49,11 @@ import com.kreativekoala.summaryai.ui.coaching.CoachingPhase
 import com.kreativekoala.summaryai.ui.meetings.BotStatusCard
 import com.kreativekoala.summaryai.ui.meetings.botIsInMeeting
 import com.kreativekoala.summaryai.ui.meetings.botNotice
+import com.kreativekoala.summaryai.ui.nextmeeting.GOOD_SUMMARY_MIN_SECONDS
+import com.kreativekoala.summaryai.ui.nextmeeting.NextMeetingBar
+import com.kreativekoala.summaryai.ui.nextmeeting.NextMeetingViewModel
+import com.kreativekoala.summaryai.ui.nextmeeting.PROMPT_DELAY_MILLIS
+import com.kreativekoala.summaryai.ui.nextmeeting.meetingTime
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.dp
@@ -59,7 +64,9 @@ fun RecordingDetailScreen(
     recordingId: String,
     viewModel: RecordingDetailViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
-    onRecordYours: () -> Unit = {}
+    onRecordYours: () -> Unit = {},
+    onConnectCalendar: () -> Unit = {},
+    nextMeeting: NextMeetingViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val detail = uiState.recordingDetail
@@ -95,6 +102,16 @@ fun RecordingDetailScreen(
             ReviewAsk.onSummaryOnScreen(activity, recordingId)
         }
     }
+    // Once per account, after a good summary: record the next meeting too? Draws nothing unless the server switched it on.
+    val nextMeetingState by nextMeeting.uiState.collectAsState()
+    val goodSummary = summaryAtRest && (detail?.recording?.durationSeconds ?: 0) >= GOOD_SUMMARY_MIN_SECONDS
+    LaunchedEffect(goodSummary, recordingId, lifecycleOwner) {
+        if (!goodSummary) return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(PROMPT_DELAY_MILLIS)
+            nextMeeting.onGoodSummary()
+        }
+    }
     val processingFailed = detail?.recording?.status == RecordingStatus.FAILED
     LaunchedEffect(processingFailed) { if (processingFailed) ReviewAsk.onVisibleError() }
 
@@ -113,6 +130,15 @@ fun RecordingDetailScreen(
             ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
+        }
+    }
+
+    val nextMeetingMessage = nextMeetingState.scheduled?.let { stringResource(R.string.next_meeting_scheduled, meetingTime(it)) }
+        ?: stringResource(R.string.next_meeting_failed).takeIf { nextMeetingState.failed }
+    LaunchedEffect(nextMeetingMessage) {
+        nextMeetingMessage?.let {
+            snackbarHostState.showSnackbar(it, duration = SnackbarDuration.Long)
+            nextMeeting.messageShown()
         }
     }
 
@@ -327,6 +353,18 @@ fun RecordingDetailScreen(
 
                 if (isSample) {
                     SampleRecordYoursBar(onRecordYours = onRecordYours)
+                }
+                nextMeetingState.offer?.takeIf { uiState.selectedTab == DetailTab.SUMMARY }?.let { offer ->
+                    NextMeetingBar(
+                        offer = offer,
+                        busy = nextMeetingState.busy,
+                        onRecord = nextMeeting::record,
+                        onConnectCalendar = {
+                            nextMeeting.connect()
+                            onConnectCalendar()
+                        },
+                        onDismiss = nextMeeting::dismiss
+                    )
                 }
             }
         }

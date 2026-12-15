@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Vil du ta opp det neste møtet ditt også?</string>
+    <string name="next_meeting_body">%1$s: Møteboten kan bli med og ta det opp. Alle i møtet kan se boten.</string>
+    <string name="next_meeting_minutes">Botminutter igjen denne måneden: %1$d av %2$d.</string>
+    <string name="next_meeting_accept">Ta opp dette møtet</string>
+    <string name="next_meeting_connect_body">Koble til kalenderen din og velg møtene boten skal ta opp. Den blir bare med på de du velger.</string>
+    <string name="next_meeting_scheduled">Boten blir med: %1$s. Du kan slå det av i møtelisten din.</string>
+    <string name="next_meeting_failed">Boten kunne ikke settes opp for dette møtet. Prøv igjen fra møtelisten din.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ձայնագրե՞նք նաև ձեր հաջորդ հանդիպումը։</string>
+    <string name="next_meeting_body">%1$s՝ հանդիպման բոտը կարող է միանալ և ձայնագրել այն։ Հանդիպման բոլոր մասնակիցները կարող են տեսնել բոտին։</string>
+    <string name="next_meeting_minutes">Այս ամսվա բոտի մնացած րոպեները՝ %1$d %2$d-ից։</string>
+    <string name="next_meeting_accept">Ձայնագրել այս հանդիպումը</string>
+    <string name="next_meeting_connect_body">Միացրեք ձեր օրացույցը և ընտրեք այն հանդիպումները, որոնք բոտը պետք է ձայնագրի։ Այն կմիանա միայն ձեր ընտրածներին։</string>
+    <string name="next_meeting_scheduled">Բոտը կմիանա՝ %1$s։ Կարող եք անջատել դա ձեր հանդիպումների ցանկից։</string>
+    <string name="next_meeting_failed">Չհաջողվեց կարգավորել բոտը այս հանդիպման համար։ Փորձեք նորից ձեր հանդիպումների ցանկից։</string>
+</resources>

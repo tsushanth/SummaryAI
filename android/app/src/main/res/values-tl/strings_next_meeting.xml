@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">I-record din ang susunod mong pulong?</string>
+    <string name="next_meeting_body">%1$s: maaaring sumali at mag-record ang bot sa pulong. Makikita ng lahat sa pulong ang bot.</string>
+    <string name="next_meeting_minutes">Natitirang minuto ng bot ngayong buwan: %1$d sa %2$d.</string>
+    <string name="next_meeting_accept">I-record ang pulong na ito</string>
+    <string name="next_meeting_connect_body">Ikonekta ang iyong kalendaryo at piliin ang mga pulong na dapat i-record ng bot. Sasali lang ito sa mga pipiliin mo.</string>
+    <string name="next_meeting_scheduled">Sasali ang bot: %1$s. Maaari mo itong i-off sa listahan ng iyong mga pulong.</string>
+    <string name="next_meeting_failed">Hindi na-set up ang bot para sa pulong na ito. Subukan ulit mula sa listahan ng iyong mga pulong.</string>
+</resources>

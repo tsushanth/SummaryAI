@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">جلسه بعدی شما هم ضبط شود؟</string>
+    <string name="next_meeting_body">%1$s: ربات جلسه می‌تواند به آن بپیوندد و آن را ضبط کند. همه حاضران در جلسه ربات را می‌بینند.</string>
+    <string name="next_meeting_minutes">دقیقه‌های باقی‌مانده ربات در این ماه: %1$d از %2$d.</string>
+    <string name="next_meeting_accept">ضبط این جلسه</string>
+    <string name="next_meeting_connect_body">تقویم خود را متصل کنید و جلسه‌هایی را که ربات باید ضبط کند انتخاب کنید. ربات فقط به جلسه‌هایی می‌پیوندد که انتخاب کنید.</string>
+    <string name="next_meeting_scheduled">ربات به این جلسه می‌پیوندد: %1$s. می‌توانید آن را در فهرست جلسه‌ها خاموش کنید.</string>
+    <string name="next_meeting_failed">راه‌اندازی ربات برای این جلسه انجام نشد. از فهرست جلسه‌ها دوباره تلاش کنید.</string>
+</resources>

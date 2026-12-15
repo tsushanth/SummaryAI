@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Kas salvestate ka oma järgmise koosoleku?</string>
+    <string name="next_meeting_body">%1$s: koosolekubot saab sellega liituda ja seda salvestada. Kõik koosolekul osalejad näevad botti.</string>
+    <string name="next_meeting_minutes">Koosolekubotti minuteid on sel kuul jäänud: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Salvestage see koosolek</string>
+    <string name="next_meeting_connect_body">Ühendage oma kalender ja valige koosolekud, mida koosolekubot peaks salvestama. See liitub ainult valitud koosolekutega.</string>
+    <string name="next_meeting_scheduled">Koosolekubot liitub: %1$s. Saate selle koosolekute loendis välja lülitada.</string>
+    <string name="next_meeting_failed">Koosolekubotti ei õnnestunud selle koosoleku jaoks seadistada. Proovige koosolekute loendist uuesti.</string>
+</resources>

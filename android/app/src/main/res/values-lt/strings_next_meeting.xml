@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Įrašyti ir kitą susitikimą?</string>
+    <string name="next_meeting_body">%1$s: susitikimų robotas gali prisijungti ir jį įrašyti. Visi susitikimo dalyviai mato robotą.</string>
+    <string name="next_meeting_minutes">Likusios roboto minutės šį mėnesį: %1$d iš %2$d.</string>
+    <string name="next_meeting_accept">Įrašyti šį susitikimą</string>
+    <string name="next_meeting_connect_body">Prijunkite kalendorių ir pasirinkite susitikimus, kuriuos robotas turi įrašyti. Jis prisijungs tik prie pasirinktų.</string>
+    <string name="next_meeting_scheduled">Robotas prisijungs: %1$s. Išjungti galite susitikimų sąraše.</string>
+    <string name="next_meeting_failed">Nepavyko nustatyti roboto šiam susitikimui. Bandykite dar kartą iš susitikimų sąrašo.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">మీ తదుపరి మీటింగ్‌ను కూడా రికార్డ్ చేయాలా?</string>
+    <string name="next_meeting_body">%1$s: మీటింగ్ బాట్ చేరి దానిని రికార్డ్ చేయగలదు. మీటింగ్‌లో ఉన్న అందరికీ బాట్ కనిపిస్తుంది.</string>
+    <string name="next_meeting_minutes">ఈ నెలలో మిగిలిన బాట్ నిమిషాలు: %2$d లో %1$d.</string>
+    <string name="next_meeting_accept">ఈ మీటింగ్‌ను రికార్డ్ చేయండి</string>
+    <string name="next_meeting_connect_body">మీ క్యాలెండర్‌ను కనెక్ట్ చేసి, బాట్ రికార్డ్ చేయాల్సిన మీటింగ్‌లను ఎంచుకోండి. మీరు ఎంచుకున్న వాటిలో మాత్రమే అది చేరుతుంది.</string>
+    <string name="next_meeting_scheduled">బాట్ చేరుతుంది: %1$s. మీ మీటింగ్‌ల జాబితాలో దీన్ని ఆఫ్ చేయవచ్చు.</string>
+    <string name="next_meeting_failed">ఈ మీటింగ్ కోసం బాట్‌ను సెటప్ చేయలేకపోయాము. మీ మీటింగ్‌ల జాబితా నుండి మళ్లీ ప్రయత్నించండి.</string>
+</resources>

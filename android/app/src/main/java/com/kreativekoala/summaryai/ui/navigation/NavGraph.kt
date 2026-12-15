@@ -373,7 +373,8 @@ fun MeetingMindNavGraph(
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                             launchSingleTop = true
                         }
-                    }
+                    },
+                    onConnectCalendar = { navController.navigate(Screen.CalendarIntegration.route) }
                 )
             }
 

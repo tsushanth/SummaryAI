@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Να ηχογραφήσεις και την επόμενη σύσκεψή σου;</string>
+    <string name="next_meeting_body">%1$s: το bot σύσκεψης μπορεί να συμμετάσχει και να την ηχογραφήσει. Όλοι στη σύσκεψη μπορούν να δουν το bot.</string>
+    <string name="next_meeting_minutes">Λεπτά bot που απομένουν αυτόν τον μήνα: %1$d από %2$d.</string>
+    <string name="next_meeting_accept">Ηχογράφηση αυτής της σύσκεψης</string>
+    <string name="next_meeting_connect_body">Σύνδεσε το ημερολόγιό σου και διάλεξε τις συσκέψεις που θα ηχογραφεί το bot. Συμμετέχει μόνο σε αυτές που θα διαλέξεις.</string>
+    <string name="next_meeting_scheduled">Το bot θα συμμετάσχει: %1$s. Μπορείς να το απενεργοποιήσεις στη λίστα των συσκέψεών σου.</string>
+    <string name="next_meeting_failed">Δεν ήταν δυνατή η ρύθμιση του bot για αυτή τη σύσκεψη. Δοκίμασε ξανά από τη λίστα των συσκέψεών σου.</string>
+</resources>

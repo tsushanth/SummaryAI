@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">也錄製您的下一個會議嗎？</string>
+    <string name="next_meeting_body">%1$s：會議機器人可以加入並錄音。會議中的所有人都看得到機器人。</string>
+    <string name="next_meeting_minutes">本月剩餘機器人時長：%1$d／%2$d 分鐘。</string>
+    <string name="next_meeting_accept">錄製此會議</string>
+    <string name="next_meeting_connect_body">連接您的日曆，選擇機器人要錄製的會議。機器人只會加入您選擇的會議。</string>
+    <string name="next_meeting_scheduled">機器人將會加入：%1$s。您可以在會議列表中關閉。</string>
+    <string name="next_meeting_failed">未能為此會議設定機器人。請從會議列表再試一次。</string>
+</resources>

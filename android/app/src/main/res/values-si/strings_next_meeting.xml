@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ඔබේ ඊළඟ රැස්වීමත් පටිගත කරමුද?</string>
+    <string name="next_meeting_body">%1$s: රැස්වීම් බොට්ට එයට සම්බන්ධ වී පටිගත කළ හැක. රැස්වීමේ සිටින සියලුදෙනාට බොට් දැකිය හැක.</string>
+    <string name="next_meeting_minutes">මෙම මාසයේ ඉතිරි බොට් විනාඩි: %2$d න් %1$d.</string>
+    <string name="next_meeting_accept">මෙම රැස්වීම පටිගත කරන්න</string>
+    <string name="next_meeting_connect_body">ඔබේ දින දර්ශනය සම්බන්ධ කර බොට් පටිගත කළ යුතු රැස්වීම් තෝරන්න. එය සම්බන්ධ වන්නේ ඔබ තෝරන ඒවාට පමණි.</string>
+    <string name="next_meeting_scheduled">බොට් සම්බන්ධ වේ: %1$s. ඔබේ රැස්වීම් ලැයිස්තුවෙන් එය ක්‍රියාවිරහිත කළ හැක.</string>
+    <string name="next_meeting_failed">මෙම රැස්වීම සඳහා බොට් සකස් කළ නොහැකි විය. ඔබේ රැස්වීම් ලැයිස්තුවෙන් නැවත උත්සාහ කරන්න.</string>
+</resources>

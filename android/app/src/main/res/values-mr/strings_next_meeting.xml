@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">तुमची पुढची मीटिंगही रेकॉर्ड करायची का?</string>
+    <string name="next_meeting_body">%1$s: मीटिंग बॉट सामील होऊन ती रेकॉर्ड करू शकतो. मीटिंगमधील सर्वांना बॉट दिसू शकतो.</string>
+    <string name="next_meeting_minutes">या महिन्यातील उरलेली बॉट मिनिटे: %2$d पैकी %1$d.</string>
+    <string name="next_meeting_accept">ही मीटिंग रेकॉर्ड करा</string>
+    <string name="next_meeting_connect_body">तुमचे कॅलेंडर कनेक्ट करा आणि बॉटने रेकॉर्ड करायच्या मीटिंग निवडा. तो फक्त तुम्ही निवडलेल्यांमध्येच सामील होतो.</string>
+    <string name="next_meeting_scheduled">बॉट सामील होईल: %1$s. तुम्ही तो तुमच्या मीटिंगच्या यादीत बंद करू शकता.</string>
+    <string name="next_meeting_failed">या मीटिंगसाठी बॉट सेट करता आला नाही. तुमच्या मीटिंगच्या यादीतून पुन्हा प्रयत्न करा.</string>
+</resources>

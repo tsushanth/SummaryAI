@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">နောက်အစည်းအဝေးကိုပါ အသံသွင်းမလား။</string>
+    <string name="next_meeting_body">%1$s: အစည်းအဝေးဘော့က ဝင်ရောက်ပြီး အသံသွင်းနိုင်ပါသည်။ အစည်းအဝေးရှိ လူတိုင်း ဘော့ကို မြင်နိုင်ပါသည်။</string>
+    <string name="next_meeting_minutes">ဤလအတွက် ကျန်သော ဘော့ မိနစ်: %2$d ထဲမှ %1$d။</string>
+    <string name="next_meeting_accept">ဤအစည်းအဝေးကို အသံသွင်းရန်</string>
+    <string name="next_meeting_connect_body">သင့်ပြက္ခဒိန်ကို ချိတ်ဆက်ပြီး ဘော့ အသံသွင်းစေလိုသော အစည်းအဝေးများကို ရွေးပါ။ ရွေးထားသည်များကိုသာ ဝင်ရောက်ပါမည်။</string>
+    <string name="next_meeting_scheduled">ဘော့ ဝင်ရောက်ပါမည်: %1$s။ သင့်အစည်းအဝေးစာရင်းတွင် ပိတ်နိုင်ပါသည်။</string>
+    <string name="next_meeting_failed">ဤအစည်းအဝေးအတွက် ဘော့ကို စီစဉ်၍ မရခဲ့ပါ။ သင့်အစည်းအဝေးစာရင်းမှ ထပ်စမ်းကြည့်ပါ။</string>
+</resources>

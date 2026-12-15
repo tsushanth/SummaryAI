@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Bir sonraki toplantını da kaydedelim mi?</string>
+    <string name="next_meeting_body">%1$s: toplantı botu katılıp kaydedebilir. Toplantıdaki herkes botu görebilir.</string>
+    <string name="next_meeting_minutes">Bu ay kalan bot dakikası: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Bu toplantıyı kaydet</string>
+    <string name="next_meeting_connect_body">Takvimini bağla ve botun kaydedeceği toplantıları seç. Bot yalnızca seçtiklerine katılır.</string>
+    <string name="next_meeting_scheduled">Bot şu toplantıya katılacak: %1$s. Bunu toplantı listenden kapatabilirsin.</string>
+    <string name="next_meeting_failed">Bot bu toplantı için ayarlanamadı. Toplantı listenden tekrar dene.</string>
+</resources>

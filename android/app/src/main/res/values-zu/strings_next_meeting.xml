@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Rekhoda nomhlangano wakho olandelayo?</string>
+    <string name="next_meeting_body">%1$s: ibhothi yomhlangano ingajoyina iwurekhode. Wonke umuntu osemhlanganweni angayibona ibhothi.</string>
+    <string name="next_meeting_minutes">Amaminithi ebhothi asele kule nyanga: %1$d kwangu-%2$d.</string>
+    <string name="next_meeting_accept">Rekhoda lo mhlangano</string>
+    <string name="next_meeting_connect_body">Xhuma ikhalenda lakho bese ukhetha imihlangano okufanele ibhothi iyirekhode. Ijoyina kuphela leyo oyikhethile.</string>
+    <string name="next_meeting_scheduled">Ibhothi izojoyina: %1$s. Ungayicisha ohlwini lwakho lwemihlangano.</string>
+    <string name="next_meeting_failed">Ibhothi ayikwazanga ukulungiselelwa lo mhlangano. Zama futhi ohlwini lwakho lwemihlangano.</string>
+</resources>

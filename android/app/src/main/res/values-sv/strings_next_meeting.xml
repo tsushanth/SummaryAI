@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Vill du spela in ditt nästa möte också?</string>
+    <string name="next_meeting_body">%1$s: mötesboten kan ansluta och spela in det. Alla i mötet kan se boten.</string>
+    <string name="next_meeting_minutes">Bottid kvar den här månaden: %1$d av %2$d minuter.</string>
+    <string name="next_meeting_accept">Spela in det här mötet</string>
+    <string name="next_meeting_connect_body">Anslut din kalender och välj de möten som boten ska spela in. Den ansluter bara till de du väljer.</string>
+    <string name="next_meeting_scheduled">Boten ansluter: %1$s. Du kan stänga av det i din möteslista.</string>
+    <string name="next_meeting_failed">Boten kunde inte ställas in för det här mötet. Försök igen från din möteslista.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Nächstes Meeting auch aufnehmen?</string>
+    <string name="next_meeting_body">%1$s: Der Meeting-Bot kann beitreten und es aufnehmen. Alle im Meeting können den Bot sehen.</string>
+    <string name="next_meeting_minutes">Übrige Bot-Minuten in diesem Monat: %1$d von %2$d.</string>
+    <string name="next_meeting_accept">Dieses Meeting aufnehmen</string>
+    <string name="next_meeting_connect_body">Verbinde deinen Kalender und wähle die Meetings aus, die der Bot aufnehmen soll. Er tritt nur den ausgewählten bei.</string>
+    <string name="next_meeting_scheduled">Der Bot tritt bei: %1$s. In deiner Meeting-Liste kannst du das ausschalten.</string>
+    <string name="next_meeting_failed">Der Bot konnte für dieses Meeting nicht eingerichtet werden. Versuche es noch einmal über deine Meeting-Liste.</string>
+</resources>

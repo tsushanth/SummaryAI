@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">আপনার পরের মিটিংও রেকর্ড করবেন?</string>
+    <string name="next_meeting_body">%1$s: মিটিং বট যোগ দিয়ে এটি রেকর্ড করতে পারে। মিটিংয়ের সবাই বটটি দেখতে পাবেন।</string>
+    <string name="next_meeting_minutes">এই মাসে বটের মিনিট বাকি: %2$d এর মধ্যে %1$d।</string>
+    <string name="next_meeting_accept">এই মিটিং রেকর্ড করুন</string>
+    <string name="next_meeting_connect_body">আপনার ক্যালেন্ডার সংযুক্ত করুন এবং বট যে মিটিংগুলো রেকর্ড করবে সেগুলো বেছে নিন। বট শুধু আপনার বেছে নেওয়া মিটিংয়েই যোগ দেবে।</string>
+    <string name="next_meeting_scheduled">বট যোগ দেবে: %1$s। আপনার মিটিংয়ের তালিকা থেকে এটি বন্ধ করতে পারবেন।</string>
+    <string name="next_meeting_failed">এই মিটিংয়ের জন্য বট সেট আপ করা যায়নি। আপনার মিটিংয়ের তালিকা থেকে আবার চেষ্টা করুন।</string>
+</resources>

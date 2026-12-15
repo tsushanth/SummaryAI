@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ghi âm cả cuộc họp tiếp theo nhé?</string>
+    <string name="next_meeting_body">%1$s: bot cuộc họp có thể tham gia và ghi âm. Mọi người trong cuộc họp đều có thể thấy bot.</string>
+    <string name="next_meeting_minutes">Số phút bot còn lại trong tháng này: %1$d trên %2$d.</string>
+    <string name="next_meeting_accept">Ghi âm cuộc họp này</string>
+    <string name="next_meeting_connect_body">Kết nối lịch của bạn và chọn các cuộc họp mà bot sẽ ghi âm. Bot chỉ tham gia những cuộc họp bạn chọn.</string>
+    <string name="next_meeting_scheduled">Bot sẽ tham gia: %1$s. Bạn có thể tắt trong danh sách cuộc họp của mình.</string>
+    <string name="next_meeting_failed">Không thể thiết lập bot cho cuộc họp này. Hãy thử lại từ danh sách cuộc họp của bạn.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The one-time offer to record the next meeting after a good summary (docs/BOT_PLAN.md). -->
+<resources>
+    <string name="next_meeting_title">Record your next meeting too?</string>
+    <string name="next_meeting_body">%1$s: the meeting bot can join and record it. Everyone in the meeting can see the bot.</string>
+    <string name="next_meeting_minutes">Bot minutes left this month: %1$d of %2$d.</string>
+    <string name="next_meeting_accept">Record this meeting</string>
+    <string name="next_meeting_connect_body">Connect your calendar and pick the meetings the bot should record. It joins only the ones you pick.</string>
+    <string name="next_meeting_scheduled">The bot will join: %1$s. You can turn it off in your list of meetings.</string>
+    <string name="next_meeting_failed">The bot could not be set up for this meeting. Try again from your list of meetings.</string>
+</resources>

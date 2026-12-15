@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Дараагийн уулзалтаа ч бичих үү?</string>
+    <string name="next_meeting_body">%1$s: уулзалтын бот нэгдэж, бичлэг хийж болно. Уулзалтын бүх оролцогч ботыг харна.</string>
+    <string name="next_meeting_minutes">Энэ сард үлдсэн ботын минут: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Энэ уулзалтыг бичих</string>
+    <string name="next_meeting_connect_body">Календараа холбоод, бот бичих уулзалтуудаа сонгоорой. Бот зөвхөн Таны сонгосон уулзалтад нэгдэнэ.</string>
+    <string name="next_meeting_scheduled">Бот нэгдэнэ: %1$s. Та үүнийг уулзалтуудынхаа жагсаалтаас унтрааж болно.</string>
+    <string name="next_meeting_failed">Энэ уулзалтад ботыг тохируулж чадсангүй. Уулзалтуудынхаа жагсаалтаас дахин оролдоно уу.</string>
+</resources>

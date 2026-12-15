@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">هل تسجّل اجتماعك القادم أيضاً؟</string>
+    <string name="next_meeting_body">%1$s: يمكن لبوت الاجتماعات الانضمام إليه وتسجيله. يستطيع كل المشاركين في الاجتماع رؤية البوت.</string>
+    <string name="next_meeting_minutes">دقائق البوت المتبقية هذا الشهر: %1$d من %2$d.</string>
+    <string name="next_meeting_accept">سجّل هذا الاجتماع</string>
+    <string name="next_meeting_connect_body">اربط تقويمك واختر الاجتماعات التي يجب أن يسجلها البوت. لن ينضم إلا إلى ما تختاره.</string>
+    <string name="next_meeting_scheduled">سينضم البوت: %1$s. يمكنك إيقاف ذلك من قائمة اجتماعاتك.</string>
+    <string name="next_meeting_failed">تعذّر إعداد البوت لهذا الاجتماع. حاول مرة أخرى من قائمة اجتماعاتك.</string>
+</resources>

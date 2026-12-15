@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ook je volgende vergadering opnemen?</string>
+    <string name="next_meeting_body">%1$s: de vergaderbot kan deelnemen en opnemen. Iedereen in de vergadering kan de bot zien.</string>
+    <string name="next_meeting_minutes">Vergaderbotminuten over deze maand: %1$d van %2$d.</string>
+    <string name="next_meeting_accept">Deze vergadering opnemen</string>
+    <string name="next_meeting_connect_body">Koppel je agenda en kies de vergaderingen die de bot moet opnemen. De bot neemt alleen deel aan de vergaderingen die je kiest.</string>
+    <string name="next_meeting_scheduled">De bot neemt deel: %1$s. Je kunt dit uitzetten in je lijst met vergaderingen.</string>
+    <string name="next_meeting_failed">De bot kon niet worden ingesteld voor deze vergadering. Probeer het opnieuw vanuit je lijst met vergaderingen.</string>
+</resources>

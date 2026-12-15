@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Želite posneti tudi naslednji sestanek?</string>
+    <string name="next_meeting_body">%1$s: bot za sestanke se lahko pridruži in ga posname. Bot je viden vsem na sestanku.</string>
+    <string name="next_meeting_minutes">Preostale minute bota ta mesec: %1$d od %2$d.</string>
+    <string name="next_meeting_accept">Posnemi ta sestanek</string>
+    <string name="next_meeting_connect_body">Povežite svoj koledar in izberite sestanke, ki naj jih bot snema. Pridruži se samo izbranim.</string>
+    <string name="next_meeting_scheduled">Bot se bo pridružil: %1$s. Izklopite ga lahko na seznamu sestankov.</string>
+    <string name="next_meeting_failed">Bota za ta sestanek ni bilo mogoče nastaviti. Poskusite znova s seznama sestankov.</string>
+</resources>

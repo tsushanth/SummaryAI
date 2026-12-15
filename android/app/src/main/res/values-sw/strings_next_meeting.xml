@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ungependa kurekodi mkutano wako ujao pia?</string>
+    <string name="next_meeting_body">%1$s: boti ya mkutano inaweza kujiunga na kuurekodi. Kila mtu kwenye mkutano anaweza kuona boti.</string>
+    <string name="next_meeting_minutes">Dakika za boti zilizobaki mwezi huu: %1$d kati ya %2$d.</string>
+    <string name="next_meeting_accept">Rekodi mkutano huu</string>
+    <string name="next_meeting_connect_body">Unganisha kalenda yako na uchague mikutano ambayo boti inapaswa kurekodi. Itajiunga na ile tu uliyochagua.</string>
+    <string name="next_meeting_scheduled">Boti itajiunga: %1$s. Unaweza kuizima kwenye orodha yako ya mikutano.</string>
+    <string name="next_meeting_failed">Boti haikuweza kuwekwa kwa mkutano huu. Jaribu tena kutoka kwenye orodha yako ya mikutano.</string>
+</resources>

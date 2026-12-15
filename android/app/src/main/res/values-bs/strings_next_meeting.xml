@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Snimiti i vaš sljedeći sastanak?</string>
+    <string name="next_meeting_body">%1$s: bot za sastanke može se pridružiti i snimiti ga. Svi na sastanku mogu vidjeti bota.</string>
+    <string name="next_meeting_minutes">Preostalo minuta bota ovaj mjesec: %1$d od %2$d.</string>
+    <string name="next_meeting_accept">Snimi ovaj sastanak</string>
+    <string name="next_meeting_connect_body">Povežite svoj kalendar i odaberite sastanke koje bot treba snimiti. Pridružuje se samo onima koje odaberete.</string>
+    <string name="next_meeting_scheduled">Bot će se pridružiti: %1$s. Možete ga isključiti na svom popisu sastanaka.</string>
+    <string name="next_meeting_failed">Bot nije mogao biti postavljen za ovaj sastanak. Pokušajte ponovo s popisa sastanaka.</string>
+</resources>

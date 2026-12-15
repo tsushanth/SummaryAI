@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">次のミーティングも録音しますか?</string>
+    <string name="next_meeting_body">%1$s: ミーティングボットが参加して録音できます。ミーティングの参加者全員にボットが表示されます。</string>
+    <string name="next_meeting_minutes">今月のボットの残り時間: %2$d分中%1$d分。</string>
+    <string name="next_meeting_accept">このミーティングを録音</string>
+    <string name="next_meeting_connect_body">カレンダーを接続して、ボットに録音させるミーティングを選んでください。ボットは選んだミーティングにのみ参加します。</string>
+    <string name="next_meeting_scheduled">ボットが参加します: %1$s。ミーティングの一覧でオフにできます。</string>
+    <string name="next_meeting_failed">このミーティングにボットを設定できませんでした。ミーティングの一覧からもう一度お試しください。</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ਆਪਣੀ ਅਗਲੀ ਮੀਟਿੰਗ ਵੀ ਰਿਕਾਰਡ ਕਰਨੀ ਹੈ?</string>
+    <string name="next_meeting_body">%1$s: ਮੀਟਿੰਗ ਬੋਟ ਇਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਕੇ ਇਸ ਨੂੰ ਰਿਕਾਰਡ ਕਰ ਸਕਦਾ ਹੈ। ਮੀਟਿੰਗ ਵਿੱਚ ਹਰ ਕੋਈ ਬੋਟ ਨੂੰ ਦੇਖ ਸਕਦਾ ਹੈ।</string>
+    <string name="next_meeting_minutes">ਇਸ ਮਹੀਨੇ ਦੇ ਬਾਕੀ ਬੋਟ ਮਿੰਟ: %2$d ਵਿੱਚੋਂ %1$d।</string>
+    <string name="next_meeting_accept">ਇਹ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="next_meeting_connect_body">ਆਪਣਾ ਕੈਲੰਡਰ ਜੋੜੋ ਅਤੇ ਉਹ ਮੀਟਿੰਗਾਂ ਚੁਣੋ ਜੋ ਬੋਟ ਨੇ ਰਿਕਾਰਡ ਕਰਨੀਆਂ ਹਨ। ਇਹ ਸਿਰਫ਼ ਤੁਹਾਡੀਆਂ ਚੁਣੀਆਂ ਹੋਈਆਂ ਮੀਟਿੰਗਾਂ ਵਿੱਚ ਹੀ ਸ਼ਾਮਲ ਹੋਵੇਗਾ।</string>
+    <string name="next_meeting_scheduled">ਬੋਟ ਸ਼ਾਮਲ ਹੋਵੇਗਾ: %1$s। ਤੁਸੀਂ ਇਸ ਨੂੰ ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।</string>
+    <string name="next_meeting_failed">ਇਸ ਮੀਟਿੰਗ ਲਈ ਬੋਟ ਸੈੱਟ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਦੀ ਸੂਚੀ ਵਿੱਚੋਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Келесі жиналысты да жазамыз ба?</string>
+    <string name="next_meeting_body">%1$s: жиналыс боты қосылып, оны жаза алады. Жиналыстағы барлығы ботты көреді.</string>
+    <string name="next_meeting_minutes">Осы айда қалған бот минуттары: %2$d ішінен %1$d.</string>
+    <string name="next_meeting_accept">Осы жиналысты жазу</string>
+    <string name="next_meeting_connect_body">Күнтізбеңізді қосып, бот жазуға тиіс жиналыстарды таңдаңыз. Бот тек өзіңіз таңдағандарға ғана қосылады.</string>
+    <string name="next_meeting_scheduled">Бот қосылады: %1$s. Оны жиналыстар тізімінде өшіре аласыз.</string>
+    <string name="next_meeting_failed">Бот осы жиналысқа бапталмады. Жиналыстар тізімінен қайталап көріңіз.</string>
+</resources>

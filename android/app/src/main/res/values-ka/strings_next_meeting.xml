@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">შემდეგი შეხვედრაც ჩავწეროთ?</string>
+    <string name="next_meeting_body">%1$s: შეხვედრის ბოტს შეუძლია შეუერთდეს და ჩაწეროს. შეხვედრის ყველა მონაწილე ხედავს ბოტს.</string>
+    <string name="next_meeting_minutes">ამ თვეში ბოტის დარჩენილი წუთები: %1$d %2$d-დან.</string>
+    <string name="next_meeting_accept">ამ შეხვედრის ჩაწერა</string>
+    <string name="next_meeting_connect_body">დააკავშირეთ თქვენი კალენდარი და აირჩიეთ შეხვედრები, რომლებიც ბოტმა უნდა ჩაწეროს. ის მხოლოდ თქვენ მიერ არჩეულ შეხვედრებს შეუერთდება.</string>
+    <string name="next_meeting_scheduled">ბოტი შეუერთდება: %1$s. შეგიძლიათ გამორთოთ შეხვედრების სიაში.</string>
+    <string name="next_meeting_failed">ამ შეხვედრისთვის ბოტის მორგება ვერ მოხერხდა. სცადეთ ხელახლა შეხვედრების სიიდან.</string>
+</resources>

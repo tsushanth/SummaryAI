@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Rakam mesyuarat anda yang seterusnya juga?</string>
+    <string name="next_meeting_body">%1$s: bot mesyuarat boleh menyertai dan merakamnya. Semua orang dalam mesyuarat dapat melihat bot itu.</string>
+    <string name="next_meeting_minutes">Minit bot yang tinggal bulan ini: %1$d daripada %2$d.</string>
+    <string name="next_meeting_accept">Rakam mesyuarat ini</string>
+    <string name="next_meeting_connect_body">Sambungkan kalendar anda dan pilih mesyuarat yang perlu dirakam oleh bot. Ia hanya menyertai mesyuarat yang anda pilih.</string>
+    <string name="next_meeting_scheduled">Bot akan menyertai: %1$s. Anda boleh mematikannya dalam senarai mesyuarat anda.</string>
+    <string name="next_meeting_failed">Bot tidak dapat disediakan untuk mesyuarat ini. Cuba lagi daripada senarai mesyuarat anda.</string>
+</resources>

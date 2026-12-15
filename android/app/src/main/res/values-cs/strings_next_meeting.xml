@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Nahrát i tvou příští schůzku?</string>
+    <string name="next_meeting_body">%1$s: bot se může na schůzku připojit a nahrát ji. Všichni na schůzce bota uvidí.</string>
+    <string name="next_meeting_minutes">Zbývající minuty bota v tomto měsíci: %1$d z %2$d.</string>
+    <string name="next_meeting_accept">Nahrát tuto schůzku</string>
+    <string name="next_meeting_connect_body">Připoj svůj kalendář a vyber schůzky, které má bot nahrávat. Připojí se jen na ty, které vybereš.</string>
+    <string name="next_meeting_scheduled">Bot se připojí: %1$s. Můžeš to vypnout v seznamu schůzek.</string>
+    <string name="next_meeting_failed">Bota se pro tuto schůzku nepodařilo nastavit. Zkus to znovu v seznamu schůzek.</string>
+</resources>

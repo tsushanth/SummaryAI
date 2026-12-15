@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Да го снимате и следниот состанок?</string>
+    <string name="next_meeting_body">%1$s: ботот за состаноци може да се придружи и да го снима. Сите на состанокот можат да го видат ботот.</string>
+    <string name="next_meeting_minutes">Преостанати минути на ботот овој месец: %1$d од %2$d.</string>
+    <string name="next_meeting_accept">Снимај го овој состанок</string>
+    <string name="next_meeting_connect_body">Поврзете го вашиот календар и изберете ги состаноците што ботот треба да ги снима. Ботот се придружува само на оние што ќе ги изберете.</string>
+    <string name="next_meeting_scheduled">Ботот ќе се придружи: %1$s. Можете да го исклучите во списокот со состаноци.</string>
+    <string name="next_meeting_failed">Ботот не можеше да се постави за овој состанок. Обидете се повторно од списокот со состаноци.</string>
+</resources>

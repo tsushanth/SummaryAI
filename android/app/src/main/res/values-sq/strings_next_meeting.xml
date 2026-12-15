@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ta regjistroni edhe takimin tjetër?</string>
+    <string name="next_meeting_body">%1$s: boti i takimeve mund të bashkohet dhe ta regjistrojë. Të gjithë në takim e shohin botin.</string>
+    <string name="next_meeting_minutes">Minuta boti të mbetura këtë muaj: %1$d nga %2$d.</string>
+    <string name="next_meeting_accept">Regjistroni këtë takim</string>
+    <string name="next_meeting_connect_body">Lidhni kalendarin dhe zgjidhni takimet që boti duhet t\'i regjistrojë. Ai bashkohet vetëm te ato që zgjidhni.</string>
+    <string name="next_meeting_scheduled">Boti do të bashkohet: %1$s. Mund ta çaktivizoni te lista e takimeve.</string>
+    <string name="next_meeting_failed">Boti nuk u konfigurua dot për këtë takim. Provoni përsëri nga lista e takimeve.</string>
+</resources>

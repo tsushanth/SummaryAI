@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Tallennetaanko myös seuraava kokouksesi?</string>
+    <string name="next_meeting_body">%1$s: kokousbotti voi liittyä kokoukseen ja tallentaa sen. Kaikki kokouksen osallistujat näkevät kokousbotin.</string>
+    <string name="next_meeting_minutes">Kokousbotin minuutteja jäljellä tässä kuussa: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Tallenna tämä kokous</string>
+    <string name="next_meeting_connect_body">Yhdistä kalenterisi ja valitse kokoukset, jotka kokousbotin pitää tallentaa. Se liittyy vain valitsemiisi kokouksiin.</string>
+    <string name="next_meeting_scheduled">Kokousbotti liittyy: %1$s. Voit poistaa sen käytöstä kokouslistastasi.</string>
+    <string name="next_meeting_failed">Kokousbotin asetus tähän kokoukseen epäonnistui. Yritä uudelleen kokouslistastasi.</string>
+</resources>

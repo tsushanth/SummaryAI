@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Vil du også optage dit næste møde?</string>
+    <string name="next_meeting_body">%1$s: mødebotten kan deltage og optage det. Alle i mødet kan se mødebotten.</string>
+    <string name="next_meeting_minutes">Mødebot-minutter tilbage denne måned: %1$d af %2$d.</string>
+    <string name="next_meeting_accept">Optag dette møde</string>
+    <string name="next_meeting_connect_body">Forbind din kalender, og vælg de møder, mødebotten skal optage. Den deltager kun i dem, du vælger.</string>
+    <string name="next_meeting_scheduled">Mødebotten deltager: %1$s. Du kan slå det fra på din mødeliste.</string>
+    <string name="next_meeting_failed">Mødebotten kunne ikke gøres klar til dette møde. Prøv igen fra din mødeliste.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Zure hurrengo bilera ere grabatu nahi duzu?</string>
+    <string name="next_meeting_body">%1$s: bilera-botak bilerara batu eta grabatu dezake. Bileran daudenek guztiek ikus dezakete bota.</string>
+    <string name="next_meeting_minutes">Hilabete honetan geratzen zaizkizun bot minutuak: %2$d minututik %1$d.</string>
+    <string name="next_meeting_accept">Grabatu bilera hau</string>
+    <string name="next_meeting_connect_body">Konektatu zure egutegia eta aukeratu botak grabatu behar dituen bilerak. Zuk aukeratzen dituzunetara bakarrik batuko da.</string>
+    <string name="next_meeting_scheduled">Botak bilerara batuko da: %1$s. Zure bileren zerrendan desaktibatu dezakezu.</string>
+    <string name="next_meeting_failed">Ezin izan da bota bilera honetarako konfiguratu. Saiatu berriro zure bileren zerrendatik.</string>
+</resources>

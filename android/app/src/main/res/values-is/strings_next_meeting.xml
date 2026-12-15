@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Taka næsta fund upp líka?</string>
+    <string name="next_meeting_body">%1$s: vélmennið getur tekið þátt í fundinum og tekið hann upp. Allir á fundinum sjá vélmennið.</string>
+    <string name="next_meeting_minutes">Vélmennamínútur eftir í þessum mánuði: %1$d af %2$d.</string>
+    <string name="next_meeting_accept">Taka þennan fund upp</string>
+    <string name="next_meeting_connect_body">Tengdu dagatalið þitt og veldu fundina sem vélmennið á að taka upp. Það tekur aðeins þátt í þeim sem þú velur.</string>
+    <string name="next_meeting_scheduled">Vélmennið tekur þátt: %1$s. Þú getur slökkt á því á fundalistanum þínum.</string>
+    <string name="next_meeting_failed">Ekki tókst að setja vélmennið upp fyrir þennan fund. Reyndu aftur á fundalistanum þínum.</string>
+</resources>

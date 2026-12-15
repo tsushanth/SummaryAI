@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Felveszed a következő megbeszélésedet is?</string>
+    <string name="next_meeting_body">%1$s: a megbeszélés-bot csatlakozhat, és felveheti. A megbeszélés minden résztvevője látja a botot.</string>
+    <string name="next_meeting_minutes">Ebben a hónapban hátralévő botpercek: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Megbeszélés felvétele</string>
+    <string name="next_meeting_connect_body">Kapcsold össze a naptáradat, és válaszd ki azokat a megbeszéléseket, amelyeket a botnak fel kell vennie. Csak a kiválasztottakhoz csatlakozik.</string>
+    <string name="next_meeting_scheduled">A bot csatlakozik: %1$s. A megbeszéléseid listájában kikapcsolhatod.</string>
+    <string name="next_meeting_failed">A botot nem sikerült beállítani ehhez a megbeszéléshez. Próbáld újra a megbeszéléseid listájából.</string>
+</resources>

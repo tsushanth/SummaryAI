@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Înregistrezi și următoarea întâlnire?</string>
+    <string name="next_meeting_body">%1$s: botul de întâlnire poate intra și o poate înregistra. Toți participanții la întâlnire pot vedea botul.</string>
+    <string name="next_meeting_minutes">Minute de bot rămase luna aceasta: %1$d din %2$d.</string>
+    <string name="next_meeting_accept">Înregistrează această întâlnire</string>
+    <string name="next_meeting_connect_body">Conectează-ți calendarul și alege întâlnirile pe care botul să le înregistreze. Intră doar la cele alese de tine.</string>
+    <string name="next_meeting_scheduled">Botul va intra: %1$s. Îl poți opri în lista ta de întâlniri.</string>
+    <string name="next_meeting_failed">Botul nu a putut fi configurat pentru această întâlnire. Încearcă din nou din lista ta de întâlniri.</string>
+</resources>

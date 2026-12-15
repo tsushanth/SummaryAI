@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">क्या अपनी अगली मीटिंग भी रिकॉर्ड करें?</string>
+    <string name="next_meeting_body">%1$s: मीटिंग बॉट इसमें शामिल होकर इसे रिकॉर्ड कर सकता है। मीटिंग में मौजूद सभी लोग बॉट को देख सकते हैं।</string>
+    <string name="next_meeting_minutes">इस महीने के बचे हुए बॉट मिनट: %2$d में से %1$d।</string>
+    <string name="next_meeting_accept">यह मीटिंग रिकॉर्ड करें</string>
+    <string name="next_meeting_connect_body">अपना कैलेंडर कनेक्ट करें और वे मीटिंग चुनें जिन्हें बॉट को रिकॉर्ड करना है। बॉट सिर्फ़ आपकी चुनी हुई मीटिंग में शामिल होता है।</string>
+    <string name="next_meeting_scheduled">बॉट इसमें शामिल होगा: %1$s। आप इसे अपनी मीटिंग की सूची में बंद कर सकते हैं।</string>
+    <string name="next_meeting_failed">इस मीटिंग के लिए बॉट सेट नहीं हो सका। अपनी मीटिंग की सूची से फिर कोशिश करें।</string>
+</resources>

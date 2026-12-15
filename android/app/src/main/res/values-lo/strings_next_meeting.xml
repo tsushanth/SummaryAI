@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ບັນທຶກກອງປະຊຸມຖັດໄປຂອງທ່ານນຳບໍ?</string>
+    <string name="next_meeting_body">%1$s: ບັອດກອງປະຊຸມສາມາດເຂົ້າຮ່ວມ ແລະ ບັນທຶກໄດ້. ທຸກຄົນໃນກອງປະຊຸມຈະເຫັນບັອດ.</string>
+    <string name="next_meeting_minutes">ນາທີບັອດທີ່ເຫຼືອໃນເດືອນນີ້: %1$d ຈາກ %2$d.</string>
+    <string name="next_meeting_accept">ບັນທຶກກອງປະຊຸມນີ້</string>
+    <string name="next_meeting_connect_body">ເຊື່ອມຕໍ່ປະຕິທິນຂອງທ່ານ ແລ້ວເລືອກກອງປະຊຸມທີ່ບັອດຄວນບັນທຶກ. ບັອດຈະເຂົ້າຮ່ວມສະເພາະກອງປະຊຸມທີ່ທ່ານເລືອກເທົ່ານັ້ນ.</string>
+    <string name="next_meeting_scheduled">ບັອດຈະເຂົ້າຮ່ວມ: %1$s. ທ່ານສາມາດປິດໄດ້ໃນລາຍການກອງປະຊຸມຂອງທ່ານ.</string>
+    <string name="next_meeting_failed">ບໍ່ສາມາດຕັ້ງຄ່າບັອດສຳລັບກອງປະຊຸມນີ້ໄດ້. ກະລຸນາລອງໃໝ່ຈາກລາຍການກອງປະຊຸມຂອງທ່ານ.</string>
+</resources>

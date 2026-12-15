@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ನಿಮ್ಮ ಮುಂದಿನ ಸಭೆಯನ್ನೂ ರೆಕಾರ್ಡ್ ಮಾಡಬೇಕೇ?</string>
+    <string name="next_meeting_body">%1$s: ಮೀಟಿಂಗ್ ಬಾಟ್ ಸೇರಿ ಅದನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಬಹುದು. ಸಭೆಯಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ ಬಾಟ್ ಕಾಣಿಸುತ್ತದೆ.</string>
+    <string name="next_meeting_minutes">ಈ ತಿಂಗಳು ಉಳಿದಿರುವ ಬಾಟ್ ನಿಮಿಷಗಳು: %2$d ರಲ್ಲಿ %1$d.</string>
+    <string name="next_meeting_accept">ಈ ಸಭೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="next_meeting_connect_body">ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್ ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಬಾಟ್ ರೆಕಾರ್ಡ್ ಮಾಡಬೇಕಾದ ಸಭೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ. ನೀವು ಆಯ್ಕೆಮಾಡಿದವುಗಳಿಗೆ ಮಾತ್ರ ಅದು ಸೇರುತ್ತದೆ.</string>
+    <string name="next_meeting_scheduled">ಬಾಟ್ ಸೇರುತ್ತದೆ: %1$s. ನಿಮ್ಮ ಸಭೆಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಇದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</string>
+    <string name="next_meeting_failed">ಈ ಸಭೆಗೆ ಬಾಟ್ ಅನ್ನು ಹೊಂದಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಭೆಗಳ ಪಟ್ಟಿಯಿಂದ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

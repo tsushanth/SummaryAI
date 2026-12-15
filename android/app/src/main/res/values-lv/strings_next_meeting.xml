@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Ierakstīt arī nākamo sapulci?</string>
+    <string name="next_meeting_body">%1$s: sapulču robots var pievienoties un to ierakstīt. Visi sapulces dalībnieki redz robotu.</string>
+    <string name="next_meeting_minutes">Šomēnes atlikušas robota minūtes: %1$d no %2$d.</string>
+    <string name="next_meeting_accept">Ierakstīt šo sapulci</string>
+    <string name="next_meeting_connect_body">Pievienojiet savu kalendāru un izvēlieties sapulces, kuras robotam jāieraksta. Tas pievienosies tikai jūsu izvēlētajām.</string>
+    <string name="next_meeting_scheduled">Robots pievienosies: %1$s. To varat izslēgt savā sapulču sarakstā.</string>
+    <string name="next_meeting_failed">Robotu neizdevās sagatavot šai sapulcei. Mēģiniet vēlreiz no sapulču saraksta.</string>
+</resources>

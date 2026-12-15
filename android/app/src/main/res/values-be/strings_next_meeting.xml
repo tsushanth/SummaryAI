@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Запісаць і наступную сустрэчу?</string>
+    <string name="next_meeting_body">%1$s: бот для сустрэч можа далучыцца і запісаць яе. Усе ўдзельнікі сустрэчы бачаць бота.</string>
+    <string name="next_meeting_minutes">Засталося хвілін бота ў гэтым месяцы: %1$d з %2$d.</string>
+    <string name="next_meeting_accept">Запісаць гэту сустрэчу</string>
+    <string name="next_meeting_connect_body">Падключыце каляндар і выберыце сустрэчы, якія бот павінен запісваць. Ён далучаецца толькі да выбраных вамі.</string>
+    <string name="next_meeting_scheduled">Бот далучыцца: %1$s. Вы можаце выключыць гэта ў спісе сустрэч.</string>
+    <string name="next_meeting_failed">Не ўдалося наладзіць бота для гэтай сустрэчы. Паспрабуйце яшчэ раз са спісу сустрэч.</string>
+</resources>

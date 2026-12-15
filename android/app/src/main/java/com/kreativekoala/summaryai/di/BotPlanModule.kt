@@ -5,6 +5,8 @@ import com.kreativekoala.summaryai.data.repository.BotAllowanceRepository
 import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.service.BotPlanPurchases
 import com.kreativekoala.summaryai.service.PlayBotPlanPurchases
+import com.kreativekoala.summaryai.ui.nextmeeting.NextMeetingSource
+import com.kreativekoala.summaryai.ui.nextmeeting.ServerNextMeetingSource
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -21,6 +23,9 @@ abstract class BotPlanModule {
 
     @Binds
     abstract fun bindBotPlanPurchases(impl: PlayBotPlanPurchases): BotPlanPurchases
+
+    @Binds
+    abstract fun bindNextMeetingSource(impl: ServerNextMeetingSource): NextMeetingSource
 
     companion object {
         @Provides

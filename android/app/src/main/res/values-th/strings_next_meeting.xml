@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">บันทึกการประชุมครั้งถัดไปของคุณด้วยไหม</string>
+    <string name="next_meeting_body">%1$s: บอทประชุมเข้าร่วมและบันทึกได้ ทุกคนในการประชุมจะเห็นบอท</string>
+    <string name="next_meeting_minutes">เวลาบอทที่เหลือในเดือนนี้: %1$d จาก %2$d นาที</string>
+    <string name="next_meeting_accept">บันทึกการประชุมนี้</string>
+    <string name="next_meeting_connect_body">เชื่อมต่อปฏิทินของคุณและเลือกการประชุมที่ต้องการให้บอทบันทึก บอทจะเข้าร่วมเฉพาะการประชุมที่คุณเลือกเท่านั้น</string>
+    <string name="next_meeting_scheduled">บอทจะเข้าร่วม: %1$s คุณปิดได้ในรายการการประชุมของคุณ</string>
+    <string name="next_meeting_failed">ตั้งค่าบอทสำหรับการประชุมนี้ไม่สำเร็จ โปรดลองอีกครั้งจากรายการการประชุมของคุณ</string>
+</resources>

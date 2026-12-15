@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Кийинки жолугушууну да жазалыбы?</string>
+    <string name="next_meeting_body">%1$s: жолугушуу боту кошулуп, аны жаза алат. Жолугушуудагы бардыгы ботту көрө алат.</string>
+    <string name="next_meeting_minutes">Бул айда ботдун калган мүнөттөрү: %1$d, жалпысы %2$d.</string>
+    <string name="next_meeting_accept">Бул жолугушууну жазуу</string>
+    <string name="next_meeting_connect_body">Календарыңызды туташтырып, бот жазуучу жолугушууларды тандаңыз. Бот өзүңүз тандагандарга гана кошулат.</string>
+    <string name="next_meeting_scheduled">Бот кошулат: %1$s. Муну жолугушууларыңыздын тизмесинен өчүрсөңүз болот.</string>
+    <string name="next_meeting_failed">Бот бул жолугушуу үчүн коюлган жок. Жолугушууларыңыздын тизмесинен кайра аракет кылыңыз.</string>
+</resources>

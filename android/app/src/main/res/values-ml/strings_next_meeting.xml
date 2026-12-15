@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">നിങ്ങളുടെ അടുത്ത മീറ്റിംഗും റെക്കോർഡ് ചെയ്യണോ?</string>
+    <string name="next_meeting_body">%1$s: മീറ്റിംഗ് ബോട്ടിന് ചേർന്ന് ഇത് റെക്കോർഡ് ചെയ്യാം. മീറ്റിംഗിലുള്ള എല്ലാവർക്കും ബോട്ടിനെ കാണാം.</string>
+    <string name="next_meeting_minutes">ഈ മാസം ശേഷിക്കുന്ന ബോട്ട് മിനിറ്റ്: %2$d-ൽ %1$d.</string>
+    <string name="next_meeting_accept">ഈ മീറ്റിംഗ് റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="next_meeting_connect_body">നിങ്ങളുടെ കലണ്ടർ ബന്ധിപ്പിച്ച് ബോട്ട് റെക്കോർഡ് ചെയ്യേണ്ട മീറ്റിംഗുകൾ തിരഞ്ഞെടുക്കുക. നിങ്ങൾ തിരഞ്ഞെടുക്കുന്നവയിൽ മാത്രമേ ബോട്ട് ചേരൂ.</string>
+    <string name="next_meeting_scheduled">ബോട്ട് ചേരും: %1$s. നിങ്ങളുടെ മീറ്റിംഗുകളുടെ പട്ടികയിൽ ഇത് ഓഫ് ചെയ്യാം.</string>
+    <string name="next_meeting_failed">ഈ മീറ്റിംഗിനായി ബോട്ട് സജ്ജമാക്കാനായില്ല. നിങ്ങളുടെ മീറ്റിംഗുകളുടെ പട്ടികയിൽ നിന്ന് വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

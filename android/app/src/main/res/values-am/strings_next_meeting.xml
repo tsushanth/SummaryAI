@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ቀጣዩን ስብሰባዎንም መቅረጽ ይፈልጋሉ?</string>
+    <string name="next_meeting_body">%1$s፦ የስብሰባ ቦት ገብቶ ሊቀርጸው ይችላል። በስብሰባው ላይ ያሉ ሁሉም ሰዎች ቦቱን ማየት ይችላሉ።</string>
+    <string name="next_meeting_minutes">በዚህ ወር የቀሩ የቦት ደቂቃዎች፦ ከ%2$d ውስጥ %1$d።</string>
+    <string name="next_meeting_accept">ይህን ስብሰባ ቅረጽ</string>
+    <string name="next_meeting_connect_body">የቀን መቁጠሪያዎን ያገናኙ እና ቦቱ እንዲቀርጻቸው የሚፈልጓቸውን ስብሰባዎች ይምረጡ። ቦቱ የሚገባው እርስዎ በመረጧቸው ስብሰባዎች ላይ ብቻ ነው።</string>
+    <string name="next_meeting_scheduled">ቦቱ ይገባል፦ %1$s። በስብሰባዎችዎ ዝርዝር ውስጥ ማጥፋት ይችላሉ።</string>
+    <string name="next_meeting_failed">ለዚህ ስብሰባ ቦቱን ማዘጋጀት አልተቻለም። ከስብሰባዎችዎ ዝርዝር እንደገና ይሞክሩ።</string>
+</resources>

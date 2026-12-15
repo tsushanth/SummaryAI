@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Keyingi yig\'ilishingizni ham yozib olamizmi?</string>
+    <string name="next_meeting_body">%1$s: yig\'ilish boti qo\'shilib, uni yozib olishi mumkin. Yig\'ilishdagi hamma botni ko\'ra oladi.</string>
+    <string name="next_meeting_minutes">Shu oyda qolgan bot daqiqalari: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Bu yig\'ilishni yozib olish</string>
+    <string name="next_meeting_connect_body">Taqvimingizni ulang va bot yozib olishi kerak bo\'lgan yig\'ilishlarni tanlang. Bot faqat siz tanlaganlarga qo\'shiladi.</string>
+    <string name="next_meeting_scheduled">Bot qo\'shiladi: %1$s. Buni yig\'ilishlar ro\'yxatida o\'chirib qo\'yishingiz mumkin.</string>
+    <string name="next_meeting_failed">Bot bu yig\'ilish uchun sozlanmadi. Yig\'ilishlar ro\'yxatidan qayta urinib ko\'ring.</string>
+</resources>

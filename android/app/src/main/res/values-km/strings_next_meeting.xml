@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">ថតការប្រជុំបន្ទាប់របស់អ្នកដែរឬទេ?</string>
+    <string name="next_meeting_body">%1$s៖ បូតប្រជុំអាចចូលរួម និងថតវាបាន។ អ្នកចូលរួមទាំងអស់ក្នុងការប្រជុំអាចឃើញបូត។</string>
+    <string name="next_meeting_minutes">នាទីបូតដែលនៅសល់ក្នុងខែនេះ៖ %1$d ក្នុងចំណោម %2$d។</string>
+    <string name="next_meeting_accept">ថតការប្រជុំនេះ</string>
+    <string name="next_meeting_connect_body">តភ្ជាប់ប្រតិទិនរបស់អ្នក ហើយជ្រើសរើសការប្រជុំដែលបូតគួរថត។ វាចូលរួមតែការប្រជុំដែលអ្នកជ្រើសរើសប៉ុណ្ណោះ។</string>
+    <string name="next_meeting_scheduled">បូតនឹងចូលរួម៖ %1$s។ អ្នកអាចបិទវាបានក្នុងបញ្ជីការប្រជុំរបស់អ្នក។</string>
+    <string name="next_meeting_failed">មិនអាចកំណត់បូតសម្រាប់ការប្រជុំនេះបានទេ។ សូមព្យាយាមម្តងទៀតពីបញ្ជីការប្រជុំរបស់អ្នក។</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">다음 미팅도 녹음할까요?</string>
+    <string name="next_meeting_body">%1$s: 미팅 봇이 참가해서 녹음할 수 있어요. 미팅에 참석한 모든 사람이 봇을 볼 수 있어요.</string>
+    <string name="next_meeting_minutes">이번 달 남은 봇 시간: %2$d분 중 %1$d분.</string>
+    <string name="next_meeting_accept">이 미팅 녹음하기</string>
+    <string name="next_meeting_connect_body">캘린더를 연결하고 봇이 녹음할 미팅을 골라 주세요. 고른 미팅에만 참가해요.</string>
+    <string name="next_meeting_scheduled">봇이 참가할 미팅: %1$s. 미팅 목록에서 끌 수 있어요.</string>
+    <string name="next_meeting_failed">이 미팅에 봇을 설정하지 못했어요. 미팅 목록에서 다시 시도해 주세요.</string>
+</resources>

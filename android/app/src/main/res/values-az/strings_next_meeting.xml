@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Növbəti görüşünüzü də qeyd edək?</string>
+    <string name="next_meeting_body">%1$s: görüş botu qoşulub onu qeyd edə bilər. Görüşdəki hər kəs botu görə bilər.</string>
+    <string name="next_meeting_minutes">Bu ay qalan bot dəqiqələri: %1$d / %2$d.</string>
+    <string name="next_meeting_accept">Bu görüşü qeyd et</string>
+    <string name="next_meeting_connect_body">Təqviminizi qoşun və botun qeyd etməli olduğu görüşləri seçin. Bot yalnız seçdiyiniz görüşlərə qoşulur.</string>
+    <string name="next_meeting_scheduled">Bot qoşulacaq: %1$s. Bunu görüşlər siyahınızda söndürə bilərsiniz.</string>
+    <string name="next_meeting_failed">Bot bu görüş üçün quraşdırıla bilmədi. Görüşlər siyahınızdan yenidən cəhd edin.</string>
+</resources>

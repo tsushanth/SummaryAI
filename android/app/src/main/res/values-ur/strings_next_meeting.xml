@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">کیا آپ اپنی اگلی میٹنگ بھی ریکارڈ کرنا چاہیں گے؟</string>
+    <string name="next_meeting_body">%1$s: میٹنگ بوٹ شامل ہو کر اسے ریکارڈ کر سکتا ہے۔ میٹنگ میں موجود ہر شخص بوٹ کو دیکھ سکتا ہے۔</string>
+    <string name="next_meeting_minutes">اس ماہ بوٹ کے باقی منٹ: %2$d میں سے %1$d۔</string>
+    <string name="next_meeting_accept">یہ میٹنگ ریکارڈ کریں</string>
+    <string name="next_meeting_connect_body">اپنا کیلنڈر منسلک کریں اور وہ میٹنگز چنیں جنہیں بوٹ کو ریکارڈ کرنا ہے۔ یہ صرف آپ کی چنی ہوئی میٹنگز میں شامل ہوگا۔</string>
+    <string name="next_meeting_scheduled">بوٹ شامل ہوگا: %1$s۔ آپ اسے اپنی میٹنگز کی فہرست میں بند کر سکتے ہیں۔</string>
+    <string name="next_meeting_failed">اس میٹنگ کے لیے بوٹ سیٹ اپ نہیں ہو سکا۔ اپنی میٹنگز کی فہرست سے دوبارہ کوشش کریں۔</string>
+</resources>

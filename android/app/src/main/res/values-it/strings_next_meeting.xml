@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="next_meeting_title">Vuoi registrare anche la prossima riunione?</string>
+    <string name="next_meeting_body">%1$s: il bot della riunione può partecipare e registrarla. Tutti i partecipanti alla riunione possono vedere il bot.</string>
+    <string name="next_meeting_minutes">Minuti del bot rimasti questo mese: %1$d su %2$d.</string>
+    <string name="next_meeting_accept">Registra questa riunione</string>
+    <string name="next_meeting_connect_body">Connetti il tuo calendario e scegli le riunioni che il bot deve registrare. Partecipa solo a quelle che scegli.</string>
+    <string name="next_meeting_scheduled">Il bot parteciperà: %1$s. Puoi disattivarlo nell\'elenco delle tue riunioni.</string>
+    <string name="next_meeting_failed">Non è stato possibile configurare il bot per questa riunione. Riprova dall\'elenco delle tue riunioni.</string>
+</resources>
