@@ -1,8 +1,9 @@
 /**
  * Signals to the failure reporter when a recording ends up 'failed' (or is auto-retried).
  * Context holds ONLY non-content strings: code, source, audio_minutes, stage, and for uploads reason, size and type. The message is
- * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles,
- * transcript text, emails or user ids. Fire-and-forget: never throws.
+ * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles, transcript text or emails.
+ * The affected person's opaque account id goes in the separate `userRef` (as in firstRecordingAlert), never in the
+ * context, and only for codes where they lost something we may be able to help them get back. Fire-and-forget: never throws.
  */
 import { supabaseAdmin } from './supabase.js';
 import { reportFailure } from './failureReporter.js';
@@ -15,7 +16,9 @@ export type RecordingFailureCode =
   | 'BOT_NEVER_RECORDED'
   | 'RECORDING_PERMISSION_DENIED'
   | 'BOT_RECORDING_FAILED'
-  | 'FAILED_UPLOAD';
+  | 'FAILED_UPLOAD'
+  /** A long recording in which (almost) nothing was heard. The row itself ends 'completed'. */
+  | 'LONG_NO_SPEECH';
 
 export interface RecordingFailureMeta {
   source?: string | null;
@@ -42,9 +45,9 @@ function buildContext(code: string, meta: RecordingFailureMeta): Record<string, 
   };
 }
 
-export function reportRecordingFailure(code: RecordingFailureCode, meta: RecordingFailureMeta = {}): void {
+export function reportRecordingFailure(code: RecordingFailureCode, meta: RecordingFailureMeta = {}, userRef?: string): void {
   try {
-    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta));
+    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta), userRef);
   } catch { /* reporting must never cause a failure of its own */ }
 }
 
