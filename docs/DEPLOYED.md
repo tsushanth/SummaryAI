@@ -4,8 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v82 | `registry.fly.io/summary-ai-backend:deployment-01M8TDZ0CAXWXHHXEVMJ30N85P` | `origin/main` at `8b19693` (#160; `backend/` tree `2ee4d4c59742e9169d96267d7296f2ad4c53b577`) | 2026-12-02 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v83 | `registry.fly.io/summary-ai-backend:deployment-01M9VSRJ2DGYPNJRTD3RTA6NYR` | `origin/main` at `77e18de` (#205; `backend/` tree `f093ffb0f732771b81c55bf8c24bbc5ef1bec6da`) | 2026-12-15 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v50 | `registry.fly.io/meeting-mind-web:deployment-01M9VRTWD85RTTPH51R0Z697PS` | `origin/main` at `8851664` (#22, deployed by the web-deploy workflow; `web/` tree `37017cb499821478a8913b438ca5ee5cbfa5e29f`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Account deletion refused while Stripe can still charge (#205): backend v83
+- `DELETE /api/users/account` asks Stripe before the purge starts, whenever the profile has a Stripe id. 409 `STRIPE_SUBSCRIPTION_ACTIVE` for `active`, `trialing` or `past_due`; 503 `BILLING_CHECK_FAILED` if Stripe or the profile cannot be read. Nothing is deleted in either case. A subscription already set to end at the period end does not block here (the website, which cannot see that, still blocks it). Google Play subscriptions do not block. This closes the "web client only" limit in the web v50 entry below. No migration, secret or Fly config change.
+- Deployed with `flyctl deploy --remote-only` from a clean clone of `origin/main`; no recording was in progress. Checked afterwards: health 200, unauthenticated delete 401, and the new check run read-only on the server for the 9 profiles with a Stripe customer: 1 refused (the one active subscription), 8 allowed.
+- Known limit: Android up to 1.7.26 (79) ignores the response and signs out on any answer, so a refused person there is signed out although the account still exists. Fixed on main in #206, which ships with the next Android build.
+- Checks before the merge: type check clean; deletion and purge suites 54 tests passing. `output-language.test.ts` fails on main with or without this change.
+- NOT verified: the delete endpoint was not called with a signed-in account.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01M8TDZ0CAXWXHHXEVMJ30N85P` (v82), then revert #205 on `main`.
 
 ## 2026-12-15 (UTC) Web delete account in Settings (#22): web v50
 - Settings has a Delete account card. The dialog asks for `DELETE` to be typed and then calls the existing `DELETE /api/users/account` (the purge live since #33; `ACCOUNT_PURGE_DRY_RUN` is `false`, so deletions are real). It signs out only if the call succeeds. `/delete-account` now describes the web path and says that deleting does not cancel a subscription. Web only: no backend, database, secret or Fly config change.
