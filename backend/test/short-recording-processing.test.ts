@@ -34,6 +34,11 @@ vi.mock('../src/lib/llm.js', () => ({ instrumentAnthropic: <T>(c: T) => c, withF
 vi.mock('../src/services/integrationsService.js', () => ({ dispatchRecordingCompleted: (...a: any[]) => dispatch(...a) }));
 vi.mock('pdf-parse', () => ({ default: async () => ({ text: 'Tiny doc.' }) }));
 
+const report = vi.fn();
+vi.mock('../src/lib/recordingFailure.js', () => ({ reportRecordingFailure: (...a: any[]) => report(...a) }));
+const isTest = vi.fn(async (_id: string) => false);
+vi.mock('../src/services/testTraffic.js', () => ({ isTestAccount: (id: string) => isTest(id) }));
+
 const { triggerProcessing, getActiveProcessingIds } = await import('../src/services/processingService.js');
 
 const words = (n: number) => Array.from({ length: n }, (_, i) => `word${i}`).join(' ');
@@ -60,6 +65,8 @@ beforeEach(() => {
     stop_reason: 'end_turn',
   });
   dispatch.mockReset();
+  report.mockReset();
+  isTest.mockReset().mockResolvedValue(false);
   recordingUpdates.length = 0;
   inserts.length = 0;
   recordingRow = { id: 'rec-1', file_path: 'u/r.m4a', content_type: 'audio/mp4', source: 'upload', duration_seconds: 20, recording_type: 'general' };
@@ -112,6 +119,24 @@ describe('short recordings', () => {
     await runJob();
     expect(anthropicCreate).not.toHaveBeenCalled();
     expect(completion()).toMatchObject({ error_code: 'TOO_SHORT' });
+  });
+});
+
+describe('a long recording in which nothing was heard is reported', () => {
+  it('names the account and the length, never the text', async () => {
+    deepgramBody = deepgram('one two three', 10147);
+    await runJob();
+    expect(report.mock.calls).toEqual([['LONG_NO_SPEECH', { source: 'upload', durationSeconds: 10147, stage: 'transcribing' }, 'user-1']]);
+  });
+  it('not for a short clip, a quiet but heard recording, or a test account', async () => {
+    deepgramBody = deepgram('', 100);
+    await runJob();
+    deepgramBody = deepgram(words(24), 600);
+    await runJob();
+    isTest.mockResolvedValue(true);
+    deepgramBody = deepgram('', 600);
+    await runJob();
+    expect(report).not.toHaveBeenCalled();
   });
 });
 
