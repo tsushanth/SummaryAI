@@ -21,7 +21,7 @@ import {
   type UploadRow,
 } from '../services/uploadAttempts.js';
 import { isMissingColumn } from '../services/meetingLanguage.js';
-import { botRunsOfRecording, closeRunsOfDeletedRecording, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
+import { botRunsOfRecording, deleteLiveText, closeRunsOfDeletedRecording, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { SUMMARY_TEMPLATE_IDS } from '../services/summaryTemplates.js';
 import { normalizeActionItems } from '../services/summaryService.js';
 import { computeMeetingAnalytics } from '../services/meetingAnalytics.js';
@@ -740,6 +740,8 @@ router.delete(
     const botRuns = await botRunsOfRecording(userId, recording);
     await queueMediaDeletion(botRuns, 'recording_deleted');
     await closeRunsOfDeletedRecording(botRuns);
+    // After the runs are closed, so that nothing new is written behind it.
+    await deleteLiveText(userId, recording, botRuns);
     await removeLeftoverAttempts(recording as UploadRow);
 
     // Delete from storage (a meeting whose bot has not finished has no file yet)

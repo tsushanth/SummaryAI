@@ -40,6 +40,9 @@ const envSchema = z.object({
   // Monthly meeting-bot allowance per user (calendar month, UTC). Kept as plain strings on purpose: a missing, zero, negative or
   // non-numeric value falls back to the default instead of crashing the boot or disabling the cap (see services/botUsageCap.ts).
   BOT_FREE_MONTHLY_CAP_MINUTES: z.string().optional(),
+  // The old website checkout (Stripe). Closed unless this is exactly 'true'. Existing subscribers, the billing portal and the
+  // webhooks do not depend on it.
+  WEB_CHECKOUT_ENABLED: z.string().optional(),
   // The same for the paid bot plan (services/botPlan.ts). Default 480.
   BOT_PLAN_MONTHLY_CAP_MINUTES: z.string().optional(),
   // Comma separated user UUIDs that are never capped (owner and test accounts).

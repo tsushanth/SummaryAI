@@ -14,8 +14,9 @@
  * A run closed because its recording is gone (status cancelled, error_code recording_deleted or recording_gone) counts the same: the
  * bot was in the call. Exception: deleting the recording stamps left_at on a run that never reported its end, which can be days
  * after the call; such a run is a lost webhook like the one above, not time in a call.
+ * Deleting a meeting deletes its runs; the start and end of their time in the call stay in bot_usage_kept (keepBotUsage) and count too.
  * A run is attributed to the month it joined in (a call that spans midnight on the 1st is not split). Runs that never joined
- * (waiting room timeout, failed to start) count as zero. No schema change: everything comes from existing columns.
+ * (waiting room timeout, failed to start) count as zero. Everything else comes from existing columns.
  *
  * Who gets what (see accountTier):
  *   unlimited  ids in BOT_CAP_EXEMPT_USER_IDS, and paid profiles (subscription_status active/trialing, not expired) from before the
@@ -176,16 +177,58 @@ async function usedSecondsThisMonth(userId: string, now: Date, ceilingMinutes: n
   const { start, next } = utcMonthWindow(now);
   const { data, error } = await supabaseAdmin
     .from('bot_runs')
-    .select('status, joined_at, left_at, duration_seconds, error_code')
+    .select('id, status, joined_at, left_at, duration_seconds, error_code')
     .eq('user_id', userId)
     .gte('joined_at', start.toISOString())
     .lt('joined_at', next.toISOString())
     .limit(USAGE_ROW_LIMIT);
   if (error) throw new Error(`bot_runs lookup failed: ${error.message ?? error.code ?? 'unknown'}`);
-  const rows = (data ?? []) as BotRunUsageRow[];
+  const rows = (data ?? []) as Array<BotRunUsageRow & { id: string }>;
+  const { data: keptData, error: keptError } = await supabaseAdmin
+    .from('bot_usage_kept')
+    .select('run_id, joined_at, left_at')
+    .eq('user_id', userId)
+    .gte('joined_at', start.toISOString())
+    .lt('joined_at', next.toISOString())
+    .limit(USAGE_ROW_LIMIT);
+  if (keptError) {
+    // Counting what is known beats the fail-open answer (no limit at all).
+    console.error(`[BotCap] kept usage lookup failed, counting existing runs only: ${keptError.code ?? 'unknown'}`);
+    reportAlert('bot_cap', 'BOT_USAGE_KEPT_LOOKUP_FAILED', {}, 60 * 60_000);
+  }
+  // A run that is still there (its meeting could not be deleted) is counted once.
+  const present = new Set(rows.map((r) => r.id));
+  const kept = ((keptData ?? []) as Array<{ run_id: string; joined_at: string; left_at: string }>).filter((k) => !present.has(k.run_id));
   let seconds = 0;
-  for (const r of rows) seconds += runSeconds(r, now, ceilingMinutes);
+  for (const r of [...rows, ...kept]) seconds += runSeconds(r, now, ceilingMinutes);
   return { seconds, truncated: rows.length >= USAGE_ROW_LIMIT };
+}
+
+/**
+ * Call before deleting a meeting: its bot_runs go with it, and with them the minutes already used. Keeps the account and the
+ * start and end of the time in the call, nothing about the meeting. Never throws: our count must not stop a person from deleting.
+ */
+export async function keepBotUsage(userId: string, meetingId: string, now: Date = new Date()): Promise<void> {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('bot_runs')
+      .select('id, status, joined_at, left_at, duration_seconds, error_code')
+      .eq('meeting_id', meetingId)
+      .eq('user_id', userId);
+    if (error) throw new Error(error.code ?? 'lookup');
+    const rows = ((data ?? []) as Array<BotRunUsageRow & { id: string }>)
+      .map((r) => ({ r, seconds: runSeconds(r, now, botMaxSessionMinutes()) }))
+      .filter(({ seconds }) => seconds > 0)
+      .map(({ r, seconds }) => ({
+        run_id: r.id, user_id: userId, joined_at: r.joined_at!, left_at: new Date(Date.parse(r.joined_at!) + seconds * 1000).toISOString(),
+      }));
+    if (rows.length === 0) return;
+    const { error: saveError } = await supabaseAdmin.from('bot_usage_kept').upsert(rows, { onConflict: 'run_id', ignoreDuplicates: true });
+    if (saveError) throw new Error(saveError.code ?? 'insert');
+  } catch (e) {
+    console.error('[BotCap] could not keep the bot time of a deleted meeting:', e instanceof Error ? e.message : 'unknown');
+    reportAlert('bot_cap', 'BOT_USAGE_NOT_KEPT');
+  }
 }
 
 /** Decide whether `userId` may start a bot now. Never throws: a lookup failure fails open (see the file header). */

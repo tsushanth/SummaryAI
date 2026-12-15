@@ -1,7 +1,7 @@
 # Bot plan and next-meeting prompt
 
 Free for everyone: recording, transcripts, summaries and 120 meeting-bot minutes a month. The paid plan adds bot time only:
-480 minutes a month, the free 120 included. It is offered only when the free bot minutes are used up (Android). Months are
+480 minutes a month, the free 120 included, for $14.99 a month (the price in Google Play, which the app shows as Google reports it). It is offered only when the free bot minutes are used up (Android). Months are
 calendar months in UTC; unused minutes do not carry over.
 
 ## Switches (backend, all off by default)

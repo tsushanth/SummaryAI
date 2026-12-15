@@ -124,10 +124,10 @@ export function getEstimatedRevenue(planType: string): number {
     case 'weekly':
       return 4.89; // Approximate after Apple's cut
     case 'monthly':
-      return 10.49;
+      return 14.99;
     case 'yearly':
       return 48.99;
     default:
-      return 10.49; // Default to monthly
+      return 14.99; // Default to monthly
   }
 }

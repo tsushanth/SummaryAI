@@ -52,7 +52,7 @@ import {
   LiveInsightType,
 } from '../types/meetings.js';
 import { getLiveInsights } from '../services/liveInsightsService.js';
-import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE } from '../services/botUsageCap.js';
+import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE, keepBotUsage } from '../services/botUsageCap.js';
 import { upcomingMeetingsFilter } from '../lib/meetingListFilter.js';
 import { botRunsOfMeeting, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { deriveBotState } from '../services/meetingBotState.js';
@@ -892,7 +892,10 @@ router.delete(
       await cancelScheduledBot(meetingId);
     }
 
-    // Delete meeting (cascades to bot_runs and scheduler_jobs)
+    // The bot minutes already used still count this month.
+    await keepBotUsage(userId, meetingId);
+
+    // Delete meeting (cascades to bot_runs, scheduler_jobs, live_transcripts and live_insights)
     const { error: deleteError } = await supabaseAdmin
       .from('meetings')
       .delete()

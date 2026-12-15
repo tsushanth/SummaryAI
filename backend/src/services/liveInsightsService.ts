@@ -85,6 +85,9 @@ interface InsightRow {
  */
 async function storeInsights(meetingId: string, rows: InsightRow[]): Promise<void> {
   if (rows.length === 0) return;
+  // The text they were made from is gone when the recording was deleted while the model was answering: then these are not kept either.
+  const { data: text, error: textError } = await supabaseAdmin.from('live_transcripts').select('id').eq('meeting_id', meetingId).eq('is_partial', false).eq('shadow', false).limit(1);
+  if (!textError && text?.length === 0) return;
   const { error: batchError } = await supabaseAdmin.from('live_insights').insert(rows);
   if (!batchError) {
     console.log(`[LiveInsights] Inserted ${rows.length} insights for meeting ${meetingId}`);
