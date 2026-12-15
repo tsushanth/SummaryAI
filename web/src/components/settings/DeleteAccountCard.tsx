@@ -12,20 +12,24 @@ import { useSubscription } from '@/hooks/useSubscription';
 import { deleteAccount } from '@/lib/api/account';
 import {
   DELETE_CONFIRM_WORD,
+  deleteAccountGate,
   deleteAccountThenSignOut,
-  hasBillableStripeSubscription,
   isDeleteConfirmed,
 } from '@/lib/accountDelete';
 
-/** Danger zone: permanently delete the account after typing DELETE. Signs out and goes to the landing page. */
+/**
+ * Danger zone: permanently delete the account after typing DELETE. Signs out and goes to the landing page.
+ * Deletion is refused while the user has a Stripe subscription that can still charge, and while the billing
+ * status is unknown (loading or failed to load); see deleteAccountGate.
+ */
 export function DeleteAccountCard() {
   const { signOut } = useAuth();
-  const { provider, status } = useSubscription();
+  const { subscription, isLoading, error: subscriptionError } = useSubscription();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const stripeWarning = hasBillableStripeSubscription({ provider, status });
+  const gate = deleteAccountGate({ isLoading, error: subscriptionError, subscription });
 
   const close = () => {
     if (busy) return;
@@ -35,7 +39,7 @@ export function DeleteAccountCard() {
   };
 
   const confirm = async () => {
-    if (!isDeleteConfirmed(typed)) return;
+    if (!gate.canDelete || !isDeleteConfirmed(typed)) return;
     setBusy(true);
     setError(null);
     const result = await deleteAccountThenSignOut({ remove: deleteAccount, signOut });
@@ -67,31 +71,43 @@ export function DeleteAccountCard() {
         <div className="space-y-3 text-sm text-muted-foreground">
           <p>
             This permanently deletes your account and your data: recordings and their audio files, transcripts,
-            summaries, to-dos, calendar connections and settings. It cannot be undone, and the mobile apps will be
-            signed out too.
+            summaries, to-dos, calendar connections and settings. It cannot be undone. The same account is used in the
+            mobile apps, so it is deleted there too.
           </p>
-          {stripeWarning && (
+          {gate.state === 'stripe_subscription' && (
             <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
-              You still have a web subscription. Deleting your account does not cancel it. Cancel it first under{' '}
+              {gate.message}{' '}
               <Link href="/subscription" className="underline underline-offset-2">
-                Billing
+                Go to Billing to cancel it
               </Link>
               .
             </p>
           )}
-          <label className="block">
-            <span className="mb-1 block text-foreground">
-              Type <strong>{DELETE_CONFIRM_WORD}</strong> to confirm
-            </span>
-            <Input
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              disabled={busy}
-            />
-          </label>
+          {(gate.state === 'checking' || gate.state === 'check_failed') && (
+            <p role="status" className="rounded-md bg-muted p-3 text-foreground">
+              {gate.message}
+            </p>
+          )}
+          {gate.state === 'allowed' && gate.storeNotice && (
+            <p role="alert" className="rounded-md bg-destructive/10 p-3 text-destructive">
+              {gate.storeNotice}
+            </p>
+          )}
+          {gate.canDelete && (
+            <label className="block">
+              <span className="mb-1 block text-foreground">
+                Type <strong>{DELETE_CONFIRM_WORD}</strong> to confirm
+              </span>
+              <Input
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                disabled={busy}
+              />
+            </label>
+          )}
           {error && (
             <p role="alert" className="text-destructive">
               {error}
@@ -102,7 +118,7 @@ export function DeleteAccountCard() {
           <Button variant="outline" onClick={close} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="destructive" onClick={confirm} disabled={busy || !isDeleteConfirmed(typed)}>
+          <Button variant="destructive" onClick={confirm} disabled={busy || !gate.canDelete || !isDeleteConfirmed(typed)}>
             {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
             Delete account
           </Button>

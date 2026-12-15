@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { User, LogOut, Loader2, CreditCard, Calendar, Plug } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { DeleteAccountCard } from '@/components/settings/DeleteAccountCard';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { useSubscription, useCustomerPortal } from '@/hooks/useSubscription';
 import Link from 'next/link';
 import { DefaultTemplateCard } from '@/components/settings/DefaultTemplateCard';
 import { DefaultLanguageCard } from '@/components/settings/DefaultLanguageCard';
 import { VoiceAssistantCard } from '@/components/settings/VoiceAssistantCard';
+import { DeleteAccountCard } from '@/components/settings/DeleteAccountCard';
 
 export default function SettingsPage() {
   const { user, signOut, loading } = useAuth();
