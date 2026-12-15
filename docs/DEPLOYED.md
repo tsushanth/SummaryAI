@@ -7,6 +7,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v85 | `registry.fly.io/summary-ai-backend:deployment-01M9XG9P21PVXNPN1NKBDHTYKH` | `origin/main` at `1fcc355` (#215; `backend/` tree `d8cc0059eca6888bb1db904bb319c080963ed9c3`) | 2026-12-15 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v52 | `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y` | `origin/main` at `1fcc355` (#215, deployed by the web-deploy workflow; `web/` tree `a2de84a3eabf5dc7fa2aea8a29d8926070f903c8`) | 2026-12-15 (UTC) |
 
+## 2026-12-15 (UTC) Recordings up to 8 hours are accepted (Fly setting only, backend v86)
+- `MAX_RECORDING_DURATION_SECONDS` on `summary-ai-backend` changed from 14400 to 28800 on the owner's instruction ("yes to 59"). Same image and code as v85. To undo: set it back to 14400.
+- Why: one person's recording of about 4.5 hours was refused with HTTP 400 at every try from 8 to 12 December.
+- Verified live with throwaway example.com accounts, since deleted: a synthetic Spanish recording of 4 h 29 min (261 MB) uploaded, was transcribed (46,618 words, `es`) and finished in about 2.5 minutes. The summary text itself was not read.
+
 ## Android 1.7.26 (79) 2026-12-15: production inProgress 20% (staged by hand through the Play API on the owner's instruction of 2026-12-15 ("yes to 53 and 57"), after the release-approvals engine's checks were run read-only: all pass, sensitivity waived by that answer; 1.7.20 / 73 stays completed)
 - Source: origin/main `7af7a6f`, tag `play/1.7.26-79`. AAB sha256 `ebe33e258c752bdb1191550db2a2b5f83b401a27402aada0f3fdc57413970212`. [ra-staged play/1.7.26-79]
 - Every step of the rollout (time at each fraction, gate results, who changed it) is in the release-approvals ledger on the Mac mini; the earlier entry for this versionCode below records the internal upload and its checks.
