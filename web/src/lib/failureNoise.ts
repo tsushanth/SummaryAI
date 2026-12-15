@@ -23,7 +23,14 @@ const IGNORE: RegExp[] = [
 
 const BOT_UA = /HeadlessChrome|PhantomJS|Googlebot|bingbot|Bingbot|AdsBot|Lighthouse|Prerender|Slackbot|facebookexternalhit|Twitterbot|WhatsApp|Deno\/|node-fetch|undici/i;
 
-/** text = `${message}\n${stack}`; userAgent = navigator.userAgent when known. */
+/**
+ * text = `${message}\n${stack}`; userAgent = navigator.userAgent when known.
+ *
+ * Each pattern is tried on the message alone (the first line) as well as on the whole text. A bare "Script error." has no
+ * ev.error, so the reporter builds its own Error and the joined text is "Script error.\n<the reporter's stack>": the anchored
+ * /^Script error\.?$/ never matched that, and those reports got through.
+ */
 export function isIgnorableWebFailure(text: string, userAgent?: string): boolean {
-  return IGNORE.some((re) => re.test(text)) || (!!userAgent && BOT_UA.test(userAgent));
+  const message = text.split('\n', 1)[0];
+  return IGNORE.some((re) => re.test(message) || re.test(text)) || (!!userAgent && BOT_UA.test(userAgent));
 }
