@@ -11,12 +11,19 @@
  *   - joined, still in the call (no left_at, status in_call/recording): elapsed time so far, but only while younger than the session
  *     ceiling; an older row with no left_at is a stale row (lost webhook) and is not charged to the user.
  *   - joined, no left_at, not in the call any more: duration_seconds if present, else 0.
+ * A run closed because its recording is gone (status cancelled, error_code recording_deleted or recording_gone) counts the same: the
+ * bot was in the call. Exception: deleting the recording stamps left_at on a run that never reported its end, which can be days
+ * after the call; such a run is a lost webhook like the one above, not time in a call.
  * A run is attributed to the month it joined in (a call that spans midnight on the 1st is not split). Runs that never joined
  * (waiting room timeout, failed to start) count as zero. No schema change: everything comes from existing columns.
  *
- * Who is exempt: user ids in BOT_CAP_EXEMPT_USER_IDS, and users with a paid entitlement recorded on the server
- * (profiles.subscription_status active/trialing and not past subscription_expires_at). The client-supplied "I am subscribed" header
- * is deliberately NOT trusted here: it is trivially spoofable and would defeat the cap.
+ * Who gets what (see accountTier):
+ *   unlimited  ids in BOT_CAP_EXEMPT_USER_IDS, and paid profiles (subscription_status active/trialing, not expired) from before the
+ *              plan had a limit. While the plan is not offered, every paid profile, as before.
+ *   plan       a Google Play purchase this server verified (services/botPlan.ts), or a paid profile since PLAN_LIMIT_FROM:
+ *              BOT_PLAN_MONTHLY_CAP_MINUTES (480) per month, the free minutes included.
+ *   free       everybody else: BOT_FREE_MONTHLY_CAP_MINUTES (120).
+ * The client-supplied "I am subscribed" header is deliberately NOT trusted here: it is trivially spoofable and would defeat the cap.
  *
  * Failure policy: FAIL OPEN. If the usage lookup throws or returns an error, the bot is allowed and the failure is logged loudly
  * (and raised as an alert); a database problem on our side must not stop users from recording a meeting that is already in progress.
@@ -28,9 +35,17 @@ import { config } from '../config/index.js';
 import { reportAlert } from '../lib/alerts.js';
 import { parseSecretList } from '../lib/liveStt.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { hasBotPlanOffer } from '../config/featureFlags.js';
+import { hasVerifiedPlan } from './botPlan.js';
+import { trackBotStep } from './botEvents.js';
+import { RECORDING_DELETED_CODE } from './recallMediaDeletion.js';
 
 export const BOT_CAP_ERROR_CODE = 'BOT_MONTHLY_CAP_REACHED';
 export const DEFAULT_BOT_MONTHLY_CAP_MINUTES = 120;
+/** Bot minutes a month on the paid plan (8 hours). */
+export const DEFAULT_BOT_PLAN_CAP_MINUTES = 480;
+/** Paid profiles that subscribed before this were sold a plan without a limit and keep it. */
+export const PLAN_LIMIT_FROM = '2026-12-15T00:00:00Z';
 /** Longest single bot session, in minutes, unless BOT_MAX_SESSION_MINUTES says otherwise. */
 export const DEFAULT_BOT_MAX_SESSION_MINUTES = 240;
 /** A session limit is never shorter than this, so a user with a minute left still gets a usable recording. */
@@ -48,6 +63,10 @@ export function parsePositiveMinutes(raw: string | undefined, fallback: number):
 
 export function botMonthlyCapMinutes(): number {
   return parsePositiveMinutes(config.BOT_FREE_MONTHLY_CAP_MINUTES, DEFAULT_BOT_MONTHLY_CAP_MINUTES);
+}
+
+export function botPlanCapMinutes(): number {
+  return parsePositiveMinutes(config.BOT_PLAN_MONTHLY_CAP_MINUTES, DEFAULT_BOT_PLAN_CAP_MINUTES);
 }
 
 export function botMaxSessionMinutes(): number {
@@ -72,9 +91,12 @@ export interface BotRunUsageRow {
   joined_at?: string | null;
   left_at?: string | null;
   duration_seconds?: number | null;
+  error_code?: string | null;
 }
 
 const IN_CALL_STATUSES = ['in_call', 'recording'];
+/** A bot told to leave at the ceiling takes a moment to report it. */
+const LEAVE_SLACK_SECONDS = 10 * 60;
 
 /**
  * Seconds of bot time one run is charged for. See the file header for the rules. This is the single usage computation: the
@@ -94,7 +116,13 @@ export function runSeconds(
   const fallback = row.duration_seconds && row.duration_seconds > 0 ? row.duration_seconds : 0;
   if (row.left_at) {
     const left = Date.parse(row.left_at);
-    if (Number.isFinite(left) && left >= joined) return (left - joined) / 1000;
+    if (Number.isFinite(left) && left >= joined) {
+      const seconds = (left - joined) / 1000;
+      if (row.error_code === RECORDING_DELETED_CODE && seconds > ceilingMinutes * 60 + LEAVE_SLACK_SECONDS) {
+        return staleCharge === 'ceiling' ? ceilingMinutes * 60 : 0;
+      }
+      return seconds;
+    }
     return fallback;
   }
   if (row.status && IN_CALL_STATUSES.includes(row.status)) {
@@ -105,8 +133,12 @@ export function runSeconds(
   return fallback;
 }
 
+export type BotTier = 'free' | 'plan' | 'unlimited';
+
 export interface BotCapDecision {
   allowed: boolean;
+  /** 'free' also when the lookup failed. */
+  tier: BotTier;
   reason: 'under_cap' | 'cap_reached' | 'exempt_allowlist' | 'paid' | 'lookup_failed';
   capMinutes: number;
   usedMinutes: number | null;
@@ -117,24 +149,34 @@ export interface BotCapDecision {
   maxSessionSeconds?: number;
 }
 
-async function hasPaidEntitlement(userId: string, now: Date): Promise<boolean> {
+/** What the profile says about a subscription (written by the Stripe webhook and the old store webhook), or null when not paid. */
+async function paidProfile(userId: string, now: Date): Promise<{ subscribedAt: string | null } | null> {
   const { data, error } = await supabaseAdmin
     .from('profiles')
-    .select('subscription_status, subscription_expires_at')
+    .select('subscription_status, subscription_expires_at, subscribed_at')
     .eq('id', userId)
     .maybeSingle();
   if (error) throw new Error(`profiles lookup failed: ${error.message ?? error.code ?? 'unknown'}`);
-  const p = data as { subscription_status?: string | null; subscription_expires_at?: string | null } | null;
-  if (p?.subscription_status !== 'active' && p?.subscription_status !== 'trialing') return false;
-  if (p.subscription_expires_at && Date.parse(p.subscription_expires_at) < now.getTime()) return false;
-  return true;
+  const p = data as { subscription_status?: string | null; subscription_expires_at?: string | null; subscribed_at?: string | null } | null;
+  if (p?.subscription_status !== 'active' && p?.subscription_status !== 'trialing') return null;
+  if (p.subscription_expires_at && Date.parse(p.subscription_expires_at) < now.getTime()) return null;
+  return { subscribedAt: p.subscribed_at ?? null };
+}
+
+async function accountTier(userId: string, now: Date): Promise<BotTier> {
+  const paid = await paidProfile(userId, now);
+  if (paid) {
+    const limited = hasBotPlanOffer(userId) && !!paid.subscribedAt && Date.parse(paid.subscribedAt) >= Date.parse(PLAN_LIMIT_FROM);
+    return limited ? 'plan' : 'unlimited';
+  }
+  return (await hasVerifiedPlan(userId, now)) ? 'plan' : 'free';
 }
 
 async function usedSecondsThisMonth(userId: string, now: Date, ceilingMinutes: number): Promise<{ seconds: number; truncated: boolean }> {
   const { start, next } = utcMonthWindow(now);
   const { data, error } = await supabaseAdmin
     .from('bot_runs')
-    .select('status, joined_at, left_at, duration_seconds')
+    .select('status, joined_at, left_at, duration_seconds, error_code')
     .eq('user_id', userId)
     .gte('joined_at', start.toISOString())
     .lt('joined_at', next.toISOString())
@@ -148,43 +190,35 @@ async function usedSecondsThisMonth(userId: string, now: Date, ceilingMinutes: n
 
 /** Decide whether `userId` may start a bot now. Never throws: a lookup failure fails open (see the file header). */
 export async function checkBotMonthlyCap(userId: string, now: Date = new Date()): Promise<BotCapDecision> {
-  const capMinutes = botMonthlyCapMinutes();
   const ceilingMinutes = botMaxSessionMinutes();
   const resetsAt = utcMonthWindow(now).next.toISOString();
-  const base = { capMinutes, resetsAt };
+  const free = { tier: 'free' as BotTier, capMinutes: botMonthlyCapMinutes(), resetsAt };
 
   if (isBotCapExempt(userId)) {
-    return { ...base, allowed: true, reason: 'exempt_allowlist', usedMinutes: null, remainingMinutes: null };
+    return { ...free, tier: 'unlimited', allowed: true, reason: 'exempt_allowlist', usedMinutes: null, remainingMinutes: null };
   }
 
   try {
+    const tier = await accountTier(userId, now);
+    const capMinutes = tier === 'plan' ? botPlanCapMinutes() : free.capMinutes;
+    const base = { tier, capMinutes, resetsAt };
     const { seconds, truncated } = await usedSecondsThisMonth(userId, now, ceilingMinutes);
     const usedMinutes = truncated ? Math.max(capMinutes, Math.floor(seconds / 60)) : Math.floor(seconds / 60);
+    if (tier === 'unlimited') return { ...base, allowed: true, reason: 'paid', usedMinutes, remainingMinutes: null };
+
     const remainingMinutes = Math.max(0, capMinutes - usedMinutes);
-
-    if (usedMinutes >= capMinutes) {
-      // Over the allowance: a paid entitlement still lifts the cap.
-      if (await hasPaidEntitlement(userId, now)) {
-        return { ...base, allowed: true, reason: 'paid', usedMinutes, remainingMinutes: null };
-      }
-      return { ...base, allowed: false, reason: 'cap_reached', usedMinutes, remainingMinutes: 0 };
-    }
-
+    if (usedMinutes >= capMinutes) return { ...base, allowed: false, reason: 'cap_reached', usedMinutes, remainingMinutes: 0 };
     if ((config.BOT_SESSION_LIMIT ?? '').trim().toLowerCase() === 'off') {
       return { ...base, allowed: true, reason: 'under_cap', usedMinutes, remainingMinutes };
     }
-    // Under the cap: the session may run for what is left (never shorter than the floor, never longer than the ceiling).
-    // A paid user is not limited to the remainder.
-    if (await hasPaidEntitlement(userId, now)) {
-      return { ...base, allowed: true, reason: 'paid', usedMinutes, remainingMinutes: null };
-    }
+    // The session may run for what is left (never shorter than the floor, never longer than the ceiling).
     const sessionMinutes = Math.min(ceilingMinutes, Math.max(remainingMinutes, MIN_BOT_SESSION_MINUTES));
     return { ...base, allowed: true, reason: 'under_cap', usedMinutes, remainingMinutes, maxSessionSeconds: sessionMinutes * 60 };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.error(`[BotCap] FAIL OPEN: usage lookup failed for user ${userId}, allowing the bot: ${message}`);
     reportAlert('bot_cap', 'BOT_CAP_LOOKUP_FAILED', { message }, 60 * 60_000);
-    return { ...base, allowed: true, reason: 'lookup_failed', usedMinutes: null, remainingMinutes: null };
+    return { ...free, allowed: true, reason: 'lookup_failed', usedMinutes: null, remainingMinutes: null };
   }
 }
 
@@ -193,12 +227,13 @@ export function botCapError(d: BotCapDecision): AppError {
   return new AppError(
     403,
     BOT_CAP_ERROR_CODE,
-    `You have used your ${d.capMinutes} free meeting-bot minutes for this month. The bot is available again on ${resetDate} (UTC). Recording a meeting yourself still works.`,
+    `You have used ${d.tier === 'plan' ? `the ${d.capMinutes} meeting-bot minutes of your plan` : `your ${d.capMinutes} free meeting-bot minutes`} for this month. The bot is available again on ${resetDate} (UTC). Recording a meeting yourself still works.`,
     {
       cap_minutes: String(d.capMinutes),
       used_minutes: String(d.usedMinutes ?? d.capMinutes),
       remaining_minutes: '0',
       resets_at: d.resetsAt,
+      ...(d.tier === 'plan' ? { tier: 'plan' } : {}),
     }
   );
 }
@@ -211,6 +246,7 @@ export async function enforceBotMonthlyCap(userId: string, now: Date = new Date(
   const d = await checkBotMonthlyCap(userId, now);
   if (!d.allowed) {
     console.warn(`[BotCap] user ${userId} blocked: used ${d.usedMinutes}/${d.capMinutes} minutes, resets ${d.resetsAt}`);
+    if (hasBotPlanOffer(userId)) void trackBotStep('bot_plan_step', 'limit_refused', userId, { tier: d.tier });
     throw botCapError(d);
   }
   return d.maxSessionSeconds ? { maxDurationSeconds: d.maxSessionSeconds } : {};

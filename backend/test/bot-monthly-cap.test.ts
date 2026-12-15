@@ -178,6 +178,25 @@ describe('checkBotMonthlyCap', () => {
       db.seed('bot_runs', { user_id: U, status: 'failed', joined_at: iso('2026-11-02T10:00:00Z'), left_at: null, duration_seconds: 20 * 60 });
       expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(20);
     });
+    it.each(['recording_deleted', 'recording_gone'])('a run cancelled with %s counts the time in the call', async (error_code) => {
+      seedRun(110, undefined, U, { status: 'cancelled', error_code });
+      expect(await cap.checkBotMonthlyCap(U, NOW)).toMatchObject({ allowed: true, usedMinutes: 110, remainingMinutes: 10 });
+      seedRun(10, undefined, U, { status: 'cancelled', error_code });
+      expect((await cap.checkBotMonthlyCap(U, NOW)).allowed).toBe(false);
+    });
+    it('deleting the recording of a bot that never got into the call costs nothing', async () => {
+      db.seed('bot_runs', { user_id: U, status: 'cancelled', error_code: 'recording_deleted', joined_at: null, left_at: null });
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
+    });
+    it('a leave time stamped days later by the deletion is not time in a call; the longest real session still is', async () => {
+      const deleted = { status: 'cancelled', error_code: 'recording_deleted' };
+      seedRun(3 * 24 * 60, '2026-11-05T10:00:00.000Z', U, deleted);
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
+      seedRun(242, undefined, U, deleted);
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(242);
+      const row = { ...deleted, joined_at: iso('2026-11-05T10:00:00Z'), left_at: iso('2026-11-08T10:00:00Z') };
+      expect(cap.runSeconds(row, NOW, 240, 'ceiling')).toBe(240 * 60);
+    });
     it("other users' runs are not counted", async () => {
       seedRun(500, undefined, '22222222-2222-4222-8222-222222222222');
       expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
