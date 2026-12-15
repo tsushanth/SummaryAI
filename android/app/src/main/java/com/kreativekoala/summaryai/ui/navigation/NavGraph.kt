@@ -423,10 +423,10 @@ fun MeetingMindNavGraph(
                 )
             }
 
-            // Join Meeting - shown as tab
+            // Join Meeting - pushed from the Meetings tab's "Join a Meeting" card (not a bottom tab)
             composable(Screen.JoinMeeting.route) {
                 JoinMeetingScreen(
-                    onNavigateBack = { navController.navigate(Screen.Recordings.route) },
+                    onNavigateBack = { navController.popBackStack() },
                     onMeetingJoined = { recordingId ->
                         if (recordingId != null) {
                             // Navigate to recording detail to show live transcript
@@ -437,8 +437,7 @@ fun MeetingMindNavGraph(
                             // Fallback to recordings list if no recording ID
                             navController.navigate(Screen.Recordings.route)
                         }
-                    },
-                    showAsTab = true
+                    }
                 )
             }
 
