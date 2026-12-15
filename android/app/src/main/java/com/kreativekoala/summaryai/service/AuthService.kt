@@ -1,5 +1,7 @@
 package com.kreativekoala.summaryai.service
 
+import retrofit2.HttpException
+import retrofit2.Response
 import com.kreativekoala.summaryai.R
 import android.content.Context
 import android.content.Intent
@@ -339,11 +341,11 @@ class AuthService @Inject constructor(
     }
 
     /**
-     * Delete account
+     * Delete account. Signs out only when the server says the account is gone.
      */
     suspend fun deleteAccount(): Result<Unit> {
         return try {
-            api.deleteAccount()
+            api.deleteAccount().throwIfRefused()
             signOut()
             preferencesManager.clearAll()
             Result.success(Unit)
@@ -534,3 +536,11 @@ private fun JsonObject?.restoredProvider(): AuthProvider =
 
 private fun JsonObject?.metaString(key: String): String? =
     (this?.get(key) as? JsonPrimitive)?.contentOrNull
+
+/**
+ * Retrofit returns a refusal (for example 409 while Stripe still bills) as a normal [Response], not an exception. Signing
+ * out on it would look like the account was deleted when it was not.
+ */
+internal fun Response<*>.throwIfRefused() {
+    if (!isSuccessful) throw HttpException(this)
+}
