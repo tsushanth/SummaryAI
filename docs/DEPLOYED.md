@@ -4,8 +4,19 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v83 | `registry.fly.io/summary-ai-backend:deployment-01M9VSRJ2DGYPNJRTD3RTA6NYR` | `origin/main` at `77e18de` (#205; `backend/` tree `f093ffb0f732771b81c55bf8c24bbc5ef1bec6da`) | 2026-12-15 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v50 | `registry.fly.io/meeting-mind-web:deployment-01M9VRTWD85RTTPH51R0Z697PS` | `origin/main` at `8851664` (#22, deployed by the web-deploy workflow; `web/` tree `37017cb499821478a8913b438ca5ee5cbfa5e29f`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v84 | `registry.fly.io/summary-ai-backend:deployment-01M9XF5GZP50EM3K90R0QEWPK3` | `origin/main` at `eceb708` (#209, #211, #213; `backend/` tree `0fad4a6dcc2fe54984f45866b11d0d389dcec40f`) | 2026-12-15 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v51 | `registry.fly.io/meeting-mind-web:deployment-01M9XF68ZB657RJBD4T17N3CZR` | `origin/main` at `eceb708` (#213, deployed by the web-deploy workflow; `web/` tree `6c59d8cf7d786cf70eeb4d8663af9cf01da3c936`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Recall.ai copies deleted, one row per upload, streamed bot recordings (#209, #211, #213): backend v84, web v51
+- Deleting a recording or a meeting queues the deletion of its media at Recall.ai before our rows go, retries until Recall confirms, and alerts (`recall_media_delete`) from the sixth failed attempt. A bot still in the call is asked to leave. Account deletion already did this.
+- A retried upload keeps the row of the first attempt (by the app's `client_recording_id`, or for installed apps by person, title, size, length, type and language within 72 h). Each attempt has its own file path; only identical files count as one recording.
+- Bot recordings pass through a temporary file: peak memory for a 200 MB file was about 180 MB instead of 1,400 MB (measured locally). Machine size unchanged; 7.3 GB free on the server.
+- Migrations applied before the deploy, read back: `042_recall_media_deletions`, `043_recordings_client_id` (both additive). The open #208 also has a 043 and must be renumbered to 044.
+- Tests: backend 1803 of 1804, `tsc` clean (`output-language.test.ts` already failed on main). Deployed from a clean checkout of `eceb708`; no bot and no recording was in progress.
+- Verified live with a throwaway example.com account, since deleted: two attempts at one recording gave one row, `complete-upload` sent twice was harmless, the summary finished, delete 204 then 404. `/health/detailed` healthy with the new loop. The run of 3 December that stayed `processing` was closed by the new code (`recording_gone`); its media at Recall.ai was not touched.
+- NOT verified: a real deletion at Recall.ai (the queue is empty), a real bot recording through the temporary file, the Android changes (next build).
+- Open: live transcript text is kept after a recording is deleted; 12 older bot runs without a recording may still have media at Recall.ai. Both wait for the owner.
+- Rollback images: backend v83 `registry.fly.io/summary-ai-backend:deployment-01M9VSRJ2DGYPNJRTD3RTA6NYR`, web v50 `registry.fly.io/meeting-mind-web:deployment-01M9VRTWD85RTTPH51R0Z697PS`. The migrations can stay.
 
 ## 2026-12-15 (UTC) Account deletion refused while Stripe can still charge (#205): backend v83
 - `DELETE /api/users/account` asks Stripe before the purge starts, whenever the profile has a Stripe id. 409 `STRIPE_SUBSCRIPTION_ACTIVE` for `active`, `trialing` or `past_due`; 503 `BILLING_CHECK_FAILED` if Stripe or the profile cannot be read. Nothing is deleted in either case. A subscription already set to end at the period end does not block here (the website, which cannot see that, still blocks it). Google Play subscriptions do not block. This closes the "web client only" limit in the web v50 entry below. No migration, secret or Fly config change.
