@@ -4,8 +4,15 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v84 | `registry.fly.io/summary-ai-backend:deployment-01M9XF5GZP50EM3K90R0QEWPK3` | `origin/main` at `eceb708` (#209, #211, #213; `backend/` tree `0fad4a6dcc2fe54984f45866b11d0d389dcec40f`) | 2026-12-15 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v51 | `registry.fly.io/meeting-mind-web:deployment-01M9XF68ZB657RJBD4T17N3CZR` | `origin/main` at `eceb708` (#213, deployed by the web-deploy workflow; `web/` tree `6c59d8cf7d786cf70eeb4d8663af9cf01da3c936`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v85 | `registry.fly.io/summary-ai-backend:deployment-01M9XG9P21PVXNPN1NKBDHTYKH` | `origin/main` at `1fcc355` (#215; `backend/` tree `d8cc0059eca6888bb1db904bb319c080963ed9c3`) | 2026-12-15 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v52 | `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y` | `origin/main` at `1fcc355` (#215, deployed by the web-deploy workflow; `web/` tree `a2de84a3eabf5dc7fa2aea8a29d8926070f903c8`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Calendars are read again (#215): backend v85, web v52
+- A calendar was read once, when it was connected, and never again unless the person refreshed it. Now `GET /api/calendar/connections`, which the apps call on opening, re-reads calendars not read in the last 10 minutes. Installed Android versions benefit without an update.
+- A connection that stopped working is marked (`sync_enabled` false) and web says so with a Connect again button; a consent without the calendar permission is no longer saved as connected; short Teams links and personal Zoom rooms are recognised. Imported meetings still start with `auto_join` false: no bot goes anywhere without a tap.
+- No migration, secret or switch. Tests: backend 1820 of 1821 (`output-language.test.ts` already failed on main), web 296, Android 497. Deployed from a clean checkout of `1fcc355`; no bot or recording was in progress. `/health/detailed` healthy, no stale loop.
+- NOT verified: a real Google or Outlook account, whether the 11 stored connections still work, the Android screens (next build).
+- Rollback images: backend v84 `registry.fly.io/summary-ai-backend:deployment-01M9XF5GZP50EM3K90R0QEWPK3`, web v51 `registry.fly.io/meeting-mind-web:deployment-01M9XF68ZB657RJBD4T17N3CZR`.
 
 ## 2026-12-15 (UTC) Recall.ai copies deleted, one row per upload, streamed bot recordings (#209, #211, #213): backend v84, web v51
 - Deleting a recording or a meeting queues the deletion of its media at Recall.ai before our rows go, retries until Recall confirms, and alerts (`recall_media_delete`) from the sixth failed attempt. A bot still in the call is asked to leave. Account deletion already did this.
