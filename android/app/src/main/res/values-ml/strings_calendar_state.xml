@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ഇനി കണക്റ്റ് ചെയ്തിട്ടില്ല, അതിനാൽ പുതിയ മീറ്റിംഗുകൾ ഇവിടെ കാണില്ല. വീണ്ടും കണക്റ്റ് ചെയ്യുക.</string>
+    <string name="calendar_reconnect">വീണ്ടും കണക്റ്റ് ചെയ്യുക</string>
+    <string name="calendar_no_video_meetings">അടുത്ത 14 ദിവസത്തിനുള്ളിൽ വീഡിയോ ലിങ്കുള്ള മീറ്റിംഗുകളൊന്നുമില്ല. ലിങ്ക് ഇല്ലാത്ത മീറ്റിംഗുകൾ കാണിക്കില്ല.</string>
+</resources>

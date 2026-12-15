@@ -10,7 +10,7 @@ import {
   MeetingPlatform,
 } from '../types/meetings.js';
 import { config } from '../config/index.js';
-import { OAuthExchangeError } from '../lib/oauthError.js';
+import { OAuthExchangeError, ReconnectNeededError } from '../lib/oauthError.js';
 
 // OAuth scopes
 const SCOPES = [
@@ -19,6 +19,10 @@ const SCOPES = [
   'https://www.googleapis.com/auth/userinfo.email',
   'https://www.googleapis.com/auth/userinfo.profile',
 ];
+
+/** False when the person left the calendar box unticked on Google's consent page: sign-in works, reading the calendar does not. */
+export const calendarWasGranted = (scope: string | undefined): boolean =>
+  !scope || scope.split(' ').some((s) => s.startsWith('https://www.googleapis.com/auth/calendar'));
 
 /**
  * Google Calendar Service
@@ -100,7 +104,7 @@ export class GoogleCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Google OAuth] Token refresh failed:', error);
-      throw new Error('Failed to refresh token');
+      throw new OAuthExchangeError('Failed to refresh token', response.status, error);
     }
 
     return response.json() as Promise<GoogleTokenResponse>;
@@ -153,6 +157,7 @@ export class GoogleCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Google Calendar] Failed to fetch events:', error);
+      if (response.status === 401 || /insufficientPermissions|ACCESS_TOKEN_SCOPE_INSUFFICIENT/.test(error)) throw new ReconnectNeededError('Calendar access refused');
       throw new Error('Failed to fetch calendar events');
     }
 
@@ -200,10 +205,13 @@ export function extractMeetingUrl(event: GoogleCalendarEvent): string | null {
     // Zoom URLs
     /https?:\/\/[\w.-]*zoom\.us\/j\/\d+[^\s<"')\\]*/gi,
     /https?:\/\/[\w.-]*zoom\.com\/j\/\d+[^\s<"')\\]*/gi,
+    /https?:\/\/[\w.-]*zoom\.(?:us|com)\/my\/[^\s<"')\\]+/gi,
     // Google Meet URLs
     /https?:\/\/meet\.google\.com\/[\w-]+/gi,
     // Microsoft Teams URLs
     /https?:\/\/teams\.microsoft\.com\/l\/meetup-join\/[^\s<"')\\]+/gi,
+    // The short form Teams puts in newer invitations
+    /https?:\/\/teams\.microsoft\.com\/meet\/[^\s<"')\\]+/gi,
     /https?:\/\/teams\.live\.com\/meet\/[^\s<"')\\]+/gi,
     // Webex URLs
     /https?:\/\/[\w.-]*\.webex\.com\/[\w.-]+\/j\.php[^\s<"')\\]*/gi,

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">Hindi na nakakonekta ang %1$s, kaya hindi lumalabas dito ang mga bagong pulong. Ikonekta ulit.</string>
+    <string name="calendar_reconnect">Kumonekta ulit</string>
+    <string name="calendar_no_video_meetings">Walang pulong na may video link sa susunod na 14 na araw. Hindi ipinapakita ang mga pulong na walang link.</string>
+</resources>

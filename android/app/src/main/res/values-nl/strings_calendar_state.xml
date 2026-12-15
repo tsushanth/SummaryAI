@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s is niet meer gekoppeld, dus nieuwe vergaderingen verschijnen hier niet. Koppel opnieuw.</string>
+    <string name="calendar_reconnect">Opnieuw koppelen</string>
+    <string name="calendar_no_video_meetings">Geen vergadering met een videolink in de komende 14 dagen. Vergaderingen zonder link worden niet getoond.</string>
+</resources>

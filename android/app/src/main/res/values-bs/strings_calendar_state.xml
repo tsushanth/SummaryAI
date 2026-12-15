@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s više nije povezan, pa se novi sastanci ne prikazuju ovdje. Povežite ga ponovo.</string>
+    <string name="calendar_reconnect">Poveži ponovo</string>
+    <string name="calendar_no_video_meetings">Nema sastanaka s video linkom u narednih 14 dana. Sastanci bez linka se ne prikazuju.</string>
+</resources>

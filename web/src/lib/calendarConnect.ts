@@ -35,3 +35,10 @@ export function calendarConnectMessage(error: unknown): string {
   if (e?.name === 'ApiError' && typeof e.status === 'number' && e.status < 500 && e.message) return e.message;
   return 'Could not start the calendar sign-in. Please try again in a moment.';
 }
+
+/** Shown on a connection the server can no longer read (sync_enabled false). */
+export const calendarNeedsReconnectText = (provider: 'google' | 'microsoft'): string =>
+  `${provider === 'google' ? 'Google Calendar' : 'Microsoft Outlook'} is no longer connected, so new meetings do not show up here. Connect it again.`;
+
+/** The calendar was read and has nothing the bot could join. */
+export const NO_VIDEO_MEETINGS_TEXT = 'No meeting with a video link in the next 14 days. Meetings without a link are not shown.';

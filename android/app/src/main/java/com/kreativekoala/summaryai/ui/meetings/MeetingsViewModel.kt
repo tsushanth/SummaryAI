@@ -13,6 +13,7 @@ import com.kreativekoala.summaryai.domain.model.Meeting
 import com.kreativekoala.summaryai.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +27,8 @@ data class MeetingsUiState(
     val isLoading: Boolean = false,
     val error: String? = null,
     val hasCalendarConnected: Boolean = false,
+    /** A calendar the server can no longer read until the person connects it again. */
+    val brokenCalendar: CalendarConnection? = null,
     val languageCatalog: LanguageCatalog = LanguageCatalog.FALLBACK
 )
 
@@ -41,19 +44,26 @@ class MeetingsViewModel @Inject constructor(
     val uiState: StateFlow<MeetingsUiState> = _uiState.asStateFlow()
 
     init {
-        loadData()
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(languageCatalog = languagesRepository.refresh())
         }
     }
 
+    /** The screen came to the front: also after connecting a calendar elsewhere, which this screen used to miss. */
+    fun onShown() = loadData(quiet = true)
+
     fun refresh() {
         loadData(triggerSync = true)
     }
 
-    private fun loadData(triggerSync: Boolean = false) {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+    private var loadedOnce = false
+    private var loading: Job? = null
+
+    /** [quiet]: what is on screen stays there while it loads, after the first time. */
+    private fun loadData(triggerSync: Boolean = false, quiet: Boolean = false) {
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = !quiet || !loadedOnce)
 
             // Load calendar connections first
             var hasCalendar = false
@@ -62,7 +72,8 @@ class MeetingsViewModel @Inject constructor(
                 hasCalendar = connections.any { it.syncEnabled }
                 _uiState.value = _uiState.value.copy(
                     calendarConnections = connections,
-                    hasCalendarConnected = hasCalendar
+                    hasCalendarConnected = hasCalendar,
+                    brokenCalendar = connections.firstOrNull { !it.syncEnabled }
                 )
             }
 
@@ -89,6 +100,7 @@ class MeetingsViewModel @Inject constructor(
                     )
                 }
             )
+            loadedOnce = true
         }
     }
 

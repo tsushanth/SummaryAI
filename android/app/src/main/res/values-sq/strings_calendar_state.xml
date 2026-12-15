@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s nuk është më i lidhur, ndaj takimet e reja nuk shfaqen këtu. Lidheni përsëri.</string>
+    <string name="calendar_reconnect">Lidhu përsëri</string>
+    <string name="calendar_no_video_meetings">Nuk ka takime me lidhje video në 14 ditët e ardhshme. Takimet pa lidhje nuk shfaqen.</string>
+</resources>

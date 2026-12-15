@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">لم يعد %1$s مرتبطًا، لذلك لا تظهر الاجتماعات الجديدة هنا. اربطه مرة أخرى.</string>
+    <string name="calendar_reconnect">الربط مرة أخرى</string>
+    <string name="calendar_no_video_meetings">لا يوجد اجتماع برابط فيديو خلال الأيام الـ14 القادمة. لا تظهر الاجتماعات التي ليس لها رابط.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s আর সংযুক্ত নেই, তাই নতুন মিটিং এখানে দেখা যাবে না। আবার সংযুক্ত করুন।</string>
+    <string name="calendar_reconnect">আবার সংযুক্ত করুন</string>
+    <string name="calendar_no_video_meetings">আগামী ১৪ দিনে ভিডিও লিঙ্কসহ কোনো মিটিং নেই। লিঙ্ক ছাড়া মিটিং দেখানো হয় না।</string>
+</resources>
