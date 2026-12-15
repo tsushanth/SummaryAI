@@ -4,6 +4,7 @@
  */
 
 import { noteRecordingCompleted } from './outreachActivation.js';
+import { isTestAccount } from './testTraffic.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { downloadStoredRecording } from '../lib/recordingFile.js';
@@ -19,7 +20,6 @@ import { reportRecordingFailure } from '../lib/recordingFailure.js';
 import { reportAlert } from '../lib/alerts.js';
 import { getRecordingLimits } from '../config/recordingLimits.js';
 import { evaluateSummaryEligibility, countSpeechUnits } from './shortRecordingGuard.js';
-import { isTestAccount } from './testTraffic.js';
 import { languageHintForRecording } from './meetingLanguage.js';
 import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import { speakersForSummary } from '../lib/speakers.js';
@@ -72,25 +72,6 @@ export async function triggerProcessing(
     status: 'queued',
     created_at: new Date(),
   };
-}
-
-const LONG_SILENCE_SECONDS = 120;
-
-/**
- * The row ends 'completed', so without this nobody learns that a person recorded a whole meeting and got nothing.
- * "Nothing" = less than one word per minute. Our own and automated accounts are left out.
- */
-async function reportLongSilence(
-  transcript: TranscriptionResult,
-  recording: { user_id?: string | null; duration_seconds?: number | null; source?: string | null },
-  userId: string
-): Promise<void> {
-  const seconds = transcript.durationSeconds || recording.duration_seconds || 0;
-  const words = Math.max(transcript.wordCount, countSpeechUnits(transcript.fullText));
-  if (seconds < LONG_SILENCE_SECONDS || words >= seconds / 60) return;
-  const owner = recording.user_id ?? userId;
-  if (await isTestAccount(owner)) return;
-  reportRecordingFailure('LONG_NO_SPEECH', { source: recording.source, durationSeconds: seconds, stage: 'transcribing' }, owner);
 }
 
 /**
@@ -603,4 +584,23 @@ async function updateStatus(recordingId: string, status: string): Promise<void> 
       updated_at: new Date().toISOString(),
     })
     .eq('id', recordingId);
+}
+
+const LONG_SILENCE_SECONDS = 120;
+
+/**
+ * The row ends 'completed', so without this nobody learns that a person recorded a whole meeting and got nothing.
+ * "Nothing" = less than one word per minute. Our own and automated accounts are left out.
+ */
+async function reportLongSilence(
+  transcript: TranscriptionResult,
+  recording: { user_id?: string | null; duration_seconds?: number | null; source?: string | null },
+  userId: string
+): Promise<void> {
+  const seconds = transcript.durationSeconds || recording.duration_seconds || 0;
+  const words = Math.max(transcript.wordCount, countSpeechUnits(transcript.fullText));
+  if (seconds < LONG_SILENCE_SECONDS || words >= seconds / 60) return;
+  const owner = recording.user_id ?? userId;
+  if (await isTestAccount(owner)) return;
+  reportRecordingFailure('LONG_NO_SPEECH', { source: recording.source, durationSeconds: seconds, stage: 'transcribing' }, owner);
 }
