@@ -13,6 +13,7 @@ import {
 } from '../types/meetings.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { saveToTempFile } from '../lib/recordingFile.js';
 import { triggerProcessing } from './processingService.js';
 import { buildIngestUrl, liveSttEnvFrom, mintLiveSttRef, planLiveStt } from '../lib/liveStt.js';
 import { assertAdmitted, sonioxHasCapacity } from '../lib/liveSttAdmission.js';
@@ -503,14 +504,9 @@ export async function downloadAndStoreRecording(
   // Download from Recall
   const response = await fetch(recallMediaUrl);
 
-  if (!response.ok) {
+  if (!response.ok || !response.body) {
     throw new Error(`Failed to download recording: ${response.status}`);
   }
-
-  const audioBuffer = await response.arrayBuffer();
-  const fileSize = audioBuffer.byteLength;
-
-  console.log(`[Recall] Downloaded ${fileSize} bytes`);
 
   // Determine file extension from URL or default to mp3
   const ext = recallMediaUrl.includes('.mp4') ? 'mp4' : 'mp3';
@@ -519,17 +515,29 @@ export async function downloadAndStoreRecording(
   // Generate storage path
   const storagePath = `${userId}/${meetingId}.${ext}`;
 
-  // Upload to Supabase storage
-  const { error } = await supabaseAdmin.storage
-    .from(config.STORAGE_BUCKET_AUDIO)
-    .upload(storagePath, audioBuffer, {
-      contentType,
-      upsert: true,
-    });
+  // Through a temporary file, not memory: meetings run to hundreds of MB.
+  const file = await saveToTempFile(response.body);
+  const fileSize = file.blob.size;
+  console.log(`[Recall] Downloaded ${fileSize} bytes`);
 
-  if (error) {
-    console.error(`[Recall] Storage upload error:`, error);
-    throw new Error(`Failed to upload recording: ${error.message}`);
+  try {
+    // Upload to Supabase storage. A stream goes out as the raw body (a Blob would become a multipart form); with the length
+    // given the request is the same as it was with a buffer.
+    const { error } = await supabaseAdmin.storage
+      .from(config.STORAGE_BUCKET_AUDIO)
+      .upload(storagePath, file.blob.stream(), {
+        contentType,
+        upsert: true,
+        duplex: 'half',
+        headers: { 'content-length': String(fileSize) },
+      });
+
+    if (error) {
+      console.error(`[Recall] Storage upload error:`, error);
+      throw new Error(`Failed to upload recording: ${error.message}`);
+    }
+  } finally {
+    await file.remove();
   }
 
   console.log(`[Recall] Uploaded recording to: ${storagePath}`);

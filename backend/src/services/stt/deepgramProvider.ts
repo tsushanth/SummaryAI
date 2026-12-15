@@ -5,15 +5,13 @@
 import { v4 as uuidv4 } from 'uuid';
 import { config } from '../../config/index.js';
 import { reportProviderFailure, reportProviderHttpFailure } from '../../lib/alerts.js';
+import { NO_BODY_COPY } from '../../lib/streamingFetch.js';
 import { deepgramLanguageParam } from '../../lib/transcriptionLanguage.js';
 import { countWords, type NormalizedTranscript, type SttProvider, type TranscriptSegment } from './types.js';
 
 export const DEEPGRAM_MODEL = 'nova-2';
 
 async function transcribeWithDeepgram(audioData: Blob, filePath: string, languageHint?: string): Promise<NormalizedTranscript> {
-  const arrayBuffer = await audioData.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
-
   // Determine content type from file extension
   const ext = filePath.split('.').pop()?.toLowerCase() || 'm4a';
   const contentType = ext === 'wav' ? 'audio/wav' : ext === 'mp3' ? 'audio/mpeg' : 'audio/mp4';
@@ -29,7 +27,8 @@ async function transcribeWithDeepgram(audioData: Blob, filePath: string, languag
           'Authorization': `Token ${config.DEEPGRAM_API_KEY}`,
           'Content-Type': contentType,
         },
-        body: buffer,
+        body: audioData, // sent as it is read, never buffered whole
+        ...NO_BODY_COPY,
       });
     } catch (e) {
       reportProviderFailure('deepgram', e);
