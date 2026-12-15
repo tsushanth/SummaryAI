@@ -18,11 +18,12 @@ import { resolveSummaryTemplate } from './summaryTemplates.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
 import { reportAlert } from '../lib/alerts.js';
 import { getRecordingLimits } from '../config/recordingLimits.js';
-import { evaluateSummaryEligibility, countSpeechUnits } from './shortRecordingGuard.js';
-import { languageHintForRecording } from './meetingLanguage.js';
+import { evaluateSummaryEligibility, countSpeechUnits, isBarelyHeard } from './shortRecordingGuard.js';
+import { getUserDefaultLanguage, languageHintForRecording } from './meetingLanguage.js';
+import { deepgramLanguageParam } from '../lib/transcriptionLanguage.js';
 import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import { speakersForSummary } from '../lib/speakers.js';
-import { transcribeAudio, flushShadowRuns, isSttConfigured, getSttMode, type NormalizedTranscript, type TranscriptSegment } from './stt/index.js';
+import { transcribeAudio, flushShadowRuns, isSttConfigured, getSttMode, type NormalizedTranscript, type SttResult, type TranscriptSegment } from './stt/index.js';
 
 export interface ProcessingJob {
   id: string;
@@ -71,6 +72,31 @@ export async function triggerProcessing(
     status: 'queued',
     created_at: new Date(),
   };
+}
+
+/**
+ * Auto-detect can pick the wrong language for a long recording and return (almost) no words. If the person saved a
+ * transcription language and it is not the one detected, ask once more in that language and keep whichever heard more.
+ * Costs a second provider call only for such recordings. Never throws: the first result stands.
+ */
+async function retryInSavedLanguage(
+  first: SttResult,
+  recording: { user_id?: string | null; duration_seconds?: number | null },
+  userId: string,
+  transcribe: (hint: string) => Promise<SttResult>
+): Promise<SttResult> {
+  const heard = (r: SttResult) => Math.max(r.transcript.wordCount, countSpeechUnits(r.transcript.fullText));
+  if (!isBarelyHeard(first.transcript.durationSeconds ?? recording.duration_seconds, heard(first))) return first;
+  const saved = deepgramLanguageParam(await getUserDefaultLanguage(recording.user_id ?? userId));
+  if (!saved || (heard(first) > 0 && saved === first.transcript.detectedLanguage)) return first;
+  try {
+    const second = await transcribe(saved);
+    console.log(`[Processing] almost no words with auto-detect; saved language ${saved} gave ${second.transcript.wordCount} words`);
+    return heard(second) > heard(first) ? second : first;
+  } catch (e) {
+    console.warn('[Processing] retry in the saved language failed:', e instanceof Error ? e.name : 'unknown');
+    return first;
+  }
 }
 
 /**
@@ -135,12 +161,14 @@ async function processRecordingAsync(
       const languageHint = await languageHintForRecording(recording);
       // userId: the recording owner (shadow comparison is opt-in per user). durationHintSeconds: lets a candidate with a length limit decline.
       const knownSeconds = Number(recording.duration_seconds);
-      const stt = await transcribeAudio(fileData, recording.file_path, {
+      const transcribe = (hint: string | null) => transcribeAudio(fileData, recording.file_path, {
         recordingId,
         userId: recording.user_id ?? userId,
         ...(Number.isFinite(knownSeconds) && knownSeconds > 0 ? { durationHintSeconds: knownSeconds } : {}),
-        ...(languageHint ? { languageHints: [languageHint] } : {}),
+        ...(hint ? { languageHints: [hint] } : {}),
       });
+      let stt = await transcribe(languageHint);
+      if (!languageHint) stt = await retryInSavedLanguage(stt, recording, userId, transcribe);
       transcript = stt.transcript;
       sttProvider = stt.provider;
       sttModel = stt.model;
