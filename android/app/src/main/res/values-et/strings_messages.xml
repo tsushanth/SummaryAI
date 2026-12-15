@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Kuulamiseks on vaja mikrofoni luba.</string>
+    <string name="voice_heard_nothing">Ma ei kuulnud midagi.</string>
+    <string name="voice_recognition_unavailable">Kõnetuvastus ei ole sellel telefonil saadaval.</string>
+    <string name="voice_listening_failed">Kuulamine ebaõnnestus. Proovi uuesti.</string>
+    <string name="speech_error_unavailable">Kõnetuvastus ei ole sellel seadmel saadaval</string>
+    <string name="coach_unlock_credits_failed">Krediitide avamine ebaõnnestus: %1$s</string>
+    <string name="coach_subscription_unavailable">Tellimus ei ole veel saadaval. Proovi hetke pärast uuesti.</string>
+</resources>

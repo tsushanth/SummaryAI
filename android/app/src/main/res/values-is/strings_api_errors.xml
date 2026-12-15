@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Þessi upptaka fannst ekki.</string>
+    <string name="api_error_recording_not_transcribed">Verið er að afrita þessa upptöku. Reyndu aftur eftir smástund.</string>
+    <string name="api_error_transcript_unavailable">Ekkert afrit er til af þessari upptöku enn þá.</string>
+    <string name="api_error_todo_not_found">Þetta verkefni fannst ekki.</string>
+    <string name="api_error_calendar_provider_unavailable">Þessi dagatalsveita er ekki í boði enn þá.</string>
+    <string name="api_error_not_found">Við fundum ekki það sem þú baðst um.</string>
+    <string name="api_error_rate_limited">Of margar beiðnir. Bíddu aðeins og reyndu aftur.</string>
+    <string name="api_error_unauthorized">Skráðu þig inn aftur til að halda áfram.</string>
+    <string name="api_error_forbidden">Þú hefur ekki aðgang að þessu.</string>
+    <string name="api_error_invalid_request">Beiðnin var ógild. Athugaðu hana og reyndu aftur.</string>
+    <string name="api_error_server">Eitthvað fór úrskeiðis hjá okkur. Reyndu aftur.</string>
+    <string name="api_error_network">Ekki náðist samband við þjóninn. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="calendar_demo_mode_message">Dagatalssamþætting krefst innskráningar með Google. Skráðu þig út og inn með Google-reikningnum þínum til að nota þennan eiginleika.</string>
+    <string name="server_title_call_with">Símtal við %1$s</string>
+    <string name="server_title_call_to">Símtal til %1$s</string>
+    <string name="server_speaker_numbered">Ræðumaður %1$d</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Мова транскрыпцыі</string>
+    <string name="meeting_language_auto">Аўтавызначэнне</string>
+    <string name="meeting_language_hint">Аўтавызначэнне падыходзіць для большасці сустрэч. Выберыце мову, калі транскрыпцыя атрымалася няright. Ваш выбар запамінаецца.</string>
+    <string name="meeting_language_dialog_title">Мова транскрыпцыі</string>
+    <string name="meeting_language_change">Змяніць мову</string>
+    <string name="meeting_language_active">Мова: %1$s</string>
+    <string name="meeting_language_changed">Мова транскрыпцыі зададзена: %1$s</string>
+    <string name="meeting_language_change_note">Датычыцца маўлення з гэтага моманту.</string>
+    <string name="meeting_language_switch_unavailable">Падчас гэтай сустрэчы нельга змяніць мову ў жывым рэжыме</string>
+    <string name="meeting_language_switch_failed">Не ўдалося змяніць мову. Паспрабуйце яшчэ раз.</string>
+    <string name="meeting_language_hint_auto_english_live">Аўтавызначэнне вызначае мову для канчатковай транскрыпцыі. Жывыя субтытры застаюцца па-англійску, пакуль вы не выберыце мову.</string>
+    <string name="meeting_language_hint_delayed">Жывыя субтытры на гэтай мове могуць спазняцца на %1$s хв. Канчатковая транскрыпцыя таксама выкарыстоўвае гэту мову, таму для сустрэч на некалькіх мовах пакіньце аўтавызначэнне.</string>
+    <string name="meeting_language_reason_fixed">Мова для жывога рэжыму была зададзена, калі бот далучыўся, і яе нельга змяніць падчас гэтай сустрэчы.</string>
+    <string name="meeting_language_reason_not_live">Мову можна змяніць, толькі пакуль бот знаходзіцца на сустрэчы.</string>
+    <string name="meeting_language_switch_not_live">Бот зараз не на сустрэчы, таму змяніць мову нельга.</string>
+    <string name="meeting_language_saved_not_live">Мова %1$s захавана для канчатковай транскрыпцыі, але жывую транскрыпцыю зараз перайсці не ўдалося.</string>
+</resources>

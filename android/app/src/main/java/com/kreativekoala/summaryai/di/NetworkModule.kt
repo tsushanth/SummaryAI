@@ -27,13 +27,19 @@ object NetworkModule {
     @Singleton
     fun provideAuthInterceptor(
         tokenManager: TokenManager,
-        subscriptionStatus: SubscriptionStatus
-    ): AuthInterceptor = AuthInterceptor(tokenManager, subscriptionStatus)
+        subscriptionStatus: SubscriptionStatus,
+        supabase: io.github.jan.supabase.SupabaseClient,
+        sessionEvents: com.kreativekoala.summaryai.data.auth.SessionEvents
+    ): AuthInterceptor = AuthInterceptor(tokenManager, subscriptionStatus, supabase, sessionEvents)
 
     @Provides
     @Singleton
     fun provideLoggingInterceptor(): HttpLoggingInterceptor {
         return HttpLoggingInterceptor().apply {
+            // Debug BODY logging must never print credentials.
+            redactHeader("Authorization")
+            redactHeader("apikey")
+            redactHeader("Cookie")
             level = if (BuildConfig.DEBUG) {
                 HttpLoggingInterceptor.Level.BODY
             } else {
@@ -46,11 +52,14 @@ object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         authInterceptor: AuthInterceptor,
-        loggingInterceptor: HttpLoggingInterceptor
+        loggingInterceptor: HttpLoggingInterceptor,
+        phoneDevice: com.kreativekoala.summaryai.util.PhoneDevice
     ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
-            .addInterceptor(loggingInterceptor)
+            .addInterceptor(com.kreativekoala.summaryai.data.api.PhoneCountryHeaders(phoneDevice))
+            .addInterceptor(com.kreativekoala.summaryai.data.api.SlowPhonePaths())
+            .addInterceptor(com.kreativekoala.summaryai.data.api.UnloggedPhonePaths(loggingInterceptor))
             .addInterceptor(com.kreativekoala.summaryai.FailureReporterInterceptor())
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Түзөтүү</string>
+    <string name="save">Сактоо</string>
+    <string name="copy">Көчүрүү</string>
+    <string name="todo_assignee">Аткаруучу (милдеттүү эмес)</string>
+    <string name="todo_due_date">Мөөнөтү (милдеттүү эмес)</string>
+    <string name="todo_due_date_pick">Күндү тандоо</string>
+    <string name="todo_due_date_clear">Күндү тазалоо</string>
+    <string name="todo_due_chip">Мөөнөтү: %1$s</string>
+    <string name="summary_template_title">Кыскача мазмундун стили</string>
+    <string name="summary_template_current">Учурдагы: %1$s</string>
+    <string name="summary_template_not_set">Коюлган эмес (демейки колдонулат)</string>
+    <string name="summary_template_regenerate">Кыскача мазмунду кайра түзүү</string>
+    <string name="summary_template_regenerating">Кайра түзүлүүдө…</string>
+    <string name="summary_template_confirm_title">Кыскача мазмун кайра түзүлсүнбү?</string>
+    <string name="summary_template_confirm_message">Бул учурдагы кыскача мазмунду, негизги пункттарды жана аракет пункттарын жаңы %1$s версиясы менен алмаштырат. Муну кайтарып болбойт.</string>
+    <string name="summary_template_regenerate_confirm">Кайра түзүү</string>
+    <string name="summary_template_failed">Кыскача мазмунду кайра түзүү мүмкүн болгон жок</string>
+    <string name="summary_template_done">Кыскача мазмун кайра түзүлдү</string>
+    <string name="summary_template_load_failed">Кыскача мазмун стилдерин жүктөө мүмкүн болгон жок</string>
+    <string name="followup_email">Кийинки кат долбоорун түзүү</string>
+    <string name="followup_email_title">Кийинки кат</string>
+    <string name="followup_email_subject">Тема</string>
+    <string name="followup_email_body">Текст</string>
+    <string name="followup_email_drafting">Долбоор түзүлүүдө…</string>
+    <string name="followup_email_failed">Катты түзүү мүмкүн болгон жок</string>
+    <string name="followup_email_copied">Кат көчүрүлдү</string>
+    <string name="followup_email_send">Жөнөтүү</string>
+    <string name="followup_email_no_app">Электрондук почта колдонмосу табылган жок</string>
+    <string name="action_items_to_todos">Милдеттериме кошуу</string>
+    <string name="action_items_to_todos_adding">Кошулууда…</string>
+    <string name="action_items_to_todos_added">Милдеттериңизге %1$d кошулду</string>
+    <string name="action_items_to_todos_added_skipped">Милдеттериңизге %1$d кошулду (%2$d буга чейин бар)</string>
+    <string name="action_items_to_todos_none_new">Бардык аракет пункттары милдеттериңизде бар</string>
+    <string name="action_items_to_todos_failed">Аракет пункттарын милдеттерге кошуу мүмкүн болгон жок</string>
+    <string name="chat_all_meetings">Бардык жолугушуулар боюнча суроо</string>
+    <string name="chat_all_meetings_title">Жолугушууларыңыздан сураңыз</string>
+    <string name="chat_all_meetings_placeholder">мис., Баа боюнча эмне чечтик?</string>
+    <string name="chat_all_meetings_empty_title">Бардык жолугушууларыңыз боюнча сураңыз</string>
+    <string name="chat_all_meetings_empty_message">Жооптор кыскача мазмундардан жана транскрипттерден алынат, алар чыккан жолугушууларга шилтемелер менен.</string>
+    <string name="chat_all_meetings_sources">Булактар</string>
+    <string name="chat_all_meetings_failed">Жооп алуу мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="chat_all_meetings_send">Жөнөтүү</string>
+    <string name="settings_default_template">Демейки кыскача мазмун стили</string>
+    <string name="settings_default_template_hint">Жаңы жазууларга колдонулат, эгер белгилүү бир жазууга башка стиль тандабасаңыз</string>
+</resources>

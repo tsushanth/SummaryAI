@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.calendar
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.*
@@ -12,9 +13,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.domain.model.CalendarConnection
 import com.kreativekoala.summaryai.ui.components.MmCard
@@ -37,11 +41,53 @@ fun CalendarIntegrationScreen(
         }
     }
 
+    // The browser came back with a result: say how it went. A failure must not look like nothing happened.
+    val calendarReturn by viewModel.calendarReturn.collectAsState()
+    val returnMessage = when (val result = calendarReturn) {
+        is CalendarReturn.Connected -> stringResource(
+            R.string.calendar_return_connected,
+            stringResource(
+                when (result.provider) {
+                    "google" -> R.string.google_calendar
+                    "microsoft" -> R.string.microsoft_outlook
+                    else -> R.string.calendar_integration
+                }
+            )
+        )
+        is CalendarReturn.Failed -> stringResource(CalendarReturn.errorMessage(result.code))
+        null -> null
+    }
+    LaunchedEffect(calendarReturn) {
+        val shown = calendarReturn ?: return@LaunchedEffect
+        returnMessage?.let {
+            // Consumed also when the person leaves while the message is up, so it is not shown again later.
+            try {
+                snackbarHostState.showSnackbar(it, duration = SnackbarDuration.Long)
+            } finally {
+                viewModel.consumeCalendarReturn(shown)
+            }
+        }
+    }
+
+    // Sign-in happens in the browser: reload on return, so a calendar that was just connected shows up.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) viewModel.loadConnections()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     // Handle OAuth URL
     LaunchedEffect(uiState.oauthUrl) {
         uiState.oauthUrl?.let { url ->
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            context.startActivity(intent)
+            try {
+                context.startActivity(intent)
+            } catch (e: ActivityNotFoundException) {
+                viewModel.onNoBrowser()
+            }
             viewModel.clearOAuthUrl()
         }
     }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">إذن الميكروفون مطلوب للاستماع.</string>
+    <string name="voice_heard_nothing">لم أسمع شيئًا.</string>
+    <string name="voice_recognition_unavailable">التعرف على الكلام غير متاح على هذا الهاتف.</string>
+    <string name="voice_listening_failed">فشل الاستماع. حاول مرة أخرى.</string>
+    <string name="speech_error_unavailable">التعرف على الكلام غير متاح على هذا الجهاز</string>
+    <string name="coach_unlock_credits_failed">تعذّر فتح الرصيد: %1$s</string>
+    <string name="coach_subscription_unavailable">الاشتراك غير متاح بعد. يُرجى المحاولة مرة أخرى بعد قليل.</string>
+</resources>

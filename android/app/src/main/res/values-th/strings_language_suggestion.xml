@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">ประชุมเป็นภาษา%1$sหรือไม่ แตะเพื่อใช้</string>
+    <string name="meeting_language_suggest_note">การเลือกภาษาจะตรึงถอดความฉบับสุดท้ายไว้ที่ภาษานั้น และคำบรรยายสดอาจมาช้าหลายนาที หากประชุมหลายภาษาให้ใช้การตรวจจับอัตโนมัติ</string>
+</resources>

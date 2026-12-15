@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Радне ставке</string>
+    <string name="ui_notes">Белешке</string>
+    <string name="ui_loading">Учитавање</string>
+    <string name="ui_transcript_jump_to">Пређи на %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s у %2$s: %3$s</string>
+    <string name="ui_speakers_label">Говорници</string>
+    <string name="ui_no_recordings_title">Још нема снимака</string>
+    <string name="ui_no_results_title">Нема одговарајућих снимака</string>
+    <string name="ui_clear_search">Обриши претрагу</string>
+    <string name="ui_detailed_summary">Detaљан сажетак</string>
+</resources>

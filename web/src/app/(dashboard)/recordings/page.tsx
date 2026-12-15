@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRecordings } from '@/hooks/useRecordings';
+import { observeRecordingsList } from '@/lib/activation';
 import { RecordingCard } from '@/components/recordings/RecordingCard';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SkeletonCardList } from '@/components/ui/skeleton';
+import { PendingUploadsBanner } from '@/components/recordings/PendingUploadsBanner';
 import { RecordingFilters, filtersToParams, type RecordingFilterState } from '@/components/recordings/RecordingFilters';
 import { WeeklyStatsCard } from '@/components/recordings/WeeklyStatsCard';
 import { groupRecordingsByDate } from '@/lib/recordingGroups';
@@ -18,6 +20,12 @@ export default function RecordingsPage() {
   const params = filtersToParams(filters);
   const isFiltered = Object.keys(params).length > 0;
   const { recordings, isLoading, error } = useRecordings({ per_page: 50, ...params });
+
+  // Activation funnel: lets /recordings/new know whether this is the user's first recording (no extra API call).
+  useEffect(() => {
+    if (isLoading || error) return;
+    try { observeRecordingsList(window.localStorage, recordings.length, isFiltered); } catch { /* storage unusable */ }
+  }, [isLoading, error, recordings.length, isFiltered]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 sm:px-8 sm:py-8">
@@ -43,6 +51,8 @@ export default function RecordingsPage() {
           </Link>
         </div>
       </div>
+
+      <PendingUploadsBanner />
 
       {!isFiltered && <WeeklyStatsCard />}
 
@@ -74,7 +84,7 @@ export default function RecordingsPage() {
         <EmptyState
           icon={<Mic />}
           title="No recordings yet"
-          message="Record a meeting, upload an audio file, or connect your calendar so calls arrive on their own. Each one becomes a transcript, a summary and a list of what people agreed to do."
+          message="Record a meeting, upload an audio file, or connect your calendar so calls arrive on their own. Each one becomes a transcript, a summary and a list of what people agreed to do. A one-minute recording is enough to see your first summary."
           action={
             <Link href="/recordings/new">
               <Button>

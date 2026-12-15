@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Saatke kokkuvõtted mujale</string>
+    <string name="integrations_desc">Pärast iga koosoleku töötlemist saab MeetingMind saata kokkuvõtte ja tegevusülesanded Webhooki, Slacki või Notionisse. Saladusi hoitakse krüptituna ja neid ei näidata enam kunagi.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Allkirjastamise saladus (valikuline)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack Incoming Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion integratsiooni tunnus</string>
+    <string name="integration_notion_database">Notion andmebaasi ID</string>
+    <string name="integration_connected">Ühendatud</string>
+    <string name="integration_last_delivery">Viimane kohaletoimetamine: %1$s</string>
+    <string name="integration_leave_to_keep">Asendamiseks sisestage uus väärtus</string>
+    <string name="integration_save">Salvesta</string>
+    <string name="integration_test">Saada test</string>
+    <string name="integration_remove">Eemalda</string>
+    <string name="integrations_saved">Salvestatud.</string>
+    <string name="integrations_removed">Eemaldatud.</string>
+    <string name="integrations_test_delivered">Test on kohale toimetatud.</string>
+    <string name="integrations_test_failed">Test ebaõnnestus.</string>
+    <string name="integrations_load_failed">Integratsioone ei õnnestunud laadida.</string>
+    <string name="integrations_save_failed">Salvestamine ebaõnnestus.</string>
+    <string name="integrations_remove_failed">Eemaldamine ebaõnnestus.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Salvesta koosolek</string>
+    <string name="widget_record_label">Salvesta</string>
+    <string name="widget_description">Alusta salvestust oma avakuvalt</string>
+    <string name="analytics_title">Rääkimisaeg</string>
+    <string name="analytics_questions">Küsimusi: %1$d</string>
+    <string name="analytics_words">Sõnu: %1$d</string>
+    <string name="analytics_longest_monologue">Pikim monoloog: %1$s (%2$s)</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">திருத்து</string>
+    <string name="save">சேமி</string>
+    <string name="copy">நகலெடு</string>
+    <string name="todo_assignee">பொறுப்பாளர் (விருப்பத்திற்குரியது)</string>
+    <string name="todo_due_date">முடிவு தேதி (விருப்பத்திற்குரியது)</string>
+    <string name="todo_due_date_pick">தேதியைத் தேர்வுசெய்</string>
+    <string name="todo_due_date_clear">தேதியை அழி</string>
+    <string name="todo_due_chip">முடிவு: %1$s</string>
+    <string name="summary_template_title">சுருக்க பாணி</string>
+    <string name="summary_template_current">தற்போதையது: %1$s</string>
+    <string name="summary_template_not_set">அமைக்கப்படவில்லை (உங்கள் இயல்புநிலை பயன்படுத்தப்படும்)</string>
+    <string name="summary_template_regenerate">சுருக்கத்தை மீண்டும் உருவாக்கு</string>
+    <string name="summary_template_regenerating">மீண்டும் உருவாக்குகிறது…</string>
+    <string name="summary_template_confirm_title">சுருக்கத்தை மீண்டும் உருவாக்கவா?</string>
+    <string name="summary_template_confirm_message">இது தற்போதைய சுருக்கம், முக்கிய அம்சங்கள் மற்றும் செயல் உருப்படிகளை புதிய %1$s பதிப்பால் மாற்றும். இதைச் செயல்தவிர்க்க முடியாது.</string>
+    <string name="summary_template_regenerate_confirm">மீண்டும் உருவாக்கு</string>
+    <string name="summary_template_failed">சுருக்கத்தை மீண்டும் உருவாக்க முடியவில்லை</string>
+    <string name="summary_template_done">சுருக்கம் மீண்டும் உருவாக்கப்பட்டது</string>
+    <string name="summary_template_load_failed">சுருக்க பாணிகளை ஏற்ற முடியவில்லை</string>
+    <string name="followup_email">பின்தொடர்தல் மின்னஞ்சல் வரை</string>
+    <string name="followup_email_title">பின்தொடர்தல் மின்னஞ்சல்</string>
+    <string name="followup_email_subject">பொருள்</string>
+    <string name="followup_email_body">உள்ளடக்கம்</string>
+    <string name="followup_email_drafting">வரைகிறது…</string>
+    <string name="followup_email_failed">மின்னஞ்சலை வரைய முடியவில்லை</string>
+    <string name="followup_email_copied">மின்னஞ்சல் நகலெடுக்கப்பட்டது</string>
+    <string name="followup_email_send">அனுப்பு</string>
+    <string name="followup_email_no_app">மின்னஞ்சல் ஆப்ஸ் எதுவும் இல்லை</string>
+    <string name="action_items_to_todos">எனது செய்ய வேண்டியவையில் சேர்</string>
+    <string name="action_items_to_todos_adding">சேர்க்கிறது…</string>
+    <string name="action_items_to_todos_added">%1$d உருப்படிகள் உங்கள் செய்ய வேண்டியவையில் சேர்க்கப்பட்டன</string>
+    <string name="action_items_to_todos_added_skipped">%1$d உருப்படிகள் உங்கள் செய்ய வேண்டியவையில் சேர்க்கப்பட்டன (%2$d ஏற்கெனவே உள்ளன)</string>
+    <string name="action_items_to_todos_none_new">அனைத்து செயல் உருப்படிகளும் ஏற்கெனவே உங்கள் செய்ய வேண்டியவையில் உள்ளன</string>
+    <string name="action_items_to_todos_failed">செயல் உருப்படிகளை செய்ய வேண்டியவையில் சேர்க்க முடியவில்லை</string>
+    <string name="chat_all_meetings">அனைத்து கூட்டங்களிலும் கேளுங்கள்</string>
+    <string name="chat_all_meetings_title">உங்கள் கூட்டங்களிடம் கேளுங்கள்</string>
+    <string name="chat_all_meetings_placeholder">எ.கா. விலை நிர்ணயம் குறித்து என்ன முடிவு செய்தோம்?</string>
+    <string name="chat_all_meetings_empty_title">உங்கள் அனைத்து கூட்டங்களிலும் கேளுங்கள்</string>
+    <string name="chat_all_meetings_empty_message">பதில்கள் உங்கள் சுருக்கங்கள் மற்றும் டிரான்ஸ்கிரிப்ட்களிலிருந்து வரும், அவை எடுக்கப்பட்ட கூட்டங்களுக்கான இணைப்புகளுடன்.</string>
+    <string name="chat_all_meetings_sources">ஆதாரங்கள்</string>
+    <string name="chat_all_meetings_failed">பதிலைப் பெற முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="chat_all_meetings_send">அனுப்பு</string>
+    <string name="settings_default_template">இயல்புநிலை சுருக்க பாணி</string>
+    <string name="settings_default_template_hint">குறிப்பிட்ட பதிவுக்கு வேறு பாணியைத் தேர்ந்தெடுக்காவிட்டால், புதிய பதிவுகளுக்கு இது பயன்படுத்தப்படும்</string>
+</resources>

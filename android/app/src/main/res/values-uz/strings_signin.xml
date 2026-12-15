@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Kirish qabul qilinmadi (%1$s). Qayta urinib ko\'ring.</string>
+    <string name="calendar_return_connected">%1$s ulandi.</string>
+    <string name="calendar_return_cancelled">Kalendar ulanmadi: ruxsat berilmadi.</string>
+    <string name="calendar_return_expired">Kalendar ulanmadi: kirish juda uzoq davom etdi yoki avval ishlatilgan. Qaytadan ulang.</string>
+    <string name="calendar_return_admin_approval">Ish yoki o\'quv hisobingiz uchun Meeting Mind\'ni administrator tasdiqlashi kerak. IT jamoangizga murojaat qiling yoki shaxsiy hisobni ulang.</string>
+    <string name="calendar_return_failed">Kalendar ulanmadi. Bir necha daqiqadan keyin qayta urinib ko\'ring.</string>
+    <string name="calendar_no_browser">Kirish sahifasini ochish uchun veb-brauzer topilmadi.</string>
+</resources>

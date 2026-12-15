@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">စာသားပြောင်းလဲမှု ဘာသာစကား</string>
+    <string name="meeting_language_auto">အလိုအလျောက် ရှာဖွေရန်</string>
+    <string name="meeting_language_hint">အလိုအလျောက်ရှာဖွေခြင်းသည် အစည်းအဝေးအများစုအတွက် အလုပ်ဖြစ်သည်။ စာသားမှတ်တမ်း မှားနေလျှင် ဘာသာစကား ရွေးပါ။ သင့်ရွေးချယ်မှုကို မှတ်ထားမည်။</string>
+    <string name="meeting_language_dialog_title">စာသားပြောင်းလဲမှု ဘာသာစကား</string>
+    <string name="meeting_language_change">ဘာသာစကား ပြောင်းရန်</string>
+    <string name="meeting_language_active">ဘာသာစကား- %1$s</string>
+    <string name="meeting_language_changed">စာသားပြောင်းလဲမှု ဘာသာစကားကို %1$s သို့ သတ်မှတ်ပြီးပါပြီ</string>
+    <string name="meeting_language_change_note">ယခုမှစ၍ ပြောသောစကားများကို သက်ရောက်မည်။</string>
+    <string name="meeting_language_switch_unavailable">ဤအစည်းအဝေးသည် တိုက်ရိုက်ဖြစ်နေစဉ် ဘာသာစကား ပြောင်း၍ မရပါ</string>
+    <string name="meeting_language_switch_failed">ဘာသာစကား ပြောင်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="meeting_language_hint_auto_english_live">အလိုအလျောက်ရှာဖွေခြင်းသည် နောက်ဆုံးစာသားမှတ်တမ်းအတွက် ဘာသာစကားကို ရှာပေးသည်။ ဘာသာစကား မရွေးလျှင် တိုက်ရိုက်စာတန်းများသည် အင်္ဂလိပ်ဘာသာဖြင့်ပင် ရှိမည်။</string>
+    <string name="meeting_language_hint_delayed">ဤဘာသာစကားဖြင့် တိုက်ရိုက်စာတန်းများ %1$s မိနစ် နောက်ကျနိုင်သည်။ နောက်ဆုံးစာသားမှတ်တမ်းတွင်လည်း ဤဘာသာစကားကို သုံးသောကြောင့် ဘာသာစကားရောနှောသော အစည်းအဝေးများအတွက် အလိုအလျောက်ရှာဖွေခြင်းကို ဆက်သုံးပါ။</string>
+    <string name="meeting_language_reason_fixed">တိုက်ရိုက်ဘာသာစကားကို ဘော့ဝင်ရောက်စဉ်က သတ်မှတ်ထားပြီး ဤအစည်းအဝေးအတွင်း ပြောင်း၍ မရပါ။</string>
+    <string name="meeting_language_reason_not_live">ဘော့သည် အစည်းအဝေးထဲတွင် ရှိနေစဉ်မှသာ ဘာသာစကား ပြောင်း၍ ရသည်။</string>
+    <string name="meeting_language_switch_not_live">ဘော့သည် ယခု အစည်းအဝေးထဲတွင် မရှိသဖြင့် ဘာသာစကား ပြောင်း၍ မရပါ။</string>
+    <string name="meeting_language_saved_not_live">နောက်ဆုံးစာသားမှတ်တမ်းအတွက် %1$s ကို သိမ်းပြီးပါပြီ၊ သို့သော် တိုက်ရိုက်စာသားမှတ်တမ်းကို ယခု မပြောင်းနိုင်ပါ။</string>
+</resources>

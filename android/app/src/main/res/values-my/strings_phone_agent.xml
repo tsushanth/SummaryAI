@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ကျွန်ုပ်နံပါတ်</string>
+    <string name="phone_own_title">ဖုန်းအေးဂျင့်ပါသော သင့်ကိုယ်ပိုင်နံပါတ်</string>
+    <string name="phone_own_intro">အမေရိကန်ပြည်ထောင်စု သို့မဟုတ် ကနေဒါနံပါတ်တစ်ခု ရယူပါ။ လိုချင်သည်ကို သင့်စကားလုံးများဖြင့် ဖော်ပြပါ၊ အေးဂျင့်က ခေါ်ဆိုမှုများကို ဖြေကြားပေးပါမည်။ ခေါ်ဆိုမှုတိုင်း၏ အကျဉ်းချုပ်နှင့် စာသားမှတ်တမ်းကို ရရှိပါမည်။</string>
+    <string name="phone_trial_offer">အခမဲ့စမ်းသုံးမှု- %1$d ရက်၊ အေးဂျင့်မိနစ် %2$d မိနစ်ပါဝင်သည်။ ငွေပေးချေရန် မလိုပါ။</string>
+    <string name="phone_number_country">နံပါတ်၏ နိုင်ငံ</string>
+    <string name="phone_number_area_code">ဧရိယာကုဒ် (ရွေးချယ်နိုင်သည်)</string>
+    <string name="phone_number_get">ကျွန်ုပ်နံပါတ် ရယူရန်</string>
+    <string name="phone_trial_confirm_title">အခမဲ့စမ်းသုံးမှုကို စတင်မလား။</string>
+    <string name="phone_trial_confirm_body">နံပါတ်အသစ်တစ်ခုကို ယခု သင့်အတွက် ပြင်ဆင်ပေးပါမည်။ စမ်းသုံးမှုသည် %1$d ရက်ကြာပြီး အေးဂျင့်မိနစ် %2$d မိနစ် ပါဝင်ပါသည်။ စမ်းသုံးမှုပြီးဆုံးသည့်အခါ သို့မဟုတ် မိနစ်များ ကုန်သွားသည့်အခါ နံပါတ်ကို ပြန်လွှတ်လိုက်ပြီး ပြန်လည်ရယူ၍ မရတော့ပါ။</string>
+    <string name="phone_trial_start">စမ်းသုံးမှု စတင်ရန်</string>
+    <string name="phone_trial_status">အခမဲ့စမ်းသုံးမှု %1$s အထိ။ ကျန်ရှိသော အေးဂျင့်မိနစ်- %2$d</string>
+    <string name="phone_plan_status">ကျန်ရှိသော အေးဂျင့်မိနစ်- %1$d။ ကျန်ရှိသော ခေါ်ဆိုမိနစ်- %2$d</string>
+    <string name="phone_plan_includes">ငွေတောင်းခံသည့်ကာလတိုင်းတွင် ခေါ်ဆိုမိနစ် %1$d နှင့် အေးဂျင့်မိနစ် %2$d ပါဝင်ပါသည်။</string>
+    <string name="phone_subscribe">%1$s ဖြင့် စာရင်းသွင်းရန်</string>
+    <string name="phone_trial_end">စမ်းသုံးမှု ပြီးဆုံးရန်</string>
+    <string name="phone_trial_end_title">အခမဲ့စမ်းသုံးမှုကို ပြီးဆုံးစေမလား။</string>
+    <string name="phone_trial_end_body">သင့်နံပါတ်နှင့် အေးဂျင့်ကို ယခု ဖယ်ရှားပါမည်။ နံပါတ်ကို ပြန်လည်ရယူ၍ မရပါ။ သင့်ယခင်ခေါ်ဆိုမှုများနှင့် အသံသွင်းမှုများ ကျန်ရှိနေပါမည်။</string>
+    <string name="phone_trial_ended">သင့်အခမဲ့စမ်းသုံးမှု ပြီးဆုံးသွားပါပြီ။ သင့်ယခင်ခေါ်ဆိုမှုများနှင့် အသံသွင်းမှုများသည် အက်ပ်တွင် ကျန်ရှိနေပါမည်။</string>
+    <string name="phone_number_removing">သင့်နံပါတ်ကို ဖယ်ရှားနေပါသည်။</string>
+    <string name="phone_own_number_label">သင့် Meeting Mind နံပါတ်</string>
+    <string name="phone_number_answers_agent">ဤနံပါတ်သို့ ခေါ်ဆိုမှုများကို သင့်အေးဂျင့်က ဖြေကြားပါမည်။</string>
+    <string name="phone_number_rings_you">ဤနံပါတ်သို့ ခေါ်ဆိုမှုများသည် သင့်ဖုန်းတွင် မြည်ပါမည်။</string>
+    <string name="phone_agent_title">ဖုန်းအေးဂျင့်</string>
+    <string name="phone_agent_prompt_label">သင့်အေးဂျင့်က ဘာလုပ်ပေးရမလဲ။</string>
+    <string name="phone_agent_prompt_hint">ဥပမာ- စာတစ်စောင်ထားခဲ့ရန် လက်ခံပြီး ခေါ်သူ၏အမည်နှင့် ပြန်ခေါ်ရန်နံပါတ်ကို မေးပါ။</string>
+    <string name="phone_agent_language">အေးဂျင့် ပြောဆိုမည့်ဘာသာစကား</string>
+    <string name="phone_agent_create">အေးဂျင့် ဖန်တီးရန်</string>
+    <string name="phone_agent_saving">သင့်အေးဂျင့်ကို ပြင်ဆင်နေပါသည်။ တစ်မိနစ် သို့မဟုတ် ပိုကြာနိုင်ပါသည်။</string>
+    <string name="phone_agent_delete">အေးဂျင့် ဖျက်ရန်</string>
+    <string name="phone_agent_delete_title">ဤအေးဂျင့်ကို ဖျက်မလား။</string>
+    <string name="phone_agent_delete_body">သင့်နံပါတ်သို့ ခေါ်ဆိုမှုများသည် သင့်ဖုန်းတွင် မြည်ပါမည်။</string>
+    <string name="phone_agent_left_out">အေးဂျင့်သည် စကားပြောခြင်း၊ မေးခွန်းမေးခြင်းနှင့် စာထားခဲ့ခြင်းများကို လက်ခံခြင်းတို့ကို လုပ်ဆောင်ပါသည်။ သင့်ဖော်ပြချက်ရှိ အခြားအရာများကို ချန်လှပ်ထားပါသည်။</string>
+    <string name="phone_agent_results_hint">သင့်အေးဂျင့် ဖြေကြားသော ခေါ်ဆိုမှုများသည် စာသားမှတ်တမ်းနှင့်အတူ ခေါ်ဆိုမှုများ tab တွင် ပေါ်လာပါမည်။</string>
+    <string name="phone_call_answered_by_agent">သင့်အေးဂျင့် ဖြေကြားခဲ့သည်</string>
+    <string name="phone_result_collected">စုဆောင်းထားသော အသေးစိတ်များ</string>
+    <string name="phone_result_agent">အေးဂျင့်</string>
+    <string name="phone_result_caller">ခေါ်သူ</string>
+    <string name="phone_error_trial_used">အခမဲ့စမ်းသုံးမှုကို သုံးပြီးဖြစ်ပါသည်။</string>
+    <string name="phone_error_trial_full">အခမဲ့စမ်းသုံးမှု နေရာ ယခု မလစ်လပ်ပါ။ နောက်မှ ပြန်စစ်ကြည့်ပါ။</string>
+    <string name="phone_error_no_number_found">ထိုဧရိယာတွင် နံပါတ် မရနိုင်ပါ။ အခြားဧရိယာကုဒ်ကို ကြိုးစားပါ။</string>
+    <string name="phone_error_number_pending">သင့်နံပါတ်ကို ပြင်ဆင်နေပါသည်။ တစ်မိနစ်အကြာတွင် ပြန်စစ်ကြည့်ပါ။</string>
+    <string name="phone_error_number_failed">နံပါတ်ကို စနစ်ထည့်သွင်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="phone_error_agent_failed">အေးဂျင့်ကို စနစ်ထည့်သွင်း၍ မရပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="phone_error_agent_not_allowed">ဤဖော်ပြချက်ကို အသုံးပြု၍ မရပါ။ ပြင်ဆင်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="phone_error_agent_language">အေးဂျင့်အတွက် အခြားဘာသာစကားတစ်ခု ရွေးပါ။</string>
+    <string name="phone_error_agent_limit">ယခုအချိန်တွင် အေးဂျင့်ကို ထပ်မံပြောင်းလဲ၍ မရတော့ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="phone_error_purchase">ဝယ်ယူမှုကို မအတည်ပြုနိုင်သေးပါ။ မိနစ်အနည်းငယ်အကြာတွင် ဤစခရင်ကို ပြန်ဖွင့်ပါ။</string>
+    <string name="phone_error_purchase_in_use">ထိုဝယ်ယူမှုသည် အခြားအကောင့်တစ်ခုနှင့် ဆိုင်ပါသည်။</string>
+</resources>

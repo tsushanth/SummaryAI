@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ቁጥሬ</string>
+    <string name="phone_own_title">የራስዎ ቁጥር ከስልክ ወኪል ጋር</string>
+    <string name="phone_own_intro">በዩናይትድ ስቴትስ ወይም በካናዳ ቁጥር ያግኙ። የሚፈልጉትን በራስዎ words ይግለጹ፣ ወኪል ጥሪዎቹን ይመልሳል። ለእያንዳንዱ ጥሪ ማጠቃለያ እና ጽሑፍ ግልባጭ ያገኛሉ።</string>
+    <string name="phone_trial_offer">ነፃ ሙከራ፦ %1$d ቀናት ከ%2$d የወኪል ደቂቃዎች ጋር። ክፍያ አያስፈልግም።</string>
+    <string name="phone_number_country">የቁጥሩ ሀገር</string>
+    <string name="phone_number_area_code">የአካባቢ ኮድ (አማራጭ)</string>
+    <string name="phone_number_get">ቁጥሬን አግኝ</string>
+    <string name="phone_trial_confirm_title">ነፃ ሙከራዎን ይጀምሩ?</string>
+    <string name="phone_trial_confirm_body">አዲስ ቁጥር አሁን ይዘጋጅልዎታል። ሙከራው %1$d ቀናት ይቆያል እና %2$d የወኪል ደቂቃዎችን ያካትታል። ሙከራው ሲያልቅ ወይም ደቂቃዎቹ ሲጠናቀቁ ቁጥሩ ይለቀቃል እና መልሶ ማግኘት አይቻልም።</string>
+    <string name="phone_trial_start">ሙከራ ጀምር</string>
+    <string name="phone_trial_status">ነፃ ሙከራ እስከ %1$s። የቀሩ የወኪል ደቂቃዎች፦ %2$d</string>
+    <string name="phone_plan_status">የቀሩ የወኪል ደቂቃዎች፦ %1$d። የቀሩ የጥሪ ደቂቃዎች፦ %2$d</string>
+    <string name="phone_plan_includes">በእያንዳንዱ የክፍያ ጊዜ %1$d የጥሪ ደቂቃዎችን እና %2$d የወኪል ደቂቃዎችን ያካትታል።</string>
+    <string name="phone_subscribe">በ%1$s ደንበኝነት ይመዝገቡ</string>
+    <string name="phone_trial_end">ሙከራውን አብቃ</string>
+    <string name="phone_trial_end_title">ነፃ ሙከራው ይብቃ?</string>
+    <string name="phone_trial_end_body">ቁጥርዎ እና ወኪልዎ አሁን ይወገዳሉ። ቁጥሩ መልሶ ሊገኝ አይችልም። ያለፉ ጥሪዎችዎ እና ቅጂዎችዎ ይቀራሉ።</string>
+    <string name="phone_trial_ended">ነፃ ሙከራዎ አብቅቷል። ያለፉ ጥሪዎችዎ እና ቅጂዎችዎ በመተግበሪያው ውስጥ ይቀራሉ።</string>
+    <string name="phone_number_removing">ቁጥርዎ በመወገድ ላይ ነው።</string>
+    <string name="phone_own_number_label">የእርስዎ Meeting Mind ቁጥር</string>
+    <string name="phone_number_answers_agent">ወኪልዎ ወደዚህ ቁጥር የሚደረጉ ጥሪዎችን ይመልሳል።</string>
+    <string name="phone_number_rings_you">ወደዚህ ቁጥር የሚደረጉ ጥሪዎች ስልክዎን ያንጫርራሉ።</string>
+    <string name="phone_agent_title">የስልክ ወኪል</string>
+    <string name="phone_agent_prompt_label">ወኪልዎ ምን ማድረግ አለበት?</string>
+    <string name="phone_agent_prompt_hint">ለምሳሌ፦ መልእክት ተቀበል፣ እና የደዋዩን ስም እና መልሶ የሚደወልበት ቁጥር ጠይቅ።</string>
+    <string name="phone_agent_language">ወኪሉ የሚናገርበት ቋንቋ</string>
+    <string name="phone_agent_create">ወኪል ፍጠር</string>
+    <string name="phone_agent_saving">ወኪልዎን በማዘጋጀት ላይ። ይህ አንድ ደቂቃ ወይም ከዚያ በላይ ሊወስድ ይችላል።</string>
+    <string name="phone_agent_delete">ወኪል ሰርዝ</string>
+    <string name="phone_agent_delete_title">ይህ ወኪል ይሰረዝ?</string>
+    <string name="phone_agent_delete_body">ወደ ቁጥርዎ የሚደረጉ ጥሪዎች በምትኩ ስልክዎን ያንጫርራሉ።</string>
+    <string name="phone_agent_left_out">ወኪሉ ይናገራል፣ ጥያቄዎችን ይጠይቃል እና መልእክቶችን ይቀበላል። በመግለጫዎ ውስጥ ያሉ ሌሎች ነገሮች ተትተዋል።</string>
+    <string name="phone_agent_results_hint">በወኪልዎ የተመለሱ ጥሪዎች ከጽሑፍ ግልባጫቸው ጋር በጥሪዎች ትር ውስጥ ይታያሉ።</string>
+    <string name="phone_call_answered_by_agent">በወኪልዎ ተመልሷል</string>
+    <string name="phone_result_collected">የተሰበሰቡ ዝርዝሮች</string>
+    <string name="phone_result_agent">ወኪል</string>
+    <string name="phone_result_caller">ደዋይ</string>
+    <string name="phone_error_trial_used">ነፃ ሙከራው አስቀድሞ ጥቅም ላይ ውሏል።</string>
+    <string name="phone_error_trial_full">አሁን ክፍት የነፃ ሙከራ ቦታ የለም። እባክዎ ቆይተው እንደገና ይመልከቱ።</string>
+    <string name="phone_error_no_number_found">በዚያ አካባቢ ምንም ቁጥር አይገኝም። ሌላ የአካባቢ ኮድ ይሞክሩ።</string>
+    <string name="phone_error_number_pending">ቁጥርዎ በመዘጋጀት ላይ ነው። ከአንድ ደቂቃ በኋላ እንደገና ይመልከቱ።</string>
+    <string name="phone_error_number_failed">ቁጥሩን ማዋቀር አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="phone_error_agent_failed">ወኪሉን ማዋቀር አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="phone_error_agent_not_allowed">ይህ መግለጫ ጥቅም ላይ ሊውል አይችልም። ቀይረው እንደገና ይሞክሩ።</string>
+    <string name="phone_error_agent_language">ለወኪሉ ሌላ ቋንቋ ይምረጡ።</string>
+    <string name="phone_error_agent_limit">አሁን ተጨማሪ የወኪል ለውጦች አይቻሉም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="phone_error_purchase">ግዢው እስካሁን ሊረጋገጥ አልቻለም። ከጥቂት ደቂቃዎች በኋላ ይህን ማያ ገጽ እንደገና ይክፈቱ።</string>
+    <string name="phone_error_purchase_in_use">ያ ግዢ የሌላ መለያ ነው።</string>
+</resources>

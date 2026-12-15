@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">டிரான்ஸ்கிரிப்ஷன் மொழி</string>
+    <string name="meeting_language_auto">தானாகக் கண்டறி</string>
+    <string name="meeting_language_hint">தானாகக் கண்டறிதல் பெரும்பாலான கூட்டங்களுக்குப் பொருந்தும். டிரான்ஸ்கிரிப்ட் தவறாக வந்தால் மொழியைத் தேர்ந்தெடுக்கவும். உங்கள் தேர்வு நினைவில் வைக்கப்படும்.</string>
+    <string name="meeting_language_dialog_title">டிரான்ஸ்கிரிப்ஷன் மொழி</string>
+    <string name="meeting_language_change">மொழியை மாற்று</string>
+    <string name="meeting_language_active">மொழி: %1$s</string>
+    <string name="meeting_language_changed">டிரான்ஸ்கிரிப்ஷன் மொழி %1$s ஆக அமைக்கப்பட்டது</string>
+    <string name="meeting_language_change_note">இனி பேசப்படும் பேச்சுக்குப் பொருந்தும்.</string>
+    <string name="meeting_language_switch_unavailable">இந்தக் கூட்டம் நேரலையில் இருக்கும்போது மொழியை மாற்ற முடியாது</string>
+    <string name="meeting_language_switch_failed">மொழியை மாற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="meeting_language_hint_auto_english_live">இறுதி டிரான்ஸ்கிரிப்டிற்கான மொழியை தானாகக் கண்டறிதல் கண்டறியும். நீங்கள் மொழியைத் தேர்ந்தெடுக்காவிட்டால் நேரலை வசனங்கள் ஆங்கிலத்திலேயே இருக்கும்.</string>
+    <string name="meeting_language_hint_delayed">இந்த மொழியில் நேரலை வசனங்கள் %1$s நிமிடங்கள் தாமதமாக வரலாம். இறுதி டிரான்ஸ்கிரிப்ட்டும் இந்த மொழியையே பயன்படுத்தும், எனவே கலந்த மொழிக் கூட்டங்களுக்கு தானாகக் கண்டறி என்பதையே வைத்திருங்கள்.</string>
+    <string name="meeting_language_reason_fixed">போட் இணைந்தபோதே நேரலை மொழி அமைக்கப்பட்டது, இந்தக் கூட்டத்தின்போது அதை மாற்ற முடியாது.</string>
+    <string name="meeting_language_reason_not_live">போட் கூட்டத்தில் இருக்கும்போது மட்டுமே மொழியை மாற்ற முடியும்.</string>
+    <string name="meeting_language_switch_not_live">போட் இப்போது கூட்டத்தில் இல்லை, எனவே மொழியை மாற்ற முடியாது.</string>
+    <string name="meeting_language_saved_not_live">இறுதி டிரான்ஸ்கிரிப்டிற்காக %1$s சேமிக்கப்பட்டது, ஆனால் நேரலை டிரான்ஸ்கிரிப்டை இப்போது மாற்ற முடியவில்லை.</string>
+</resources>

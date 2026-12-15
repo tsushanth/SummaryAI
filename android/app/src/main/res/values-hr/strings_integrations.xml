@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Šaljite sažetke drugamo</string>
+    <string name="integrations_desc">Nakon obrade svakog sastanka MeetingMind može poslati sažetak i zadatke na Webhook, Slack ili Notion. Tajne vrijednosti pohranjuju se šifrirano i više se nikada ne prikazuju.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Tajni ključ za potpisivanje (neobavezno)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack URL dolaznog webhooka</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion token integracije</string>
+    <string name="integration_notion_database">Notion ID baze podataka</string>
+    <string name="integration_connected">Povezano</string>
+    <string name="integration_last_delivery">Zadnja isporuka: %1$s</string>
+    <string name="integration_leave_to_keep">Unesite novu vrijednost za zamjenu</string>
+    <string name="integration_save">Spremi</string>
+    <string name="integration_test">Pošalji test</string>
+    <string name="integration_remove">Ukloni</string>
+    <string name="integrations_saved">Spremljeno.</string>
+    <string name="integrations_removed">Uklonjeno.</string>
+    <string name="integrations_test_delivered">Test je isporučen.</string>
+    <string name="integrations_test_failed">Test nije uspio.</string>
+    <string name="integrations_load_failed">Integracije nije moguće učitati.</string>
+    <string name="integrations_save_failed">Spremanje nije uspjelo.</string>
+    <string name="integrations_remove_failed">Uklanjanje nije uspjelo.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Snimi sastanak</string>
+    <string name="widget_record_label">Snimi</string>
+    <string name="widget_description">Pokrenite snimanje s početnog zaslona</string>
+    <string name="analytics_title">Vrijeme govora</string>
+    <string name="analytics_questions">Pitanja: %1$d</string>
+    <string name="analytics_words">Riječi: %1$d</string>
+    <string name="analytics_longest_monologue">Najduži monolog: %1$s (%2$s)</string>
+</resources>

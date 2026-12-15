@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Каалаган нерсени 30 секунд жазыңыз, жөн гана сүйлөсөңүз да болот, жана кыскача мазмунуңуздун пайда болушун көрүңүз.</string>
+    <string name="first_run_mic_note">Микрофонду жазып жатканыңызда гана колдонобуз.</string>
+    <string name="first_run_record">Жазуу үчүн басыңыз</string>
+    <string name="first_run_see_sample">Же адегенде үлгү жолугушууну көрүңүз</string>
+    <string name="sample_cta_title">Эми өзүңүздүкүн көрүңүз</string>
+    <string name="sample_cta_button">Өзүңүздүкүн жазыңыз</string>
+    <string name="sample_chat_locked">Суроо берүү үчүн өз жолугушууңузду жазыңыз.</string>
+    <string name="sample_badge">Үлгү, ойдон чыгарылган</string>
+</resources>

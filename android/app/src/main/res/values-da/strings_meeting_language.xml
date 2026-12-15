@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transskriptionssprog</string>
+    <string name="meeting_language_auto">Registrer automatisk</string>
+    <string name="meeting_language_hint">Automatisk registrering fungerer til de fleste møder. Vælg et sprog, hvis transskriptionen bliver forkert. Dit valg huskes.</string>
+    <string name="meeting_language_dialog_title">Transskriptionssprog</string>
+    <string name="meeting_language_change">Skift sprog</string>
+    <string name="meeting_language_active">Sprog: %1$s</string>
+    <string name="meeting_language_changed">Transskriptionssproget er sat til %1$s</string>
+    <string name="meeting_language_change_note">Gælder for tale fra nu af.</string>
+    <string name="meeting_language_switch_unavailable">Dette møde kan ikke skifte sprog, mens det er live</string>
+    <string name="meeting_language_switch_failed">Sproget kunne ikke ændres. Prøv igen.</string>
+    <string name="meeting_language_hint_auto_english_live">Automatisk registrering finder sproget til den endelige transskription. Live-undertekster forbliver på engelsk, medmindre du vælger et sprog.</string>
+    <string name="meeting_language_hint_delayed">Live-undertekster på dette sprog kan komme %1$s minutter for sent. Den endelige transskription bruger også dette sprog, så behold automatisk registrering til møder med blandede sprog.</string>
+    <string name="meeting_language_reason_fixed">Live-sproget blev angivet, da botten deltog, og kan ikke ændres under dette møde.</string>
+    <string name="meeting_language_reason_not_live">Sproget kan kun ændres, mens botten er i mødet.</string>
+    <string name="meeting_language_switch_not_live">Botten er ikke i mødet lige nu, så sproget kan ikke ændres.</string>
+    <string name="meeting_language_saved_not_live">%1$s er gemt til den endelige transskription, men live-transskriptionen kunne ikke skifte lige nu.</string>
+</resources>

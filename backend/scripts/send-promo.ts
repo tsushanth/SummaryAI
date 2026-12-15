@@ -13,6 +13,18 @@
  *  - SUPABASE_URL          — project URL
  *  - SUPABASE_SERVICE_ROLE_KEY — service role key
  *  - PLAY_KEY_FILE         — path to GCP service account JSON (optional, skips Play offer step if missing)
+ *  - UNSUB_SECRET          — signs the one-click unsubscribe link in every email (macOS Keychain: service
+ *                            UNSUB_SECRET, account unsubscribe). The run aborts without it: no unsigned sends.
+ *  - SUPPRESSION_SUPABASE_URL / SUPPRESSION_SUPABASE_SERVICE_KEY — optional; the project holding
+ *                            public.outreach_suppressions (defaults to SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY,
+ *                            which is the SummaryAI project). Everyone in that table is skipped; if it cannot be
+ *                            read, nothing is sent.
+ *
+ * Outreach metrics (see scripts/lib/promo-metrics.mjs): every send is tagged campaign_id=meetingmind-promoN-<yyyymm01> + product=meetingmind,
+ * every accepted send is written to a local ledger (~/.outreach-ledger/meetingmind.jsonl, hashes only), and touch 1 skips anyone
+ * already mailed by this product in the last 90 days. With OUTREACH_METRICS=1 (default OFF) it also registers the campaign, asks the
+ * Calldesk layer to dedupe, stops on its circuit breaker (bounce rate over 2%) and posts `sent` events. Every layer call is
+ * fail-open with a 3 s timeout. Links are never rewritten here. Needs CRON_SECRET (+ OUTREACH_EVENT_SECRET) only when the flag is on.
  *
  * Usage:
  *   export RESEND_API_KEY=re_xxxx
@@ -29,7 +41,8 @@
 import * as fs from "fs";
 import * as path from "path";
 import { createClient } from "@supabase/supabase-js";
-import { sendEmail } from "../src/lib/email.js";
+import { Resend } from "resend";
+import { fromAddress } from "../src/lib/email.js";
 import * as dotenv from "dotenv";
 
 dotenv.config({ path: path.join(__dirname, "../.env") });
@@ -49,6 +62,17 @@ const PLAY_KEY_FILE =
 
 const SUPABASE_URL = process.env.SUPABASE_URL!;
 const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+
+// Signed unsubscribe + suppression helpers (ESM, loaded lazily because this script runs as CommonJS under tsx).
+type PromoMail = typeof import("./lib/promo-mail.mjs");
+type Unsub = typeof import("./lib/unsubscribe.mjs");
+type PromoMetrics = typeof import("./lib/promo-metrics.mjs");
+type OM = import("./lib/outreach-metrics.mjs").OutreachMetrics;
+const METRICS_PRODUCT = "meetingmind";
+let promoMail: PromoMail;
+let promoMetrics: PromoMetrics;
+let om: OM;
+let suppressed: Set<string> = new Set();
 
 const redeemUrl = `https://play.google.com/redeem?code=${OFFER_ID}`;
 
@@ -605,41 +629,84 @@ async function sendBatch(
     return;
   }
 
+  // Drop unsubscribed/suppressed addresses and Apple private-relay addresses before anything is built or sent.
+  const filtered = promoMail.filterRecipients(users, suppressed);
+  users = filtered.allowed as Profile[];
+  log(
+    `${template}: ${filtered.counts.candidates} candidates, ${filtered.counts.suppressed} suppressed, ` +
+      `${filtered.counts.relay} Apple relay, ${filtered.counts.no_email} without email`
+  );
+  if (users.length === 0) {
+    log(`No sendable users for ${template}. Skipping.`);
+    return;
+  }
+
+  // Outreach metrics: local ledger dedupe (touch 1) and, with OUTREACH_METRICS=1, the layer's dedupe + breaker. Fail-open.
+  const screened = await promoMetrics.screenDrip({ om, product: METRICS_PRODUCT, template, users });
+  users = screened.allowed as Profile[];
+  log(
+    `${template}: outreach dedupe skipped ${screened.skippedLedger} (ledger) + ${screened.skippedLayer} (layer), campaign ${screened.campaign}`
+  );
+  if (screened.halt) {
+    log(`HALT ${template}: ${screened.halt.reason} (bounce ${screened.halt.bounce_pct}% over ${screened.halt.window_size})`);
+    return;
+  }
+  if (users.length === 0) {
+    log(`Nothing left to send for ${template} after dedupe. Skipping.`);
+    return;
+  }
+  const tags = promoMetrics.dripTags(METRICS_PRODUCT, template);
+  if (!DRY_RUN) await om.registerCampaign({ id: screened.campaign, product: METRICS_PRODUCT, senderDomain: "send.kreativekoala.llc", audienceSource: `meetingmind ${template}`, plannedSize: users.length, notes: "send-promo.ts drip" });
+
   log(
     `Sending ${template} to ${users.length} users${DRY_RUN ? " (DRY RUN)" : ""}…`
   );
+  const resend = DRY_RUN ? null : new Resend(process.env.RESEND_API_KEY);
 
   let sent = 0;
   let failed = 0;
 
+  let handled = 0;
   for (const user of users) {
     if (!user.email) continue;
+    if (!DRY_RUN && handled > 0 && handled % 50 === 0) {
+      const halt = await promoMetrics.breakerHalt({ om, product: METRICS_PRODUCT, template });
+      if (halt) { log(`HALT ${template} after ${handled}: ${halt}`); break; }
+    }
+    handled++;
+
+    // Footer + List-Unsubscribe headers. Throws if UNSUB_SECRET is missing, so nothing goes out unsigned.
+    const message = promoMail.buildPromoMessage({
+      from: fromAddress("meetingmind"),
+      to: user.email,
+      subject,
+      html: buildHtml(user.display_name),
+      tags,
+    });
 
     if (DRY_RUN) {
-      log(`[DRY RUN] Would send ${template} → ${user.email}`);
+      log(`[DRY RUN] Would send ${template} (unsubscribe link + headers attached)`);
       sent++;
       continue;
     }
 
     try {
-      await sendEmail({
-        app: "meetingmind",
-        to: user.email,
-        subject,
-        html: buildHtml(user.display_name),
-      });
+      const { error } = await resend!.emails.send(message);
+      if (error) throw new Error(error.message);
       await recordSend(user.id, user.email, template);
+      om.recordSent({ product: METRICS_PRODUCT, campaign: screened.campaign, email: user.email });
       sent++;
-      log(`Sent ${template} → ${user.email}`);
+      log(`Sent ${template}`);
     } catch (err: any) {
       failed++;
-      log(`FAILED ${template} → ${user.email}: ${err?.message}`);
+      log(`FAILED ${template}: ${err?.message}`);
     }
 
     // ~2 req/s to stay within Resend rate limits
     await new Promise((r) => setTimeout(r, 600));
   }
 
+  await om.flushEvents();
   log(`${template} done. Sent: ${sent} | Failed: ${failed}`);
 }
 
@@ -649,6 +716,18 @@ async function main() {
   requireEnv("RESEND_API_KEY");
   requireEnv("SUPABASE_URL");
   requireEnv("SUPABASE_SERVICE_ROLE_KEY");
+  requireEnv("UNSUB_SECRET");
+
+  promoMail = await import("./lib/promo-mail.mjs");
+  const unsub: Unsub = await import("./lib/unsubscribe.mjs");
+  promoMetrics = await import("./lib/promo-metrics.mjs");
+  const omLib = await import("./lib/outreach-metrics.mjs");
+  om = new omLib.OutreachMetrics({ log });
+  // Fail closed: if the suppression table cannot be read this throws and nothing is sent.
+  suppressed = await unsub.loadSuppressions({
+    supabaseUrl: process.env.SUPPRESSION_SUPABASE_URL ?? SUPABASE_URL,
+    serviceKey: process.env.SUPPRESSION_SUPABASE_SERVICE_KEY ?? SUPABASE_SERVICE_ROLE_KEY,
+  });
 
   log("=== Meeting Mind Email Drip Sequence ===");
   log(`Offer ID: ${OFFER_ID}`);

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Бул жазуу табылган жок.</string>
+    <string name="api_error_recording_not_transcribed">Бул жазуу дагы транскрипцияланып жатат. Бир аздан кийин кайра аракет кылыңыз.</string>
+    <string name="api_error_transcript_unavailable">Бул жазуу үчүн транскрипт азырынча жок.</string>
+    <string name="api_error_todo_not_found">Бул тапшырма табылган жок.</string>
+    <string name="api_error_calendar_provider_unavailable">Бул календарь провайдери азырынча жеткиликсиз.</string>
+    <string name="api_error_not_found">Сураган нерсеңизди таба алган жокпуз.</string>
+    <string name="api_error_rate_limited">Өтүнүчтөр өтө көп. Бир аз күтүп, кайра аракет кылыңыз.</string>
+    <string name="api_error_unauthorized">Улантуу үчүн кайра кириңиз.</string>
+    <string name="api_error_forbidden">Бул нерсеге кирүүгө уруксатыңыз жок.</string>
+    <string name="api_error_invalid_request">Өтүнүч жараксыз болду. Аны текшерип, кайра аракет кылыңыз.</string>
+    <string name="api_error_server">Биздин тарапта бир нерсе туура эмес болду. Кайра аракет кылыңыз.</string>
+    <string name="api_error_network">Серверге туташуу мүмкүн болгон жок. Байланышты текшерип, кайра аракет кылыңыз.</string>
+    <string name="calendar_demo_mode_message">Календарды интеграциялоо үчүн Google аркылуу кирүү керек. Бул функцияны колдонуу үчүн аккаунттан чыгып, Google аккаунтуңуз менен кайра кириңиз.</string>
+    <string name="server_title_call_with">%1$s менен чалуу</string>
+    <string name="server_title_call_to">%1$s номерине чалуу</string>
+    <string name="server_speaker_numbered">Спикер %1$d</string>
+</resources>

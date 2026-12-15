@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
@@ -56,7 +57,11 @@ class LiveCaptionViewModel @Inject constructor(
         if (recognizer.isRunning.value) {
             recognizer.stop()
         } else {
-            recognizer.start(languageTag = null) // device default locale
+            // The meeting language picker when set, else the phone's default locale (see LiveCaptionLanguage).
+            viewModelScope.launch {
+                val tag = recognizer.pickerLanguageTag()
+                if (!recognizer.isRunning.value) recognizer.start(languageTag = tag)
+            }
         }
     }
 

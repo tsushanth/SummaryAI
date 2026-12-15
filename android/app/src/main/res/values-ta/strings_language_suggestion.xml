@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">கூட்டம் %1$s மொழியிலா? பயன்படுத்த தட்டவும்.</string>
+    <string name="meeting_language_suggest_note">மொழியைத் தேர்ந்தெடுத்தால் இறுதி டிரான்ஸ்கிரிப்ட் அந்த மொழியிலேயே அமையும், நேரலை வசனங்கள் சில நிமிடங்கள் தாமதமாக வரலாம். கலந்த மொழிக் கூட்டங்களுக்கு தானாகக் கண்டறி என்பதையே வைத்திருங்கள்.</string>
+</resources>

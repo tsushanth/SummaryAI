@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Neem 30 sekondes van enigiets op, selfs net jy wat praat, en kyk hoe jou opsomming verskyn.</string>
+    <string name="first_run_mic_note">Ons gebruik net die mikrofoon terwyl jy opneem.</string>
+    <string name="first_run_record">Tik om op te neem</string>
+    <string name="first_run_see_sample">Of kyk eers na \'n voorbeeldvergadering</string>
+    <string name="sample_cta_title">Probeer nou joune</string>
+    <string name="sample_cta_button">Neem jou eie op</string>
+    <string name="sample_chat_locked">Neem jou eie vergadering op om vrae daaroor te vra.</string>
+    <string name="sample_badge">Voorbeeld, fiktief</string>
+</resources>

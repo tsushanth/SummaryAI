@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Breyta</string>
+    <string name="save">Vista</string>
+    <string name="copy">Afrita</string>
+    <string name="todo_assignee">Ábyrgðaraðili (valfrjálst)</string>
+    <string name="todo_due_date">Skilafrestur (valfrjálst)</string>
+    <string name="todo_due_date_pick">Velja dagsetningu</string>
+    <string name="todo_due_date_clear">Hreinsa dagsetningu</string>
+    <string name="todo_due_chip">Skil %1$s</string>
+    <string name="summary_template_title">Samantektarstíll</string>
+    <string name="summary_template_current">Núverandi: %1$s</string>
+    <string name="summary_template_not_set">Ekki valið (notar sjálfgefið)</string>
+    <string name="summary_template_regenerate">Útbúa samantekt aftur</string>
+    <string name="summary_template_regenerating">Útbý aftur…</string>
+    <string name="summary_template_confirm_title">Útbúa samantekt aftur?</string>
+    <string name="summary_template_confirm_message">Þetta kemur í stað núverandi samantektar, lykilatriða og verkefna með nýrri útgáfu: %1$s. Ekki er hægt að afturkalla þetta.</string>
+    <string name="summary_template_regenerate_confirm">Útbúa aftur</string>
+    <string name="summary_template_failed">Tókst ekki að útbúa samantektina aftur</string>
+    <string name="summary_template_done">Samantekt útbúin aftur</string>
+    <string name="summary_template_load_failed">Tókst ekki að hlaða samantektarstílum</string>
+    <string name="followup_email">Semja eftirfylgnipóst</string>
+    <string name="followup_email_title">Eftirfylgnipóstur</string>
+    <string name="followup_email_subject">Efni</string>
+    <string name="followup_email_body">Meginmál</string>
+    <string name="followup_email_drafting">Sem drög…</string>
+    <string name="followup_email_failed">Tókst ekki að semja póstinn</string>
+    <string name="followup_email_copied">Póstur afritaður</string>
+    <string name="followup_email_send">Senda</string>
+    <string name="followup_email_no_app">Enginn tölvupóstforrit fannst</string>
+    <string name="action_items_to_todos">Bæta við verkefnalistann minn</string>
+    <string name="action_items_to_todos_adding">Bæti við…</string>
+    <string name="action_items_to_todos_added">%1$d bætt við verkefnalistann þinn</string>
+    <string name="action_items_to_todos_added_skipped">%1$d bætt við verkefnalistann þinn (%2$d þegar til staðar)</string>
+    <string name="action_items_to_todos_none_new">Öll verkefni eru þegar á verkefnalistanum þínum</string>
+    <string name="action_items_to_todos_failed">Tókst ekki að bæta verkefnum á verkefnalistann</string>
+    <string name="chat_all_meetings">Spyrja um alla fundi</string>
+    <string name="chat_all_meetings_title">Spyrðu fundina þína</string>
+    <string name="chat_all_meetings_placeholder">t.d. Hvað ákváðum við um verðlagningu?</string>
+    <string name="chat_all_meetings_empty_title">Spyrðu um alla fundina þína</string>
+    <string name="chat_all_meetings_empty_message">Svörin koma úr samantektum og afritum þínum, með tenglum á fundina sem þau koma frá.</string>
+    <string name="chat_all_meetings_sources">Heimildir</string>
+    <string name="chat_all_meetings_failed">Ekki tókst að fá svar. Reyndu aftur.</string>
+    <string name="chat_all_meetings_send">Senda</string>
+    <string name="settings_default_template">Sjálfgefinn samantektarstíll</string>
+    <string name="settings_default_template_hint">Notað fyrir nýjar upptökur nema þú veljir stíl fyrir tiltekna upptöku</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ಯಾವುದನ್ನಾದರೂ 30 ಸೆಕೆಂಡುಗಳ ಕಾಲ ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನೀವೇ ಮಾತನಾಡಿದರೂ ಸಾಕು, ಮತ್ತು ನಿಮ್ಮ ಸಾರಾಂಶ ಕಾಣಿಸಿಕೊಳ್ಳುವುದನ್ನು ನೋಡಿ.</string>
+    <string name="first_run_mic_note">ನೀವು ರೆಕಾರ್ಡ್ ಮಾಡುತ್ತಿರುವಾಗ ಮಾತ್ರ ನಾವು ಮೈಕ್ರೊಫೋನ್ ಬಳಸುತ್ತೇವೆ.</string>
+    <string name="first_run_record">ರೆಕಾರ್ಡ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
+    <string name="first_run_see_sample">ಅಥವಾ ಮೊದಲು ಮಾದರಿ ಸಭೆಯನ್ನು ನೋಡಿ</string>
+    <string name="sample_cta_title">ಈಗ ನಿಮ್ಮದನ್ನು ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="sample_cta_button">ನಿಮ್ಮದೇ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="sample_chat_locked">ಅದರ ಬಗ್ಗೆ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಲು ನಿಮ್ಮದೇ ಸಭೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ.</string>
+    <string name="sample_badge">ಮಾದರಿ, ಕಾಲ್ಪನಿಕ</string>
+</resources>

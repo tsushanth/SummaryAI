@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Inombolo yami</string>
+    <string name="phone_own_title">Inombolo yakho enejenti yocingo</string>
+    <string name="phone_own_intro">Thola inombolo e-United States noma e-Canada. Chaza ofuna kona ngamagama akho, bese ijenti iphendula amakholi ayo. Uthola isifinyezo nokulotshiwe kwekholi ngalinye.</string>
+    <string name="phone_trial_offer">Isivivinyo samahhala: izinsuku ezingu-%1$d ngemizuzu engu-%2$d yejenti. Akukho kukhokha okudingekayo.</string>
+    <string name="phone_number_country">Izwe lenombolo</string>
+    <string name="phone_number_area_code">Ikhodi yesifunda (kuyakhethwa)</string>
+    <string name="phone_number_get">Thola inombolo yami</string>
+    <string name="phone_trial_confirm_title">Qala isivivinyo sakho samahhala?</string>
+    <string name="phone_trial_confirm_body">Inombolo entsha isethwa kuwe manje. Isivivinyo sihlala izinsuku ezingu-%1$d futhi siqukethe imizuzu engu-%2$d yejenti. Uma isivivinyo siphela noma imizuzu isetshenziswa, inombolo iyakhululwa futhi ayikwazi ukubuyiswa.</string>
+    <string name="phone_trial_start">Qala isivivinyo</string>
+    <string name="phone_trial_status">Isivivinyo samahhala kuze kube ngu-%1$s. Imizuzu yejenti esele: %2$d</string>
+    <string name="phone_plan_status">Imizuzu yejenti esele: %1$d. Imizuzu yamakholi esele: %2$d</string>
+    <string name="phone_plan_includes">Kuhlanganisa imizuzu engu-%1$d yamakholi nemizuzu engu-%2$d yejenti esikhathini ngasinye sokubhilela.</string>
+    <string name="phone_subscribe">Bhalisela nge-%1$s</string>
+    <string name="phone_trial_end">Phelisa isivivinyo</string>
+    <string name="phone_trial_end_title">Phelisa isivivinyo samahhala?</string>
+    <string name="phone_trial_end_body">Inombolo yakho nejenti kuyasuswa manje. Inombolo ayikwazi ukubuyiswa. Amakholi namarekhodi akho adlule ayahlala.</string>
+    <string name="phone_trial_ended">Isivivinyo sakho samahhala siphelile. Amakholi namarekhodi akho adlule ahlala ku-app.</string>
+    <string name="phone_number_removing">Inombolo yakho iyasuswa.</string>
+    <string name="phone_own_number_label">Inombolo yakho ye-Meeting Mind</string>
+    <string name="phone_number_answers_agent">Ijenti yakho iphendula amakholi aya kule nombolo.</string>
+    <string name="phone_number_rings_you">Amakholi aya kule nombolo adlalisa ucingo lwakho.</string>
+    <string name="phone_agent_title">Ijenti yocingo</string>
+    <string name="phone_agent_prompt_label">Ijenti yakho kufanele yenzeni?</string>
+    <string name="phone_agent_prompt_hint">Isibonelo: Thatha umlayezo, ubuze igama lomshayi nenombolo yokubuyisela ikholi.</string>
+    <string name="phone_agent_language">Ulimi okhuluma ngalo ijenti</string>
+    <string name="phone_agent_create">Dala ijenti</string>
+    <string name="phone_agent_saving">Iyasetha ijenti yakho. Lokhu kungathatha umzuzu noma ngaphezulu.</string>
+    <string name="phone_agent_delete">Susa ijenti</string>
+    <string name="phone_agent_delete_title">Susa le jenti?</string>
+    <string name="phone_agent_delete_body">Amakholi aya enombolweni yakho azodlalisa ucingo lwakho esikhundleni.</string>
+    <string name="phone_agent_left_out">Ijenti iyakhuluma, ibuza imibuzo futhi ithatha imilayezo. Ezinye izinto encazelweni yakho zishiyiwe.</string>
+    <string name="phone_agent_results_hint">Amakholi aphendulwe yijenti yakho avela kuthebhu ethi Amakholi nokulotshiwe kwawo.</string>
+    <string name="phone_call_answered_by_agent">Kuphendulwe yijenti yakho</string>
+    <string name="phone_result_collected">Imininingwane eqoqiwe</string>
+    <string name="phone_result_agent">Ijenti</string>
+    <string name="phone_result_caller">Umshayi</string>
+    <string name="phone_error_trial_used">Isivivinyo samahhala sesisetshenzisiwe kakade.</string>
+    <string name="phone_error_trial_full">Ayikho indawo yesivivinyo samahhala evuliwe okwamanje. Sicela uhlole futhi ngemuva kwesikhathi.</string>
+    <string name="phone_error_no_number_found">Ayikho inombolo etholakalayo kuleso sifunda. Zama enye ikhodi yesifunda.</string>
+    <string name="phone_error_number_pending">Inombolo yakho iyasethwa. Hlola futhi ngemuva komzuzu.</string>
+    <string name="phone_error_number_failed">Inombolo ayikwazanga ukumiswa. Zama futhi.</string>
+    <string name="phone_error_agent_failed">Umejenti akakwazanga ukumiswa. Zama futhi.</string>
+    <string name="phone_error_agent_not_allowed">Incazelo le ayikwazi ukusetshenziswa. Iguqule bese uzama futhi.</string>
+    <string name="phone_error_agent_language">Khetha elinye ulimi lomejenti.</string>
+    <string name="phone_error_agent_limit">Akukho ezinye izinguquko zomejenti ezingenzeka okwamanje. Zama futhi kamuva.</string>
+    <string name="phone_error_purchase">Ukuthenga akukakwazi ukuqinisekiswa. Vula lesi sikrini futhi emizuzwini embalwa.</string>
+    <string name="phone_error_purchase_in_use">Lokho kuthenga kungokweye akhawunti ehlukile.</string>
+</resources>

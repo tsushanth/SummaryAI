@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Mkutano kwa %1$s? Gusa ili kuutumia.</string>
+    <string name="meeting_language_suggest_note">Kuchagua lugha hufunga manukuu ya mwisho kwenye lugha hiyo, na manukuu ya moja kwa moja yanaweza kuchelewa kwa dakika kadhaa. Weka Gundua kiotomatiki kwa mikutano yenye lugha mchanganyiko.</string>
+</resources>

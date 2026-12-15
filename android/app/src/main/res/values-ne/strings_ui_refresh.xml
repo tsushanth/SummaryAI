@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">कार्य सूची</string>
+    <string name="ui_notes">नोटहरू</string>
+    <string name="ui_loading">लोड हुँदैछ</string>
+    <string name="ui_transcript_jump_to">%1$s मा जानुहोस्</string>
+    <string name="ui_transcript_speaker_line">%2$s मा %1$s: %3$s</string>
+    <string name="ui_speakers_label">वक्ताहरू</string>
+    <string name="ui_no_recordings_title">अहिलेसम्म कुनै रेकर्डिङ छैन</string>
+    <string name="ui_no_results_title">मेल खाने रेकर्डिङ भेटिएन</string>
+    <string name="ui_clear_search">खोज हटाउनुहोस्</string>
+    <string name="ui_detailed_summary">विस्तृत सारांश</string>
+</resources>

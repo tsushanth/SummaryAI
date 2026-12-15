@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">संपादित करा</string>
+    <string name="save">जतन करा</string>
+    <string name="copy">कॉपी करा</string>
+    <string name="todo_assignee">नियुक्त व्यक्ती (ऐच्छिक)</string>
+    <string name="todo_due_date">अंतिम तारीख (ऐच्छिक)</string>
+    <string name="todo_due_date_pick">तारीख निवडा</string>
+    <string name="todo_due_date_clear">तारीख हटवा</string>
+    <string name="todo_due_chip">अंतिम तारीख %1$s</string>
+    <string name="summary_template_title">सारांश शैली</string>
+    <string name="summary_template_current">सध्याची: %1$s</string>
+    <string name="summary_template_not_set">सेट केलेली नाही (तुमची डीफॉल्ट वापरली जाईल)</string>
+    <string name="summary_template_regenerate">सारांश पुन्हा तयार करा</string>
+    <string name="summary_template_regenerating">पुन्हा तयार करत आहे…</string>
+    <string name="summary_template_confirm_title">सारांश पुन्हा तयार करायचा?</string>
+    <string name="summary_template_confirm_message">यामुळे सध्याचा सारांश, मुख्य मुद्दे आणि कृती आयटम नवीन %1$s आवृत्तीने बदलले जातील. हे पूर्ववत करता येणार नाही.</string>
+    <string name="summary_template_regenerate_confirm">पुन्हा तयार करा</string>
+    <string name="summary_template_failed">सारांश पुन्हा तयार करता आला नाही</string>
+    <string name="summary_template_done">सारांश पुन्हा तयार केला</string>
+    <string name="summary_template_load_failed">सारांश शैली लोड करता आल्या नाहीत</string>
+    <string name="followup_email">फॉलो-अप ईमेलचा मसुदा तयार करा</string>
+    <string name="followup_email_title">फॉलो-अप ईमेल</string>
+    <string name="followup_email_subject">विषय</string>
+    <string name="followup_email_body">मजकूर</string>
+    <string name="followup_email_drafting">मसुदा तयार करत आहे…</string>
+    <string name="followup_email_failed">ईमेलचा मसुदा तयार करता आला नाही</string>
+    <string name="followup_email_copied">ईमेल कॉपी केला</string>
+    <string name="followup_email_send">पाठवा</string>
+    <string name="followup_email_no_app">ईमेल अ‍ॅप सापडले नाही</string>
+    <string name="action_items_to_todos">माझ्या कामांमध्ये जोडा</string>
+    <string name="action_items_to_todos_adding">जोडत आहे…</string>
+    <string name="action_items_to_todos_added">तुमच्या कामांमध्ये %1$d जोडले</string>
+    <string name="action_items_to_todos_added_skipped">तुमच्या कामांमध्ये %1$d जोडले (%2$d आधीपासून आहेत)</string>
+    <string name="action_items_to_todos_none_new">सर्व कृती आयटम आधीच तुमच्या कामांमध्ये आहेत</string>
+    <string name="action_items_to_todos_failed">कृती आयटम कामांमध्ये जोडता आले नाहीत</string>
+    <string name="chat_all_meetings">सर्व मीटिंगमध्ये विचारा</string>
+    <string name="chat_all_meetings_title">तुमच्या मीटिंगबद्दल विचारा</string>
+    <string name="chat_all_meetings_placeholder">उदा. किमतीबद्दल आपण काय ठरवले?</string>
+    <string name="chat_all_meetings_empty_title">तुमच्या सर्व मीटिंगमध्ये विचारा</string>
+    <string name="chat_all_meetings_empty_message">उत्तरे तुमच्या सारांश आणि ट्रान्सक्रिप्टमधून येतात, तसेच ज्या मीटिंगमधून आली त्यांच्या लिंकसह.</string>
+    <string name="chat_all_meetings_sources">स्रोत</string>
+    <string name="chat_all_meetings_failed">उत्तर मिळाले नाही. पुन्हा प्रयत्न करा.</string>
+    <string name="chat_all_meetings_send">पाठवा</string>
+    <string name="settings_default_template">डीफॉल्ट सारांश शैली</string>
+    <string name="settings_default_template_hint">नवीन रेकॉर्डिंगसाठी वापरली जाते, जोपर्यंत तुम्ही एखाद्या विशिष्ट रेकॉर्डिंगसाठी शैली निवडत नाही</string>
+</resources>

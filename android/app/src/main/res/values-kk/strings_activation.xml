@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Кез келген нәрсені 30 секунд жазыңыз, тіпті өзіңіз сөйлесеңіз де болады, сонда қорытындыңыздың пайда болғанын көресіз.</string>
+    <string name="first_run_mic_note">Микрофонды тек сіз жазып жатқанда ғана пайдаланамыз.</string>
+    <string name="first_run_record">Жазу үшін түртіңіз</string>
+    <string name="first_run_see_sample">Немесе алдымен үлгі жиналысты қараңыз</string>
+    <string name="sample_cta_title">Енді өзіңіз байқап көріңіз</string>
+    <string name="sample_cta_button">Өзіңіздікін жазу</string>
+    <string name="sample_chat_locked">Сұрақ қою үшін өз жиналысыңызды жазыңыз.</string>
+    <string name="sample_badge">Үлгі, ойдан шығарылған</string>
+</resources>

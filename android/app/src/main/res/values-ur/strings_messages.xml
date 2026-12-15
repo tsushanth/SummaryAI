@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">سننے کے لیے مائیکروفون کی اجازت درکار ہے۔</string>
+    <string name="voice_heard_nothing">مجھے کچھ سنائی نہیں دیا۔</string>
+    <string name="voice_recognition_unavailable">اس فون پر اسپیچ ریکگنیشن دستیاب نہیں ہے۔</string>
+    <string name="voice_listening_failed">سننا ناکام رہا۔ دوبارہ کوشش کریں۔</string>
+    <string name="speech_error_unavailable">اس ڈیوائس پر اسپیچ ریکگنیشن دستیاب نہیں ہے</string>
+    <string name="coach_unlock_credits_failed">کریڈٹس اَن لاک نہیں ہو سکے: %1$s</string>
+    <string name="coach_subscription_unavailable">سبسکرپشن ابھی دستیاب نہیں ہے۔ براہ کرم کچھ دیر بعد دوبارہ کوشش کریں۔</string>
+</resources>

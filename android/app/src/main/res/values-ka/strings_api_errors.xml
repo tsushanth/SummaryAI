@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ეს ჩანაწერი ვერ მოიძებნა.</string>
+    <string name="api_error_recording_not_transcribed">ამ ჩანაწერის ტრანსკრიფცია ჯერ კიდევ მიმდინარეობს. სცადეთ ცოტა ხანში.</string>
+    <string name="api_error_transcript_unavailable">ამ ჩანაწერს ჯერ ტრანსკრიპტი არ აქვს.</string>
+    <string name="api_error_todo_not_found">ეს ამოცანა ვერ მოიძებნა.</string>
+    <string name="api_error_calendar_provider_unavailable">ეს კალენდრის პროვაიდერი ჯერ მიუწვდომელია.</string>
+    <string name="api_error_not_found">თქვენ მიერ მოთხოვნილი ვერ მოვიძებნეთ.</string>
+    <string name="api_error_rate_limited">ძალიან ბევრი მოთხოვნა. მოითმინეთ ცოტა ხანი და სცადეთ ხელახლა.</string>
+    <string name="api_error_unauthorized">გასაგრძელებლად ხელახლა შედით სისტემაში.</string>
+    <string name="api_error_forbidden">ამაზე წვდომა არ გაქვთ.</string>
+    <string name="api_error_invalid_request">მოთხოვნა არასწორია. გადაამოწმეთ და სცადეთ ხელახლა.</string>
+    <string name="api_error_server">ჩვენ მხარეს რაღაც შეფერხდა. სცადეთ ხელახლა.</string>
+    <string name="api_error_network">სერვერთან დაკავშირება ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="calendar_demo_mode_message">კალენდრის ინტეგრაციისთვის საჭიროა Google-ით შესვლა. გამოდით სისტემიდან და შედით თქვენი Google ანგარიშით, რომ ეს ფუნქცია გამოიყენოთ.</string>
+    <string name="server_title_call_with">ზარი: %1$s</string>
+    <string name="server_title_call_to">გამავალი ზარი: %1$s</string>
+    <string name="server_speaker_numbered">მოსაუბრე %1$d</string>
+</resources>

@@ -3,17 +3,25 @@
  * Handles async processing of recordings (transcription + summarization)
  */
 
+import { noteRecordingCompleted } from './outreachActivation.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { v4 as uuidv4 } from 'uuid';
 import Anthropic from '@anthropic-ai/sdk';
 import { dispatchRecordingCompleted } from './integrationsService.js';
+import { storeMeasuredDuration } from './recordingDuration.js';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
-import { normalizeActionItems, type ParsedSummary } from './summaryService.js';
+import { normalizeActionItems, summaryWithStoredSpeakers, type ParsedSummary } from './summaryService.js';
 import { generateSummary, type CompleteFn } from './summaryGeneration.js';
 import { resolveSummaryTemplate } from './summaryTemplates.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
-import { reportAlert, reportProviderFailure, reportProviderHttpFailure } from '../lib/alerts.js';
+import { reportAlert } from '../lib/alerts.js';
+import { getRecordingLimits } from '../config/recordingLimits.js';
+import { evaluateSummaryEligibility, countSpeechUnits } from './shortRecordingGuard.js';
+import { languageHintForRecording } from './meetingLanguage.js';
+import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
+import { speakersForSummary } from '../lib/speakers.js';
+import { transcribeAudio, isSttConfigured, getSttMode, type NormalizedTranscript, type TranscriptSegment } from './stt/index.js';
 
 export interface ProcessingJob {
   id: string;
@@ -23,23 +31,8 @@ export interface ProcessingJob {
   created_at: Date;
 }
 
-interface TranscriptSegment {
-  id: string;
-  speaker_label: string;
-  speaker_index: number;
-  text: string;
-  start_time: number;
-  end_time: number;
-  confidence: number;
-}
-
-interface TranscriptionResult {
-  segments: TranscriptSegment[];
-  fullText: string;
-  wordCount: number;
-  speakerCount: number;
-  detectedLanguage: string;
-}
+/** The shape every STT provider returns (see ./stt/types.ts). */
+type TranscriptionResult = NormalizedTranscript;
 
 // Recordings whose processing job is running inside THIS Node process right now.
 // The orphan-recovery pass uses it to avoid touching a job that is merely slow.
@@ -127,17 +120,38 @@ async function processRecordingAsync(
 
     // Step 3: Process based on file type
     let transcript: TranscriptionResult;
+    let sttProvider = 'mock';
+    let sttModel = 'mock';
+    // Length measured by the real provider (never the mock's made-up one, never a document's).
+    let measuredSeconds: number | null = null;
 
     if (isPdf) {
       // Extract text from PDF
       transcript = await extractTextFromPdf(fileData);
+      // Legacy label, kept as-is so this refactor changes no stored values (nothing reads it).
+      if (config.DEEPGRAM_API_KEY) { sttProvider = 'deepgram'; sttModel = 'nova-2'; }
       console.log(`[Processing] ${jobId}: PDF text extraction complete (${transcript.wordCount} words)`);
-    } else if (config.DEEPGRAM_API_KEY) {
-      transcript = await transcribeWithDeepgram(fileData, recording.file_path);
+    } else if (isSttConfigured()) {
+      // STT_PROVIDER=deepgram (default) | soniox | readaloud | shadow, see ./stt/index.ts.
+      // Language the user chose for the meeting this recording came from (none for uploads and for 'auto').
+      const languageHint = await languageHintForRecording(recording);
+      // userId: the recording owner (shadow comparison is opt-in per user). durationHintSeconds: lets a candidate with a length limit decline.
+      const knownSeconds = Number(recording.duration_seconds);
+      const stt = await transcribeAudio(fileData, recording.file_path, {
+        recordingId,
+        userId: recording.user_id ?? userId,
+        ...(Number.isFinite(knownSeconds) && knownSeconds > 0 ? { durationHintSeconds: knownSeconds } : {}),
+        ...(languageHint ? { languageHints: [languageHint] } : {}),
+      });
+      transcript = stt.transcript;
+      sttProvider = stt.provider;
+      sttModel = stt.model;
+      measuredSeconds = transcript.durationSeconds ?? null;
     } else {
-      console.warn(`[Processing] ${jobId}: No Deepgram API key, using mock transcription`);
+      const soniox = getSttMode() === 'soniox';
+      console.warn(`[Processing] ${jobId}: No ${soniox ? 'speech-to-text' : 'Deepgram'} API key, using mock transcription`);
       // A real user's recording would get a FAKE transcript and a 'completed' status.
-      if (process.env.NODE_ENV === 'production') reportAlert('provider_unavailable', 'DEEPGRAM_KEY_MISSING', { provider: 'deepgram' });
+      if (process.env.NODE_ENV === 'production') reportAlert('provider_unavailable', soniox ? 'STT_KEY_MISSING' : 'DEEPGRAM_KEY_MISSING', { provider: soniox ? 'soniox' : 'deepgram' });
       transcript = createMockTranscript(recording.duration_seconds || 60);
     }
 
@@ -154,17 +168,56 @@ async function processRecordingAsync(
         word_count: transcript.wordCount,
         speaker_count: transcript.speakerCount,
         language: transcript.detectedLanguage,
-        transcription_provider: config.DEEPGRAM_API_KEY ? 'deepgram' : 'mock',
-        transcription_model: config.DEEPGRAM_API_KEY ? 'nova-2' : 'mock',
+        transcription_provider: sttProvider,
+        transcription_model: sttModel,
       });
 
     if (transcriptError) {
       throw new Error(`Failed to store transcript: ${transcriptError.message}`);
     }
 
+    // The page shows recordings.duration_seconds as the length; clients that sent none (the web app) left it NULL.
+    // Fill it from the provider's measurement; never overwrites a client-reported value.
+    await storeMeasuredDuration(recordingId, measuredSeconds, recording.duration_seconds);
+
     // Step 5: Update status to transcribed
     await updateStatus(recordingId, 'transcribed');
     console.log(`[Processing] ${jobId}: Status -> transcribed`);
+
+    // Too short / no speech: keep the transcript, skip the LLM (cost, and it only writes filler) and write no summary row.
+    // The recording still ends 'completed' so every client stops polling; error_code tells them why there is no summary.
+    const eligibility = evaluateSummaryEligibility(
+      {
+        // The provider's measured length beats the client-reported one; either may be missing.
+        durationSeconds: transcript.durationSeconds && transcript.durationSeconds > 0
+          ? transcript.durationSeconds
+          : recording.duration_seconds,
+        wordCount: Math.max(transcript.wordCount, countSpeechUnits(transcript.fullText)),
+        isDocument: !!isPdf,
+      },
+      getRecordingLimits()
+    );
+    if (eligibility.eligible === false) {
+      const { error: shortError } = await supabaseAdmin
+        .from('recordings')
+        .update({
+          status: 'completed',
+          error_code: eligibility.code,
+          error_message: null,
+          processed_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          speaker_count: transcript.speakerCount,
+          word_count: transcript.wordCount,
+          language: transcript.detectedLanguage,
+        })
+        .eq('id', recordingId);
+      if (shortError) {
+        throw new Error(`Failed to update recording status: ${shortError.message}`);
+      }
+      console.log(`[Processing] ${jobId}: ${eligibility.code} (${transcript.wordCount} words), summary skipped, status -> completed`);
+      // No integration dispatch: there is no summary to deliver.
+      return;
+    }
 
     // Step 6: Update status to summarizing
     reportMeta.stage = 'summarizing';
@@ -183,13 +236,14 @@ async function processRecordingAsync(
       summary = await generateSummaryWithAnthropic(
         transcript.fullText,
         transcript.segments,
-        recording.output_language,
+        summaryLanguageCode(recording, transcript.detectedLanguage),
         resolveSummaryTemplate({
           recordingTemplate: recording.summary_template,
           userDefault: profile?.preferences?.default_summary_template,
           recordingType: recording.recording_type,
         }),
-        recordingId
+        recordingId,
+        recording.source
       );
     } else {
       console.warn(`[Processing] ${jobId}: No Anthropic API key, using mock summary`);
@@ -245,6 +299,9 @@ async function processRecordingAsync(
 
     console.log(`[Processing] ${jobId}: Completed successfully, status updated to 'completed'`);
 
+    // Outreach attribution: first completed recording = activation. Fire and forget, off unless OUTREACH_EVENTS_URL is set.
+    noteRecordingCompleted(recording.user_id ?? userId);
+
     // Fire-and-forget: integration failures must never affect processing.
     void dispatchRecordingCompleted(recordingId);
 
@@ -271,73 +328,6 @@ async function processRecordingAsync(
       reportAlert('recording_failure_cause', 'MARK_FAILED_WRITE_FAILED');
     }
   }
-}
-
-/**
- * Transcribe audio using Deepgram API
- */
-async function transcribeWithDeepgram(
-  audioData: Blob,
-  filePath: string
-): Promise<TranscriptionResult> {
-  const arrayBuffer = await audioData.arrayBuffer();
-  const buffer = Buffer.from(arrayBuffer);
-
-  // Determine content type from file extension
-  const ext = filePath.split('.').pop()?.toLowerCase() || 'm4a';
-  const contentType = ext === 'wav' ? 'audio/wav' : ext === 'mp3' ? 'audio/mpeg' : 'audio/mp4';
-
-  // Call Deepgram API with detect_language enabled for auto-detection
-  let response: Response;
-  try {
-    response = await fetch('https://api.deepgram.com/v1/listen?model=nova-2&smart_format=true&diarize=true&paragraphs=true&utterances=true&detect_language=true', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Token ${config.DEEPGRAM_API_KEY}`,
-        'Content-Type': contentType,
-      },
-      body: buffer,
-    });
-  } catch (e) {
-    reportProviderFailure('deepgram', e);
-    throw e;
-  }
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    // A rejected key or exhausted credit fails EVERY recording: classified here into one provider-wide alert.
-    reportProviderHttpFailure('deepgram', response.status);
-    throw new Error(`Deepgram API error: ${response.status} - ${errorText}`);
-  }
-
-  const result = await response.json() as any;
-
-  // Extract detected language from Deepgram response
-  const detectedLanguage = result.results?.channels?.[0]?.detected_language || 'en';
-
-  // Extract utterances/paragraphs as segments
-  const utterances = result.results?.utterances || [];
-  const segments: TranscriptSegment[] = utterances.map((u: any, index: number) => ({
-    id: uuidv4(),
-    speaker_label: `Speaker ${u.speaker || 0}`,
-    speaker_index: u.speaker || 0,
-    text: u.transcript || '',
-    start_time: u.start || 0,
-    end_time: u.end || 0,
-    confidence: u.confidence || 0.9,
-  }));
-
-  // Extract full transcript
-  const fullText = result.results?.channels?.[0]?.alternatives?.[0]?.transcript || '';
-
-  // Count words
-  const wordCount = fullText.split(/\s+/).filter((w: string) => w.length > 0).length;
-
-  // Count unique speakers
-  const speakers = new Set(segments.map((s: TranscriptSegment) => s.speaker_index));
-  const speakerCount = Math.max(1, speakers.size);
-
-  return { segments, fullText, wordCount, speakerCount, detectedLanguage };
 }
 
 /**
@@ -458,35 +448,6 @@ function formatTimestamp(seconds: number): string {
 }
 
 /**
- * Map a BCP-47 language code (or display name) to a human-readable language name
- * for prompting. Returns null for unrecognized / "auto" / empty values.
- */
-function languageNameForCode(code: string | null | undefined): string | null {
-  if (!code) return null;
-  const normalized = code.trim().toLowerCase();
-  if (!normalized || normalized === 'auto') return null;
-  const base = normalized.split(/[-_]/)[0];
-  const map: Record<string, string> = {
-    en: 'English',
-    es: 'Spanish',
-    fr: 'French',
-    de: 'German',
-    pt: 'Portuguese',
-    it: 'Italian',
-    ja: 'Japanese',
-    ko: 'Korean',
-    zh: 'Chinese',
-    hi: 'Hindi',
-    ar: 'Arabic',
-    ru: 'Russian',
-    nl: 'Dutch',
-    pl: 'Polish',
-    tr: 'Turkish',
-  };
-  return base ? (map[base] ?? null) : null;
-}
-
-/**
  * Generate summary using Anthropic API
  */
 export async function generateSummaryWithAnthropic(
@@ -494,16 +455,20 @@ export async function generateSummaryWithAnthropic(
   segments: TranscriptSegment[],
   outputLanguage?: string | null,
   templateId?: string | null,
-  recordingId?: string | null
+  recordingId?: string | null,
+  source?: string | null
 ): Promise<ParsedSummary> {
   const anthropic = instrumentAnthropic(new Anthropic({ apiKey: config.ANTHROPIC_API_KEY }));
 
+  // The model sees speakers counted from 1; summaryWithStoredSpeakers puts its reply back into the stored numbering.
+  const speakers = speakersForSummary(segments);
+
   // Speaker-labelled turns. Up to 100k characters this is one call; longer transcripts are summarised in
   // chunks (never truncated), see summaryGeneration.ts.
-  const turns = formatSpeakerTurns(segments);
+  const turns = formatSpeakerTurns(speakers.segments);
 
   // Get unique speakers for the prompt
-  const uniqueSpeakers = [...new Set(segments.map(s => s.speaker_label))];
+  const uniqueSpeakers = [...new Set(speakers.segments.map(s => s.speaker_label))];
 
   // One literal feature label per call site (the llm-usage source guard checks them).
   const complete: CompleteFn = async ({ kind, system, user, maxTokens }) => {
@@ -525,15 +490,17 @@ export async function generateSummaryWithAnthropic(
     };
   };
 
-  return generateSummary({
+  const parsed = await generateSummary({
     turns,
     speakers: uniqueSpeakers,
     templateId,
     languageName: languageNameForCode(outputLanguage),
     complete,
     recordingId,
+    source,
     model: config.SUMMARY_MODEL,
   });
+  return summaryWithStoredSpeakers(parsed, speakers.restore);
 }
 
 /**
@@ -579,6 +546,7 @@ function createMockTranscript(durationSeconds: number): TranscriptionResult {
     wordCount,
     speakerCount: 2,
     detectedLanguage: 'en',
+    durationSeconds,
   };
 }
 

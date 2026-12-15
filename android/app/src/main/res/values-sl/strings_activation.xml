@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Posnemite 30 sekund česar koli, tudi samo svoj govor, in glejte, kako se prikaže vaš povzetek.</string>
+    <string name="first_run_mic_note">Mikrofon uporabljamo samo med snemanjem.</string>
+    <string name="first_run_record">Tapnite za snemanje</string>
+    <string name="first_run_see_sample">Ali si najprej oglejte vzorčni sestanek</string>
+    <string name="sample_cta_title">Zdaj poskusite še sami</string>
+    <string name="sample_cta_button">Posnemite svojega</string>
+    <string name="sample_chat_locked">Posnemite svoj sestanek, da mu lahko postavljate vprašanja.</string>
+    <string name="sample_badge">Vzorec, izmišljen</string>
+</resources>

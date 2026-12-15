@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">A hallgatáshoz mikrofonengedély szükséges.</string>
+    <string name="voice_heard_nothing">Nem hallottam semmit.</string>
+    <string name="voice_recognition_unavailable">A beszédfelismerés nem érhető el ezen a telefonon.</string>
+    <string name="voice_listening_failed">A hallgatás nem sikerült. Próbálja újra.</string>
+    <string name="speech_error_unavailable">A beszédfelismerés nem érhető el ezen az eszközön</string>
+    <string name="coach_unlock_credits_failed">Nem sikerült feloldani a kreditet: %1$s</string>
+    <string name="coach_subscription_unavailable">Az előfizetés még nem érhető el. Kérjük, próbálja újra egy pillanat múlva.</string>
+</resources>

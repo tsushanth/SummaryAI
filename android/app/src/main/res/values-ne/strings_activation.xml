@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">जे भए पनि ३० सेकेन्ड रेकर्ड गर्नुहोस्, तपाईं आफैँ बोले पनि हुन्छ, र आफ्नो सारांश देखा पर्न हेर्नुहोस्।</string>
+    <string name="first_run_mic_note">हामी तपाईंले रेकर्ड गरिरहँदा मात्र माइक्रोफोन प्रयोग गर्छौं।</string>
+    <string name="first_run_record">रेकर्ड गर्न ट्याप गर्नुहोस्</string>
+    <string name="first_run_see_sample">वा पहिले नमुना बैठक हेर्नुहोस्</string>
+    <string name="sample_cta_title">अब आफ्नो प्रयास गर्नुहोस्</string>
+    <string name="sample_cta_button">आफ्नै रेकर्ड गर्नुहोस्</string>
+    <string name="sample_chat_locked">प्रश्न सोध्न आफ्नै बैठक रेकर्ड गर्नुहोस्।</string>
+    <string name="sample_badge">नमुना, काल्पनिक</string>
+</resources>

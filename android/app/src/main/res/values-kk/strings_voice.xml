@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Дауыспен қосу немесе сұрау</string>
+    <string name="voice_entry_debrief">Қорытындыны тыңдау</string>
+    <string name="voice_sheet_title">Қолсыз басқару</string>
+    <string name="voice_listening">Тыңдап тұр…</string>
+    <string name="voice_working">Бір сәт…</string>
+    <string name="voice_speaking">Айтып жатыр…</string>
+    <string name="voice_heard_label">Мен естідім</string>
+    <string name="voice_save">Сақтау</string>
+    <string name="voice_edit">Өзгерту</string>
+    <string name="voice_cancel">Бас тарту</string>
+    <string name="voice_undo">Болдырмау</string>
+    <string name="voice_close">Дайын</string>
+    <string name="voice_add_to_calendar">Күнтізбеге қосу</string>
+    <string name="voice_email_this">Электрондық поштамен жіберу</string>
+    <string name="voice_outward_note">Күнтізбе немесе пошта қолданбасы ашылады. Сол жерде түртпейінше ештеңе жіберілмейді.</string>
+    <string name="voice_try_hint">Мынаны байқап көріңіз: \"жәшікті жұмаға дейін жіберу әрекетін қос\", \"ашық әрекеттерім қандай\" немесе \"бюджет тармағын орындалды деп белгіле\".</string>
+    <string name="voice_no_calendar_app">Күнтізбе қолданбасы табылмады.</string>
+    <string name="voice_no_mail_app">Пошта қолданбасы табылмады.</string>
+</resources>

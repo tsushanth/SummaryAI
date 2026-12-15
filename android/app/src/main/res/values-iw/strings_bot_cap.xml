@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">השתמשתם בזמן הבוט של החודש. הוא יתאפס ב-%1$s. עדיין אפשר להקליט פגישות בעצמכם.</string>
+    <string name="error_bot_cap_reached_no_date">השתמשתם בזמן הבוט של החודש. הוא יתאפס בתחילת החודש הבא. עדיין אפשר להקליט פגישות בעצמכם.</string>
+</resources>

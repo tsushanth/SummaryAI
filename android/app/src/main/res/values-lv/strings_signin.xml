@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Pieteikšanās netika pieņemta (%1$s). Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="calendar_return_connected">%1$s pievienots.</string>
+    <string name="calendar_return_cancelled">Kalendārs nav pievienots: piekļuve netika piešķirta.</string>
+    <string name="calendar_return_expired">Kalendārs nav pievienots: pieteikšanās ilga pārāk ilgi vai jau tika izmantota. Lūdzu, pievienojiet vēlreiz.</string>
+    <string name="calendar_return_admin_approval">Jūsu darba vai skolas kontam administratoram ir jāapstiprina Meeting Mind. Jautājiet savai IT komandai vai pievienojiet personīgo kontu.</string>
+    <string name="calendar_return_failed">Kalendārs nav pievienots. Lūdzu, mēģiniet vēlreiz pēc dažām minūtēm.</string>
+    <string name="calendar_no_browser">Nav atrasta neviena tīmekļa pārlūkprogramma, ar ko atvērt pieteikšanās lapu.</string>
+</resources>

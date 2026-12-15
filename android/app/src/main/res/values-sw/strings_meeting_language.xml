@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Lugha ya unukuzi</string>
+    <string name="meeting_language_auto">Gundua kiotomatiki</string>
+    <string name="meeting_language_hint">Gundua kiotomatiki hufaa kwa mikutano mingi. Chagua lugha ikiwa manukuu hayako sahihi. Chaguo lako hukumbukwa.</string>
+    <string name="meeting_language_dialog_title">Lugha ya unukuzi</string>
+    <string name="meeting_language_change">Badilisha lugha</string>
+    <string name="meeting_language_active">Lugha: %1$s</string>
+    <string name="meeting_language_changed">Lugha ya unukuzi imewekwa kuwa %1$s</string>
+    <string name="meeting_language_change_note">Inatumika kwa hotuba kuanzia sasa.</string>
+    <string name="meeting_language_switch_unavailable">Mkutano huu hauwezi kubadilisha lugha ukiwa wa moja kwa moja</string>
+    <string name="meeting_language_switch_failed">Imeshindwa kubadilisha lugha. Tafadhali jaribu tena.</string>
+    <string name="meeting_language_hint_auto_english_live">Gundua kiotomatiki hutambua lugha ya manukuu ya mwisho. Manukuu ya moja kwa moja hubaki kwa Kiingereza isipokuwa uchague lugha.</string>
+    <string name="meeting_language_hint_delayed">Manukuu ya moja kwa moja kwa lugha hii yanaweza kuchelewa kwa dakika %1$s. Manukuu ya mwisho pia hutumia lugha hii, kwa hiyo weka Gundua kiotomatiki kwa mikutano yenye lugha mchanganyiko.</string>
+    <string name="meeting_language_reason_fixed">Lugha ya moja kwa moja iliwekwa bot ilipojiunga na haiwezi kubadilishwa wakati wa mkutano huu.</string>
+    <string name="meeting_language_reason_not_live">Lugha inaweza kubadilishwa tu wakati bot iko kwenye mkutano.</string>
+    <string name="meeting_language_switch_not_live">Bot haiko kwenye mkutano kwa sasa, kwa hiyo lugha haiwezi kubadilishwa.</string>
+    <string name="meeting_language_saved_not_live">%1$s imehifadhiwa kwa manukuu ya mwisho, lakini manukuu ya moja kwa moja hayakuweza kubadilishwa kwa sasa.</string>
+</resources>

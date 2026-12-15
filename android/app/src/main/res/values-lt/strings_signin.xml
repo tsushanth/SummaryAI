@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Prisijungimas nepriimtas (%1$s). Bandykite dar kartą.</string>
+    <string name="calendar_return_connected">%1$s prijungtas.</string>
+    <string name="calendar_return_cancelled">Kalendorius neprijungtas: prieiga nesuteikta.</string>
+    <string name="calendar_return_expired">Kalendorius neprijungtas: prisijungimas truko per ilgai arba jau buvo panaudotas. Prijunkite iš naujo.</string>
+    <string name="calendar_return_admin_approval">Jūsų darbo ar mokymo įstaigos paskyrai reikia administratoriaus pritarimo naudoti Meeting Mind. Kreipkitės į IT komandą arba prijunkite asmeninę paskyrą.</string>
+    <string name="calendar_return_failed">Kalendorius neprijungtas. Bandykite dar kartą po kelių minučių.</string>
+    <string name="calendar_no_browser">Nerasta naršyklės prisijungimo puslapiui atidaryti.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Потребна е дозвола за микрофонот за да слушам.</string>
+    <string name="voice_heard_nothing">Не слушнав ништо.</string>
+    <string name="voice_recognition_unavailable">Препознавањето говор не е достапно на овој телефон.</string>
+    <string name="voice_listening_failed">Слушањето не успеа. Обидете се повторно.</string>
+    <string name="speech_error_unavailable">Препознавањето говор не е достапно на овој уред</string>
+    <string name="coach_unlock_credits_failed">Кредитите не можеа да се отклучат: %1$s</string>
+    <string name="coach_subscription_unavailable">Претплатата сè уште не е достапна. Обидете се повторно за момент.</string>
+</resources>

@@ -14,6 +14,8 @@ import { triggerProcessing } from '../services/processingService.js';
 import { SUMMARY_TEMPLATE_IDS } from '../services/summaryTemplates.js';
 import { normalizeActionItems } from '../services/summaryService.js';
 import { computeMeetingAnalytics } from '../services/meetingAnalytics.js';
+import { summaryStateFor, TOO_SHORT_CODE, NO_SPEECH_CODE } from '../services/shortRecordingGuard.js';
+import { getRecordingLimits } from '../config/recordingLimits.js';
 import questionsRouter from './questions.js';
 import { normalizeTags, createRateLimiter } from '../lib/shareToken.js';
 import {
@@ -212,7 +214,7 @@ router.post(
       .single();
 
     if (fetchError || !recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     // Verify status is 'uploading'
@@ -402,10 +404,11 @@ router.get(
       .single();
 
     if (recordingError || !recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     const response: GetRecordingResponse = { recording };
+    let hasSummary = false;
 
     // Fetch transcript if requested and available
     if (includeTranscript && ['transcribed', 'summarizing', 'completed'].includes(recording.status)) {
@@ -431,8 +434,23 @@ router.get(
       if (summary) {
         // Older rows stored action items with only `task`; clients read `title` or `task`.
         response.summary = { ...summary, action_items: normalizeActionItems(summary.action_items) };
+        hasSummary = true;
       }
+    } else if (
+      recording.status === 'completed' &&
+      (recording.error_code === TOO_SHORT_CODE || recording.error_code === NO_SPEECH_CODE)
+    ) {
+      // A short clip has no summary row unless the user regenerated one; only then is it 'ready'.
+      const { data: existing } = await supabaseAdmin
+        .from('summaries')
+        .select('id')
+        .eq('recording_id', recordingId)
+        .maybeSingle();
+      hasSummary = !!existing;
     }
+
+    // Additive fields (old clients ignore unknown keys): why there is, or is not, a summary.
+    Object.assign(response, summaryStateFor(recording, hasSummary, getRecordingLimits()));
 
     // Generate signed audio URL if recording is processed AND has an audio file
     // (recordings stitched from live_transcripts have no file_path; createSignedUrl
@@ -491,7 +509,7 @@ router.patch(
       .single();
 
     if (!existing) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     // A folder can only be a folder the caller owns
@@ -559,7 +577,7 @@ router.patch(
       .single();
 
     if (!recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     // Check if transcript exists
@@ -570,7 +588,7 @@ router.patch(
       .single();
 
     if (!existingTranscript) {
-      throw Errors.notFound('Transcript');
+      throw Errors.notFound('Transcript', 'TRANSCRIPT_NOT_FOUND');
     }
 
     // Update speaker_names in transcript
@@ -585,7 +603,7 @@ router.patch(
 
     if (error || !transcript) {
       console.error('Failed to update speaker names:', error);
-      throw Errors.internal('Failed to update speaker names');
+      throw Errors.internal('Failed to update speaker names', 'SPEAKER_NAMES_UPDATE_FAILED');
     }
 
     res.status(200).json({ transcript });
@@ -607,14 +625,14 @@ router.get(
       .eq('id', recordingId)
       .eq('user_id', userId)
       .single();
-    if (!recording) throw Errors.notFound('Recording');
+    if (!recording) throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
 
     const { data: transcript } = await supabaseAdmin
       .from('transcripts')
       .select('segments, speaker_names')
       .eq('recording_id', recordingId)
       .maybeSingle();
-    if (!transcript) throw Errors.notFound('Transcript');
+    if (!transcript) throw Errors.notFound('Transcript', 'TRANSCRIPT_NOT_FOUND');
 
     res.json({ analytics: computeMeetingAnalytics(transcript.segments, transcript.speaker_names) });
   })
@@ -640,7 +658,7 @@ router.post(
       .single();
 
     if (!recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     // Delete old transcript and summary so processing creates fresh ones
@@ -682,7 +700,7 @@ router.post(
       .single();
 
     if (!recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     await supabaseAdmin.from('transcripts').delete().eq('recording_id', recordingId);
@@ -719,7 +737,7 @@ router.delete(
       .single();
 
     if (!recording) {
-      throw Errors.notFound('Recording');
+      throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
     // Delete from storage
@@ -740,7 +758,7 @@ router.delete(
 
     if (deleteError) {
       console.error('Failed to delete recording:', deleteError);
-      throw Errors.internal('Failed to delete recording');
+      throw Errors.internal('Failed to delete recording', 'RECORDING_DELETE_FAILED');
     }
 
     res.status(204).send();

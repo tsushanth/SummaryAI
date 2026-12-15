@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Hyrja nuk u pranua (%1$s). Provoni përsëri.</string>
+    <string name="calendar_return_connected">%1$s u lidh.</string>
+    <string name="calendar_return_cancelled">Kalendari nuk u lidh: nuk u dha qasja.</string>
+    <string name="calendar_return_expired">Kalendari nuk u lidh: hyrja zgjati shumë ose ishte përdorur tashmë. Lidheni përsëri.</string>
+    <string name="calendar_return_admin_approval">Llogaria juaj e punës ose e shkollës kërkon që një administrator të miratojë Meeting Mind. Pyesni ekipin tuaj të IT-së ose lidhni një llogari personale.</string>
+    <string name="calendar_return_failed">Kalendari nuk u lidh. Provoni përsëri pas disa minutash.</string>
+    <string name="calendar_no_browser">Nuk u gjet asnjë shfletues uebi për të hapur faqen e hyrjes.</string>
+</resources>

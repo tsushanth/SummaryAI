@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">ਸਾਈਨ-ਇਨ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤਾ ਗਿਆ (%1$s)। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="calendar_return_connected">%1$s ਕਨੈਕਟ ਹੋ ਗਿਆ।</string>
+    <string name="calendar_return_cancelled">ਕੈਲੰਡਰ ਕਨੈਕਟ ਨਹੀਂ ਹੋਇਆ: ਪਹੁੰਚ ਨਹੀਂ ਦਿੱਤੀ ਗਈ।</string>
+    <string name="calendar_return_expired">ਕੈਲੰਡਰ ਕਨੈਕਟ ਨਹੀਂ ਹੋਇਆ: ਸਾਈਨ-ਇਨ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੱਗ ਗਿਆ ਜਾਂ ਇਹ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਚੁੱਕਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="calendar_return_admin_approval">ਤੁਹਾਡੇ ਕੰਮ ਜਾਂ ਸਕੂਲ ਦੇ ਖਾਤੇ ਲਈ Meeting Mind ਨੂੰ ਮਨਜ਼ੂਰ ਕਰਨ ਵਾਸਤੇ ਪ੍ਰਸ਼ਾਸਕ ਦੀ ਲੋੜ ਹੈ। ਆਪਣੀ IT ਟੀਮ ਨੂੰ ਪੁੱਛੋ, ਜਾਂ ਨਿੱਜੀ ਖਾਤਾ ਕਨੈਕਟ ਕਰੋ।</string>
+    <string name="calendar_return_failed">ਕੈਲੰਡਰ ਕਨੈਕਟ ਨਹੀਂ ਹੋਇਆ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਮਿੰਟਾਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="calendar_no_browser">ਸਾਈਨ-ਇਨ ਪੰਨਾ ਖੋਲ੍ਹਣ ਲਈ ਕੋਈ ਵੈੱਬ ਬ੍ਰਾਊਜ਼ਰ ਨਹੀਂ ਮਿਲਿਆ।</string>
+</resources>

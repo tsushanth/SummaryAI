@@ -1,6 +1,5 @@
 /**
- * Heartbeats and a watchdog for the background loops (BotJoinReconciler, StuckRecovery, BotRecordingReconciler,
- * OrphanRecovery). Before this, a pass that threw, or a loop that never started or hung, only wrote a console line.
+ * Heartbeats and a watchdog for the background loops (EXPECTED_LOOPS below). Before this, a pass that threw, or a loop that never started or hung, only wrote a console line.
  *
  *  - runLoopPass(name, fn): runs one pass, records a heartbeat on success, reports a thrown pass.
  *  - reportLoopScanError(name): for scan queries that return { error } instead of throwing (the pass "succeeds" but did nothing).
@@ -16,7 +15,15 @@ const loops = new Map<string, LoopState>();
 const bootedAt = Date.now();
 let watchdog: NodeJS.Timeout | null = null;
 
-export const EXPECTED_LOOPS = ['BotJoinReconciler', 'StuckRecovery', 'BotRecordingReconciler', 'OrphanRecovery', 'PipelineInvariants'] as const;
+export const EXPECTED_LOOPS = [
+  'BotJoinReconciler', 'StuckRecovery', 'BotRecordingReconciler', 'OrphanRecovery', 'PipelineInvariants', 'AbandonedUploads', 'AccountPurgeRetry', 'FirstRecordingAlert',
+  'CalendarConnectAlert',
+] as const;
+
+/** Loops that only exist when their feature is configured: watched from the moment they are announced. */
+const optionalLoops = new Set<string>();
+export function expectLoop(name: string): void { optionalLoops.add(name); }
+const allExpected = (): string[] => [...EXPECTED_LOOPS, ...optionalLoops];
 
 export function registerLoop(name: string, intervalMs: number): void {
   const now = Date.now();
@@ -54,7 +61,7 @@ export function reportLoopInitFailure(name: string): void {
 
 export interface LoopStatus { name: string; minutesSinceHeartbeat: number | null; stale: boolean }
 
-export function getLoopStatus(now: number = Date.now(), expected: readonly string[] = EXPECTED_LOOPS): LoopStatus[] {
+export function getLoopStatus(now: number = Date.now(), expected: readonly string[] = allExpected()): LoopStatus[] {
   return expected.map((name) => {
     const l = loops.get(name);
     if (!l) {
@@ -66,7 +73,7 @@ export function getLoopStatus(now: number = Date.now(), expected: readonly strin
   });
 }
 
-export function checkLoops(now: number = Date.now(), expected: readonly string[] = EXPECTED_LOOPS): LoopStatus[] {
+export function checkLoops(now: number = Date.now(), expected: readonly string[] = allExpected()): LoopStatus[] {
   const status = getLoopStatus(now, expected);
   for (const s of status) {
     if (!s.stale) continue;
@@ -87,5 +94,6 @@ export function startLoopWatchdog(): void {
 /** Test hook. */
 export function resetLoopMonitor(): void {
   loops.clear();
+  optionalLoops.clear();
   if (watchdog) { clearInterval(watchdog); watchdog = null; }
 }

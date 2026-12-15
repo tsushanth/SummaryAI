@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ट्रान्सक्रिप्सन भाषा</string>
+    <string name="meeting_language_auto">स्वतः पहिचान</string>
+    <string name="meeting_language_hint">स्वतः पहिचान धेरैजसो मिटिङमा राम्ररी काम गर्छ। ट्रान्सक्रिप्ट गलत आएमा भाषा छान्नुहोस्। तपाईंको रोजाइ सम्झिइन्छ।</string>
+    <string name="meeting_language_dialog_title">ट्रान्सक्रिप्सन भाषा</string>
+    <string name="meeting_language_change">भाषा बदल्नुहोस्</string>
+    <string name="meeting_language_active">भाषा: %1$s</string>
+    <string name="meeting_language_changed">ट्रान्सक्रिप्सन भाषा %1$s मा सेट गरियो</string>
+    <string name="meeting_language_change_note">अबदेखि बोलिने कुरामा लागू हुन्छ।</string>
+    <string name="meeting_language_switch_unavailable">यो मिटिङ लाइभ रहँदा भाषा बदल्न सकिँदैन</string>
+    <string name="meeting_language_switch_failed">भाषा बदल्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="meeting_language_hint_auto_english_live">स्वतः पहिचानले अन्तिम ट्रान्सक्रिप्टका लागि भाषा पत्ता लगाउँछ। भाषा नछानेसम्म लाइभ क्याप्सनहरू अङ्ग्रेजीमै रहन्छन्।</string>
+    <string name="meeting_language_hint_delayed">यो भाषामा लाइभ क्याप्सनहरू %1$s मिनेट ढिलो आउन सक्छन्। अन्तिम ट्रान्सक्रिप्टमा पनि यही भाषा प्रयोग हुन्छ, त्यसैले मिश्रित भाषाका मिटिङका लागि स्वतः पहिचान नै राख्नुहोस्।</string>
+    <string name="meeting_language_reason_fixed">लाइभ भाषा बोट सहभागी हुँदा सेट गरिएको थियो र यो मिटिङमा बदल्न सकिँदैन।</string>
+    <string name="meeting_language_reason_not_live">बोट मिटिङमा हुँदा मात्र भाषा बदल्न सकिन्छ।</string>
+    <string name="meeting_language_switch_not_live">बोट अहिले मिटिङमा छैन, त्यसैले भाषा बदल्न सकिँदैन।</string>
+    <string name="meeting_language_saved_not_live">अन्तिम ट्रान्सक्रिप्टका लागि %1$s सुरक्षित गरियो, तर लाइभ ट्रान्सक्रिप्ट अहिले बदल्न सकिएन।</string>
+</resources>

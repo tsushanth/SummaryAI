@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">የተግባር ንጥሎች</string>
+    <string name="ui_notes">ማስታወሻዎች</string>
+    <string name="ui_loading">በመጫን ላይ</string>
+    <string name="ui_transcript_jump_to">ወደ %1$s ዝለል</string>
+    <string name="ui_transcript_speaker_line">%1$s በ%2$s፦ %3$s</string>
+    <string name="ui_speakers_label">ተናጋሪዎች</string>
+    <string name="ui_no_recordings_title">እስካሁን ምንም ቀረጻ የለም</string>
+    <string name="ui_no_results_title">ተመሳሳይ ቀረጻዎች የሉም</string>
+    <string name="ui_clear_search">ፍለጋን አጽዳ</string>
+    <string name="ui_detailed_summary">ዝርዝር ማጠቃለያ</string>
+</resources>

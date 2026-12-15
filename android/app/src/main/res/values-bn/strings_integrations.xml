@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">সারসংক্ষেপ অন্যত্র পাঠান</string>
+    <string name="integrations_desc">প্রতিটি মিটিং প্রসেস হওয়ার পর MeetingMind সারসংক্ষেপ ও করণীয় কাজ একটি Webhook, Slack বা Notion-এ পাঠাতে পারে। সিক্রেট এনক্রিপ্টেড অবস্থায় সংরক্ষিত থাকে এবং আর কখনও দেখানো হয় না।</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) ঠিকানা</string>
+    <string name="integration_webhook_secret">সাইনিং সিক্রেট (ঐচ্ছিক)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ইনকামিং Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ইন্টিগ্রেশন টোকেন</string>
+    <string name="integration_notion_database">Notion ডেটাবেস ID</string>
+    <string name="integration_connected">সংযুক্ত</string>
+    <string name="integration_last_delivery">সর্বশেষ ডেলিভারি: %1$s</string>
+    <string name="integration_leave_to_keep">পরিবর্তন করতে নতুন মান লিখুন</string>
+    <string name="integration_save">সংরক্ষণ করুন</string>
+    <string name="integration_test">টেস্ট পাঠান</string>
+    <string name="integration_remove">সরান</string>
+    <string name="integrations_saved">সংরক্ষিত হয়েছে।</string>
+    <string name="integrations_removed">সরানো হয়েছে।</string>
+    <string name="integrations_test_delivered">টেস্ট পাঠানো হয়েছে।</string>
+    <string name="integrations_test_failed">টেস্ট ব্যর্থ হয়েছে।</string>
+    <string name="integrations_load_failed">ইন্টিগ্রেশন লোড করা যায়নি।</string>
+    <string name="integrations_save_failed">সংরক্ষণ করা যায়নি।</string>
+    <string name="integrations_remove_failed">সরানো যায়নি।</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">মিটিং রেকর্ড করুন</string>
+    <string name="widget_record_label">রেকর্ড</string>
+    <string name="widget_description">হোম স্ক্রিন থেকে রেকর্ডিং শুরু করুন</string>
+    <string name="analytics_title">কথা বলার সময়</string>
+    <string name="analytics_questions">প্রশ্ন: %1$d</string>
+    <string name="analytics_words">শব্দ: %1$d</string>
+    <string name="analytics_longest_monologue">দীর্ঘতম একক বক্তব্য: %1$s (%2$s)</string>
+</resources>

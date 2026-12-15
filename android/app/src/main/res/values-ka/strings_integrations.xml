@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">შეჯამებების სხვაგან გაგზავნა</string>
+    <string name="integrations_desc">ყოველი შეხვედრის დამუშავების შემდეგ MeetingMind-ს შეუძლია შეჯამება და სამოქმედო პუნქტები გააგზავნოს Webhook-ზე, Slack-ში ან Notion-ში. საიდუმლო მონაცემები დაშიფრულად ინახება და აღარასოდეს ჩანს.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL მისამართი (https)</string>
+    <string name="integration_webhook_secret">ხელმოწერის საიდუმლო (არასავალდებულო)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack-ის შემომავალი Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion-ის ინტეგრაციის ტოკენი</string>
+    <string name="integration_notion_database">Notion-ის მონაცემთა ბაზის ID</string>
+    <string name="integration_connected">დაკავშირებულია</string>
+    <string name="integration_last_delivery">ბოლო მიწოდება: %1$s</string>
+    <string name="integration_leave_to_keep">შესაცვლელად შეიყვანეთ ახალი მნიშვნელობა</string>
+    <string name="integration_save">შენახვა</string>
+    <string name="integration_test">ტესტის გაგზავნა</string>
+    <string name="integration_remove">წაშლა</string>
+    <string name="integrations_saved">შენახულია.</string>
+    <string name="integrations_removed">წაიშალა.</string>
+    <string name="integrations_test_delivered">ტესტი გაიგზავნა.</string>
+    <string name="integrations_test_failed">ტესტი ვერ შესრულდა.</string>
+    <string name="integrations_load_failed">ინტეგრაციების ჩატვირთვა ვერ მოხერხდა.</string>
+    <string name="integrations_save_failed">შენახვა ვერ მოხერხდა.</string>
+    <string name="integrations_remove_failed">წაშლა ვერ მოხერხდა.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">შეხვედრის ჩაწერა</string>
+    <string name="widget_record_label">ჩაწერა</string>
+    <string name="widget_description">დაიწყეთ ჩაწერა მთავარი ეკრანიდან</string>
+    <string name="analytics_title">საუბრის დრო</string>
+    <string name="analytics_questions">კითხვები: %1$d</string>
+    <string name="analytics_words">სიტყვები: %1$d</string>
+    <string name="analytics_longest_monologue">ყველაზე გრძელი მონოლოგი: %1$s (%2$s)</string>
+</resources>

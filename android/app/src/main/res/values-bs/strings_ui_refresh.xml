@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Zadaci</string>
+    <string name="ui_notes">Bilješke</string>
+    <string name="ui_loading">Učitavanje</string>
+    <string name="ui_transcript_jump_to">Idi na %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s u %2$s: %3$s</string>
+    <string name="ui_speakers_label">Govornici</string>
+    <string name="ui_no_recordings_title">Još nema snimaka</string>
+    <string name="ui_no_results_title">Nema odgovarajućih snimaka</string>
+    <string name="ui_clear_search">Obriši pretragu</string>
+    <string name="ui_detailed_summary">Detaljan sažetak</string>
+</resources>

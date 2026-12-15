@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Απαιτείται άδεια μικροφώνου για να ακούσω.</string>
+    <string name="voice_heard_nothing">Δεν άκουσα τίποτα.</string>
+    <string name="voice_recognition_unavailable">Η αναγνώριση ομιλίας δεν είναι διαθέσιμη σε αυτό το τηλέφωνο.</string>
+    <string name="voice_listening_failed">Η ακρόαση απέτυχε. Δοκιμάστε ξανά.</string>
+    <string name="speech_error_unavailable">Η αναγνώριση ομιλίας δεν είναι διαθέσιμη σε αυτή τη συσκευή</string>
+    <string name="coach_unlock_credits_failed">Δεν ήταν δυνατή η ενεργοποίηση των πιστώσεων: %1$s</string>
+    <string name="coach_subscription_unavailable">Η συνδρομή δεν είναι ακόμη διαθέσιμη. Δοκιμάστε ξανά σε λίγο.</string>
+</resources>

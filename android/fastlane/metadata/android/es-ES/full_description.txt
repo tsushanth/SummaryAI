@@ -1,53 +1,33 @@
-Meeting Mind - Grabadora de Reuniones con IA y Transcripción
+Meeting Mind: notas de reuniones con IA en muchos idiomas
 
-Transforma la manera en que capturas y recuerdas cada reunión, clase y conversación. Meeting Mind utiliza inteligencia artificial avanzada para grabar, transcribir y resumir tu audio, para que nunca más te pierdas detalles importantes.
+Graba una reunión, una clase o una entrevista y obtén una transcripción, un resumen y una lista de tareas. Meeting Mind es gratis: sin tarjeta y sin suscripción.
 
-FUNCIONES PRINCIPALES
+QUÉ PUEDES HACER
+- Graba en persona con el micrófono del teléfono.
+- Envía el bot de Meeting Mind a una reunión de Zoom, Google Meet o Microsoft Teams. El bot se une como un participante visible llamado Meeting Mind. El tiempo del bot tiene un límite mensual.
+- Obtén un resumen, los puntos clave y las tareas de cada grabación.
+- Busca en tus grabaciones y haz preguntas sobre una reunión.
+- Mira quién dijo qué: la transcripción identifica a los hablantes y puedes cambiarles el nombre.
+- Usa la app web en meetingmind.org con la misma cuenta. Allí también puedes subir archivos de audio que ya tengas.
 
-Transcripción Instantánea
-Graba cualquier reunión, clase o conversación y obtén transcripciones precisas con IA de última generación. Compatible con múltiples hablantes y detección automática de interlocutores.
+TRANSCRIPCIONES EN 30 IDIOMAS
+Meeting Mind detecta el idioma hablado y escribe la transcripción en ese idioma: alemán, búlgaro, catalán, checo, chino (mandarín), coreano, danés, eslovaco, español, finés, francés, griego, hindi, húngaro, indonesio, inglés, italiano, japonés, lituano, malayo, neerlandés, noruego, polaco, portugués, ruso, sueco, tailandés, turco, ucraniano y vietnamita.
+- En cada grabación se detecta un idioma principal.
+- En una reunión en línea también puedes elegir el idioma antes de que entre el bot.
 
-Resúmenes Inteligentes
-¿No tienes tiempo para leer transcripciones extensas? Obtén resúmenes concisos generados por IA que capturan los puntos clave, decisiones y momentos importantes.
+IDIOMA DEL RESUMEN
+Los resúmenes se escriben en el idioma de la grabación. Al grabar o subir un archivo en la app web, puedes escoger en su lugar uno de 15 idiomas de resumen, incluido el español.
 
-Tareas Pendientes
-No vuelvas a olvidar los seguimientos. Meeting Mind extrae automáticamente las tareas y pendientes de tus conversaciones, ayudándote a cumplir con tus compromisos.
+LA APP EN TU IDIOMA
+La app para Android está disponible en 27 idiomas. Puedes cambiar el idioma de la app en Ajustes.
 
-Archivo con Búsqueda
-Todas tus grabaciones están organizadas y son fáciles de buscar. Encuentra rápidamente esa conversación importante de hace semanas buscando en las transcripciones.
+AI COACH
+El coaching en directo de AI Coach durante las reuniones con el bot es opcional y usa créditos aparte. Todo lo demás de arriba es gratis.
 
-Graba en Cualquier Lugar
-Usa Meeting Mind para reuniones de trabajo y llamadas de equipo, clases y conferencias, entrevistas y consultas, notas de voz personales y llamadas telefónicas.
+CONVIENE SABER
+- Eres responsable de avisar a las personas de que estás grabando y de cumplir las leyes de grabación de tu zona. En algunos lugares se exige el consentimiento de todos.
+- La calidad de la transcripción depende del audio: funciona mejor con voces claras y poco ruido de fondo.
+- Las grabaciones muy cortas no reciben resumen. Habla un poco más o sube un audio más largo en la app web.
+- Las grabaciones las procesan los servicios de IA y de transcripción que se indican en nuestra política de privacidad.
 
-Sincronización Entre Dispositivos
-Tus grabaciones y transcripciones se sincronizan de forma segura en la nube, accesibles desde cualquier dispositivo.
-
-CÓMO FUNCIONA
-
-Toca para comenzar a grabar
-Meeting Mind captura audio de alta calidad
-La IA procesa y transcribe tu grabación
-Revisa tu transcripción, resumen y tareas pendientes
-Busca y consulta en cualquier momento
-
-¿POR QUÉ MEETING MIND?
-
-Ahorra Tiempo - Deja de tomar notas manualmente. Concéntrate en la conversación mientras Meeting Mind captura todo.
-
-No Te Pierdas Detalles - Decisiones importantes, nombres, fechas y compromisos quedan capturados y son fáciles de buscar.
-
-Mantente Organizado - Todas tus grabaciones en un solo lugar, organizadas por fecha y fáciles de buscar.
-
-Aumenta Tu Productividad - La extracción automática de tareas te mantiene al día y en control.
-
-PRIVACIDAD Y SEGURIDAD
-
-Tus grabaciones están cifradas y almacenadas de forma segura. Nos tomamos tu privacidad muy en serio: tus datos te pertenecen.
-
-SUSCRIPCIÓN
-
-Meeting Mind Pro desbloquea grabaciones ilimitadas, funciones avanzadas de IA y procesamiento prioritario. Comienza con una prueba gratuita para experimentar todo el poder de la captura de reuniones asistida por IA.
-
-Descarga Meeting Mind hoy y no vuelvas a perder un detalle importante de tus reuniones, clases o conversaciones.
-
-¿Preguntas o comentarios? Contáctanos en support@kreativekoala.llc
+¿Preguntas o comentarios? support@kreativekoala.llc

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ខ្លីណាស់</string>
+    <string name="recording_check_short_message">ការថតដែលខ្លីជាង %1$d វិនាទី នឹងមិនត្រូវបានបង្ហោះទេ។ បន្តដើម្បីបន្ថែមលើការថតនេះ ឬថតម្តងទៀតដើម្បីជំនួស។</string>
+    <string name="recording_check_silent_title">យើងមិនបានឮអ្វីទាំងអស់</string>
+    <string name="recording_check_silent_message">សូមពិនិត្យថាគ្មានអ្វីគ្របមីក្រូហ្វូន ហើយវាមិនត្រូវបានបិទ។ បន្តដើម្បីបន្ថែមលើការថតនេះ ឬថតម្តងទៀតដើម្បីជំនួស។</string>
+    <string name="recording_check_keep_going">បន្ត</string>
+    <string name="recording_check_record_again">ថតម្តងទៀត</string>
+    <string name="recording_check_upload_anyway">បង្ហោះដដែល</string>
+    <string name="delete_audio_title">លុបសំឡេងនេះ?</string>
+    <string name="delete_audio_message">ការថតនេះមិនទាន់ត្រូវបានបង្ហោះទេ។ នៅពេលលុបហើយ មិនអាចស្ដារឡើងវិញបានទេ។</string>
+</resources>

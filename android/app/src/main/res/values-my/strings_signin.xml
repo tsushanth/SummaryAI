@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">လက်မှတ်ထိုးဝင်ခြင်းကို လက်မခံပါ (%1$s)။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="calendar_return_connected">%1$s ချိတ်ဆက်ပြီးပါပြီ။</string>
+    <string name="calendar_return_cancelled">ပြက္ခဒိန် မချိတ်ဆက်ရသေးပါ- ဝင်ရောက်ခွင့် မပေးထားပါ။</string>
+    <string name="calendar_return_expired">ပြက္ခဒိန် မချိတ်ဆက်ရသေးပါ- လက်မှတ်ထိုးဝင်ခြင်း ကြာလွန်းသွားသည် သို့မဟုတ် အသုံးပြုပြီးသားဖြစ်သည်။ ထပ်မံချိတ်ဆက်ပါ။</string>
+    <string name="calendar_return_admin_approval">သင့်အလုပ်ခွင် သို့မဟုတ် ကျောင်းအကောင့်အတွက် Meeting Mind ကို စီမံခန့်ခွဲသူတစ်ဦးက ခွင့်ပြုပေးရန် လိုအပ်ပါသည်။ သင့် IT အဖွဲ့ကို မေးကြည့်ပါ၊ သို့မဟုတ် ကိုယ်ပိုင်အကောင့်ဖြင့် ချိတ်ဆက်ပါ။</string>
+    <string name="calendar_return_failed">ပြက္ခဒိန် မချိတ်ဆက်ရသေးပါ။ မိနစ်အနည်းငယ်အကြာတွင် ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="calendar_no_browser">လက်မှတ်ထိုးဝင်ရန် စာမျက်နှာကို ဖွင့်ရန် ဝဘ်ဘရောက်ဇာ မတွေ့ပါ။</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">میٹنگ %1$s میں ہے؟ استعمال کرنے کے لیے ٹیپ کریں۔</string>
+    <string name="meeting_language_suggest_note">زبان منتخب کرنے سے حتمی ٹرانسکرپٹ اسی زبان میں رہتا ہے، اور لائیو کیپشنز کئی منٹ تاخیر سے آ سکتے ہیں۔ ملی جلی زبانوں والی میٹنگز کے لیے خودکار شناخت رکھیں۔</string>
+</resources>

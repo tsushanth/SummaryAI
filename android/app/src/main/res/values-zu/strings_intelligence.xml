@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Hlela</string>
+    <string name="save">Gcina</string>
+    <string name="copy">Kopisha</string>
+    <string name="todo_assignee">Ophiwe umsebenzi (ngokuzithandela)</string>
+    <string name="todo_due_date">Usuku lokuphela (ngokuzithandela)</string>
+    <string name="todo_due_date_pick">Khetha usuku</string>
+    <string name="todo_due_date_clear">Susa usuku</string>
+    <string name="todo_due_chip">Kuphela ngo-%1$s</string>
+    <string name="summary_template_title">Isitayela sesifinyezo</string>
+    <string name="summary_template_current">Samanje: %1$s</string>
+    <string name="summary_template_not_set">Akusethiwe (kusebenzisa okuzenzakalelayo kwakho)</string>
+    <string name="summary_template_regenerate">Dala kabusha isifinyezo</string>
+    <string name="summary_template_regenerating">Kudalwa kabusha…</string>
+    <string name="summary_template_confirm_title">Dala kabusha isifinyezo?</string>
+    <string name="summary_template_confirm_message">Lokhu kuthatha isikhundla sesifinyezo samanje, amaphuzu amakhulu nezinto okufanele zenziwe ngenguqulo entsha ye-%1$s. Lokhu akukwazi ukuphindwa.</string>
+    <string name="summary_template_regenerate_confirm">Dala kabusha</string>
+    <string name="summary_template_failed">Ayikwazanga ukudala kabusha isifinyezo</string>
+    <string name="summary_template_done">Isifinyezo sidalwe kabusha</string>
+    <string name="summary_template_load_failed">Ayikwazanga ukulayisha izitayela zesifinyezo</string>
+    <string name="followup_email">Bhala uhlaka lwe-imeyili yokulandelela</string>
+    <string name="followup_email_title">I-imeyili yokulandelela</string>
+    <string name="followup_email_subject">Isihloko</string>
+    <string name="followup_email_body">Umbhalo oyinhloko</string>
+    <string name="followup_email_drafting">Kubhalwa uhlaka…</string>
+    <string name="followup_email_failed">Ayikwazanga ukubhala uhlaka lwe-imeyili</string>
+    <string name="followup_email_copied">I-imeyili ikopishiwe</string>
+    <string name="followup_email_send">Thumela</string>
+    <string name="followup_email_no_app">Ayikho i-app ye-imeyili etholakele</string>
+    <string name="action_items_to_todos">Engeza ohlwini lwami lwezinto zokwenza</string>
+    <string name="action_items_to_todos_adding">Kuyengezwa…</string>
+    <string name="action_items_to_todos_added">%1$d engeziwe ohlwini lwakho lwezinto zokwenza</string>
+    <string name="action_items_to_todos_added_skipped">%1$d engeziwe ohlwini lwakho lwezinto zokwenza (%2$d zivele zikhona)</string>
+    <string name="action_items_to_todos_none_new">Zonke izinto okufanele zenziwe sezivele ohlwini lwakho lwezinto zokwenza</string>
+    <string name="action_items_to_todos_failed">Ayikwazanga ukwengeza izinto okufanele zenziwe ohlwini lwezinto zokwenza</string>
+    <string name="chat_all_meetings">Buza kuyo yonke imihlangano</string>
+    <string name="chat_all_meetings_title">Buza imihlangano yakho</string>
+    <string name="chat_all_meetings_placeholder">isb. Sanquma ini ngentengo?</string>
+    <string name="chat_all_meetings_empty_title">Buza kuyo yonke imihlangano yakho</string>
+    <string name="chat_all_meetings_empty_message">Izimpendulo zivela ezifinyezweni nasemibhalweni yakho ekopishiwe, kanye nezixhumanisi zemihlangano ezivela kuyo.</string>
+    <string name="chat_all_meetings_sources">Imithombo</string>
+    <string name="chat_all_meetings_failed">Ayikwazanga ukuthola impendulo. Zama futhi.</string>
+    <string name="chat_all_meetings_send">Thumela</string>
+    <string name="settings_default_template">Isitayela sesifinyezo esizenzakalelayo</string>
+    <string name="settings_default_template_hint">Sisetshenziselwa amarekhodi amasha ngaphandle kokuthi ukhetha isitayela selinye elithile</string>
+</resources>

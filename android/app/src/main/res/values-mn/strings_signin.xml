@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Нэвтрэлтийг зөвшөөрсөнгүй (%1$s). Дахин оролдоно уу.</string>
+    <string name="calendar_return_connected">%1$s холбогдлоо.</string>
+    <string name="calendar_return_cancelled">Календарь холбогдсонгүй: хандах эрх олгогдсонгүй.</string>
+    <string name="calendar_return_expired">Календарь холбогдсонгүй: нэвтрэлт хэт удсан эсвэл аль хэдийн ашиглагдсан. Дахин холбоно уу.</string>
+    <string name="calendar_return_admin_approval">Таны ажил эсвэл сургуулийн бүртгэлд Meeting Mind-ыг администратор зөвшөөрөх шаардлагатай. IT багтаа хандах эсвэл хувийн бүртгэл холбоно уу.</string>
+    <string name="calendar_return_failed">Календарь холбогдсонгүй. Хэдэн минутын дараа дахин оролдоно уу.</string>
+    <string name="calendar_no_browser">Нэвтрэх хуудсыг нээх вэб хөтөч олдсонгүй.</string>
+</resources>

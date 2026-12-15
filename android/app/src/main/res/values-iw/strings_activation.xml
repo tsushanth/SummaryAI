@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">הקליטו 30 שניות של כל דבר, אפילו רק אתם מדברים, וצפו בסיכום שלכם מופיע.</string>
+    <string name="first_run_mic_note">אנחנו משתמשים במיקרופון רק בזמן שאתם מקליטים.</string>
+    <string name="first_run_record">הקישו להקלטה</string>
+    <string name="first_run_see_sample">או צפו תחילה בפגישה לדוגמה</string>
+    <string name="sample_cta_title">עכשיו נסו בעצמכם</string>
+    <string name="sample_cta_button">הקלטה משלכם</string>
+    <string name="sample_chat_locked">הקליטו פגישה משלכם כדי לשאול עליה שאלות.</string>
+    <string name="sample_badge">דוגמה, בדיונית</string>
+</resources>

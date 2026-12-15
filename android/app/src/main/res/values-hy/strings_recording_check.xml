@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Սա շատ կարճ էր</string>
+    <string name="recording_check_short_message">%1$d վայրկյանից կարճ ձայնագրությունները չեն վերբեռնվում։ Շարունակեք՝ սրան ավելացնելու համար, կամ նորից ձայնագրեք՝ փոխարինելու համար։</string>
+    <string name="recording_check_silent_title">Ոչինչ չլսեցինք</string>
+    <string name="recording_check_silent_message">Ստուգեք, որ ոչինչ չի փակում խոսափողը և որ այն անջատված չէ։ Շարունակեք՝ սրան ավելացնելու համար, կամ նորից ձայնագրեք՝ փոխարինելու համար։</string>
+    <string name="recording_check_keep_going">Շարունակել</string>
+    <string name="recording_check_record_again">Նորից ձայնագրել</string>
+    <string name="recording_check_upload_anyway">Այնուամենայնիվ վերբեռնել</string>
+    <string name="delete_audio_title">Ջնջե՞լ այս աուդիոն</string>
+    <string name="delete_audio_message">Այս ձայնագրությունը չի վերբեռնվել։ Ջնջելուց հետո այն հնարավոր չի լինի վերականգնել։</string>
+</resources>

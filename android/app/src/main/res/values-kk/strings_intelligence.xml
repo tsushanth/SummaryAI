@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Өзгерту</string>
+    <string name="save">Сақтау</string>
+    <string name="copy">Көшіру</string>
+    <string name="todo_assignee">Орындаушы (міндетті емес)</string>
+    <string name="todo_due_date">Мерзімі (міндетті емес)</string>
+    <string name="todo_due_date_pick">Күнді таңдау</string>
+    <string name="todo_due_date_clear">Күнді тазалау</string>
+    <string name="todo_due_chip">Мерзімі: %1$s</string>
+    <string name="summary_template_title">Қорытынды стилі</string>
+    <string name="summary_template_current">Қазіргі: %1$s</string>
+    <string name="summary_template_not_set">Орнатылмаған (әдепкі қолданылады)</string>
+    <string name="summary_template_regenerate">Қорытындыны қайта жасау</string>
+    <string name="summary_template_regenerating">Қайта жасалуда…</string>
+    <string name="summary_template_confirm_title">Қорытындыны қайта жасау керек пе?</string>
+    <string name="summary_template_confirm_message">Бұл ағымдағы қорытындыны, негізгі тұжырымдарды және әрекет тармақтарын жаңа %1$s нұсқасымен ауыстырады. Мұны қайтару мүмкін емес.</string>
+    <string name="summary_template_regenerate_confirm">Қайта жасау</string>
+    <string name="summary_template_failed">Қорытындыны қайта жасау мүмкін болмады</string>
+    <string name="summary_template_done">Қорытынды қайта жасалды</string>
+    <string name="summary_template_load_failed">Қорытынды стильдерін жүктеу мүмкін болмады</string>
+    <string name="followup_email">Жалғастыру хатының жобасын жасау</string>
+    <string name="followup_email_title">Жалғастыру хаты</string>
+    <string name="followup_email_subject">Тақырыбы</string>
+    <string name="followup_email_body">Мәтіні</string>
+    <string name="followup_email_drafting">Жоба жасалуда…</string>
+    <string name="followup_email_failed">Хат жобасын жасау мүмкін болмады</string>
+    <string name="followup_email_copied">Хат көшірілді</string>
+    <string name="followup_email_send">Жіберу</string>
+    <string name="followup_email_no_app">Пошта қолданбасы табылмады</string>
+    <string name="action_items_to_todos">Менің тапсырмаларыма қосу</string>
+    <string name="action_items_to_todos_adding">Қосылуда…</string>
+    <string name="action_items_to_todos_added">Тапсырмаларыңызға %1$d қосылды</string>
+    <string name="action_items_to_todos_added_skipped">Тапсырмаларыңызға %1$d қосылды (%2$d бұрыннан бар)</string>
+    <string name="action_items_to_todos_none_new">Барлық әрекет тармақтары тапсырмаларыңызда бар</string>
+    <string name="action_items_to_todos_failed">Әрекет тармақтарын тапсырмаларға қосу мүмкін болмады</string>
+    <string name="chat_all_meetings">Барлық кездесулер бойынша сұрау</string>
+    <string name="chat_all_meetings_title">Кездесулеріңізден сұраңыз</string>
+    <string name="chat_all_meetings_placeholder">мысалы, баға туралы не шештік?</string>
+    <string name="chat_all_meetings_empty_title">Барлық кездесулеріңіз бойынша сұраңыз</string>
+    <string name="chat_all_meetings_empty_message">Жауаптар қорытындылар мен транскрипттерден алынады, сондай-ақ олар алынған кездесулерге сілтемелер беріледі.</string>
+    <string name="chat_all_meetings_sources">Дереккөздер</string>
+    <string name="chat_all_meetings_failed">Жауап алу мүмкін болмады. Қайталап көріңіз.</string>
+    <string name="chat_all_meetings_send">Жіберу</string>
+    <string name="settings_default_template">Әдепкі қорытынды стилі</string>
+    <string name="settings_default_template_hint">Нақты жазбаға стиль таңдамасаңыз, жаңа жазбалар үшін қолданылады</string>
+</resources>

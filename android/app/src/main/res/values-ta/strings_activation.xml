@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">எதையாவது 30 விநாடிகள் பதிவு செய்யுங்கள், நீங்கள் பேசுவதாக இருந்தாலும் போதும், உங்கள் சுருக்கம் தோன்றுவதைப் பாருங்கள்.</string>
+    <string name="first_run_mic_note">நீங்கள் பதிவு செய்யும்போது மட்டுமே மைக்ரோஃபோனைப் பயன்படுத்துவோம்.</string>
+    <string name="first_run_record">பதிவு செய்ய தட்டவும்</string>
+    <string name="first_run_see_sample">அல்லது முதலில் மாதிரிக் கூட்டத்தைப் பாருங்கள்</string>
+    <string name="sample_cta_title">இப்போது உங்களுடையதை முயலுங்கள்</string>
+    <string name="sample_cta_button">உங்களுடையதைப் பதிவு செய்யுங்கள்</string>
+    <string name="sample_chat_locked">கேள்விகள் கேட்க உங்கள் சொந்தக் கூட்டத்தைப் பதிவு செய்யுங்கள்.</string>
+    <string name="sample_badge">மாதிரி, கற்பனை</string>
+</resources>

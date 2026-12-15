@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">बट सामेल हुँदैछ</string>
+    <string name="bot_status_joining_body">यसमा सामान्यतया एक मिनेटभन्दा कम लाग्छ।</string>
+    <string name="bot_status_waiting_title">बटलाई भित्र आउन दिनुहोस्</string>
+    <string name="bot_status_waiting_body">बट भित्र आउन दिइने प्रतीक्षामा छ। आफ्नो बैठकमा Meeting Mind (वा तपाईंले रोजेको बटको नाम) लाई प्रवेश दिनुहोस्। १० मिनेटपछि यसले प्रयास छोड्छ।</string>
+    <string name="bot_status_in_call_title">लगभग तयार</string>
+    <string name="bot_failed_title">बटले यो बैठक रेकर्ड गरेन</string>
+    <string name="bot_failed_not_admitted">समयमै कसैले बटलाई प्रतीक्षा कोठाबाट भित्र आउन दिएन। फेरि सामेल हुनुहोस् र बटले सोध्दा प्रवेश दिनुहोस्।</string>
+    <string name="bot_failed_removed_waiting">बटलाई प्रतीक्षा कोठाबाट हटाइयो। होस्टलाई भित्र आउन दिन भन्नुहोस्, अनि फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_not_started">बैठक सुरु भएको थिएन। बैठक सुरु गरेर फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_passcode">बैठकको पासकोड गलत थियो वा दिइएको थिएन। पासकोडसहितको पूरा निमन्त्रणा लिंक पेस्ट गरेर फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_link">बैठक फेला परेन। लिंक जाँचेर फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_sign_in">यो बैठकमा साइन इन गरेका वा दर्ता भएका व्यक्तिलाई मात्र प्रवेश दिइन्छ। होस्टलाई अतिथिलाई अनुमति दिन भन्नुहोस्, अनि फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_blocked">बैठकले बटलाई सामेल हुन दिएन। होस्टलाई अनुमति दिन भन्नुहोस्, अनि फेरि सामेल हुनुहोस्।</string>
+    <string name="bot_failed_generic">बट सामेल हुन सकेन। बैठकको लिंक जाँचेर फेरि सामेल हुनुहोस्।</string>
+    <string name="coach_starting">AI कोच सुरु हुँदैछ…</string>
+    <string name="coach_listening_hint">बट बैठकमा आइसकेपछि र मानिसहरू बोल्न थालेपछि करिब प्रत्येक ३० सेकेन्डमा सुझावहरू देखिन्छन्।</string>
+    <string name="coach_reconnecting">फेरि जडान हुँदैछ…</string>
+    <string name="coach_stop">रोक्नुहोस्</string>
+    <string name="coach_ended">AI कोच समाप्त भयो।</string>
+    <string name="coach_ended_not_admitted">बटलाई बैठकमा प्रवेश नदिइएकाले AI कोच रोकियो।</string>
+    <string name="coach_ended_bot_failed">बट बैठकमा सामेल हुन नसकेकाले AI कोच रोकियो।</string>
+    <string name="coach_ended_no_speech">AI कोचले कुनै बोली नसुनी समाप्त भयो।</string>
+    <string name="coach_ended_model_failed">हाम्रो तर्फको समस्याका कारण AI कोचले सुझाव तयार गर्न सकेन।</string>
+    <string name="coach_credit_returned">तपाईंको सत्र क्रेडिट फिर्ता गरियो।</string>
+    <string name="coach_no_credit_used">कुनै क्रेडिट प्रयोग भएन।</string>
+    <string name="coach_error_no_credits">तपाईंसँग कुनै सत्र बाँकी नभएकाले AI कोच सुरु भएन।</string>
+    <string name="coach_error_meeting_over">बट अब बैठकमा नभएकाले AI कोच सुरु भएन।</string>
+    <string name="coach_error_generic">AI कोच सुरु हुन सकेन। आफ्नो इन्टरनेट जडान जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="coach_join_hint">सुझावहरू यही एपमा, बैठकको ट्रान्सक्रिप्ट ट्याबमा देखिन्छन्। बटले सामेल हुन अनुमति मागेपछि प्रवेश दिनुहोस्।</string>
+    <string name="coach_delayed_language">यो भाषामा लाइभ ट्रान्सक्रिप्ट केही मिनेट ढिलो आउँछ, त्यसैले सुझावहरू पनि ढिला आउनेछन्।</string>
+</resources>

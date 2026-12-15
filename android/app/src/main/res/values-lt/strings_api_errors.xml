@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Šio įrašo nepavyko rasti.</string>
+    <string name="api_error_recording_not_transcribed">Šis įrašas vis dar transkribuojamas. Bandykite dar kartą po akimirkos.</string>
+    <string name="api_error_transcript_unavailable">Šio įrašo transkripcijos dar nėra.</string>
+    <string name="api_error_todo_not_found">Šios užduoties nepavyko rasti.</string>
+    <string name="api_error_calendar_provider_unavailable">Šis kalendoriaus teikėjas dar nepasiekiamas.</string>
+    <string name="api_error_not_found">Nepavyko rasti to, ko prašėte.</string>
+    <string name="api_error_rate_limited">Per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.</string>
+    <string name="api_error_unauthorized">Prisijunkite iš naujo, kad tęstumėte.</string>
+    <string name="api_error_forbidden">Neturite prieigos prie šito.</string>
+    <string name="api_error_invalid_request">Užklausa netinkama. Patikrinkite ją ir bandykite dar kartą.</string>
+    <string name="api_error_server">Mūsų pusėje įvyko klaida. Bandykite dar kartą.</string>
+    <string name="api_error_network">Nepavyko pasiekti serverio. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="calendar_demo_mode_message">Kalendoriaus integracijai reikia prisijungti per Google. Atsijunkite ir prisijunkite su savo Google paskyra, kad galėtumėte naudoti šią funkciją.</string>
+    <string name="server_title_call_with">Skambutis su %1$s</string>
+    <string name="server_title_call_to">Skambutis %1$s</string>
+    <string name="server_speaker_numbered">Kalbėtojas %1$d</string>
+</resources>

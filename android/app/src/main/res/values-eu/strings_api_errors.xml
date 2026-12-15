@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Ezin izan da grabazio hau aurkitu.</string>
+    <string name="api_error_recording_not_transcribed">Grabazio hau transkribatzen ari dira oraindik. Saiatu berriro une batean.</string>
+    <string name="api_error_transcript_unavailable">Grabazio honek ez du transkripziorik oraindik.</string>
+    <string name="api_error_todo_not_found">Ezin izan da zeregin hau aurkitu.</string>
+    <string name="api_error_calendar_provider_unavailable">Egutegi-hornitzaile hau ez dago erabilgarri oraindik.</string>
+    <string name="api_error_not_found">Ezin izan dugu eskatutakoa aurkitu.</string>
+    <string name="api_error_rate_limited">Eskaera gehiegi. Itxaron une bat eta saiatu berriro.</string>
+    <string name="api_error_unauthorized">Hasi saioa berriro jarraitzeko.</string>
+    <string name="api_error_forbidden">Ez duzu horretara sartzeko baimenik.</string>
+    <string name="api_error_invalid_request">Eskaera hori ez zen baliozkoa. Egiaztatu eta saiatu berriro.</string>
+    <string name="api_error_server">Zerbait okerra gertatu da gure aldetik. Saiatu berriro.</string>
+    <string name="api_error_network">Ezin izan da zerbitzariarekin konektatu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="calendar_demo_mode_message">Egutegiaren integrazioak Google bidez saioa hastea eskatzen du. Amaitu saioa eta hasi saioa zure Google kontuarekin eginbide hau erabiltzeko.</string>
+    <string name="server_title_call_with">%1$s(r)ekin deia</string>
+    <string name="server_title_call_to">%1$s(r)i deia</string>
+    <string name="server_speaker_numbered">%1$d. hizlaria</string>
+</resources>

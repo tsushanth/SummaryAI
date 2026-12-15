@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Møte på %1$s? Trykk for å bruke det.</string>
+    <string name="meeting_language_suggest_note">Når du velger et språk, låses den endelige transkripsjonen til det språket, og direkteteksting kan komme flere minutter for sent. Behold automatisk gjenkjenning for møter med flere språk.</string>
+</resources>

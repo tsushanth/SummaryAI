@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Рэдагаваць</string>
+    <string name="save">Захаваць</string>
+    <string name="copy">Капіраваць</string>
+    <string name="todo_assignee">Выканаўца (неабавязкова)</string>
+    <string name="todo_due_date">Тэрмін (неабавязкова)</string>
+    <string name="todo_due_date_pick">Выбраць дату</string>
+    <string name="todo_due_date_clear">Ачысціць дату</string>
+    <string name="todo_due_chip">Тэрмін: %1$s</string>
+    <string name="summary_template_title">Стыль рэзюме</string>
+    <string name="summary_template_current">Бягучы: %1$s</string>
+    <string name="summary_template_not_set">Не задана (выкарыстоўваецца стандартны)</string>
+    <string name="summary_template_regenerate">Стварыць рэзюме нанова</string>
+    <string name="summary_template_regenerating">Стварэнне нанова…</string>
+    <string name="summary_template_confirm_title">Стварыць рэзюме нанова?</string>
+    <string name="summary_template_confirm_message">Бягучае рэзюме, ключавыя моманты і заданні будуць заменены новай версіяй: %1$s. Гэта дзеянне нельга адмяніць.</string>
+    <string name="summary_template_regenerate_confirm">Стварыць нанова</string>
+    <string name="summary_template_failed">Не ўдалося стварыць рэзюме нанова</string>
+    <string name="summary_template_done">Рэзюме створана нанова</string>
+    <string name="summary_template_load_failed">Не ўдалося загрузіць стылі рэзюме</string>
+    <string name="followup_email">Падрыхтаваць чарнавік ліста</string>
+    <string name="followup_email_title">Ліст пасля сустрэчы</string>
+    <string name="followup_email_subject">Тэма</string>
+    <string name="followup_email_body">Тэкст</string>
+    <string name="followup_email_drafting">Падрыхтоўка…</string>
+    <string name="followup_email_failed">Не ўдалося падрыхтаваць ліст</string>
+    <string name="followup_email_copied">Ліст скапіраваны</string>
+    <string name="followup_email_send">Адправіць</string>
+    <string name="followup_email_no_app">Не знойдзена праграм для пошты</string>
+    <string name="action_items_to_todos">Дадаць у мае задачы</string>
+    <string name="action_items_to_todos_adding">Даданне…</string>
+    <string name="action_items_to_todos_added">Дададзена ў вашы задачы: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Дададзена ў вашы задачы: %1$d (ужо ёсць: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Усе заданні ўжо ў вашых задачах</string>
+    <string name="action_items_to_todos_failed">Не ўдалося дадаць заданні ў задачы</string>
+    <string name="chat_all_meetings">Спытаць пра ўсе сустрэчы</string>
+    <string name="chat_all_meetings_title">Спытайце пра свае сустрэчы</string>
+    <string name="chat_all_meetings_placeholder">напрыклад, Што мы вырашылі наконт цэнаў?</string>
+    <string name="chat_all_meetings_empty_title">Спытайце пра ўсе вашы сустрэчы</string>
+    <string name="chat_all_meetings_empty_message">Адказы бяруцца з вашых рэзюме і транскрыпцый са спасылкамі на сустрэчы, з якіх яны паходзяць.</string>
+    <string name="chat_all_meetings_sources">Крыніцы</string>
+    <string name="chat_all_meetings_failed">Не ўдалося атрымаць адказ. Паспрабуйце яшчэ раз.</string>
+    <string name="chat_all_meetings_send">Адправіць</string>
+    <string name="settings_default_template">Стыль рэзюме па змаўчанні</string>
+    <string name="settings_default_template_hint">Выкарыстоўваецца для новых запісаў, калі вы не выберыце стыль для канкрэтнага запісу</string>
+</resources>

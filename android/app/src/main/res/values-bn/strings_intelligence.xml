@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">সম্পাদনা</string>
+    <string name="save">সংরক্ষণ করুন</string>
+    <string name="copy">কপি করুন</string>
+    <string name="todo_assignee">দায়িত্বপ্রাপ্ত ব্যক্তি (ঐচ্ছিক)</string>
+    <string name="todo_due_date">নির্ধারিত তারিখ (ঐচ্ছিক)</string>
+    <string name="todo_due_date_pick">তারিখ বেছে নিন</string>
+    <string name="todo_due_date_clear">তারিখ মুছুন</string>
+    <string name="todo_due_chip">নির্ধারিত: %1$s</string>
+    <string name="summary_template_title">সারসংক্ষেপের ধরন</string>
+    <string name="summary_template_current">বর্তমান: %1$s</string>
+    <string name="summary_template_not_set">সেট করা নেই (আপনার ডিফল্ট ব্যবহৃত হবে)</string>
+    <string name="summary_template_regenerate">সারসংক্ষেপ পুনরায় তৈরি করুন</string>
+    <string name="summary_template_regenerating">পুনরায় তৈরি হচ্ছে…</string>
+    <string name="summary_template_confirm_title">সারসংক্ষেপ পুনরায় তৈরি করবেন?</string>
+    <string name="summary_template_confirm_message">এটি বর্তমান সারসংক্ষেপ, মূল পয়েন্ট ও অ্যাকশন আইটেম বদলে নতুন %1$s সংস্করণ তৈরি করবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="summary_template_regenerate_confirm">পুনরায় তৈরি করুন</string>
+    <string name="summary_template_failed">সারসংক্ষেপ পুনরায় তৈরি করা যায়নি</string>
+    <string name="summary_template_done">সারসংক্ষেপ পুনরায় তৈরি হয়েছে</string>
+    <string name="summary_template_load_failed">সারসংক্ষেপের ধরন লোড করা যায়নি</string>
+    <string name="followup_email">ফলো-আপ ইমেইলের খসড়া করুন</string>
+    <string name="followup_email_title">ফলো-আপ ইমেইল</string>
+    <string name="followup_email_subject">বিষয়</string>
+    <string name="followup_email_body">মূল অংশ</string>
+    <string name="followup_email_drafting">খসড়া তৈরি হচ্ছে…</string>
+    <string name="followup_email_failed">ইমেইলের খসড়া তৈরি করা যায়নি</string>
+    <string name="followup_email_copied">ইমেইল কপি করা হয়েছে</string>
+    <string name="followup_email_send">পাঠান</string>
+    <string name="followup_email_no_app">কোনো ইমেইল অ্যাপ পাওয়া যায়নি</string>
+    <string name="action_items_to_todos">আমার করণীয়তে যোগ করুন</string>
+    <string name="action_items_to_todos_adding">যোগ করা হচ্ছে…</string>
+    <string name="action_items_to_todos_added">আপনার করণীয়তে %1$d টি যোগ করা হয়েছে</string>
+    <string name="action_items_to_todos_added_skipped">আপনার করণীয়তে %1$d টি যোগ করা হয়েছে (%2$d টি আগে থেকেই আছে)</string>
+    <string name="action_items_to_todos_none_new">সব অ্যাকশন আইটেম আপনার করণীয়তে আগে থেকেই আছে</string>
+    <string name="action_items_to_todos_failed">অ্যাকশন আইটেম করণীয়তে যোগ করা যায়নি</string>
+    <string name="chat_all_meetings">সব মিটিং জুড়ে জিজ্ঞাসা করুন</string>
+    <string name="chat_all_meetings_title">আপনার মিটিং সম্পর্কে জিজ্ঞাসা করুন</string>
+    <string name="chat_all_meetings_placeholder">যেমন: মূল্য নিয়ে আমরা কী সিদ্ধান্ত নিয়েছি?</string>
+    <string name="chat_all_meetings_empty_title">আপনার সব মিটিং জুড়ে জিজ্ঞাসা করুন</string>
+    <string name="chat_all_meetings_empty_message">উত্তর আসে আপনার সারসংক্ষেপ ও ট্রান্সক্রিপ্ট থেকে, সঙ্গে যে মিটিং থেকে এসেছে তার লিংক থাকে।</string>
+    <string name="chat_all_meetings_sources">উৎস</string>
+    <string name="chat_all_meetings_failed">উত্তর পাওয়া যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="chat_all_meetings_send">পাঠান</string>
+    <string name="settings_default_template">ডিফল্ট সারসংক্ষেপের ধরন</string>
+    <string name="settings_default_template_hint">নতুন রেকর্ডিংয়ে ব্যবহৃত হবে, যদি না আপনি কোনোটির জন্য আলাদা ধরন বেছে নেন</string>
+</resources>

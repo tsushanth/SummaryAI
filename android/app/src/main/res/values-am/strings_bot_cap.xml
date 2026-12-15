@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">የዚህ ወር የስብሰባ ቦት ጊዜዎን ጨርሰዋል። በ%1$s ዳግም ይጀምራል። አሁንም ስብሰባዎችን እራስዎ መቅረጽ ይችላሉ።</string>
+    <string name="error_bot_cap_reached_no_date">የዚህ ወር የስብሰባ ቦት ጊዜዎን ጨርሰዋል። በሚቀጥለው ወር መጀመሪያ ዳግም ይጀምራል። አሁንም ስብሰባዎችን እራስዎ መቅረጽ ይችላሉ።</string>
+</resources>

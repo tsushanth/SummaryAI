@@ -26,6 +26,8 @@ export interface Recording {
   file_path: string | null;
   status: RecordingStatus;
   error_message: string | null;
+  /** Machine code: TOO_SHORT / NO_SPEECH on a completed recording without a summary, FAILED_UPLOAD on an abandoned upload. */
+  error_code?: string | null;
   speaker_count: number | null;
   word_count: number | null;
   language: string | null;
@@ -131,7 +133,11 @@ export interface CreateRecordingRequest {
   file_name: string;
   content_type: string;
   file_size: number;
+  /** Measured length in whole seconds (recorder clock or audio metadata); omitted when unknown. */
+  duration_seconds?: number;
   recording_type?: RecordingType;
+  /** Language code for the summary (see lib/outputLanguages.ts); omit to follow the recording's language. */
+  output_language?: string;
 }
 
 export interface CreateRecordingResponse {
@@ -158,6 +164,10 @@ export interface GetRecordingResponse {
   transcript?: Transcript;
   summary?: Summary;
   audio_url?: string;
+  /** Additive fields from the backend; absent on older deployments (the UI then falls back to recording.error_code). */
+  summary_status?: string;
+  summary_message?: string | null;
+  summary_min_seconds?: number;
 }
 
 export interface ListTodosResponse {
@@ -241,6 +251,7 @@ export type MeetingStatus =
   | 'bot_queued'
   | 'bot_joining'
   | 'bot_in_meeting'
+  | 'bot_left'
   | 'completed'
   | 'failed'
   | 'cancelled';
@@ -260,8 +271,45 @@ export interface Meeting {
   recording_id: string | null;
   source: MeetingSource;
   bot_id: string | null;
+  /** Why the meeting failed (status 'failed'). Returned by GET /api/meetings and /api/meetings/:id. */
+  error_message?: string | null;
   created_at: string;
   updated_at: string;
+  /** 'auto' or a language code. Returned by GET /api/meetings/:id. */
+  transcription_language?: string;
+  /** Returned by GET /api/meetings/:id: what the live transcript is doing and whether its language can be changed now. */
+  live_language?: LiveLanguageState;
+  /** Returned by GET /api/meetings/:id: what the meeting bot is doing. */
+  bot_state?: { state: 'joining' | 'waiting_room' | 'in_call' | 'recording' | 'ended' | 'failed'; code: string | null; joined: boolean } | null;
+}
+
+export interface LiveLanguageState {
+  language: string;
+  can_change: boolean;
+  reason: 'not_live' | 'provider_fixed' | null;
+  provider: string;
+}
+
+export interface TranscriptionLanguagesResponse {
+  auto: 'auto';
+  default_language: string;
+  languages: { code: string; name: string; native: string }[];
+  live: {
+    provider: 'recall' | 'soniox';
+    can_change_during_meeting: boolean;
+    english_only_low_latency: boolean;
+    non_english_live_delay_minutes: string | null;
+    auto_live_behaviour: 'english_low_latency' | 'detect_delayed' | 'detect';
+  };
+}
+
+export interface LiveLanguageResponse {
+  ok: boolean;
+  language: string;
+  /** False = saved for the final transcript but the live transcript could not be switched. */
+  live_applied: boolean;
+  live_state?: 'applied' | 'queued';
+  message?: string;
 }
 
 export interface ListMeetingsResponse {
@@ -276,6 +324,8 @@ export interface CreateMeetingRequest {
   scheduled_end?: string;
   auto_join?: boolean;
   join_offset_minutes?: number;
+  /** 'auto' | language code. */
+  transcription_language?: string;
 }
 
 export interface CreateMeetingResponse {
@@ -283,9 +333,25 @@ export interface CreateMeetingResponse {
   warning?: string;
 }
 
+export interface JoinMeetingRequest {
+  join_url: string;
+  title?: string;
+  /** 'auto' | language code. */
+  transcription_language?: string;
+}
+
+export interface JoinMeetingResponse {
+  meeting: Pick<Meeting, 'id' | 'title' | 'platform' | 'status' | 'join_url' | 'recording_id'>;
+  bot_id?: string;
+  recording_id: string | null;
+  /** True when a bot was already active for this link; nothing new was sent. */
+  already_exists?: boolean;
+}
+
 export interface UpdateMeetingRequest {
   auto_join?: boolean;
   title?: string;
+  transcription_language?: string;
 }
 
 export interface UpdateMeetingResponse {

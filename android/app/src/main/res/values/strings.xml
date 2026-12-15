@@ -172,6 +172,11 @@
     <string name="help_faq">Help &amp; FAQ</string>
     <string name="contact_us">Contact Us</string>
     <string name="appearance">Appearance</string>
+    <string name="voice_assistant_section">Meeting bot</string>
+    <string name="voice_assistant_title">Voice assistant in meetings</string>
+    <string name="voice_assistant_hint">When on, the meeting bot answers questions out loud when someone says \'Meeting Mind, ...\'. Turn off to keep the bot silent.</string>
+    <string name="voice_assistant_load_error">Couldn\'t load this setting. Check your connection.</string>
+    <string name="voice_assistant_save_error">Couldn\'t save your change. Check your connection and try again.</string>
     <string name="calendar_sync_subtitle">Sync your meetings</string>
     <string name="sign_out_confirm">Are you sure you want to sign out?</string>
     <string name="via_provider">via %s</string>
@@ -201,8 +206,8 @@
     <string name="export_markdown">Export as Markdown</string>
 
     <!-- Service Descriptions (for Play Store foreground service declarations) -->
-    <string name="service_description_recording">Records audio during meetings and phone calls for transcription</string>
-    <string name="service_description_playback">Plays recorded meetings and phone calls in the background</string>
+    <string name="service_description_recording">Records audio during meetings for transcription</string>
+    <string name="service_description_playback">Plays recorded meetings in the background</string>
 
     <!-- Errors -->
     <string name="error">Error</string>
@@ -236,7 +241,7 @@
     <string name="onboarding_recording_title">Record Anything</string>
     <string name="onboarding_recording_desc">Capture meetings, lectures, interviews, or any conversation with crystal-clear audio</string>
     <string name="onboarding_transcribe_title">AI-Powered Transcription</string>
-    <string name="onboarding_transcribe_desc">Get accurate transcripts with speaker identification in over 120 languages</string>
+    <string name="onboarding_transcribe_desc">Get accurate transcripts with speaker identification in more than 30 languages</string>
     <string name="onboarding_summary_title">Smart Summaries</string>
     <string name="onboarding_summary_desc">AI generates concise summaries with key points and action items</string>
     <string name="onboarding_qa_title">Ask Questions</string>

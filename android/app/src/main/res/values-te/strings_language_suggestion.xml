@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s లో మీటింగ్ ఉందా? ఉపయోగించడానికి నొక్కండి.</string>
+    <string name="meeting_language_suggest_note">భాషను ఎంచుకుంటే తుది ట్రాన్స్‌క్రిప్ట్ ఆ భాషకే పరిమితమవుతుంది, మరియు లైవ్ క్యాప్షన్‌లు చాలా నిమిషాలు ఆలస్యంగా రావచ్చు. మిశ్రమ భాషల మీటింగ్‌లకు ఆటో-డిటెక్ట్‌ను ఉంచండి.</string>
+</resources>

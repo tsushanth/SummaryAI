@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Redaguoti</string>
+    <string name="save">Išsaugoti</string>
+    <string name="copy">Kopijuoti</string>
+    <string name="todo_assignee">Atsakingas asmuo (neprivaloma)</string>
+    <string name="todo_due_date">Terminas (neprivaloma)</string>
+    <string name="todo_due_date_pick">Pasirinkti datą</string>
+    <string name="todo_due_date_clear">Išvalyti datą</string>
+    <string name="todo_due_chip">Terminas: %1$s</string>
+    <string name="summary_template_title">Santraukos stilius</string>
+    <string name="summary_template_current">Dabartinis: %1$s</string>
+    <string name="summary_template_not_set">Nenustatyta (naudojamas numatytasis)</string>
+    <string name="summary_template_regenerate">Sukurti santrauką iš naujo</string>
+    <string name="summary_template_regenerating">Kuriama iš naujo…</string>
+    <string name="summary_template_confirm_title">Sukurti santrauką iš naujo?</string>
+    <string name="summary_template_confirm_message">Dabartinė santrauka, pagrindiniai punktai ir veiksmų elementai bus pakeisti nauja %1$s versija. Šio veiksmo atšaukti negalima.</string>
+    <string name="summary_template_regenerate_confirm">Sukurti iš naujo</string>
+    <string name="summary_template_failed">Nepavyko iš naujo sukurti santraukos</string>
+    <string name="summary_template_done">Santrauka sukurta iš naujo</string>
+    <string name="summary_template_load_failed">Nepavyko įkelti santraukų stilių</string>
+    <string name="followup_email">Parengti tolesnių veiksmų laišką</string>
+    <string name="followup_email_title">Tolesnių veiksmų laiškas</string>
+    <string name="followup_email_subject">Tema</string>
+    <string name="followup_email_body">Tekstas</string>
+    <string name="followup_email_drafting">Rengiama…</string>
+    <string name="followup_email_failed">Nepavyko parengti laiško</string>
+    <string name="followup_email_copied">Laiškas nukopijuotas</string>
+    <string name="followup_email_send">Siųsti</string>
+    <string name="followup_email_no_app">El. pašto programėlės nerasta</string>
+    <string name="action_items_to_todos">Pridėti prie mano užduočių</string>
+    <string name="action_items_to_todos_adding">Pridedama…</string>
+    <string name="action_items_to_todos_added">Pridėta užduočių: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Pridėta užduočių: %1$d (jau buvo: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Visi veiksmų elementai jau yra jūsų užduotyse</string>
+    <string name="action_items_to_todos_failed">Nepavyko pridėti veiksmų elementų prie užduočių</string>
+    <string name="chat_all_meetings">Klauskite apie visus susitikimus</string>
+    <string name="chat_all_meetings_title">Klauskite apie susitikimus</string>
+    <string name="chat_all_meetings_placeholder">pvz., Ką nusprendėme dėl kainodaros?</string>
+    <string name="chat_all_meetings_empty_title">Klauskite apie visus savo susitikimus</string>
+    <string name="chat_all_meetings_empty_message">Atsakymai sudaromi pagal jūsų santraukas ir transkripcijas, su nuorodomis į susitikimus, iš kurių jie paimti.</string>
+    <string name="chat_all_meetings_sources">Šaltiniai</string>
+    <string name="chat_all_meetings_failed">Nepavyko gauti atsakymo. Bandykite dar kartą.</string>
+    <string name="chat_all_meetings_send">Siųsti</string>
+    <string name="settings_default_template">Numatytasis santraukos stilius</string>
+    <string name="settings_default_template_hint">Naudojamas naujiems įrašams, nebent konkrečiam įrašui pasirinksite kitą stilių</string>
+</resources>

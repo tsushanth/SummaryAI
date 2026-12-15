@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Editar</string>
+    <string name="save">Gardar</string>
+    <string name="copy">Copiar</string>
+    <string name="todo_assignee">Responsable (opcional)</string>
+    <string name="todo_due_date">Data límite (opcional)</string>
+    <string name="todo_due_date_pick">Escoller data</string>
+    <string name="todo_due_date_clear">Borrar data</string>
+    <string name="todo_due_chip">Vence: %1$s</string>
+    <string name="summary_template_title">Estilo do resumo</string>
+    <string name="summary_template_current">Actual: %1$s</string>
+    <string name="summary_template_not_set">Sen definir (usa o teu valor predeterminado)</string>
+    <string name="summary_template_regenerate">Rexenerar resumo</string>
+    <string name="summary_template_regenerating">Rexenerando…</string>
+    <string name="summary_template_confirm_title">Rexenerar o resumo?</string>
+    <string name="summary_template_confirm_message">Isto substitúe o resumo actual, os puntos clave e as tarefas por unha nova versión %1$s. Non se pode desfacer.</string>
+    <string name="summary_template_regenerate_confirm">Rexenerar</string>
+    <string name="summary_template_failed">Non se puido rexenerar o resumo</string>
+    <string name="summary_template_done">Resumo rexenerado</string>
+    <string name="summary_template_load_failed">Non se puideron cargar os estilos de resumo</string>
+    <string name="followup_email">Redactar correo de seguimento</string>
+    <string name="followup_email_title">Correo de seguimento</string>
+    <string name="followup_email_subject">Asunto</string>
+    <string name="followup_email_body">Corpo</string>
+    <string name="followup_email_drafting">Redactando…</string>
+    <string name="followup_email_failed">Non se puido redactar o correo</string>
+    <string name="followup_email_copied">Correo copiado</string>
+    <string name="followup_email_send">Enviar</string>
+    <string name="followup_email_no_app">Non se atopou ningunha aplicación de correo</string>
+    <string name="action_items_to_todos">Engadir ás miñas tarefas</string>
+    <string name="action_items_to_todos_adding">Engadindo…</string>
+    <string name="action_items_to_todos_added">Engadidas %1$d ás túas tarefas</string>
+    <string name="action_items_to_todos_added_skipped">Engadidas %1$d ás túas tarefas (%2$d xa estaban)</string>
+    <string name="action_items_to_todos_none_new">Todas as accións xa están nas túas tarefas</string>
+    <string name="action_items_to_todos_failed">Non se puideron engadir as accións ás tarefas</string>
+    <string name="chat_all_meetings">Preguntar en todas as reunións</string>
+    <string name="chat_all_meetings_title">Pregunta sobre as túas reunións</string>
+    <string name="chat_all_meetings_placeholder">p. ex. Que decidimos sobre os prezos?</string>
+    <string name="chat_all_meetings_empty_title">Pregunta en todas as túas reunións</string>
+    <string name="chat_all_meetings_empty_message">As respostas proceden dos teus resumos e transcricións, con ligazóns ás reunións de onde saíron.</string>
+    <string name="chat_all_meetings_sources">Fontes</string>
+    <string name="chat_all_meetings_failed">Non se puido obter unha resposta. Téntao de novo.</string>
+    <string name="chat_all_meetings_send">Enviar</string>
+    <string name="settings_default_template">Estilo de resumo predeterminado</string>
+    <string name="settings_default_template_hint">Úsase nas gravacións novas, a non ser que escollas un estilo para unha en concreto</string>
+</resources>

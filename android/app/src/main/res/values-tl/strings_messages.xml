@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Kailangan ang pahintulot sa mikropono para makinig.</string>
+    <string name="voice_heard_nothing">Wala akong narinig.</string>
+    <string name="voice_recognition_unavailable">Hindi available ang speech recognition sa teleponong ito.</string>
+    <string name="voice_listening_failed">Nabigo ang pakikinig. Subukan muli.</string>
+    <string name="speech_error_unavailable">Hindi available ang speech recognition sa device na ito</string>
+    <string name="coach_unlock_credits_failed">Hindi ma-unlock ang mga credit: %1$s</string>
+    <string name="coach_subscription_unavailable">Hindi pa available ang subscription. Pakisubukan muli mamaya.</string>
+</resources>

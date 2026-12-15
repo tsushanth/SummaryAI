@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Regjistroni 30 sekonda çfarëdo, edhe vetëm ju duke folur, dhe shikoni se si shfaqet përmbledhja juaj.</string>
+    <string name="first_run_mic_note">E përdorim mikrofonin vetëm kur jeni duke regjistruar.</string>
+    <string name="first_run_record">Prekni për të regjistruar</string>
+    <string name="first_run_see_sample">Ose shikoni fillimisht një takim shembull</string>
+    <string name="sample_cta_title">Tani provoni të tuajin</string>
+    <string name="sample_cta_button">Regjistroni të vetin</string>
+    <string name="sample_chat_locked">Regjistroni takimin tuaj për të bërë pyetje rreth tij.</string>
+    <string name="sample_badge">Shembull, fiktiv</string>
+</resources>

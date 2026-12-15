@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Uchrashuv %1$s tilidami? Ishlatish uchun bosing.</string>
+    <string name="meeting_language_suggest_note">Tilni tanlasangiz, yakuniy transkript shu tilga biriktiriladi va jonli taglavhalar bir necha daqiqa kechikishi mumkin. Aralash tilli uchrashuvlar uchun Avto-aniqlashni qoldiring.</string>
+</resources>

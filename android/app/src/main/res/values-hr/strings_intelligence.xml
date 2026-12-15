@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Uredi</string>
+    <string name="save">Spremi</string>
+    <string name="copy">Kopiraj</string>
+    <string name="todo_assignee">Zadužena osoba (neobavezno)</string>
+    <string name="todo_due_date">Rok (neobavezno)</string>
+    <string name="todo_due_date_pick">Odaberi datum</string>
+    <string name="todo_due_date_clear">Očisti datum</string>
+    <string name="todo_due_chip">Rok: %1$s</string>
+    <string name="summary_template_title">Stil sažetka</string>
+    <string name="summary_template_current">Trenutno: %1$s</string>
+    <string name="summary_template_not_set">Nije postavljeno (koristi se vaš zadani)</string>
+    <string name="summary_template_regenerate">Ponovno generiraj sažetak</string>
+    <string name="summary_template_regenerating">Ponovno generiranje…</string>
+    <string name="summary_template_confirm_title">Ponovno generirati sažetak?</string>
+    <string name="summary_template_confirm_message">Time se trenutni sažetak, ključne točke i zadaci zamjenjuju novom verzijom: %1$s. Ovo se ne može poništiti.</string>
+    <string name="summary_template_regenerate_confirm">Generiraj ponovno</string>
+    <string name="summary_template_failed">Sažetak nije moguće ponovno generirati</string>
+    <string name="summary_template_done">Sažetak je ponovno generiran</string>
+    <string name="summary_template_load_failed">Stilove sažetka nije moguće učitati</string>
+    <string name="followup_email">Napiši prateću e-poruku</string>
+    <string name="followup_email_title">Prateća e-poruka</string>
+    <string name="followup_email_subject">Predmet</string>
+    <string name="followup_email_body">Tekst poruke</string>
+    <string name="followup_email_drafting">Pisanje…</string>
+    <string name="followup_email_failed">E-poruku nije moguće napisati</string>
+    <string name="followup_email_copied">E-poruka je kopirana</string>
+    <string name="followup_email_send">Pošalji</string>
+    <string name="followup_email_no_app">Nije pronađena aplikacija za e-poštu</string>
+    <string name="action_items_to_todos">Dodaj u moje zadatke</string>
+    <string name="action_items_to_todos_adding">Dodavanje…</string>
+    <string name="action_items_to_todos_added">Dodano u vaše zadatke: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Dodano u vaše zadatke: %1$d (već postoji: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Svi zadaci već su u vašim zadacima</string>
+    <string name="action_items_to_todos_failed">Zadatke nije moguće dodati u popis zadataka</string>
+    <string name="chat_all_meetings">Pitaj u svim sastancima</string>
+    <string name="chat_all_meetings_title">Pitajte svoje sastanke</string>
+    <string name="chat_all_meetings_placeholder">npr. Što smo odlučili o cijenama?</string>
+    <string name="chat_all_meetings_empty_title">Pitajte u svim svojim sastancima</string>
+    <string name="chat_all_meetings_empty_message">Odgovori dolaze iz vaših sažetaka i transkripata, s poveznicama na sastanke iz kojih potječu.</string>
+    <string name="chat_all_meetings_sources">Izvori</string>
+    <string name="chat_all_meetings_failed">Odgovor nije dostupan. Pokušajte ponovno.</string>
+    <string name="chat_all_meetings_send">Pošalji</string>
+    <string name="settings_default_template">Zadani stil sažetka</string>
+    <string name="settings_default_template_hint">Koristi se za nove snimke osim ako za pojedinu snimku odaberete drugi stil</string>
+</resources>

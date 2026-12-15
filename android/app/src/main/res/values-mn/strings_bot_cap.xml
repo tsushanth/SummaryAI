@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Та энэ сарын уулзалтын бот ашиглах хугацаагаа дуусгалаа. Энэ нь %1$s-нд шинэчлэгдэнэ. Та уулзалтаа өөрөө бичиж болно.</string>
+    <string name="error_bot_cap_reached_no_date">Та энэ сарын уулзалтын бот ашиглах хугацаагаа дуусгалаа. Энэ нь дараа сарын эхээр шинэчлэгдэнэ. Та уулзалтаа өөрөө бичиж болно.</string>
+</resources>

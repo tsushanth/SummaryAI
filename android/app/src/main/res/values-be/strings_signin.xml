@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Уваход не быў прыняты (%1$s). Паспрабуйце яшчэ раз.</string>
+    <string name="calendar_return_connected">%1$s падключаны.</string>
+    <string name="calendar_return_cancelled">Каляндар не падключаны: доступ не быў дадзены.</string>
+    <string name="calendar_return_expired">Каляндар не падключаны: уваход заняў занадта шмат часу або ўжо быў выкарыстаны. Падключыце яшчэ раз.</string>
+    <string name="calendar_return_admin_approval">Для вашага працоўнага або навучальнага акаўнта патрэбна, каб адміністратар зацвердзіў Meeting Mind. Звярніцеся да IT-аддзела або падключыце асабісты акаўнт.</string>
+    <string name="calendar_return_failed">Каляндар не падключаны. Паспрабуйце яшчэ раз праз некалькі хвілін.</string>
+    <string name="calendar_no_browser">Не знойдзена браўзера, каб адкрыць старонку ўваходу.</string>
+</resources>

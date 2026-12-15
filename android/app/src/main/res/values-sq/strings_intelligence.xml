@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Ndrysho</string>
+    <string name="save">Ruaj</string>
+    <string name="copy">Kopjo</string>
+    <string name="todo_assignee">I ngarkuar (opsionale)</string>
+    <string name="todo_due_date">Afati (opsional)</string>
+    <string name="todo_due_date_pick">Zgjidh datën</string>
+    <string name="todo_due_date_clear">Pastro datën</string>
+    <string name="todo_due_chip">Afati: %1$s</string>
+    <string name="summary_template_title">Stili i përmbledhjes</string>
+    <string name="summary_template_current">Aktuali: %1$s</string>
+    <string name="summary_template_not_set">Nuk është caktuar (përdoret parazgjedhja)</string>
+    <string name="summary_template_regenerate">Gjenero përsëri përmbledhjen</string>
+    <string name="summary_template_regenerating">Po gjenerohet përsëri…</string>
+    <string name="summary_template_confirm_title">Të gjenerohet përsëri përmbledhja?</string>
+    <string name="summary_template_confirm_message">Kjo zëvendëson përmbledhjen aktuale, pikat kryesore dhe veprimet me një version të ri %1$s. Ky veprim nuk mund të zhbëhet.</string>
+    <string name="summary_template_regenerate_confirm">Gjenero përsëri</string>
+    <string name="summary_template_failed">Përmbledhja nuk u gjenerua dot përsëri</string>
+    <string name="summary_template_done">Përmbledhja u gjenerua përsëri</string>
+    <string name="summary_template_load_failed">Stilet e përmbledhjes nuk mund të ngarkoheshin</string>
+    <string name="followup_email">Harto email pasues</string>
+    <string name="followup_email_title">Email pasues</string>
+    <string name="followup_email_subject">Subjekti</string>
+    <string name="followup_email_body">Përmbajtja</string>
+    <string name="followup_email_drafting">Po hartohet…</string>
+    <string name="followup_email_failed">Email-i nuk u hartua dot</string>
+    <string name="followup_email_copied">Email-i u kopjua</string>
+    <string name="followup_email_send">Dërgo</string>
+    <string name="followup_email_no_app">Nuk u gjet asnjë aplikacion email-i</string>
+    <string name="action_items_to_todos">Shto te detyrat e mia</string>
+    <string name="action_items_to_todos_adding">Po shtohet…</string>
+    <string name="action_items_to_todos_added">U shtuan %1$d te detyrat tuaja</string>
+    <string name="action_items_to_todos_added_skipped">U shtuan %1$d te detyrat tuaja (%2$d ishin tashmë aty)</string>
+    <string name="action_items_to_todos_none_new">Të gjitha veprimet janë tashmë te detyrat tuaja</string>
+    <string name="action_items_to_todos_failed">Veprimet nuk u shtuan dot te detyrat</string>
+    <string name="chat_all_meetings">Pyet nëpër të gjitha takimet</string>
+    <string name="chat_all_meetings_title">Pyetni takimet tuaja</string>
+    <string name="chat_all_meetings_placeholder">p.sh. Çfarë vendosëm për çmimet?</string>
+    <string name="chat_all_meetings_empty_title">Pyetni nëpër të gjitha takimet tuaja</string>
+    <string name="chat_all_meetings_empty_message">Përgjigjet vijnë nga përmbledhjet dhe transkriptet tuaja, me lidhje te takimet nga ku vijnë.</string>
+    <string name="chat_all_meetings_sources">Burimet</string>
+    <string name="chat_all_meetings_failed">Nuk u mor dot një përgjigje. Provoni përsëri.</string>
+    <string name="chat_all_meetings_send">Dërgo</string>
+    <string name="settings_default_template">Stili i parazgjedhur i përmbledhjes</string>
+    <string name="settings_default_template_hint">Përdoret për regjistrimet e reja, përveç nëse zgjidhni një stil për një regjistrim të veçantë</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Hilabete honetako bilera-botaren denbora agortu duzu. %1$s(e)an berrezarriko da. Bilerak zuk zeuk grabatzen jarraitu dezakezu.</string>
+    <string name="error_bot_cap_reached_no_date">Hilabete honetako bilera-botaren denbora agortu duzu. Hurrengo hilabetearen hasieran berrezarriko da. Bilerak zuk zeuk grabatzen jarraitu dezakezu.</string>
+</resources>

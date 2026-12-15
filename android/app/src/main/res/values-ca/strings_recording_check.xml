@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Ha estat molt breu</string>
+    <string name="recording_check_short_message">Els enregistraments de menys de %1$d segons no es pujan. Continua per afegir-hi més, o torna a enregistrar per substituir-lo.</string>
+    <string name="recording_check_silent_title">No hem sentit res</string>
+    <string name="recording_check_silent_message">Comprova que res no cobreixi el micròfon i que no estigui desactivat. Continua per afegir-hi més, o torna a enregistrar per substituir-lo.</string>
+    <string name="recording_check_keep_going">Continua</string>
+    <string name="recording_check_record_again">Torna a enregistrar</string>
+    <string name="recording_check_upload_anyway">Puja\'l igualment</string>
+    <string name="delete_audio_title">Vols suprimir aquest àudio?</string>
+    <string name="delete_audio_message">Aquest enregistrament no s\'ha pujat. Un cop suprimit, no es podrà recuperar.</string>
+</resources>

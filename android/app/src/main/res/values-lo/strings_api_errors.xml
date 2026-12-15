@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ບໍ່ພົບການບັນທຶກນີ້.</string>
+    <string name="api_error_recording_not_transcribed">ການບັນທຶກນີ້ກຳລັງຖືກຖອດຄວາມຢູ່. ກະລຸນາລອງໃໝ່ອີກຄັ້ງໃນໄວໆນີ້.</string>
+    <string name="api_error_transcript_unavailable">ການບັນທຶກນີ້ຍັງບໍ່ມີບົດຖອດຄວາມເທື່ອ.</string>
+    <string name="api_error_todo_not_found">ບໍ່ພົບໜ້າທີ່ນີ້.</string>
+    <string name="api_error_calendar_provider_unavailable">ຜູ້ໃຫ້ບໍລິການປະຕິທິນນີ້ຍັງບໍ່ພ້ອມໃຊ້ງານເທື່ອ.</string>
+    <string name="api_error_not_found">ພວກເຮົາບໍ່ພົບສິ່ງທີ່ທ່ານຕ້ອງການ.</string>
+    <string name="api_error_rate_limited">ມີຄຳຮ້ອງຂໍຫຼາຍເກີນໄປ. ກະລຸນາລໍຖ້າຈັກຄາວແລ້ວລອງໃໝ່.</string>
+    <string name="api_error_unauthorized">ກະລຸນາເຂົ້າສູ່ລະບົບອີກຄັ້ງເພື່ອດຳເນີນການຕໍ່.</string>
+    <string name="api_error_forbidden">ທ່ານບໍ່ມີສິດເຂົ້າເຖິງສິ່ງນີ້.</string>
+    <string name="api_error_invalid_request">ຄຳຮ້ອງຂໍນັ້ນບໍ່ຖືກຕ້ອງ. ກະລຸນາກວດສອບແລ້ວລອງໃໝ່.</string>
+    <string name="api_error_server">ເກີດຂໍ້ຜິດພາດຝັ່ງພວກເຮົາ. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.</string>
+    <string name="api_error_network">ບໍ່ສາມາດເຊື່ອມຕໍ່ເຊີບເວີໄດ້. ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="calendar_demo_mode_message">ການເຊື່ອມຕໍ່ປະຕິທິນຕ້ອງເຂົ້າສູ່ລະບົບດ້ວຍ Google. ກະລຸນາອອກຈາກລະບົບ ແລ້ວເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີ Google ຂອງທ່ານເພື່ອໃຊ້ຄຸນສົມບັດນີ້.</string>
+    <string name="server_title_call_with">ການໂທກັບ %1$s</string>
+    <string name="server_title_call_to">ການໂທຫາ %1$s</string>
+    <string name="server_speaker_numbered">ຜູ້ເວົ້າ %1$d</string>
+</resources>

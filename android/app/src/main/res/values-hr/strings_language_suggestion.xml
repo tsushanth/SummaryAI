@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Sastanak je na jeziku: %1$s? Dodirnite za korištenje.</string>
+    <string name="meeting_language_suggest_note">Odabir jezika veže konačni transkript uz taj jezik, a titlovi uživo mogu kasniti nekoliko minuta. Za sastanke na više jezika ostavite automatsko prepoznavanje.</string>
+</resources>

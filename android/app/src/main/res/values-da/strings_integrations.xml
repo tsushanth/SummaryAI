@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Send resuméer andre steder hen</string>
+    <string name="integrations_desc">Når hvert møde er behandlet, kan MeetingMind sende resuméet og handlingspunkterne til en Webhook, Slack eller Notion. Hemmeligheder gemmes krypteret og vises aldrig igen.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook-URL (https)</string>
+    <string name="integration_webhook_secret">Signeringshemmelighed (valgfri)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack incoming webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion-integrationstoken</string>
+    <string name="integration_notion_database">Notion-database-ID</string>
+    <string name="integration_connected">Forbundet</string>
+    <string name="integration_last_delivery">Seneste levering: %1$s</string>
+    <string name="integration_leave_to_keep">Angiv en ny værdi for at erstatte</string>
+    <string name="integration_save">Gem</string>
+    <string name="integration_test">Send test</string>
+    <string name="integration_remove">Fjern</string>
+    <string name="integrations_saved">Gemt.</string>
+    <string name="integrations_removed">Fjernet.</string>
+    <string name="integrations_test_delivered">Test leveret.</string>
+    <string name="integrations_test_failed">Testen mislykkedes.</string>
+    <string name="integrations_load_failed">Integrationerne kunne ikke indlæses.</string>
+    <string name="integrations_save_failed">Kunne ikke gemme.</string>
+    <string name="integrations_remove_failed">Kunne ikke fjerne.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Optag møde</string>
+    <string name="widget_record_label">Optag</string>
+    <string name="widget_description">Start en optagelse fra din startskærm</string>
+    <string name="analytics_title">Taletid</string>
+    <string name="analytics_questions">Spørgsmål: %1$d</string>
+    <string name="analytics_words">Ord: %1$d</string>
+    <string name="analytics_longest_monologue">Længste monolog: %1$s (%2$s)</string>
+</resources>

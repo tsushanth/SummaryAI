@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">මගේ අංකය</string>
+    <string name="phone_own_title">දුරකථන නියෝජිතයෙකු සහිත ඔබේම අංකයක්</string>
+    <string name="phone_own_intro">එක්සත් ජනපදයේ හෝ කැනඩාවේ අංකයක් ලබා ගන්න. ඔබට අවශ්‍ය දේ ඔබේම වචනවලින් විස්තර කරන්න, නියෝජිතයෙක් එහි ඇමතුම්වලට පිළිතුරු දෙයි. සෑම ඇමතුමකම සාරාංශයක් සහ ප්‍රතිලේඛනයක් ඔබට ලැබේ.</string>
+    <string name="phone_trial_offer">නොමිලේ අත්හදා බැලීම: දින %1$d ක් සහ නියෝජිත මිනිත්තු %2$d ක්. ගෙවීමක් අවශ්‍ය නැත.</string>
+    <string name="phone_number_country">අංකයේ රට</string>
+    <string name="phone_number_area_code">ප්‍රදේශ කේතය (විකල්ප)</string>
+    <string name="phone_number_get">මගේ අංකය ලබා ගන්න</string>
+    <string name="phone_trial_confirm_title">ඔබේ නොමිලේ අත්හදා බැලීම ආරම්භ කරන්නද?</string>
+    <string name="phone_trial_confirm_body">ඔබ සඳහා නව අංකයක් දැන් සකසනු ලැබේ. අත්හදා බැලීම දින %1$d ක් පවතින අතර නියෝජිත මිනිත්තු %2$d ක් ඇතුළත් වේ. අත්හදා බැලීම අවසන් වූ විට හෝ මිනිත්තු භාවිත වූ විට අංකය මුදා හරින අතර එය ප්‍රතිසාධනය කළ නොහැක.</string>
+    <string name="phone_trial_start">අත්හදා බැලීම ආරම්භ කරන්න</string>
+    <string name="phone_trial_status">නොමිලේ අත්හදා බැලීම %1$s දක්වා. ඉතිරි නියෝජිත මිනිත්තු: %2$d</string>
+    <string name="phone_plan_status">ඉතිරි නියෝජිත මිනිත්තු: %1$d. ඉතිරි ඇමතුම් මිනිත්තු: %2$d</string>
+    <string name="phone_plan_includes">සෑම බිල්පත් කාල සීමාවකටම ඇමතුම් මිනිත්තු %1$d ක් සහ නියෝජිත මිනිත්තු %2$d ක් ඇතුළත් වේ.</string>
+    <string name="phone_subscribe">%1$s ට දායක වන්න</string>
+    <string name="phone_trial_end">අත්හදා බැලීම අවසන් කරන්න</string>
+    <string name="phone_trial_end_title">නොමිලේ අත්හදා බැලීම අවසන් කරන්නද?</string>
+    <string name="phone_trial_end_body">ඔබේ අංකය සහ නියෝජිතයා දැන් ඉවත් කරනු ලැබේ. අංකය ප්‍රතිසාධනය කළ නොහැක. ඔබේ පෙර ඇමතුම් සහ පටිගත කිරීම් එලෙසම පවතී.</string>
+    <string name="phone_trial_ended">ඔබේ නොමිලේ අත්හදා බැලීම අවසන් විය. ඔබේ පෙර ඇමතුම් සහ පටිගත කිරීම් යෙදුමේ එලෙසම පවතී.</string>
+    <string name="phone_number_removing">ඔබේ අංකය ඉවත් කරමින් පවතී.</string>
+    <string name="phone_own_number_label">ඔබේ Meeting Mind අංකය</string>
+    <string name="phone_number_answers_agent">මෙම අංකයට එන ඇමතුම්වලට ඔබේ නියෝජිතයා පිළිතුරු දෙයි.</string>
+    <string name="phone_number_rings_you">මෙම අංකයට එන ඇමතුම් ඔබේ දුරකථනය නාද කරයි.</string>
+    <string name="phone_agent_title">දුරකථන නියෝජිතයා</string>
+    <string name="phone_agent_prompt_label">ඔබේ නියෝජිතයා කුමක් කළ යුතුද?</string>
+    <string name="phone_agent_prompt_hint">උදාහරණයක් ලෙස: පණිවිඩයක් ගන්න, ඇමතුම්කරුගේ නම සහ ආපසු ඇමතීමට අංකයක් ඉල්ලන්න.</string>
+    <string name="phone_agent_language">නියෝජිතයා කතා කරන භාෂාව</string>
+    <string name="phone_agent_create">නියෝජිතයා සාදන්න</string>
+    <string name="phone_agent_saving">ඔබේ නියෝජිතයා සකසමින් පවතී. මෙයට මිනිත්තුවක් හෝ ඊට වැඩි කාලයක් ගත විය හැක.</string>
+    <string name="phone_agent_delete">නියෝජිතයා මකන්න</string>
+    <string name="phone_agent_delete_title">මෙම නියෝජිතයා මකන්නද?</string>
+    <string name="phone_agent_delete_body">ඔබේ අංකයට එන ඇමතුම් ඒ වෙනුවට ඔබේ දුරකථනය නාද කරයි.</string>
+    <string name="phone_agent_left_out">නියෝජිතයා කතා කරයි, ප්‍රශ්න අසයි, පණිවිඩ ගනියි. ඔබේ විස්තරයේ තිබූ වෙනත් දේ ඉවත් කරන ලදී.</string>
+    <string name="phone_agent_results_hint">ඔබේ නියෝජිතයා පිළිතුරු දුන් ඇමතුම් ඒවායේ ප්‍රතිලේඛනය සමඟ ඇමතුම් ටැබයේ දිස් වේ.</string>
+    <string name="phone_call_answered_by_agent">ඔබේ නියෝජිතයා පිළිතුරු දුන්නේය</string>
+    <string name="phone_result_collected">රැස් කළ විස්තර</string>
+    <string name="phone_result_agent">නියෝජිතයා</string>
+    <string name="phone_result_caller">ඇමතුම්කරු</string>
+    <string name="phone_error_trial_used">නොමිලේ අත්හදා බැලීම දැනටමත් භාවිත කර ඇත.</string>
+    <string name="phone_error_trial_full">දැනට නොමිලේ අත්හදා බැලීමේ ඉඩක් නැත. කරුණාකර පසුව නැවත පරීක්ෂා කරන්න.</string>
+    <string name="phone_error_no_number_found">ඒ ප්‍රදේශයේ අංකයක් නැත. වෙනත් ප්‍රදේශ කේතයක් උත්සාහ කරන්න.</string>
+    <string name="phone_error_number_pending">ඔබේ අංකය සකසමින් පවතී. මිනිත්තුවකින් නැවත පරීක්ෂා කරන්න.</string>
+    <string name="phone_error_number_failed">අංකය සකස් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="phone_error_agent_failed">ඒජන්ට්ව සකස් කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="phone_error_agent_not_allowed">මෙම විස්තරය භාවිත කළ නොහැක. එය වෙනස් කර නැවත උත්සාහ කරන්න.</string>
+    <string name="phone_error_agent_language">ඒජන්ට් සඳහා වෙනත් භාෂාවක් තෝරන්න.</string>
+    <string name="phone_error_agent_limit">දැනට ඒජන්ට් වෙනස්කම් තවත් කළ නොහැක. පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="phone_error_purchase">මිලදී ගැනීම තවම තහවුරු කළ නොහැකි විය. මිනිත්තු කිහිපයකින් මෙම තිරය නැවත විවෘත කරන්න.</string>
+    <string name="phone_error_purchase_in_use">එම මිලදී ගැනීම වෙනත් ගිණුමකට අයත් වේ.</string>
+</resources>

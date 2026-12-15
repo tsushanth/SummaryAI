@@ -1,4 +1,7 @@
+import { toCreateRecordingBody, normalizeCreateRecordingResponse } from '@/lib/createRecordingBody';
 import { apiClient } from './client';
+import { UploadError, uploadFailureMessage, withUploadRetry } from '@/lib/uploadRetry';
+import { recordingsQueryString, type RecordingsQueryParams } from '@/lib/recordingsQuery';
 import type {
   CreateRecordingRequest,
   CreateRecordingResponse,
@@ -11,13 +14,15 @@ import type {
 export async function createRecording(
   data: CreateRecordingRequest
 ): Promise<CreateRecordingResponse> {
-  return apiClient<CreateRecordingResponse>('/api/recordings', {
+  const raw = await apiClient<unknown>('/api/recordings', {
     method: 'POST',
-    body: JSON.stringify(data),
+    body: JSON.stringify(toCreateRecordingBody(data)),
   });
+  return normalizeCreateRecordingResponse(raw);
 }
 
-export async function uploadAudio(
+/** One PUT attempt. Rejects with an UploadError carrying the storage status (0 = never completed). */
+function putOnce(
   uploadInfo: { url: string; method: string; headers: Record<string, string> },
   file: File,
   onProgress?: (progress: number) => void
@@ -40,13 +45,24 @@ export async function uploadAudio(
       if (xhr.status >= 200 && xhr.status < 300) {
         resolve();
       } else {
-        reject(new Error('Upload failed'));
+        reject(new UploadError(xhr.status, uploadFailureMessage(xhr.status)));
       }
     };
-    xhr.onerror = () => reject(new Error('Upload failed'));
+    xhr.onerror = () => reject(new UploadError(0, uploadFailureMessage(0)));
+    xhr.ontimeout = () => reject(new UploadError(0, uploadFailureMessage(0)));
+    xhr.onabort = () => reject(new UploadError(0, uploadFailureMessage(0)));
 
     xhr.send(file);
   });
+}
+
+/** PUT the audio to the signed URL, retrying transient failures (network, 408/429/5xx) twice with a short backoff. */
+export async function uploadAudio(
+  uploadInfo: { url: string; method: string; headers: Record<string, string> },
+  file: File,
+  onProgress?: (progress: number) => void
+): Promise<void> {
+  return withUploadRetry(() => putOnce(uploadInfo, file, onProgress), { onRetry: () => onProgress?.(0) });
 }
 
 export async function completeUpload(recordingId: string): Promise<Recording> {
@@ -59,27 +75,8 @@ export async function completeUpload(recordingId: string): Promise<Recording> {
   return response.recording;
 }
 
-export async function getRecordings(params?: {
-  page?: number;
-  per_page?: number;
-  status?: string;
-  folder_id?: string;
-  tag?: string;
-  favorite?: boolean;
-  from?: string;
-  to?: string;
-}): Promise<ListRecordingsResponse> {
-  const searchParams = new URLSearchParams();
-  if (params?.page) searchParams.set('page', params.page.toString());
-  if (params?.per_page) searchParams.set('per_page', params.per_page.toString());
-  if (params?.status) searchParams.set('status', params.status);
-  if (params?.folder_id) searchParams.set('folder_id', params.folder_id);
-  if (params?.tag) searchParams.set('tag', params.tag);
-  if (params?.favorite !== undefined) searchParams.set('favorite', String(params.favorite));
-  if (params?.from) searchParams.set('from', params.from);
-  if (params?.to) searchParams.set('to', params.to);
-
-  const query = searchParams.toString();
+export async function getRecordings(params?: RecordingsQueryParams): Promise<ListRecordingsResponse> {
+  const query = recordingsQueryString(params);
   return apiClient<ListRecordingsResponse>(
     `/api/recordings${query ? `?${query}` : ''}`
   );

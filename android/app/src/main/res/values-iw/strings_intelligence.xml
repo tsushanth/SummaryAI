@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">עריכה</string>
+    <string name="save">שמירה</string>
+    <string name="copy">העתקה</string>
+    <string name="todo_assignee">אחראי (אופציונלי)</string>
+    <string name="todo_due_date">תאריך יעד (אופציונלי)</string>
+    <string name="todo_due_date_pick">בחירת תאריך</string>
+    <string name="todo_due_date_clear">ניקוי תאריך</string>
+    <string name="todo_due_chip">יעד: %1$s</string>
+    <string name="summary_template_title">סגנון סיכום</string>
+    <string name="summary_template_current">נוכחי: %1$s</string>
+    <string name="summary_template_not_set">לא הוגדר (ישמש ברירת המחדל שלך)</string>
+    <string name="summary_template_regenerate">יצירת סיכום מחדש</string>
+    <string name="summary_template_regenerating">יוצר מחדש…</string>
+    <string name="summary_template_confirm_title">ליצור את הסיכום מחדש?</string>
+    <string name="summary_template_confirm_message">הפעולה תחליף את הסיכום הנוכחי, נקודות המפתח ופריטי הפעולה בגרסה חדשה של %1$s. לא ניתן לבטל פעולה זו.</string>
+    <string name="summary_template_regenerate_confirm">יצירה מחדש</string>
+    <string name="summary_template_failed">לא ניתן ליצור את הסיכום מחדש</string>
+    <string name="summary_template_done">הסיכום נוצר מחדש</string>
+    <string name="summary_template_load_failed">לא ניתן לטעון את סגנונות הסיכום</string>
+    <string name="followup_email">כתיבת טיוטת מייל המשך</string>
+    <string name="followup_email_title">מייל המשך</string>
+    <string name="followup_email_subject">נושא</string>
+    <string name="followup_email_body">תוכן</string>
+    <string name="followup_email_drafting">כותב טיוטה…</string>
+    <string name="followup_email_failed">לא ניתן לכתוב את טיוטת המייל</string>
+    <string name="followup_email_copied">המייל הועתק</string>
+    <string name="followup_email_send">שליחה</string>
+    <string name="followup_email_no_app">לא נמצאה אפליקציית מייל</string>
+    <string name="action_items_to_todos">הוספה למשימות שלי</string>
+    <string name="action_items_to_todos_adding">מוסיף…</string>
+    <string name="action_items_to_todos_added">נוספו %1$d למשימות שלך</string>
+    <string name="action_items_to_todos_added_skipped">נוספו %1$d למשימות שלך (%2$d כבר קיימים)</string>
+    <string name="action_items_to_todos_none_new">כל פריטי הפעולה כבר ברשימת המשימות שלך</string>
+    <string name="action_items_to_todos_failed">לא ניתן להוסיף את פריטי הפעולה למשימות</string>
+    <string name="chat_all_meetings">שאלה על כל הפגישות</string>
+    <string name="chat_all_meetings_title">שאלה על הפגישות שלך</string>
+    <string name="chat_all_meetings_placeholder">לדוגמה: מה החלטנו לגבי התמחור?</string>
+    <string name="chat_all_meetings_empty_title">שאלו על כל הפגישות שלכם</string>
+    <string name="chat_all_meetings_empty_message">התשובות מבוססות על הסיכומים והתמלולים שלך, עם קישורים לפגישות שמהן הגיעו.</string>
+    <string name="chat_all_meetings_sources">מקורות</string>
+    <string name="chat_all_meetings_failed">לא ניתן לקבל תשובה. יש לנסות שוב.</string>
+    <string name="chat_all_meetings_send">שליחה</string>
+    <string name="settings_default_template">סגנון סיכום ברירת מחדל</string>
+    <string name="settings_default_template_hint">משמש להקלטות חדשות, אלא אם בחרת סגנון להקלטה מסוימת</string>
+</resources>

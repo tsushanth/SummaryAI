@@ -5,6 +5,7 @@
 
 import { MeetingPlatform } from '../types/meetings.js';
 import { config } from '../config/index.js';
+import { OAuthExchangeError } from '../lib/oauthError.js';
 
 // OAuth scopes for Microsoft Graph API
 const SCOPES = [
@@ -107,7 +108,9 @@ export class MicrosoftCalendarService {
       scope: SCOPES.join(' '),
       response_mode: 'query',
       state,
-      prompt: 'consent', // Always show consent to ensure refresh token
+      // Not 'consent': it makes a work or school user consent again even after their administrator approved the app, which
+      // they cannot do where user consent is off. The refresh token comes from the offline_access scope.
+      prompt: 'select_account',
     });
 
     return `https://login.microsoftonline.com/${tenantId}/oauth2/v2.0/authorize?${params}`;
@@ -147,7 +150,7 @@ export class MicrosoftCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Microsoft OAuth] Token exchange failed:', error);
-      throw new Error('Failed to exchange code for tokens');
+      throw new OAuthExchangeError('Failed to exchange code for tokens', response.status, error);
     }
 
     return response.json() as Promise<MicrosoftTokenResponse>;

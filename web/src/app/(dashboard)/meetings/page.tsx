@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Link as LinkIcon, Calendar, Loader2, RefreshCw } from 'lucide-react';
@@ -11,14 +12,19 @@ import {
   useDisconnectCalendar,
   useSyncCalendars,
 } from '@/hooks/useCalendar';
-import { useMeetings, useCreateMeeting, useUpdateMeeting } from '@/hooks/useMeetings';
+import { calendarConnectMessage } from '@/lib/calendarConnect';
+import { reportUnexpectedWebFailure } from '@/components/WebFailureReporter';
+import { useMeetings, useCreateMeeting, useJoinMeeting, useUpdateMeeting } from '@/hooks/useMeetings';
 import { CalendarConnectionCard } from '@/components/meetings/CalendarConnectionCard';
 import { ConnectCalendarButton } from '@/components/meetings/ConnectCalendarButton';
 import { MeetingCard } from '@/components/meetings/MeetingCard';
 import { JoinMeetingModal } from '@/components/meetings/JoinMeetingModal';
-import type { CreateMeetingRequest } from '@/types/api';
+import { coachSession } from '@/lib/coaching/browser';
+import { COACH_TEXT } from '@/lib/coaching/messages';
+import type { CreateMeetingRequest, JoinMeetingRequest } from '@/types/api';
 
 export default function MeetingsPage() {
+  const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSyncingAfterConnect, setIsSyncingAfterConnect] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
@@ -34,6 +40,7 @@ export default function MeetingsPage() {
   const { meetings, isLoading: isLoadingMeetings, refresh: refreshMeetings, isValidating: isRefreshing } = useMeetings();
   const { create, isCreating } = useCreateMeeting();
   const { update, isUpdating } = useUpdateMeeting();
+  const { join, isJoining } = useJoinMeeting();
 
   const hasGoogleConnection = connections.some((c) => c.provider === 'google');
   const hasMicrosoftConnection = connections.some((c) => c.provider === 'microsoft');
@@ -58,12 +65,41 @@ export default function MeetingsPage() {
     prevConnectionCount.current = connections.length;
   }, [connections.length, isLoadingConnections, refreshMeetings]);
 
-  const handleAddMeeting = async (data: CreateMeetingRequest) => {
+  // A sign-in that cannot start says why; it used to fail without a word.
+  const handleConnect = async (provider: 'google' | 'microsoft') => {
+    setBanner(null);
+    try {
+      await connect(provider);
+    } catch (error) {
+      setBanner(calendarConnectMessage(error));
+      reportUnexpectedWebFailure('calendar_connect', error, { provider });
+    }
+  };
+
+  const handleAddMeeting = async (data: CreateMeetingRequest, { coachWanted }: { coachWanted: boolean }) => {
     const result = await create(data);
-    if (result?.warning) {
-      setBanner(result.warning);
+    const notices = [result?.warning, coachWanted ? COACH_TEXT.notStartedForAdded : null].filter(Boolean);
+    if (notices.length) {
+      setBanner(notices.join(' '));
     }
     return result;
+  };
+
+  const handleJoinNow = async (data: JoinMeetingRequest, { coachPersona }: { coachPersona: string | null }) => {
+    const result = await join(data);
+    if (coachPersona && result.recording_id) {
+      // The tab-wide store takes it from here; the meeting page shows the tips.
+      coachSession().start(result.meeting.id, result.recording_id, coachPersona);
+      router.push(`/meetings/${result.meeting.id}`);
+      return;
+    }
+    setBanner(
+      coachPersona
+        ? COACH_TEXT.noRecording
+        : result.already_exists
+          ? 'A bot is already in this meeting or on its way.'
+          : 'The bot is on its way. If the meeting has a waiting room, admit "Meeting Mind".'
+    );
   };
 
   const handleToggleAutoJoin = async (id: string, autoJoin: boolean) => {
@@ -80,8 +116,9 @@ export default function MeetingsPage() {
     await refreshMeetings();
   };
 
+  const failedMeetings = meetings.filter((m) => m.status === 'failed').reverse();
   const upcomingMeetings = meetings.filter(
-    (m) => m.status !== 'completed' && m.status !== 'cancelled'
+    (m) => m.status !== 'completed' && m.status !== 'cancelled' && m.status !== 'failed'
   );
   const pastMeetings = meetings.filter(
     (m) => m.status === 'completed' || m.status === 'cancelled'
@@ -139,12 +176,12 @@ export default function MeetingsPage() {
             <div className="flex justify-center gap-3">
               <ConnectCalendarButton
                 provider="google"
-                onConnect={connect}
+                onConnect={handleConnect}
                 isConnecting={isConnecting}
               />
               <ConnectCalendarButton
                 provider="microsoft"
-                onConnect={connect}
+                onConnect={handleConnect}
                 isConnecting={isConnecting}
               />
             </div>
@@ -165,14 +202,14 @@ export default function MeetingsPage() {
               {!hasGoogleConnection && (
                 <ConnectCalendarButton
                   provider="google"
-                  onConnect={connect}
+                  onConnect={handleConnect}
                   isConnecting={isConnecting}
                 />
               )}
               {!hasMicrosoftConnection && (
                 <ConnectCalendarButton
                   provider="microsoft"
-                  onConnect={connect}
+                  onConnect={handleConnect}
                   isConnecting={isConnecting}
                 />
               )}
@@ -180,6 +217,23 @@ export default function MeetingsPage() {
           </div>
         )}
       </div>
+
+      {/* Recently failed: kept visible so the reason can be read */}
+      {failedMeetings.length > 0 && (
+        <div className="mb-8">
+          <h2 className="text-lg font-semibold mb-4">Could not record</h2>
+          <div className="space-y-3">
+            {failedMeetings.map((meeting) => (
+              <MeetingCard
+                key={meeting.id}
+                meeting={meeting}
+                onToggleAutoJoin={handleToggleAutoJoin}
+                isUpdating={isUpdating}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Upcoming Meetings Section */}
       <div className="mb-8">
@@ -254,12 +308,16 @@ export default function MeetingsPage() {
       )}
 
       {/* Join Meeting Modal */}
-      <JoinMeetingModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleAddMeeting}
-        isSubmitting={isCreating}
-      />
+      {isModalOpen && (
+        <JoinMeetingModal
+          isOpen
+          onClose={() => setIsModalOpen(false)}
+          onSubmit={handleAddMeeting}
+          onJoinNow={handleJoinNow}
+          isSubmitting={isCreating}
+          isJoining={isJoining}
+        />
+      )}
     </div>
   );
 }

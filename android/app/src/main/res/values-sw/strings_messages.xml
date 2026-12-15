@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Ruhusa ya maikrofoni inahitajika ili kusikiliza.</string>
+    <string name="voice_heard_nothing">Sikusikia chochote.</string>
+    <string name="voice_recognition_unavailable">Utambuzi wa sauti haupatikani kwenye simu hii.</string>
+    <string name="voice_listening_failed">Kusikiliza kumeshindwa. Jaribu tena.</string>
+    <string name="speech_error_unavailable">Utambuzi wa sauti haupatikani kwenye kifaa hiki</string>
+    <string name="coach_unlock_credits_failed">Imeshindwa kufungua salio: %1$s</string>
+    <string name="coach_subscription_unavailable">Usajili haupatikani bado. Tafadhali jaribu tena baadaye kidogo.</string>
+</resources>

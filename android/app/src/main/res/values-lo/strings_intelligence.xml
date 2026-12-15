@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ແກ້ໄຂ</string>
+    <string name="save">ບັນທຶກ</string>
+    <string name="copy">ສຳເນົາ</string>
+    <string name="todo_assignee">ຜູ້ຮັບຜິດຊອບ (ບໍ່ບັງຄັບ)</string>
+    <string name="todo_due_date">ວັນກຳນົດ (ບໍ່ບັງຄັບ)</string>
+    <string name="todo_due_date_pick">ເລືອກວັນທີ</string>
+    <string name="todo_due_date_clear">ລຶບວັນທີ</string>
+    <string name="todo_due_chip">ກຳນົດ %1$s</string>
+    <string name="summary_template_title">ຮູບແບບບົດສະຫຼຸບ</string>
+    <string name="summary_template_current">ປັດຈຸບັນ: %1$s</string>
+    <string name="summary_template_not_set">ບໍ່ໄດ້ຕັ້ງ (ໃຊ້ຄ່າເລີ່ມຕົ້ນຂອງທ່ານ)</string>
+    <string name="summary_template_regenerate">ສ້າງບົດສະຫຼຸບໃໝ່</string>
+    <string name="summary_template_regenerating">ກຳລັງສ້າງໃໝ່…</string>
+    <string name="summary_template_confirm_title">ສ້າງບົດສະຫຼຸບໃໝ່ບໍ?</string>
+    <string name="summary_template_confirm_message">ການດຳເນີນການນີ້ຈະປ່ຽນບົດສະຫຼຸບ, ຈຸດສຳຄັນ ແລະ ລາຍການດຳເນີນການປັດຈຸບັນ ດ້ວຍເວີຊັນ %1$s ໃໝ່. ບໍ່ສາມາດຍົກເລີກໄດ້.</string>
+    <string name="summary_template_regenerate_confirm">ສ້າງໃໝ່</string>
+    <string name="summary_template_failed">ບໍ່ສາມາດສ້າງບົດສະຫຼຸບໃໝ່ໄດ້</string>
+    <string name="summary_template_done">ສ້າງບົດສະຫຼຸບໃໝ່ແລ້ວ</string>
+    <string name="summary_template_load_failed">ບໍ່ສາມາດໂຫຼດຮູບແບບບົດສະຫຼຸບໄດ້</string>
+    <string name="followup_email">ຮ່າງອີເມວຕິດຕາມ</string>
+    <string name="followup_email_title">ອີເມວຕິດຕາມ</string>
+    <string name="followup_email_subject">ຫົວຂໍ້</string>
+    <string name="followup_email_body">ເນື້ອຄວາມ</string>
+    <string name="followup_email_drafting">ກຳລັງຮ່າງ…</string>
+    <string name="followup_email_failed">ບໍ່ສາມາດຮ່າງອີເມວໄດ້</string>
+    <string name="followup_email_copied">ສຳເນົາອີເມວແລ້ວ</string>
+    <string name="followup_email_send">ສົ່ງ</string>
+    <string name="followup_email_no_app">ບໍ່ພົບແອັບອີເມວ</string>
+    <string name="action_items_to_todos">ເພີ່ມໃສ່ລາຍການທີ່ຕ້ອງເຮັດຂອງຂ້ອຍ</string>
+    <string name="action_items_to_todos_adding">ກຳລັງເພີ່ມ…</string>
+    <string name="action_items_to_todos_added">ເພີ່ມ %1$d ລາຍການໃສ່ລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານແລ້ວ</string>
+    <string name="action_items_to_todos_added_skipped">ເພີ່ມ %1$d ລາຍການໃສ່ລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານແລ້ວ (ມີຢູ່ແລ້ວ %2$d)</string>
+    <string name="action_items_to_todos_none_new">ລາຍການດຳເນີນການທັງໝົດຢູ່ໃນລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານແລ້ວ</string>
+    <string name="action_items_to_todos_failed">ບໍ່ສາມາດເພີ່ມລາຍການດຳເນີນການໃສ່ລາຍການທີ່ຕ້ອງເຮັດໄດ້</string>
+    <string name="chat_all_meetings">ຖາມຂ້າມທຸກການປະຊຸມ</string>
+    <string name="chat_all_meetings_title">ຖາມການປະຊຸມຂອງທ່ານ</string>
+    <string name="chat_all_meetings_placeholder">ເຊັ່ນ: ພວກເຮົາຕັດສິນໃຈຫຍັງກ່ຽວກັບລາຄາ?</string>
+    <string name="chat_all_meetings_empty_title">ຖາມຂ້າມທຸກການປະຊຸມຂອງທ່ານ</string>
+    <string name="chat_all_meetings_empty_message">ຄຳຕອບມາຈາກບົດສະຫຼຸບ ແລະ ບົດຖອດຄວາມຂອງທ່ານ ພ້ອມລິ້ງໄປຫາການປະຊຸມທີ່ເປັນແຫຼ່ງທີ່ມາ.</string>
+    <string name="chat_all_meetings_sources">ແຫຼ່ງທີ່ມາ</string>
+    <string name="chat_all_meetings_failed">ບໍ່ສາມາດຮັບຄຳຕອບໄດ້. ກະລຸນາລອງໃໝ່.</string>
+    <string name="chat_all_meetings_send">ສົ່ງ</string>
+    <string name="settings_default_template">ຮູບແບບບົດສະຫຼຸບເລີ່ມຕົ້ນ</string>
+    <string name="settings_default_template_hint">ໃຊ້ກັບການບັນທຶກໃໝ່ ເວັ້ນເສຍແຕ່ທ່ານເລືອກຮູບແບບສຳລັບການບັນທຶກນັ້ນໂດຍສະເພາະ</string>
+</resources>

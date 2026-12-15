@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ఈ రికార్డింగ్ కనబడలేదు.</string>
+    <string name="api_error_recording_not_transcribed">ఈ రికార్డింగ్ ఇంకా ట్రాన్స్‌క్రైబ్ అవుతోంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="api_error_transcript_unavailable">ఈ రికార్డింగ్‌కు ఇంకా ట్రాన్స్‌క్రిప్ట్ లేదు.</string>
+    <string name="api_error_todo_not_found">ఈ పని కనబడలేదు.</string>
+    <string name="api_error_calendar_provider_unavailable">ఈ క్యాలెండర్ ప్రొవైడర్ ఇంకా అందుబాటులో లేదు.</string>
+    <string name="api_error_not_found">మీరు అడిగినది మాకు కనబడలేదు.</string>
+    <string name="api_error_rate_limited">చాలా ఎక్కువ అభ్యర్థనలు. దయచేసి కొద్దిసేపు వేచి ఉండి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="api_error_unauthorized">కొనసాగడానికి దయచేసి మళ్లీ సైన్ ఇన్ చేయండి.</string>
+    <string name="api_error_forbidden">దీనికి మీకు యాక్సెస్ లేదు.</string>
+    <string name="api_error_invalid_request">ఆ అభ్యర్థన చెల్లదు. దయచేసి సరిచూసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="api_error_server">మా వైపు ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="api_error_network">సర్వర్‌ను చేరుకోలేకపోయాము. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="calendar_demo_mode_message">క్యాలెండర్ ఇంటిగ్రేషన్‌కు Googleతో సైన్ ఇన్ చేయడం అవసరం. ఈ ఫీచర్‌ను ఉపయోగించడానికి దయచేసి సైన్ అవుట్ చేసి మీ Google ఖాతాతో సైన్ ఇన్ చేయండి.</string>
+    <string name="server_title_call_with">%1$s తో కాల్</string>
+    <string name="server_title_call_to">%1$s కు కాల్</string>
+    <string name="server_speaker_numbered">వక్త %1$d</string>
+</resources>

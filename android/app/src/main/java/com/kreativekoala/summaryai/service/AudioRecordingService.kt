@@ -17,7 +17,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.kreativekoala.summaryai.MainActivity
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.data.local.TokenManager
 import com.kreativekoala.summaryai.data.repository.RecordingsRepository
+import com.kreativekoala.summaryai.service.activation.RecordStepNames
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +47,8 @@ data class RecordingState(
     val isPaused: Boolean = false,
     val durationSeconds: Int = 0,
     val amplitudes: List<Float> = emptyList(),
+    /** Loudest level so far (0..32767); null until enough readings exist to say. Drives the live silence warning. */
+    val peak: Int? = null,
     val outputFile: File? = null,
     val error: String? = null
 )
@@ -81,6 +86,7 @@ class AudioRecordingService : Service() {
         const val EXTRA_FILE_PATH = "extra_file_path"
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_DURATION = "extra_duration"
+        const val EXTRA_AUTOMATIC = "extra_automatic"
 
         private const val MAX_AMPLITUDES = 50
 
@@ -95,22 +101,51 @@ class AudioRecordingService : Service() {
             return dir
         }
 
-        /** Returns audio files that finished recording but haven't been uploaded. */
-        fun listPendingUploads(context: Context): List<File> {
-            return recordingsDir(context)
+        /** Which files this process is writing or sending right now. Lost with the process, which is what makes them "pending". */
+        internal val busyFiles = BusyRecordingFiles()
+
+        /**
+         * Returns audio files that finished recording but haven't been uploaded and that [userId] may see: their own,
+         * and those with no recorded owner.
+         */
+        fun listPendingUploads(context: Context, userId: String?): List<File> {
+            val files = recordingsDir(context)
                 .listFiles { f -> f.isFile && f.name.endsWith(".m4a") }
                 ?.sortedByDescending { it.lastModified() }
                 ?: emptyList()
+            return busyFiles.pendingAmong(files).offeredTo(userId)
+        }
+
+        fun isBeingSent(file: File): Boolean = busyFiles.uploading == file
+
+        /**
+         * A recording to send again by itself now, or null (nothing due, or a recording or upload is running). The file
+         * counts as being uploaded from here on; start it with [EXTRA_AUTOMATIC], or call [abandonAutomaticRetry].
+         */
+        internal fun claimAutomaticRetry(context: Context, userId: String?): AutomaticUploadRetry.Claim? {
+            if (busyFiles.recording != null || busyFiles.uploading != null) return null
+            return AutomaticUploadRetry.claim(listPendingUploads(context, userId), userId, System.currentTimeMillis())
+                ?.also { busyFiles.uploading = it.file }
+        }
+
+        /** The system refused to start the upload: leave the recording due for a later try. */
+        internal fun abandonAutomaticRetry(claim: AutomaticUploadRetry.Claim) {
+            claim.undo()
+            busyFiles.finishedUploading(claim.file)
         }
     }
 
     @Inject lateinit var recordingsRepository: RecordingsRepository
+    @Inject lateinit var tokenManager: TokenManager
 
     private val binder = RecordingBinder()
     private var mediaRecorder: MediaRecorder? = null
     private var timerJob: Job? = null
     private var amplitudeJob: Job? = null
     private var uploadJob: Job? = null
+
+    private var peakLevel = 0
+    private var levelSamples = 0
 
     // SupervisorJob so a failed upload doesn't take down the timer scope
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
@@ -140,10 +175,10 @@ class AudioRecordingService : Service() {
             ACTION_RESUME -> resumeRecording()
             ACTION_UPLOAD -> {
                 val path = intent.getStringExtra(EXTRA_FILE_PATH)
-                val title = intent.getStringExtra(EXTRA_TITLE) ?: "Recording"
+                val title = intent.getStringExtra(EXTRA_TITLE) ?: getString(R.string.recording_fallback)
                 val duration = intent.getIntExtra(EXTRA_DURATION, 0)
                 if (path != null) {
-                    startUpload(File(path), title, duration)
+                    startUpload(File(path), title, duration, intent.getBooleanExtra(EXTRA_AUTOMATIC, false))
                 }
             }
         }
@@ -154,10 +189,10 @@ class AudioRecordingService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Recording",
+                getString(R.string.notif_channel_recording_name),
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Shows when recording or uploading is in progress"
+                description = getString(R.string.notif_channel_recording_description)
                 setShowBadge(false)
             }
             val notificationManager = getSystemService(NotificationManager::class.java)
@@ -195,17 +230,17 @@ class AudioRecordingService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle(if (state.isPaused) "Recording Paused" else "Recording")
+            .setContentTitle(getString(if (state.isPaused) R.string.notif_recording_paused else R.string.recording_fallback))
             .setContentText(duration)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .addAction(
                 R.drawable.ic_launcher_foreground,
-                if (state.isPaused) "Resume" else "Pause",
+                getString(if (state.isPaused) R.string.notif_action_resume else R.string.pause),
                 pauseResumeIntent
             )
-            .addAction(R.drawable.ic_launcher_foreground, "Stop", stopIntent)
+            .addAction(R.drawable.ic_launcher_foreground, getString(R.string.notif_action_stop), stopIntent)
             .build()
     }
 
@@ -217,8 +252,8 @@ class AudioRecordingService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Uploading recording")
-            .setContentText("$progressPercent% — keep the app open until upload finishes")
+            .setContentTitle(getString(R.string.notif_uploading_recording))
+            .setContentText(getString(R.string.notif_uploading_keep_open, progressPercent))
             .setSmallIcon(R.drawable.ic_launcher_foreground)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
@@ -254,15 +289,62 @@ class AudioRecordingService : Service() {
                 outputFile = outputFile
             )
 
+            busyFiles.recording = outputFile
+            // Recorded now, so that a recording cut off before its first upload is still known to be this account's.
+            tokenManager.userId?.let { PendingUploadMeta(owner = it).writeFor(outputFile) }
+            peakLevel = 0
+            levelSamples = 0
             startForegroundAs(ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE, createRecordingNotification())
             startTimer()
             startAmplitudeMonitor()
         } catch (e: Exception) {
             _recordingState.value = _recordingState.value.copy(
-                error = "Failed to start recording: ${e.message}"
+                error = getString(R.string.recording_error_start, e.message)
+            )
+            RecordSteps.step("start_failed")
+            com.kreativekoala.summaryai.FailureReporter.failure(
+                flow = "recording_start",
+                t = e,
+                message = "Recording did not start: ${e.javaClass.simpleName}", // i18n-ok
             )
             stopSelf()
         }
+    }
+
+    /**
+     * The user chose "Record again": the held recording is replaced by a new one. The service stays in the
+     * foreground, so this is the only path that deletes a recording without stopping.
+     */
+    fun restartRecording() {
+        timerJob?.cancel()
+        amplitudeJob?.cancel()
+        val old = _recordingState.value.outputFile
+        mediaRecorder?.apply {
+            runCatching { stop() }
+            release()
+        }
+        mediaRecorder = null
+        busyFiles.recording = null
+        old?.let {
+            it.delete()
+            PendingUploadMeta.fileFor(it).delete()
+        }
+        _recordingState.value = RecordingState()
+        startRecording()
+    }
+
+    /** Loudest level of the recording in progress (0..32767), or null when it was never measured. */
+    fun peakAmplitude(): Int? {
+        readLevel()
+        return measuredPeak()
+    }
+
+    private fun measuredPeak(): Int? = peakLevel.takeIf { levelSamples >= RecordingCheck.MIN_LEVEL_SAMPLES }
+
+    /** MediaRecorder reports the loudest level since the previous read, so no sound is missed between reads. */
+    private fun readLevel(): Int? = runCatching { mediaRecorder?.maxAmplitude }.getOrNull()?.also {
+        peakLevel = maxOf(peakLevel, it)
+        levelSamples++
     }
 
     fun pauseRecording() {
@@ -275,7 +357,7 @@ class AudioRecordingService : Service() {
                 updateNotification(createRecordingNotification())
             } catch (e: Exception) {
                 _recordingState.value = _recordingState.value.copy(
-                    error = "Failed to pause: ${e.message}"
+                    error = getString(R.string.recording_error_pause, e.message)
                 )
             }
         }
@@ -291,7 +373,7 @@ class AudioRecordingService : Service() {
                 updateNotification(createRecordingNotification())
             } catch (e: Exception) {
                 _recordingState.value = _recordingState.value.copy(
-                    error = "Failed to resume: ${e.message}"
+                    error = getString(R.string.recording_error_resume, e.message)
                 )
             }
         }
@@ -319,6 +401,7 @@ class AudioRecordingService : Service() {
         }
 
         mediaRecorder = null
+        busyFiles.recording = null
         _recordingState.value = RecordingState()
         // Note: foreground state is intentionally kept so caller can start upload.
         // If neither startUpload nor discardRecording is called, the service will
@@ -337,8 +420,11 @@ class AudioRecordingService : Service() {
             }
         } catch (_: Exception) { /* ignore */ }
         mediaRecorder = null
-        file?.delete()
-        metaFileFor(file)?.delete()
+        busyFiles.recording = null
+        file?.let {
+            it.delete()
+            PendingUploadMeta.fileFor(it).delete()
+        }
         _recordingState.value = RecordingState()
         _uploadState.value = UploadState()
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -349,61 +435,114 @@ class AudioRecordingService : Service() {
      * Uploads the given recording file. Persists title+duration to a sidecar
      * meta file so the upload can be retried after a crash. Switches the
      * foreground service type to DATA_SYNC for the duration of the upload.
+     *
+     * An [automatic] retry shows only the notification: it never takes over the Record screen with progress, an error or
+     * a jump to the finished recording.
      */
-    fun startUpload(file: File, title: String, durationSeconds: Int) {
+    fun startUpload(file: File, title: String, durationSeconds: Int, automatic: Boolean = false) {
+        // Never while recording: the file being written would change length mid-upload, and switching the service to
+        // DATA_SYNC (then stopping it) would end the recording. The file stays on disk and is offered again later.
+        if (mediaRecorder != null) {
+            Log.w(TAG, "Upload refused while a recording is in progress")
+            busyFiles.finishedUploading(file)
+            return
+        }
         if (!file.exists()) {
-            _uploadState.value = UploadState(error = "Recording file not found")
+            _uploadState.value = UploadState(error = getString(R.string.error_recording_file_not_found))
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
             return
         }
 
-        writeMetaFile(file, title, durationSeconds)
+        val previous = PendingUploadMeta.read(file)
+        // Another account's recording (the account changed while it was being recorded, or an out-of-date list): keep
+        // it for them. The service was started to go to the foreground, so it does that before it stops.
+        if (!previous.mayBeSentBy(tokenManager.userId)) {
+            Log.w(TAG, "Upload refused: the recording belongs to another account")
+            busyFiles.finishedUploading(file)
+            startForegroundAs(ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC, createUploadNotification(0))
+            if (busyFiles.uploading == null) {
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+            return
+        }
+        // Not due again until this attempt fails: if the process dies mid-upload the audio may already be on the server.
+        val meta = PendingUploadMeta(
+            title = title,
+            durationSeconds = durationSeconds,
+            // The recorder, never whoever tapped Retry on a recording with no owner.
+            owner = previous.owner,
+            automaticAttempts = if (automatic) previous.automaticAttempts else 0,
+        )
+        meta.writeFor(file)
 
-        _uploadState.value = UploadState(isUploading = true, progress = 0f, file = file)
+        if (!automatic) _uploadState.value = UploadState(isUploading = true, progress = 0f, file = file)
         startForegroundAs(ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC, createUploadNotification(0))
 
         uploadJob?.cancel()
+        busyFiles.uploading = file
         uploadJob = scope.launch(Dispatchers.IO) {
             var lastPct = -1
+            var retryLater = false
             val result = runCatching {
                 recordingsRepository.uploadRecording(
                     title = title,
                     audioFile = file,
                     durationSeconds = durationSeconds,
+                    onRetryableFailure = { retryLater = true },
                     onProgress = { progress ->
                         val pct = (progress * 100).toInt().coerceIn(0, 100)
                         if (pct != lastPct) {
                             lastPct = pct
-                            _uploadState.value = _uploadState.value.copy(progress = progress)
-                            updateNotification(createUploadNotification(pct))
+                            if (!automatic) _uploadState.value = _uploadState.value.copy(progress = progress)
+                            // A recording started during an automatic retry owns the notification.
+                            if (mediaRecorder == null) updateNotification(createUploadNotification(pct))
                         }
                     }
                 )
             }.getOrElse { Result.failure(it) }
 
+            RecordSteps.track(
+                RecordStepNames.DONE,
+                "ok" to result.isSuccess,
+                "seconds" to durationSeconds,
+                "auto" to automatic,
+            )
+
             result.fold(
                 onSuccess = { recording ->
-                    _uploadState.value = UploadState(
-                        isUploading = false,
-                        progress = 1f,
-                        uploadedRecordingId = recording.id
-                    )
+                    if (!automatic) {
+                        _uploadState.value = UploadState(
+                            isUploading = false,
+                            progress = 1f,
+                            uploadedRecordingId = recording.id
+                        )
+                    }
                     file.delete()
-                    metaFileFor(file)?.delete()
+                    PendingUploadMeta.fileFor(file).delete()
                 },
                 onFailure = { error ->
                     Log.e(TAG, "Upload failed, file retained for retry: ${file.absolutePath}", error)
-                    _uploadState.value = UploadState(
-                        isUploading = false,
-                        file = file,
-                        error = error.message ?: "Upload failed"
-                    )
                     // Intentionally keep the file + meta sidecar for retry
+                    if (retryLater) {
+                        meta.copy(retryAutomatically = true, lastFailureMs = System.currentTimeMillis()).writeFor(file)
+                    }
+                    if (!automatic) {
+                        _uploadState.value = UploadState(
+                            isUploading = false,
+                            file = file,
+                            error = error.message ?: getString(R.string.recording_upload_failed_default)
+                        )
+                    }
                 }
             )
-            ServiceCompat.stopForeground(this@AudioRecordingService, ServiceCompat.STOP_FOREGROUND_REMOVE)
-            stopSelf()
+            busyFiles.finishedUploading(file)
+            // A new recording or a later upload may have started while this one ran: it now owns the foreground service.
+            if (mediaRecorder == null && busyFiles.uploading == null) {
+                ServiceCompat.stopForeground(this@AudioRecordingService, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
         }
     }
 
@@ -428,7 +567,7 @@ class AudioRecordingService : Service() {
             while (isActive) {
                 delay(100)
                 try {
-                    val amplitude = mediaRecorder?.maxAmplitude ?: 0
+                    val amplitude = readLevel() ?: 0
                     val normalized = (amplitude.toFloat() / 32767f).coerceIn(0f, 1f)
 
                     val currentAmplitudes = _recordingState.value.amplitudes.toMutableList()
@@ -438,7 +577,8 @@ class AudioRecordingService : Service() {
                     }
 
                     _recordingState.value = _recordingState.value.copy(
-                        amplitudes = currentAmplitudes
+                        amplitudes = currentAmplitudes,
+                        peak = measuredPeak()
                     )
                 } catch (e: Exception) {
                     // Ignore amplitude errors
@@ -462,19 +602,6 @@ class AudioRecordingService : Service() {
         return File(recordingsDir(this), fileName)
     }
 
-    private fun writeMetaFile(audio: File, title: String, durationSeconds: Int) {
-        runCatching {
-            metaFileFor(audio)?.writeText(
-                "title=$title\nduration=$durationSeconds\n"
-            )
-        }
-    }
-
-    private fun metaFileFor(audio: File?): File? {
-        if (audio == null) return null
-        return File(audio.parentFile, audio.nameWithoutExtension + ".meta")
-    }
-
     private fun formatDuration(seconds: Int): String {
         val hours = seconds / 3600
         val minutes = (seconds % 3600) / 60
@@ -493,6 +620,7 @@ class AudioRecordingService : Service() {
         amplitudeJob?.cancel()
         mediaRecorder?.release()
         mediaRecorder = null
+        busyFiles.recording = null
         // Note: don't cancel uploadJob here — onDestroy can fire briefly when the
         // last bind is removed. The upload coroutine completes stopSelf() itself.
     }

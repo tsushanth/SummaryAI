@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Klausīšanās nepieciešama mikrofona atļauja.</string>
+    <string name="voice_heard_nothing">Es neko nedzirdēju.</string>
+    <string name="voice_recognition_unavailable">Runas atpazīšana šajā tālrunī nav pieejama.</string>
+    <string name="voice_listening_failed">Klausīšanās neizdevās. Mēģiniet vēlreiz.</string>
+    <string name="speech_error_unavailable">Runas atpazīšana šajā ierīcē nav pieejama</string>
+    <string name="coach_unlock_credits_failed">Neizdevās atbloķēt kredītus: %1$s</string>
+    <string name="coach_subscription_unavailable">Abonements vēl nav pieejams. Lūdzu, mēģiniet vēlreiz pēc brīža.</string>
+</resources>

@@ -1,5 +1,8 @@
 package com.kreativekoala.summaryai.ui.recordings.organize
 
+import com.kreativekoala.summaryai.R
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -64,15 +67,15 @@ fun FolderManageSheet(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Folders", style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.ui_folders), style = MaterialTheme.typography.titleLarge)
                 TextButton(onClick = { dialog = FolderDialog.Create }) {
                     Icon(Icons.Default.Add, contentDescription = null)
-                    Text("New folder", modifier = Modifier.padding(start = 4.dp))
+                    Text(stringResource(R.string.ui_new_folder), modifier = Modifier.padding(start = 4.dp))
                 }
             }
             if (folders.isEmpty()) {
                 Text(
-                    "No folders yet. Create one to group related recordings.",
+                    stringResource(R.string.ui_no_folders_yet_create_one),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(vertical = 16.dp),
@@ -84,18 +87,18 @@ fun FolderManageSheet(
                             Column(modifier = Modifier.weight(1f).padding(vertical = 8.dp)) {
                                 Text(f.name, style = MaterialTheme.typography.bodyLarge)
                                 Text(
-                                    "${f.recordingCount} ${if (f.recordingCount == 1) "recording" else "recordings"}",
+                                    pluralStringResource(R.plurals.folder_recording_count, f.recordingCount, f.recordingCount),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
                             }
                             IconButton(onClick = { dialog = FolderDialog.Rename(f) }) {
-                                Icon(Icons.Default.Edit, contentDescription = "Rename ${f.name}")
+                                Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.folder_rename_description, f.name))
                             }
                             IconButton(onClick = { dialog = FolderDialog.Delete(f) }) {
                                 Icon(
                                     Icons.Default.Delete,
-                                    contentDescription = "Delete ${f.name}",
+                                    contentDescription = stringResource(R.string.folder_delete_description, f.name),
                                     tint = MaterialTheme.colorScheme.error,
                                 )
                             }
@@ -108,31 +111,31 @@ fun FolderManageSheet(
 
     when (val d = dialog) {
         FolderDialog.Create -> FolderNameDialog(
-            title = "New folder",
+            title = stringResource(R.string.ui_new_folder),
             initial = "",
-            confirmLabel = "Create",
+            confirmLabel = stringResource(R.string.ui_create),
             onDismiss = { dialog = null },
             onConfirm = { onCreate(it); dialog = null },
         )
         is FolderDialog.Rename -> FolderNameDialog(
-            title = "Rename folder",
+            title = stringResource(R.string.folder_rename_title),
             initial = d.folder.name,
-            confirmLabel = "Save",
+            confirmLabel = stringResource(R.string.save),
             onDismiss = { dialog = null },
             onConfirm = { onRename(d.folder, it); dialog = null },
         )
         is FolderDialog.Delete -> AlertDialog(
             onDismissRequest = { dialog = null },
-            title = { Text("Delete \"${d.folder.name}\"?") },
+            title = { Text(stringResource(R.string.folder_delete_title, d.folder.name)) },
             text = {
-                Text("The folder is removed. Its ${d.folder.recordingCount} recording(s) are kept and become unfiled.")
+                Text(pluralStringResource(R.plurals.folder_delete_message, d.folder.recordingCount, d.folder.recordingCount))
             },
             confirmButton = {
                 TextButton(onClick = { onDelete(d.folder); dialog = null }) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
                 }
             },
-            dismissButton = { TextButton(onClick = { dialog = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.cancel)) } },
         )
         null -> Unit
     }
@@ -158,12 +161,12 @@ private fun FolderNameDialog(
                 value = name,
                 onValueChange = { if (it.length <= 60) name = it },
                 singleLine = true,
-                label = { Text("Name") },
+                label = { Text(stringResource(R.string.ui_name)) },
             )
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(name.trim()) }, enabled = isValidFolderName(name)) { Text(confirmLabel) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }

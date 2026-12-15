@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Editatu</string>
+    <string name="save">Gorde</string>
+    <string name="copy">Kopiatu</string>
+    <string name="todo_assignee">Arduraduna (aukerakoa)</string>
+    <string name="todo_due_date">Epemuga (aukerakoa)</string>
+    <string name="todo_due_date_pick">Aukeratu data</string>
+    <string name="todo_due_date_clear">Garbitu data</string>
+    <string name="todo_due_chip">Epemuga: %1$s</string>
+    <string name="summary_template_title">Laburpen-estiloa</string>
+    <string name="summary_template_current">Unekoa: %1$s</string>
+    <string name="summary_template_not_set">Ezarri gabe (zure lehenetsia erabiltzen da)</string>
+    <string name="summary_template_regenerate">Sortu laburpena berriro</string>
+    <string name="summary_template_regenerating">Berriro sortzen…</string>
+    <string name="summary_template_confirm_title">Laburpena berriro sortu?</string>
+    <string name="summary_template_confirm_message">Honek uneko laburpena, puntu nagusiak eta ekintza-elementuak ordezkatuko ditu %1$s bertsio berri batekin. Ezin da desegin.</string>
+    <string name="summary_template_regenerate_confirm">Sortu berriro</string>
+    <string name="summary_template_failed">Ezin izan da laburpena berriro sortu</string>
+    <string name="summary_template_done">Laburpena berriro sortu da</string>
+    <string name="summary_template_load_failed">Ezin izan dira laburpen-estiloak kargatu</string>
+    <string name="followup_email">Idatzi jarraipen-mezuaren zirriborroa</string>
+    <string name="followup_email_title">Jarraipen-mezua</string>
+    <string name="followup_email_subject">Gaia</string>
+    <string name="followup_email_body">Gorputza</string>
+    <string name="followup_email_drafting">Zirriborroa idazten…</string>
+    <string name="followup_email_failed">Ezin izan da mezuaren zirriborroa idatzi</string>
+    <string name="followup_email_copied">Mezua kopiatu da</string>
+    <string name="followup_email_send">Bidali</string>
+    <string name="followup_email_no_app">Ez da posta elektronikoko aplikaziorik aurkitu</string>
+    <string name="action_items_to_todos">Gehitu nire zereginetara</string>
+    <string name="action_items_to_todos_adding">Gehitzen…</string>
+    <string name="action_items_to_todos_added">%1$d gehitu dira zure zereginetara</string>
+    <string name="action_items_to_todos_added_skipped">%1$d gehitu dira zure zereginetara (%2$d lehendik zeuden)</string>
+    <string name="action_items_to_todos_none_new">Ekintza-elementu guztiak zure zereginetan daude jada</string>
+    <string name="action_items_to_todos_failed">Ezin izan dira ekintza-elementuak zereginetara gehitu</string>
+    <string name="chat_all_meetings">Galdetu bilera guztietan</string>
+    <string name="chat_all_meetings_title">Galdetu zure bilerei</string>
+    <string name="chat_all_meetings_placeholder">adib. Zer erabaki genuen prezioei buruz?</string>
+    <string name="chat_all_meetings_empty_title">Galdetu zure bilera guztietan</string>
+    <string name="chat_all_meetings_empty_message">Erantzunak zure laburpenetatik eta transkripzioetatik datoz, jatorrizko bileretarako estekekin.</string>
+    <string name="chat_all_meetings_sources">Iturriak</string>
+    <string name="chat_all_meetings_failed">Ezin izan da erantzunik lortu. Saiatu berriro.</string>
+    <string name="chat_all_meetings_send">Bidali</string>
+    <string name="settings_default_template">Laburpen-estilo lehenetsia</string>
+    <string name="settings_default_template_hint">Grabaketa berrietan erabiltzen da, grabaketa jakin batean estilo bat aukeratzen ez baduzu</string>
+</resources>

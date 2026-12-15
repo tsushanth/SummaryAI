@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">برای گوش دادن، مجوز میکروفون لازم است.</string>
+    <string name="voice_heard_nothing">چیزی نشنیدم.</string>
+    <string name="voice_recognition_unavailable">تشخیص گفتار در این گوشی در دسترس نیست.</string>
+    <string name="voice_listening_failed">گوش دادن ناموفق بود. دوباره تلاش کنید.</string>
+    <string name="speech_error_unavailable">تشخیص گفتار در این دستگاه در دسترس نیست</string>
+    <string name="coach_unlock_credits_failed">باز کردن اعتبار ممکن نشد: %1$s</string>
+    <string name="coach_subscription_unavailable">اشتراک هنوز در دسترس نیست. لطفاً کمی بعد دوباره تلاش کنید.</string>
+</resources>

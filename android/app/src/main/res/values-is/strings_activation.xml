@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Taktu upp 30 sekúndur af hverju sem er, jafnvel bara sjálfa þig tala, og sjáðu samantektina birtast.</string>
+    <string name="first_run_mic_note">Við notum hljóðnemann aðeins á meðan þú tekur upp.</string>
+    <string name="first_run_record">Ýttu til að taka upp</string>
+    <string name="first_run_see_sample">Eða skoðaðu fyrst dæmi um fund</string>
+    <string name="sample_cta_title">Prófaðu nú sjálf</string>
+    <string name="sample_cta_button">Taktu upp sjálf</string>
+    <string name="sample_chat_locked">Taktu upp þinn eigin fund til að spyrja spurninga um hann.</string>
+    <string name="sample_badge">Dæmi, uppspuni</string>
+</resources>

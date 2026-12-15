@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">듣기를 위해 마이크 권한이 필요합니다.</string>
+    <string name="voice_heard_nothing">아무 소리도 듣지 못했습니다.</string>
+    <string name="voice_recognition_unavailable">이 휴대폰에서는 음성 인식을 사용할 수 없습니다.</string>
+    <string name="voice_listening_failed">듣기에 실패했습니다. 다시 시도하세요.</string>
+    <string name="speech_error_unavailable">이 기기에서는 음성 인식을 사용할 수 없습니다</string>
+    <string name="coach_unlock_credits_failed">크레딧을 잠금 해제하지 못했습니다: %1$s</string>
+    <string name="coach_subscription_unavailable">구독을 아직 이용할 수 없습니다. 잠시 후 다시 시도하세요.</string>
+</resources>

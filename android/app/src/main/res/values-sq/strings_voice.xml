@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Shto ose pyet me zë</string>
+    <string name="voice_entry_debrief">Dëgjo përmbledhjen</string>
+    <string name="voice_sheet_title">Pa duar</string>
+    <string name="voice_listening">Po dëgjoj…</string>
+    <string name="voice_working">Një moment…</string>
+    <string name="voice_speaking">Po flas…</string>
+    <string name="voice_heard_label">Dëgjova</string>
+    <string name="voice_save">Ruaj</string>
+    <string name="voice_edit">Ndrysho</string>
+    <string name="voice_cancel">Anulo</string>
+    <string name="voice_undo">Zhbëj</string>
+    <string name="voice_close">U krye</string>
+    <string name="voice_add_to_calendar">Shto në kalendar</string>
+    <string name="voice_email_this">Dërgo me email</string>
+    <string name="voice_outward_note">Hap aplikacionin e kalendarit ose të postës. Asgjë nuk dërgohet derisa të prekni atje.</string>
+    <string name="voice_try_hint">Provoni: \"shto një veprim për të dërguar prezantimin deri të premten\", \"cilat janë veprimet e mia të hapura\" ose \"shëno si të kryer pikën e buxhetit\".</string>
+    <string name="voice_no_calendar_app">Nuk u gjet asnjë aplikacion kalendari.</string>
+    <string name="voice_no_mail_app">Nuk u gjet asnjë aplikacion poste.</string>
+</resources>

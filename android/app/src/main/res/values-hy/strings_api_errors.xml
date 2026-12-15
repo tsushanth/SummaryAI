@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Այս ձայնագրությունը չի գտնվել։</string>
+    <string name="api_error_recording_not_transcribed">Այս ձայնագրությունը դեռ տառադարձվում է։ Խնդրում ենք փորձել մի փոքր ուշ։</string>
+    <string name="api_error_transcript_unavailable">Այս ձայնագրության համար տառադարձում դեռ չկա։</string>
+    <string name="api_error_todo_not_found">Այս առաջադրանքը չի գտնվել։</string>
+    <string name="api_error_calendar_provider_unavailable">Օրացույցի այս մատակարարը դեռ հասանելի չէ։</string>
+    <string name="api_error_not_found">Մենք չկարողացանք գտնել ձեր հարցրածը։</string>
+    <string name="api_error_rate_limited">Չափազանց շատ հարցումներ։ Խնդրում ենք մի պահ սպասել և նորից փորձել։</string>
+    <string name="api_error_unauthorized">Շարունակելու համար խնդրում ենք նորից մուտք գործել։</string>
+    <string name="api_error_forbidden">Դուք մուտք չունեք դեպի սա։</string>
+    <string name="api_error_invalid_request">Այս հարցումը վավեր չէր։ Խնդրում ենք ստուգել այն և նորից փորձել։</string>
+    <string name="api_error_server">Մեր կողմից ինչ-որ բան սխալ ընթացավ։ Խնդրում ենք նորից փորձել։</string>
+    <string name="api_error_network">Չհաջողվեց կապ հաստատել սերվերի հետ։ Ստուգեք ինտերնետ կապը և նորից փորձեք։</string>
+    <string name="calendar_demo_mode_message">Օրացույցի ինտեգրումը պահանջում է մուտք գործել Google-ով։ Խնդրում ենք դուրս գալ և մուտք գործել ձեր Google հաշվով՝ այս գործառույթից օգտվելու համար։</string>
+    <string name="server_title_call_with">Զանգ %1$s-ի հետ</string>
+    <string name="server_title_call_to">Զանգ %1$s-ին</string>
+    <string name="server_speaker_numbered">Խոսող %1$d</string>
+</resources>

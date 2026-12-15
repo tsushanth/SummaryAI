@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ਇਹ ਬਹੁਤ ਛੋਟੀ ਸੀ</string>
+    <string name="recording_check_short_message">%1$d ਸਕਿੰਟ ਤੋਂ ਘੱਟ ਦੀਆਂ ਰਿਕਾਰਡਿੰਗਾਂ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦੀਆਂ। ਇਸ ਵਿੱਚ ਜੋੜਨ ਲਈ ਜਾਰੀ ਰੱਖੋ, ਜਾਂ ਇਸਨੂੰ ਬਦਲਣ ਲਈ ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ।</string>
+    <string name="recording_check_silent_title">ਸਾਨੂੰ ਕੁਝ ਵੀ ਸੁਣਾਈ ਨਹੀਂ ਦਿੱਤਾ</string>
+    <string name="recording_check_silent_message">ਜਾਂਚ ਕਰੋ ਕਿ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਨੂੰ ਕਿਸੇ ਚੀਜ਼ ਨੇ ਢਕਿਆ ਨਹੀਂ ਹੈ ਅਤੇ ਇਹ ਬੰਦ ਨਹੀਂ ਹੈ। ਇਸ ਵਿੱਚ ਜੋੜਨ ਲਈ ਜਾਰੀ ਰੱਖੋ, ਜਾਂ ਇਸਨੂੰ ਬਦਲਣ ਲਈ ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ।</string>
+    <string name="recording_check_keep_going">ਜਾਰੀ ਰੱਖੋ</string>
+    <string name="recording_check_record_again">ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="recording_check_upload_anyway">ਫਿਰ ਵੀ ਅੱਪਲੋਡ ਕਰੋ</string>
+    <string name="delete_audio_title">ਇਹ ਆਡੀਓ ਮਿਟਾਉਣੀ ਹੈ?</string>
+    <string name="delete_audio_message">ਇਹ ਰਿਕਾਰਡਿੰਗ ਅੱਪਲੋਡ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ। ਮਿਟਾਉਣ ਤੋਂ ਬਾਅਦ ਇਸਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।</string>
+</resources>

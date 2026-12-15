@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s ভাষায় মিটিং? ব্যবহার করতে ট্যাপ করুন।</string>
+    <string name="meeting_language_suggest_note">ভাষা বেছে নিলে চূড়ান্ত ট্রান্সক্রিপ্ট সেই ভাষায় নির্দিষ্ট হয়ে যায়, এবং লাইভ ক্যাপশন আসতে কয়েক মিনিট দেরি হতে পারে। একাধিক ভাষার মিটিংয়ের জন্য স্বয়ংক্রিয় শনাক্তকরণ রাখুন।</string>
+</resources>

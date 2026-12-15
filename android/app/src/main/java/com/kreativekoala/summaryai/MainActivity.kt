@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +24,10 @@ import com.kreativekoala.summaryai.data.preferences.ThemeMode
 import com.kreativekoala.summaryai.data.preferences.ThemePreferences
 import com.kreativekoala.summaryai.service.AuthService
 import com.kreativekoala.summaryai.service.BillingManager
+import com.kreativekoala.summaryai.ui.calendar.CalendarReturnStore
+import com.kreativekoala.summaryai.data.sample.SampleMeetingStore
+import com.kreativekoala.summaryai.ui.onboarding.FirstRunRouting
+import com.kreativekoala.summaryai.ui.onboarding.FirstRunState
 import com.kreativekoala.summaryai.ui.navigation.MeetingMindNavGraph
 import com.kreativekoala.summaryai.ui.theme.MeetingMindTheme
 import com.kreativekoala.ratingkit.RatingKit
@@ -36,8 +41,13 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var authService: AuthService
     @Inject lateinit var themePreferences: ThemePreferences
     @Inject lateinit var billingManager: BillingManager
+    @Inject lateinit var firstRunState: FirstRunState
+    @Inject lateinit var sampleMeetingStore: SampleMeetingStore
+    @Inject lateinit var phoneAvailability: com.kreativekoala.summaryai.service.PhoneAvailability
+    @Inject lateinit var calendarReturnStore: CalendarReturnStore
 
     private var startRecordingRequested by mutableStateOf(false)
+    private var resumes by mutableStateOf(0)
 
     companion object {
         /** Sent by the quick-settings tile and the home-screen widget. */
@@ -49,11 +59,14 @@ class MainActivity : AppCompatActivity() {
         setIntent(intent)
         // singleTop: links and tile/widget taps now arrive here instead of a second instance.
         PromoCodeManager.handleIntent(intent)
+        // The browser coming back from a calendar sign-in, connected or not.
+        calendarReturnStore.offer(intent.dataString)
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
     }
 
     override fun onResume() {
         super.onResume()
+        resumes++
         // Show Play billing in-app messages (subscription management, lapsed sub recovery)
         billingManager.showInAppMessages(this)
     }
@@ -61,28 +74,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         PromoCodeManager.handleIntent(intent)
+        // Only on a real start: a recreated activity still carries the intent whose message was already shown.
+        if (savedInstanceState == null) calendarReturnStore.offer(intent?.dataString)
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         enableEdgeToEdge()
 
-        // RatingKit — fires Play In-App Review prompt after sustained engagement.
+        // RatingKit records the first open. It never asks here: see ReviewAsk.
         RatingKit.trackAppOpen(this)
 
         // Initialize billing (connects to Play Billing, loads products, checks existing purchases)
         billingManager.initialize()
-
-        // Fire RatingKit's "purchase peak" whenever a subscription transitions
-        // to active during this session. StateFlow already de-dupes consecutive
-        // values; skipping the first emission avoids re-firing on cold start
-        // for already-subscribed users.
-        lifecycleScope.launch {
-            var first = true
-            billingManager.isSubscribed.collect { subscribed ->
-                if (subscribed && !first) {
-                    RatingKit.trackPurchase(this@MainActivity)
-                }
-                first = false
-            }
-        }
 
         setContent {
             val themeMode by themePreferences.themeMode.collectAsState(initial = ThemeMode.LIGHT)
@@ -109,9 +110,25 @@ class MainActivity : AppCompatActivity() {
                             CircularProgressIndicator()
                         }
                     } else {
+                        val phoneEnabled by phoneAvailability.enabled.collectAsState()
+                        val account = authState.user?.id?.takeIf { authState.isAuthenticated }
+                        // Asked again every time the app comes to the front, so switching the feature needs no restart.
+                        LaunchedEffect(account, resumes) { phoneAvailability.refresh(account) }
+
+                        val calendarReturn by calendarReturnStore.pending.collectAsState()
+
                         MeetingMindNavGraph(
+                            calendarReturnPending = calendarReturn != null,
+                            phoneEnabled = phoneEnabled,
                             isAuthenticated = authState.isAuthenticated,
                             hasCompletedOnboarding = authState.hasCompletedOnboarding,
+                            emailMissing = FirstRunRouting.emailMissing(authState.user?.email),
+                            onFirstRunStarted = {
+                                // Order matters: the Record screen reads these as soon as onboarding flips to done.
+                                firstRunState.begin()
+                                sampleMeetingStore.seed()
+                                lifecycleScope.launch { authService.setOnboardingCompleted() }
+                            },
                             startRecordingRequested = startRecordingRequested,
                             onStartRecordingHandled = { startRecordingRequested = false }
                         )

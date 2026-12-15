@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Додајте или прашајте со глас</string>
+    <string name="voice_entry_debrief">Слушни ракување</string>
+    <string name="voice_sheet_title">Без раце</string>
+    <string name="voice_listening">Слушам…</string>
+    <string name="voice_working">Момент…</string>
+    <string name="voice_speaking">Зборувам…</string>
+    <string name="voice_heard_label">Слушнав</string>
+    <string name="voice_save">Зачувај</string>
+    <string name="voice_edit">Уреди</string>
+    <string name="voice_cancel">Откажи</string>
+    <string name="voice_undo">Врати</string>
+    <string name="voice_close">Готово</string>
+    <string name="voice_add_to_calendar">Додај во календар</string>
+    <string name="voice_email_this">Испрати по е-пошта</string>
+    <string name="voice_outward_note">Ја отвора вашата апликација за календар или пошта. Ништо не се испраќа додека не допрете таму.</string>
+    <string name="voice_try_hint">Обидете се: \"додај задача да се испрати презентацијата до петок\", \"кои се мојте отворени задачи\" или \"означи ја буџетската задача како завршена\".</string>
+    <string name="voice_no_calendar_app">Не е пронајдена апликација за календар.</string>
+    <string name="voice_no_mail_app">Не е пронајдена апликација за пошта.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">ပြင်ရန်</string>
+    <string name="save">သိမ်းရန်</string>
+    <string name="copy">ကူးယူရန်</string>
+    <string name="todo_assignee">တာဝန်ယူသူ (ထည့်လိုလျှင်)</string>
+    <string name="todo_due_date">သတ်မှတ်ရက် (ထည့်လိုလျှင်)</string>
+    <string name="todo_due_date_pick">ရက်စွဲ ရွေးရန်</string>
+    <string name="todo_due_date_clear">ရက်စွဲ ရှင်းရန်</string>
+    <string name="todo_due_chip">သတ်မှတ်ရက် %1$s</string>
+    <string name="summary_template_title">အကျဉ်းချုပ် ပုံစံ</string>
+    <string name="summary_template_current">လက်ရှိ- %1$s</string>
+    <string name="summary_template_not_set">မသတ်မှတ်ရသေးပါ (သင့်မူလကို သုံးမည်)</string>
+    <string name="summary_template_regenerate">အကျဉ်းချုပ် ပြန်ထုတ်ရန်</string>
+    <string name="summary_template_regenerating">ပြန်ထုတ်နေသည်…</string>
+    <string name="summary_template_confirm_title">အကျဉ်းချုပ် ပြန်ထုတ်မလား?</string>
+    <string name="summary_template_confirm_message">၎င်းသည် လက်ရှိ အကျဉ်းချုပ်၊ အဓိကအချက်များနှင့် လုပ်ဆောင်ရန်ဆိုင်ရာ အချက်များကို %1$s ပုံစံအသစ်ဖြင့် အစားထိုးမည်ဖြစ်သည်။ ပြန်လည်ပြင်ဆင်၍ မရပါ။</string>
+    <string name="summary_template_regenerate_confirm">ပြန်ထုတ်ရန်</string>
+    <string name="summary_template_failed">အကျဉ်းချုပ်ကို ပြန်ထုတ်၍ မရပါ</string>
+    <string name="summary_template_done">အကျဉ်းချုပ် ပြန်ထုတ်ပြီးပါပြီ</string>
+    <string name="summary_template_load_failed">အကျဉ်းချုပ်ပုံစံများကို ဖွင့်၍ မရပါ</string>
+    <string name="followup_email">နောက်ဆက်တွဲ အီးမေးလ် မူကြမ်းရေးရန်</string>
+    <string name="followup_email_title">နောက်ဆက်တွဲ အီးမေးလ်</string>
+    <string name="followup_email_subject">ခေါင်းစဉ်</string>
+    <string name="followup_email_body">အကြောင်းအရာ</string>
+    <string name="followup_email_drafting">မူကြမ်းရေးနေသည်…</string>
+    <string name="followup_email_failed">အီးမေးလ် မူကြမ်းရေး၍ မရပါ</string>
+    <string name="followup_email_copied">အီးမေးလ် ကူးယူပြီးပါပြီ</string>
+    <string name="followup_email_send">ပို့ရန်</string>
+    <string name="followup_email_no_app">အီးမေးလ် အက်ပ် မတွေ့ပါ</string>
+    <string name="action_items_to_todos">ကျွန်ုပ်၏ todo များသို့ ထည့်ရန်</string>
+    <string name="action_items_to_todos_adding">ထည့်နေသည်…</string>
+    <string name="action_items_to_todos_added">သင့် todo များထဲသို့ %1$d ခု ထည့်ပြီးပါပြီ</string>
+    <string name="action_items_to_todos_added_skipped">သင့် todo များထဲသို့ %1$d ခု ထည့်ပြီးပါပြီ (%2$d ခု ရှိပြီးသား)</string>
+    <string name="action_items_to_todos_none_new">လုပ်ဆောင်ရန် အချက်အားလုံး သင့် todo များထဲတွင် ရှိပြီးသားဖြစ်သည်</string>
+    <string name="action_items_to_todos_failed">လုပ်ဆောင်ရန် အချက်များကို todo များထဲသို့ ထည့်၍ မရပါ</string>
+    <string name="chat_all_meetings">အစည်းအဝေးအားလုံးတွင် မေးရန်</string>
+    <string name="chat_all_meetings_title">သင့်အစည်းအဝေးများကို မေးရန်</string>
+    <string name="chat_all_meetings_placeholder">ဥပမာ - စျေးနှုန်းအကြောင်း ကျွန်ုပ်တို့ ဘာဆုံးဖြတ်ခဲ့လဲ။</string>
+    <string name="chat_all_meetings_empty_title">သင့်အစည်းအဝေးအားလုံးတွင် မေးရန်</string>
+    <string name="chat_all_meetings_empty_message">အဖြေများကို သင့်အကျဉ်းချုပ်များနှင့် စာသားမှတ်တမ်းများမှ ရယူပြီး မူလအစည်းအဝေးများသို့ လင့်ခ်များ ပါရှိသည်။</string>
+    <string name="chat_all_meetings_sources">အရင်းအမြစ်များ</string>
+    <string name="chat_all_meetings_failed">အဖြေ မရနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="chat_all_meetings_send">ပို့ရန်</string>
+    <string name="settings_default_template">မူလ အကျဉ်းချုပ်ပုံစံ</string>
+    <string name="settings_default_template_hint">သီးခြားမှတ်တမ်းတစ်ခုအတွက် ပုံစံ မရွေးလျှင် မှတ်တမ်းအသစ်များအတွက် အသုံးပြုမည်</string>
+</resources>

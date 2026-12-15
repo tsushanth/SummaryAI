@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">ശബ്ദത്തിലൂടെ ചേർക്കുക അല്ലെങ്കിൽ ചോദിക്കുക</string>
+    <string name="voice_entry_debrief">ഡീബ്രീഫ് കേൾക്കുക</string>
+    <string name="voice_sheet_title">ഹാൻഡ്‌സ്-ഫ്രീ</string>
+    <string name="voice_listening">കേൾക്കുന്നു…</string>
+    <string name="voice_working">ഒരു നിമിഷം…</string>
+    <string name="voice_speaking">പറയുന്നു…</string>
+    <string name="voice_heard_label">ഞാൻ കേട്ടത്</string>
+    <string name="voice_save">സേവ് ചെയ്യുക</string>
+    <string name="voice_edit">എഡിറ്റ് ചെയ്യുക</string>
+    <string name="voice_cancel">റദ്ദാക്കുക</string>
+    <string name="voice_undo">പഴയപടിയാക്കുക</string>
+    <string name="voice_close">പൂർത്തിയായി</string>
+    <string name="voice_add_to_calendar">കലണ്ടറിൽ ചേർക്കുക</string>
+    <string name="voice_email_this">ഇത് ഇമെയിൽ ചെയ്യുക</string>
+    <string name="voice_outward_note">നിങ്ങളുടെ കലണ്ടർ അല്ലെങ്കിൽ മെയിൽ ആപ്പ് തുറക്കും. അവിടെ നിങ്ങൾ ടാപ്പ് ചെയ്യുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.</string>
+    <string name="voice_try_hint">ശ്രമിക്കുക: \"വെള്ളിയാഴ്ചയ്ക്കുള്ളിൽ ഡെക്ക് അയയ്ക്കാൻ ഒരു ആക്ഷൻ ഇനം ചേർക്കുക\", \"എന്റെ തുറന്ന ആക്ഷനുകൾ ഏതൊക്കെ\", അല്ലെങ്കിൽ \"ബജറ്റ് ഇനം പൂർത്തിയായതായി അടയാളപ്പെടുത്തുക\".</string>
+    <string name="voice_no_calendar_app">കലണ്ടർ ആപ്പ് കണ്ടെത്തിയില്ല.</string>
+    <string name="voice_no_mail_app">മെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല.</string>
+</resources>

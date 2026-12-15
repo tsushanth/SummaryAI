@@ -9,6 +9,8 @@ import { useAuth } from '@/components/auth/AuthProvider';
 import { useSubscription, useCustomerPortal } from '@/hooks/useSubscription';
 import Link from 'next/link';
 import { DefaultTemplateCard } from '@/components/settings/DefaultTemplateCard';
+import { DefaultLanguageCard } from '@/components/settings/DefaultLanguageCard';
+import { VoiceAssistantCard } from '@/components/settings/VoiceAssistantCard';
 
 export default function SettingsPage() {
   const { user, signOut, loading } = useAuth();
@@ -37,7 +39,9 @@ export default function SettingsPage() {
       </div>
 
       <div className="space-y-6">
+        <VoiceAssistantCard />
         <DefaultTemplateCard />
+        <DefaultLanguageCard />
 
         {/* Billing: only for people who subscribed on the web (Stripe) before MeetingMind became free */}
         {!subscriptionLoading && hasStripeBilling && (

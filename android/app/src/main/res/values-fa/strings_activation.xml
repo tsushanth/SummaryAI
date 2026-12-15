@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">30 ثانیه از هر چیزی را ضبط کنید، حتی فقط صحبت خودتان را، و ببینید خلاصه‌تان چگونه ظاهر می‌شود.</string>
+    <string name="first_run_mic_note">ما فقط زمانی که در حال ضبط هستید از میکروفون استفاده می‌کنیم.</string>
+    <string name="first_run_record">برای ضبط ضربه بزنید</string>
+    <string name="first_run_see_sample">یا ابتدا یک جلسه نمونه ببینید</string>
+    <string name="sample_cta_title">حالا نوبت شماست</string>
+    <string name="sample_cta_button">ضبط جلسه خودتان</string>
+    <string name="sample_chat_locked">برای پرسیدن سؤال درباره جلسه، جلسه خودتان را ضبط کنید.</string>
+    <string name="sample_badge">نمونه، تخیلی</string>
+</resources>

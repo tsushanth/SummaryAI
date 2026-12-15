@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Dinləmək üçün mikrofon icazəsi lazımdır.</string>
+    <string name="voice_heard_nothing">Heç nə eşitmədim.</string>
+    <string name="voice_recognition_unavailable">Bu telefonda nitqin tanınması əlçatan deyil.</string>
+    <string name="voice_listening_failed">Dinləmək alınmadı. Yenidən cəhd edin.</string>
+    <string name="speech_error_unavailable">Bu cihazda nitqin tanınması əlçatan deyil</string>
+    <string name="coach_unlock_credits_failed">Kreditləri açmaq mümkün olmadı: %1$s</string>
+    <string name="coach_subscription_unavailable">Abunəlik hələ əlçatan deyil. Bir az sonra yenidən cəhd edin.</string>
+</resources>

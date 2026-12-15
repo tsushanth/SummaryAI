@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">کسی بھی چیز کی 30 سیکنڈ ریکارڈنگ کریں، چاہے صرف آپ بول رہے ہوں، اور اپنا خلاصہ ظاہر ہوتے دیکھیں۔</string>
+    <string name="first_run_mic_note">ہم مائیکروفون صرف اسی وقت استعمال کرتے ہیں جب آپ ریکارڈ کر رہے ہوں۔</string>
+    <string name="first_run_record">ریکارڈ کرنے کے لیے تھپتھپائیں</string>
+    <string name="first_run_see_sample">یا پہلے نمونے کی میٹنگ دیکھیں</string>
+    <string name="sample_cta_title">اب اپنی آزمائیں</string>
+    <string name="sample_cta_button">اپنی ریکارڈ کریں</string>
+    <string name="sample_chat_locked">سوالات پوچھنے کے لیے اپنی میٹنگ ریکارڈ کریں۔</string>
+    <string name="sample_badge">نمونہ، فرضی</string>
+</resources>

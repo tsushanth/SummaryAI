@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Siz bu oydagi yig\'ilish boti vaqtidan to\'liq foydalandingiz. U %1$s kuni yangilanadi. Yig\'ilishlarni o\'zingiz yozib olishda davom etishingiz mumkin.</string>
+    <string name="error_bot_cap_reached_no_date">Siz bu oydagi yig\'ilish boti vaqtidan to\'liq foydalandingiz. U keyingi oy boshida yangilanadi. Yig\'ilishlarni o\'zingiz yozib olishda davom etishingiz mumkin.</string>
+</resources>

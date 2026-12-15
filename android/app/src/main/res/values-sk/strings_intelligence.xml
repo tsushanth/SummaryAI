@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Upraviť</string>
+    <string name="save">Uložiť</string>
+    <string name="copy">Kopírovať</string>
+    <string name="todo_assignee">Zodpovedná osoba (voliteľné)</string>
+    <string name="todo_due_date">Termín (voliteľné)</string>
+    <string name="todo_due_date_pick">Vybrať dátum</string>
+    <string name="todo_due_date_clear">Vymazať dátum</string>
+    <string name="todo_due_chip">Termín %1$s</string>
+    <string name="summary_template_title">Štýl zhrnutia</string>
+    <string name="summary_template_current">Aktuálny: %1$s</string>
+    <string name="summary_template_not_set">Nenastavené (použije sa predvolený)</string>
+    <string name="summary_template_regenerate">Vygenerovať zhrnutie znova</string>
+    <string name="summary_template_regenerating">Generuje sa znova…</string>
+    <string name="summary_template_confirm_title">Vygenerovať zhrnutie znova?</string>
+    <string name="summary_template_confirm_message">Aktuálne zhrnutie, kľúčové body a úlohy sa nahradia novou verziou: %1$s. Túto akciu nemožno vrátiť späť.</string>
+    <string name="summary_template_regenerate_confirm">Vygenerovať znova</string>
+    <string name="summary_template_failed">Zhrnutie sa nepodarilo vygenerovať znova</string>
+    <string name="summary_template_done">Zhrnutie bolo vygenerované znova</string>
+    <string name="summary_template_load_failed">Štýly zhrnutia sa nepodarilo načítať</string>
+    <string name="followup_email">Navrhnúť následný e-mail</string>
+    <string name="followup_email_title">Následný e-mail</string>
+    <string name="followup_email_subject">Predmet</string>
+    <string name="followup_email_body">Text</string>
+    <string name="followup_email_drafting">Pripravuje sa návrh…</string>
+    <string name="followup_email_failed">E-mail sa nepodarilo navrhnúť</string>
+    <string name="followup_email_copied">E-mail bol skopírovaný</string>
+    <string name="followup_email_send">Odoslať</string>
+    <string name="followup_email_no_app">Nenašla sa žiadna e-mailová aplikácia</string>
+    <string name="action_items_to_todos">Pridať do mojich úloh</string>
+    <string name="action_items_to_todos_adding">Pridáva sa…</string>
+    <string name="action_items_to_todos_added">Pridané do vašich úloh: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Pridané do vašich úloh: %1$d (%2$d už tam je)</string>
+    <string name="action_items_to_todos_none_new">Všetky úlohy sú už vo vašich úlohách</string>
+    <string name="action_items_to_todos_failed">Úlohy sa nepodarilo pridať do vašich úloh</string>
+    <string name="chat_all_meetings">Pýtať sa naprieč všetkými schôdzami</string>
+    <string name="chat_all_meetings_title">Opýtajte sa na svoje schôdze</string>
+    <string name="chat_all_meetings_placeholder">napr. Čo sme rozhodli o cenách?</string>
+    <string name="chat_all_meetings_empty_title">Pýtajte sa naprieč všetkými schôdzami</string>
+    <string name="chat_all_meetings_empty_message">Odpovede vychádzajú z vašich zhrnutí a prepisov a obsahujú odkazy na schôdze, z ktorých pochádzajú.</string>
+    <string name="chat_all_meetings_sources">Zdroje</string>
+    <string name="chat_all_meetings_failed">Odpoveď sa nepodarilo získať. Skúste to znova.</string>
+    <string name="chat_all_meetings_send">Odoslať</string>
+    <string name="settings_default_template">Predvolený štýl zhrnutia</string>
+    <string name="settings_default_template_hint">Používa sa pri nových nahrávkach, ak pre konkrétnu nahrávku nevyberiete iný štýl</string>
+</resources>

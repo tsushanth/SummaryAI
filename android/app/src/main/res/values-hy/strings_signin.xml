@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Մուտքը չընդունվեց (%1$s)։ Խնդրում ենք կրկին փորձել։</string>
+    <string name="calendar_return_connected">%1$s-ը միացված է։</string>
+    <string name="calendar_return_cancelled">Օրացույցը չի միացվել. հասանելիություն չի տրվել։</string>
+    <string name="calendar_return_expired">Օրացույցը չի միացվել. մուտքը չափազանց երկար տևեց կամ արդեն օգտագործվել էր։ Խնդրում ենք նորից միացնել։</string>
+    <string name="calendar_return_admin_approval">Ձեր աշխատանքային կամ ուսումնական հաշվի համար Meeting Mind-ը պետք է հաստատի ադմինիստրատորը։ Դիմեք ձեր IT թիմին կամ միացրեք անձնական հաշիվ։</string>
+    <string name="calendar_return_failed">Օրացույցը չի միացվել։ Խնդրում ենք փորձել մի քանի րոպեից։</string>
+    <string name="calendar_no_browser">Մուտքի էջը բացելու համար վեբ դիտարկիչ չգտնվեց։</string>
+</resources>

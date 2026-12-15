@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <string name="meeting_language_suggest_action">Meeting in %1$s? Tap to use it.</string>
+    <string name="meeting_language_suggest_note">Choosing a language pins the final transcript to that language, and live captions can arrive several minutes late. Keep Auto-detect for mixed-language meetings.</string>
+</resources>

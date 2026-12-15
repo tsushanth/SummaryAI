@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">መግባት አልተቀበለም (%1$s)። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="calendar_return_connected">%1$s ተገናኝቷል።</string>
+    <string name="calendar_return_cancelled">ቀን መቁጠሪያ አልተገናኘም፦ መዳረሻ አልተሰጠም።</string>
+    <string name="calendar_return_expired">ቀን መቁጠሪያ አልተገናኘም፦ መግባቱ ረጅም ጊዜ ወስዷል ወይም አስቀድሞ ጥቅም ላይ ውሏል። እባክዎ እንደገና ያገናኙ።</string>
+    <string name="calendar_return_admin_approval">የስራ ወይም የትምህርት ቤት መለያዎ Meeting Mindን እንዲያጸድቅ አስተዳዳሪ ያስፈልገዋል። የአይቲ ቡድንዎን ይጠይቁ፣ ወይም የግል መለያ ያገናኙ።</string>
+    <string name="calendar_return_failed">ቀን መቁጠሪያ አልተገናኘም። እባክዎ ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።</string>
+    <string name="calendar_no_browser">የመግቢያ ገጹን ለመክፈት ምንም የድር አሳሽ አልተገኘም።</string>
+</resources>

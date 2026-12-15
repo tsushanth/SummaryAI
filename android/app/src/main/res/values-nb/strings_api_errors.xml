@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Fant ikke dette opptaket.</string>
+    <string name="api_error_recording_not_transcribed">Dette opptaket blir fortsatt transkribert. Prøv igjen om litt.</string>
+    <string name="api_error_transcript_unavailable">Det finnes ingen transkripsjon for dette opptaket ennå.</string>
+    <string name="api_error_todo_not_found">Fant ikke denne oppgaven.</string>
+    <string name="api_error_calendar_provider_unavailable">Denne kalenderleverandøren er ikke tilgjengelig ennå.</string>
+    <string name="api_error_not_found">Vi fant ikke det du spurte etter.</string>
+    <string name="api_error_rate_limited">For mange forespørsler. Vent litt og prøv igjen.</string>
+    <string name="api_error_unauthorized">Logg inn på nytt for å fortsette.</string>
+    <string name="api_error_forbidden">Du har ikke tilgang til dette.</string>
+    <string name="api_error_invalid_request">Forespørselen var ugyldig. Sjekk den og prøv igjen.</string>
+    <string name="api_error_server">Noe gikk galt hos oss. Prøv igjen.</string>
+    <string name="api_error_network">Kunne ikke nå serveren. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="calendar_demo_mode_message">Kalenderintegrasjon krever pålogging med Google. Logg ut og logg inn med Google-kontoen din for å bruke denne funksjonen.</string>
+    <string name="server_title_call_with">Samtale med %1$s</string>
+    <string name="server_title_call_to">Samtale til %1$s</string>
+    <string name="server_speaker_numbered">Taler %1$d</string>
+</resources>

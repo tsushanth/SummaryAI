@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Кирүү кабыл алынган жок (%1$s). Кайра аракет кылыңыз.</string>
+    <string name="calendar_return_connected">%1$s туташты.</string>
+    <string name="calendar_return_cancelled">Календарь туташкан жок: жетки берилген жок.</string>
+    <string name="calendar_return_expired">Календарь туташкан жок: кирүү өтө узакка созулду же мурун колдонулган. Кайра туташтырыңыз.</string>
+    <string name="calendar_return_admin_approval">Жумуш же окуу аккаунтуңуз үчүн администратор Meeting Mind колдонмосун бекитиши керек. IT кызматыңыздан сураңыз же жеке аккаунтту туташтырыңыз.</string>
+    <string name="calendar_return_failed">Календарь туташкан жок. Бир нече мүнөттөн кийин кайра аракет кылыңыз.</string>
+    <string name="calendar_no_browser">Кирүү барагын ачуу үчүн веб-браузер табылган жок.</string>
+</resources>

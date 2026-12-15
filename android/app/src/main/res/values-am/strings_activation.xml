@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ለ30 ሰከንድ ማንኛውንም ነገር ይቅረጹ፣ እርስዎ ሲናገሩ ብቻ እንኳን ቢሆን፣ እና ማጠቃለያዎ ሲመጣ ይመልከቱ።</string>
+    <string name="first_run_mic_note">ማይክሮፎኑን የምንጠቀመው በሚቀርጹበት ጊዜ ብቻ ነው።</string>
+    <string name="first_run_record">ለመቅረጽ ይንኩ</string>
+    <string name="first_run_see_sample">ወይም መጀመሪያ ናሙና ስብሰባ ይመልከቱ</string>
+    <string name="sample_cta_title">አሁን የእርስዎን ይሞክሩ</string>
+    <string name="sample_cta_button">የራስዎን ይቅረጹ</string>
+    <string name="sample_chat_locked">ስለ ስብሰባው ጥያቄ ለመጠየቅ የራስዎን ስብሰባ ይቅረጹ።</string>
+    <string name="sample_badge">ናሙና፣ ልብ ወለድ</string>
+</resources>

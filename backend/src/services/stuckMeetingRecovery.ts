@@ -13,11 +13,17 @@
 
 import { randomUUID } from 'node:crypto';
 import { supabaseAdmin } from '../lib/supabase.js';
-import { finalizeBotRecording } from './recallService.js';
+import { finalizeBotRecording, RecallService } from './recallService.js';
+import { failNeverRecordedRun, type FailableRun } from './botFailure.js';
+import { neverRecordedOutcome } from '../lib/recallStatus.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
 import type { BotRun, Meeting } from '../types/meetings.js';
 import { registerLoop, runLoopPass, reportLoopScanError } from '../lib/loopMonitor.js';
 import { reportAlert } from '../lib/alerts.js';
+import { stitchedLanguage } from '../lib/transcriptionLanguage.js';
+import { liveTranscriptIsIncomplete, parseFallbackState } from '../lib/liveSttFallback.js';
+import { inc } from '../lib/liveSttMetrics.js';
+import { getLatestRunInfo } from './meetingLanguage.js';
 
 const SCAN_INTERVAL_MS = 5 * 60 * 1000;        // 5 min
 const MIN_AGE_MS       = 10 * 60 * 1000;       // only touch recordings >10 min old
@@ -59,6 +65,7 @@ export async function fetchAllFinalizedSegments(meetingId: string): Promise<Live
       .select('segment_text, speaker_name, speaker_id, is_host, start_timestamp, end_timestamp')
       .eq('meeting_id', meetingId)
       .eq('is_partial', false)
+      .eq('shadow', false)
       .order('start_timestamp', { ascending: true })
       .range(offset, offset + PAGE_SIZE - 1);
     if (error) throw error;
@@ -143,6 +150,19 @@ export async function stitchStuckRecording(
   const result = stitchSegments(rows);
   if (!result.segments.length) return { stitched: false, reason: 'no_segments_after_stitch' };
 
+  // Which live source produced these rows. 'soniox' = the live-stt path (shadow runs stay recall_realtime: Recall is the source).
+  // getLatestRunInfo never throws and tolerates databases without migrations 026/027/030 (a label must not block a stitch).
+  const runInfo = await getLatestRunInfo(meetingId);
+  const liveProvider = runInfo?.live_stt_provider ?? null;
+  const fromSoniox = liveProvider === 'soniox';
+  const fallbackState = fromSoniox ? parseFallbackState(runInfo?.live_stt_fallback) : null;
+  if (liveTranscriptIsIncomplete(fallbackState)) {
+    // The live stream had an outage: these rows have a hole. Do not save them as the transcript; the final pass reads the recording.
+    inc('live_stt_stitch_skipped_incomplete');
+    return { stitched: false, reason: 'live_incomplete' };
+  }
+  const fromRecallFallback = fallbackState?.mode === 'recall';
+
   const transcriptId = randomUUID();
   const { error: insErr } = await supabaseAdmin
     .from('transcripts')
@@ -153,9 +173,14 @@ export async function stitchStuckRecording(
       segments: result.segments,
       word_count: result.wordCount,
       speaker_count: result.speakerCount,
-      language: 'en',
-      transcription_provider: 'recall_realtime',
-      transcription_model: 'recall_streaming',
+      language: stitchedLanguage({
+        explicit: runInfo?.transcription_language,
+        provider: liveProvider,
+        fullText: result.fullText,
+        recallAutoDetect: process.env.RECALL_AUTO_LANGUAGE === 'detect',
+      }),
+      transcription_provider: fromRecallFallback ? 'soniox_recall_fallback' : fromSoniox ? 'soniox_realtime' : 'recall_realtime',
+      transcription_model: fromRecallFallback ? 'soniox_then_recall_streaming' : fromSoniox ? 'soniox_streaming' : 'recall_streaming',
     });
   if (insErr) throw new Error(`transcript insert failed: ${insErr.message}`);
 
@@ -263,6 +288,21 @@ function isPermanentUploadError(message: string): boolean {
 }
 
 /**
+ * Ask Recall what the bot actually did. When it is finished and never recorded (typically never admitted from the waiting room),
+ * close the run, meeting and pending recording as failed. Returns false, changing nothing, in every other case.
+ */
+async function closeIfNeverRecorded(
+  run: FailableRun & { recall_bot_id: string },
+  meeting: { id: string; recording_id?: string | null }
+): Promise<boolean> {
+  const outcome = neverRecordedOutcome(await RecallService.getBot(run.recall_bot_id));
+  if (!outcome) return false;
+  await failNeverRecordedRun(run, meeting, outcome.code);
+  console.log(`${BOT_RUN_TAG} bot_run=${run.id.slice(0, 8)} never recorded (${outcome.code}); marked failed`);
+  return true;
+}
+
+/**
  * Find bot_runs that reached a terminal Recall state (`call_ended`/`done` —
  * i.e. `status: 'processing'`) more than BOT_RUN_MIN_AGE_MS ago, whose
  * linked recording is still `uploading` with no file_path. This is the
@@ -276,6 +316,9 @@ function isPermanentUploadError(message: string): boolean {
  * `status_changes` includes `recording_done` and `done`, and
  * `media_shortcuts` already has a `download_url`), so we just poll for it
  * directly instead of waiting on a webhook that may never come.
+ *
+ * Runs whose recording is still `pending` (or that have none) never got as far as recording; those are closed as failed once
+ * Recall confirms it (closeIfNeverRecorded).
  */
 export async function reconcileStuckBotRecordings(): Promise<void> {
   const cutoffIso = new Date(Date.now() - BOT_RUN_MIN_AGE_MS).toISOString();
@@ -312,6 +355,7 @@ export async function reconcileStuckBotRecordings(): Promise<void> {
       const typedMeeting = meeting as Meeting;
 
       if (!typedMeeting.recording_id) {
+        await closeIfNeverRecorded(botRun, typedMeeting);
         continue;
       }
 
@@ -322,6 +366,11 @@ export async function reconcileStuckBotRecordings(): Promise<void> {
         .single();
 
       if (recordingError || !recording) {
+        continue;
+      }
+
+      if (recording.status === 'pending' && !recording.file_path) {
+        await closeIfNeverRecorded(botRun, typedMeeting);
         continue;
       }
 
@@ -376,14 +425,15 @@ export const STALE_BOT_RUN_MS = 24 * 60 * 60 * 1000;
  * Close out bot_runs left in `pending`/`joining` for 24 h+. Recall's status webhooks (bot.joining_call, in_call_recording,
  * call_ended, ...) are the only thing that advances a run; when they were missed (stale webhook subscription, May-June
  * 2026) the row stayed `joining` forever, kept the BOT_NEVER_JOINED invariant firing, and misled anyone reading bot_runs.
- * Only the bot_runs row is touched (never the meeting or the recording): `completed` when the meeting's recording did
- * complete (the live-transcript stitcher finished it), otherwise `failed` with a distinct error_code.
+ * `completed` when the meeting's recording did complete (the live-transcript stitcher finished it). Otherwise, if Recall
+ * confirms the bot never recorded, the run, meeting and pending recording are failed with Recall's reason. In every other case
+ * only the bot_runs row is touched here (`failed` with a distinct error_code); closeMeetingsOfClosedRuns then closes the meeting.
  */
 export async function expireStaleBotRuns(): Promise<number> {
   const cutoffIso = new Date(Date.now() - STALE_BOT_RUN_MS).toISOString();
   const { data: stale, error } = await supabaseAdmin
     .from('bot_runs')
-    .select('id, meeting_id')
+    .select('id, meeting_id, recall_bot_id, created_at')
     .in('status', ['pending', 'joining'])
     .lt('updated_at', cutoffIso)
     .limit(50);
@@ -395,13 +445,24 @@ export async function expireStaleBotRuns(): Promise<number> {
   if (!stale?.length) return 0;
 
   let closed = 0;
-  for (const run of stale as Array<{ id: string; meeting_id: string }>) {
+  for (const run of stale as Array<FailableRun & { recall_bot_id: string }>) {
     let recordingDone = false;
     const { data: meeting } = await supabaseAdmin.from('meetings').select('recording_id').eq('id', run.meeting_id).maybeSingle();
     const recordingId = (meeting as { recording_id: string | null } | null)?.recording_id;
     if (recordingId) {
       const { data: rec } = await supabaseAdmin.from('recordings').select('status').eq('id', recordingId).maybeSingle();
       recordingDone = (rec as { status: string } | null)?.status === 'completed';
+    }
+    if (!recordingDone) {
+      try {
+        if (await closeIfNeverRecorded(run, { id: run.meeting_id, recording_id: recordingId })) {
+          closed++;
+          continue;
+        }
+      } catch (e: any) {
+        // Recall unreachable or the bot is gone: fall through and close the run row alone, as before.
+        console.warn(`${BOT_RUN_TAG} outcome check failed for bot_run=${run.id.slice(0, 8)}: ${e?.message || e}`);
+      }
     }
     const patch = recordingDone
       ? { status: 'completed' }
@@ -421,9 +482,63 @@ export async function expireStaleBotRuns(): Promise<number> {
   return closed;
 }
 
+/** Meeting statuses that mean "a bot is still working on this". */
+const OPEN_MEETING_STATUSES = ['bot_joining', 'bot_in_meeting', 'bot_left'];
+/** A meeting this long without a change is no longer waiting for a late webhook. */
+export const STALE_MEETING_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Close meetings left open after their bot run closed. Several paths close only the run (expireStaleBotRuns, a missed
+ * webhook), which left the meeting "joining" for months. The newest run decides; a meeting with a run still open, or with
+ * none, is left alone. Recordings are not touched: the live-transcript stitcher may still complete them.
+ */
+export async function closeMeetingsOfClosedRuns(now: number = Date.now()): Promise<number> {
+  const { data: open, error } = await supabaseAdmin
+    .from('meetings')
+    .select('id')
+    .in('status', OPEN_MEETING_STATUSES)
+    .lt('updated_at', new Date(now - STALE_MEETING_MS).toISOString())
+    .limit(50);
+  if (error) {
+    console.error(`${BOT_RUN_TAG} open meeting scan failed:`, error.message);
+    reportLoopScanError('BotRecordingReconciler');
+    return 0;
+  }
+  let closed = 0;
+  for (const meeting of (open ?? []) as Array<{ id: string }>) {
+    const { data: run, error: runError } = await supabaseAdmin
+      .from('bot_runs')
+      .select('status, error_code, error_message')
+      .eq('meeting_id', meeting.id)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const latest = run as { status: string; error_code: string | null; error_message: string | null } | null;
+    if (runError || !latest || (latest.status !== 'completed' && latest.status !== 'failed')) continue;
+    const patch = latest.status === 'completed'
+      ? { status: 'completed' }
+      : { status: 'failed', error_message: latest.error_code || latest.error_message || 'bot_failed' };
+    const { data: updated, error: updErr } = await supabaseAdmin
+      .from('meetings')
+      .update(patch)
+      .eq('id', meeting.id)
+      .in('status', OPEN_MEETING_STATUSES) // never overwrite a status a late webhook just set
+      .select('id');
+    if (updErr) {
+      console.error(`${BOT_RUN_TAG} could not close meeting ${meeting.id.slice(0, 8)}: ${updErr.message}`);
+      reportLoopScanError('BotRecordingReconciler');
+      continue;
+    }
+    if (updated?.length) closed++;
+  }
+  if (closed) console.log(`${BOT_RUN_TAG} closed ${closed} meeting(s) whose bot run had already closed`);
+  return closed;
+}
+
 async function reconcilePass(): Promise<void> {
   await reconcileStuckBotRecordings();
   await expireStaleBotRuns();
+  await closeMeetingsOfClosedRuns();
 }
 
 export function startBotRecordingReconcilerLoop(): void {

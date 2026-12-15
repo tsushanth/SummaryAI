@@ -4,10 +4,12 @@ import android.app.Application
 import com.kreativekoala.summaryai.service.FacebookSDKHelper
 import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
 import com.kreativekoala.summaryai.service.TikTokHelper
+import com.kreativekoala.summaryai.service.activation.ActivationBootstrap
 import com.kreativekoala.paywallkit.manager.ExperimentManager
 import com.kreativekoala.paywallkit.manager.PaywallManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
-import com.kreativekoala.ratingkit.RatingKit
+import com.kreativekoala.summaryai.service.review.ReviewAsk
+import com.kreativekoala.summaryai.util.preserveFrameworkAppLocales
 import dagger.hilt.android.HiltAndroidApp
 
 /**
@@ -18,6 +20,8 @@ class MeetingMindApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // Before any activity: keep a language chosen in system Settings before the first launch (AppCompat would wipe it).
+        preserveFrameworkAppLocales(this)
         FailureReporter.init(this, "meetingmind", "afr_a60112f598c3f7206a8ecb8866dc22c3", BuildConfig.VERSION_NAME)
 
         // Initialize PaywallKit experiment manager
@@ -29,13 +33,16 @@ class MeetingMindApplication : Application() {
         // Initialize Firebase Analytics for Google Ads conversion tracking
         FirebaseAnalyticsHelper.initialize(this)
 
+        // Activation funnel events + Play install referrer (first open only).
+        ActivationBootstrap.init(this)
+
         // Initialize TikTok Events SDK for install attribution
         TikTokHelper.initialize(this)
 
         // Initialize Facebook SDK for Meta Ads attribution
         FacebookSDKHelper.initialize(this)
 
-        // Initialize RatingKit (Play In-App Review)
-        RatingKit.init(this, appId = "meetingmind")
+        // Play In-App Review (RatingKit): when it asks is decided in ReviewAsk
+        ReviewAsk.init(this)
     }
 }

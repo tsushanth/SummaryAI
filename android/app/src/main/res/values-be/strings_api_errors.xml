@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Гэты запіс не знойдзены.</string>
+    <string name="api_error_recording_not_transcribed">Гэты запіс яшчэ транскрыбуецца. Паўтарыце спробу праз некаторы час.</string>
+    <string name="api_error_transcript_unavailable">Для гэтага запісу яшчэ няма транскрыпта.</string>
+    <string name="api_error_todo_not_found">Гэта задача не знойдзена.</string>
+    <string name="api_error_calendar_provider_unavailable">Гэты правайдар календара пакуль недаступны.</string>
+    <string name="api_error_not_found">Мы не знайшлі тое, што вы шукалі.</string>
+    <string name="api_error_rate_limited">Занадта шмат запытаў. Крыху пачакайце і паўтарыце спробу.</string>
+    <string name="api_error_unauthorized">Увайдзіце яшчэ раз, каб працягнуць.</string>
+    <string name="api_error_forbidden">У вас няма доступу да гэтага.</string>
+    <string name="api_error_invalid_request">Гэты запыт няправільны. Праверце яго і паўтарыце спробу.</string>
+    <string name="api_error_server">Нешта пайшло не так на нашым баку. Паўтарыце спробу.</string>
+    <string name="api_error_network">Не ўдалося злучыцца з серверам. Праверце злучэнне і паўтарыце спробу.</string>
+    <string name="calendar_demo_mode_message">Інтэграцыя з календаром патрабуе ўваходу праз Google. Выйдзіце і ўвайдзіце з акаунтам Google, каб карыстацца гэтай функцыяй.</string>
+    <string name="server_title_call_with">Выклік з %1$s</string>
+    <string name="server_title_call_to">Выклік на %1$s</string>
+    <string name="server_speaker_numbered">Выступоўца %1$d</string>
+</resources>

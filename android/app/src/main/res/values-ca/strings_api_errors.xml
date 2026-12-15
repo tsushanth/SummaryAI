@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">No s\'ha trobat aquesta gravació.</string>
+    <string name="api_error_recording_not_transcribed">Aquesta gravació encara s\'està transcrivint. Torna-ho a provar d\'aquí a un moment.</string>
+    <string name="api_error_transcript_unavailable">Encara no hi ha cap transcripció d\'aquesta gravació.</string>
+    <string name="api_error_todo_not_found">No s\'ha trobat aquesta tasca.</string>
+    <string name="api_error_calendar_provider_unavailable">Aquest proveïdor de calendari encara no està disponible.</string>
+    <string name="api_error_not_found">No hem trobat el que has demanat.</string>
+    <string name="api_error_rate_limited">Massa sol·licituds. Espera un moment i torna-ho a provar.</string>
+    <string name="api_error_unauthorized">Torna a iniciar la sessió per continuar.</string>
+    <string name="api_error_forbidden">No hi tens accés.</string>
+    <string name="api_error_invalid_request">Aquesta sol·licitud no era vàlida. Revisa-la i torna-ho a provar.</string>
+    <string name="api_error_server">Alguna cosa ha fallat per la nostra banda. Torna-ho a provar.</string>
+    <string name="api_error_network">No s\'ha pogut connectar amb el servidor. Comprova la connexió i torna-ho a provar.</string>
+    <string name="calendar_demo_mode_message">La integració del calendari requereix iniciar la sessió amb Google. Tanca la sessió i torna-la a iniciar amb el teu compte de Google per fer servir aquesta funció.</string>
+    <string name="server_title_call_with">Trucada amb %1$s</string>
+    <string name="server_title_call_to">Trucada a %1$s</string>
+    <string name="server_speaker_numbered">Interlocutor %1$d</string>
+</resources>

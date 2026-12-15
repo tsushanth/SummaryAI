@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">যেকোনো কিছুর ৩০ সেকেন্ড রেকর্ড করুন, এমনকি শুধু আপনার কথা বললেও চলবে, আর দেখুন আপনার সারসংক্ষেপ তৈরি হচ্ছে।</string>
+    <string name="first_run_mic_note">আমরা শুধু আপনার রেকর্ডিংয়ের সময়ই মাইক্রোফোন ব্যবহার করি।</string>
+    <string name="first_run_record">রেকর্ড করতে ট্যাপ করুন</string>
+    <string name="first_run_see_sample">অথবা আগে একটি নমুনা মিটিং দেখুন</string>
+    <string name="sample_cta_title">এবার আপনারটি চেষ্টা করুন</string>
+    <string name="sample_cta_button">নিজের মিটিং রেকর্ড করুন</string>
+    <string name="sample_chat_locked">প্রশ্ন করতে আপনার নিজের মিটিং রেকর্ড করুন।</string>
+    <string name="sample_badge">নমুনা, কাল্পনিক</string>
+</resources>

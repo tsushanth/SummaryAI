@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Ուղարկել ամփոփումներ այլ տեղ</string>
+    <string name="integrations_desc">Յուրաքանչյուր հանդիպման մշակումից հետո MeetingMind-ը կարող է ուղարկել ամփոփումը և անելիքները Webhook, Slack կամ Notion։ Գաղտնիքները պահվում են գաղտնագրված և այլևս երբեք չեն ցուցադրվում։</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_secret">Ստորագրման գաղտնիք (ըստ ցանկության)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack-ի incoming webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion-ի ինտեգրման թոքեն</string>
+    <string name="integration_notion_database">Notion-ի տվյալների բազայի ID</string>
+    <string name="integration_connected">Կապակցված է</string>
+    <string name="integration_last_delivery">Վերջին առաքումը՝ %1$s</string>
+    <string name="integration_leave_to_keep">Մուտքագրեք նոր արժեք՝ փոխարինելու համար</string>
+    <string name="integration_save">Պահպանել</string>
+    <string name="integration_test">Ուղարկել թեստ</string>
+    <string name="integration_remove">Հեռացնել</string>
+    <string name="integrations_saved">Պահպանվեց։</string>
+    <string name="integrations_removed">Հեռացվեց։</string>
+    <string name="integrations_test_delivered">Թեստն առաքվեց։</string>
+    <string name="integrations_test_failed">Թեստը ձախողվեց։</string>
+    <string name="integrations_load_failed">Չհաջողվեց բեռնել ինտեգրումները։</string>
+    <string name="integrations_save_failed">Չհաջողվեց պահպանել։</string>
+    <string name="integrations_remove_failed">Չհաջողվեց հեռացնել։</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Ձայնագրել հանդիպումը</string>
+    <string name="widget_record_label">Ձայնագրել</string>
+    <string name="widget_description">Սկսեք ձայնագրումը հիմնական էկրանից</string>
+    <string name="analytics_title">Խոսելու ժամանակը</string>
+    <string name="analytics_questions">Հարցեր՝ %1$d</string>
+    <string name="analytics_words">Բառեր՝ %1$d</string>
+    <string name="analytics_longest_monologue">Ամենաերկար մենախոսությունը՝ %1$s (%2$s)</string>
+    <string name="integration_webhook_url">Webhook-ի URL (https)</string>
+</resources>

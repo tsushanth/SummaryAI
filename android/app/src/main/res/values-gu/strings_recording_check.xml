@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">આ ખૂબ ટૂંકું હતું</string>
+    <string name="recording_check_short_message">%1$d સેકન્ડથી ઓછા રેકોર્ડિંગ અપલોડ થતા નથી. આમાં ઉમેરવા માટે ચાલુ રાખો, અથવા બદલવા માટે ફરી રેકોર્ડ કરો.</string>
+    <string name="recording_check_silent_title">અમને કંઈ સંભળાયું નહીં</string>
+    <string name="recording_check_silent_message">તપાસો કે માઇક્રોફોન પર કંઈ ઢંકાયેલું નથી અને તે બંધ નથી. આમાં ઉમેરવા માટે ચાલુ રાખો, અથવા બદલવા માટે ફરી રેકોર્ડ કરો.</string>
+    <string name="recording_check_keep_going">ચાલુ રાખો</string>
+    <string name="recording_check_record_again">ફરી રેકોર્ડ કરો</string>
+    <string name="recording_check_upload_anyway">છતાં અપલોડ કરો</string>
+    <string name="delete_audio_title">આ ઑડિયો ડિલીટ કરવો છે?</string>
+    <string name="delete_audio_message">આ રેકોર્ડિંગ અપલોડ થયું નથી. ડિલીટ કર્યા પછી તે પાછું મેળવી શકાશે નહીં.</string>
+</resources>

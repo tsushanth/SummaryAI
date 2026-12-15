@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ບັນທຶກສຽງ 30 ວິນາທີຂອງຫຍັງກໍໄດ້ ເຖິງແມ່ນເປັນພຽງທ່ານເວົ້າ ແລ້ວເບິ່ງບົດສະຫຼຸບຂອງທ່ານປາກົດຂຶ້ນ.</string>
+    <string name="first_run_mic_note">ພວກເຮົາໃຊ້ໄມໂຄຣໂຟນສະເພາະເວລາທ່ານກຳລັງບັນທຶກເທົ່ານັ້ນ.</string>
+    <string name="first_run_record">ແຕະເພື່ອບັນທຶກ</string>
+    <string name="first_run_see_sample">ຫຼື ເບິ່ງຕົວຢ່າງກອງປະຊຸມກ່ອນ</string>
+    <string name="sample_cta_title">ຕອນນີ້ລອງຂອງທ່ານເອງ</string>
+    <string name="sample_cta_button">ບັນທຶກຂອງທ່ານເອງ</string>
+    <string name="sample_chat_locked">ບັນທຶກກອງປະຊຸມຂອງທ່ານເອງ ເພື່ອຖາມຄຳຖາມກ່ຽວກັບມັນ.</string>
+    <string name="sample_badge">ຕົວຢ່າງ, ເລື່ອງສົມມຸດ</string>
+</resources>

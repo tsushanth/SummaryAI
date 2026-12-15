@@ -8,7 +8,6 @@ import { isRevenueCatAuthorized } from '../lib/webhookAuth.js';
 import { Router, Request, Response } from 'express';
 import { Webhook } from 'svix';
 import { checkRecallWebhook } from '../lib/recallWebhookAuth.js';
-import { twiml as TwiML } from 'twilio';
 import Stripe from 'stripe';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
@@ -16,11 +15,14 @@ import { RecallWebhookPayload, BotRun, Meeting, RecallTranscriptWebhookPayload }
 import { finalizeBotRecording } from '../services/recallService.js';
 import { triggerProcessing } from '../services/processingService.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
+import { NOT_ADMITTED_SUB_CODES, recallStatusDetail } from '../lib/recallStatus.js';
+import { failNeverRecordedRun } from '../services/botFailure.js';
 import { queueInsightGeneration } from '../services/liveInsightsService.js';
-import { grantCredits } from '../services/coachingService.js';
-import { TwilioService } from '../services/twilioService.js';
+import { grantCredits, endSessionsIfBotGone } from '../services/coachingService.js';
 import { reportAlert } from '../lib/alerts.js';
 import { alertWebhookFailure, alertPaymentFailure } from '../services/alertingService.js';
+import { checkRecallEvidence, parseFallbackState, recallIsVisible, selectLiveRun } from '../lib/liveSttFallback.js';
+import { inc } from '../lib/liveSttMetrics.js';
 
 const router = Router();
 
@@ -90,6 +92,12 @@ function legacyVerifyRecallSignature(
     return false;
   }
 }
+
+/** Bot events after which the bot may be gone for good. */
+const BOT_OVER_EVENTS = new Set([
+  'bot.call_ended', 'bot.done', 'bot.fatal', 'bot.recording_permission_denied',
+  'recording.done', 'recording.failed', 'audio_mixed.done', 'audio_mixed.failed',
+]);
 
 /**
  * POST /webhooks/recall
@@ -186,7 +194,7 @@ router.post('/recall', async (req: Request, res: Response) => {
         break;
 
       case 'bot.call_ended':
-        await handleBotCallEnded(botRun, meeting);
+        await handleBotCallEnded(botRun, meeting, data);
         break;
 
       case 'bot.done':
@@ -220,6 +228,15 @@ router.post('/recall', async (req: Request, res: Response) => {
         console.log(`[Webhook] Unhandled event type: ${event}`);
     }
 
+    // A failed, refused or finished bot ends any AI Coach session at once (the coach ticker is the backstop).
+    if (BOT_OVER_EVENTS.has(event)) {
+      try {
+        await endSessionsIfBotGone(meeting.id);
+      } catch (e) {
+        console.error('[Webhook] Could not close coaching sessions:', e instanceof Error ? e.message : 'error');
+      }
+    }
+
     res.json({ ok: true });
   } catch (error) {
     console.error('[Webhook] Error processing Recall webhook:', error);
@@ -236,18 +253,23 @@ async function handleBotJoining(
 ): Promise<void> {
   console.log(`[Webhook] Bot ${botRun.id} is joining call`);
 
+  // Recall can fail a bot within a second of joining_call: a late or concurrent delivery must not revive it.
+  if (botRun.status === 'failed') return;
+
   await supabaseAdmin
     .from('bot_runs')
     .update({
       status: 'joining',
       recall_status: 'joining_call',
     })
-    .eq('id', botRun.id);
+    .eq('id', botRun.id)
+    .neq('status', 'failed');
 
   await supabaseAdmin
     .from('meetings')
     .update({ status: 'bot_joining' })
-    .eq('id', meeting.id);
+    .eq('id', meeting.id)
+    .neq('status', 'failed');
 }
 
 /**
@@ -258,13 +280,16 @@ async function handleBotInWaitingRoom(
 ): Promise<void> {
   console.log(`[Webhook] Bot ${botRun.id} is in waiting room`);
 
+  if (botRun.status === 'failed') return;
+
   await supabaseAdmin
     .from('bot_runs')
     .update({
       status: 'joining',
       recall_status: 'in_waiting_room',
     })
-    .eq('id', botRun.id);
+    .eq('id', botRun.id)
+    .neq('status', 'failed');
 }
 
 /**
@@ -329,23 +354,43 @@ async function handleBotNotRecording(
  */
 async function handleBotCallEnded(
   botRun: BotRun,
-  meeting: Meeting
+  meeting: Meeting,
+  data: RecallWebhookPayload['data']
 ): Promise<void> {
-  console.log(`[Webhook] Bot ${botRun.id} call ended`);
+  const { subCode } = recallStatusDetail(data);
+  console.log(`[Webhook] Bot ${botRun.id} call ended${subCode ? `: ${subCode}` : ''}`);
+
+  // Already closed (fatal, permission denied, finalized): leaving the call must not put it back into processing.
+  const closed = botRun.status === 'failed' || botRun.status === 'completed';
+  const leftAt = botRun.left_at || new Date().toISOString();
+
+  // Never let in: there will be no recording, so no later event would ever close these rows.
+  if (!closed && !botRun.joined_at && subCode && NOT_ADMITTED_SUB_CODES.includes(subCode)) {
+    await failNeverRecordedRun(botRun, meeting, subCode, { recall_status: 'call_ended', left_at: leftAt });
+    return;
+  }
+
+  // The leave time counts towards the monthly bot allowance, so it is stored whatever state the run is in.
+  await supabaseAdmin
+    .from('bot_runs')
+    .update({ recall_status: 'call_ended', left_at: leftAt })
+    .eq('id', botRun.id);
+
+  if (closed) return;
 
   await supabaseAdmin
     .from('bot_runs')
-    .update({
-      status: 'processing',
-      recall_status: 'call_ended',
-      left_at: new Date().toISOString(),
-    })
-    .eq('id', botRun.id);
+    .update({ status: 'processing' })
+    .eq('id', botRun.id)
+    .neq('status', 'failed')
+    .neq('status', 'completed');
 
   await supabaseAdmin
     .from('meetings')
     .update({ status: 'bot_left' })
-    .eq('id', meeting.id);
+    .eq('id', meeting.id)
+    .neq('status', 'failed')
+    .neq('status', 'completed');
 }
 
 /**
@@ -365,7 +410,10 @@ async function handleBotDone(
         recall_status: 'done',
         left_at: botRun.left_at || new Date().toISOString(),
       })
-      .eq('id', botRun.id);
+      .eq('id', botRun.id)
+      // call_ended arrives within a millisecond of done and may fail the run after it was read above.
+      .neq('status', 'failed')
+      .neq('status', 'completed');
   }
 }
 
@@ -377,7 +425,9 @@ async function handleBotFatal(
   meeting: Meeting,
   data: RecallWebhookPayload['data']
 ): Promise<void> {
-  const errorMessage = data.sub_code || data.message || 'Bot encountered a fatal error';
+  const { subCode, message } = recallStatusDetail(data);
+  const errorCode = subCode || 'bot_fatal';
+  const errorMessage = subCode || message || 'Bot encountered a fatal error';
   console.error(`[Webhook] Bot ${botRun.id} fatal error: ${errorMessage}`);
 
   await supabaseAdmin
@@ -385,7 +435,7 @@ async function handleBotFatal(
     .update({
       status: 'failed',
       recall_status: 'fatal',
-      error_code: data.sub_code,
+      error_code: errorCode,
       error_message: errorMessage,
     })
     .eq('id', botRun.id);
@@ -404,6 +454,7 @@ async function handleBotFatal(
       .from('recordings')
       .update({
         status: 'failed',
+        error_code: errorCode,
         error_message: errorMessage,
       })
       .eq('id', meeting.recording_id);
@@ -420,14 +471,16 @@ async function handleRecordingPermissionDenied(
   meeting: Meeting,
   data: RecallWebhookPayload['data']
 ): Promise<void> {
-  const errorMessage = data.sub_code || 'Recording permission denied by host';
+  const { subCode } = recallStatusDetail(data);
+  const errorCode = subCode || 'recording_permission_denied';
+  const errorMessage = subCode || 'Recording permission denied by host';
   console.error(`[Webhook] Bot ${botRun.id} recording permission denied: ${errorMessage}`);
 
   await supabaseAdmin
     .from('bot_runs')
     .update({
       status: 'failed',
-      error_code: 'recording_permission_denied',
+      error_code: errorCode,
       error_message: errorMessage,
     })
     .eq('id', botRun.id);
@@ -446,6 +499,7 @@ async function handleRecordingPermissionDenied(
       .from('recordings')
       .update({
         status: 'failed',
+        error_code: errorCode,
         error_message: errorMessage,
       })
       .eq('id', meeting.recording_id);
@@ -566,12 +620,9 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
   console.log(`[Webhook] Real-time transcript event: ${event}, bot: ${botId}, words: ${transcriptData.words?.length || 0}`);
 
   try {
-    // Find bot_run by recall_bot_id
-    const { data: botRun, error: botError } = await supabaseAdmin
-      .from('bot_runs')
-      .select('id, meeting_id, user_id')
-      .eq('recall_bot_id', botId)
-      .single();
+    // Find bot_run by recall_bot_id (also reads the live-stt provider and fallback state, tolerating databases without them)
+    const { data: botRun, error: botErr } = await selectLiveRun('recall_bot_id', botId);
+    const botError = botErr || !botRun;
 
     if (botError || !botRun) {
       console.error(`[Webhook] Bot run not found for Recall bot ${botId}`);
@@ -591,6 +642,11 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
     // Get participant/speaker info from the new format
     const participant = transcriptData.participant;
 
+    // A Soniox-primary run only receives Recall transcript events when a hot standby is on. Those rows are stored hidden
+    // (shadow = true) until a failure switches the meeting to them (lib/liveSttFallback.ts). Every other run is unchanged.
+    const standbyRun = botRun.live_stt_provider === 'soniox';
+    const standbyHidden = standbyRun && !recallIsVisible(parseFallbackState(botRun.live_stt_fallback));
+
     // Insert live transcript segment
     const { error: insertError } = await supabaseAdmin
       .from('live_transcripts')
@@ -606,6 +662,7 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
         end_timestamp: endTimestamp,
         words: words,
         is_partial: event === 'transcript.partial_data',
+        ...(standbyHidden ? { shadow: true } : {}),
       });
 
     if (insertError) {
@@ -613,6 +670,19 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
       res.status(500).json({ error: 'Failed to store transcript' });
       return;
     }
+
+    if (standbyHidden) {
+      // Hidden standby row: no insights. Final rows with real words are evidence about whether Soniox is keeping up.
+      inc('live_stt_segments_stored', { provider: 'recall', hidden: 1 });
+      if (event === 'transcript.data' && words.length > 0) {
+        try {
+          await checkRecallEvidence(botRun, { endSec: endTimestamp, words: words.length }, { queueInsights: queueInsightGeneration });
+        } catch { console.error('[Webhook] live-stt evidence check failed'); }
+      }
+      res.json({ ok: true });
+      return;
+    }
+    if (standbyRun) inc('live_stt_segments_stored', { provider: 'recall', hidden: 0 });
 
     // For final (non-partial) transcripts, queue AI insight generation
     if (event === 'transcript.data' && segmentText.length > 0) {
@@ -628,586 +698,6 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
   } catch (error) {
     console.error('[Webhook] Error processing transcript webhook:', error);
     res.status(500).json({ error: 'Internal server error' });
-  }
-});
-
-// ============================================================================
-// Twilio Webhooks (Phone Calls)
-// ============================================================================
-
-/**
- * POST /webhooks/twilio/verification-voice
- * Called when user answers the verification call - reads the code
- */
-router.post('/twilio/verification-voice', async (req: Request, res: Response) => {
-  const code = req.query.code as string;
-
-  console.log(`[Twilio Webhook] verification-voice: reading code`);
-
-  if (!code || code.length !== 6) {
-    console.error('[Twilio Webhook] Invalid verification code in query params');
-    res.status(400).send('Invalid code');
-    return;
-  }
-
-  // Return TwiML to read the verification code
-  const twiml = TwilioService.buildVerificationTwiml(code);
-  res.type('text/xml').send(twiml);
-});
-
-/**
- * POST /webhooks/twilio/verification-status
- * Called on verification call status changes (for logging/debugging)
- */
-router.post('/twilio/verification-status', async (req: Request, res: Response) => {
-  const { CallSid, CallStatus, CallDuration } = req.body;
-  const phone = req.query.phone as string;
-
-  console.log(`[Twilio Webhook] verification-status: ${CallSid}, status: ${CallStatus}, phone: ${phone}, duration: ${CallDuration}s`);
-
-  // Just log the status - the code verification happens when user enters it in the app
-  res.json({ ok: true });
-});
-
-/**
- * POST /webhooks/twilio/caller-connect
- * Called when the USER answers their phone for a server-initiated call
- * This bridges them to the recipient with recording enabled
- */
-router.post('/twilio/caller-connect', async (req: Request, res: Response) => {
-  const { CallSid, CallStatus } = req.body;
-  const callId = req.query.call_id as string;
-  const toNumber = req.query.to as string;
-
-  console.log(`[Twilio Webhook] caller-connect: ${CallSid}, status: ${CallStatus}, call_id: ${callId}, to: ${toNumber}`);
-
-  if (!callId || !toNumber) {
-    console.error('[Twilio Webhook] Missing call_id or to in query params');
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error with your call.');
-    res.type('text/xml').send(response.toString());
-    return;
-  }
-
-  try {
-    // Update call status - user has answered
-    await supabaseAdmin
-      .from('phone_calls')
-      .update({
-        twilio_call_sid: CallSid,
-        status: 'in_progress',
-        answered_at: new Date().toISOString(),
-      })
-      .eq('id', callId);
-
-    // Build TwiML to bridge to the recipient with recording
-    const twiml = TwilioService.buildCallerConnectTwiml(toNumber, callId);
-    res.type('text/xml').send(twiml);
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in caller-connect:', error);
-    reportAlert('twilio_webhook_error', 'CALLER_CONNECT');
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error with your call.');
-    res.type('text/xml').send(response.toString());
-  }
-});
-
-/**
- * POST /webhooks/twilio/server-call-answer
- * @deprecated Use caller-connect instead for server-initiated calls
- * Called when the RECIPIENT answers a server-initiated call
- * This plays the recording warning and starts recording
- */
-router.post('/twilio/server-call-answer', async (req: Request, res: Response) => {
-  const { CallSid, CallStatus } = req.body;
-  const callId = req.query.call_id as string;
-
-  console.log(`[Twilio Webhook] server-call-answer: ${CallSid}, status: ${CallStatus}, call_id: ${callId}`);
-
-  if (!callId) {
-    console.error('[Twilio Webhook] Missing call_id in query params');
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error with your call.');
-    res.type('text/xml').send(response.toString());
-    return;
-  }
-
-  try {
-    // Update call status to in_progress
-    await supabaseAdmin
-      .from('phone_calls')
-      .update({
-        twilio_call_sid: CallSid,
-        status: 'in_progress',
-        answered_at: new Date().toISOString(),
-        is_recording: true,
-        recording_started_at: new Date().toISOString(),
-      })
-      .eq('id', callId);
-
-    // Build TwiML with recording warning
-    // The call is already being recorded via the `record: true` parameter in initiateCall
-    const response = new TwiML.VoiceResponse();
-
-    // Play recording warning to the recipient
-    response.say(
-      { voice: 'Polly.Joanna', language: 'en-US' },
-      'This call is being recorded. Please be advised that this conversation may be monitored.'
-    );
-
-    response.pause({ length: 1 });
-
-    // Continue the call - recording is already enabled via call creation
-    // The call will continue and recording happens automatically
-
-    res.type('text/xml').send(response.toString());
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in server-call-answer:', error);
-    reportAlert('twilio_webhook_error', 'SERVER_CALL_ANSWER');
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error with your call.');
-    res.type('text/xml').send(response.toString());
-  }
-});
-
-/**
- * POST /webhooks/twilio/voip-outbound
- * TwiML App webhook - called when VoIP client initiates an outbound call
- * This connects the VoIP caller to the recipient via a conference with recording
- *
- * NOTE: When called from Twilio Voice SDK, custom params are in req.body, NOT query params
- */
-router.post('/twilio/voip-outbound', async (req: Request, res: Response) => {
-  // Twilio Voice SDK sends custom params in the body
-  const { From, To, CallSid, call_id: bodyCallId, to: bodyTo } = req.body;
-
-  // Also check query params as fallback
-  const queryCallId = req.query.call_id as string;
-  const queryTo = req.query.to as string;
-
-  // Prefer body params (from Voice SDK) over query params
-  const targetCallId = bodyCallId || queryCallId;
-  const targetNumber = bodyTo || queryTo || To;
-
-  console.log(`[Twilio Webhook] voip-outbound: from=${From}, to=${targetNumber}, call_id=${targetCallId}, body_keys=${Object.keys(req.body).join(',')}`);
-  console.log(`[Twilio Webhook] voip-outbound body:`, JSON.stringify(req.body));
-
-  if (!targetCallId) {
-    console.error('[Twilio Webhook] Missing call_id in voip-outbound');
-    // Return TwiML that says error
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error placing your call.');
-    res.type('text/xml').send(response.toString());
-    return;
-  }
-
-  try {
-    // Get the call record to find the conference name and caller's verified number
-    const { data: phoneCall } = await supabaseAdmin
-      .from('phone_calls')
-      .select('conference_name, to_number, from_number')
-      .eq('id', targetCallId)
-      .single();
-
-    if (!phoneCall) {
-      console.error('[Twilio Webhook] Phone call not found:', targetCallId);
-      const response = new TwiML.VoiceResponse();
-      response.say('Sorry, call record not found.');
-      res.type('text/xml').send(response.toString());
-      return;
-    }
-
-    const conferenceName = phoneCall.conference_name;
-    // Use DB to_number (already E.164) as primary — iOS SDK passes raw user input without country code
-    const recipientNumber = phoneCall.to_number || TwilioService.formatPhoneNumber(targetNumber);
-    // Use the user's verified phone number as caller ID so it shows their number
-    const callerIdNumber = phoneCall.from_number;
-
-    console.log(`[Twilio Webhook] voip-outbound: dialing ${recipientNumber} with caller ID ${callerIdNumber}`);
-
-    // Update call with Twilio SID
-    await supabaseAdmin
-      .from('phone_calls')
-      .update({
-        twilio_call_sid: CallSid,
-        status: 'ringing',
-      })
-      .eq('id', targetCallId);
-
-    // Build TwiML:
-    // 1. Tell caller we're connecting
-    // 2. Dial recipient with caller's verified number as caller ID
-    const twiml = TwilioService.buildVoipOutboundTwiml(recipientNumber, targetCallId, conferenceName, callerIdNumber);
-    res.type('text/xml').send(twiml);
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in voip-outbound:', error);
-    reportAlert('twilio_webhook_error', 'VOIP_OUTBOUND');
-    const response = new TwiML.VoiceResponse();
-    response.say('Sorry, there was an error placing your call.');
-    res.type('text/xml').send(response.toString());
-  }
-});
-
-/**
- * POST /webhooks/twilio/recipient-connected
- * Called when recipient answers - plays recording warning then connects to conference
- */
-router.post('/twilio/recipient-connected', async (req: Request, res: Response) => {
-  const { CallSid } = req.body;
-  const callId = req.query.call_id as string;
-  const conferenceName = req.query.conference as string;
-
-  console.log(`[Twilio Webhook] recipient-connected: ${CallSid}, call_id: ${callId}, conference: ${conferenceName}`);
-
-  if (!callId || !conferenceName) {
-    console.error('[Twilio Webhook] Missing call_id or conference in query params');
-    res.status(400).send('Missing parameters');
-    return;
-  }
-
-  try {
-    // Update call status to recording since recipient answered
-    await supabaseAdmin
-      .from('phone_calls')
-      .update({
-        status: 'recording',
-        answered_at: new Date().toISOString(),
-        recording_started_at: new Date().toISOString(),
-      })
-      .eq('id', callId);
-
-    // Return TwiML that plays recording warning then joins conference
-    const twiml = TwilioService.buildRecipientJoinConferenceTwiml(conferenceName, callId);
-    res.type('text/xml').send(twiml);
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in recipient-connected:', error);
-    res.status(500).send('Internal error');
-  }
-});
-
-/**
- * POST /webhooks/twilio/recipient-whisper
- * Called when recipient answers - plays recording warning before connecting
- * This is a "whisper" that only the recipient hears before the call is bridged
- */
-router.post('/twilio/recipient-whisper', async (req: Request, res: Response) => {
-  const { CallSid } = req.body;
-  const callId = req.query.call_id as string;
-
-  console.log(`[Twilio Webhook] recipient-whisper: ${CallSid}, call_id: ${callId}`);
-
-  try {
-    // Update call status to recording since recipient answered
-    if (callId) {
-      await supabaseAdmin
-        .from('phone_calls')
-        .update({
-          status: 'recording',
-          answered_at: new Date().toISOString(),
-          recording_started_at: new Date().toISOString(),
-        })
-        .eq('id', callId);
-    }
-
-    // Build TwiML that plays the recording warning
-    const response = new TwiML.VoiceResponse();
-
-    // Play recording warning to recipient
-    response.say(
-      { voice: 'Polly.Joanna', language: 'en-US' },
-      'This call is being recorded. Please be advised that this conversation may be monitored.'
-    );
-
-    // Short pause before connecting
-    response.pause({ length: 1 });
-
-    res.type('text/xml').send(response.toString());
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in recipient-whisper:', error);
-    reportAlert('twilio_webhook_error', 'RECIPIENT_WHISPER');
-    // Return empty TwiML on error to continue the call
-    res.type('text/xml').send('<?xml version="1.0" encoding="UTF-8"?><Response></Response>');
-  }
-});
-
-/**
- * POST /webhooks/twilio/call-status
- * Called on call status changes
- */
-router.post('/twilio/call-status', async (req: Request, res: Response) => {
-  const { CallSid, CallStatus, CallDuration, ErrorCode, ErrorMessage } = req.body;
-  const callId = req.query.call_id as string;
-
-  console.log(`[Twilio Webhook] call-status: ${CallSid}, status: ${CallStatus}, call_id: ${callId}`);
-
-  if (!callId) {
-    res.json({ ok: true });
-    return;
-  }
-
-  try {
-    // Map Twilio status to our status
-    let status: string;
-    switch (CallStatus) {
-      case 'queued':
-      case 'ringing':
-        status = 'ringing';
-        break;
-      case 'in-progress':
-        status = 'in_progress';
-        break;
-      case 'completed':
-        status = 'completed';
-        break;
-      case 'busy':
-        status = 'busy';
-        break;
-      case 'no-answer':
-        status = 'no_answer';
-        break;
-      case 'canceled':
-        status = 'cancelled';
-        break;
-      case 'failed':
-        status = 'failed';
-        break;
-      default:
-        status = CallStatus;
-    }
-
-    const updates: Record<string, any> = { status };
-
-    if (CallStatus === 'in-progress') {
-      updates.answered_at = new Date().toISOString();
-    }
-
-    if (CallStatus === 'completed' || CallStatus === 'failed' || CallStatus === 'busy' || CallStatus === 'no-answer') {
-      updates.ended_at = new Date().toISOString();
-      if (CallDuration) {
-        updates.recording_duration = parseInt(CallDuration);
-      }
-    }
-
-    await supabaseAdmin
-      .from('phone_calls')
-      .update(updates)
-      .eq('id', callId);
-
-    res.json({ ok: true });
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in call-status:', error);
-    res.status(500).json({ error: 'Internal error' });
-  }
-});
-
-/**
- * POST /webhooks/twilio/dial-complete
- * Called when the dialed leg ends
- */
-router.post('/twilio/dial-complete', async (req: Request, res: Response) => {
-  const { CallSid, DialCallStatus, DialCallDuration } = req.body;
-  const callId = req.query.call_id as string;
-
-  console.log(`[Twilio Webhook] dial-complete: ${CallSid}, dial_status: ${DialCallStatus}, call_id: ${callId}`);
-
-  if (callId) {
-    try {
-      // Map dial status
-      let status: string;
-      switch (DialCallStatus) {
-        case 'completed':
-          status = 'completed';
-          break;
-        case 'busy':
-          status = 'busy';
-          break;
-        case 'no-answer':
-          status = 'no_answer';
-          break;
-        case 'failed':
-          status = 'failed';
-          break;
-        case 'canceled':
-          status = 'cancelled';
-          break;
-        default:
-          status = 'completed';
-      }
-
-      await supabaseAdmin
-        .from('phone_calls')
-        .update({
-          status,
-          ended_at: new Date().toISOString(),
-          recording_duration: DialCallDuration ? parseInt(DialCallDuration) : null,
-        })
-        .eq('id', callId);
-    } catch (error) {
-      console.error('[Twilio Webhook] Error in dial-complete:', error);
-      reportAlert('twilio_webhook_error', 'DIAL_COMPLETE');
-    }
-  }
-
-  // Return empty TwiML to hang up
-  res.type('text/xml').send('<?xml version="1.0" encoding="UTF-8"?><Response></Response>');
-});
-
-/**
- * POST /webhooks/twilio/recording-complete
- * Called when a conference recording is complete
- */
-router.post('/twilio/recording-complete', async (req: Request, res: Response) => {
-  const {
-    RecordingSid,
-    RecordingUrl,
-    RecordingStatus,
-    RecordingDuration,
-    RecordingChannels,
-    RecordingSource,
-    ConferenceSid,
-  } = req.body;
-  const callId = req.query.call_id as string;
-
-  console.log(`[Twilio Webhook] recording-complete: ${RecordingSid}, conference: ${ConferenceSid}, call_id: ${callId}, status: ${RecordingStatus}`);
-
-  if (RecordingStatus !== 'completed') {
-    res.json({ ok: true });
-    return;
-  }
-
-  try {
-    let call = null;
-
-    // First try to find by call_id from query params (most reliable)
-    if (callId) {
-      const { data: phoneCall } = await supabaseAdmin
-        .from('phone_calls')
-        .select('*')
-        .eq('id', callId)
-        .single();
-      call = phoneCall;
-    }
-
-    // If not found by call_id, try by conference_sid
-    if (!call && ConferenceSid) {
-      const { data: phoneCall } = await supabaseAdmin
-        .from('phone_calls')
-        .select('*')
-        .eq('conference_sid', ConferenceSid)
-        .single();
-      call = phoneCall;
-    }
-
-    // Try finding by conference_name matching the conference SID
-    if (!call && ConferenceSid) {
-      const { data: phoneCall } = await supabaseAdmin
-        .from('phone_calls')
-        .select('*')
-        .eq('conference_name', `phone-call-${callId || ''}`)
-        .single();
-      call = phoneCall;
-    }
-
-    if (!call) {
-      console.error(`[Twilio Webhook] Phone call not found for conference ${ConferenceSid}`);
-      res.json({ ok: true, ignored: true });
-      return;
-    }
-
-    console.log(`[Twilio Webhook] Found phone call ${call.id} for recording ${RecordingSid}`);
-
-    // Update phone call with recording info
-    await supabaseAdmin
-      .from('phone_calls')
-      .update({
-        recording_sid: RecordingSid,
-        recording_url: RecordingUrl,
-        recording_duration: parseInt(RecordingDuration) || null,
-        is_recording: false,
-      })
-      .eq('id', call.id);
-
-    // Download recording from Twilio and store in Supabase
-    try {
-      const { buffer, contentType } = await TwilioService.downloadRecording(RecordingSid);
-
-      // Generate unique file name
-      const fileName = `phone-call-${call.id}-${Date.now()}.mp3`;
-      const storagePath = `${call.user_id}/${fileName}`;
-
-      // Upload to Supabase storage
-      const { error: uploadError } = await supabaseAdmin.storage
-        .from(config.STORAGE_BUCKET_AUDIO)
-        .upload(storagePath, buffer, {
-          contentType,
-          upsert: true,
-        });
-
-      if (uploadError) {
-        throw new Error(`Failed to upload recording: ${uploadError.message}`);
-      }
-
-      console.log(`[Twilio Webhook] Uploaded recording to ${storagePath}`);
-
-      // Create recording record
-      const title = call.to_name
-        ? `Call with ${call.to_name}`
-        : `Call to ${call.to_number}`;
-
-      const { data: recording, error: recordingError } = await supabaseAdmin
-        .from('recordings')
-        .insert({
-          user_id: call.user_id,
-          title,
-          file_path: storagePath,
-          duration_seconds: parseInt(RecordingDuration) || null,
-          status: 'uploaded',
-          source: 'phone_call',
-        })
-        .select()
-        .single();
-
-      if (recordingError || !recording) {
-        throw new Error(`Failed to create recording: ${recordingError?.message}`);
-      }
-
-      console.log(`[Twilio Webhook] Created recording ${recording.id}`);
-
-      // Link recording to phone call
-      await supabaseAdmin
-        .from('phone_calls')
-        .update({ recording_id: recording.id })
-        .eq('id', call.id);
-
-      // Trigger transcription and summarization
-      await triggerProcessing(recording.id, call.user_id);
-
-      console.log(`[Twilio Webhook] Triggered processing for recording ${recording.id}`);
-
-      // Delete recording from Twilio to save costs
-      try {
-        await TwilioService.deleteRecording(RecordingSid);
-        console.log(`[Twilio Webhook] Deleted Twilio recording ${RecordingSid}`);
-      } catch (deleteError) {
-        console.error(`[Twilio Webhook] Failed to delete Twilio recording:`, deleteError);
-        // Non-fatal - continue
-      }
-    } catch (error) {
-      console.error('[Twilio Webhook] Error processing recording:', error);
-      reportAlert('twilio_webhook_error', 'RECORDING_PROCESSING');
-      // Update phone call with error but don't fail the webhook
-      await supabaseAdmin
-        .from('phone_calls')
-        .update({
-          status: 'failed',
-        })
-        .eq('id', call.id);
-    }
-
-    res.json({ ok: true });
-  } catch (error) {
-    console.error('[Twilio Webhook] Error in recording-complete:', error);
-    res.status(500).json({ error: 'Internal error' });
   }
 });
 

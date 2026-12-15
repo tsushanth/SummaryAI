@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Дуугаар нэмэх эсвэл асуух</string>
+    <string name="voice_entry_debrief">Тойм сонсох</string>
+    <string name="voice_sheet_title">Гар үл хэрэглэх</string>
+    <string name="voice_listening">Сонсож байна…</string>
+    <string name="voice_working">Түр хүлээнэ үү…</string>
+    <string name="voice_speaking">Ярьж байна…</string>
+    <string name="voice_heard_label">Миний сонссон</string>
+    <string name="voice_save">Хадгалах</string>
+    <string name="voice_edit">Засах</string>
+    <string name="voice_cancel">Цуцлах</string>
+    <string name="voice_undo">Буцаах</string>
+    <string name="voice_close">Болсон</string>
+    <string name="voice_add_to_calendar">Хуанлид нэмэх</string>
+    <string name="voice_email_this">Имэйлээр илгээх</string>
+    <string name="voice_outward_note">Таны хуанли эсвэл шуудангийн аппыг нээнэ. Та тэнд товшиж баталгаажуулах хүртэл юу ч илгээгдэхгүй.</string>
+    <string name="voice_try_hint">Туршиж үзээрэй: \"Баасан гариг хүртэл танилцуулгыг илгээх ажил нэм\", \"миний нээлттэй ажлууд юу вэ\", эсвэл \"төсвийн ажлыг дууссан гэж тэмдэглэ\".</string>
+    <string name="voice_no_calendar_app">Хуанлийн апп олдсонгүй.</string>
+    <string name="voice_no_mail_app">Шуудангийн апп олдсонгүй.</string>
+</resources>

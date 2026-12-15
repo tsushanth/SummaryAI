@@ -3,6 +3,7 @@ package com.kreativekoala.summaryai.data.api
 import com.kreativekoala.summaryai.data.api.models.*
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
+import okhttp3.ResponseBody
 import retrofit2.Response
 import retrofit2.http.*
 
@@ -106,6 +107,34 @@ interface SummaryAIApi {
         @Path("id") id: String
     ): Response<Unit>
 
+    // MARK: - Hands-free tools (server answers 404 while the feature is off for the account)
+
+    @GET("api/voice-tools/date")
+    suspend fun voiceDate(@Query("tz") timeZone: String): com.kreativekoala.summaryai.service.voice.DateDto
+
+    @GET("api/voice-tools/actions")
+    suspend fun voiceActions(
+        @Query("status") status: String,
+        @Query("assignee") assignee: String?,
+        @Query("limit") limit: Int
+    ): com.kreativekoala.summaryai.service.voice.ActionsResponseDto
+
+    @POST("api/voice-tools/actions/draft")
+    suspend fun voiceDraftAction(
+        @Body request: com.kreativekoala.summaryai.service.voice.DraftRequestDto
+    ): com.kreativekoala.summaryai.service.voice.DraftResponseDto
+
+    @POST("api/voice-tools/actions")
+    suspend fun voiceCommitAction(
+        @Body request: com.kreativekoala.summaryai.service.voice.CommitRequestDto
+    ): com.kreativekoala.summaryai.service.voice.CommitResponseDto
+
+    @POST("api/voice-tools/meetings/{id}/debrief")
+    suspend fun voiceDebrief(
+        @Path("id") id: String,
+        @Query("tz") timeZone: String
+    ): com.kreativekoala.summaryai.service.voice.DebriefResponseDto
+
     // MARK: - Intelligence (templates, regenerate, follow-up email, action items, chat)
 
     @GET("api/summary-templates")
@@ -164,6 +193,26 @@ interface SummaryAIApi {
         @Body request: UpdateMeetingRequest
     ): MeetingResponse
 
+    @GET("api/meetings/transcription-languages")
+    suspend fun getTranscriptionLanguages(): TranscriptionLanguagesResponse
+
+    @PUT("api/meetings/transcription-languages/default")
+    suspend fun setDefaultTranscriptionLanguage(
+        @Body request: DefaultLanguageRequest
+    ): Response<ResponseBody>
+
+    /** Flat detail body (not wrapped in {meeting}); carries transcription_language and live_language. */
+    @GET("api/meetings/{id}")
+    suspend fun getMeetingDetail(
+        @Path("id") id: String
+    ): MeetingDetailDto
+
+    @POST("api/meetings/{id}/live-language")
+    suspend fun setLiveLanguage(
+        @Path("id") meetingId: String,
+        @Body request: LiveLanguageRequest
+    ): Response<ResponseBody>
+
     @GET("api/meetings/{id}/live-transcript")
     suspend fun getLiveTranscript(
         @Path("id") meetingId: String,
@@ -192,6 +241,16 @@ interface SummaryAIApi {
 
     @POST("api/calendar/sync")
     suspend fun syncCalendar(): Response<Unit>
+
+    // MARK: - In-meeting voice assistant (docs/VOICE_ASSISTANT.md)
+
+    @GET("api/voice-assistant")
+    suspend fun getVoiceAssistant(): VoiceAssistantResponse
+
+    @PUT("api/voice-assistant")
+    suspend fun setVoiceAssistant(
+        @Body request: VoiceAssistantRequest
+    ): VoiceAssistantResponse
 
     // MARK: - Integrations
 
@@ -233,37 +292,22 @@ interface SummaryAIApi {
     @DELETE("api/users/account")
     suspend fun deleteAccount(): Response<Unit>
 
-    // MARK: - Phone Verification
+    // MARK: - Phone calls
 
-    @POST("api/phone/verify/send")
-    suspend fun sendVerificationCode(
-        @Body request: SendVerificationRequest
-    ): SendVerificationResponse
+    @GET("api/phone/status")
+    suspend fun getPhoneStatus(): PhoneStatusResponse
 
-    @POST("api/phone/verify/check")
-    suspend fun checkVerificationCode(
-        @Body request: CheckVerificationRequest
-    ): CheckVerificationResponse
+    @POST("api/phone/verify/start")
+    suspend fun startPhoneVerification(@Body request: StartVerificationRequest): StartVerificationResponse
 
-    @GET("api/phone/verified")
-    suspend fun getVerifiedPhones(): VerifiedPhonesResponse
+    @GET("api/phone/verify/{id}")
+    suspend fun getPhoneVerification(@Path("id") id: String): VerificationStatusResponse
 
     @DELETE("api/phone/verified/{id}")
-    suspend fun deleteVerifiedPhone(
-        @Path("id") id: String
-    ): Response<Unit>
-
-    // MARK: - VoIP
-
-    @GET("api/phone/voip/token")
-    suspend fun getVoipToken(): VoipTokenResponse
-
-    // MARK: - Phone Calls
+    suspend fun deleteVerifiedPhone(@Path("id") id: String): Response<Unit>
 
     @POST("api/phone/calls")
-    suspend fun createCall(
-        @Body request: InitiateCallRequest
-    ): CreateCallResponse
+    suspend fun startPhoneCall(@Body request: StartCallRequest): StartCallResponse
 
     @GET("api/phone/calls")
     suspend fun getPhoneCalls(
@@ -272,24 +316,42 @@ interface SummaryAIApi {
     ): ListPhoneCallsResponse
 
     @GET("api/phone/calls/{id}")
-    suspend fun getPhoneCall(
-        @Path("id") id: String
-    ): PhoneCallResponse
-
-    @POST("api/phone/calls/{id}/record")
-    suspend fun startCallRecording(
-        @Path("id") callId: String
-    ): RecordingControlResponse
-
-    @DELETE("api/phone/calls/{id}/record")
-    suspend fun stopCallRecording(
-        @Path("id") callId: String
-    ): RecordingControlResponse
+    suspend fun getPhoneCall(@Path("id") id: String): PhoneCallResponse
 
     @POST("api/phone/calls/{id}/hangup")
-    suspend fun hangupCall(
-        @Path("id") callId: String
-    ): HangupResponse
+    suspend fun hangupCall(@Path("id") id: String): HangupResponse
+
+    @POST("api/phone/events")
+    suspend fun postPhoneEvent(@Body request: PhoneEventRequest): Response<Unit>
+
+    @POST("api/phone/profile")
+    suspend fun postPhoneProfile(@Body request: PhoneProfileRequest): Response<Unit>
+
+    // MARK: - Own number and phone agent
+
+    @GET("api/phone/plan")
+    suspend fun getPhonePlan(): PhonePlanResponse
+
+    @POST("api/phone/number")
+    suspend fun getOwnNumber(@Body request: GetNumberRequest): OwnNumberDto
+
+    @DELETE("api/phone/number")
+    suspend fun releaseOwnNumber(): ReleaseNumberResponse
+
+    @GET("api/phone/agent/languages")
+    suspend fun getAgentLanguages(): AgentLanguagesResponse
+
+    @GET("api/phone/agent")
+    suspend fun getPhoneAgent(): AgentDetailResponse
+
+    @PUT("api/phone/agent")
+    suspend fun setPhoneAgent(@Body request: SetAgentRequest): SetAgentResponse
+
+    @DELETE("api/phone/agent")
+    suspend fun deletePhoneAgent(): Response<Unit>
+
+    @POST("api/phone/subscription")
+    suspend fun confirmPhonePurchase(@Body request: PhonePurchaseRequest): PhonePurchaseResponse
 
     // MARK: - Organization (folders, tags, public share links, search)
 

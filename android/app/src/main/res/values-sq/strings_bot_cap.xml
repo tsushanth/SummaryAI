@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Keni përdorur kohën e botit të takimeve për këtë muaj. Ajo rivendoset më %1$s. Takimet mund t\'i regjistroni ende vetë.</string>
+    <string name="error_bot_cap_reached_no_date">Keni përdorur kohën e botit të takimeve për këtë muaj. Ajo rivendoset në fillim të muajit të ardhshëm. Takimet mund t\'i regjistroni ende vetë.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Optag 30 sekunder af hvad som helst, selv bare dig selv, der taler, og se dit resumé dukke op.</string>
+    <string name="first_run_mic_note">Vi bruger kun mikrofonen, mens du optager.</string>
+    <string name="first_run_record">Tryk for at optage</string>
+    <string name="first_run_see_sample">Eller se først et eksempelmøde</string>
+    <string name="sample_cta_title">Prøv nu dit eget</string>
+    <string name="sample_cta_button">Optag dit eget</string>
+    <string name="sample_chat_locked">Optag dit eget møde for at stille spørgsmål om det.</string>
+    <string name="sample_badge">Eksempel, fiktivt</string>
+</resources>

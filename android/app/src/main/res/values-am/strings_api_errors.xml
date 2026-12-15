@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ይህ ቅጂ አልተገኘም።</string>
+    <string name="api_error_recording_not_transcribed">ይህ ቅጂ አሁንም ወደ ጽሑፍ እየተቀየረ ነው። እባክዎ ከትንሽ ጊዜ በኋላ እንደገና ይሞክሩ።</string>
+    <string name="api_error_transcript_unavailable">ለዚህ ቅጂ እስካሁን ጽሑፍ የለም።</string>
+    <string name="api_error_todo_not_found">ይህ ተግባር አልተገኘም።</string>
+    <string name="api_error_calendar_provider_unavailable">ይህ የቀን መቁጠሪያ አቅራቢ እስካሁን አይገኝም።</string>
+    <string name="api_error_not_found">የጠየቁትን ማግኘት አልቻልንም።</string>
+    <string name="api_error_rate_limited">በጣም ብዙ ጥያቄዎች። እባክዎ ጥቂት ይጠብቁና እንደገና ይሞክሩ።</string>
+    <string name="api_error_unauthorized">ለመቀጠል እባክዎ እንደገና ይግቡ።</string>
+    <string name="api_error_forbidden">ይህን የማግኘት ፈቃድ የለዎትም።</string>
+    <string name="api_error_invalid_request">ጥያቄው ትክክል አልነበረም። እባክዎ ፈትሸው እንደገና ይሞክሩ።</string>
+    <string name="api_error_server">በእኛ በኩል የሆነ ችግር ተፈጥሯል። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="api_error_network">አገልጋዩን ማግኘት አልተቻለም። ግንኙነትዎን ፈትሸው እንደገና ይሞክሩ።</string>
+    <string name="calendar_demo_mode_message">የቀን መቁጠሪያ ውህደት በGoogle መግባት ያስፈልገዋል። ይህን ባህሪ ለመጠቀም እባክዎ ወጥተው በGoogle መለያዎ ይግቡ።</string>
+    <string name="server_title_call_with">ከ%1$s ጋር ጥሪ</string>
+    <string name="server_title_call_to">ወደ %1$s ጥሪ</string>
+    <string name="server_speaker_numbered">ተናጋሪ %1$d</string>
+</resources>

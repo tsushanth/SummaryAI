@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Zum Zuhören wird die Mikrofonberechtigung benötigt.</string>
+    <string name="voice_heard_nothing">Ich habe nichts gehört.</string>
+    <string name="voice_recognition_unavailable">Die Spracherkennung ist auf diesem Telefon nicht verfügbar.</string>
+    <string name="voice_listening_failed">Das Zuhören ist fehlgeschlagen. Versuche es erneut.</string>
+    <string name="speech_error_unavailable">Die Spracherkennung ist auf diesem Gerät nicht verfügbar</string>
+    <string name="coach_unlock_credits_failed">Guthaben konnte nicht freigeschaltet werden: %1$s</string>
+    <string name="coach_subscription_unavailable">Das Abonnement ist noch nicht verfügbar. Bitte versuche es gleich noch einmal.</string>
+</resources>

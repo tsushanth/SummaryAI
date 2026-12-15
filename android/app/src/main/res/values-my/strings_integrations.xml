@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">အကျဉ်းချုပ်များကို အခြားနေရာသို့ ပို့ရန်</string>
+    <string name="integrations_desc">အစည်းအဝေးတစ်ခုစီကို လုပ်ဆောင်ပြီးနောက် MeetingMind သည် အကျဉ်းချုပ်နှင့် လုပ်ဆောင်ရန်အချက်များကို Webhook၊ Slack သို့မဟုတ် Notion သို့ ပို့နိုင်သည်။ လျို့ဝှက်ကီးများကို ကုဒ်ဝှက်၍ သိမ်းဆည်းထားပြီး ထပ်မံမပြပါ။</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL လိပ်စာ (https)</string>
+    <string name="integration_webhook_secret">လက်မှတ်ထိုးရန် လျို့ဝှက်ကီး (မထည့်လည်းရ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack အဝင် Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ပေါင်းစပ်မှု တိုကင်</string>
+    <string name="integration_notion_database">Notion ဒေတာဘေ့စ် ID</string>
+    <string name="integration_connected">ချိတ်ဆက်ထားသည်</string>
+    <string name="integration_last_delivery">နောက်ဆုံးပို့ဆောင်မှု- %1$s</string>
+    <string name="integration_leave_to_keep">အစားထိုးရန် တန်ဖိုးအသစ် ထည့်ပါ</string>
+    <string name="integration_save">သိမ်းရန်</string>
+    <string name="integration_test">စမ်းသပ်မှု ပို့ရန်</string>
+    <string name="integration_remove">ဖယ်ရှားရန်</string>
+    <string name="integrations_saved">သိမ်းပြီးပါပြီ။</string>
+    <string name="integrations_removed">ဖယ်ရှားပြီးပါပြီ။</string>
+    <string name="integrations_test_delivered">စမ်းသပ်မှု ပို့ပြီးပါပြီ။</string>
+    <string name="integrations_test_failed">စမ်းသပ်မှု မအောင်မြင်ပါ။</string>
+    <string name="integrations_load_failed">ပေါင်းစပ်မှုများကို ဖွင့်၍ မရပါ။</string>
+    <string name="integrations_save_failed">သိမ်း၍ မရပါ။</string>
+    <string name="integrations_remove_failed">ဖယ်ရှား၍ မရပါ။</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">အစည်းအဝေး မှတ်တမ်းတင်ရန်</string>
+    <string name="widget_record_label">မှတ်တမ်းတင်ရန်</string>
+    <string name="widget_description">ပင်မစခရင်မှ မှတ်တမ်းတင်ခြင်း စတင်ပါ</string>
+    <string name="analytics_title">စကားပြောချိန်</string>
+    <string name="analytics_questions">မေးခွန်းများ- %1$d</string>
+    <string name="analytics_words">စကားလုံးများ- %1$d</string>
+    <string name="analytics_longest_monologue">အရှည်ဆုံး တစ်ဦးတည်းပြောချက်- %1$s (%2$s)</string>
+</resources>

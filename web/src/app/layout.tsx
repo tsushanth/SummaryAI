@@ -3,6 +3,7 @@ import { Schibsted_Grotesk, Newsreader } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import WebFailureReporter from '@/components/WebFailureReporter'
+import { OutreachCapture } from '@/components/OutreachAttribution'
 
 // UI + headings: a grotesk with newsroom roots. Reading text (summaries, transcripts): a text serif.
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -16,8 +17,19 @@ const serif = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: 'Meeting Mind',
-  description: 'AI-powered meeting transcription and summarization',
+  metadataBase: new URL('https://meetingmind.org'),
+  title: 'Meeting Mind: AI meeting notes, summaries and action items',
+  description:
+    'Free AI meeting notes for Android and the web. Record or join a call, get a transcript, a summary and who owes what, and ask questions across your meetings.',
+  openGraph: {
+    title: 'Meeting Mind: AI meeting notes, summaries and action items',
+    description:
+      'Free AI meeting notes for Android and the web. Transcripts, summaries, action items and answers across your meetings.',
+    siteName: 'Meeting Mind',
+    type: 'website',
+    url: '/',
+  },
+  twitter: { card: 'summary' },
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',
@@ -42,6 +54,7 @@ export default function RootLayout({
       </head>
       <body className={`${sans.variable} ${serif.variable} font-sans`}>
         <WebFailureReporter />
+        <OutreachCapture />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

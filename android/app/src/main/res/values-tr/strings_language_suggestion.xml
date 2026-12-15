@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Toplantı %1$s dilinde mi? Kullanmak için dokunun.</string>
+    <string name="meeting_language_suggest_note">Dil seçmek son transkripti o dile sabitler ve canlı altyazılar birkaç dakika gecikmeyle gelebilir. Birden fazla dilin konuşulduğu toplantılar için Otomatik algılamayı koruyun.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Întâlnire în %1$s? Atinge pentru a o folosi.</string>
+    <string name="meeting_language_suggest_note">Alegerea unei limbi fixează transcrierea finală pe acea limbă, iar subtitrările live pot ajunge cu întârziere de câteva minute. Păstrează detectarea automată pentru întâlnirile în mai multe limbi.</string>
+</resources>

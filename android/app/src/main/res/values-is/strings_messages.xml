@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Heimild fyrir hljóðnema þarf til að hlusta.</string>
+    <string name="voice_heard_nothing">Ég heyrði ekkert.</string>
+    <string name="voice_recognition_unavailable">Talgreining er ekki í boði í þessum síma.</string>
+    <string name="voice_listening_failed">Hlustun mistókst. Reyndu aftur.</string>
+    <string name="speech_error_unavailable">Talgreining er ekki í boði í þessu tæki</string>
+    <string name="coach_unlock_credits_failed">Tókst ekki að opna inneign: %1$s</string>
+    <string name="coach_subscription_unavailable">Áskrift er ekki tiltæk ennþá. Reyndu aftur eftir smástund.</string>
+</resources>

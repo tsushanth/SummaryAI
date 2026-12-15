@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Задачи за извршување</string>
+    <string name="ui_notes">Белешки</string>
+    <string name="ui_loading">Се вчитува</string>
+    <string name="ui_transcript_jump_to">Скокни на %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s во %2$s: %3$s</string>
+    <string name="ui_speakers_label">Говорници</string>
+    <string name="ui_no_recordings_title">Сè уште нема снимки</string>
+    <string name="ui_no_results_title">Нема соодветни снимки</string>
+    <string name="ui_clear_search">Исчисти пребарување</string>
+    <string name="ui_detailed_summary">Детално резиме</string>
+</resources>

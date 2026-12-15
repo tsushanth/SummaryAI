@@ -22,7 +22,11 @@ import { getMeeting } from '@/lib/api/meetings';
 import { useLiveMeeting } from '@/hooks/useLiveTranscript';
 import { LiveTranscriptViewer } from '@/components/meetings/LiveTranscriptViewer';
 import { AIInsightsPanel } from '@/components/meetings/AIInsightsPanel';
+import { LiveLanguageControl } from '@/components/meetings/LiveLanguageControl';
+import { CoachPanel } from '@/components/coaching/CoachPanel';
+import { useCoaching } from '@/hooks/useCoaching';
 import { cn } from '@/lib/utils/cn';
+import { botJoiningText, meetingFailureReason } from '@/lib/meetingFailure';
 import type { Meeting, MeetingStatus, MeetingPlatform } from '@/types/api';
 
 type Tab = 'transcript' | 'insights';
@@ -133,12 +137,15 @@ export default function MeetingDetailPage() {
 
   // Check if meeting is currently recording
   const isLive = meeting?.status === 'bot_in_meeting';
+  const failureReason = meeting ? meetingFailureReason(meeting) : null;
 
   // Fetch live transcript and insights
   const { transcript, insights, isLoading: isLiveDataLoading } = useLiveMeeting(
     id,
     isLive && isLiveEnabled
   );
+
+  const coach = useCoaching(meeting ? id : null, meeting?.recording_id);
 
   if (isMeetingLoading) {
     return (
@@ -209,6 +216,12 @@ export default function MeetingDetailPage() {
         </div>
       </div>
 
+      {failureReason && (
+        <div className="border-b border-border bg-destructive/10 px-4 py-3 text-sm text-foreground" role="alert">
+          {failureReason}
+        </div>
+      )}
+
       {/* Live toggle and tabs */}
       {isLive && (
         <div className="border-b border-border bg-muted px-4 py-3">
@@ -265,11 +278,17 @@ export default function MeetingDetailPage() {
               </button>
             </label>
           </div>
+          <div className="mt-3 border-t border-border pt-3">
+            <LiveLanguageControl meetingId={id} state={meeting.live_language} onChanged={() => refreshMeeting()} />
+          </div>
         </div>
       )}
 
       {/* Content */}
       <div className="flex-1 overflow-auto p-6">
+        {coach.state && (
+          <CoachPanel state={coach.state} onStop={coach.stop} onRetry={coach.retry} className="mx-auto mb-4 max-w-4xl" />
+        )}
         {isLive ? (
           <div className="max-w-4xl mx-auto">
             {activeTab === 'transcript' && (
@@ -323,8 +342,12 @@ export default function MeetingDetailPage() {
             <p className="text-sm mt-2">
               {meeting.status === 'completed'
                 ? 'This meeting has ended.'
+                : meeting.status === 'failed'
+                ? 'The bot did not record this meeting.'
+                : meeting.status === 'bot_left'
+                ? 'The bot has left. The recording is being processed.'
                 : meeting.status === 'bot_joining'
-                ? 'Bot is joining the meeting...'
+                ? botJoiningText(meeting)
                 : 'Live transcript will appear when the meeting starts.'}
             </p>
             {meeting.recording_id && (

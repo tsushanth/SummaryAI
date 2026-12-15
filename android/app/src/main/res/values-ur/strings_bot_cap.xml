@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">آپ نے اس ماہ کا میٹنگ بوٹ کا وقت استعمال کر لیا ہے۔ یہ %1$s کو ری سیٹ ہوگا۔ آپ پھر بھی خود میٹنگز ریکارڈ کر سکتے ہیں۔</string>
+    <string name="error_bot_cap_reached_no_date">آپ نے اس ماہ کا میٹنگ بوٹ کا وقت استعمال کر لیا ہے۔ یہ اگلے مہینے کے آغاز پر ری سیٹ ہوگا۔ آپ پھر بھی خود میٹنگز ریکارڈ کر سکتے ہیں۔</string>
+</resources>

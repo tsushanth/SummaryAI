@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Jy het hierdie maand se vergaderingbot-tyd opgebruik. Dit herstel op %1$s. Jy kan steeds self vergaderings opneem.</string>
+    <string name="error_bot_cap_reached_no_date">Jy het hierdie maand se vergaderingbot-tyd opgebruik. Dit herstel aan die begin van volgende maand. Jy kan steeds self vergaderings opneem.</string>
+</resources>

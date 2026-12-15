@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Угуу үчүн микрофонго уруксат керек.</string>
+    <string name="voice_heard_nothing">Эч нерсе уккан жокмун.</string>
+    <string name="voice_recognition_unavailable">Бул телефондо кеп таануу жеткиликсиз.</string>
+    <string name="voice_listening_failed">Угуу ишке ашкан жок. Кайра аракет кылыңыз.</string>
+    <string name="speech_error_unavailable">Бул түзмөктө кеп таануу жеткиликсиз</string>
+    <string name="coach_unlock_credits_failed">Кредиттерди ачуу мүмкүн болгон жок: %1$s</string>
+    <string name="coach_subscription_unavailable">Жазылуу азырынча жеткиликсиз. Бир аздан кийин кайра аракет кылыңыз.</string>
+</resources>

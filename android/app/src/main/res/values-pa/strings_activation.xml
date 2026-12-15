@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ਕੁਝ ਵੀ 30 ਸਕਿੰਟ ਰਿਕਾਰਡ ਕਰੋ, ਭਾਵੇਂ ਸਿਰਫ਼ ਤੁਸੀਂ ਬੋਲ ਰਹੇ ਹੋਵੋ, ਅਤੇ ਆਪਣਾ ਸਾਰ ਦਿਖਾਈ ਦਿੰਦਾ ਵੇਖੋ।</string>
+    <string name="first_run_mic_note">ਅਸੀਂ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਸਿਰਫ਼ ਉਦੋਂ ਵਰਤਦੇ ਹਾਂ ਜਦੋਂ ਤੁਸੀਂ ਰਿਕਾਰਡ ਕਰ ਰਹੇ ਹੋਵੋ।</string>
+    <string name="first_run_record">ਰਿਕਾਰਡ ਕਰਨ ਲਈ ਟੈਪ ਕਰੋ</string>
+    <string name="first_run_see_sample">ਜਾਂ ਪਹਿਲਾਂ ਨਮੂਨਾ ਮੀਟਿੰਗ ਵੇਖੋ</string>
+    <string name="sample_cta_title">ਹੁਣ ਆਪਣੀ ਅਜ਼ਮਾਓ</string>
+    <string name="sample_cta_button">ਆਪਣੀ ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="sample_chat_locked">ਸਵਾਲ ਪੁੱਛਣ ਲਈ ਆਪਣੀ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰੋ।</string>
+    <string name="sample_badge">ਨਮੂਨਾ, ਕਾਲਪਨਿਕ</string>
+</resources>

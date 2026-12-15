@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Umetumia muda wa boti ya mkutano wa mwezi huu. Utawekwa upya tarehe %1$s. Bado unaweza kurekodi mikutano mwenyewe.</string>
+    <string name="error_bot_cap_reached_no_date">Umetumia muda wa boti ya mkutano wa mwezi huu. Utawekwa upya mwanzoni mwa mwezi ujao. Bado unaweza kurekodi mikutano mwenyewe.</string>
+</resources>

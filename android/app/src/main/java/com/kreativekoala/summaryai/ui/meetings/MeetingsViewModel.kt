@@ -1,12 +1,18 @@
 package com.kreativekoala.summaryai.ui.meetings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kreativekoala.summaryai.data.LanguageCatalog
+import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.repository.CalendarRepository
 import com.kreativekoala.summaryai.data.repository.MeetingsRepository
+import com.kreativekoala.summaryai.data.repository.TranscriptionLanguagesRepository
 import com.kreativekoala.summaryai.domain.model.CalendarConnection
 import com.kreativekoala.summaryai.domain.model.Meeting
+import com.kreativekoala.summaryai.R
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,13 +25,16 @@ data class MeetingsUiState(
     val calendarConnections: List<CalendarConnection> = emptyList(),
     val isLoading: Boolean = false,
     val error: String? = null,
-    val hasCalendarConnected: Boolean = false
+    val hasCalendarConnected: Boolean = false,
+    val languageCatalog: LanguageCatalog = LanguageCatalog.FALLBACK
 )
 
 @HiltViewModel
 class MeetingsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val meetingsRepository: MeetingsRepository,
-    private val calendarRepository: CalendarRepository
+    private val calendarRepository: CalendarRepository,
+    private val languagesRepository: TranscriptionLanguagesRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(MeetingsUiState())
@@ -33,6 +42,9 @@ class MeetingsViewModel @Inject constructor(
 
     init {
         loadData()
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(languageCatalog = languagesRepository.refresh())
+        }
     }
 
     fun refresh() {
@@ -106,7 +118,38 @@ class MeetingsViewModel @Inject constructor(
                     }
                     _uiState.value = _uiState.value.copy(
                         upcomingMeetings = revertedMeetings,
-                        error = "Failed to update: ${error.message}"
+                        error = context.getString(R.string.meetings_error_update, error.message)
+                    )
+                }
+            )
+        }
+    }
+
+    /**
+     * Sets the transcription language of an upcoming (calendar) meeting via PATCH. "auto" is sent
+     * explicitly: it means "this meeting, auto-detect", not "follow my default".
+     */
+    fun setMeetingLanguage(meeting: Meeting, code: String) {
+        val chosen = MeetingLanguages.normalize(code)
+        if (!_uiState.value.languageCatalog.contains(chosen)) return
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                upcomingMeetings = _uiState.value.upcomingMeetings.map {
+                    if (it.id == meeting.id) it.copy(transcriptionLanguage = chosen) else it
+                }
+            )
+            meetingsRepository.updateMeeting(meeting.id, transcriptionLanguage = chosen).fold(
+                onSuccess = { updated ->
+                    _uiState.value = _uiState.value.copy(
+                        upcomingMeetings = _uiState.value.upcomingMeetings.map {
+                            if (it.id == meeting.id) updated.copy(transcriptionLanguage = updated.transcriptionLanguage ?: chosen) else it
+                        }
+                    )
+                },
+                onFailure = {
+                    _uiState.value = _uiState.value.copy(
+                        upcomingMeetings = _uiState.value.upcomingMeetings.map { if (it.id == meeting.id) meeting else it },
+                        error = context.getString(R.string.meetings_error_update, it.message)
                     )
                 }
             )

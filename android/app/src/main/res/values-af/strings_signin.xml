@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Aanmelding is nie aanvaar nie (%1$s). Probeer asseblief weer.</string>
+    <string name="calendar_return_connected">%1$s gekoppel.</string>
+    <string name="calendar_return_cancelled">Kalender nie gekoppel nie: toegang is nie gegee nie.</string>
+    <string name="calendar_return_expired">Kalender nie gekoppel nie: die aanmelding het te lank geneem of is reeds gebruik. Koppel asseblief weer.</string>
+    <string name="calendar_return_admin_approval">Jou werk- of skoolrekening benodig \'n administrateur om Meeting Mind goed te keur. Vra jou IT-span, of koppel \'n persoonlike rekening.</string>
+    <string name="calendar_return_failed">Kalender nie gekoppel nie. Probeer asseblief oor \'n paar minute weer.</string>
+    <string name="calendar_no_browser">Geen webblaaier is gevind om die aanmeldbladsy oop te maak nie.</string>
+</resources>

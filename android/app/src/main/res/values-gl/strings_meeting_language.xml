@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Idioma de transcrición</string>
+    <string name="meeting_language_auto">Detección automática</string>
+    <string name="meeting_language_hint">A detección automática funciona na maioría das reunións. Escolle un idioma se a transcrición sae mal. A túa escolla gárdase.</string>
+    <string name="meeting_language_dialog_title">Idioma de transcrición</string>
+    <string name="meeting_language_change">Cambiar idioma</string>
+    <string name="meeting_language_active">Idioma: %1$s</string>
+    <string name="meeting_language_changed">Idioma de transcrición definido en %1$s</string>
+    <string name="meeting_language_change_note">Aplícase á fala a partir de agora.</string>
+    <string name="meeting_language_switch_unavailable">Esta reunión non pode cambiar de idioma en directo</string>
+    <string name="meeting_language_switch_failed">Non se puido cambiar o idioma. Téntao de novo.</string>
+    <string name="meeting_language_hint_auto_english_live">A detección automática atopa o idioma para a transcrición final. As lendas en directo permanecen en inglés a menos que escollas un idioma.</string>
+    <string name="meeting_language_hint_delayed">As lendas en directo neste idioma poden chegar con %1$s minutos de atraso. A transcrición final tamén usa este idioma, así que mantén a detección automática para reunións con varios idiomas.</string>
+    <string name="meeting_language_reason_fixed">O idioma en directo definiuse cando o bot se uniu e non se pode cambiar durante esta reunión.</string>
+    <string name="meeting_language_reason_not_live">O idioma só se pode cambiar mentres o bot está na reunión.</string>
+    <string name="meeting_language_switch_not_live">O bot non está na reunión neste momento, polo que non se pode cambiar o idioma.</string>
+    <string name="meeting_language_saved_not_live">Gardouse %1$s para a transcrición final, pero agora non se puido cambiar a transcrición en directo.</string>
+</resources>

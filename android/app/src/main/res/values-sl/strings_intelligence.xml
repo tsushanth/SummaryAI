@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Uredi</string>
+    <string name="save">Shrani</string>
+    <string name="copy">Kopiraj</string>
+    <string name="todo_assignee">Izvajalec (neobvezno)</string>
+    <string name="todo_due_date">Rok (neobvezno)</string>
+    <string name="todo_due_date_pick">Izberi datum</string>
+    <string name="todo_due_date_clear">Počisti datum</string>
+    <string name="todo_due_chip">Rok: %1$s</string>
+    <string name="summary_template_title">Slog povzetka</string>
+    <string name="summary_template_current">Trenutni: %1$s</string>
+    <string name="summary_template_not_set">Ni nastavljeno (uporabi privzeto)</string>
+    <string name="summary_template_regenerate">Ponovno ustvari povzetek</string>
+    <string name="summary_template_regenerating">Ponovno ustvarjanje …</string>
+    <string name="summary_template_confirm_title">Ponovno ustvariti povzetek?</string>
+    <string name="summary_template_confirm_message">S tem boste trenutni povzetek, ključne točke in naloge nadomestili z novo različico (%1$s). Tega ni mogoče razveljaviti.</string>
+    <string name="summary_template_regenerate_confirm">Ponovno ustvari</string>
+    <string name="summary_template_failed">Povzetka ni bilo mogoče ponovno ustvariti</string>
+    <string name="summary_template_done">Povzetek je ponovno ustvarjen</string>
+    <string name="summary_template_load_failed">Slogov povzetka ni bilo mogoče naložiti</string>
+    <string name="followup_email">Pripravi nadaljevalno e-pošto</string>
+    <string name="followup_email_title">Nadaljevalna e-pošta</string>
+    <string name="followup_email_subject">Zadeva</string>
+    <string name="followup_email_body">Besedilo</string>
+    <string name="followup_email_drafting">Pripravljanje …</string>
+    <string name="followup_email_failed">E-pošte ni bilo mogoče pripraviti</string>
+    <string name="followup_email_copied">E-pošta je kopirana</string>
+    <string name="followup_email_send">Pošlji</string>
+    <string name="followup_email_no_app">Aplikacije za e-pošto ni mogoče najti</string>
+    <string name="action_items_to_todos">Dodaj med moja opravila</string>
+    <string name="action_items_to_todos_adding">Dodajanje …</string>
+    <string name="action_items_to_todos_added">Dodanih med vaša opravila: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Dodanih med vaša opravila: %1$d (že obstaja: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Vse naloge so že med vašimi opravili</string>
+    <string name="action_items_to_todos_failed">Nalog ni bilo mogoče dodati med opravila</string>
+    <string name="chat_all_meetings">Vprašaj po vseh sestankih</string>
+    <string name="chat_all_meetings_title">Vprašajte o sestankih</string>
+    <string name="chat_all_meetings_placeholder">npr. Kaj smo se odločili glede cen?</string>
+    <string name="chat_all_meetings_empty_title">Vprašajte po vseh svojih sestankih</string>
+    <string name="chat_all_meetings_empty_message">Odgovori izhajajo iz vaših povzetkov in prepisov, s povezavami do sestankov, iz katerih izvirajo.</string>
+    <string name="chat_all_meetings_sources">Viri</string>
+    <string name="chat_all_meetings_failed">Odgovora ni bilo mogoče pridobiti. Poskusite znova.</string>
+    <string name="chat_all_meetings_send">Pošlji</string>
+    <string name="settings_default_template">Privzeti slog povzetka</string>
+    <string name="settings_default_template_hint">Uporabljeno za nove posnetke, razen če za določenega izberete drug slog</string>
+</resources>

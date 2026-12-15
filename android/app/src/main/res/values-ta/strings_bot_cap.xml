@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">இந்த மாதத்திற்கான கூட்ட போட் நேரத்தை நீங்கள் பயன்படுத்திவிட்டீர்கள். இது %1$s அன்று மீட்டமைக்கப்படும். கூட்டங்களை நீங்களே பதிவு செய்யலாம்.</string>
+    <string name="error_bot_cap_reached_no_date">இந்த மாதத்திற்கான கூட்ட போட் நேரத்தை நீங்கள் பயன்படுத்திவிட்டீர்கள். அடுத்த மாதத் தொடக்கத்தில் இது மீட்டமைக்கப்படும். கூட்டங்களை நீங்களே பதிவு செய்யலாம்.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ត្រូវការការអនុញ្ញាតមីក្រូហ្វូនដើម្បីស្តាប់។</string>
+    <string name="voice_heard_nothing">ខ្ញុំមិនបានឮអ្វីទេ។</string>
+    <string name="voice_recognition_unavailable">ការស្គាល់សំឡេងនិយាយមិនមាននៅលើទូរសព្ទនេះទេ។</string>
+    <string name="voice_listening_failed">ការស្តាប់បរាជ័យ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="speech_error_unavailable">ការស្គាល់សំឡេងនិយាយមិនមាននៅលើឧបករណ៍នេះទេ</string>
+    <string name="coach_unlock_credits_failed">មិនអាចដោះសោក្រេឌីតបានទេ៖ %1$s</string>
+    <string name="coach_subscription_unavailable">ការជាវមិនទាន់មានទេ។ សូមព្យាយាមម្ដងទៀតបន្តិចក្រោយ។</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Usaches todo o tempo do bot de reunións deste mes. Restablécese o %1$s. Aínda podes gravar as reunións ti mesmo.</string>
+    <string name="error_bot_cap_reached_no_date">Usaches todo o tempo do bot de reunións deste mes. Restablécese ao comezo do mes que vén. Aínda podes gravar as reunións ti mesmo.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">सम्पादन गर्नुहोस्</string>
+    <string name="save">सुरक्षित गर्नुहोस्</string>
+    <string name="copy">कपी गर्नुहोस्</string>
+    <string name="todo_assignee">जिम्मेवार व्यक्ति (ऐच्छिक)</string>
+    <string name="todo_due_date">म्याद (ऐच्छिक)</string>
+    <string name="todo_due_date_pick">मिति छान्नुहोस्</string>
+    <string name="todo_due_date_clear">मिति हटाउनुहोस्</string>
+    <string name="todo_due_chip">म्याद %1$s</string>
+    <string name="summary_template_title">सारांश शैली</string>
+    <string name="summary_template_current">हालको: %1$s</string>
+    <string name="summary_template_not_set">सेट गरिएको छैन (तपाईंको पूर्वनिर्धारित प्रयोग हुन्छ)</string>
+    <string name="summary_template_regenerate">सारांश पुन: तयार गर्नुहोस्</string>
+    <string name="summary_template_regenerating">पुन: तयार गरिँदै…</string>
+    <string name="summary_template_confirm_title">सारांश पुन: तयार गर्ने?</string>
+    <string name="summary_template_confirm_message">यसले हालको सारांश, मुख्य बुँदाहरू र कार्य सूचीलाई नयाँ %1$s संस्करणले बदल्छ। यसलाई पूर्ववत गर्न सकिँदैन।</string>
+    <string name="summary_template_regenerate_confirm">पुन: तयार गर्नुहोस्</string>
+    <string name="summary_template_failed">सारांश पुन: तयार गर्न सकिएन</string>
+    <string name="summary_template_done">सारांश पुन: तयार गरियो</string>
+    <string name="summary_template_load_failed">सारांश शैलीहरू लोड गर्न सकिएन</string>
+    <string name="followup_email">फलोअप इमेलको मस्यौदा बनाउनुहोस्</string>
+    <string name="followup_email_title">फलोअप इमेल</string>
+    <string name="followup_email_subject">विषय</string>
+    <string name="followup_email_body">मुख्य भाग</string>
+    <string name="followup_email_drafting">मस्यौदा बनाइँदै…</string>
+    <string name="followup_email_failed">इमेलको मस्यौदा बनाउन सकिएन</string>
+    <string name="followup_email_copied">इमेल कपी गरियो</string>
+    <string name="followup_email_send">पठाउनुहोस्</string>
+    <string name="followup_email_no_app">कुनै इमेल एप फेला परेन</string>
+    <string name="action_items_to_todos">मेरो कार्यसूचीमा थप्नुहोस्</string>
+    <string name="action_items_to_todos_adding">थपिँदै…</string>
+    <string name="action_items_to_todos_added">तपाईंको कार्यसूचीमा %1$d थपियो</string>
+    <string name="action_items_to_todos_added_skipped">तपाईंको कार्यसूचीमा %1$d थपियो (%2$d पहिल्यै छ)</string>
+    <string name="action_items_to_todos_none_new">सबै कार्य बुँदाहरू पहिल्यै तपाईंको कार्यसूचीमा छन्</string>
+    <string name="action_items_to_todos_failed">कार्य बुँदाहरू कार्यसूचीमा थप्न सकिएन</string>
+    <string name="chat_all_meetings">सबै मिटिङमा सोध्नुहोस्</string>
+    <string name="chat_all_meetings_title">आफ्ना मिटिङबारे सोध्नुहोस्</string>
+    <string name="chat_all_meetings_placeholder">जस्तै: मूल्यबारे हामीले के निर्णय गर्‍यौं?</string>
+    <string name="chat_all_meetings_empty_title">आफ्ना सबै मिटिङमा सोध्नुहोस्</string>
+    <string name="chat_all_meetings_empty_message">उत्तरहरू तपाईंका सारांश र ट्रान्सक्रिप्टबाट आउँछन्, जसमा सम्बन्धित मिटिङका लिङ्कहरू हुन्छन्।</string>
+    <string name="chat_all_meetings_sources">स्रोतहरू</string>
+    <string name="chat_all_meetings_failed">उत्तर प्राप्त गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="chat_all_meetings_send">पठाउनुहोस्</string>
+    <string name="settings_default_template">पूर्वनिर्धारित सारांश शैली</string>
+    <string name="settings_default_template_hint">कुनै विशेष रेकर्डिङका लागि शैली नछानेसम्म नयाँ रेकर्डिङमा प्रयोग हुन्छ</string>
+</resources>

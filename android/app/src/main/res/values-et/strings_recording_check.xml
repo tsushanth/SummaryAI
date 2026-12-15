@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">See oli väga lühike</string>
+    <string name="recording_check_short_message">Alla %1$d sekundi pikkuseid salvestisi ei laadita üles. Jätkake, et seda salvestist pikendada, või salvestage uuesti, et see asendada.</string>
+    <string name="recording_check_silent_title">Me ei kuulnud midagi</string>
+    <string name="recording_check_silent_message">Kontrollige, et miski ei kata mikrofoni ja et see pole välja lülitatud. Jätkake, et seda salvestist pikendada, või salvestage uuesti, et see asendada.</string>
+    <string name="recording_check_keep_going">Jätka</string>
+    <string name="recording_check_record_again">Salvesta uuesti</string>
+    <string name="recording_check_upload_anyway">Laadi ikkagi üles</string>
+    <string name="delete_audio_title">Kas kustutada see heli?</string>
+    <string name="delete_audio_message">Seda salvestist ei ole üles laaditud. Pärast kustutamist ei saa seda taastada.</string>
+</resources>

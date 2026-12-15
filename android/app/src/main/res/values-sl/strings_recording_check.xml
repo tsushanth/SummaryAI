@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">To je bilo zelo kratko</string>
+    <string name="recording_check_short_message">Posnetki, krajši od %1$d s, se ne naložijo. Nadaljujte, če želite dodati k temu posnetku, ali posnemite znova, če ga želite zamenjati.</string>
+    <string name="recording_check_silent_title">Ničesar nismo slišali</string>
+    <string name="recording_check_silent_message">Preverite, da nič ne pokriva mikrofona in da ni izklopljen. Nadaljujte, če želite dodati k temu posnetku, ali posnemite znova, če ga želite zamenjati.</string>
+    <string name="recording_check_keep_going">Nadaljuj</string>
+    <string name="recording_check_record_again">Posnemi znova</string>
+    <string name="recording_check_upload_anyway">Vseeno naloži</string>
+    <string name="delete_audio_title">Želite izbrisati ta zvok?</string>
+    <string name="delete_audio_message">Ta posnetek ni bil naložen. Ko bo izbrisan, ga ni mogoče obnoviti.</string>
+</resources>

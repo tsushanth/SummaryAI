@@ -1,5 +1,9 @@
 package com.kreativekoala.summaryai.service
 
+import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.data.LiveCaptionLanguage
+import com.kreativekoala.summaryai.data.local.PreferencesManager
+import com.kreativekoala.summaryai.util.appLocaleContext
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -15,6 +19,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -40,7 +45,8 @@ private const val TAG = "LiveSpeechRecognizer"
  */
 @Singleton
 class LiveSpeechRecognizer @Inject constructor(
-    @ApplicationContext private val context: Context
+    @ApplicationContext private val context: Context,
+    private val preferences: PreferencesManager,
 ) {
 
     private val _transcript = MutableStateFlow("")
@@ -54,6 +60,8 @@ class LiveSpeechRecognizer @Inject constructor(
 
     private var recognizer: SpeechRecognizer? = null
     private var currentLanguage: String = "en-US"
+    /** Replaces an unsupported picked language by the default locale, once per session. */
+    private var languageFallback = LiveCaptionLanguage.Fallback(java.util.Locale.getDefault().toLanguageTag())
     /** Accumulated final transcripts. Partials sit on top of this for display. */
     private var accumulated: String = ""
     /** Set to false in [stop] so the auto-restart loop knows to bail. */
@@ -67,6 +75,14 @@ class LiveSpeechRecognizer @Inject constructor(
                 SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
 
     /**
+     * The locale for live captions: the language picked in the meeting language picker (a seeded or saved default
+     * counts), or null (the phone's default locale) when the picker is on Auto. Pass the result to [start].
+     */
+    suspend fun pickerLanguageTag(): String? = runCatching {
+        LiveCaptionLanguage.tagFor(preferences.meetingLanguage.first(), java.util.Locale.getDefault().toLanguageTag())
+    }.getOrNull()
+
+    /**
      * Start continuous recognition. [languageTag] is BCP-47 ("en-US", "es-ES",
      * etc.) — pass null to use the device default.
      */
@@ -75,6 +91,7 @@ class LiveSpeechRecognizer @Inject constructor(
         accumulated = ""
         _transcript.value = ""
         _errorMessage.value = null
+        languageFallback = LiveCaptionLanguage.Fallback(java.util.Locale.getDefault().toLanguageTag())
         currentLanguage = languageTag ?: java.util.Locale.getDefault().toLanguageTag()
         shouldKeepListening = true
         _isRunning.value = true
@@ -94,7 +111,7 @@ class LiveSpeechRecognizer @Inject constructor(
 
     private fun beginRecognition() {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            _errorMessage.value = "Speech recognition is not available on this device"
+            _errorMessage.value = appLocaleContext(context).getString(R.string.speech_error_unavailable)
             shouldKeepListening = false
             _isRunning.value = false
             return
@@ -180,6 +197,17 @@ class LiveSpeechRecognizer @Inject constructor(
         override fun onError(error: Int) {
             val description = errorDescription(error)
             Log.w(TAG, "Recognition error $error: $description")
+            // The picked language has no recognizer or pack on this phone: use the default locale instead of failing.
+            val retryWith = languageFallback.onError(error, currentLanguage)
+            if (retryWith != null) {
+                currentLanguage = retryWith
+                scheduleRestart(delayMs = 300)
+            } else {
+                handleError(error, description)
+            }
+        }
+
+        private fun handleError(error: Int, description: String) {
             when (error) {
                 // Recoverable / expected during normal use — just restart.
                 SpeechRecognizer.ERROR_NO_MATCH,
@@ -197,15 +225,15 @@ class LiveSpeechRecognizer @Inject constructor(
     }
 
     private fun errorDescription(code: Int): String = when (code) {
-        SpeechRecognizer.ERROR_AUDIO -> "Audio recording error"
-        SpeechRecognizer.ERROR_CLIENT -> "Client side error"
-        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "Microphone permission denied"
-        SpeechRecognizer.ERROR_NETWORK -> "Network error"
-        SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "Network timeout"
-        SpeechRecognizer.ERROR_NO_MATCH -> "No match"
-        SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> "Recognizer busy"
-        SpeechRecognizer.ERROR_SERVER -> "Server error"
-        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech input"
-        else -> "Unknown error $code"
+        SpeechRecognizer.ERROR_AUDIO -> context.getString(R.string.speech_error_audio)
+        SpeechRecognizer.ERROR_CLIENT -> context.getString(R.string.speech_error_client)
+        SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> context.getString(R.string.speech_error_permission)
+        SpeechRecognizer.ERROR_NETWORK -> context.getString(R.string.speech_error_network)
+        SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> context.getString(R.string.speech_error_network_timeout)
+        SpeechRecognizer.ERROR_NO_MATCH -> context.getString(R.string.speech_error_no_match)
+        SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> context.getString(R.string.speech_error_busy)
+        SpeechRecognizer.ERROR_SERVER -> context.getString(R.string.speech_error_server)
+        SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> context.getString(R.string.speech_error_no_speech)
+        else -> context.getString(R.string.speech_error_unknown, code)
     }
 }

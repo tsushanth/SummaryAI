@@ -7,6 +7,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { config } from '../config/index.js';
+import { languageInstruction } from '../lib/outputLanguage.js';
 
 let client: Anthropic | null = null;
 
@@ -25,6 +26,20 @@ export async function completeText(opts: {
   const response = await withFeature('intelligence', () => anthropic.messages.create({
     model: opts.model ?? config.ANTHROPIC_MODEL,
     max_tokens: opts.maxTokens ?? 2048,
+    system: opts.system,
+    messages: [{ role: 'user', content: opts.user }],
+  }));
+  return response.content[0]?.type === 'text' ? response.content[0].text : '';
+}
+
+/** Structured meeting debrief (decisions + actions). Own spend label so it can be watched and capped separately. */
+export async function completeDebriefText(opts: { system: string; user: string; model?: string; maxTokens?: number }): Promise<string> {
+  if (!config.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is not configured');
+  if (!client) client = instrumentAnthropic(new Anthropic({ apiKey: config.ANTHROPIC_API_KEY }));
+  const anthropic = client;
+  const response = await withFeature('voice_debrief', () => anthropic.messages.create({
+    model: opts.model ?? config.SUMMARY_MODEL,
+    max_tokens: opts.maxTokens ?? 1500,
     system: opts.system,
     messages: [{ role: 'user', content: opts.user }],
   }));
@@ -84,6 +99,8 @@ export function buildFollowUpPrompt(opts: {
   actionItems: { task: string; assignee: string | null; due_date: string | null }[];
   tone?: string;
   recipient?: string;
+  /** BCP-47 code of the language the summary is written in (the recording's), when known. Absent: follow the summary text. */
+  languageCode?: string | null;
 }): { system: string; user: string } {
   const actions = opts.actionItems.length
     ? opts.actionItems
@@ -106,7 +123,10 @@ ${actions}
 Rules: plain text only (no markdown), use only facts above, do not invent dates or commitments, keep it under 200 words, end with a short sign-off without a name.
 Respond with ONLY valid JSON: {"subject": "...", "body": "..."}`;
   return {
-    system: 'You write concise, accurate follow-up emails for meetings. Respond with ONLY valid JSON.',
+    // The email is in the language of the summary it is built from (subject line included), not in English.
+    system:
+      'You write concise, accurate follow-up emails for meetings. Respond with ONLY valid JSON.' +
+      languageInstruction(opts.languageCode, { sample: opts.summary, subject: 'summary' }),
     user,
   };
 }
@@ -181,7 +201,8 @@ export function buildChatPrompt(question: string, chunks: Chunk[]): { system: st
     .join('\n\n---\n\n');
   return {
     system:
-      'You answer questions about a user\'s meetings using ONLY the numbered sources provided. If the sources do not contain the answer, say so. Respond with ONLY valid JSON.',
+      'You answer questions about a user\'s meetings using ONLY the numbered sources provided. If the sources do not contain the answer, say so. Respond with ONLY valid JSON.' +
+      languageInstruction(null, { subject: 'question', sample: question }),
     user: `Sources:\n${sources}\n\nQuestion: ${question}\n\nRespond with ONLY valid JSON: {"answer": "plain text answer that refers to meetings by title", "sources": [source numbers actually used]}`,
   };
 }

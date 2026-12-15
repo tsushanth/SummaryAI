@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Rediger</string>
+    <string name="save">Gem</string>
+    <string name="copy">Kopiér</string>
+    <string name="todo_assignee">Ansvarlig (valgfrit)</string>
+    <string name="todo_due_date">Forfaldsdato (valgfrit)</string>
+    <string name="todo_due_date_pick">Vælg dato</string>
+    <string name="todo_due_date_clear">Ryd dato</string>
+    <string name="todo_due_chip">Forfalder %1$s</string>
+    <string name="summary_template_title">Resumétype</string>
+    <string name="summary_template_current">Nuværende: %1$s</string>
+    <string name="summary_template_not_set">Ikke angivet (bruger din standard)</string>
+    <string name="summary_template_regenerate">Generér resumé igen</string>
+    <string name="summary_template_regenerating">Genererer igen…</string>
+    <string name="summary_template_confirm_title">Generér resumé igen?</string>
+    <string name="summary_template_confirm_message">Dette erstatter det nuværende resumé, de vigtigste punkter og handlingspunkter med en ny %1$s version. Det kan ikke fortrydes.</string>
+    <string name="summary_template_regenerate_confirm">Generér igen</string>
+    <string name="summary_template_failed">Resuméet kunne ikke genereres igen</string>
+    <string name="summary_template_done">Resuméet er genereret igen</string>
+    <string name="summary_template_load_failed">Resumétyperne kunne ikke indlæses</string>
+    <string name="followup_email">Skriv udkast til opfølgningsmail</string>
+    <string name="followup_email_title">Opfølgningsmail</string>
+    <string name="followup_email_subject">Emne</string>
+    <string name="followup_email_body">Tekst</string>
+    <string name="followup_email_drafting">Skriver udkast…</string>
+    <string name="followup_email_failed">Udkastet til mailen kunne ikke oprettes</string>
+    <string name="followup_email_copied">Mail kopieret</string>
+    <string name="followup_email_send">Send</string>
+    <string name="followup_email_no_app">Ingen mailapp fundet</string>
+    <string name="action_items_to_todos">Føj til mine opgaver</string>
+    <string name="action_items_to_todos_adding">Tilføjer…</string>
+    <string name="action_items_to_todos_added">%1$d føjet til dine opgaver</string>
+    <string name="action_items_to_todos_added_skipped">%1$d føjet til dine opgaver (%2$d fandtes allerede)</string>
+    <string name="action_items_to_todos_none_new">Alle handlingspunkter findes allerede i dine opgaver</string>
+    <string name="action_items_to_todos_failed">Handlingspunkterne kunne ikke føjes til opgaverne</string>
+    <string name="chat_all_meetings">Spørg på tværs af alle møder</string>
+    <string name="chat_all_meetings_title">Spørg dine møder</string>
+    <string name="chat_all_meetings_placeholder">F.eks. Hvad besluttede vi om prisfastsættelsen?</string>
+    <string name="chat_all_meetings_empty_title">Spørg på tværs af alle dine møder</string>
+    <string name="chat_all_meetings_empty_message">Svarene kommer fra dine resuméer og transskriptioner med links til de møder, de stammer fra.</string>
+    <string name="chat_all_meetings_sources">Kilder</string>
+    <string name="chat_all_meetings_failed">Kunne ikke få et svar. Prøv igen.</string>
+    <string name="chat_all_meetings_send">Send</string>
+    <string name="settings_default_template">Standardresumétype</string>
+    <string name="settings_default_template_hint">Bruges til nye optagelser, medmindre du vælger en type til en bestemt optagelse</string>
+</resources>

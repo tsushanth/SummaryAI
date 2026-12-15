@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Saio-hasiera ez da onartu (%1$s). Saiatu berriro.</string>
+    <string name="calendar_return_connected">%1$s konektatuta.</string>
+    <string name="calendar_return_cancelled">Egutegia ez da konektatu: ez da sarbiderik eman.</string>
+    <string name="calendar_return_expired">Egutegia ez da konektatu: saio-hasierak denbora gehiegi behar izan du edo jada erabilita zegoen. Konektatu berriro.</string>
+    <string name="calendar_return_admin_approval">Zure laneko edo ikastetxeko kontuak administratzaile batek Meeting Mind onartzea behar du. Galdetu zure IT taldeari, edo konektatu kontu pertsonal bat.</string>
+    <string name="calendar_return_failed">Egutegia ez da konektatu. Saiatu berriro minutu batzuk barru.</string>
+    <string name="calendar_no_browser">Ez da web-nabigatzailerik aurkitu saio-hasierako orria irekitzeko.</string>
+</resources>

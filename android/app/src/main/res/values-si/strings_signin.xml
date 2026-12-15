@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">පුරනය වීම පිළිගත නොහැකි විය (%1$s). කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="calendar_return_connected">%1$s සම්බන්ධ විය.</string>
+    <string name="calendar_return_cancelled">දිනදර්ශනය සම්බන්ධ නොවීය: ප්‍රවේශය ලබා දී නැත.</string>
+    <string name="calendar_return_expired">දිනදර්ශනය සම්බන්ධ නොවීය: පුරනය වීමට වැඩි කාලයක් ගත විය, නැතහොත් එය දැනටමත් භාවිත කර ඇත. කරුණාකර නැවත සම්බන්ධ කරන්න.</string>
+    <string name="calendar_return_admin_approval">ඔබගේ කාර්යාල හෝ පාසල් ගිණුමට Meeting Mind අනුමත කිරීමට පරිපාලකයෙකු අවශ්‍ය වේ. ඔබගේ IT කණ්ඩායමෙන් ඉල්ලන්න, නැතහොත් පුද්ගලික ගිණුමක් සම්බන්ධ කරන්න.</string>
+    <string name="calendar_return_failed">දිනදර්ශනය සම්බන්ධ නොවීය. කරුණාකර මිනිත්තු කිහිපයකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="calendar_no_browser">පුරනය වීමේ පිටුව විවෘත කිරීමට වෙබ් බ්‍රවුසරයක් හමු නොවීය.</string>
+</resources>

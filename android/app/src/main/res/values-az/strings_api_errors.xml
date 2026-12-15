@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Bu yazı tapılmadı.</string>
+    <string name="api_error_recording_not_transcribed">Bu yazının transkripsiyası hələ davam edir. Zəhmət olmasa, bir azdan yenidən cəhd edin.</string>
+    <string name="api_error_transcript_unavailable">Bu yazı üçün hələ transkript yoxdur.</string>
+    <string name="api_error_todo_not_found">Bu tapşırıq tapılmadı.</string>
+    <string name="api_error_calendar_provider_unavailable">Bu təqvim provayderi hələ mövcud deyil.</string>
+    <string name="api_error_not_found">Axtardığınız tapılmadı.</string>
+    <string name="api_error_rate_limited">Çox sayda sorğu. Zəhmət olmasa, bir az gözləyin və yenidən cəhd edin.</string>
+    <string name="api_error_unauthorized">Davam etmək üçün zəhmət olmasa, yenidən daxil olun.</string>
+    <string name="api_error_forbidden">Buna giriş icazəniz yoxdur.</string>
+    <string name="api_error_invalid_request">Sorğu yararsız idi. Zəhmət olmasa, yoxlayın və yenidən cəhd edin.</string>
+    <string name="api_error_server">Bizim tərəfdə nəsə xəta baş verdi. Zəhmət olmasa, yenidən cəhd edin.</string>
+    <string name="api_error_network">Serverə qoşulmaq mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <string name="calendar_demo_mode_message">Təqvim inteqrasiyası üçün Google ilə daxil olmaq lazımdır. Bu funksiyadan istifadə etmək üçün hesabdan çıxın və Google hesabınızla yenidən daxil olun.</string>
+    <string name="server_title_call_with">%1$s ilə zəng</string>
+    <string name="server_title_call_to">%1$s nömrəsinə zəng</string>
+    <string name="server_speaker_numbered">Danışan %1$d</string>
+</resources>

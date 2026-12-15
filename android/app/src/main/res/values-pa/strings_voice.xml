@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">ਆਵਾਜ਼ ਨਾਲ ਜੋੜੋ ਜਾਂ ਪੁੱਛੋ</string>
+    <string name="voice_entry_debrief">ਡੀਬ੍ਰੀਫ ਸੁਣੋ</string>
+    <string name="voice_sheet_title">ਹੈਂਡਸ-ਫ੍ਰੀ</string>
+    <string name="voice_listening">ਸੁਣ ਰਿਹਾ ਹੈ…</string>
+    <string name="voice_working">ਇੱਕ ਪਲ…</string>
+    <string name="voice_speaking">ਬੋਲ ਰਿਹਾ ਹੈ…</string>
+    <string name="voice_heard_label">ਮੈਂ ਸੁਣਿਆ</string>
+    <string name="voice_save">ਸੰਭਾਲੋ</string>
+    <string name="voice_edit">ਸੰਪਾਦਨ ਕਰੋ</string>
+    <string name="voice_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="voice_undo">ਅਣਡੂ ਕਰੋ</string>
+    <string name="voice_close">ਹੋ ਗਿਆ</string>
+    <string name="voice_add_to_calendar">ਕੈਲੰਡਰ ਵਿੱਚ ਜੋੜੋ</string>
+    <string name="voice_email_this">ਇਹ ਈਮੇਲ ਕਰੋ</string>
+    <string name="voice_outward_note">ਤੁਹਾਡੀ ਕੈਲੰਡਰ ਜਾਂ ਮੇਲ ਐਪ ਖੁੱਲ੍ਹੇਗੀ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਉੱਥੇ ਟੈਪ ਨਹੀਂ ਕਰਦੇ, ਕੁਝ ਵੀ ਨਹੀਂ ਭੇਜਿਆ ਜਾਂਦਾ।</string>
+    <string name="voice_try_hint">ਇਹ ਅਜ਼ਮਾਓ: \"ਸ਼ੁੱਕਰਵਾਰ ਤੱਕ ਡੈੱਕ ਭੇਜਣ ਦੀ ਕਾਰਵਾਈ ਆਈਟਮ ਜੋੜੋ\", \"ਮੇਰੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਕਾਰਵਾਈਆਂ ਕਿਹੜੀਆਂ ਹਨ\", ਜਾਂ \"ਬਜਟ ਵਾਲੀ ਆਈਟਮ ਪੂਰੀ ਹੋਈ ਚਿੰਨ੍ਹਿਤ ਕਰੋ\"।</string>
+    <string name="voice_no_calendar_app">ਕੋਈ ਕੈਲੰਡਰ ਐਪ ਨਹੀਂ ਮਿਲੀ।</string>
+    <string name="voice_no_mail_app">ਕੋਈ ਮੇਲ ਐਪ ਨਹੀਂ ਮਿਲੀ।</string>
+</resources>

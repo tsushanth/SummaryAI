@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">എഡിറ്റ് ചെയ്യുക</string>
+    <string name="save">സേവ് ചെയ്യുക</string>
+    <string name="copy">പകർത്തുക</string>
+    <string name="todo_assignee">ചുമതലക്കാരൻ (ഓപ്ഷണൽ)</string>
+    <string name="todo_due_date">അവസാന തീയതി (ഓപ്ഷണൽ)</string>
+    <string name="todo_due_date_pick">തീയതി തിരഞ്ഞെടുക്കുക</string>
+    <string name="todo_due_date_clear">തീയതി ഒഴിവാക്കുക</string>
+    <string name="todo_due_chip">അവസാന തീയതി %1$s</string>
+    <string name="summary_template_title">സംഗ്രഹ ശൈലി</string>
+    <string name="summary_template_current">നിലവിലുള്ളത്: %1$s</string>
+    <string name="summary_template_not_set">സജ്ജീകരിച്ചിട്ടില്ല (നിങ്ങളുടെ ഡിഫോൾട്ട് ഉപയോഗിക്കും)</string>
+    <string name="summary_template_regenerate">സംഗ്രഹം വീണ്ടും തയ്യാറാക്കുക</string>
+    <string name="summary_template_regenerating">വീണ്ടും തയ്യാറാക്കുന്നു…</string>
+    <string name="summary_template_confirm_title">സംഗ്രഹം വീണ്ടും തയ്യാറാക്കണോ?</string>
+    <string name="summary_template_confirm_message">ഇത് നിലവിലെ സംഗ്രഹം, പ്രധാന പോയിന്റുകൾ, ആക്ഷൻ ഐറ്റങ്ങൾ എന്നിവയ്ക്ക് പകരം പുതിയ %1$s പതിപ്പ് നൽകും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.</string>
+    <string name="summary_template_regenerate_confirm">വീണ്ടും തയ്യാറാക്കുക</string>
+    <string name="summary_template_failed">സംഗ്രഹം വീണ്ടും തയ്യാറാക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="summary_template_done">സംഗ്രഹം വീണ്ടും തയ്യാറാക്കി</string>
+    <string name="summary_template_load_failed">സംഗ്രഹ ശൈലികൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
+    <string name="followup_email">ഫോളോ-അപ്പ് ഇമെയിൽ ഡ്രാഫ്റ്റ് ചെയ്യുക</string>
+    <string name="followup_email_title">ഫോളോ-അപ്പ് ഇമെയിൽ</string>
+    <string name="followup_email_subject">വിഷയം</string>
+    <string name="followup_email_body">ഉള്ളടക്കം</string>
+    <string name="followup_email_drafting">ഡ്രാഫ്റ്റ് ചെയ്യുന്നു…</string>
+    <string name="followup_email_failed">ഇമെയിൽ ഡ്രാഫ്റ്റ് ചെയ്യാൻ കഴിഞ്ഞില്ല</string>
+    <string name="followup_email_copied">ഇമെയിൽ പകർത്തി</string>
+    <string name="followup_email_send">അയയ്ക്കുക</string>
+    <string name="followup_email_no_app">ഇമെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല</string>
+    <string name="action_items_to_todos">എന്റെ ടൂഡൂകളിലേക്ക് ചേർക്കുക</string>
+    <string name="action_items_to_todos_adding">ചേർക്കുന്നു…</string>
+    <string name="action_items_to_todos_added">%1$d എണ്ണം നിങ്ങളുടെ ടൂഡൂകളിൽ ചേർത്തു</string>
+    <string name="action_items_to_todos_added_skipped">%1$d എണ്ണം നിങ്ങളുടെ ടൂഡൂകളിൽ ചേർത്തു (%2$d എണ്ണം നേരത്തേ ഉണ്ട്)</string>
+    <string name="action_items_to_todos_none_new">എല്ലാ ആക്ഷൻ ഐറ്റങ്ങളും നിങ്ങളുടെ ടൂഡൂകളിൽ ഇതിനകം ഉണ്ട്</string>
+    <string name="action_items_to_todos_failed">ആക്ഷൻ ഐറ്റങ്ങൾ ടൂഡൂകളിലേക്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="chat_all_meetings">എല്ലാ മീറ്റിംഗുകളിലുമായി ചോദിക്കുക</string>
+    <string name="chat_all_meetings_title">നിങ്ങളുടെ മീറ്റിംഗുകളോട് ചോദിക്കുക</string>
+    <string name="chat_all_meetings_placeholder">ഉദാ. വിലനിർണ്ണയത്തെക്കുറിച്ച് നമ്മൾ എന്താണ് തീരുമാനിച്ചത്?</string>
+    <string name="chat_all_meetings_empty_title">നിങ്ങളുടെ എല്ലാ മീറ്റിംഗുകളിലുമായി ചോദിക്കുക</string>
+    <string name="chat_all_meetings_empty_message">ഉത്തരങ്ങൾ നിങ്ങളുടെ സംഗ്രഹങ്ങളിൽ നിന്നും ട്രാൻസ്ക്രിപ്റ്റുകളിൽ നിന്നുമാണ് വരുന്നത്, അവ ഉരുത്തിരിഞ്ഞ മീറ്റിംഗുകളിലേക്കുള്ള ലിങ്കുകളോടെ.</string>
+    <string name="chat_all_meetings_sources">ഉറവിടങ്ങൾ</string>
+    <string name="chat_all_meetings_failed">ഉത്തരം ലഭിച്ചില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="chat_all_meetings_send">അയയ്ക്കുക</string>
+    <string name="settings_default_template">ഡിഫോൾട്ട് സംഗ്രഹ ശൈലി</string>
+    <string name="settings_default_template_hint">ഒരു പ്രത്യേക റെക്കോർഡിംഗിന് ശൈലി തിരഞ്ഞെടുക്കുന്നില്ലെങ്കിൽ പുതിയ റെക്കോർഡിംഗുകൾക്ക് ഇത് ഉപയോഗിക്കും</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Ovo je bilo vrlo kratko</string>
+    <string name="recording_check_short_message">Snimke kraće od %1$d s ne učitavaju se. Nastavite kako biste dodali ovoj snimci ili snimite ponovno kako biste je zamijenili.</string>
+    <string name="recording_check_silent_title">Nismo ništa čuli</string>
+    <string name="recording_check_silent_message">Provjerite da ništa ne prekriva mikrofon i da nije isključen. Nastavite kako biste dodali ovoj snimci ili snimite ponovno kako biste je zamijenili.</string>
+    <string name="recording_check_keep_going">Nastavi</string>
+    <string name="recording_check_record_again">Snimi ponovno</string>
+    <string name="recording_check_upload_anyway">Ipak učitaj</string>
+    <string name="delete_audio_title">Izbrisati ovaj zvuk?</string>
+    <string name="delete_audio_message">Ova snimka nije učitana. Nakon brisanja nije ju moguće vratiti.</string>
+</resources>

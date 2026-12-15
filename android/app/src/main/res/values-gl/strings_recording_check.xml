@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Foi moi curta</string>
+    <string name="recording_check_short_message">As gravacións de menos de %1$d segundos non se len. Continúa para engadir á actual ou grava de novo para substituíla.</string>
+    <string name="recording_check_silent_title">Non se escoitou nada</string>
+    <string name="recording_check_silent_message">Comproba que nada tape o micrófono e que non estea apagado. Continúa para engadir á gravación actual ou grava de novo para substituíla.</string>
+    <string name="recording_check_keep_going">Continuar</string>
+    <string name="recording_check_record_again">Gravar de novo</string>
+    <string name="recording_check_upload_anyway">Subir igualmente</string>
+    <string name="delete_audio_title">Eliminar este audio?</string>
+    <string name="delete_audio_message">Esta gravación non se subiu. Unha vez eliminada, non se pode recuperar.</string>
+</resources>

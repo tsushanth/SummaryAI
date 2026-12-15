@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Този запис не беше намерен.</string>
+    <string name="api_error_recording_not_transcribed">Този запис все още се транскрибира. Моля, опитайте отново след малко.</string>
+    <string name="api_error_transcript_unavailable">Все още няма транскрипция за този запис.</string>
+    <string name="api_error_todo_not_found">Тази задача не беше намерена.</string>
+    <string name="api_error_calendar_provider_unavailable">Този доставчик на календар все още не е наличен.</string>
+    <string name="api_error_not_found">Не намерихме това, което поискахте.</string>
+    <string name="api_error_rate_limited">Твърде много заявки. Моля, изчакайте малко и опитайте отново.</string>
+    <string name="api_error_unauthorized">Моля, влезте отново, за да продължите.</string>
+    <string name="api_error_forbidden">Нямате достъп до това.</string>
+    <string name="api_error_invalid_request">Заявката не е валидна. Моля, проверете я и опитайте отново.</string>
+    <string name="api_error_server">Нещо се обърка от наша страна. Моля, опитайте отново.</string>
+    <string name="api_error_network">Няма връзка със сървъра. Проверете връзката си и опитайте отново.</string>
+    <string name="calendar_demo_mode_message">Интеграцията с календара изисква вход с Google. Моля, излезте и влезте с профила си в Google, за да използвате тази функция.</string>
+    <string name="server_title_call_with">Обаждане с %1$s</string>
+    <string name="server_title_call_to">Обаждане до %1$s</string>
+    <string name="server_speaker_numbered">Говорител %1$d</string>
+</resources>

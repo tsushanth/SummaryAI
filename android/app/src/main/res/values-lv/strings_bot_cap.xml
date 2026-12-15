@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Jūs esat izmantojis šī mēneša sapulču robota laiku. Tas atjaunosies %1$s. Sapulces joprojām varat ierakstīt pats.</string>
+    <string name="error_bot_cap_reached_no_date">Jūs esat izmantojis šī mēneša sapulču robota laiku. Tas atjaunosies nākamā mēneša sākumā. Sapulces joprojām varat ierakstīt pats.</string>
+</resources>

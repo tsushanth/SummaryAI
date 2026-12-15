@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">需要麦克风权限才能聆听。</string>
+    <string name="voice_heard_nothing">我没有听到任何声音。</string>
+    <string name="voice_recognition_unavailable">此手机不支持语音识别。</string>
+    <string name="voice_listening_failed">聆听失败，请重试。</string>
+    <string name="speech_error_unavailable">此设备不支持语音识别</string>
+    <string name="coach_unlock_credits_failed">无法解锁积分：%1$s</string>
+    <string name="coach_subscription_unavailable">订阅暂不可用，请稍后再试。</string>
+</resources>

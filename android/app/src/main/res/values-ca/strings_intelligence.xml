@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Edita</string>
+    <string name="save">Desa</string>
+    <string name="copy">Copia</string>
+    <string name="todo_assignee">Responsable (opcional)</string>
+    <string name="todo_due_date">Data límit (opcional)</string>
+    <string name="todo_due_date_pick">Trieu la data</string>
+    <string name="todo_due_date_clear">Esborra la data</string>
+    <string name="todo_due_chip">Per al %1$s</string>
+    <string name="summary_template_title">Estil del resum</string>
+    <string name="summary_template_current">Actual: %1$s</string>
+    <string name="summary_template_not_set">No definit (utilitza el predeterminat)</string>
+    <string name="summary_template_regenerate">Regenera el resum</string>
+    <string name="summary_template_regenerating">Regenerant…</string>
+    <string name="summary_template_confirm_title">Voleu regenerar el resum?</string>
+    <string name="summary_template_confirm_message">Això substitueix el resum, els punts clau i les tasques pendents actuals per una versió nova de tipus %1$s. No es pot desfer.</string>
+    <string name="summary_template_regenerate_confirm">Regenera</string>
+    <string name="summary_template_failed">No s\'ha pogut regenerar el resum</string>
+    <string name="summary_template_done">Resum regenerat</string>
+    <string name="summary_template_load_failed">No s\'han pogut carregar els estils de resum</string>
+    <string name="followup_email">Redacta un correu de seguiment</string>
+    <string name="followup_email_title">Correu de seguiment</string>
+    <string name="followup_email_subject">Assumpte</string>
+    <string name="followup_email_body">Cos del missatge</string>
+    <string name="followup_email_drafting">Redactant…</string>
+    <string name="followup_email_failed">No s\'ha pogut redactar el correu</string>
+    <string name="followup_email_copied">Correu copiat</string>
+    <string name="followup_email_send">Envia</string>
+    <string name="followup_email_no_app">No s\'ha trobat cap aplicació de correu</string>
+    <string name="action_items_to_todos">Afegeix a les meves tasques</string>
+    <string name="action_items_to_todos_adding">Afegint…</string>
+    <string name="action_items_to_todos_added">S\'han afegit %1$d a les vostres tasques</string>
+    <string name="action_items_to_todos_added_skipped">S\'han afegit %1$d a les vostres tasques (%2$d ja hi eren)</string>
+    <string name="action_items_to_todos_none_new">Totes les tasques pendents ja són a les vostres tasques</string>
+    <string name="action_items_to_todos_failed">No s\'han pogut afegir les tasques pendents a les tasques</string>
+    <string name="chat_all_meetings">Pregunta sobre totes les reunions</string>
+    <string name="chat_all_meetings_title">Pregunteu sobre les reunions</string>
+    <string name="chat_all_meetings_placeholder">p. ex. Què vam decidir sobre els preus?</string>
+    <string name="chat_all_meetings_empty_title">Pregunteu sobre totes les reunions</string>
+    <string name="chat_all_meetings_empty_message">Les respostes surten dels resums i les transcripcions, amb enllaços a les reunions d\'on provenen.</string>
+    <string name="chat_all_meetings_sources">Fonts</string>
+    <string name="chat_all_meetings_failed">No s\'ha pogut obtenir una resposta. Torneu-ho a provar.</string>
+    <string name="chat_all_meetings_send">Envia</string>
+    <string name="settings_default_template">Estil de resum predeterminat</string>
+    <string name="settings_default_template_hint">S\'utilitza per a les gravacions noves, tret que trieu un estil per a una gravació concreta</string>
+</resources>

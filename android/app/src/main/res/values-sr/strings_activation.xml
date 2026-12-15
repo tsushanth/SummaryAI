@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Снимајте 30 секунди било чега, чак и само себе док говорите, и гледајте како се појављује ваш сажетак.</string>
+    <string name="first_run_mic_note">Микрофон користимо само док снимате.</string>
+    <string name="first_run_record">Додирните за снимање</string>
+    <string name="first_run_see_sample">Или прво погледајте пример састанка</string>
+    <string name="sample_cta_title">Сада пробајте своје</string>
+    <string name="sample_cta_button">Снимите свој</string>
+    <string name="sample_chat_locked">Снимите свој састанак да бисте постављали питања о њему.</string>
+    <string name="sample_badge">Пример, измишљено</string>
+</resources>

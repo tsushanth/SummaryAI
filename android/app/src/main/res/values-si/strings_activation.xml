@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">ඕනෑම දෙයක් තත්පර 30ක් පටිගත කරන්න, ඔබ කතා කරනවා පමණක් වුවත් ඒ, ඔබේ සාරාංශය දිස්වෙනු බලන්න.</string>
+    <string name="first_run_mic_note">අපි මයික්‍රොෆෝනය භාවිත කරන්නේ ඔබ පටිගත කරන විට පමණි.</string>
+    <string name="first_run_record">පටිගත කිරීමට ඔබන්න</string>
+    <string name="first_run_see_sample">නැතහොත් මුලින් නියැදි රැස්වීමක් බලන්න</string>
+    <string name="sample_cta_title">දැන් ඔබේම එක උත්සාහ කරන්න</string>
+    <string name="sample_cta_button">ඔබේම එක පටිගත කරන්න</string>
+    <string name="sample_chat_locked">ප්‍රශ්න ඇසීමට ඔබේම රැස්වීමක් පටිගත කරන්න.</string>
+    <string name="sample_badge">නියැදිය, ප්‍රබන්ධ</string>
+</resources>

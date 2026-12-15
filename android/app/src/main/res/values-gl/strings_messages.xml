@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Necesítase permiso do micrófono para escoitar.</string>
+    <string name="voice_heard_nothing">Non escoitei nada.</string>
+    <string name="voice_recognition_unavailable">O recoñecemento de voz non está dispoñible neste teléfono.</string>
+    <string name="voice_listening_failed">Fallou a escoita. Téntao de novo.</string>
+    <string name="speech_error_unavailable">O recoñecemento de voz non está dispoñible neste dispositivo</string>
+    <string name="coach_unlock_credits_failed">Non se puideron desbloquear os créditos: %1$s</string>
+    <string name="coach_subscription_unavailable">A subscrición aínda non está dispoñible. Téntao de novo nun momento.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Bu yozuv topilmadi.</string>
+    <string name="api_error_recording_not_transcribed">Bu yozuv hali transkripsiya qilinmoqda. Birozdan keyin qayta urinib ko\'ring.</string>
+    <string name="api_error_transcript_unavailable">Bu yozuv uchun hali transkript yo\'q.</string>
+    <string name="api_error_todo_not_found">Bu vazifa topilmadi.</string>
+    <string name="api_error_calendar_provider_unavailable">Bu taqvim provayderi hali mavjud emas.</string>
+    <string name="api_error_not_found">So\'raganingiz topilmadi.</string>
+    <string name="api_error_rate_limited">So\'rovlar juda ko\'p. Biroz kutib, qayta urinib ko\'ring.</string>
+    <string name="api_error_unauthorized">Davom etish uchun qaytadan tizimga kiring.</string>
+    <string name="api_error_forbidden">Sizda bunga ruxsat yo\'q.</string>
+    <string name="api_error_invalid_request">So\'rov yaroqsiz. Uni tekshirib, qayta urinib ko\'ring.</string>
+    <string name="api_error_server">Bizning tomonda xatolik yuz berdi. Qayta urinib ko\'ring.</string>
+    <string name="api_error_network">Serverga ulanib bo\'lmadi. Ulanishni tekshirib, qayta urinib ko\'ring.</string>
+    <string name="calendar_demo_mode_message">Taqvim integratsiyasi uchun Google orqali tizimga kirish talab etiladi. Bu funksiyadan foydalanish uchun tizimdan chiqib, Google hisobingiz bilan qayta kiring.</string>
+    <string name="server_title_call_with">%1$s bilan qo\'ng\'iroq</string>
+    <string name="server_title_call_to">%1$s raqamiga qo\'ng\'iroq</string>
+    <string name="server_speaker_numbered">So\'zlovchi %1$d</string>
+</resources>

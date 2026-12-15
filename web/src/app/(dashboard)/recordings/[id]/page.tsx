@@ -19,6 +19,7 @@ import { DeleteRecordingDialog } from '@/components/recordings/DeleteRecordingDi
 import { Button } from '@/components/ui/button';
 import { canDeleteRecording } from '@/lib/recordingDelete';
 import { formatDuration, formatDate } from '@/lib/utils/audio';
+import { hasKnownDuration } from '@/lib/recordingDuration';
 import {
   ArrowLeft,
   Clock,
@@ -74,6 +75,13 @@ import { updateRecording, updateSpeakerNames } from '@/lib/api/recordings';
 import { TalkTimeCard } from '@/components/recordings/TalkTimeCard';
 import { SpeakerTimeline } from '@/components/recordings/VoiceRibbon';
 import { useRecordingAnalytics } from '@/hooks/useRecordingAnalytics';
+import { NoSummaryNotice } from '@/components/recordings/NoSummaryNotice';
+import { getSummaryView } from '@/lib/summaryState';
+import { recordingBotFailureReason } from '@/lib/meetingFailure';
+import { summaryViewedState } from '@/lib/activation';
+import { track } from '@/lib/activationClient';
+import { CoachPanel } from '@/components/coaching/CoachPanel';
+import { useCoaching } from '@/hooks/useCoaching';
 
 type Tab = 'summary' | 'transcript' | 'qa';
 
@@ -81,7 +89,7 @@ export default function RecordingDetailPage() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
-  const { recording, transcript, summary, audioUrl, isLoading, refresh } =
+  const { recording, transcript, summary, audioUrl, summaryStatus, summaryMinSeconds, isLoading, refresh } =
     useRecording(id);
   const { analytics } = useRecordingAnalytics(
     id,
@@ -93,6 +101,25 @@ export default function RecordingDetailPage() {
   const [seekRequest, setSeekRequest] = useState<SeekRequest | null>(null);
   const [isUpdatingSpeakers, setIsUpdatingSpeakers] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // AI Coach belongs to meeting-bot recordings: live tips during the call, kept here afterwards.
+  const coach = useCoaching(recording?.meeting_id, recording?.meeting_id ? recording.id : null);
+
+  // Activation funnel: the user saw a result (a summary, or the "too short / no speech" notice). Once per recording per tab session.
+  useEffect(() => {
+    if (!recording || activeTab !== 'summary' || isLoading) return;
+    const kind = getSummaryView({
+      status: recording.status, error_code: recording.error_code, hasSummary: !!summary,
+      summary_status: summaryStatus, summary_min_seconds: summaryMinSeconds,
+    }).kind;
+    const state = summaryViewedState(kind);
+    if (!state) return;
+    try {
+      const key = `mm_act_sv_${recording.id}`;
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, '1');
+    } catch { /* storage unusable: may emit twice, harmless */ }
+    track('summary_viewed', { state });
+  }, [recording, summary, summaryStatus, summaryMinSeconds, activeTab, isLoading]);
 
   const handleSeek = (time: number) => {
     // Moves the audio player; its timeupdate then keeps currentTime in sync
@@ -149,9 +176,17 @@ export default function RecordingDetailPage() {
   }
 
   const isLive = isLiveRecording(recording);
+  const noSummaryView = getSummaryView({
+    status: recording.status,
+    error_code: recording.error_code,
+    hasSummary: false,
+    summary_status: summaryStatus,
+    summary_min_seconds: summaryMinSeconds,
+  });
   const isProcessing = ['pending', 'uploading', 'uploaded', 'transcribing', 'summarizing'].includes(
     recording.status
   );
+  const botFailureReason = recordingBotFailureReason(recording);
 
   return (
     <div className="flex h-full flex-col">
@@ -169,7 +204,7 @@ export default function RecordingDetailPage() {
           <div className="min-w-0 flex-1 basis-80">
             <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
               <h1 className="text-3xl font-semibold leading-tight tracking-tight">{recording.title}</h1>
-              <StatusBadge status={recording.status} live={isLive} />
+              <StatusBadge status={recording.status} live={isLive} errorCode={recording.error_code} />
               <button
                 onClick={toggleFavorite}
                 aria-pressed={recording.is_favorite}
@@ -191,11 +226,14 @@ export default function RecordingDetailPage() {
                 <dt className="sr-only">Recorded</dt>
                 <dd>{formatDate(recording.created_at)}</dd>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Clock className="h-4 w-4" aria-hidden="true" />
-                <dt className="sr-only">Length</dt>
-                <dd>{isLive ? 'In progress' : formatDuration(recording.duration_seconds)}</dd>
-              </div>
+              {/* Unknown length (older web recordings that never stored one): hide it rather than print 0:00. */}
+              {(isLive || hasKnownDuration(recording.duration_seconds)) && (
+                <div className="flex items-center gap-1.5">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  <dt className="sr-only">Length</dt>
+                  <dd>{isLive ? 'In progress' : formatDuration(recording.duration_seconds)}</dd>
+                </div>
+              )}
               {recording.word_count ? (
                 <div className="flex items-center gap-1.5">
                   <FileText className="h-4 w-4" aria-hidden="true" />
@@ -237,6 +275,12 @@ export default function RecordingDetailPage() {
           />
         )}
 
+        {botFailureReason && (
+          <div role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-foreground">
+            {botFailureReason}
+          </div>
+        )}
+
         {/* Processing banner */}
         {isProcessing && (
           <div role="status" className="mt-4 flex items-center gap-3 rounded-md bg-mark p-3 text-mark-foreground">
@@ -249,7 +293,9 @@ export default function RecordingDetailPage() {
               {isLive
                 ? 'Recording in progress. The transcript and summary appear after the meeting ends.'
                 : recording.status === 'pending'
-                ? 'Waiting for meeting to start...'
+                ? recording.meeting_id
+                  ? 'The meeting bot is joining. If your meeting has a waiting room, admit "Meeting Mind".'
+                  : 'Waiting for meeting to start...'
                 : recording.status === 'transcribing'
                   ? 'Transcribing audio...'
                   : recording.status === 'summarizing'
@@ -284,6 +330,10 @@ export default function RecordingDetailPage() {
 
       {/* Content */}
       <div className="flex-1 overflow-auto px-4 py-6 sm:px-8">
+        {coach.state && (
+          <CoachPanel state={coach.state} onStop={coach.stop} onRetry={coach.retry} className="mb-6 max-w-3xl" />
+        )}
+
         {activeTab === 'transcript' && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div className="min-w-0 max-w-3xl space-y-4">
@@ -334,13 +384,7 @@ export default function RecordingDetailPage() {
                 </div>
               </>
             ) : (
-              <div className="py-10 text-muted-foreground">
-                {isProcessing ? (
-                  <p>Summary will appear here once processing is complete.</p>
-                ) : (
-                  <p>No summary available.</p>
-                )}
-              </div>
+              noSummaryView.kind !== 'summary' && <NoSummaryNotice view={noSummaryView} />
             )}
           </div>
         )}
@@ -371,6 +415,7 @@ export default function RecordingDetailPage() {
               src={audioUrl}
               onTimeUpdate={setCurrentTime}
               seekRequest={seekRequest}
+              knownDuration={recording.duration_seconds}
             />
           </div>
         </div>

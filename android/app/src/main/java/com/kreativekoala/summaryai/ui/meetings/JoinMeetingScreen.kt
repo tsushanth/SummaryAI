@@ -200,6 +200,51 @@ fun JoinMeetingScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
+            // Transcription language (Auto-detect by default, remembered for next time)
+            var showLanguageDialog by remember { mutableStateOf(false) }
+            Text(
+                text = stringResource(R.string.meeting_language_label),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp)
+            )
+            MeetingLanguageField(
+                selected = uiState.transcriptionLanguage,
+                catalog = uiState.languageCatalog,
+                onClick = { showLanguageDialog = true },
+                enabled = !uiState.isJoining
+            )
+            Text(
+                text = meetingLanguageHint(uiState.transcriptionLanguage, uiState.languageCatalog),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp)
+            )
+            uiState.suggestedLanguage?.let { suggested ->
+                MeetingLanguageSuggestion(
+                    languageName = meetingLanguageLabel(suggested, uiState.languageCatalog),
+                    onApply = viewModel::applySuggestedLanguage,
+                    enabled = !uiState.isJoining,
+                )
+            }
+            if (showLanguageDialog) {
+                MeetingLanguageDialog(
+                    selected = uiState.transcriptionLanguage,
+                    catalog = uiState.languageCatalog,
+                    onSelect = {
+                        viewModel.setTranscriptionLanguage(it)
+                        showLanguageDialog = false
+                    },
+                    onDismiss = { showLanguageDialog = false }
+                )
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
             // AI Coach toggle
             val activity = LocalContext.current as? Activity
             com.kreativekoala.summaryai.ui.coaching.CoachingToggleCard(
@@ -210,14 +255,22 @@ fun JoinMeetingScreen(
                 creditBalance = uiState.coachingCredits,
                 isLoadingBalance = uiState.isLoadingCoachingCredits,
                 onGetMoreCredits = {
-                    val launched = activity?.let { viewModel.purchaseCoachingSubscription(it) } ?: false
-                    // DEBUG fallback: if purchase couldn't launch (e.g. IAP not yet provisioned),
-                    // grant 5 credits so developers can keep iterating without Play setup.
-                    if (!launched && com.kreativekoala.summaryai.BuildConfig.DEBUG) {
-                        viewModel.debugGrantCoachingCredits()
-                    }
+                    activity?.let { viewModel.purchaseCoachingSubscription(it) }
                 }
             )
+            if (uiState.coachingEnabled) {
+                Text(
+                    text = stringResource(
+                        if (uiState.languageCatalog.liveCaptionsDelayed(uiState.transcriptionLanguage)) R.string.coach_delayed_language
+                        else R.string.coach_join_hint
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
 

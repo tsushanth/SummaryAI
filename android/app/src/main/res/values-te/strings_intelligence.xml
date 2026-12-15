@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">సవరించు</string>
+    <string name="save">సేవ్ చేయి</string>
+    <string name="copy">కాపీ చేయి</string>
+    <string name="todo_assignee">కేటాయించిన వ్యక్తి (ఐచ్ఛికం)</string>
+    <string name="todo_due_date">గడువు తేదీ (ఐచ్ఛికం)</string>
+    <string name="todo_due_date_pick">తేదీని ఎంచుకోండి</string>
+    <string name="todo_due_date_clear">తేదీని తొలగించండి</string>
+    <string name="todo_due_chip">గడువు %1$s</string>
+    <string name="summary_template_title">సారాంశ శైలి</string>
+    <string name="summary_template_current">ప్రస్తుతం: %1$s</string>
+    <string name="summary_template_not_set">సెట్ చేయలేదు (మీ డిఫాల్ట్ ఉపయోగిస్తుంది)</string>
+    <string name="summary_template_regenerate">సారాంశాన్ని మళ్లీ రూపొందించు</string>
+    <string name="summary_template_regenerating">మళ్లీ రూపొందిస్తోంది…</string>
+    <string name="summary_template_confirm_title">సారాంశాన్ని మళ్లీ రూపొందించాలా?</string>
+    <string name="summary_template_confirm_message">ఇది ప్రస్తుత సారాంశం, ముఖ్యాంశాలు మరియు చర్యా అంశాలను కొత్త %1$s వెర్షన్‌తో భర్తీ చేస్తుంది. దీన్ని రద్దు చేయలేము.</string>
+    <string name="summary_template_regenerate_confirm">మళ్లీ రూపొందించు</string>
+    <string name="summary_template_failed">సారాంశాన్ని మళ్లీ రూపొందించలేకపోయాం</string>
+    <string name="summary_template_done">సారాంశం మళ్లీ రూపొందించబడింది</string>
+    <string name="summary_template_load_failed">సారాంశ శైలులను లోడ్ చేయలేకపోయాం</string>
+    <string name="followup_email">ఫాలో-అప్ ఇమెయిల్ డ్రాఫ్ట్ చేయి</string>
+    <string name="followup_email_title">ఫాలో-అప్ ఇమెయిల్</string>
+    <string name="followup_email_subject">విషయం</string>
+    <string name="followup_email_body">సందేశం</string>
+    <string name="followup_email_drafting">డ్రాఫ్ట్ చేస్తోంది…</string>
+    <string name="followup_email_failed">ఇమెయిల్‌ను డ్రాఫ్ట్ చేయలేకపోయాం</string>
+    <string name="followup_email_copied">ఇమెయిల్ కాపీ అయింది</string>
+    <string name="followup_email_send">పంపు</string>
+    <string name="followup_email_no_app">ఇమెయిల్ యాప్ కనుగొనబడలేదు</string>
+    <string name="action_items_to_todos">నా చేయవలసిన పనులకు జోడించు</string>
+    <string name="action_items_to_todos_adding">జోడిస్తోంది…</string>
+    <string name="action_items_to_todos_added">మీ చేయవలసిన పనులకు %1$d జోడించబడ్డాయి</string>
+    <string name="action_items_to_todos_added_skipped">మీ చేయవలసిన పనులకు %1$d జోడించబడ్డాయి (%2$d ఇప్పటికే ఉన్నాయి)</string>
+    <string name="action_items_to_todos_none_new">అన్ని చర్యా అంశాలు ఇప్పటికే మీ చేయవలసిన పనులలో ఉన్నాయి</string>
+    <string name="action_items_to_todos_failed">చర్యా అంశాలను చేయవలసిన పనులకు జోడించలేకపోయాం</string>
+    <string name="chat_all_meetings">అన్ని మీటింగ్‌లలో అడగండి</string>
+    <string name="chat_all_meetings_title">మీ మీటింగ్‌లను అడగండి</string>
+    <string name="chat_all_meetings_placeholder">ఉదా. ధరల గురించి మనం ఏమి నిర్ణయించాం?</string>
+    <string name="chat_all_meetings_empty_title">మీ అన్ని మీటింగ్‌లలో అడగండి</string>
+    <string name="chat_all_meetings_empty_message">సమాధానాలు మీ సారాంశాలు మరియు ట్రాన్స్‌క్రిప్ట్‌ల నుండి వస్తాయి, అవి వచ్చిన మీటింగ్‌లకు లింక్‌లతో సహా.</string>
+    <string name="chat_all_meetings_sources">మూలాలు</string>
+    <string name="chat_all_meetings_failed">సమాధానం పొందలేకపోయాం. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="chat_all_meetings_send">పంపు</string>
+    <string name="settings_default_template">డిఫాల్ట్ సారాంశ శైలి</string>
+    <string name="settings_default_template_hint">ప్రత్యేకంగా ఒక రికార్డింగ్‌కు శైలిని ఎంచుకుంటే తప్ప, కొత్త రికార్డింగ్‌లకు ఇది ఉపయోగించబడుతుంది</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Засах</string>
+    <string name="save">Хадгалах</string>
+    <string name="copy">Хуулах</string>
+    <string name="todo_assignee">Хариуцагч (заавал биш)</string>
+    <string name="todo_due_date">Дуусах огноо (заавал биш)</string>
+    <string name="todo_due_date_pick">Огноо сонгох</string>
+    <string name="todo_due_date_clear">Огноог арилгах</string>
+    <string name="todo_due_chip">Дуусах: %1$s</string>
+    <string name="summary_template_title">Хураангуйн хэв маяг</string>
+    <string name="summary_template_current">Одоогийн: %1$s</string>
+    <string name="summary_template_not_set">Тохируулаагүй (таны үндсэн сонголтыг ашиглана)</string>
+    <string name="summary_template_regenerate">Хураангуйг дахин үүсгэх</string>
+    <string name="summary_template_regenerating">Дахин үүсгэж байна…</string>
+    <string name="summary_template_confirm_title">Хураангуйг дахин үүсгэх үү?</string>
+    <string name="summary_template_confirm_message">Энэ нь одоогийн хураангуй, гол санаа болон үйлдлийн зүйлсийг шинэ %1$s хувилбараар солино. Үүнийг буцаах боломжгүй.</string>
+    <string name="summary_template_regenerate_confirm">Дахин үүсгэх</string>
+    <string name="summary_template_failed">Хураангуйг дахин үүсгэж чадсангүй</string>
+    <string name="summary_template_done">Хураангуй дахин үүслээ</string>
+    <string name="summary_template_load_failed">Хураангуйн хэв маягийг ачаалж чадсангүй</string>
+    <string name="followup_email">Дараагийн и-мэйлийн ноорог</string>
+    <string name="followup_email_title">Дараагийн и-мэйл</string>
+    <string name="followup_email_subject">Гарчиг</string>
+    <string name="followup_email_body">Агуулга</string>
+    <string name="followup_email_drafting">Ноороглож байна…</string>
+    <string name="followup_email_failed">И-мэйлийг ноороглож чадсангүй</string>
+    <string name="followup_email_copied">И-мэйл хуулагдлаа</string>
+    <string name="followup_email_send">Илгээх</string>
+    <string name="followup_email_no_app">И-мэйл апп олдсонгүй</string>
+    <string name="action_items_to_todos">Миний хийх жагсаалтад нэмэх</string>
+    <string name="action_items_to_todos_adding">Нэмж байна…</string>
+    <string name="action_items_to_todos_added">Хийх жагсаалтад %1$d нэмлээ</string>
+    <string name="action_items_to_todos_added_skipped">Хийх жагсаалтад %1$d нэмлээ (%2$d аль хэдийн байсан)</string>
+    <string name="action_items_to_todos_none_new">Бүх үйлдлийн зүйлс таны хийх жагсаалтад аль хэдийн байна</string>
+    <string name="action_items_to_todos_failed">Үйлдлийн зүйлсийг хийх жагсаалтад нэмж чадсангүй</string>
+    <string name="chat_all_meetings">Бүх уулзалтаас асуух</string>
+    <string name="chat_all_meetings_title">Уулзалтуудаасаа асуух</string>
+    <string name="chat_all_meetings_placeholder">жнь: Үнийн талаар бид юу шийдсэн бэ?</string>
+    <string name="chat_all_meetings_empty_title">Бүх уулзалтаасаа асуух</string>
+    <string name="chat_all_meetings_empty_message">Хариултууд таны хураангуй болон бичлэгийн тексттэй холбоотой бөгөөд эх уулзалт руу нь холбоос өгнө.</string>
+    <string name="chat_all_meetings_sources">Эх сурвалж</string>
+    <string name="chat_all_meetings_failed">Хариулт авч чадсангүй. Дахин оролдоно уу.</string>
+    <string name="chat_all_meetings_send">Илгээх</string>
+    <string name="settings_default_template">Хураангуйн үндсэн хэв маяг</string>
+    <string name="settings_default_template_hint">Тусгай бичлэгт өөр хэв маяг сонгоогүй бол шинэ бичлэгт ашиглана</string>
+</resources>

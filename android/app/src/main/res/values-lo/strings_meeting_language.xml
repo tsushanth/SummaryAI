@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ພາສາການຖອດຄວາມ</string>
+    <string name="meeting_language_auto">ກວດຫາອັດຕະໂນມັດ</string>
+    <string name="meeting_language_hint">ການກວດຫາອັດຕະໂນມັດໃຊ້ໄດ້ກັບການປະຊຸມສ່ວນໃຫຍ່. ເລືອກພາສາຖ້າບົດຖອດຄວາມອອກມາຜິດ. ລະບົບຈະຈື່ຕົວເລືອກຂອງທ່ານ.</string>
+    <string name="meeting_language_dialog_title">ພາສາການຖອດຄວາມ</string>
+    <string name="meeting_language_change">ປ່ຽນພາສາ</string>
+    <string name="meeting_language_active">ພາສາ: %1$s</string>
+    <string name="meeting_language_changed">ຕັ້ງພາສາການຖອດຄວາມເປັນ %1$s ແລ້ວ</string>
+    <string name="meeting_language_change_note">ໃຊ້ກັບການເວົ້າຕັ້ງແຕ່ນີ້ເປັນຕົ້ນໄປ.</string>
+    <string name="meeting_language_switch_unavailable">ການປະຊຸມນີ້ບໍ່ສາມາດປ່ຽນພາສາໄດ້ໃນຂະນະທີ່ກຳລັງສົດ</string>
+    <string name="meeting_language_switch_failed">ບໍ່ສາມາດປ່ຽນພາສາໄດ້. ກະລຸນາລອງໃໝ່.</string>
+    <string name="meeting_language_hint_auto_english_live">ການກວດຫາອັດຕະໂນມັດຈະຫາພາສາສຳລັບບົດຖອດຄວາມສຸດທ້າຍ. ຄຳບັນຍາຍສົດຈະຍັງເປັນພາສາອັງກິດ ເວັ້ນເສຍແຕ່ທ່ານເລືອກພາສາ.</string>
+    <string name="meeting_language_hint_delayed">ຄຳບັນຍາຍສົດໃນພາສານີ້ອາດມາຊ້າ %1$s ນາທີ. ບົດຖອດຄວາມສຸດທ້າຍກໍໃຊ້ພາສານີ້ຄືກັນ ດັ່ງນັ້ນໃຫ້ໃຊ້ ກວດຫາອັດຕະໂນມັດ ສຳລັບການປະຊຸມທີ່ມີຫຼາຍພາສາ.</string>
+    <string name="meeting_language_reason_fixed">ພາສາສົດຖືກຕັ້ງຕອນບັອດເຂົ້າຮ່ວມ ແລະ ບໍ່ສາມາດປ່ຽນໄດ້ໃນລະຫວ່າງການປະຊຸມນີ້.</string>
+    <string name="meeting_language_reason_not_live">ສາມາດປ່ຽນພາສາໄດ້ສະເພາະເມື່ອບັອດຢູ່ໃນການປະຊຸມ.</string>
+    <string name="meeting_language_switch_not_live">ຕອນນີ້ບັອດບໍ່ໄດ້ຢູ່ໃນການປະຊຸມ ຈຶ່ງບໍ່ສາມາດປ່ຽນພາສາໄດ້.</string>
+    <string name="meeting_language_saved_not_live">ບັນທຶກ %1$s ສຳລັບບົດຖອດຄວາມສຸດທ້າຍແລ້ວ ແຕ່ບໍ່ສາມາດປ່ຽນບົດຖອດຄວາມສົດໄດ້ໃນຕອນນີ້.</string>
+</resources>

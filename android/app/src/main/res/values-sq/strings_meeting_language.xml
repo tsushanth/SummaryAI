@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Gjuha e transkriptimit</string>
+    <string name="meeting_language_auto">Zbulim automatik</string>
+    <string name="meeting_language_hint">Zbulimi automatik funksionon për shumicën e takimeve. Zgjidhni një gjuhë nëse transkripti del gabim. Zgjedhja juaj ruhet.</string>
+    <string name="meeting_language_dialog_title">Gjuha e transkriptimit</string>
+    <string name="meeting_language_change">Ndrysho gjuhën</string>
+    <string name="meeting_language_active">Gjuha: %1$s</string>
+    <string name="meeting_language_changed">Gjuha e transkriptimit u caktua në %1$s</string>
+    <string name="meeting_language_change_note">Zbatohet për të folurën nga tani e tutje.</string>
+    <string name="meeting_language_switch_unavailable">Ky takim nuk mund ta ndryshojë gjuhën gjatë transmetimit live</string>
+    <string name="meeting_language_switch_failed">Gjuha nuk u ndryshua dot. Provoni përsëri.</string>
+    <string name="meeting_language_hint_auto_english_live">Zbulimi automatik gjen gjuhën për transkriptin përfundimtar. Titrat live mbeten në anglisht, përveç nëse zgjidhni një gjuhë.</string>
+    <string name="meeting_language_hint_delayed">Titrat live në këtë gjuhë mund të vonojnë %1$s minuta. Transkripti përfundimtar e përdor gjithashtu këtë gjuhë, ndaj mbajeni Zbulimin automatik për takimet me gjuhë të përziera.</string>
+    <string name="meeting_language_reason_fixed">Gjuha live u caktua kur boti u bashkua dhe nuk mund të ndryshohet gjatë këtij takimi.</string>
+    <string name="meeting_language_reason_not_live">Gjuha mund të ndryshohet vetëm kur boti është në takim.</string>
+    <string name="meeting_language_switch_not_live">Boti nuk është në takim tani, ndaj gjuha nuk mund të ndryshohet.</string>
+    <string name="meeting_language_saved_not_live">U ruajt %1$s për transkriptin përfundimtar, por transkripti live nuk mund të ndryshohej tani.</string>
+</resources>

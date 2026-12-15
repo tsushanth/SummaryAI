@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Numri im</string>
+    <string name="phone_own_title">Numri juaj me një agjent telefonik</string>
+    <string name="phone_own_intro">Merrni një numër në Shtetet e Bashkuara ose Kanada. Përshkruani me fjalët tuaja çfarë dëshironi dhe një agjent u përgjigjet thirrjeve. Merrni një përmbledhje dhe transkriptim të çdo thirrjeje.</string>
+    <string name="phone_trial_offer">Provë falas: %1$d ditë me %2$d minuta agjenti. Nuk nevojitet pagesë.</string>
+    <string name="phone_number_country">Shteti i numrit</string>
+    <string name="phone_number_area_code">Prefiksi i zonës (opsionale)</string>
+    <string name="phone_number_get">Merr numrin tim</string>
+    <string name="phone_trial_confirm_title">Të nisë prova falas?</string>
+    <string name="phone_trial_confirm_body">Tani po konfigurohet një numër i ri për ju. Prova zgjat %1$d ditë dhe përfshin %2$d minuta agjenti. Kur mbaron prova ose përdoren minutat, numri lirohet dhe nuk mund të rikthehet.</string>
+    <string name="phone_trial_start">Fillo provën</string>
+    <string name="phone_trial_status">Provë falas deri më %1$s. Minuta agjenti të mbetura: %2$d</string>
+    <string name="phone_plan_status">Minuta agjenti të mbetura: %1$d. Minuta thirrjesh të mbetura: %2$d</string>
+    <string name="phone_plan_includes">Përfshin %1$d minuta thirrjesh dhe %2$d minuta agjenti në çdo periudhë faturimi.</string>
+    <string name="phone_subscribe">Abonohu për %1$s</string>
+    <string name="phone_trial_end">Përfundo provën</string>
+    <string name="phone_trial_end_title">Të përfundojë prova falas?</string>
+    <string name="phone_trial_end_body">Numri dhe agjenti juaj hiqen tani. Numri nuk mund të rikthehet. Thirrjet dhe regjistrimet e mëparshme mbeten.</string>
+    <string name="phone_trial_ended">Prova juaj falas ka përfunduar. Thirrjet dhe regjistrimet e mëparshme mbeten në aplikacion.</string>
+    <string name="phone_number_removing">Numri juaj po hiqet.</string>
+    <string name="phone_own_number_label">Numri juaj i Meeting Mind</string>
+    <string name="phone_number_answers_agent">Agjenti juaj u përgjigjet thirrjeve drejt këtij numri.</string>
+    <string name="phone_number_rings_you">Thirrjet drejt këtij numri bien në telefonin tuaj.</string>
+    <string name="phone_agent_title">Agjent telefonik</string>
+    <string name="phone_agent_prompt_label">Çfarë duhet të bëjë agjenti juaj?</string>
+    <string name="phone_agent_prompt_hint">Për shembull: Merr një mesazh dhe pyet për emrin e telefonuesit dhe një numër për ta thirrur përsëri.</string>
+    <string name="phone_agent_language">Gjuha që flet agjenti</string>
+    <string name="phone_agent_create">Krijo agjent</string>
+    <string name="phone_agent_saving">Po konfigurohet agjenti juaj. Kjo mund të zgjasë një minutë ose më shumë.</string>
+    <string name="phone_agent_delete">Fshi agjentin</string>
+    <string name="phone_agent_delete_title">Të fshihet ky agjent?</string>
+    <string name="phone_agent_delete_body">Thirrjet drejt numrit tuaj do të bien në telefonin tuaj.</string>
+    <string name="phone_agent_left_out">Agjenti flet, bën pyetje dhe merr mesazhe. Gjëra të tjera në përshkrimin tuaj u lanë jashtë.</string>
+    <string name="phone_agent_results_hint">Thirrjet që i përgjigjet agjenti juaj shfaqen në skedën Thirrjet bashkë me transkriptimin.</string>
+    <string name="phone_call_answered_by_agent">Iu përgjigj agjenti juaj</string>
+    <string name="phone_result_collected">Detajet e mbledhura</string>
+    <string name="phone_result_agent">Agjenti</string>
+    <string name="phone_result_caller">Telefonuesi</string>
+    <string name="phone_error_trial_used">Prova falas është përdorur tashmë.</string>
+    <string name="phone_error_trial_full">Tani nuk ka vend të lirë për provë falas. Kontrolloni përsëri më vonë.</string>
+    <string name="phone_error_no_number_found">Nuk ka numër të disponueshëm në atë zonë. Provoni një prefiks tjetër zone.</string>
+    <string name="phone_error_number_pending">Numri juaj po konfigurohet. Kontrolloni përsëri pas një minute.</string>
+    <string name="phone_error_number_failed">Numri nuk u konfigurua dot. Provoni përsëri.</string>
+    <string name="phone_error_agent_failed">Agjenti nuk u konfigurua dot. Provoni përsëri.</string>
+    <string name="phone_error_agent_not_allowed">Ky përshkrim nuk mund të përdoret. Ndryshojeni dhe provoni përsëri.</string>
+    <string name="phone_error_agent_language">Zgjidhni një gjuhë tjetër për agjentin.</string>
+    <string name="phone_error_agent_limit">Tani për tani nuk mund të bëhen më ndryshime te agjenti. Provoni përsëri më vonë.</string>
+    <string name="phone_error_purchase">Blerja nuk u konfirmua dot ende. Hapeni këtë ekran përsëri pas disa minutash.</string>
+    <string name="phone_error_purchase_in_use">Ajo blerje i përket një llogarie tjetër.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="bot_status_joining_title">ບັອດກຳລັງເຂົ້າຮ່ວມ</string>
+    <string name="bot_status_joining_body">ປົກກະຕິໃຊ້ເວລາບໍ່ເຖິງ 1 ນາທີ.</string>
+    <string name="bot_status_waiting_title">ອະນຸຍາດໃຫ້ບັອດເຂົ້າ</string>
+    <string name="bot_status_waiting_body">ບັອດກຳລັງລໍຖ້າໃຫ້ອະນຸຍາດເຂົ້າ. ໃນກອງປະຊຸມຂອງທ່ານ, ກະລຸນາອະນຸຍາດ Meeting Mind (ຫຼື ຊື່ບັອດທີ່ທ່ານເລືອກ). ບັອດຈະຍົກເລີກຫຼັງຈາກ 10 ນາທີ.</string>
+    <string name="bot_status_in_call_title">ເກືອບພ້ອມແລ້ວ</string>
+    <string name="bot_failed_title">ບັອດບໍ່ໄດ້ບັນທຶກກອງປະຊຸມນີ້</string>
+    <string name="bot_failed_not_admitted">ບໍ່ມີໃຜອະນຸຍາດໃຫ້ບັອດເຂົ້າຈາກຫ້ອງລໍຖ້າທັນເວລາ. ເຂົ້າຮ່ວມອີກຄັ້ງ ແລ້ວອະນຸຍາດເມື່ອບັອດຂໍເຂົ້າ.</string>
+    <string name="bot_failed_removed_waiting">ບັອດຖືກລຶບອອກຈາກຫ້ອງລໍຖ້າ. ໃຫ້ຂໍເຈົ້າພາບອະນຸຍາດໃຫ້ເຂົ້າ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_not_started">ກອງປະຊຸມຍັງບໍ່ໄດ້ເລີ່ມ. ເລີ່ມກອງປະຊຸມ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_passcode">ລະຫັດຜ່ານຂອງກອງປະຊຸມບໍ່ຖືກຕ້ອງ ຫຼື ບໍ່ມີ. ວາງລິ້ງເຊີນເຕັມພ້ອມລະຫັດຜ່ານ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_link">ບໍ່ພົບກອງປະຊຸມ. ກວດສອບລິ້ງ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_sign_in">ກອງປະຊຸມນີ້ອະນຸຍາດສະເພາະຄົນທີ່ເຂົ້າສູ່ລະບົບ ຫຼື ລົງທະບຽນແລ້ວ. ໃຫ້ຂໍເຈົ້າພາບອະນຸຍາດແຂກ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_blocked">ກອງປະຊຸມບໍ່ອະນຸຍາດໃຫ້ບັອດເຂົ້າຮ່ວມ. ໃຫ້ຂໍເຈົ້າພາບອະນຸຍາດ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="bot_failed_generic">ບັອດບໍ່ສາມາດເຂົ້າຮ່ວມໄດ້. ກວດສອບລິ້ງກອງປະຊຸມ ແລ້ວເຂົ້າຮ່ວມອີກຄັ້ງ.</string>
+    <string name="coach_starting">ກຳລັງເລີ່ມ AI Coach…</string>
+    <string name="coach_listening_hint">ຄຳແນະນຳຈະປາກົດປະມານທຸກໆ 30 ວິນາທີ ເມື່ອບັອດຢູ່ໃນກອງປະຊຸມ ແລະ ມີຄົນກຳລັງເວົ້າ.</string>
+    <string name="coach_reconnecting">ກຳລັງເຊື່ອມຕໍ່ໃໝ່…</string>
+    <string name="coach_stop">ຢຸດ</string>
+    <string name="coach_ended">AI Coach ສິ້ນສຸດແລ້ວ.</string>
+    <string name="coach_ended_not_admitted">AI Coach ຢຸດເພາະບັອດບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າກອງປະຊຸມ.</string>
+    <string name="coach_ended_bot_failed">AI Coach ຢຸດເພາະບັອດບໍ່ສາມາດເຂົ້າຮ່ວມກອງປະຊຸມໄດ້.</string>
+    <string name="coach_ended_no_speech">AI Coach ສິ້ນສຸດໂດຍບໍ່ໄດ້ຍິນສຽງເວົ້າເລີຍ.</string>
+    <string name="coach_ended_model_failed">AI Coach ບໍ່ສາມາດສ້າງຄຳແນະນຳໄດ້ ເນື່ອງຈາກມີບັນຫາຝັ່ງພວກເຮົາ.</string>
+    <string name="coach_credit_returned">ເຄຣດິດເຊດຊັນຂອງທ່ານຖືກສົ່ງຄືນແລ້ວ.</string>
+    <string name="coach_no_credit_used">ບໍ່ໄດ້ໃຊ້ເຄຣດິດ.</string>
+    <string name="coach_error_no_credits">AI Coach ບໍ່ໄດ້ເລີ່ມ ເພາະທ່ານບໍ່ມີເຊດຊັນເຫຼືອ.</string>
+    <string name="coach_error_meeting_over">AI Coach ບໍ່ໄດ້ເລີ່ມ ເພາະບັອດບໍ່ໄດ້ຢູ່ໃນກອງປະຊຸມແລ້ວ.</string>
+    <string name="coach_error_generic">AI Coach ເລີ່ມບໍ່ໄດ້. ກວດສອບການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="coach_join_hint">ຄຳແນະນຳຈະປາກົດໃນແອັບນີ້ ທີ່ແຖບບົດຖອດຄວາມຂອງກອງປະຊຸມ. ອະນຸຍາດບັອດເມື່ອມັນຂໍເຂົ້າຮ່ວມ.</string>
+    <string name="coach_delayed_language">ໃນພາສານີ້ ບົດຖອດຄວາມສົດຈະມາຊ້າຫຼາຍນາທີ ດັ່ງນັ້ນຄຳແນະນຳກໍຈະຊ້າຕາມໄປດ້ວຍ.</string>
+</resources>

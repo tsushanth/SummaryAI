@@ -5,6 +5,8 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -21,7 +23,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
@@ -34,12 +38,15 @@ import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.accompanist.permissions.shouldShowRationale
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.service.RecordingCheck
+import com.kreativekoala.summaryai.service.RecordingProblem
+import com.kreativekoala.summaryai.ui.components.ConfirmDeleteAudioDialog
 import com.kreativekoala.summaryai.ui.components.LiveWaveform
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
 import com.kreativekoala.summaryai.ui.theme.RecordingRed
-import com.kreativekoala.ratingkit.RatingKit
-import androidx.compose.ui.platform.LocalContext
-import android.app.Activity
+import com.kreativekoala.summaryai.service.review.ReviewAsk
+import com.kreativekoala.summaryai.service.activation.Activation
+import androidx.compose.runtime.saveable.rememberSaveable
 
 /**
  * Live Transcribe is hidden on Android for now: Android's audio system
@@ -55,20 +62,33 @@ fun RecordingScreen(
     viewModel: RecordingViewModel = hiltViewModel(),
     onRecordingComplete: (String) -> Unit,
     onCancel: () -> Unit,
+    onOpenSample: () -> Unit = {},
     showAsTab: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val recordingState = uiState.recordingState
 
-    // Permission handling
-    val microphonePermission = rememberPermissionState(Manifest.permission.RECORD_AUDIO)
+    var micDenied by rememberSaveable { mutableStateOf(false) }
 
-    // Handle upload completion
-    val activity = LocalContext.current as? Activity
+    // Permission handling. A grant that answers a record tap starts the recording (the view model remembers the tap);
+    // the separate "Grant permission" button only allows the microphone.
+    val microphonePermission = rememberPermissionState(Manifest.permission.RECORD_AUDIO) { granted ->
+        viewModel.onMicPermission(granted)
+        micDenied = !granted
+    }
+
+    // Funnel: the first-run prompt is on screen (once per install; the tracker de-dupes).
+    val promptVisible = uiState.firstRun && !recordingState.isRecording && !uiState.isUploading
+    LaunchedEffect(promptVisible) {
+        if (promptVisible) Activation.track { firstRunPromptShown() }
+    }
+
+    // Handle upload completion. No review ask here: there is no transcript or summary yet (see ReviewAsk).
     LaunchedEffect(uiState.uploadedRecordingId) {
         uiState.uploadedRecordingId?.let { recordingId ->
-            // Success peak — a recording made it all the way to the backend.
-            RatingKit.trackAction(activity)
+            // Consume first: a first-run user has no list screen under Record, so Back from the detail returns here and
+            // would otherwise re-fire this effect and bounce straight forward again.
+            viewModel.onUploadedRecordingHandled(recordingId)
             onRecordingComplete(recordingId)
         }
     }
@@ -78,6 +98,7 @@ fun RecordingScreen(
     LaunchedEffect(uiState.error, recordingState.error) {
         val error = uiState.error ?: recordingState.error
         error?.let {
+            ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }
@@ -94,6 +115,31 @@ fun RecordingScreen(
         ),
         label = "pulse_scale"
     )
+
+    // "Record again" deletes the held audio, so it asks first; saying no returns to the choice.
+    var confirmRecordAgain by rememberSaveable { mutableStateOf(false) }
+    val heldRecording = uiState.held?.takeIf { recordingState.isRecording }
+    // A recording stopped elsewhere while the question was open must not leave it waiting for the next one.
+    LaunchedEffect(uiState.held == null) { if (uiState.held == null) confirmRecordAgain = false }
+    heldRecording?.let { held ->
+        if (confirmRecordAgain) {
+            ConfirmDeleteAudioDialog(
+                onDelete = {
+                    confirmRecordAgain = false
+                    viewModel.recordAgain()
+                },
+                onKeep = { confirmRecordAgain = false }
+            )
+        } else {
+            RecordingCheckDialog(
+                held = held,
+                onKeepGoing = viewModel::keepGoing,
+                onRecordAgain = { confirmRecordAgain = true },
+                onUploadAnyway = viewModel::uploadAnyway,
+                onDismiss = viewModel::dismissRecordingCheck
+            )
+        }
+    }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -117,8 +163,19 @@ fun RecordingScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                // Edge to edge: nothing moves out of the keyboard's way unless asked to.
+                .consumeWindowInsets(paddingValues)
+                .imePadding()
         ) {
-            if (!microphonePermission.status.isGranted) {
+            if (!microphonePermission.status.isGranted && uiState.firstRun && !micDenied) {
+                FirstRunRecordPrompt(
+                    onRecord = {
+                        viewModel.onRecordTapped(needsPermission = true)
+                        microphonePermission.launchPermissionRequest()
+                    },
+                    onOpenSample = onOpenSample
+                )
+            } else if (!microphonePermission.status.isGranted) {
                 // Permission not granted
                 PermissionRequest(
                     shouldShowRationale = microphonePermission.status.shouldShowRationale,
@@ -132,7 +189,12 @@ fun RecordingScreen(
                 ReadyToRecordContentIOS(
                     title = uiState.title,
                     onTitleChange = viewModel::updateTitle,
-                    onStartRecording = viewModel::startRecording
+                    onStartRecording = {
+                        viewModel.onRecordTapped()
+                        viewModel.startRecording()
+                    },
+                    firstRun = uiState.firstRun,
+                    onOpenSample = onOpenSample
                 )
             } else {
                 // Recording in progress
@@ -142,6 +204,7 @@ fun RecordingScreen(
                     amplitudes = recordingState.amplitudes,
                     title = uiState.title,
                     pulseScale = if (!recordingState.isPaused) pulseScale else 1f,
+                    silenceWarning = uiState.silenceWarning,
                     liveTranscribeEnabled = uiState.liveTranscribeEnabled,
                     liveTranscript = uiState.liveTranscript,
                     liveTranscribeError = uiState.liveTranscribeError,
@@ -152,6 +215,102 @@ fun RecordingScreen(
                     onStop = viewModel::stopAndUpload
                 )
             }
+        }
+    }
+}
+
+/** Stop found nothing worth uploading. Nothing has been deleted; dismissing leaves the recording paused. */
+@Composable
+private fun RecordingCheckDialog(
+    held: HeldRecording,
+    onKeepGoing: () -> Unit,
+    onRecordAgain: () -> Unit,
+    onUploadAnyway: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val short = held.problem == RecordingProblem.TOO_SHORT
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(stringResource(if (short) R.string.recording_check_short_title else R.string.recording_check_silent_title))
+        },
+        text = {
+            Text(
+                if (short) {
+                    stringResource(R.string.recording_check_short_message, RecordingCheck.MIN_SECONDS)
+                } else {
+                    stringResource(R.string.recording_check_silent_message)
+                }
+            )
+        },
+        confirmButton = {
+            Button(onClick = onKeepGoing) { Text(stringResource(R.string.recording_check_keep_going)) }
+        },
+        dismissButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = onRecordAgain) { Text(stringResource(R.string.recording_check_record_again)) }
+                if (held.canUploadAnyway) {
+                    TextButton(onClick = onUploadAnyway) {
+                        Text(stringResource(R.string.recording_check_upload_anyway))
+                    }
+                }
+            }
+        }
+    )
+}
+
+/**
+ * First run, microphone not yet allowed: one line saying what to do, one big record button, one short consent line
+ * and a way to see the product's output first. Tapping record asks for the microphone; once allowed, the recording starts
+ * (see RecordingViewModel.onMicPermission).
+ */
+@Composable
+private fun FirstRunRecordPrompt(
+    onRecord: () -> Unit,
+    onOpenSample: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = stringResource(R.string.first_run_prompt),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(40.dp))
+        val recordDescription = stringResource(R.string.first_run_record)
+        Surface(
+            onClick = onRecord,
+            modifier = Modifier
+                .size(96.dp)
+                .semantics { contentDescription = recordDescription },
+            shape = CircleShape,
+            color = RecordingRed,
+            shadowElevation = 4.dp
+        ) {
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
+                Icon(
+                    imageVector = Icons.Default.Mic,
+                    contentDescription = null,
+                    modifier = Modifier.size(44.dp),
+                    tint = Color.White
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = stringResource(R.string.first_run_mic_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        TextButton(onClick = onOpenSample, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.first_run_see_sample))
         }
     }
 }
@@ -214,12 +373,17 @@ private fun ReadyToRecordContent(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReadyToRecordContentIOS(
     title: String,
     onTitleChange: (String) -> Unit,
-    onStartRecording: () -> Unit
+    onStartRecording: () -> Unit,
+    firstRun: Boolean = false,
+    onOpenSample: () -> Unit = {}
 ) {
+    // While the title is being typed only the field and the record button need the room.
+    val typing = WindowInsets.isImeVisible
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -227,6 +391,16 @@ private fun ReadyToRecordContentIOS(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(modifier = Modifier.height(16.dp))
+
+        if (firstRun && !typing) {
+            Text(
+                text = stringResource(R.string.first_run_prompt),
+                style = MaterialTheme.typography.titleMedium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+        }
 
         // Recording Title input
         Text(
@@ -253,26 +427,28 @@ private fun ReadyToRecordContentIOS(
 
         Spacer(modifier = Modifier.weight(1f))
 
-        // Large timer display (00:00)
-        Text(
-            text = "00 : 00",
-            style = MaterialTheme.typography.displayLarge.copy(
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Light,
-                letterSpacing = 8.sp
-            ),
-            color = MaterialTheme.colorScheme.onSurface
-        )
+        if (!typing) {
+            // Large timer display (00:00)
+            Text(
+                text = "00 : 00",
+                style = MaterialTheme.typography.displayLarge.copy(
+                    fontWeight = androidx.compose.ui.text.font.FontWeight.Light,
+                    letterSpacing = 8.sp
+                ),
+                color = MaterialTheme.colorScheme.onSurface
+            )
 
-        Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-        // Ready to record text
-        Text(
-            text = stringResource(R.string.ready_to_record),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            // Ready to record text
+            Text(
+                text = stringResource(R.string.ready_to_record),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
+        }
 
         // Large red circular record button
         val startDescription = stringResource(R.string.start_recording)
@@ -305,10 +481,18 @@ private fun ReadyToRecordContentIOS(
             }
         }
 
+        if (firstRun && !typing) {
+            Spacer(modifier = Modifier.height(8.dp))
+            TextButton(onClick = onOpenSample, modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.first_run_see_sample))
+            }
+        }
+
         Spacer(modifier = Modifier.weight(1f))
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecordingContent(
     durationSeconds: Int,
@@ -316,6 +500,7 @@ private fun RecordingContent(
     amplitudes: List<Float>,
     title: String,
     pulseScale: Float,
+    silenceWarning: Boolean,
     liveTranscribeEnabled: Boolean,
     liveTranscript: String,
     liveTranscribeError: String?,
@@ -325,83 +510,115 @@ private fun RecordingContent(
     onResume: () -> Unit,
     onStop: () -> Unit
 ) {
+    // While the title is being typed the waveform makes way, and Pause and Stop stay above the keyboard.
+    val typing = WindowInsets.isImeVisible
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
+            .padding(horizontal = 24.dp, vertical = if (typing) 8.dp else 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Live Transcribe toggle — hidden on Android (see LIVE_TRANSCRIBE_ENABLED).
-        if (LIVE_TRANSCRIBE_ENABLED) {
+        // Everything above the buttons scrolls when the screen is too short for it; the buttons never leave the screen.
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // Live Transcribe toggle — hidden on Android (see LIVE_TRANSCRIBE_ENABLED).
+            if (LIVE_TRANSCRIBE_ENABLED) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(R.string.live_transcribe),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = liveTranscribeEnabled,
+                        onCheckedChange = onLiveTranscribeToggle
+                    )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            // Recording indicator
             Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
             ) {
-                Text(
-                    text = stringResource(R.string.live_transcribe),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f)
+                Box(
+                    modifier = Modifier
+                        .size(12.dp)
+                        .scale(pulseScale)
+                        .clip(CircleShape)
+                        .background(if (isPaused) MaterialTheme.colorScheme.onSurfaceVariant else RecordingRed)
                 )
-                Switch(
-                    checked = liveTranscribeEnabled,
-                    onCheckedChange = onLiveTranscribeToggle
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = if (isPaused) stringResource(R.string.recording_state_paused) else stringResource(R.string.recording_state_recording),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = if (isPaused) MaterialTheme.colorScheme.onSurfaceVariant else RecordingRed
                 )
             }
-            Spacer(modifier = Modifier.height(16.dp))
-        }
 
-        // Recording indicator
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(12.dp)
-                    .scale(pulseScale)
-                    .clip(CircleShape)
-                    .background(if (isPaused) MaterialTheme.colorScheme.onSurfaceVariant else RecordingRed)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.height(if (typing) 8.dp else 24.dp))
+
+            // Duration
             Text(
-                text = if (isPaused) stringResource(R.string.recording_state_paused) else stringResource(R.string.recording_state_recording),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (isPaused) MaterialTheme.colorScheme.onSurfaceVariant else RecordingRed
+                text = formatDuration(durationSeconds),
+                style = MaterialTheme.typography.displayMedium
             )
+
+            // Exactly-zero level for ~10 s: the microphone gives nothing. Wording is pending owner approval.
+            if (silenceWarning) {
+                Spacer(modifier = Modifier.height(12.dp))
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.errorContainer
+                ) {
+                    Text(
+                        text = RecordingCheck.LIVE_SILENCE_WARNING_TEXT,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(if (typing) 8.dp else 32.dp))
+
+            // Title input
+            OutlinedTextField(
+                value = title,
+                onValueChange = onTitleChange,
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.recording_title)) },
+                placeholder = { Text(stringResource(R.string.untitled_recording)) },
+                shape = MaterialTheme.shapes.medium,
+                singleLine = true
+            )
+
+            if (!typing) {
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Waveform
+                LiveWaveform(
+                    amplitudes = amplitudes,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp)
+                )
+            }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
-
-        // Duration
-        Text(
-            text = formatDuration(durationSeconds),
-            style = MaterialTheme.typography.displayMedium
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Title input
-        OutlinedTextField(
-            value = title,
-            onValueChange = onTitleChange,
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.recording_title)) },
-            placeholder = { Text(stringResource(R.string.untitled_recording)) },
-            shape = MaterialTheme.shapes.medium,
-            singleLine = true
-        )
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Waveform
-        LiveWaveform(
-            amplitudes = amplitudes,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(120.dp)
-        )
-
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(8.dp))
 
         // Control buttons
         Row(
@@ -473,7 +690,7 @@ private fun RecordingContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(if (typing) 0.dp else 32.dp))
     }
 }
 

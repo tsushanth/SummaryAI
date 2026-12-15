@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Dinlemek için mikrofon izni gerekiyor.</string>
+    <string name="voice_heard_nothing">Hiçbir şey duymadım.</string>
+    <string name="voice_recognition_unavailable">Konuşma tanıma bu telefonda kullanılamıyor.</string>
+    <string name="voice_listening_failed">Dinleme başarısız oldu. Tekrar deneyin.</string>
+    <string name="speech_error_unavailable">Konuşma tanıma bu cihazda kullanılamıyor</string>
+    <string name="coach_unlock_credits_failed">Krediler açılamadı: %1$s</string>
+    <string name="coach_subscription_unavailable">Abonelik henüz kullanılamıyor. Lütfen biraz sonra tekrar deneyin.</string>
+</resources>

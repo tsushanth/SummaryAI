@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">الاجتماع بلغة %1$s؟ اضغط لاستخدامها.</string>
+    <string name="meeting_language_suggest_note">اختيار لغة يثبّت النص النهائي على هذه اللغة، وقد تصل الترجمة الفورية متأخرة عدة دقائق. أبقِ الاكتشاف التلقائي للاجتماعات متعددة اللغات.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Қорытындыларды басқа жерге жіберу</string>
+    <string name="integrations_desc">Әр жиналыс өңделгеннен кейін MeetingMind қорытынды мен әрекеттер тізімін Webhook, Slack немесе Notion қызметіне жібере алады. Құпиялар шифрланған күйде сақталады және қайта көрсетілмейді.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL мекенжайы (https)</string>
+    <string name="integration_webhook_secret">Қол қою құпиясы (міндетті емес)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack кіріс webhook URL мекенжайы</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion интеграция токені</string>
+    <string name="integration_notion_database">Notion дерекқор ID</string>
+    <string name="integration_connected">Қосылған</string>
+    <string name="integration_last_delivery">Соңғы жеткізу: %1$s</string>
+    <string name="integration_leave_to_keep">Ауыстыру үшін жаңа мәнді енгізіңіз</string>
+    <string name="integration_save">Сақтау</string>
+    <string name="integration_test">Сынақ жіберу</string>
+    <string name="integration_remove">Жою</string>
+    <string name="integrations_saved">Сақталды.</string>
+    <string name="integrations_removed">Жойылды.</string>
+    <string name="integrations_test_delivered">Сынақ жеткізілді.</string>
+    <string name="integrations_test_failed">Сынақ сәтсіз аяқталды.</string>
+    <string name="integrations_load_failed">Интеграцияларды жүктеу мүмкін болмады.</string>
+    <string name="integrations_save_failed">Сақтау мүмкін болмады.</string>
+    <string name="integrations_remove_failed">Жою мүмкін болмады.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Кездесуді жазу</string>
+    <string name="widget_record_label">Жазу</string>
+    <string name="widget_description">Жазуды басты экраннан бастаңыз</string>
+    <string name="analytics_title">Сөйлеу уақыты</string>
+    <string name="analytics_questions">Сұрақтар: %1$d</string>
+    <string name="analytics_words">Сөздер: %1$d</string>
+    <string name="analytics_longest_monologue">Ең ұзақ монолог: %1$s (%2$s)</string>
+</resources>

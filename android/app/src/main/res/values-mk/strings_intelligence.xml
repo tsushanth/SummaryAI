@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Уреди</string>
+    <string name="save">Зачувај</string>
+    <string name="copy">Копирај</string>
+    <string name="todo_assignee">Задолжено лице (по избор)</string>
+    <string name="todo_due_date">Краен рок (по избор)</string>
+    <string name="todo_due_date_pick">Избери датум</string>
+    <string name="todo_due_date_clear">Исчисти датум</string>
+    <string name="todo_due_chip">Рок: %1$s</string>
+    <string name="summary_template_title">Стил на резиме</string>
+    <string name="summary_template_current">Тековен: %1$s</string>
+    <string name="summary_template_not_set">Не е поставен (се користи вашиот стандарден)</string>
+    <string name="summary_template_regenerate">Генерирај го резимето одново</string>
+    <string name="summary_template_regenerating">Се генерира одново…</string>
+    <string name="summary_template_confirm_title">Да се генерира ли резимето одново?</string>
+    <string name="summary_template_confirm_message">Ова ги заменува тековното резиме, клучните точки и акциските задачи со нова верзија во стил %1$s. Ова не може да се врати.</string>
+    <string name="summary_template_regenerate_confirm">Генерирај одново</string>
+    <string name="summary_template_failed">Резимето не можеше да се генерира одново</string>
+    <string name="summary_template_done">Резимето е генерирано одново</string>
+    <string name="summary_template_load_failed">Стиловите на резиме не можеа да се вчитаат</string>
+    <string name="followup_email">Подготви е-пошта за следење</string>
+    <string name="followup_email_title">Е-пошта за следење</string>
+    <string name="followup_email_subject">Наслов</string>
+    <string name="followup_email_body">Содржина</string>
+    <string name="followup_email_drafting">Се подготвува…</string>
+    <string name="followup_email_failed">Е-поштата не можеше да се подготви</string>
+    <string name="followup_email_copied">Е-поштата е копирана</string>
+    <string name="followup_email_send">Испрати</string>
+    <string name="followup_email_no_app">Не е пронајдена апликација за е-пошта</string>
+    <string name="action_items_to_todos">Додај во моите задачи</string>
+    <string name="action_items_to_todos_adding">Се додава…</string>
+    <string name="action_items_to_todos_added">Додадени се %1$d во вашите задачи</string>
+    <string name="action_items_to_todos_added_skipped">Додадени се %1$d во вашите задачи (%2$d веќе постојат)</string>
+    <string name="action_items_to_todos_none_new">Сите акциски задачи се веќе во вашите задачи</string>
+    <string name="action_items_to_todos_failed">Акциските задачи не можеа да се додадат во задачите</string>
+    <string name="chat_all_meetings">Прашај низ сите состаноци</string>
+    <string name="chat_all_meetings_title">Прашајте ги вашите состаноци</string>
+    <string name="chat_all_meetings_placeholder">на пр. Што одлучивме за цените?</string>
+    <string name="chat_all_meetings_empty_title">Прашајте низ сите ваши состаноци</string>
+    <string name="chat_all_meetings_empty_message">Одговорите доаѓаат од вашите резимеа и транскрипти, со врски до состаноците од кои потекнуваат.</string>
+    <string name="chat_all_meetings_sources">Извори</string>
+    <string name="chat_all_meetings_failed">Не доби одговор. Обидете се повторно.</string>
+    <string name="chat_all_meetings_send">Испрати</string>
+    <string name="settings_default_template">Стандарден стил на резиме</string>
+    <string name="settings_default_template_hint">Се користи за нови снимки, освен ако не изберете стил за одредена снимка</string>
+</resources>

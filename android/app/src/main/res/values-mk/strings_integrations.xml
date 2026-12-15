@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Испраќајте резимеа на друго место</string>
+    <string name="integrations_desc">Откако ќе се обработи секој состанок, MeetingMind може да го испрати резимето и акциските ставки до Webhook, Slack или Notion. Тајните се чуваат шифрирани и никогаш повторно не се прикажуваат.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL на Webhook (https)</string>
+    <string name="integration_webhook_secret">Тајна за потпишување (по избор)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack URL на дојдовен Webhook</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Токен за интеграција со Notion</string>
+    <string name="integration_notion_database">ID на базата на податоци во Notion</string>
+    <string name="integration_connected">Поврзано</string>
+    <string name="integration_last_delivery">Последна испорака: %1$s</string>
+    <string name="integration_leave_to_keep">Внесете нова вредност за замена</string>
+    <string name="integration_save">Зачувај</string>
+    <string name="integration_test">Испрати тест</string>
+    <string name="integration_remove">Отстрани</string>
+    <string name="integrations_saved">Зачувано.</string>
+    <string name="integrations_removed">Отстрането.</string>
+    <string name="integrations_test_delivered">Тестот е испорачан.</string>
+    <string name="integrations_test_failed">Тестот не успеа.</string>
+    <string name="integrations_load_failed">Интеграциите не можеа да се вчитаат.</string>
+    <string name="integrations_save_failed">Не можеше да се зачува.</string>
+    <string name="integrations_remove_failed">Не можеше да се отстрани.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Снимај состанок</string>
+    <string name="widget_record_label">Сними</string>
+    <string name="widget_description">Започнете снимање од почетниот екран</string>
+    <string name="analytics_title">Време на говор</string>
+    <string name="analytics_questions">Прашања: %1$d</string>
+    <string name="analytics_words">Зборови: %1$d</string>
+    <string name="analytics_longest_monologue">Најдолг монолог: %1$s (%2$s)</string>
+</resources>

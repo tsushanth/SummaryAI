@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Įrašykite 30 sekundžių bet ko, net ir savo kalbą, ir stebėkite, kaip atsiranda jūsų santrauka.</string>
+    <string name="first_run_mic_note">Mikrofoną naudojame tik tada, kai įrašote.</string>
+    <string name="first_run_record">Bakstelėkite, kad įrašytumėte</string>
+    <string name="first_run_see_sample">Arba pirmiausia peržiūrėkite pavyzdinį susitikimą</string>
+    <string name="sample_cta_title">Dabar išbandykite savo</string>
+    <string name="sample_cta_button">Įrašyti savo</string>
+    <string name="sample_chat_locked">Įrašykite savo susitikimą, kad galėtumėte užduoti klausimų apie jį.</string>
+    <string name="sample_badge">Pavyzdys, išgalvotas</string>
+</resources>

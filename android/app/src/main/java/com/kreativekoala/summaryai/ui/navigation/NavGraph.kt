@@ -29,6 +29,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -47,7 +49,10 @@ import com.kreativekoala.summaryai.ui.calendar.CalendarIntegrationScreen
 import com.kreativekoala.summaryai.ui.integrations.IntegrationsScreen
 import com.kreativekoala.summaryai.ui.meetings.JoinMeetingScreen
 import com.kreativekoala.summaryai.ui.meetings.MeetingsScreen
+import com.kreativekoala.summaryai.ui.onboarding.FirstRunRouting
 import com.kreativekoala.summaryai.ui.onboarding.OnboardingScreen
+import com.kreativekoala.summaryai.data.sample.SampleMeeting
+import com.kreativekoala.summaryai.service.activation.Activation
 import com.kreativekoala.summaryai.ui.phone.PhoneScreen
 import com.kreativekoala.summaryai.ui.recording.RecordingScreen
 import com.kreativekoala.summaryai.ui.livecaption.LiveCaptionScreen
@@ -102,7 +107,8 @@ data class BottomNavItem(
     val icon: NavIcon
 )
 
-val bottomNavItems = listOf(
+/** The Phone tab exists only while the server says this account has phone calls (service/PhoneAvailability). */
+fun bottomNavItems(phoneEnabled: Boolean): List<BottomNavItem> = listOfNotNull(
     BottomNavItem(
         screen = Screen.Recordings,
         titleRes = R.string.recordings,
@@ -122,7 +128,7 @@ val bottomNavItems = listOf(
         screen = Screen.Phone,
         titleRes = R.string.phone,
         icon = NavIcon.Vector(Icons.Filled.Phone, Icons.Outlined.Phone)
-    ),
+    ).takeIf { phoneEnabled },
     BottomNavItem(
         screen = Screen.Settings,
         titleRes = R.string.settings,
@@ -134,18 +140,28 @@ val bottomNavItems = listOf(
 fun MeetingMindNavGraph(
     isAuthenticated: Boolean,
     hasCompletedOnboarding: Boolean,
+    // True only when the signed-in account has no email at all (then, and only then, ask for it).
+    emailMissing: Boolean = false,
+    // Called once when a brand-new signed-in user lands on Record: seeds the sample, marks onboarding done.
+    onFirstRunStarted: () -> Unit = {},
     // Set by the quick-settings tile / home-screen widget; consumed once.
     startRecordingRequested: Boolean = false,
     onStartRecordingHandled: () -> Unit = {},
+    phoneEnabled: Boolean = false,
+    // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
+    calendarReturnPending: Boolean = false,
     navController: NavHostController = rememberNavController()
 ) {
     // Only compute startDestination once on initial composition.
     // Subsequent state changes are handled by the LaunchedEffect below.
     val startDestination = remember {
-        when {
-            !isAuthenticated -> Screen.Auth.route
-            !hasCompletedOnboarding -> Screen.Onboarding.route
-            else -> Screen.Recordings.route
+        FirstRunRouting.target(isAuthenticated, hasCompletedOnboarding, emailMissing)
+    }
+
+    // A brand-new user starts on Record (see FirstRunRouting); do the one-time first-run setup as they land there.
+    LaunchedEffect(isAuthenticated, hasCompletedOnboarding, emailMissing) {
+        if (FirstRunRouting.isFirstRun(isAuthenticated, hasCompletedOnboarding) && !emailMissing) {
+            onFirstRunStarted()
         }
     }
 
@@ -159,17 +175,20 @@ fun MeetingMindNavGraph(
 
     // Navigate when auth state changes - must handle transition from unauthenticated to authenticated
     LaunchedEffect(isAuthenticated, hasCompletedOnboarding) {
-        val targetRoute = when {
-            !isAuthenticated -> Screen.Auth.route
-            !hasCompletedOnboarding -> Screen.Onboarding.route
-            else -> Screen.Recordings.route
-        }
+        val targetRoute = FirstRunRouting.target(isAuthenticated, hasCompletedOnboarding, emailMissing)
         val currentRoute = navController.currentDestination?.route
 
         android.util.Log.i("NavGraph", "Auth state changed: isAuth=$isAuthenticated, hasOnboarding=$hasCompletedOnboarding, currentRoute=$currentRoute, targetRoute=$targetRoute")
 
+        // First run: signed in but not onboarded. Skip the old slides and go straight to Record (or to the
+        // email screen when the account has no email).
+        if (isAuthenticated && !hasCompletedOnboarding && currentRoute == Screen.Auth.route) {
+            navController.navigate(targetRoute) {
+                popUpTo(Screen.Auth.route) { inclusive = true }
+            }
+        }
         // If authenticated and should be on recordings, navigate there from auth or onboarding
-        if (isAuthenticated && hasCompletedOnboarding) {
+        else if (isAuthenticated && hasCompletedOnboarding) {
             if (currentRoute == Screen.Auth.route) {
                 android.util.Log.i("NavGraph", "Navigating from auth to recordings")
                 navController.navigate(Screen.Recordings.route) {
@@ -194,6 +213,30 @@ fun MeetingMindNavGraph(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
+    // The NavHost below sets its graph only once the Scaffold lays it out; a link that starts the app arrives earlier.
+    val graphReady = navBackStackEntry != null
+    LaunchedEffect(calendarReturnPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (calendarReturnPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.CalendarIntegration.route) { launchSingleTop = true }
+        }
+    }
+
+    // Activation funnel: leaving the first-run Record screen without ever tapping record counts as a skip.
+    var previousRoute by remember { mutableStateOf<String?>(null) }
+    val openedSample = navBackStackEntry?.arguments?.getString("recordingId") == SampleMeeting.ID
+    LaunchedEffect(currentDestination?.route, openedSample) {
+        val route = currentDestination?.route
+        if (previousRoute == Screen.Recording.route && route != null && route != Screen.Recording.route) {
+            val to = when {
+                openedSample -> "sample"
+                route == Screen.Recordings.route -> "list"
+                else -> "other"
+            }
+            Activation.track { leftFirstRunPrompt(to) }
+        }
+        previousRoute = route
+    }
+
     // State for handling tab re-selection (scroll-to-top behavior)
     val tabReselectionState = remember { TabReselectionState() }
 
@@ -213,7 +256,7 @@ fun MeetingMindNavGraph(
             bottomBar = {
                 if (showBottomNav) {
                     NavigationBar {
-                        bottomNavItems.forEach { item ->
+                        bottomNavItems(phoneEnabled).forEach { item ->
                             val selected = currentDestination?.hierarchy?.any {
                                 it.route == item.screen.route
                             } == true
@@ -274,7 +317,7 @@ fun MeetingMindNavGraph(
                 AuthScreen(
                     onAuthSuccess = {
                         navController.navigate(
-                            if (hasCompletedOnboarding) Screen.Recordings.route else Screen.Onboarding.route
+                            FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, emailMissing)
                         ) {
                             popUpTo(Screen.Auth.route) { inclusive = true }
                         }
@@ -284,10 +327,11 @@ fun MeetingMindNavGraph(
 
             // Onboarding
             composable(Screen.Onboarding.route) {
+                // Email-only screen: reached only for an account with no email on file.
                 OnboardingScreen(
-                    // No paywall after onboarding: go straight to the recordings list.
                     onComplete = {
-                        navController.navigate(Screen.Recordings.route) {
+                        onFirstRunStarted()
+                        navController.navigate(Screen.Recording.route) {
                             popUpTo(Screen.Onboarding.route) { inclusive = true }
                         }
                     }
@@ -323,7 +367,13 @@ fun MeetingMindNavGraph(
                 val recordingId = backStackEntry.arguments?.getString("recordingId") ?: return@composable
                 RecordingDetailScreen(
                     recordingId = recordingId,
-                    onNavigateBack = { navController.popBackStack() }
+                    onNavigateBack = { navController.popBackStack() },
+                    onRecordYours = {
+                        navController.navigate(Screen.Recording.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
 
@@ -336,6 +386,9 @@ fun MeetingMindNavGraph(
                         }
                     },
                     onCancel = { navController.navigate(Screen.Recordings.route) },
+                    onOpenSample = {
+                        navController.navigate(Screen.RecordingDetail.createRoute(SampleMeeting.ID))
+                    },
                     showAsTab = true
                 )
             }
@@ -424,13 +477,23 @@ fun MeetingMindNavGraph(
                 )
             }
 
-            // Phone
+            // Phone. The route stays registered while phone calls are off, so a restored back stack or a leftover
+            // navigation to it cannot crash; it goes to the recordings list instead.
             composable(Screen.Phone.route) {
-                PhoneScreen(
-                    onRecordingClick = { recordingId ->
-                        navController.navigate(Screen.RecordingDetail.createRoute(recordingId))
+                if (phoneEnabled) {
+                    PhoneScreen(
+                        onRecordingClick = { recordingId ->
+                            navController.navigate(Screen.RecordingDetail.createRoute(recordingId))
+                        }
+                    )
+                } else {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Recordings.route) {
+                            popUpTo(Screen.Phone.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
                     }
-                )
+                }
             }
 
             // Settings

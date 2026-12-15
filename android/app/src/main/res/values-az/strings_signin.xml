@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Giriş qəbul edilmədi (%1$s). Yenidən cəhd edin.</string>
+    <string name="calendar_return_connected">%1$s qoşuldu.</string>
+    <string name="calendar_return_cancelled">Təqvim qoşulmadı: giriş icazəsi verilmədi.</string>
+    <string name="calendar_return_expired">Təqvim qoşulmadı: giriş çox uzun çəkdi və ya artıq istifadə olunub. Yenidən qoşulun.</string>
+    <string name="calendar_return_admin_approval">İş və ya məktəb hesabınız üçün administrator Meeting Mind tətbiqini təsdiqləməlidir. IT komandanızdan xahiş edin və ya şəxsi hesab qoşun.</string>
+    <string name="calendar_return_failed">Təqvim qoşulmadı. Bir neçə dəqiqədən sonra yenidən cəhd edin.</string>
+    <string name="calendar_no_browser">Giriş səhifəsini açmaq üçün veb brauzer tapılmadı.</string>
+</resources>

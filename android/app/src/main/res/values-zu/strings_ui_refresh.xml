@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Izinto okumele zenziwe</string>
+    <string name="ui_notes">Amanothi</string>
+    <string name="ui_loading">Iyalayisha</string>
+    <string name="ui_transcript_jump_to">Eya ku-%1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s ngo-%2$s: %3$s</string>
+    <string name="ui_speakers_label">Izikhulumi</string>
+    <string name="ui_no_recordings_title">Awekho amarekhodi okwamanje</string>
+    <string name="ui_no_results_title">Awekho amarekhodi ahambisanayo</string>
+    <string name="ui_clear_search">Cisha usesho</string>
+    <string name="ui_detailed_summary">Isifinyezo esinemininingwane</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ເບີຂອງຂ້ອຍ</string>
+    <string name="phone_own_title">ເບີຂອງທ່ານເອງພ້ອມເອເຈັນໂທລະສັບ</string>
+    <string name="phone_own_intro">ຮັບເບີໃນສະຫະລັດອາເມລິກາ ຫຼື ການາດາ. ອະທິບາຍສິ່ງທີ່ທ່ານຕ້ອງການດ້ວຍຄຳເວົ້າຂອງທ່ານເອງ ແລ້ວເອເຈັນຈະຮັບສາຍແທນ. ທ່ານຈະໄດ້ຮັບບົດສະຫຼຸບ ແລະ ຂໍ້ຄວາມຖອດສຽງຂອງທຸກການໂທ.</string>
+    <string name="phone_trial_offer">ທົດລອງໃຊ້ຟຣີ: %1$d ວັນ ພ້ອມ %2$d ນາທີເອເຈັນ. ບໍ່ຕ້ອງຈ່າຍເງິນ.</string>
+    <string name="phone_number_country">ປະເທດຂອງເບີ</string>
+    <string name="phone_number_area_code">ລະຫັດພື້ນທີ່ (ບໍ່ບັງຄັບ)</string>
+    <string name="phone_number_get">ຮັບເບີຂອງຂ້ອຍ</string>
+    <string name="phone_trial_confirm_title">ເລີ່ມທົດລອງໃຊ້ຟຣີບໍ?</string>
+    <string name="phone_trial_confirm_body">ເບີໃໝ່ຈະຖືກຕັ້ງຄ່າໃຫ້ທ່ານດຽວນີ້. ໄລຍະທົດລອງໃຊ້ແມ່ນ %1$d ວັນ ແລະ ລວມ %2$d ນາທີເອເຈັນ. ເມື່ອໝົດໄລຍະທົດລອງ ຫຼື ໃຊ້ນາທີໝົດ, ເບີຈະຖືກປ່ອຍຄືນ ແລະ ບໍ່ສາມາດກູ້ຄືນໄດ້.</string>
+    <string name="phone_trial_start">ເລີ່ມທົດລອງ</string>
+    <string name="phone_trial_status">ທົດລອງໃຊ້ຟຣີເຖິງ %1$s. ນາທີເອເຈັນທີ່ເຫຼືອ: %2$d</string>
+    <string name="phone_plan_status">ນາທີເອເຈັນທີ່ເຫຼືອ: %1$d. ນາທີໂທທີ່ເຫຼືອ: %2$d</string>
+    <string name="phone_plan_includes">ລວມ %1$d ນາທີໂທ ແລະ %2$d ນາທີເອເຈັນໃນແຕ່ລະຮອບການເກັບເງິນ.</string>
+    <string name="phone_subscribe">ສະໝັກໃນລາຄາ %1$s</string>
+    <string name="phone_trial_end">ສິ້ນສຸດການທົດລອງ</string>
+    <string name="phone_trial_end_title">ສິ້ນສຸດການທົດລອງໃຊ້ຟຣີບໍ?</string>
+    <string name="phone_trial_end_body">ເບີ ແລະ ເອເຈັນຂອງທ່ານຈະຖືກລຶບດຽວນີ້. ບໍ່ສາມາດກູ້ເບີຄືນໄດ້. ການໂທ ແລະ ການບັນທຶກທີ່ຜ່ານມາຂອງທ່ານຍັງຄົງຢູ່.</string>
+    <string name="phone_trial_ended">ການທົດລອງໃຊ້ຟຣີຂອງທ່ານສິ້ນສຸດແລ້ວ. ການໂທ ແລະ ການບັນທຶກທີ່ຜ່ານມາຂອງທ່ານຍັງຄົງຢູ່ໃນແອັບ.</string>
+    <string name="phone_number_removing">ກຳລັງລຶບເບີຂອງທ່ານ.</string>
+    <string name="phone_own_number_label">ເບີ Meeting Mind ຂອງທ່ານ</string>
+    <string name="phone_number_answers_agent">ເອເຈັນຂອງທ່ານຈະຮັບສາຍທີ່ໂທຫາເບີນີ້.</string>
+    <string name="phone_number_rings_you">ສາຍທີ່ໂທຫາເບີນີ້ຈະດັງທີ່ໂທລະສັບຂອງທ່ານ.</string>
+    <string name="phone_agent_title">ເອເຈັນໂທລະສັບ</string>
+    <string name="phone_agent_prompt_label">ທ່ານຕ້ອງການໃຫ້ເອເຈັນເຮັດຫຍັງ?</string>
+    <string name="phone_agent_prompt_hint">ຕົວຢ່າງ: ຮັບຂໍ້ຄວາມ ແລະ ຖາມຊື່ຜູ້ໂທ ແລະ ເບີສຳລັບໂທກັບ.</string>
+    <string name="phone_agent_language">ພາສາທີ່ເອເຈັນເວົ້າ</string>
+    <string name="phone_agent_create">ສ້າງເອເຈັນ</string>
+    <string name="phone_agent_saving">ກຳລັງຕັ້ງຄ່າເອເຈັນຂອງທ່ານ. ອາດໃຊ້ເວລາໜຶ່ງນາທີ ຫຼື ຫຼາຍກວ່ານັ້ນ.</string>
+    <string name="phone_agent_delete">ລຶບເອເຈັນ</string>
+    <string name="phone_agent_delete_title">ລຶບເອເຈັນນີ້ບໍ?</string>
+    <string name="phone_agent_delete_body">ສາຍທີ່ໂທຫາເບີຂອງທ່ານຈະດັງທີ່ໂທລະສັບຂອງທ່ານແທນ.</string>
+    <string name="phone_agent_left_out">ເອເຈັນເວົ້າລົມ, ຖາມຄຳຖາມ ແລະ ຮັບຂໍ້ຄວາມ. ສິ່ງອື່ນໆໃນຄຳອະທິບາຍຂອງທ່ານຖືກຕັດອອກ.</string>
+    <string name="phone_agent_results_hint">ການໂທທີ່ເອເຈັນຂອງທ່ານຮັບສາຍຈະປາກົດໃນແຖບການໂທພ້ອມຂໍ້ຄວາມຖອດສຽງ.</string>
+    <string name="phone_call_answered_by_agent">ເອເຈັນຂອງທ່ານຮັບສາຍ</string>
+    <string name="phone_result_collected">ລາຍລະອຽດທີ່ເກັບໄດ້</string>
+    <string name="phone_result_agent">ເອເຈັນ</string>
+    <string name="phone_result_caller">ຜູ້ໂທ</string>
+    <string name="phone_error_trial_used">ການທົດລອງໃຊ້ຟຣີຖືກໃຊ້ໄປແລ້ວ.</string>
+    <string name="phone_error_trial_full">ຕອນນີ້ບໍ່ມີບ່ອນວ່າງສຳລັບການທົດລອງໃຊ້ຟຣີ. ກະລຸນາກວດເບິ່ງອີກຄັ້ງພາຍຫຼັງ.</string>
+    <string name="phone_error_no_number_found">ບໍ່ມີເບີວ່າງໃນພື້ນທີ່ນັ້ນ. ກະລຸນາລອງລະຫັດພື້ນທີ່ອື່ນ.</string>
+    <string name="phone_error_number_pending">ກຳລັງຕັ້ງຄ່າເບີຂອງທ່ານ. ກະລຸນາກວດເບິ່ງອີກຄັ້ງໃນອີກໜຶ່ງນາທີ.</string>
+    <string name="phone_error_number_failed">ບໍ່ສາມາດຕັ້ງຄ່າເບີໄດ້. ກະລຸນາລອງໃໝ່.</string>
+    <string name="phone_error_agent_failed">ບໍ່ສາມາດຕັ້ງຄ່າຕົວແທນໄດ້. ກະລຸນາລອງໃໝ່.</string>
+    <string name="phone_error_agent_not_allowed">ບໍ່ສາມາດໃຊ້ຄຳອະທິບາຍນີ້ໄດ້. ກະລຸນາແກ້ໄຂແລ້ວລອງໃໝ່.</string>
+    <string name="phone_error_agent_language">ກະລຸນາເລືອກພາສາອື່ນສຳລັບຕົວແທນ.</string>
+    <string name="phone_error_agent_limit">ຕອນນີ້ບໍ່ສາມາດປ່ຽນແປງຕົວແທນໄດ້ອີກ. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="phone_error_purchase">ຍັງບໍ່ສາມາດຢືນຢັນການຊື້ໄດ້. ກະລຸນາເປີດໜ້ານີ້ອີກຄັ້ງໃນອີກສອງສາມນາທີ.</string>
+    <string name="phone_error_purchase_in_use">ການຊື້ນັ້ນເປັນຂອງບັນຊີອື່ນ.</string>
+</resources>

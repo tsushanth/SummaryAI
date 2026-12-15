@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">சுருக்கங்களை வேறிடத்திற்கு அனுப்புங்கள்</string>
+    <string name="integrations_desc">ஒவ்வொரு கூட்டமும் செயலாக்கப்பட்ட பிறகு, MeetingMind சுருக்கத்தையும் செயல் பணிகளையும் Webhook, Slack அல்லது Notion-க்கு அனுப்ப முடியும். ரகசியங்கள் குறியாக்கம் செய்யப்பட்டு சேமிக்கப்படும், மீண்டும் காட்டப்படாது.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) முகவரி</string>
+    <string name="integration_webhook_secret">கையொப்ப ரகசியம் (விருப்பத்தேர்வு)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack இன்கமிங் Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ஒருங்கிணைப்பு டோக்கன்</string>
+    <string name="integration_notion_database">Notion தரவுத்தள ID</string>
+    <string name="integration_connected">இணைக்கப்பட்டது</string>
+    <string name="integration_last_delivery">கடைசி அனுப்புதல்: %1$s</string>
+    <string name="integration_leave_to_keep">மாற்ற புதிய மதிப்பை உள்ளிடவும்</string>
+    <string name="integration_save">சேமி</string>
+    <string name="integration_test">சோதனை அனுப்பு</string>
+    <string name="integration_remove">நீக்கு</string>
+    <string name="integrations_saved">சேமிக்கப்பட்டது.</string>
+    <string name="integrations_removed">நீக்கப்பட்டது.</string>
+    <string name="integrations_test_delivered">சோதனை அனுப்பப்பட்டது.</string>
+    <string name="integrations_test_failed">சோதனை தோல்வியடைந்தது.</string>
+    <string name="integrations_load_failed">ஒருங்கிணைப்புகளை ஏற்ற முடியவில்லை.</string>
+    <string name="integrations_save_failed">சேமிக்க முடியவில்லை.</string>
+    <string name="integrations_remove_failed">நீக்க முடியவில்லை.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">கூட்டத்தைப் பதிவு செய்</string>
+    <string name="widget_record_label">பதிவு செய்</string>
+    <string name="widget_description">உங்கள் முகப்புத் திரையிலிருந்தே பதிவைத் தொடங்குங்கள்</string>
+    <string name="analytics_title">பேசிய நேரம்</string>
+    <string name="analytics_questions">கேள்விகள்: %1$d</string>
+    <string name="analytics_words">சொற்கள்: %1$d</string>
+    <string name="analytics_longest_monologue">நீண்ட தனிப்பேச்சு: %1$s (%2$s)</string>
+</resources>

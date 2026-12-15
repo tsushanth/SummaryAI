@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ສັ້ນຫຼາຍ</string>
+    <string name="recording_check_short_message">ການບັນທຶກທີ່ສັ້ນກວ່າ %1$d ວິນາທີຈະບໍ່ຖືກອັບໂຫຼດ. ສືບຕໍ່ເພື່ອເພີ່ມໃສ່ອັນນີ້, ຫຼື ບັນທຶກໃໝ່ເພື່ອແທນທີ່.</string>
+    <string name="recording_check_silent_title">ພວກເຮົາບໍ່ໄດ້ຍິນຫຍັງເລີຍ</string>
+    <string name="recording_check_silent_message">ກວດເບິ່ງວ່າບໍ່ມີຫຍັງປິດໄມໂຄຣໂຟນ ແລະ ໄມໂຄຣໂຟນບໍ່ໄດ້ຖືກປິດຢູ່. ສືບຕໍ່ເພື່ອເພີ່ມໃສ່ອັນນີ້, ຫຼື ບັນທຶກໃໝ່ເພື່ອແທນທີ່.</string>
+    <string name="recording_check_keep_going">ສືບຕໍ່</string>
+    <string name="recording_check_record_again">ບັນທຶກໃໝ່</string>
+    <string name="recording_check_upload_anyway">ອັບໂຫຼດຕໍ່ໄປ</string>
+    <string name="delete_audio_title">ລຶບສຽງນີ້ບໍ?</string>
+    <string name="delete_audio_message">ການບັນທຶກນີ້ຍັງບໍ່ໄດ້ອັບໂຫຼດ. ເມື່ອລຶບແລ້ວຈະບໍ່ສາມາດກູ້ຄືນໄດ້.</string>
+</resources>

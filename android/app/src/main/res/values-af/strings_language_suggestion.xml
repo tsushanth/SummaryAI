@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Vergadering in %1$s? Tik om dit te gebruik.</string>
+    <string name="meeting_language_suggest_note">As jy \'n taal kies, word die finale transkripsie aan daardie taal vasgepen, en regstreekse onderskrifte kan etlike minute laat aankom. Hou Outomaties bespeur vir vergaderings met gemengde tale.</string>
+</resources>

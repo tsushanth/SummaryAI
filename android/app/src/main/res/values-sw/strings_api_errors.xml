@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Rekodi hii haikupatikana.</string>
+    <string name="api_error_recording_not_transcribed">Rekodi hii bado inanukuliwa. Tafadhali jaribu tena baada ya muda mfupi.</string>
+    <string name="api_error_transcript_unavailable">Bado hakuna nakala ya rekodi hii.</string>
+    <string name="api_error_todo_not_found">Kazi hii haikupatikana.</string>
+    <string name="api_error_calendar_provider_unavailable">Mtoa huduma huyu wa kalenda bado hapatikani.</string>
+    <string name="api_error_not_found">Hatukuweza kupata ulichoomba.</string>
+    <string name="api_error_rate_limited">Maombi mengi mno. Tafadhali subiri kidogo kisha ujaribu tena.</string>
+    <string name="api_error_unauthorized">Tafadhali ingia tena ili kuendelea.</string>
+    <string name="api_error_forbidden">Huna ruhusa ya kufikia hili.</string>
+    <string name="api_error_invalid_request">Ombi hilo si halali. Tafadhali liangalie kisha ujaribu tena.</string>
+    <string name="api_error_server">Hitilafu imetokea upande wetu. Tafadhali jaribu tena.</string>
+    <string name="api_error_network">Imeshindwa kufikia seva. Angalia muunganisho wako kisha ujaribu tena.</string>
+    <string name="calendar_demo_mode_message">Muunganisho wa kalenda unahitaji kuingia kwa kutumia Google. Tafadhali toka kisha uingie kwa akaunti yako ya Google ili kutumia kipengele hiki.</string>
+    <string name="server_title_call_with">Simu na %1$s</string>
+    <string name="server_title_call_to">Simu kwa %1$s</string>
+    <string name="server_speaker_numbered">Mzungumzaji %1$d</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">ការចូលមិនត្រូវបានទទួលយកទេ (%1$s)។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="calendar_return_connected">បានភ្ជាប់ %1$s។</string>
+    <string name="calendar_return_cancelled">មិនបានភ្ជាប់ប្រតិទិនទេ៖ មិនបានផ្តល់សិទ្ធិចូលប្រើ។</string>
+    <string name="calendar_return_expired">មិនបានភ្ជាប់ប្រតិទិនទេ៖ ការចូលប្រើប្រាស់ចំណាយពេលយូរពេក ឬត្រូវបានប្រើរួចហើយ។ សូមភ្ជាប់ម្តងទៀត។</string>
+    <string name="calendar_return_admin_approval">គណនីការងារ ឬសាលារបស់អ្នកត្រូវការអ្នកគ្រប់គ្រងអនុម័ត Meeting Mind។ សូមសួរក្រុម IT របស់អ្នក ឬភ្ជាប់គណនីផ្ទាល់ខ្លួន។</string>
+    <string name="calendar_return_failed">មិនបានភ្ជាប់ប្រតិទិនទេ។ សូមព្យាយាមម្តងទៀតក្នុងរយៈពេលប៉ុន្មាននាទីទៀត។</string>
+    <string name="calendar_no_browser">រកមិនឃើញកម្មវិធីរុករកតាមអ៊ីនធឺណិតដើម្បីបើកទំព័រចូលទេ។</string>
+</resources>

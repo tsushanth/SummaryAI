@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Ukungena akwamukelwanga (%1$s). Sicela uzame futhi.</string>
+    <string name="calendar_return_connected">I-%1$s ixhunyiwe.</string>
+    <string name="calendar_return_cancelled">Ikhalenda alixhunyiwe: ukufinyelela akunikezwanga.</string>
+    <string name="calendar_return_expired">Ikhalenda alixhunyiwe: ukungena kuthathe isikhathi eside noma kusivele kusetshenzisiwe. Sicela uxhume futhi.</string>
+    <string name="calendar_return_admin_approval">Akhawunti yakho yomsebenzi noma yesikoleidinga umlawuli ukuze avume i-Meeting Mind. Buza ithimba lakho le-IT, noma uxhume akhawunti yakho siqu.</string>
+    <string name="calendar_return_failed">Ikhalenda alixhunyiwe. Sicela uzame futhi emizuzwini embalwa.</string>
+    <string name="calendar_no_browser">Akukho sibhrawuza sewebhu esitholakele sokuvula ikhasi lokungena.</string>
+</resources>

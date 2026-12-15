@@ -1,6 +1,9 @@
 package com.kreativekoala.summaryai.ui.meetings
 
+import com.kreativekoala.summaryai.util.LocaleDates
+import com.kreativekoala.summaryai.util.ServerTime
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -22,13 +25,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.data.LanguageCatalog
 import com.kreativekoala.summaryai.domain.model.Meeting
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
 import com.kreativekoala.summaryai.ui.components.MmStatusPill
 import com.kreativekoala.summaryai.ui.components.SkeletonCardList
 import com.kreativekoala.summaryai.ui.navigation.LocalTabReselection
-import java.text.SimpleDateFormat
+import java.time.ZoneId
 import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -127,6 +131,8 @@ fun MeetingsScreen(
                         MeetingCardIOS(
                             meeting = meeting,
                             onToggleAutoJoin = { viewModel.toggleAutoJoin(meeting) },
+                            catalog = uiState.languageCatalog,
+                            onLanguageSelected = { viewModel.setMeetingLanguage(meeting, it) },
                             onRecordingClick = meeting.recordingId?.let { { onRecordingClick(it) } }
                         )
                     }
@@ -211,8 +217,13 @@ private fun ConnectCalendarCardIOS(onClick: () -> Unit) {
 private fun MeetingCardIOS(
     meeting: Meeting,
     onToggleAutoJoin: () -> Unit,
+    catalog: LanguageCatalog,
+    onLanguageSelected: (String) -> Unit,
     onRecordingClick: (() -> Unit)?
 ) {
+    var showLanguageDialog by remember { mutableStateOf(false) }
+    // A meeting that never had a language follows the user's saved default.
+    val shownLanguage = meeting.transcriptionLanguage ?: catalog.defaultLanguage
     MmCard {
         Column(
             modifier = Modifier
@@ -238,7 +249,8 @@ private fun MeetingCardIOS(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = formatMeetingTime(meeting.startTime),
+                    text = meeting.startTime?.let { meetingTimeText(it, meeting.endTime) }
+                        ?: stringResource(R.string.now),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -246,7 +258,7 @@ private fun MeetingCardIOS(
 
             if (meeting.platform != null) {
                 Spacer(modifier = Modifier.height(8.dp))
-                MmStatusPill(text = meeting.platformDisplayName)
+                MmStatusPill(text = meeting.platformDisplayName ?: stringResource(R.string.meeting_platform_unknown))
             }
 
             HorizontalDivider(
@@ -278,6 +290,37 @@ private fun MeetingCardIOS(
                 )
             }
 
+            // Transcription language for this meeting (applied when the bot joins)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .clickable(role = Role.Button) { showLanguageDialog = true },
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(R.string.meeting_language_label),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Text(
+                    text = meetingLanguageLabel(shownLanguage, catalog),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            if (showLanguageDialog) {
+                MeetingLanguageDialog(
+                    selected = shownLanguage,
+                    catalog = catalog,
+                    onSelect = {
+                        showLanguageDialog = false
+                        onLanguageSelected(it)
+                    },
+                    onDismiss = { showLanguageDialog = false }
+                )
+            }
+
             if (onRecordingClick != null) {
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(
@@ -302,17 +345,12 @@ private fun EmptyMeetingsContentIOS() {
     )
 }
 
-@Composable
-private fun formatMeetingTime(dateString: String?): String {
-    if (dateString == null) return stringResource(R.string.now)
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        val outputFormat = SimpleDateFormat("EEE, MMM d 'at' h:mm a", Locale.US)
-        val date = inputFormat.parse(dateString)
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
+/** Start of a meeting in the device's time zone; an all-day calendar event shows its date and no time. */
+internal fun meetingTimeText(start: String, end: String?): String {
+    ServerTime.allDayDate(start, end)?.let { day ->
+        return LocaleDates.weekdayMonthDay(Date.from(day.atStartOfDay(ZoneId.systemDefault()).toInstant()))
     }
+    return ServerTime.date(start)?.let { LocaleDates.weekdayMonthDayTime(it) } ?: start
 }
 
 @Composable

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ສົ່ງບົດສະຫຼຸບໄປບ່ອນອື່ນ</string>
+    <string name="integrations_desc">ຫຼັງຈາກປະມວນຜົນແຕ່ລະກອງປະຊຸມແລ້ວ, MeetingMind ສາມາດສົ່ງບົດສະຫຼຸບ ແລະ ລາຍການທີ່ຕ້ອງດຳເນີນການໄປຫາ Webhook, Slack ຫຼື Notion. ຄວາມລັບຖືກເກັບໄວ້ແບບເຂົ້າລະຫັດ ແລະ ຈະບໍ່ສະແດງອີກ.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">ທີ່ຢູ່ Webhook URL (https)</string>
+    <string name="integration_webhook_secret">ຄວາມລັບສຳລັບລົງລາຍເຊັນ (ບໍ່ບັງຄັບ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack URL ຂອງ incoming webhook</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">ໂທເຄັນການເຊື່ອມຕໍ່ Notion</string>
+    <string name="integration_notion_database">ID ຖານຂໍ້ມູນ Notion</string>
+    <string name="integration_connected">ເຊື່ອມຕໍ່ແລ້ວ</string>
+    <string name="integration_last_delivery">ການສົ່ງຄັ້ງຫຼ້າສຸດ: %1$s</string>
+    <string name="integration_leave_to_keep">ໃສ່ຄ່າໃໝ່ເພື່ອປ່ຽນແທນ</string>
+    <string name="integration_save">ບັນທຶກ</string>
+    <string name="integration_test">ສົ່ງການທົດສອບ</string>
+    <string name="integration_remove">ລຶບອອກ</string>
+    <string name="integrations_saved">ບັນທຶກແລ້ວ.</string>
+    <string name="integrations_removed">ລຶບອອກແລ້ວ.</string>
+    <string name="integrations_test_delivered">ສົ່ງການທົດສອບແລ້ວ.</string>
+    <string name="integrations_test_failed">ການທົດສອບບໍ່ສຳເລັດ.</string>
+    <string name="integrations_load_failed">ບໍ່ສາມາດໂຫຼດການເຊື່ອມຕໍ່ໄດ້.</string>
+    <string name="integrations_save_failed">ບໍ່ສາມາດບັນທຶກໄດ້.</string>
+    <string name="integrations_remove_failed">ບໍ່ສາມາດລຶບອອກໄດ້.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ບັນທຶກການປະຊຸມ</string>
+    <string name="widget_record_label">ບັນທຶກ</string>
+    <string name="widget_description">ເລີ່ມການບັນທຶກຈາກໜ້າຈໍຫຼັກຂອງທ່ານ</string>
+    <string name="analytics_title">ເວລາເວົ້າ</string>
+    <string name="analytics_questions">ຄຳຖາມ: %1$d</string>
+    <string name="analytics_words">ຄຳສັບ: %1$d</string>
+    <string name="analytics_longest_monologue">ການເວົ້າຄົນດຽວດົນທີ່ສຸດ: %1$s (%2$s)</string>
+</resources>

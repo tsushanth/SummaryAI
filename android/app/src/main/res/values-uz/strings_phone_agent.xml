@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Raqamim</string>
+    <string name="phone_own_title">Telefon agenti bilan o\'z raqamingiz</string>
+    <string name="phone_own_intro">AQSh yoki Kanada raqamini oling. Xohlaganingizni o\'z so\'zlaringiz bilan tavsiflang, agent esa qo\'ng\'iroqlarga javob beradi. Har bir qo\'ng\'iroqning xulosasi va matnini olasiz.</string>
+    <string name="phone_trial_offer">Bepul sinov: %1$d kun va %2$d agent daqiqasi. To\'lov talab qilinmaydi.</string>
+    <string name="phone_number_country">Raqam davlati</string>
+    <string name="phone_number_area_code">Hudud kodi (ixtiyoriy)</string>
+    <string name="phone_number_get">Raqamimni olish</string>
+    <string name="phone_trial_confirm_title">Bepul sinov boshlansinmi?</string>
+    <string name="phone_trial_confirm_body">Siz uchun hozir yangi raqam sozlanadi. Sinov %1$d kun davom etadi va %2$d agent daqiqasini o\'z ichiga oladi. Sinov tugaganda yoki daqiqalar ishlatib bo\'lingach, raqam bo\'shatiladi va uni qayta tiklab bo\'lmaydi.</string>
+    <string name="phone_trial_start">Sinovni boshlash</string>
+    <string name="phone_trial_status">Bepul sinov %1$s gacha. Qolgan agent daqiqalari: %2$d</string>
+    <string name="phone_plan_status">Qolgan agent daqiqalari: %1$d. Qolgan qo\'ng\'iroq daqiqalari: %2$d</string>
+    <string name="phone_plan_includes">Har bir to\'lov davrida %1$d qo\'ng\'iroq daqiqasi va %2$d agent daqiqasi kiradi.</string>
+    <string name="phone_subscribe">%1$s evaziga obuna bo\'lish</string>
+    <string name="phone_trial_end">Sinovni tugatish</string>
+    <string name="phone_trial_end_title">Bepul sinov tugatilsinmi?</string>
+    <string name="phone_trial_end_body">Raqamingiz va agentingiz hozir olib tashlanadi. Raqamni qayta tiklab bo\'lmaydi. Avvalgi qo\'ng\'iroqlar va yozuvlaringiz saqlanib qoladi.</string>
+    <string name="phone_trial_ended">Bepul sinovingiz tugadi. Avvalgi qo\'ng\'iroqlar va yozuvlaringiz ilovada saqlanib qoladi.</string>
+    <string name="phone_number_removing">Raqamingiz olib tashlanmoqda.</string>
+    <string name="phone_own_number_label">Sizning Meeting Mind raqamingiz</string>
+    <string name="phone_number_answers_agent">Agentingiz bu raqamga kelgan qo\'ng\'iroqlarga javob beradi.</string>
+    <string name="phone_number_rings_you">Bu raqamga qilingan qo\'ng\'iroqlar telefoningizda jiringlaydi.</string>
+    <string name="phone_agent_title">Telefon agenti</string>
+    <string name="phone_agent_prompt_label">Agentingiz nima qilishi kerak?</string>
+    <string name="phone_agent_prompt_hint">Masalan: Xabarni qabul qiling, qo\'ng\'iroq qiluvchining ismini va qayta qo\'ng\'iroq qilish uchun raqamini so\'rang.</string>
+    <string name="phone_agent_language">Agent so\'zlashadigan til</string>
+    <string name="phone_agent_create">Agent yaratish</string>
+    <string name="phone_agent_saving">Agentingiz sozlanmoqda. Bu bir daqiqa yoki undan ko\'proq vaqt olishi mumkin.</string>
+    <string name="phone_agent_delete">Agentni o\'chirish</string>
+    <string name="phone_agent_delete_title">Bu agent o\'chirilsinmi?</string>
+    <string name="phone_agent_delete_body">Raqamingizga qilingan qo\'ng\'iroqlar o\'rniga telefoningizda jiringlaydi.</string>
+    <string name="phone_agent_left_out">Agent gaplashadi, savollar beradi va xabarlarni qabul qiladi. Tavsifingizdagi boshqa narsalar hisobga olinmadi.</string>
+    <string name="phone_agent_results_hint">Agentingiz javob bergan qo\'ng\'iroqlar matni bilan birga Qo\'ng\'iroqlar bo\'limida ko\'rinadi.</string>
+    <string name="phone_call_answered_by_agent">Agentingiz javob berdi</string>
+    <string name="phone_result_collected">To\'plangan ma\'lumotlar</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Qo\'ng\'iroq qiluvchi</string>
+    <string name="phone_error_trial_used">Bepul sinov allaqachon ishlatilgan.</string>
+    <string name="phone_error_trial_full">Hozir bepul sinov uchun bo\'sh joy yo\'q. Keyinroq qayta tekshirib ko\'ring.</string>
+    <string name="phone_error_no_number_found">Bu hududda raqam mavjud emas. Boshqa hudud kodini sinab ko\'ring.</string>
+    <string name="phone_error_number_pending">Raqamingiz sozlanmoqda. Bir daqiqadan so\'ng qayta tekshiring.</string>
+    <string name="phone_error_number_failed">Raqamni sozlab bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="phone_error_agent_failed">Agentni sozlab bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="phone_error_agent_not_allowed">Bu tavsifdan foydalanib bo\'lmaydi. Uni o\'zgartirib, qayta urinib ko\'ring.</string>
+    <string name="phone_error_agent_language">Agent uchun boshqa tilni tanlang.</string>
+    <string name="phone_error_agent_limit">Hozir agentni boshqa o\'zgartirib bo\'lmaydi. Keyinroq qayta urinib ko\'ring.</string>
+    <string name="phone_error_purchase">Xarid hali tasdiqlanmadi. Bu ekranni bir necha daqiqadan keyin qayta oching.</string>
+    <string name="phone_error_purchase_in_use">Bu xarid boshqa hisobga tegishli.</string>
+</resources>

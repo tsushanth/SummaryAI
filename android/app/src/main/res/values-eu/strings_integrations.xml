@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Bidali laburpenak beste nonbaitera</string>
+    <string name="integrations_desc">Bilera bakoitza prozesatu ondoren, MeetingMind-ek laburpena eta ekintza-zereginak Webhook, Slack edo Notion batera bidal ditzake. Sekretuak zifratuta gordetzen dira eta ez dira inoiz berriro erakusten.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Sinatzeko sekretua (aukerakoa)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack-en Webhook URL sarrera</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion integrazio-tokena</string>
+    <string name="integration_notion_database">Notion datu-basearen ID</string>
+    <string name="integration_connected">Konektatuta</string>
+    <string name="integration_last_delivery">Azken bidalketa: %1$s</string>
+    <string name="integration_leave_to_keep">Sartu balio berri bat ordezkatzeko</string>
+    <string name="integration_save">Gorde</string>
+    <string name="integration_test">Bidali proba</string>
+    <string name="integration_remove">Kendu</string>
+    <string name="integrations_saved">Gordeta.</string>
+    <string name="integrations_removed">Kenduta.</string>
+    <string name="integrations_test_delivered">Proba bidali da.</string>
+    <string name="integrations_test_failed">Probak huts egin du.</string>
+    <string name="integrations_load_failed">Ezin izan dira integrazioak kargatu.</string>
+    <string name="integrations_save_failed">Ezin izan da gorde.</string>
+    <string name="integrations_remove_failed">Ezin izan da kendu.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Grabatu bilera</string>
+    <string name="widget_record_label">Grabatu</string>
+    <string name="widget_description">Hasi grabaketa hasierako pantailatik</string>
+    <string name="analytics_title">Hitz egiteko denbora</string>
+    <string name="analytics_questions">Galderak: %1$d</string>
+    <string name="analytics_words">Hitzak: %1$d</string>
+    <string name="analytics_longest_monologue">Bakarrizketa luzeena: %1$s (%2$s)</string>
+</resources>

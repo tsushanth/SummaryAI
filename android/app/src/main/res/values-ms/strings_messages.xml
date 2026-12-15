@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Kebenaran mikrofon diperlukan untuk mendengar.</string>
+    <string name="voice_heard_nothing">Saya tidak mendengar apa-apa.</string>
+    <string name="voice_recognition_unavailable">Pengecaman pertuturan tidak tersedia pada telefon ini.</string>
+    <string name="voice_listening_failed">Mendengar gagal. Cuba lagi.</string>
+    <string name="speech_error_unavailable">Pengecaman pertuturan tidak tersedia pada peranti ini</string>
+    <string name="coach_unlock_credits_failed">Tidak dapat membuka kunci kredit: %1$s</string>
+    <string name="coach_subscription_unavailable">Langganan belum tersedia. Sila cuba lagi sebentar nanti.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="weekly_stats_title">Posljednjih 7 dana</string>
+    <string name="weekly_stats_meetings">Sastanci</string>
+    <string name="weekly_stats_hours">Sati snimanja</string>
+    <string name="weekly_stats_action_items">Zadaci</string>
+</resources>

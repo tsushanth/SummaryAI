@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripcijas valoda</string>
+    <string name="meeting_language_auto">Automātiska noteikšana</string>
+    <string name="meeting_language_hint">Automātiskā noteikšana der lielākajai daļai sapulču. Izvēlieties valodu, ja transkripcija ir nepareiza. Jūsu izvēle tiek saglabāta.</string>
+    <string name="meeting_language_dialog_title">Transkripcijas valoda</string>
+    <string name="meeting_language_change">Mainīt valodu</string>
+    <string name="meeting_language_active">Valoda: %1$s</string>
+    <string name="meeting_language_changed">Transkripcijas valoda iestatīta: %1$s</string>
+    <string name="meeting_language_change_note">Attiecas uz runu no šī brīža.</string>
+    <string name="meeting_language_switch_unavailable">Šajā sapulcē tiešraides laikā nevar mainīt valodu</string>
+    <string name="meeting_language_switch_failed">Neizdevās nomainīt valodu. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="meeting_language_hint_auto_english_live">Automātiskā noteikšana atrod valodu galīgajai transkripcijai. Tiešraides subtitri paliek angļu valodā, kamēr neizvēlaties valodu.</string>
+    <string name="meeting_language_hint_delayed">Tiešraides subtitri šajā valodā var kavēties par %1$s minūtēm. Galīgā transkripcija arī izmanto šo valodu, tāpēc sapulcēm ar vairākām valodām atstājiet automātisko noteikšanu.</string>
+    <string name="meeting_language_reason_fixed">Tiešraides valoda tika iestatīta, kad bots pievienojās, un šajā sapulcē to nevar mainīt.</string>
+    <string name="meeting_language_reason_not_live">Valodu var mainīt tikai tad, kad bots atrodas sapulcē.</string>
+    <string name="meeting_language_switch_not_live">Bots šobrīd nav sapulcē, tāpēc valodu nevar mainīt.</string>
+    <string name="meeting_language_saved_not_live">Saglabāta valoda %1$s galīgajai transkripcijai, taču tiešraides transkripciju šobrīd neizdevās pārslēgt.</string>
+</resources>

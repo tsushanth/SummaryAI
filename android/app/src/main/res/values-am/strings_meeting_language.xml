@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">የጽሑፍ ግልባጭ ቋንቋ</string>
+    <string name="meeting_language_auto">በራስ-ሰር ፈልግ</string>
+    <string name="meeting_language_hint">በራስ-ሰር ፈልግ ለአብዛኛዎቹ ስብሰባዎች ይሰራል። ግልባጩ የተሳሳተ ከሆነ ቋንቋ ይምረጡ። ምርጫዎ ይታወሳል።</string>
+    <string name="meeting_language_dialog_title">የጽሑፍ ግልባጭ ቋንቋ</string>
+    <string name="meeting_language_change">ቋንቋ ቀይር</string>
+    <string name="meeting_language_active">ቋንቋ፦ %1$s</string>
+    <string name="meeting_language_changed">የጽሑፍ ግልባጭ ቋንቋ ወደ %1$s ተቀናብሯል</string>
+    <string name="meeting_language_change_note">ከአሁን ጀምሮ ለሚነገር ንግግር ተፈጻሚ ይሆናል።</string>
+    <string name="meeting_language_switch_unavailable">ይህ ስብሰባ በቀጥታ ላይ እያለ ቋንቋ መቀየር አይችልም</string>
+    <string name="meeting_language_switch_failed">ቋንቋውን መቀየር አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
+    <string name="meeting_language_hint_auto_english_live">በራስ-ሰር ፈልግ ለመጨረሻው ግልባጭ ቋንቋውን ያገኛል። ቋንቋ ካልመረጡ በስተቀር የቀጥታ ጽሑፍ ማብራሪያዎች በእንግሊዝኛ ይቆያሉ።</string>
+    <string name="meeting_language_hint_delayed">በዚህ ቋንቋ የቀጥታ ጽሑፍ ማብራሪያዎች በ%1$s ደቂቃዎች ሊዘገዩ ይችላሉ። የመጨረሻው ግልባጭም ይህንን ቋንቋ ይጠቀማል፣ ስለዚህ ለድብልቅ ቋንቋ ስብሰባዎች በራስ-ሰር ፈልግን ያቆዩ።</string>
+    <string name="meeting_language_reason_fixed">የቀጥታ ቋንቋው የተቀናበረው ቦቱ ሲቀላቀል ሲሆን በዚህ ስብሰባ ወቅት መቀየር አይቻልም።</string>
+    <string name="meeting_language_reason_not_live">ቋንቋው ሊቀየር የሚችለው ቦቱ በስብሰባው ውስጥ ሲሆን ብቻ ነው።</string>
+    <string name="meeting_language_switch_not_live">ቦቱ አሁን በስብሰባው ውስጥ ስለሌለ ቋንቋው መቀየር አይችልም።</string>
+    <string name="meeting_language_saved_not_live">%1$s ለመጨረሻው ግልባጭ ተቀምጧል፣ ነገር ግን የቀጥታ ግልባጩን አሁን መቀየር አልተቻለም።</string>
+</resources>

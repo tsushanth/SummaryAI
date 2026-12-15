@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.settings
 
+import java.util.Locale
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
@@ -47,22 +48,15 @@ fun SettingsScreen(
     var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
 
-    val languages = remember {
-        listOf(
-            "en" to R.string.language_english,
-            "es" to R.string.language_spanish,
-            "fr" to R.string.language_french,
-            "de" to R.string.language_german,
-            "ja" to R.string.language_japanese,
-            "zh-CN" to R.string.language_chinese,
-            "ko" to R.string.language_korean,
-            "pt-BR" to R.string.language_portuguese,
-            "it" to R.string.language_italian,
-            "hi" to R.string.language_hindi
-        )
+    // Every shipped language, each shown by its own name (endonym) so a person can find theirs in any UI language.
+    // Keep in sync with xml/locales_config.xml (LocalizationParityTest covers the resource folders).
+    val languages = remember { SUPPORTED_LANGUAGE_TAGS.map { it to languageEndonym(it) } }
+    val storedTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+    val currentLocaleTag = storedTag.ifEmpty {
+        val device = Locale.getDefault()
+        matchSupportedTag(device) ?: "en"
     }
-    val currentLocaleTag = AppCompatDelegate.getApplicationLocales().toLanguageTags().ifEmpty { "en" }
-    val currentLanguageRes = languages.firstOrNull { it.first == currentLocaleTag }?.second ?: R.string.language_english
+    val currentLanguageName = languages.firstOrNull { it.first == currentLocaleTag }?.second ?: languageEndonym("en")
 
     LaunchedEffect(uiState.signedOut) {
         if (uiState.signedOut) {
@@ -99,6 +93,9 @@ fun SettingsScreen(
                 }
             }
 
+            // In-meeting voice assistant on/off
+            VoiceAssistantSection()
+
             // Appearance Section
             SettingsSection(title = stringResource(R.string.appearance)) {
                 ThemeSelector(
@@ -115,7 +112,7 @@ fun SettingsScreen(
                 SettingsItem(
                     icon = Icons.Default.Language,
                     title = stringResource(R.string.language),
-                    subtitle = stringResource(currentLanguageRes),
+                    subtitle = currentLanguageName,
                     onClick = { showLanguageDialog = true }
                 )
             }
@@ -261,8 +258,8 @@ fun SettingsScreen(
                 onDismissRequest = { showLanguageDialog = false },
                 title = { Text(stringResource(R.string.language_picker_title)) },
                 text = {
-                    Column {
-                        languages.forEach { (code, nameRes) ->
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        languages.forEach { (code, languageName) ->
                             val isCurrent = currentLocaleTag == code
                             val pick = {
                                 AppCompatDelegate.setApplicationLocales(
@@ -280,7 +277,7 @@ fun SettingsScreen(
                                 RadioButton(selected = isCurrent, onClick = null)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = stringResource(nameRes),
+                                    text = languageName,
                                     style = MaterialTheme.typography.bodyLarge
                                 )
                             }
@@ -423,7 +420,7 @@ private fun AccountCard(user: User) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = stringResource(R.string.via_provider, user.provider.displayName),
+                text = stringResource(R.string.via_provider, stringResource(user.provider.labelRes)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -509,4 +506,51 @@ private fun ThemeOption(
             }
         }
     }
+}
+
+/** Languages offered in the in-app picker: the shipped resource folders. Same set as xml/locales_config.xml. */
+internal val SUPPORTED_LANGUAGE_TAGS = listOf(
+    "en", "es", "fr", "de", "ja", "zh-CN", "ko", "pt-BR", "it", "hi",
+    "ar", "id", "ms", "nl", "pl", "ru", "th", "tl", "tr", "vi",
+    "cs", "el", "fi", "hu", "ro", "sv", "uk", "pt", "zh-TW", "zh-HK",
+    "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv",
+    "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw",
+    "af", "az", "be", "bs", "et", "eu", "gl", "hy", "is", "ka",
+    "kk", "mk", "mn", "ne", "pa", "si", "sq", "ur",
+    "zu", "my", "km", "lo", "am", "ky", "uz"
+)
+
+/**
+ * The picker entry for a device locale, or null if none fits. Chinese is split by script: Traditional (zh-Hant, or the
+ * regions TW/HK/MO) must never land on Simplified zh-CN just because the language code is "zh".
+ */
+internal fun matchSupportedTag(device: Locale): String? {
+    SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.equals(device.toLanguageTag(), ignoreCase = true) }?.let { return it }
+    if (device.language == "zh") {
+        val traditional = device.script.equals("Hant", ignoreCase = true) ||
+            (device.script.isEmpty() && device.country.uppercase() in setOf("TW", "HK", "MO"))
+        return when {
+            traditional && device.country.uppercase() in setOf("HK", "MO") -> "zh-HK" // i18n-ok: locale tag
+            traditional -> "zh-TW" // i18n-ok: locale tag
+            else -> "zh-CN" // i18n-ok: locale tag
+        }
+    }
+    // Legacy codes: Hebrew is "iw" and Norwegian "no" on older Android/Java.
+    val language = when (device.language) { "iw" -> "he"; "no" -> "nb"; else -> device.language } // i18n-ok: locale tag
+    return SUPPORTED_LANGUAGE_TAGS.firstOrNull { it == language }
+        ?: SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.substringBefore('-') == language }
+}
+
+/** Chinese variants are named by script, because the system's display name ("中文 (台灣)") hides which script is used. */
+private val CHINESE_ENDONYMS = mapOf(
+    "zh-CN" to "简体中文",
+    "zh-TW" to "繁體中文（台灣）",
+    "zh-HK" to "繁體中文（香港）"
+)
+
+/** The language's own name, for example "Deutsch" or "Русский". */
+internal fun languageEndonym(tag: String): String {
+    CHINESE_ENDONYMS[tag]?.let { return it }
+    val locale = Locale.forLanguageTag(tag)
+    return locale.getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
 }

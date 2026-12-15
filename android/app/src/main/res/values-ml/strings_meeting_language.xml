@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ട്രാൻസ്ക്രിപ്ഷൻ ഭാഷ</string>
+    <string name="meeting_language_auto">സ്വയം കണ്ടെത്തുക</string>
+    <string name="meeting_language_hint">മിക്ക മീറ്റിംഗുകൾക്കും സ്വയം കണ്ടെത്തൽ മതിയാകും. ട്രാൻസ്ക്രിപ്റ്റ് തെറ്റായാൽ ഒരു ഭാഷ തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ഓർമ്മിക്കപ്പെടും.</string>
+    <string name="meeting_language_dialog_title">ട്രാൻസ്ക്രിപ്ഷൻ ഭാഷ</string>
+    <string name="meeting_language_change">ഭാഷ മാറ്റുക</string>
+    <string name="meeting_language_active">ഭാഷ: %1$s</string>
+    <string name="meeting_language_changed">ട്രാൻസ്ക്രിപ്ഷൻ ഭാഷ %1$s ആക്കി</string>
+    <string name="meeting_language_change_note">ഇനി മുതലുള്ള സംസാരത്തിന് ബാധകമാകും.</string>
+    <string name="meeting_language_switch_unavailable">ഈ മീറ്റിംഗ് തത്സമയമായിരിക്കുമ്പോൾ ഭാഷ മാറ്റാൻ കഴിയില്ല</string>
+    <string name="meeting_language_switch_failed">ഭാഷ മാറ്റാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="meeting_language_hint_auto_english_live">അന്തിമ ട്രാൻസ്ക്രിപ്റ്റിനുള്ള ഭാഷ സ്വയം കണ്ടെത്തും. നിങ്ങൾ ഒരു ഭാഷ തിരഞ്ഞെടുക്കാത്തപക്ഷം തത്സമയ അടിക്കുറിപ്പുകൾ ഇംഗ്ലീഷിൽ തുടരും.</string>
+    <string name="meeting_language_hint_delayed">ഈ ഭാഷയിലെ തത്സമയ അടിക്കുറിപ്പുകൾ %1$s മിനിറ്റ് വൈകി എത്തിയേക്കാം. അന്തിമ ട്രാൻസ്ക്രിപ്റ്റും ഈ ഭാഷ തന്നെ ഉപയോഗിക്കും, അതിനാൽ ഒന്നിലധികം ഭാഷകളുള്ള മീറ്റിംഗുകൾക്ക് സ്വയം കണ്ടെത്തൽ നിലനിർത്തുക.</string>
+    <string name="meeting_language_reason_fixed">ബോട്ട് ചേർന്നപ്പോൾ തത്സമയ ഭാഷ സജ്ജീകരിച്ചതാണ്, ഈ മീറ്റിംഗിനിടെ അത് മാറ്റാൻ കഴിയില്ല.</string>
+    <string name="meeting_language_reason_not_live">ബോട്ട് മീറ്റിംഗിൽ ഉള്ളപ്പോൾ മാത്രമേ ഭാഷ മാറ്റാൻ കഴിയൂ.</string>
+    <string name="meeting_language_switch_not_live">ബോട്ട് ഇപ്പോൾ മീറ്റിംഗിൽ ഇല്ല, അതിനാൽ ഭാഷ മാറ്റാൻ കഴിയില്ല.</string>
+    <string name="meeting_language_saved_not_live">അന്തിമ ട്രാൻസ്ക്രിപ്റ്റിനായി %1$s സേവ് ചെയ്തു, പക്ഷേ തത്സമയ ട്രാൻസ്ക്രിപ്റ്റ് ഇപ്പോൾ മാറ്റാൻ കഴിഞ്ഞില്ല.</string>
+</resources>

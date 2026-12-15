@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Labot</string>
+    <string name="save">Saglabāt</string>
+    <string name="copy">Kopēt</string>
+    <string name="todo_assignee">Izpildītājs (pēc izvēles)</string>
+    <string name="todo_due_date">Termiņš (pēc izvēles)</string>
+    <string name="todo_due_date_pick">Izvēlēties datumu</string>
+    <string name="todo_due_date_clear">Notīrīt datumu</string>
+    <string name="todo_due_chip">Termiņš: %1$s</string>
+    <string name="summary_template_title">Kopsavilkuma stils</string>
+    <string name="summary_template_current">Pašreizējais: %1$s</string>
+    <string name="summary_template_not_set">Nav iestatīts (tiks izmantots noklusējums)</string>
+    <string name="summary_template_regenerate">Izveidot kopsavilkumu no jauna</string>
+    <string name="summary_template_regenerating">Veido no jauna…</string>
+    <string name="summary_template_confirm_title">Izveidot kopsavilkumu no jauna?</string>
+    <string name="summary_template_confirm_message">Tas aizstās pašreizējo kopsavilkumu, galvenos punktus un uzdevumus ar jaunu versiju (%1$s). Šo darbību nevar atsaukt.</string>
+    <string name="summary_template_regenerate_confirm">Izveidot no jauna</string>
+    <string name="summary_template_failed">Neizdevās izveidot kopsavilkumu no jauna</string>
+    <string name="summary_template_done">Kopsavilkums izveidots no jauna</string>
+    <string name="summary_template_load_failed">Neizdevās ielādēt kopsavilkuma stilus</string>
+    <string name="followup_email">Sagatavot turpinājuma e-pastu</string>
+    <string name="followup_email_title">Turpinājuma e-pasts</string>
+    <string name="followup_email_subject">Tēma</string>
+    <string name="followup_email_body">Pamatteksts</string>
+    <string name="followup_email_drafting">Sagatavo…</string>
+    <string name="followup_email_failed">Neizdevās sagatavot e-pastu</string>
+    <string name="followup_email_copied">E-pasts nokopēts</string>
+    <string name="followup_email_send">Sūtīt</string>
+    <string name="followup_email_no_app">Nav atrasta e-pasta lietotne</string>
+    <string name="action_items_to_todos">Pievienot manām uzdevumu sarakstam</string>
+    <string name="action_items_to_todos_adding">Pievieno…</string>
+    <string name="action_items_to_todos_added">Pievienoti uzdevumi: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Pievienoti uzdevumi: %1$d (%2$d jau bija)</string>
+    <string name="action_items_to_todos_none_new">Visi uzdevumi jau ir jūsu uzdevumu sarakstā</string>
+    <string name="action_items_to_todos_failed">Neizdevās pievienot uzdevumus uzdevumu sarakstam</string>
+    <string name="chat_all_meetings">Jautāt par visām sapulcēm</string>
+    <string name="chat_all_meetings_title">Jautājiet par savām sapulcēm</string>
+    <string name="chat_all_meetings_placeholder">piem., Ko mēs izlēmām par cenām?</string>
+    <string name="chat_all_meetings_empty_title">Jautājiet par visām savām sapulcēm</string>
+    <string name="chat_all_meetings_empty_message">Atbildes veidotas no jūsu kopsavilkumiem un transkripcijām, ar saitēm uz sapulcēm, no kurām tās nāk.</string>
+    <string name="chat_all_meetings_sources">Avoti</string>
+    <string name="chat_all_meetings_failed">Neizdevās iegūt atbildi. Mēģiniet vēlreiz.</string>
+    <string name="chat_all_meetings_send">Sūtīt</string>
+    <string name="settings_default_template">Noklusējuma kopsavilkuma stils</string>
+    <string name="settings_default_template_hint">Tiek izmantots jauniem ierakstiem, ja konkrētam ierakstam neizvēlaties citu stilu</string>
+</resources>

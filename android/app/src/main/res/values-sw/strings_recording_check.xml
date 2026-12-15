@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Ilikuwa fupi sana</string>
+    <string name="recording_check_short_message">Rekodi zilizo chini ya sekunde %1$d hazipakiwi. Endelea ili kuongeza kwenye hii, au rekodi tena ili kuibadilisha.</string>
+    <string name="recording_check_silent_title">Hatukusikia chochote</string>
+    <string name="recording_check_silent_message">Hakikisha hakuna kitu kinachofunika maikrofoni na kwamba haijazimwa. Endelea ili kuongeza kwenye rekodi hii, au rekodi tena ili kuibadilisha.</string>
+    <string name="recording_check_keep_going">Endelea</string>
+    <string name="recording_check_record_again">Rekodi tena</string>
+    <string name="recording_check_upload_anyway">Pakia hata hivyo</string>
+    <string name="delete_audio_title">Futa sauti hii?</string>
+    <string name="delete_audio_message">Rekodi hii haijapakiwa. Ikishafutwa, haiwezi kurejeshwa.</string>
+</resources>

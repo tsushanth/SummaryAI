@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Լսելու համար անհրաժեշտ է խոսափողի թույլտվություն։</string>
+    <string name="voice_heard_nothing">Ոչինչ չլսեցի։</string>
+    <string name="voice_recognition_unavailable">Խոսքի ճանաչումն այս հեռախոսում հասանելի չէ։</string>
+    <string name="voice_listening_failed">Լսելը ձախողվեց։ Նորից փորձեք։</string>
+    <string name="speech_error_unavailable">Խոսքի ճանաչումն այս սարքում հասանելի չէ</string>
+    <string name="coach_unlock_credits_failed">Չհաջողվեց ապակողպել կրեդիտները՝ %1$s</string>
+    <string name="coach_subscription_unavailable">Բաժանորդագրությունը դեռ հասանելի չէ։ Խնդրում ենք փորձել մի փոքր ուշ։</string>
+</resources>

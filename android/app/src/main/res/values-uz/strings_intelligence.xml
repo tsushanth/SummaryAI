@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="edit">Tahrirlash</string>
+    <string name="save">Saqlash</string>
+    <string name="copy">Nusxalash</string>
+    <string name="todo_assignee">Mas\'ul (ixtiyoriy)</string>
+    <string name="todo_due_date">Muddat (ixtiyoriy)</string>
+    <string name="todo_due_date_pick">Sanani tanlash</string>
+    <string name="todo_due_date_clear">Sanani tozalash</string>
+    <string name="todo_due_chip">Muddat: %1$s</string>
+    <string name="summary_template_title">Xulosa uslubi</string>
+    <string name="summary_template_current">Joriy: %1$s</string>
+    <string name="summary_template_not_set">Tanlanmagan (standart uslub ishlatiladi)</string>
+    <string name="summary_template_regenerate">Xulosani qayta yaratish</string>
+    <string name="summary_template_regenerating">Qayta yaratilmoqda…</string>
+    <string name="summary_template_confirm_title">Xulosa qayta yaratilsinmi?</string>
+    <string name="summary_template_confirm_message">Bu joriy xulosa, asosiy fikrlar va vazifalarni yangi %1$s versiyasi bilan almashtiradi. Buni bekor qilib bo\'lmaydi.</string>
+    <string name="summary_template_regenerate_confirm">Qayta yaratish</string>
+    <string name="summary_template_failed">Xulosani qayta yaratib bo\'lmadi</string>
+    <string name="summary_template_done">Xulosa qayta yaratildi</string>
+    <string name="summary_template_load_failed">Xulosa uslublarini yuklab bo\'lmadi</string>
+    <string name="followup_email">Davomiy xat qoralamasi</string>
+    <string name="followup_email_title">Davomiy xat</string>
+    <string name="followup_email_subject">Mavzu</string>
+    <string name="followup_email_body">Matn</string>
+    <string name="followup_email_drafting">Qoralama yozilmoqda…</string>
+    <string name="followup_email_failed">Xat qoralamasini yaratib bo\'lmadi</string>
+    <string name="followup_email_copied">Xat nusxalandi</string>
+    <string name="followup_email_send">Yuborish</string>
+    <string name="followup_email_no_app">Elektron pochta ilovasi topilmadi</string>
+    <string name="action_items_to_todos">Vazifalarimga qo\'shish</string>
+    <string name="action_items_to_todos_adding">Qo\'shilmoqda…</string>
+    <string name="action_items_to_todos_added">Vazifalaringizga %1$d ta qo\'shildi</string>
+    <string name="action_items_to_todos_added_skipped">Vazifalaringizga %1$d ta qo\'shildi (%2$d tasi allaqachon bor)</string>
+    <string name="action_items_to_todos_none_new">Barcha vazifalar allaqachon ro\'yxatingizda bor</string>
+    <string name="action_items_to_todos_failed">Vazifalarni ro\'yxatga qo\'shib bo\'lmadi</string>
+    <string name="chat_all_meetings">Barcha uchrashuvlar bo\'yicha so\'rash</string>
+    <string name="chat_all_meetings_title">Uchrashuvlaringizdan so\'rang</string>
+    <string name="chat_all_meetings_placeholder">masalan, Narx haqida nima qaror qildik?</string>
+    <string name="chat_all_meetings_empty_title">Barcha uchrashuvlaringiz bo\'yicha so\'rang</string>
+    <string name="chat_all_meetings_empty_message">Javoblar xulosa va transkriptlaringizdan olinadi, manba uchrashuvlarga havolalar bilan.</string>
+    <string name="chat_all_meetings_sources">Manbalar</string>
+    <string name="chat_all_meetings_failed">Javob olib bo\'lmadi. Qayta urinib ko\'ring.</string>
+    <string name="chat_all_meetings_send">Yuborish</string>
+    <string name="settings_default_template">Standart xulosa uslubi</string>
+    <string name="settings_default_template_hint">Yangi yozuvlar uchun ishlatiladi, agar ma\'lum bir yozuv uchun boshqa uslub tanlamasangiz</string>
+</resources>

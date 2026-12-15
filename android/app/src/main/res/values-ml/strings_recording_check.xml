@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ഇത് വളരെ ചെറുതായിരുന്നു</string>
+    <string name="recording_check_short_message">%1$d സെക്കൻഡിൽ കുറഞ്ഞ റെക്കോർഡിംഗുകൾ അപ്‌ലോഡ് ചെയ്യില്ല. ഇതിലേക്ക് ചേർക്കാൻ തുടരുക, അല്ലെങ്കിൽ മാറ്റിസ്ഥാപിക്കാൻ വീണ്ടും റെക്കോർഡ് ചെയ്യുക.</string>
+    <string name="recording_check_silent_title">ഒന്നും കേൾക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="recording_check_silent_message">മൈക്രോഫോൺ ഒന്നും മറയ്ക്കുന്നില്ലെന്നും അത് ഓഫ് ചെയ്തിട്ടില്ലെന്നും പരിശോധിക്കുക. ഇതിലേക്ക് ചേർക്കാൻ തുടരുക, അല്ലെങ്കിൽ മാറ്റിസ്ഥാപിക്കാൻ വീണ്ടും റെക്കോർഡ് ചെയ്യുക.</string>
+    <string name="recording_check_keep_going">തുടരുക</string>
+    <string name="recording_check_record_again">വീണ്ടും റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="recording_check_upload_anyway">എന്തായാലും അപ്‌ലോഡ് ചെയ്യുക</string>
+    <string name="delete_audio_title">ഈ ഓഡിയോ ഇല്ലാതാക്കണോ?</string>
+    <string name="delete_audio_message">ഈ റെക്കോർഡിംഗ് അപ്‌ലോഡ് ചെയ്തിട്ടില്ല. ഇല്ലാതാക്കിയാൽ വീണ്ടെടുക്കാൻ കഴിയില്ല.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Umhlangano ngesi-%1$s? Thepha ukusisebenzisa.</string>
+    <string name="meeting_language_suggest_note">Ukukhetha ulimi kuqinisa umbhalo wokugcina kulolo limi, futhi imibhalo ebukhoma ingafika sekubalelwe emizuzwini eminingana. Gcina i-Auto-detect kimihlangano enezilimi ezixubile.</string>
+</resources>

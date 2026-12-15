@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Ձայնագրեք 30 վայրկյան ցանկացած բան, թեկուզ ուղղակի ձեր խոսքը, և տեսեք, թե ինչպես է հայտնվում ձեր ամփոփումը։</string>
+    <string name="first_run_mic_note">Մենք օգտագործում ենք միկրոֆոնը միայն ձայնագրելու ընթացքում։</string>
+    <string name="first_run_record">Հպեք՝ ձայնագրելու համար</string>
+    <string name="first_run_see_sample">Կամ նախ դիտեք հանդիպման նմուշ</string>
+    <string name="sample_cta_title">Հիմա փորձեք ձերը</string>
+    <string name="sample_cta_button">Ձայնագրել ձերը</string>
+    <string name="sample_chat_locked">Ձայնագրեք ձեր հանդիպումը՝ դրա մասին հարցեր տալու համար։</string>
+    <string name="sample_badge">Նմուշ, գեղարվեստական</string>
+</resources>

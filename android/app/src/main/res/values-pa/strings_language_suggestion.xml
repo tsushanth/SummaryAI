@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s ਵਿੱਚ ਮੀਟਿੰਗ ਹੈ? ਵਰਤਣ ਲਈ ਟੈਪ ਕਰੋ।</string>
+    <string name="meeting_language_suggest_note">ਭਾਸ਼ਾ ਚੁਣਨ ਨਾਲ ਅੰਤਿਮ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਉਸੇ ਭਾਸ਼ਾ ਵਿੱਚ ਬੱਝ ਜਾਂਦੀ ਹੈ, ਅਤੇ ਲਾਈਵ ਕੈਪਸ਼ਨ ਕਈ ਮਿੰਟ ਦੇਰ ਨਾਲ ਆ ਸਕਦੇ ਹਨ। ਮਿਲੀਆਂ-ਜੁਲੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਾਲੀਆਂ ਮੀਟਿੰਗਾਂ ਲਈ ਆਟੋ-ਡਿਟੈਕਟ ਰੱਖੋ।</string>
+</resources>

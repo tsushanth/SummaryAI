@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ਸਾਰ ਹੋਰ ਥਾਂ ਭੇਜੋ</string>
+    <string name="integrations_desc">ਹਰ ਮੀਟਿੰਗ ਦੀ ਪ੍ਰਕਿਰਿਆ ਹੋਣ ਤੋਂ ਬਾਅਦ, MeetingMind ਸਾਰ ਅਤੇ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਨੂੰ Webhook, Slack ਜਾਂ Notion \'ਤੇ ਭੇਜ ਸਕਦਾ ਹੈ। ਗੁਪਤ ਕੁੰਜੀਆਂ ਇਨਕ੍ਰਿਪਟ ਕਰਕੇ ਸਟੋਰ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਦੁਬਾਰਾ ਕਦੇ ਨਹੀਂ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ।</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook ਦਾ URL (https)</string>
+    <string name="integration_webhook_secret">ਸਾਈਨਿੰਗ ਸੀਕਰੇਟ (ਵਿਕਲਪਿਕ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ਇਨਕਮਿੰਗ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਟੋਕਨ</string>
+    <string name="integration_notion_database">Notion ਡਾਟਾਬੇਸ ID</string>
+    <string name="integration_connected">ਜੁੜਿਆ ਹੋਇਆ</string>
+    <string name="integration_last_delivery">ਆਖਰੀ ਡਿਲੀਵਰੀ: %1$s</string>
+    <string name="integration_leave_to_keep">ਬਦਲਣ ਲਈ ਨਵਾਂ ਮੁੱਲ ਦਰਜ ਕਰੋ</string>
+    <string name="integration_save">ਸੰਭਾਲੋ</string>
+    <string name="integration_test">ਟੈਸਟ ਭੇਜੋ</string>
+    <string name="integration_remove">ਹਟਾਓ</string>
+    <string name="integrations_saved">ਸੰਭਾਲ ਲਿਆ ਗਿਆ।</string>
+    <string name="integrations_removed">ਹਟਾ ਦਿੱਤਾ ਗਿਆ।</string>
+    <string name="integrations_test_delivered">ਟੈਸਟ ਡਿਲੀਵਰ ਹੋ ਗਿਆ।</string>
+    <string name="integrations_test_failed">ਟੈਸਟ ਅਸਫਲ ਰਿਹਾ।</string>
+    <string name="integrations_load_failed">ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੇ।</string>
+    <string name="integrations_save_failed">ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="integrations_remove_failed">ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="widget_record_label">ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="widget_description">ਆਪਣੀ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਰਿਕਾਰਡਿੰਗ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="analytics_title">ਬੋਲਣ ਦਾ ਸਮਾਂ</string>
+    <string name="analytics_questions">ਸਵਾਲ: %1$d</string>
+    <string name="analytics_words">ਸ਼ਬਦ: %1$d</string>
+    <string name="analytics_longest_monologue">ਸਭ ਤੋਂ ਲੰਮਾ ਇਕੱਲਾ ਭਾਸ਼ਣ: %1$s (%2$s)</string>
+</resources>

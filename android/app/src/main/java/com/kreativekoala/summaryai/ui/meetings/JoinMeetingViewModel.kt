@@ -5,16 +5,27 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.data.LanguageCatalog
+import com.kreativekoala.summaryai.data.LanguageSuggestion
+import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
+import com.kreativekoala.summaryai.data.local.PreferencesManager
+import com.kreativekoala.summaryai.data.repository.BotCapReachedException
 import com.kreativekoala.summaryai.data.repository.CoachingRepository
 import com.kreativekoala.summaryai.data.repository.MeetingsRepository
+import com.kreativekoala.summaryai.data.repository.buildBotCapMessage
+import com.kreativekoala.summaryai.data.repository.TranscriptionLanguagesRepository
 import com.kreativekoala.summaryai.service.BillingManager
 import com.kreativekoala.summaryai.ui.coaching.ActiveCoachingSession
+import com.kreativekoala.summaryai.util.ApiErrors
+import com.kreativekoala.summaryai.util.appLocaleContext
+import com.kreativekoala.summaryai.util.effectiveLocaleTags
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -26,6 +37,12 @@ data class JoinMeetingUiState(
     val joinedMeetingId: String? = null,
     val joinedRecordingId: String? = null,
     val error: String? = null,
+    /** "auto" or a primary subtag; starts from the remembered default. */
+    val transcriptionLanguage: String = MeetingLanguages.AUTO,
+    /** Backend-owned list (short built-in list until it loads). */
+    val languageCatalog: LanguageCatalog = LanguageCatalog.FALLBACK,
+    /** A language to suggest (never applied until tapped), or null. See [LanguageSuggestion]. */
+    val suggestedLanguage: String? = null,
     // Coaching state
     val coachingEnabled: Boolean = false,
     val coachingPersona: CoachingPersonaKey = CoachingPersonaKey.SalesDiscovery,
@@ -41,12 +58,29 @@ class JoinMeetingViewModel @Inject constructor(
     private val coachingRepository: CoachingRepository,
     private val activeCoachingSession: ActiveCoachingSession,
     private val billingManager: BillingManager,
+    private val preferencesManager: PreferencesManager,
+    private val languagesRepository: TranscriptionLanguagesRepository,
 ) : ViewModel() {
+
+    private var userPickedLanguage = false
 
     private val _uiState = MutableStateFlow(JoinMeetingUiState())
     val uiState: StateFlow<JoinMeetingUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            // Local copy first (instant), then the backend's list and saved default.
+            val saved = preferencesManager.meetingLanguage.first()
+            if (!userPickedLanguage) _uiState.value = _uiState.value.copy(transcriptionLanguage = saved)
+            val catalog = languagesRepository.refresh()
+            _uiState.value = _uiState.value.copy(languageCatalog = catalog)
+            val sync = if (userPickedLanguage) null else syncServerDefault(catalog, saved)
+            if (sync != null) {
+                _uiState.value = _uiState.value.copy(transcriptionLanguage = sync.language)
+                if (sync.writeLocalCopy) preferencesManager.setMeetingLanguage(sync.language)
+            }
+            refreshSuggestion()
+        }
         billingManager.onCoachingSubscriptionPurchased = { productId, purchaseToken ->
             viewModelScope.launch {
                 _uiState.value = _uiState.value.copy(isLoadingCoachingCredits = true)
@@ -60,7 +94,7 @@ class JoinMeetingViewModel @Inject constructor(
                     .onFailure { e ->
                         _uiState.value = _uiState.value.copy(
                             isLoadingCoachingCredits = false,
-                            coachingError = "Couldn't unlock credits: ${e.message}",
+                            coachingError = appLocaleContext(context).getString(R.string.coach_unlock_credits_failed, e.message.orEmpty()),
                         )
                     }
             }
@@ -80,6 +114,31 @@ class JoinMeetingViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(botName = name)
     }
 
+    /** Picks the language for this join and remembers it as the default (backend, with a local cache). */
+    fun setTranscriptionLanguage(code: String) {
+        val normalized = MeetingLanguages.normalize(code)
+        userPickedLanguage = true
+        _uiState.value = _uiState.value.copy(transcriptionLanguage = normalized, suggestedLanguage = null)
+        viewModelScope.launch { persistLanguagePick(normalized, preferencesManager, languagesRepository) }
+    }
+
+    /** The person tapped the suggestion: exactly an ordinary pick of that language. */
+    fun applySuggestedLanguage() {
+        _uiState.value.suggestedLanguage?.let { setTranscriptionLanguage(it) }
+    }
+
+    private fun refreshSuggestion() {
+        val state = _uiState.value
+        _uiState.value = state.copy(
+            suggestedLanguage = LanguageSuggestion.forJoin(
+                choice = state.transcriptionLanguage,
+                catalog = state.languageCatalog,
+                localeTags = effectiveLocaleTags(),
+                pickedThisVisit = userPickedLanguage,
+            )
+        )
+    }
+
     fun joinMeeting() {
         val state = _uiState.value
         if (state.meetingUrl.isBlank()) return
@@ -92,30 +151,53 @@ class JoinMeetingViewModel @Inject constructor(
 
             val result = meetingsRepository.joinMeeting(
                 joinUrl = normalizedUrl,
-                botName = state.botName.ifBlank { null }
+                botName = state.botName.ifBlank { null },
+                transcriptionLanguage = joinLanguageValue(state)
             )
 
             result.fold(
                 onSuccess = { (meeting, recordingId) ->
+                    preferencesManager.setLastMeetingLanguage(meeting.id, state.transcriptionLanguage)
+                    // Handed to the app-wide coach first: this screen (and its scope) closes as soon as we report the join.
+                    if (state.coachingEnabled && recordingId != null) {
+                        activeCoachingSession.start(meeting.id, recordingId, state.coachingPersona)
+                    }
                     _uiState.value = _uiState.value.copy(
                         isJoining = false,
                         meetingJoined = true,
                         joinedMeetingId = meeting.id,
                         joinedRecordingId = recordingId
                     )
-                    // Auto-start coaching session if requested
-                    if (state.coachingEnabled && recordingId != null) {
-                        startCoachingSession(meetingId = meeting.id, recordingId = recordingId)
-                    }
                 },
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isJoining = false,
-                        error = error.message ?: context.getString(R.string.error_join_meeting_failed)
+                        error = if (error is BotCapReachedException) {
+                            buildBotCapMessage(
+                                resetsAt = error.resetsAt,
+                                locale = java.util.Locale.getDefault(),
+                                withDate = { date -> context.getString(R.string.error_bot_cap_reached, date) },
+                                withoutDate = { context.getString(R.string.error_bot_cap_reached_no_date) }
+                            )
+                        } else {
+                            ApiErrors.refusalMessage(error)
+                                ?: ApiErrors.userMessage(context, error)
+                                ?: context.getString(R.string.error_join_meeting_failed)
+                        }
                     )
                 }
             )
         }
+    }
+
+    /**
+     * Omitted for Auto-detect (request body unchanged), unless the saved default on the backend is a
+     * language: then "auto" must be explicit or the backend would apply that default. A choice that is no
+     * longer on the backend list is dropped rather than risking a 400 on join.
+     */
+    private fun joinLanguageValue(state: JoinMeetingUiState): String? {
+        val choice = if (state.languageCatalog.contains(state.transcriptionLanguage)) state.transcriptionLanguage else MeetingLanguages.AUTO
+        return MeetingLanguages.requestValue(choice, state.languageCatalog.defaultLanguage.takeIf { state.languageCatalog.fromServer })
     }
 
     fun clearError() {
@@ -158,44 +240,10 @@ class JoinMeetingViewModel @Inject constructor(
         val launched = billingManager.purchaseCoachingSubscription(activity)
         if (!launched) {
             _uiState.value = _uiState.value.copy(
-                coachingError = "Subscription not available yet — please try again in a moment.",
+                coachingError = appLocaleContext(context).getString(R.string.coach_subscription_unavailable),
             )
         }
         return launched
-    }
-
-    /** DEBUG builds only: grants 5 credits per call so we can test before real IAPs ship. */
-    fun debugGrantCoachingCredits() {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoadingCoachingCredits = true)
-            runCatching { coachingRepository.debugGrantCredits() }
-                .onSuccess { resp ->
-                    _uiState.value = _uiState.value.copy(
-                        isLoadingCoachingCredits = false,
-                        coachingCredits = resp.balance
-                    )
-                }
-                .onFailure { e ->
-                    _uiState.value = _uiState.value.copy(
-                        isLoadingCoachingCredits = false,
-                        coachingError = "Debug grant failed: ${e.message}"
-                    )
-                }
-        }
-    }
-
-    private fun startCoachingSession(meetingId: String, recordingId: String) {
-        viewModelScope.launch {
-            runCatching {
-                coachingRepository.startSession(recordingId, _uiState.value.coachingPersona)
-            }.onSuccess { resp ->
-                activeCoachingSession.start(meetingId = meetingId, sessionId = resp.sessionId)
-            }.onFailure { e ->
-                _uiState.value = _uiState.value.copy(
-                    coachingError = e.message ?: "Could not start AI Coach."
-                )
-            }
-        }
     }
 
     /**
@@ -208,4 +256,27 @@ class JoinMeetingViewModel @Inject constructor(
             else -> "https://$trimmed"
         }
     }
+}
+
+/** What a language pick does: remembered on this device, then saved as the default on the backend (best effort). */
+internal suspend fun persistLanguagePick(
+    code: String,
+    preferences: PreferencesManager,
+    languages: TranscriptionLanguagesRepository,
+) {
+    preferences.setMeetingLanguage(code)
+    languages.saveDefault(code)
+}
+
+/** What the picker shows once the backend answered, and whether the local copy must change to match. */
+internal data class ServerDefaultSync(val language: String, val writeLocalCopy: Boolean)
+
+/**
+ * The backend's saved default wins. The local copy is written only when it differs, so opening the screen on a device
+ * with nothing saved and no backend default writes nothing. Null while the backend list is the built-in fallback.
+ */
+internal fun syncServerDefault(catalog: LanguageCatalog, localCopy: String): ServerDefaultSync? {
+    if (!catalog.fromServer) return null
+    val serverDefault = if (catalog.contains(catalog.defaultLanguage)) catalog.defaultLanguage else MeetingLanguages.AUTO
+    return ServerDefaultSync(serverDefault, writeLocalCopy = serverDefault != localCopy)
 }

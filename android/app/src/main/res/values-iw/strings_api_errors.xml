@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">לא ניתן למצוא את ההקלטה הזו.</string>
+    <string name="api_error_recording_not_transcribed">ההקלטה הזו עדיין בתהליך תמלול. נסו שוב בעוד רגע.</string>
+    <string name="api_error_transcript_unavailable">עדיין אין תמלול להקלטה הזו.</string>
+    <string name="api_error_todo_not_found">לא ניתן למצוא את המשימה הזו.</string>
+    <string name="api_error_calendar_provider_unavailable">ספק היומן הזה עדיין אינו זמין.</string>
+    <string name="api_error_not_found">לא הצלחנו למצוא את מה שביקשתם.</string>
+    <string name="api_error_rate_limited">יותר מדי בקשות. המתינו רגע ונסו שוב.</string>
+    <string name="api_error_unauthorized">יש להיכנס שוב כדי להמשיך.</string>
+    <string name="api_error_forbidden">אין לכם גישה לזה.</string>
+    <string name="api_error_invalid_request">הבקשה לא תקינה. בדקו אותה ונסו שוב.</string>
+    <string name="api_error_server">משהו השתבש בצד שלנו. נסו שוב.</string>
+    <string name="api_error_network">לא ניתן להתחבר לשרת. בדקו את החיבור ונסו שוב.</string>
+    <string name="calendar_demo_mode_message">שילוב היומן דורש כניסה באמצעות Google. יש להתנתק ולהיכנס עם חשבון Google שלכם כדי להשתמש בתכונה זו.</string>
+    <string name="server_title_call_with">שיחה עם %1$s</string>
+    <string name="server_title_call_to">שיחה אל %1$s</string>
+    <string name="server_speaker_numbered">דובר %1$d</string>
+</resources>

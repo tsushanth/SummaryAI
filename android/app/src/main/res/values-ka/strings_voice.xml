@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">დაამატეთ ან ჰკითხეთ ხმით</string>
+    <string name="voice_entry_debrief">მოისმინეთ მიმოხილვა</string>
+    <string name="voice_sheet_title">ხელების გარეშე</string>
+    <string name="voice_listening">გისმენთ…</string>
+    <string name="voice_working">ერთი წუთით…</string>
+    <string name="voice_speaking">ვლაპარაკობ…</string>
+    <string name="voice_heard_label">მოვისმინე</string>
+    <string name="voice_save">შენახვა</string>
+    <string name="voice_edit">რედაქტირება</string>
+    <string name="voice_cancel">გაუქმება</string>
+    <string name="voice_undo">დაბრუნება</string>
+    <string name="voice_close">მზადაა</string>
+    <string name="voice_add_to_calendar">კალენდარში დამატება</string>
+    <string name="voice_email_this">ელფოსტით გაგზავნა</string>
+    <string name="voice_outward_note">გაიხსნება თქვენი კალენდარი ან ფოსტის აპი. არაფერი გაიგზავნება, სანამ იქ არ დააჭერთ.</string>
+    <string name="voice_try_hint">სცადეთ: \"დაამატე სამოქმედო პუნქტი: პრეზენტაციის გაგზავნა პარასკევამდე\", \"რომელია ჩემი ღია დავალებები\" ან \"ბიუჯეტის პუნქტი შესრულებულად მონიშნე\".</string>
+    <string name="voice_no_calendar_app">კალენდრის აპი ვერ მოიძებნა.</string>
+    <string name="voice_no_mail_app">ფოსტის აპი ვერ მოიძებნა.</string>
+</resources>

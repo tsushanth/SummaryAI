@@ -3,7 +3,8 @@
  *
  * Endpoints (all require auth):
  *   GET    /api/coaching/credits                    — current credit balance
- *   POST   /api/coaching/sessions                   — start a session (debits 1 credit)
+ *   POST   /api/coaching/sessions                   — start a session (debits 1 credit; returns the open one if any)
+ *   GET    /api/coaching/recordings/:id/session     — latest session on a recording, with its insights
  *   GET    /api/coaching/sessions/:id/stream        — SSE: live insights for the session
  *   POST   /api/coaching/sessions/:id/end           — end the session (auto-refunds if light)
  *   GET    /api/coaching/sessions/:id/insights      — full insight list for post-meeting view
@@ -26,6 +27,9 @@ import {
   grantCredits,
   NoCreditsError,
   InvalidPersonaError,
+  MeetingNotLiveError,
+  getLatestSession,
+  noInsightOutcome,
 } from '../services/coachingService.js';
 import { PERSONAS } from '../services/coachingPersonas.js';
 import { reportAlert, reportProviderFailure } from '../lib/alerts.js';
@@ -40,6 +44,14 @@ const router = Router();
 router.use(authenticate);
 
 const FREE_TIER_CREDITS = 2;
+
+/**
+ * A lookup the database could not answer is a 500, so the app and the web try again: a 404 tells them there is nothing
+ * there. An id that is not even an id (22P02) is simply not there.
+ */
+function assertAnswered(error: { code?: string; message?: string } | null | undefined): void {
+  if (error && error.code !== '22P02') throw new Error(`coaching lookup failed: ${error.code || error.message}`);
+}
 
 // ----- POST /api/coaching/credits/claim-free -----
 //
@@ -75,40 +87,58 @@ router.get('/credits', asyncHandler(async (req: Request, res: Response) => {
   res.json({ balance, by_source: bySource });
 }));
 
-// ----- POST /api/coaching/credits/grant-debug -----
-//
-// DEBUG ONLY: grant 5 coaching credits per call to the requesting user. Used
-// by the iOS/Android dev builds to test the coaching flow before real IAPs
-// clear App Store / Play Store review. No gating in code — only the DEBUG
-// client builds call this; if you're worried about abuse, gate later via
-// an X-Debug-Token header against a Fly secret.
-router.post('/credits/grant-debug', asyncHandler(async (req: Request, res: Response) => {
-  const userId = (req as any).user.id;
-  const sourceEventId = `debug-grant:${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  await grantCredits(userId, 5, 'manual', { sourceEventId });
-  const balance = await getCreditBalance(userId);
-  res.json({ granted: 5, balance });
-}));
-
 // ----- POST /api/coaching/sessions -----
 
 const startSchema = z.object({
   recording_id: z.string().uuid(),
   persona: z.string().min(1),
+  // BCP-47 language the coaching tips are written in; absent = the recording's output_language, else the model default.
+  output_language: z.string().min(2).max(16).optional(),
 });
 
 router.post('/sessions', asyncHandler(async (req: Request, res: Response) => {
   const userId = (req as any).user.id;
   const body = startSchema.parse(req.body);
 
+  // The session reads the recording's live transcript, so it must be the caller's own recording.
+  const { data: recording, error } = await supabaseAdmin
+    .from('recordings')
+    .select('id')
+    .eq('id', body.recording_id)
+    .eq('user_id', userId)
+    .maybeSingle();
+  assertAnswered(error);
+  if (!recording) throw Errors.notFound('Recording not found.');
+
   try {
-    const { sessionId } = await startSession(userId, body.recording_id, body.persona);
-    res.status(201).json({ session_id: sessionId, persona: body.persona });
+    const { sessionId, resumed } = await startSession(userId, body.recording_id, body.persona, body.output_language);
+    res.status(201).json({ session_id: sessionId, persona: body.persona, resumed: !!resumed });
   } catch (err) {
+    if (err instanceof MeetingNotLiveError) return res.status(409).json({ error: 'meeting_not_live', reason: err.code, end_reason: err.endReason, message: 'The meeting bot is no longer in this meeting. No credit was used.' });
     if (err instanceof NoCreditsError) return res.status(402).json({ error: 'no_credits', message: 'No coaching credits available.' });
     if (err instanceof InvalidPersonaError) return res.status(400).json({ error: 'invalid_persona', message: err.message, available: Object.keys(PERSONAS) });
     throw err;
   }
+}));
+
+// ----- GET /api/coaching/recordings/:recordingId/session -----
+
+router.get('/recordings/:recordingId/session', asyncHandler(async (req: Request, res: Response) => {
+  const userId = (req as any).user.id;
+  const recordingId = req.params.recordingId!;
+  const { data: recording, error } = await supabaseAdmin
+    .from('recordings')
+    .select('id')
+    .eq('id', recordingId)
+    .eq('user_id', userId)
+    .maybeSingle();
+  assertAnswered(error);
+  if (!recording) throw Errors.notFound('Recording');
+
+  const latest = await getLatestSession(userId, recordingId);
+  if (!latest) return res.json({ session: null, insights: [] });
+  const { refund_reason, ...session } = latest;
+  res.json({ session: { ...session, end_reason: noInsightOutcome(refund_reason) }, insights: await getInsights(latest.id) });
 }));
 
 // ----- GET /api/coaching/sessions/:id/stream (SSE) -----
@@ -118,11 +148,12 @@ router.get('/sessions/:id/stream', asyncHandler(async (req: Request, res: Respon
   const sessionId = req.params.id;
 
   // Auth check: session must belong to this user
-  const { data: session } = await supabaseAdmin
+  const { data: session, error } = await supabaseAdmin
     .from('coaching_sessions')
     .select('user_id, ended_at')
     .eq('id', sessionId)
     .maybeSingle();
+  assertAnswered(error);
   if (!session || session.user_id !== userId) throw Errors.notFound('Session not found.');
   if (session.ended_at) throw Errors.badRequest('Session already ended.');
 
@@ -133,27 +164,46 @@ router.get('/sessions/:id/stream', asyncHandler(async (req: Request, res: Respon
   res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
 
-  const emit = (event: string, data: unknown) => {
-    res.write(`event: ${event}\n`);
-    res.write(`data: ${JSON.stringify(data)}\n\n`);
-  };
-
-  // Hand any insights already emitted on session start (in case of reconnect)
-  const existing = await getInsights(sessionId);
-  for (const i of existing) emit('insight', i);
-
-  // Subscribe to new insights
-  const unsubscribe = subscribe(sessionId, emit);
-
-  // Heartbeat every 20s to keep proxies happy
-  const heartbeat = setInterval(() => {
-    res.write(': heartbeat\n\n');
-  }, 20_000);
-
-  req.on('close', () => {
+  // `ended` is the last event: the server closes the stream after it.
+  const sent = new Set<string>();
+  let heartbeat: NodeJS.Timeout | undefined;
+  let unsubscribe = () => {};
+  const close = () => {
     clearInterval(heartbeat);
     unsubscribe();
-  });
+  };
+  const emit = (event: string, data: unknown) => {
+    if (res.writableEnded) return;
+    const id = event === 'insight' ? (data as { id?: string }).id : undefined;
+    if (id) {
+      if (sent.has(id)) return; // the app lists tips by id: never send one twice on a stream
+      sent.add(id);
+    }
+    res.write(`event: ${event}\n`);
+    res.write(`data: ${JSON.stringify(data)}\n\n`);
+    if (event === 'ended') {
+      close();
+      res.end();
+    }
+  };
+
+  // Subscribe first so nothing emitted during the replay is missed, then hand over what already exists (reconnect).
+  unsubscribe = subscribe(sessionId, emit);
+  // Heartbeat every 20s to keep proxies happy
+  heartbeat = setInterval(() => {
+    res.write(': heartbeat\n\n');
+  }, 20_000);
+  req.on('close', close);
+
+  try {
+    for (const i of await getInsights(sessionId)) emit('insight', i);
+  } catch (e) {
+    // The stream is already open, so there is no status to send: close it and the client reconnects.
+    console.error('[Coaching] stream replay failed:', (e as Error).message);
+    reportAlert('coaching', 'STREAM_REPLAY_FAILED');
+    close();
+    res.end();
+  }
 }));
 
 // ----- POST /api/coaching/sessions/:id/end -----
@@ -162,11 +212,12 @@ router.post('/sessions/:id/end', asyncHandler(async (req: Request, res: Response
   const userId = (req as any).user.id;
   const sessionId = req.params.id;
 
-  const { data: session } = await supabaseAdmin
+  const { data: session, error } = await supabaseAdmin
     .from('coaching_sessions')
     .select('user_id')
     .eq('id', sessionId)
     .maybeSingle();
+  assertAnswered(error);
   if (!session || session.user_id !== userId) throw Errors.notFound('Session not found.');
 
   const { refunded } = await endSession(sessionId);
@@ -179,11 +230,12 @@ router.get('/sessions/:id/insights', asyncHandler(async (req: Request, res: Resp
   const userId = (req as any).user.id;
   const sessionId = req.params.id;
 
-  const { data: session } = await supabaseAdmin
+  const { data: session, error } = await supabaseAdmin
     .from('coaching_sessions')
     .select('user_id, persona, started_at, ended_at, insight_count, refunded')
     .eq('id', sessionId)
     .maybeSingle();
+  assertAnswered(error);
   if (!session || session.user_id !== userId) throw Errors.notFound('Session not found.');
 
   const insights = await getInsights(sessionId);
