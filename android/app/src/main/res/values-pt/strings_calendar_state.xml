@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s já não está ligado, por isso as novas reuniões não aparecem aqui. Ligue novamente.</string>
+    <string name="calendar_reconnect">Ligar novamente</string>
+    <string name="calendar_no_video_meetings">Nenhuma reunião com link de vídeo nos próximos 14 dias. As reuniões sem link não são mostradas.</string>
+</resources>

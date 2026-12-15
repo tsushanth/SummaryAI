@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s er ikke længere forbundet, så nye møder vises ikke her. Forbind igen.</string>
+    <string name="calendar_reconnect">Forbind igen</string>
+    <string name="calendar_no_video_meetings">Ingen møder med videolink i de næste 14 dage. Møder uden link vises ikke.</string>
+</resources>

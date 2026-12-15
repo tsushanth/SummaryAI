@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s енді қосылмаған, сондықтан жаңа кездесулер осында көрсетілмейді. Қайта қосыңыз.</string>
+    <string name="calendar_reconnect">Қайта қосу</string>
+    <string name="calendar_no_video_meetings">Алдағы 14 күнде бейне сілтемесі бар кездесу жоқ. Сілтемесі жоқ кездесулер көрсетілмейді.</string>
+</resources>

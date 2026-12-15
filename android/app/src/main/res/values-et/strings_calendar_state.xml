@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ei ole enam ühendatud, seega uued koosolekud siin ei kuvata. Ühendage see uuesti.</string>
+    <string name="calendar_reconnect">Ühenda uuesti</string>
+    <string name="calendar_no_video_meetings">Järgmise 14 päeva jooksul pole ühtegi videolingiga koosolekut. Lingita koosolekuid ei kuvata.</string>
+</resources>

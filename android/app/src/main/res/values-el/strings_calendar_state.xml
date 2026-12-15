@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">Η σύνδεση με το %1$s έχει διακοπεί, γι\' αυτό οι νέες συσκέψεις δεν εμφανίζονται εδώ. Συνδέστε το ξανά.</string>
+    <string name="calendar_reconnect">Σύνδεση ξανά</string>
+    <string name="calendar_no_video_meetings">Δεν υπάρχει σύσκεψη με σύνδεσμο βίντεο στις επόμενες 14 ημέρες. Οι συσκέψεις χωρίς σύνδεσμο δεν εμφανίζονται.</string>
+</resources>

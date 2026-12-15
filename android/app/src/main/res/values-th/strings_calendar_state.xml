@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ไม่ได้เชื่อมต่ออยู่อีกต่อไป การประชุมใหม่จึงไม่แสดงที่นี่ โปรดเชื่อมต่ออีกครั้ง</string>
+    <string name="calendar_reconnect">เชื่อมต่ออีกครั้ง</string>
+    <string name="calendar_no_video_meetings">ไม่มีการประชุมที่มีลิงก์วิดีโอใน 14 วันข้างหน้า การประชุมที่ไม่มีลิงก์จะไม่แสดง</string>
+</resources>

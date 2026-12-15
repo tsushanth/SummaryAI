@@ -52,7 +52,8 @@ const google = {
   getUserInfo: vi.fn(),
   getUpcomingEvents: vi.fn(),
 };
-vi.mock('../src/services/googleCalendarService.js', () => ({
+vi.mock('../src/services/googleCalendarService.js', async (orig) => ({
+  calendarWasGranted: ((await orig()) as any).calendarWasGranted,
   GoogleCalendarService: google,
   generateOAuthState: () => 's',
   parseOAuthState: (s: string) => (s === 'garbage' ? null : { userId: 'u', client: s.match(/^(web|app)-/)?.[1] }),
@@ -151,6 +152,23 @@ describe('every calendar callback failure is reported with a reason', () => {
     const r = await callback('code=c&state=abc');
     expect(r.location).toContain('save_failed');
     expect(only()).toMatchObject({ code: 'GOOGLE_SAVE_FAILED', ctx: { code: '23505' } });
+  });
+});
+
+describe('consent without the calendar box', () => {
+  const PROFILE = 'openid https://www.googleapis.com/auth/userinfo.email';
+  it('is not saved as connected: the person is told that access was not given', async () => {
+    validState();
+    google.exchangeCode.mockResolvedValue({ access_token: 'a', expires_in: 3600, scope: PROFILE });
+    const r = await callback('code=c&state=abc');
+    expect(r.location).toBe('summaryai://calendar/error?message=access_denied');
+    expect(only()).toMatchObject({ code: 'GOOGLE_CALENDAR_NOT_GRANTED' });
+    expect(google.getUpcomingEvents).not.toHaveBeenCalled();
+  });
+  it('either calendar permission is enough', async () => {
+    validState();
+    google.exchangeCode.mockResolvedValue({ access_token: 'a', expires_in: 3600, scope: `${PROFILE} https://www.googleapis.com/auth/calendar.events.readonly` });
+    expect((await callback('code=c&state=abc')).location).toContain('calendar/connected');
   });
 });
 

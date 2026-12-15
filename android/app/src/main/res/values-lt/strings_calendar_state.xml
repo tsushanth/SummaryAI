@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s nebėra prijungtas, todėl nauji susitikimai čia nerodomi. Prijunkite iš naujo.</string>
+    <string name="calendar_reconnect">Prijungti iš naujo</string>
+    <string name="calendar_no_video_meetings">Per ateinančias 14 dienų nėra susitikimų su vaizdo nuoroda. Susitikimai be nuorodos nerodomi.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s இனி இணைக்கப்படவில்லை, அதனால் புதிய சந்திப்புகள் இங்கே தோன்றாது. மீண்டும் இணைக்கவும்.</string>
+    <string name="calendar_reconnect">மீண்டும் இணைக்கவும்</string>
+    <string name="calendar_no_video_meetings">அடுத்த 14 நாட்களில் வீடியோ இணைப்புடன் சந்திப்பு எதுவும் இல்லை. இணைப்பு இல்லாத சந்திப்புகள் காட்டப்படாது.</string>
+</resources>
