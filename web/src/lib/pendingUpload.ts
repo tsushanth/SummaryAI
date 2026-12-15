@@ -135,7 +135,13 @@ export interface UploadDeps {
     file_size: number;
     duration_seconds?: number;
     output_language?: string;
-  }): Promise<{ recordingId: string; uploadInfo: { url: string; method: string; headers: Record<string, string> } }>;
+    client_recording_id: string;
+  }): Promise<{
+    recordingId: string;
+    uploadInfo: { url: string; method: string; headers: Record<string, string> };
+    /** The server already has the audio from an earlier attempt. */
+    alreadyUploaded?: boolean;
+  }>;
   upload(
     uploadInfo: { url: string; method: string; headers: Record<string, string> },
     file: File | Blob,
@@ -167,11 +173,12 @@ export async function uploadWithPersistence(
     file_size: entry.fileSize,
     ...(entry.durationSeconds ? { duration_seconds: entry.durationSeconds } : {}),
     ...(entry.outputLanguage ? { output_language: entry.outputLanguage } : {}),
+    client_recording_id: entry.id,
   });
   // Remember the row we just created: if the upload fails, the next attempt cleans it up.
   await store.put({ ...entry, recordingId: created.recordingId }).catch(() => {});
 
-  await deps.upload(created.uploadInfo, entry.blob, deps.onProgress);
+  if (!created.alreadyUploaded) await deps.upload(created.uploadInfo, entry.blob, deps.onProgress);
   await deps.complete(created.recordingId);
   await store.delete(entry.id).catch(() => {});
 

@@ -1,3 +1,4 @@
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const reportFailure = vi.fn();
@@ -21,7 +22,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => downloadError ? { data: null, error: downloadError } : { data: new Blob(['x']), error: null } }) },
+    storage: { from: () => ({ download: () => downloadOf(downloadError ? { data: null, error: downloadError } : { data: new Blob(['x']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({

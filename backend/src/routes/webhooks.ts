@@ -13,6 +13,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { RecallWebhookPayload, BotRun, Meeting, RecallTranscriptWebhookPayload } from '../types/meetings.js';
 import { finalizeBotRecording } from '../services/recallService.js';
+import { runIsClosedByDeletion } from '../services/recallMediaDeletion.js';
 import { triggerProcessing } from '../services/processingService.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
 import { NOT_ADMITTED_SUB_CODES, recallStatusDetail } from '../lib/recallStatus.js';
@@ -174,8 +175,15 @@ router.post('/recall', async (req: Request, res: Response) => {
       return;
     }
 
+    // The person deleted this recording: later events must not reopen the run or bring the recording back.
+    const ignored = runIsClosedByDeletion(botRun);
+
     // Handle different webhook events
-    switch (event) {
+    switch (ignored ? 'ignored' : event) {
+      case 'ignored':
+        console.log(`[Webhook] ${event} ignored: the recording of bot ${botRun.id} was deleted`);
+        break;
+
       // Bot lifecycle events
       case 'bot.joining_call':
         await handleBotJoining(botRun, meeting);
@@ -521,6 +529,11 @@ async function handleRecordingDone(
   try {
     const result = await finalizeBotRecording(botRun, meeting, data.duration_seconds);
 
+    if (result.outcome === 'deleted') {
+      console.log(`[Webhook] Recording of bot ${botRun.id} was deleted meanwhile; nothing stored`);
+      return;
+    }
+
     if (result.outcome === 'no_media') {
       await markBotFailed(botRun, meeting, 'No recording URL available');
       return;
@@ -621,12 +634,17 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
 
   try {
     // Find bot_run by recall_bot_id (also reads the live-stt provider and fallback state, tolerating databases without them)
-    const { data: botRun, error: botErr } = await selectLiveRun('recall_bot_id', botId);
+    const { data: botRun, error: botErr } = await selectLiveRun('recall_bot_id', botId, 'status, error_code');
     const botError = botErr || !botRun;
 
     if (botError || !botRun) {
       console.error(`[Webhook] Bot run not found for Recall bot ${botId}`);
       // Return 200 to prevent retries for unknown bots
+      res.json({ ok: true, ignored: true });
+      return;
+    }
+
+    if (runIsClosedByDeletion(botRun as { status?: string; error_code?: string })) {
       res.json({ ok: true, ignored: true });
       return;
     }

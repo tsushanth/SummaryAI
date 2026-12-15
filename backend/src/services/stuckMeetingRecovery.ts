@@ -302,6 +302,37 @@ async function closeIfNeverRecorded(
   return true;
 }
 
+/** A finished run whose recording row has been gone this long will never be stored. */
+export const RECORDING_GONE_MS = 24 * 60 * 60 * 1000;
+export const RECORDING_GONE_CODE = 'recording_gone';
+
+/**
+ * The bot is finished and the meeting has no recording row: the bot never recorded (closed as failed, at once), or the person
+ * deleted the recording before it was stored. The second kind stayed 'processing' forever; after a day the run is closed as
+ * cancelled. Recall may still hold the media: that is left alone here, only a person's delete removes media
+ * (recallMediaDeletion.ts). Runs deleted since then are closed by the delete itself and never get here.
+ */
+async function closeRunWithoutRecording(run: BotRun, meeting: Meeting): Promise<void> {
+  try {
+    if (await closeIfNeverRecorded(run, meeting)) return;
+  } catch (e) {
+    // Recall no longer knows the bot: nothing more to learn. Any other failure is retried on the next scan.
+    if (!/Recall API error: 404/.test(e instanceof Error ? e.message : '')) throw e;
+  }
+  if (Date.now() - Date.parse(run.updated_at) < RECORDING_GONE_MS) return;
+
+  // The meeting first: the run is what the next scan looks for, so a failure in between is picked up again.
+  const { error: meetingError } = await supabaseAdmin.from('meetings').update({ status: 'cancelled' }).eq('id', meeting.id).in('status', OPEN_MEETING_STATUSES);
+  if (meetingError) throw new Error(`could not close the meeting: ${meetingError.message}`);
+  const { error } = await supabaseAdmin
+    .from('bot_runs')
+    .update({ status: 'cancelled', error_code: RECORDING_GONE_CODE, error_message: RECORDING_GONE_CODE })
+    .eq('id', run.id)
+    .eq('status', 'processing'); // never overwrite a status a late webhook just set
+  if (error) throw new Error(`could not close the bot run: ${error.message}`);
+  console.log(`${BOT_RUN_TAG} bot_run=${run.id.slice(0, 8)} closed: its recording no longer exists`);
+}
+
 /**
  * Find bot_runs that reached a terminal Recall state (`call_ended`/`done` —
  * i.e. `status: 'processing'`) more than BOT_RUN_MIN_AGE_MS ago, whose
@@ -355,7 +386,7 @@ export async function reconcileStuckBotRecordings(): Promise<void> {
       const typedMeeting = meeting as Meeting;
 
       if (!typedMeeting.recording_id) {
-        await closeIfNeverRecorded(botRun, typedMeeting);
+        await closeRunWithoutRecording(botRun, typedMeeting);
         continue;
       }
 
@@ -384,7 +415,9 @@ export async function reconcileStuckBotRecordings(): Promise<void> {
 
       const result = await finalizeBotRecording(botRun, typedMeeting);
 
-      if (result.outcome === 'no_media') {
+      if (result.outcome === 'deleted') {
+        console.log(`${BOT_RUN_TAG} recording of bot_run=${botRun.id.slice(0, 8)} was deleted meanwhile; nothing stored`);
+      } else if (result.outcome === 'no_media') {
         await markBotRunFailed(botRun, typedMeeting, 'No recording URL available (reconciled after missing webhook)');
         console.error(`${BOT_RUN_TAG} no media available for bot_run=${botRun.id.slice(0, 8)}`);
       } else {

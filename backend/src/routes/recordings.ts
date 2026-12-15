@@ -11,6 +11,17 @@ import { asyncHandler, Errors } from '../middleware/errorHandler.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { triggerProcessing } from '../services/processingService.js';
+import {
+  attemptPath,
+  completeUpload,
+  findRowToReuse,
+  removeLeftoverAttempts,
+  reopenForAttempt,
+  type NewUpload,
+  type UploadRow,
+} from '../services/uploadAttempts.js';
+import { isMissingColumn } from '../services/meetingLanguage.js';
+import { botRunsOfRecording, closeRunsOfDeletedRecording, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { SUMMARY_TEMPLATE_IDS } from '../services/summaryTemplates.js';
 import { normalizeActionItems } from '../services/summaryService.js';
 import { computeMeetingAnalytics } from '../services/meetingAnalytics.js';
@@ -55,6 +66,8 @@ const createRecordingSchema = z.object({
   recording_type: z.enum(RECORDING_TYPES).optional().default('general'),
   output_language: z.string().min(2).max(16).optional(),
   summary_template: z.enum(SUMMARY_TEMPLATE_IDS).optional(),
+  // The app's own id for the recording, the same on every attempt to upload it.
+  client_recording_id: z.string().regex(/^[A-Za-z0-9_-]{8,64}$/).optional(),
 });
 
 const completeUploadSchema = z.object({
@@ -121,72 +134,108 @@ router.post(
       return;
     }
 
-    // Generate recording ID and file path based on content type
-    const recordingId = uuidv4();
     const isPdf = body.content_type === 'application/pdf';
     const fileExtension = isPdf ? 'pdf' : 'm4a';
-    const filePath = `${userId}/${recordingId}.${fileExtension}`;
+    const upload: NewUpload = {
+      title: body.title,
+      fileSizeBytes: body.file_size_bytes,
+      durationSeconds: body.duration_seconds || null,
+      contentType: body.content_type || 'audio/mp4',
+      recordingType: body.recording_type || (isPdf ? 'imported' : 'general'),
+      outputLanguage: body.output_language || null,
+      summaryTemplate: body.summary_template || null,
+      clientRecordingId: body.client_recording_id || null,
+    };
+
+    const respond = async (status: number, recording: UploadRow, filePath: string, alreadyUploaded: boolean, created: boolean) => {
+      // Generate signed upload URL
+      const { data: uploadData, error: uploadError } = await supabaseAdmin.storage
+        .from(config.STORAGE_BUCKET_AUDIO)
+        .createSignedUploadUrl(filePath);
+
+      if (uploadError || !uploadData) {
+        // Rollback: delete the recording, if this request made it
+        if (created) await supabaseAdmin.from('recordings').delete().eq('id', recording.id);
+        console.error('Failed to create upload URL:', uploadError);
+        throw Errors.internal('Failed to create upload URL');
+      }
+
+      // Calculate expiry time
+      const expiresAt = new Date(Date.now() + config.UPLOAD_URL_EXPIRY_SECONDS * 1000);
+
+      res.status(status).json({
+        recording,
+        upload: {
+          url: uploadData.signedUrl,
+          method: 'PUT',
+          headers: {
+            'Content-Type': upload.contentType,
+            'x-upsert': 'true',
+          },
+          expires_at: expiresAt.toISOString(),
+        },
+        already_uploaded: alreadyUploaded,
+      });
+    };
+
+    // Another attempt at a recording that already has a row keeps that row, with an upload path of its own.
+    const reuse = async (earlier: UploadRow) => {
+      const { row, alreadyUploaded } = await reopenForAttempt(earlier, upload);
+      await respond(200, row, attemptPath(row, fileExtension), alreadyUploaded, false);
+    };
+    const earlier = await findRowToReuse(userId, upload);
+    if (earlier) {
+      await reuse(earlier);
+      return;
+    }
 
     // Create recording in database
-    const { data: recording, error: insertError } = await supabaseAdmin
-      .from('recordings')
-      .insert({
-        id: recordingId,
-        user_id: userId,
-        title: body.title,
-        duration_seconds: body.duration_seconds || null,
-        file_size_bytes: body.file_size_bytes,
-        file_path: filePath,
-        status: 'uploading',
-        error_message: null,
-        error_code: null,
-        speaker_count: null,
-        word_count: null,
-        language: null,
-        tags: [],
-        is_favorite: false,
-        processed_at: null,
-        recording_type: body.recording_type || (isPdf ? 'imported' : 'general'),
-        content_type: body.content_type || 'audio/mp4',
-        output_language: body.output_language || null,
-        // Only sent when chosen, so inserts keep working before migration 016 is applied.
-        ...(body.summary_template ? { summary_template: body.summary_template } : {}),
-      })
-      .select()
-      .single();
+    const recordingId = uuidv4();
+    const filePath = `${userId}/${recordingId}.${fileExtension}`;
+    const newRow = {
+      id: recordingId,
+      user_id: userId,
+      title: upload.title,
+      duration_seconds: upload.durationSeconds,
+      file_size_bytes: upload.fileSizeBytes,
+      file_path: filePath,
+      status: 'uploading',
+      error_message: null,
+      error_code: null,
+      speaker_count: null,
+      word_count: null,
+      language: null,
+      tags: [],
+      is_favorite: false,
+      processed_at: null,
+      recording_type: upload.recordingType,
+      content_type: upload.contentType,
+      output_language: upload.outputLanguage,
+      // Only sent when chosen, so inserts keep working before migration 016 is applied.
+      ...(body.summary_template ? { summary_template: body.summary_template } : {}),
+    };
+    const insert = (row: Record<string, unknown>) => supabaseAdmin.from('recordings').insert(row).select().single();
+    let { data: recording, error: insertError } = await insert(
+      upload.clientRecordingId ? { ...newRow, client_recording_id: upload.clientRecordingId } : newRow
+    );
+    if (upload.clientRecordingId && isMissingColumn(insertError, 'client_recording_id')) {
+      ({ data: recording, error: insertError } = await insert(newRow)); // migration 043 not applied yet
+    }
+    if (upload.clientRecordingId && insertError?.code === '23505') {
+      // Two attempts at the same moment: the other one made the row.
+      const winner = await findRowToReuse(userId, upload);
+      if (winner) {
+        await reuse(winner);
+        return;
+      }
+    }
 
     if (insertError || !recording) {
       console.error('Failed to create recording:', insertError);
       throw Errors.internal('Failed to create recording');
     }
 
-    // Generate signed upload URL
-    const { data: uploadData, error: uploadError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .createSignedUploadUrl(filePath);
-
-    if (uploadError || !uploadData) {
-      // Rollback: delete the recording
-      await supabaseAdmin.from('recordings').delete().eq('id', recordingId);
-      console.error('Failed to create upload URL:', uploadError);
-      throw Errors.internal('Failed to create upload URL');
-    }
-
-    // Calculate expiry time
-    const expiresAt = new Date(Date.now() + config.UPLOAD_URL_EXPIRY_SECONDS * 1000);
-
-    res.status(201).json({
-      recording,
-      upload: {
-        url: uploadData.signedUrl,
-        method: 'PUT',
-        headers: {
-          'Content-Type': body.content_type || 'audio/mp4',
-          'x-upsert': 'true',
-        },
-        expires_at: expiresAt.toISOString(),
-      },
-    });
+    await respond(201, recording as UploadRow, filePath, false, true);
   })
 );
 
@@ -217,75 +266,22 @@ router.post(
       throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
-    // Verify status is 'uploading'
-    if (recording.status !== 'uploading') {
-      throw Errors.conflict(
-        `Recording status is '${recording.status}', expected 'uploading'`
-      );
-    }
-
-    // Determine file extension from file_path
-    const fileExtension = recording.file_path.split('.').pop() || 'm4a';
-    const fileName = `${recordingId}.${fileExtension}`;
-
-    // Verify file exists in storage
-    const { data: files, error: listError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .list(userId, {
-        search: fileName,
-      });
-
-    if (listError) {
-      console.error('Storage list error:', listError);
-      throw Errors.internal('Failed to verify upload');
-    }
-
-    const uploadedFile = files?.find((f) => f.name === fileName);
-
-    if (!uploadedFile) {
-      throw Errors.unprocessable('File not found in storage. Please upload the file first.');
-    }
-
-    // Optionally verify file size matches
-    if (body.file_size_bytes && uploadedFile.metadata?.size) {
-      const actualSize = uploadedFile.metadata.size as number;
-      const expectedSize = body.file_size_bytes;
-      const tolerance = 0.01; // 1% tolerance for size differences
-
-      if (Math.abs(actualSize - expectedSize) / expectedSize > tolerance) {
-        throw Errors.unprocessable('File size mismatch', {
-          expected: String(expectedSize),
-          actual: String(actualSize),
-        });
-      }
-    }
-
-    // Update status to 'uploaded'
-    const { data: updatedRecording, error: updateError } = await supabaseAdmin
-      .from('recordings')
-      .update({
-        status: 'uploaded',
-        file_size_bytes: uploadedFile.metadata?.size as number || recording.file_size_bytes,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', recordingId)
-      .select()
-      .single();
-
-    if (updateError || !updatedRecording) {
-      console.error('Failed to update recording:', updateError);
-      throw Errors.internal('Failed to update recording status');
-    }
+    // Repeating this call is fine: the app may not have seen the first answer.
+    const { recording: completed, toProcess } = await completeUpload(recording as UploadRow, body.file_size_bytes);
 
     // Trigger async processing
-    const job = await triggerProcessing(recordingId, userId);
+    let jobId = completed.id;
+    for (const id of toProcess) {
+      const job = await triggerProcessing(id, userId);
+      if (id === completed.id) jobId = job.id;
+    }
 
     res.status(200).json({
-      recording: updatedRecording,
+      recording: completed,
       job: {
-        id: job.id,
+        id: jobId,
         status: 'queued',
-        estimated_duration_seconds: Math.ceil((recording.duration_seconds || 60) * 0.1), // Rough estimate
+        estimated_duration_seconds: Math.ceil((completed.duration_seconds || 60) * 0.1), // Rough estimate
       },
     });
   })
@@ -731,7 +727,7 @@ router.delete(
     // Fetch recording to get file path
     const { data: recording } = await supabaseAdmin
       .from('recordings')
-      .select('id, file_path')
+      .select('id, user_id, file_path, meeting_id, created_at')
       .eq('id', recordingId)
       .eq('user_id', userId)
       .single();
@@ -740,27 +736,37 @@ router.delete(
       throw Errors.notFound('Recording', 'RECORDING_NOT_FOUND');
     }
 
-    // Delete from storage
-    const { error: storageError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .remove([recording.file_path]);
+    // A meeting recording also exists at Recall.ai. Queued before anything of ours goes, so that copy is never forgotten.
+    const botRuns = await botRunsOfRecording(userId, recording);
+    await queueMediaDeletion(botRuns, 'recording_deleted');
+    await closeRunsOfDeletedRecording(botRuns);
+    await removeLeftoverAttempts(recording as UploadRow);
 
-    if (storageError) {
-      console.warn('Failed to delete audio file:', storageError);
-      // Continue with database deletion even if storage fails
+    // Delete from storage (a meeting whose bot has not finished has no file yet)
+    if (recording.file_path) {
+      const { error: storageError } = await supabaseAdmin.storage
+        .from(config.STORAGE_BUCKET_AUDIO)
+        .remove([recording.file_path]);
+
+      if (storageError) {
+        console.warn('Failed to delete audio file:', storageError);
+        // Continue with database deletion even if storage fails
+      }
     }
 
     // Delete from database (cascades to transcripts, summaries, qa_history)
     const { error: deleteError } = await supabaseAdmin
       .from('recordings')
       .delete()
-      .eq('id', recordingId);
+      .eq('id', recordingId)
+      .eq('user_id', userId);
 
     if (deleteError) {
       console.error('Failed to delete recording:', deleteError);
       throw Errors.internal('Failed to delete recording', 'RECORDING_DELETE_FAILED');
     }
 
+    startMediaDeletion(botRuns);
     res.status(204).send();
   })
 );

@@ -15,13 +15,9 @@ primary_region = "iad"
 [[vm]]
   cpu_kind = "shared"
   cpus = 1
-  # Bumped from 512 -> 2048: the bot-recording finalize path (finalizeBotRecording
-  # in recallService.ts) downloads the full recording into memory before
-  # uploading to Supabase Storage. 512MB was getting OOM-killed every ~3 minutes
-  # while processing a single large (~100MB) recording, which also meant the
-  # new stuck-recording reconciler (stuckMeetingRecovery.ts) never got past the
-  # first item in its queue. See also: that download/upload path should really
-  # stream instead of buffering the whole file, independent of this bump.
+  # Raised from 512 to 2048 when a ~100MB bot recording, held in memory while being stored, got the process OOM-killed.
+  # Recordings now pass through temporary files (src/lib/recordingFile.ts): a 200MB one peaks near 200MB of RSS instead of
+  # 1.1 to 1.4GB, measured locally. Watch a few long meetings in production before lowering this.
   memory_mb = 2048
 
 [deploy]
