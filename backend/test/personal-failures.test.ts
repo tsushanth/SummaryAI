@@ -19,7 +19,7 @@ beforeEach(async () => {
   app.use(express.json());
   app.use(personalFailures.express());
   const r = express.Router();
-  r.use((req: any, _res, next) => { if (req.headers.authorization) req.user = { id: A, email: 'person@example.com' }; next(); });
+  r.use((req: any, _res, next) => { if (req.headers.authorization) req.user = { id: A, email: 'person@host.io' }; next(); });
   // As the real create route: the zod limit throws and the global error handler answers.
   r.post('/', (req, res, next) => { try { z.object({ duration_seconds: z.number().max(14400) }).parse(req.body); res.status(201).json({ id: 'x' }); } catch (e) { next(e); } });
   r.post('/:id/complete', (_req, res) => { res.json({ ok: true }); });

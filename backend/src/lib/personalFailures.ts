@@ -2,14 +2,14 @@
  * One person's failing actions, told to the failure reporter so the owner sees "this account was refused 18 times" in the daily digest.
  * The account id is always sent: the privacy policy of MeetingMind says error reports carry an account identifier.
  */
-import { createUserFailures } from './userFailures.js';
+import { createUserFailures, personOf } from './userFailures.js';
 import { reportUserFailure } from './failureReporter.js';
 
 export const RECORDING_RESULT = 'recording_result';
 
 export const personalFailures = createUserFailures({
   report: (r) => reportUserFailure(r),
-  userOf: (req) => req.user?.id,
+  userOf: (req) => personOf(req.user),
   sendRef: () => true,
   skip: /\/api\/(attribution|activation|public)(\/|$)/,
   // The Android app reports a failed upload under its own name; a finished upload ends it.

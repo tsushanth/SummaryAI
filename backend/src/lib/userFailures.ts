@@ -3,10 +3,11 @@
  * same action later works. The reporter never mails these one by one: it lists a person whose same action keeps failing as one line in the
  * owner's daily digest (app-failure-reporter, worker/src/stuck.ts). Canonical copy: app-failure-reporter/node/userFailures.ts.
  *
- * - Only signed-in people (a 4xx to anyone else is a scanner or an expired session) and only actions (not GET).
+ * - Only signed-in people (a 4xx to anyone else is a scanner or an expired session) and only actions (GET only with `reads`).
  * - What is sent: method and route TEMPLATE, status, the answer's machine code and limit. Never the answer's text, the body, or a path with ids.
  * - The account id goes out only when `sendRef()` is true. Each app's privacy text must say so first; until then refusals are only counted.
- * - 5xx answers are reported by the app's own reporter; here they are only remembered, so that the later success can be told.
+ * - 5xx answers are reported by the app's own reporter; here they are only remembered, so that the later success can be told. With `tell5xx` they
+ *   are also recorded for the person: for apps whose own 5xx report carries no account.
  * Nothing here can throw into a request. Memory is per process: after a restart a success may go untold.
  */
 export interface UserFailureReport { kind: 'refusal' | 'recovered'; flow: string; message: string; context: Record<string, string>; userRef?: string }
@@ -20,18 +21,27 @@ export interface UserFailureOptions {
   skip?: RegExp;
   /** An action whose success also ends other flows, e.g. {'POST /api/recordings/:id/complete': ['recording_upload']} for a flow the app reports. */
   ends?: Record<string, string[]>;
+  tell5xx?: boolean;
+  /** Also watch GET requests (not 404): for apps where reading is the action, such as opening a mailbox. */
+  reads?: boolean;
   now?: () => number;
 }
 export interface Answer { method: string; route: string | undefined; status: number; userRef: string | undefined; code?: string; limit?: string; field?: string }
 
 
 const NOT_AN_ACTION = /(^|[/_-])(webhooks?|health|admin|internal|cron|analytics|metrics|telemetry)([/_-]|$)/i;
-const REF = /^[A-Za-z0-9._-]{8,64}$/;
+const REF = /^(?!00000000-0000-)[A-Za-z0-9._-]{8,64}$/; // all-zero ids are shared stand-ins for "not signed in", never one person
 const CODE = /^[A-Za-z][A-Za-z0-9_.:-]{1,59}$/;
 const HOUR = 3_600_000;
 const FORGET_AFTER = 7 * 24 * HOUR;
 const MAX_REMEMBERED = 5000;
 const MAX_PER_HOUR = 10; // of one person's one action: someone pressing a button in anger must not flood the reporter
+
+/** Our own accounts and Google's automated testers (first.last.12345@gmail.com). Keep in step with OWNER_EMAIL_REGEX in worker/checks/lib.mjs. */
+const TEST_EMAIL = /sushanth|puzzleverse|kreativekoala|sendsmiles|supravoice|calldesk\.tech|cloudtestlab|(^|[._+@-])test([._+@0-9-]|$)|@example\.com$|\.\d{5}@gmail\.com$/i;
+/** For `userOf`: the account id, or undefined for a test account. The address is only looked at here, never sent. */
+export const personOf = (user: { id?: string; email?: string | null } | null | undefined): string | undefined =>
+  (user?.id && !TEST_EMAIL.test(user.email?.trim() ?? '') ? user.id : undefined);
 
 const isId = (s: string) => /^\d+$/.test(s) || /^[0-9a-f]{8}-[0-9a-f-]+$/i.test(s) || (s.length >= 12 && /\d/.test(s) && !/^v\d/.test(s));
 
@@ -99,7 +109,8 @@ export function createUserFailures(opts: UserFailureOptions) {
 
   /** One finished answer. */
   function note(a: Answer): void {
-    if (!a.route || a.method === 'GET' || a.method === 'HEAD' || a.method === 'OPTIONS') return;
+    if (!a.route || a.method === 'HEAD' || a.method === 'OPTIONS') return;
+    if (a.method === 'GET' && (!opts.reads || a.status === 404)) return;
     if (!valid(a.userRef) || NOT_AN_ACTION.test(a.route) || opts.skip?.test(a.route)) return;
     const flow = `${a.method} ${a.route}`;
     if (a.status < 400) {
@@ -108,7 +119,7 @@ export function createUserFailures(opts: UserFailureOptions) {
       return;
     }
     if (a.status === 401) return; // an expired session: the app signs in again by itself
-    if (a.status >= 500) return failed(a.userRef, flow);
+    if (a.status >= 500 && !(opts.tell5xx && sendRef())) return failed(a.userRef, flow);
     refused(a.userRef, flow, `HTTP ${a.status}${a.code ? ` ${a.code}` : ''}`,
       { status: String(a.status), ...(a.code ? { code: a.code } : {}), ...(a.limit ? { limit: a.limit } : {}), ...(a.field ? { field: a.field } : {}) });
   }
