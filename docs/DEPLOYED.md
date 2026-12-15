@@ -4,8 +4,17 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v89 | `registry.fly.io/summary-ai-backend:deployment-01M9XX2Q366SFPDPEC40F96NT4` | `origin/main` at `4b65328` (#223; `backend/` tree `6f72dab02a6c1e2b7085a7dc8212fb3321b5921b`) | 2026-12-15 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v52 | `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y` | `origin/main` at `1fcc355` (#215, deployed by the web-deploy workflow; `web/` tree `a2de84a3eabf5dc7fa2aea8a29d8926070f903c8`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v91 | `registry.fly.io/summary-ai-backend:deployment-01M9XZJG8PBN50K4HR2T2CA3N9` | `origin/main` at `d70c713` (#208, #225; `backend/` tree `16186a3773c1885771db044ce46ee936e7e12a1f`) | 2026-12-15 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v54 | `registry.fly.io/meeting-mind-web:deployment-01M9XZJYR39G33QEV6H8VTWBXF` | `origin/main` at `68967d1` (#226, by the web-deploy workflow; `web/` tree `a8fcbb14f6b043eee7b6dad71855105b858658a3`, same as main `d70c713`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Bot plan code (off), kept bot time, live text deleted with its recording, old web checkout closed: backend v91, web v53 and v54
+- v90 (secret only, v89 image): `NO_SPEECH_SONIOX_RETRY=true`. The four stored recordings without words (2c9ac13d, 48d2b269, 72d253fd, 2629c1c8) were processed again under it: all four now have Soniox transcripts (10,544 / 3,834 / 1,017 / 162 words) and summaries. Uploads carry no usage charge; processing does not write the title; no speaker names had been set.
+- v91 from a clean checkout of `d70c713`: #208 (bot plan, OFF: `BOT_PLAN_ENABLED` and `BOT_PLAN_TESTER_IDS` not set) and #225. Migrations 044 and 045 were already applied. No bot or recording was in progress. `/health/detailed` healthy, no stale loop.
+- Old website checkout: verified live with a throwaway example.com account, since deleted: `POST /api/subscriptions/checkout` answered 403 `CHECKOUT_CLOSED`, the profile kept `stripe_customer_id` null (no Stripe customer made). To reopen: set `WEB_CHECKOUT_ENABLED=true`, after checking the Stripe price objects (the monthly one was made as $10.49; the plan is $14.99).
+- Web v53 = #203 (failure reporter). The web deploy of `e898d94` (#225) failed a contract test after #208 changed the limit text; #226 fixed the matcher and v54 went out with the #225 privacy texts (checked on meetingmind.org/privacy).
+- Account deletion: `bot_usage_kept` and `bot_plan_purchases` are in the purge list and cascade from the account. NOT verified live with an account that has kept bot time.
+- Recall.ai: the media of the 3 December 110-minute bot (run 2241512a, bot 85f0004b, meeting cancelled, no recording) is gone (`media_expired` at 23:00 UTC, no recordings at Recall). Its 4,134 live text rows remain (listed for the owner, not deleted).
+- Rollback images: backend v90 `registry.fly.io/summary-ai-backend:deployment-01M9XX2Q366SFPDPEC40F96NT4`; web v52 `registry.fly.io/meeting-mind-web:deployment-01M9XGAA75PFN0BZAHNC6R2X5Y`.
 
 ## 2026-12-15 (UTC) A person whose action keeps failing is named in the owner's digest (#223): backend v89
 - Refused actions (4xx) of signed-in people, recordings that end with nothing to read, and the success after them go to app-failure-reporter with the opaque account id. It stores them, mails none of them, and lists a person who keeps failing in the daily digest (Worker `d3cd9fae`). Every `recording_failed` report now carries the account id (#220 did so for two causes).
