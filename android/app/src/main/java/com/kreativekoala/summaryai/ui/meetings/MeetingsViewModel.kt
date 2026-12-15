@@ -45,7 +45,8 @@ class MeetingsViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(languageCatalog = languagesRepository.refresh())
+            val catalog = languagesRepository.refresh() // before reading the state: it changes while this waits
+            _uiState.value = _uiState.value.copy(languageCatalog = catalog)
         }
     }
 
