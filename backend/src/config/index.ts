@@ -40,6 +40,8 @@ const envSchema = z.object({
   // Monthly meeting-bot allowance per user (calendar month, UTC). Kept as plain strings on purpose: a missing, zero, negative or
   // non-numeric value falls back to the default instead of crashing the boot or disabling the cap (see services/botUsageCap.ts).
   BOT_FREE_MONTHLY_CAP_MINUTES: z.string().optional(),
+  // The same for the paid bot plan (services/botPlan.ts). Default 480.
+  BOT_PLAN_MONTHLY_CAP_MINUTES: z.string().optional(),
   // Comma separated user UUIDs that are never capped (owner and test accounts).
   BOT_CAP_EXEMPT_USER_IDS: z.string().optional(),
   // Longest single bot session in minutes (ceiling for the per-session limit). Invalid/unset = default.

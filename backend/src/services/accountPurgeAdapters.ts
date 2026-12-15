@@ -41,6 +41,7 @@ export const USER_TABLES: { table: string; col: string }[] = [
   { table: 'phone_return_routes', col: 'user_id' },
   { table: 'phone_subscriptions', col: 'user_id' },
   { table: 'phone_numbers', col: 'user_id' },
+  { table: 'bot_plan_purchases', col: 'user_id' },
   { table: 'verified_phones', col: 'user_id' },
   { table: 'recordings', col: 'user_id' },
   { table: 'meetings', col: 'user_id' },
