@@ -1,5 +1,6 @@
 // A phone call is summarised without anything about its own recording (every path that writes about it); every other
 // recording gets exactly the prompt it got before. The transcript below is made up.
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import express from 'express';
 import type { AddressInfo } from 'node:net';
@@ -52,7 +53,7 @@ vi.mock('../src/config/index.js', () => ({
   config: { NODE_ENV: 'test', STORAGE_BUCKET_AUDIO: 'audio', ANTHROPIC_API_KEY: true, SUMMARY_MODEL: 'm', VOICE_TOOLS_ENABLED: 'true', VOICE_TOOLS_SECRET: 'on', VOICE_TOOLS_USER_IDS: '*' },
 }));
 vi.mock('../src/lib/supabase.js', () => ({
-  supabaseAdmin: { from: (t: string) => query(t), storage: { from: () => ({ download: async () => ({ data: new Blob(['audio']), error: null }) }) } },
+  supabaseAdmin: { from: (t: string) => query(t), storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['audio']), error: null }) }) } },
 }));
 vi.mock('../src/middleware/auth.js', () => ({ authenticate: (req: any, _res: any, next: any) => { req.user = { id: 'alice' }; next(); } }));
 vi.mock('../src/lib/llm.js', () => ({ instrumentAnthropic: <T>(c: T) => c, withFeature: <T>(_n: string, fn: () => T) => fn() }));
@@ -65,6 +66,7 @@ vi.mock('../src/services/integrationsService.js', () => ({ dispatchRecordingComp
 vi.mock('../src/services/stt/index.js', () => ({
   isSttConfigured: () => true,
   getSttMode: () => 'deepgram',
+  flushShadowRuns: async () => {},
   transcribeAudio: async () => ({
     provider: 'deepgram', model: 'nova', transcript: { segments, fullText: TURNS.join(' '), wordCount: 200, speakerCount: 2, detectedLanguage: 'es', durationSeconds: 180 },
   }),
