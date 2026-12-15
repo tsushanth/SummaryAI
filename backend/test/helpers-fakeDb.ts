@@ -5,6 +5,8 @@ export class FakeDb {
   tables: Record<string, Row[]> = {};
   /** 'table.column' that "does not exist" (migration not applied): selects/inserts/updates naming it fail like Postgres. */
   missing = new Set<string>();
+  /** [table, column, ...]: inserts that repeat these columns (none null) fail with 23505. */
+  unique: string[][] = [];
   log: Array<{ table: string; op: string; payload?: any }> = [];
   private n = 0;
 
@@ -33,6 +35,7 @@ export class FakeDb {
       const bad = db.missingIn(table, touched);
       if (bad) return { data: null, error: { code: '42703', message: `column "${bad}" of relation "${table}" does not exist` } };
       if (op === 'insert') {
+        if (db.unique.some(([t, ...on]) => t === table && db.rows(table).some((r) => on.every((c) => payload[c] != null && r[c] === payload[c])))) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint' } };
         const r = db.seed(table, payload);
         return { data: returning ? (one ? r : [r]) : null, error: null };
       }
@@ -55,6 +58,9 @@ export class FakeDb {
       delete: () => { op = 'delete'; return q; },
       eq: (c: string, v: any) => { filters.push((r) => r[c] === v); return q; },
       neq: (c: string, v: any) => { filters.push((r) => r[c] !== v); return q; },
+      gt: (c: string, v: any) => { filters.push((r) => r[c] != null && r[c] > v); return q; },
+      not: (c: string, _op: 'is', _v: null) => { filters.push((r) => r[c] != null); return q; },
+      is: (c: string, v: null) => { filters.push((r) => (r[c] ?? null) === v); return q; },
       /** Recorded, not evaluated: the expression itself is what tests assert on. */
       or: (expr: string) => { db.log.push({ table, op: 'or', payload: expr }); return q; },
       range: (from: number, to: number) => { lim = to - from + 1; return q; },

@@ -81,6 +81,7 @@ export default function NewRecordingPage() {
   const [saveFailed, setSaveFailed] = useState(false); // this browser could not keep a copy of the finished recording
   const chosenFileRef = useRef<File | null>(null);
   const approvedFileRef = useRef<File | null>(null);
+  const fileUploadIdRef = useRef<string | null>(null); // one id per chosen file, kept when its upload is tried again
 
   // Don't let a tab close/reload lose a recording in progress, an upload in flight, or a recording that could not be saved.
   const wouldLoseAudio =
@@ -120,6 +121,7 @@ export default function NewRecordingPage() {
     setSelectedFile(file);
     chosenFileRef.current = file;
     approvedFileRef.current = null;
+    fileUploadIdRef.current = null;
     setHeldFile(null);
     setCheckingFile(true);
     void readFileAudio(file, { readDuration: readAudioDuration, decode: decodeInBrowser }).then((audio) => {
@@ -226,8 +228,8 @@ export default function NewRecordingPage() {
           { id, title: resolveRecordingTitle(title, fallbackTitle), blob: audioBlob, fileName, contentType, fileSize: audioBlob.size, durationSeconds, createdAt: Date.now(), outputLanguage: outputLanguageParam(outputLanguage) },
           {
             create: async (req) => {
-              const { recording, upload_info } = await createRecording(req);
-              return { recordingId: recording.id, uploadInfo: upload_info };
+              const { recording, upload_info, already_uploaded } = await createRecording(req);
+              return { recordingId: recording.id, uploadInfo: upload_info, alreadyUploaded: already_uploaded };
             },
             upload: (info, blob, onProgress) =>
               uploadAudio(info, new File([blob], fileName, { type: contentType }), onProgress),
@@ -250,13 +252,14 @@ export default function NewRecordingPage() {
       const durationSeconds = sanitizeDurationSeconds(await readAudioDuration(audioBlob));
 
       // Step 1: Create recording in backend (gets signed upload URL)
-      const { recording, upload_info } = await createRecording({
+      const { recording, upload_info, already_uploaded } = await createRecording({
         title: resolveRecordingTitle(title, fallbackTitle),
         file_name: fileName,
         content_type: contentType,
         file_size: fileSize,
         ...(durationSeconds ? { duration_seconds: durationSeconds } : {}),
         output_language: outputLanguageParam(outputLanguage),
+        client_recording_id: (fileUploadIdRef.current ??= newPendingId()),
       });
 
       // Step 2: Upload audio file using signed URL
@@ -264,7 +267,7 @@ export default function NewRecordingPage() {
         ? audioBlob
         : new File([audioBlob], fileName, { type: contentType });
 
-      await uploadAudio(upload_info, file, setUploadProgress);
+      if (!already_uploaded) await uploadAudio(upload_info, file, setUploadProgress);
 
       // Step 3: Complete upload and trigger processing
       await completeUpload(recording.id);

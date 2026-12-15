@@ -138,10 +138,14 @@ export interface CreateRecordingRequest {
   recording_type?: RecordingType;
   /** Language code for the summary (see lib/outputLanguages.ts); omit to follow the recording's language. */
   output_language?: string;
+  /** This browser's own id for the recording: the same on every attempt, so a retry keeps one row. */
+  client_recording_id?: string;
 }
 
 export interface CreateRecordingResponse {
   recording: Recording;
+  /** The server already has the audio from an earlier attempt: skip the upload, then complete. */
+  already_uploaded: boolean;
   upload_info: {
     url: string;
     method: string;

@@ -102,7 +102,9 @@ data class CreateRecordingRequest(
     @SerializedName("file_size_bytes") val fileSizeBytes: Long,
     @SerializedName("content_type") val contentType: String = "audio/mp4",
     /** BCP-47 language the summary is written in. Null (not sent) keeps the server default. */
-    @SerializedName("output_language") val outputLanguage: String? = null
+    @SerializedName("output_language") val outputLanguage: String? = null,
+    /** Our own id for the recording, the same on every attempt, so that a retry keeps the row of the first attempt. */
+    @SerializedName("client_recording_id") val clientRecordingId: String? = null
 )
 
 data class CompleteUploadRequest(
@@ -134,7 +136,9 @@ data class UpdateRecordingResponse(
 
 data class CreateRecordingResponse(
     val recording: RecordingDto,
-    val upload: UploadInfoDto
+    val upload: UploadInfoDto,
+    /** The server already has this audio: only complete-upload is left. Older servers do not send it. */
+    @SerializedName("already_uploaded") val alreadyUploaded: Boolean = false
 )
 
 data class UploadInfoDto(

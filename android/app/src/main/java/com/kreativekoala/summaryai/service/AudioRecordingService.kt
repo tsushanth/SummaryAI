@@ -474,6 +474,7 @@ class AudioRecordingService : Service() {
             // The recorder, never whoever tapped Retry on a recording with no owner.
             owner = previous.owner,
             automaticAttempts = if (automatic) previous.automaticAttempts else 0,
+            clientRecordingId = previous.clientRecordingId ?: UUID.randomUUID().toString(),
         )
         meta.writeFor(file)
 
@@ -490,6 +491,7 @@ class AudioRecordingService : Service() {
                     title = title,
                     audioFile = file,
                     durationSeconds = durationSeconds,
+                    clientRecordingId = meta.clientRecordingId,
                     onRetryableFailure = { retryLater = true },
                     onProgress = { progress ->
                         val pct = (progress * 100).toInt().coerceIn(0, 100)
