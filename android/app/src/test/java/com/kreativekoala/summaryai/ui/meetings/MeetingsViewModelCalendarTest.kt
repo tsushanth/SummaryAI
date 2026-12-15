@@ -2,6 +2,7 @@ package com.kreativekoala.summaryai.ui.meetings
 
 import android.content.ContextWrapper
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.lifecycle.viewModelScope
 import com.google.gson.Gson
 import com.kreativekoala.summaryai.data.api.SummaryAIApi
 import com.kreativekoala.summaryai.data.api.models.CalendarConnectionsResponse
@@ -16,7 +17,9 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -48,7 +51,15 @@ class MeetingsViewModelCalendarTest {
     private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
 
     @Before fun setUp() = Dispatchers.setMain(main)
-    @After fun tearDown() { scope.cancel(); Dispatchers.resetMain(); main.close() }
+    private val created = mutableListOf<MeetingsViewModel>()
+
+    /** Nothing may outlive the test: work left on a closed main thread would fail whichever test runs next. */
+    @After fun tearDown() {
+        runBlocking { created.forEach { it.viewModelScope.coroutineContext.job.cancelAndJoin() } }
+        scope.cancel()
+        Dispatchers.resetMain()
+        main.close()
+    }
 
     private var languagesMayAnswer = CountDownLatch(0)
     @Volatile private var connections = "[]"
@@ -69,6 +80,7 @@ class MeetingsViewModelCalendarTest {
         } as SummaryAIApi
         val prefs = PreferencesManager(PreferenceDataStoreFactory.create(scope = scope) { File(tmp.root, "p.preferences_pb") })
         return MeetingsViewModel(ContextWrapper(null), MeetingsRepository(api), CalendarRepository(api), TranscriptionLanguagesRepository(api, prefs))
+            .also { created += it }
     }
 
     private fun MeetingsViewModel.showAndWait(until: (MeetingsUiState) -> Boolean): MeetingsUiState = runBlocking {
