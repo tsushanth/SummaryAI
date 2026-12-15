@@ -15,6 +15,7 @@ import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { normalizeActionItems, summaryWithStoredSpeakers, type ParsedSummary } from './summaryService.js';
 import { generateSummary, type CompleteFn } from './summaryGeneration.js';
 import { resolveSummaryTemplate } from './summaryTemplates.js';
+import { noteRecordingResult } from '../lib/personalFailures.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
 import { reportAlert } from '../lib/alerts.js';
 import { getRecordingLimits } from '../config/recordingLimits.js';
@@ -85,7 +86,7 @@ async function processRecordingAsync(
 
   let removeFile: (() => Promise<void>) | undefined;
   // Non-content metadata for the failure reporter, filled in as the job progresses.
-  let reportMeta: { source?: string | null; durationSeconds?: number | null; stage?: string | null } = {};
+  let reportMeta: { userId?: string; source?: string | null; durationSeconds?: number | null; stage?: string | null } = { userId };
 
   try {
     // Get recording details
@@ -99,7 +100,7 @@ async function processRecordingAsync(
       throw new Error('Recording not found');
     }
 
-    reportMeta = { source: recording.source, durationSeconds: recording.duration_seconds };
+    reportMeta = { userId, source: recording.source, durationSeconds: recording.duration_seconds };
 
     // Check if this is a PDF (imported document)
     const isPdf = recording.content_type === 'application/pdf' || recording.file_path?.endsWith('.pdf');
@@ -213,6 +214,7 @@ async function processRecordingAsync(
         throw new Error(`Failed to update recording status: ${shortError.message}`);
       }
       console.log(`[Processing] ${jobId}: ${eligibility.code} (${transcript.wordCount} words), summary skipped, status -> completed`);
+      noteRecordingResult(userId, eligibility.code, recording.source);
       // No integration dispatch: there is no summary to deliver.
       return;
     }
@@ -296,6 +298,8 @@ async function processRecordingAsync(
     }
 
     console.log(`[Processing] ${jobId}: Completed successfully, status updated to 'completed'`);
+
+    noteRecordingResult(userId, null);
 
     // Outreach attribution: first completed recording = activation. Fire and forget, off unless OUTREACH_EVENTS_URL is set.
     noteRecordingCompleted(recording.user_id ?? userId);

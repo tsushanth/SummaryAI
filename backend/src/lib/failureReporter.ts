@@ -3,6 +3,8 @@
  * Fire-and-forget: never throws, never blocks a request. Set FAILURE_REPORTER_DISABLED=1 to silence (tests/dev).
  * Never pass user content (transcripts, note text, emails) as message or context.
  */
+import type { UserFailureReport } from './userFailures.js';
+
 const ENDPOINT = process.env.FAILURE_REPORTER_URL || 'https://app-failure-reporter.t-sushanth.workers.dev/v1/report';
 const KEY = process.env.FAILURE_REPORTER_KEY || 'afr_a60112f598c3f7206a8ecb8866dc22c3';
 const APP_VERSION = process.env.FLY_IMAGE_REF || process.env.K_REVISION || process.env.npm_package_version || 'unknown';
@@ -11,7 +13,7 @@ const APP_VERSION = process.env.FLY_IMAGE_REF || process.env.K_REVISION || proce
 const IN_TEST_RUNNER = !!(process.env.VITEST || process.env.JEST_WORKER_ID || process.env.NODE_TEST_CONTEXT);
 const DISABLED = process.env.FAILURE_REPORTER_DISABLED === '1' || process.env.NODE_ENV === 'test' || process.env.NODE_ENV === 'development' || (IN_TEST_RUNNER && process.env.FAILURE_REPORTER_FORCE !== '1');
 
-type Kind = 'crash' | 'failure' | 'backend_error';
+type Kind = 'crash' | 'failure' | 'backend_error' | 'refusal' | 'recovered';
 
 async function post(kind: Kind, flow: string, err: unknown, context: Record<string, string>, timeoutMs: number, userRef?: string): Promise<void> {
   if (DISABLED) return;
@@ -37,6 +39,11 @@ export function reportBackendError(req: { method: string; path?: string; user?: 
 /** A background job or flow failed (worker, queue, cron). userRef is the affected user's opaque account id, never an email. */
 export function reportFailure(flow: string, err: unknown, context: Record<string, string> = {}, userRef?: string): void {
   void post('failure', flow, err, context, 5000, userRef);
+}
+
+/** A person's action we refused, or one that worked after failing (lib/userFailures.ts). The reporter stores these and never mails them one by one. */
+export function reportUserFailure(r: UserFailureReport): void {
+  void post(r.kind, r.flow, Object.assign(new Error(r.message), { stack: '' }), r.context, 5000, r.userRef);
 }
 
 /** Process is about to die: await this before process.exit so the email actually goes out. */

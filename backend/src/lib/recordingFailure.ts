@@ -2,7 +2,7 @@
  * Signals to the failure reporter when a recording ends up 'failed' (or is auto-retried).
  * Context holds ONLY non-content strings: code, source, audio_minutes, stage, and for uploads reason, size and type. The message is
  * stable per code so the reporter's per-fingerprint dedupe groups repeats. Never pass titles,
- * transcript text, emails or user ids. Fire-and-forget: never throws.
+ * transcript text or emails; the account id goes only in the report's own user field. Fire-and-forget: never throws.
  */
 import { supabaseAdmin } from './supabase.js';
 import { reportFailure } from './failureReporter.js';
@@ -25,6 +25,8 @@ export interface RecordingFailureMeta {
   reason?: string | null;
   sizeBytes?: number | null;
   contentType?: string | null;
+  /** The affected account's opaque id: sent as the report's user, never in the context. */
+  userId?: string | null;
 }
 
 const MEDIA_TYPE = /^[a-z]{1,20}\/[a-z0-9.+-]{1,60}$/i;
@@ -44,7 +46,7 @@ function buildContext(code: string, meta: RecordingFailureMeta): Record<string, 
 
 export function reportRecordingFailure(code: RecordingFailureCode, meta: RecordingFailureMeta = {}): void {
   try {
-    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta));
+    reportFailure('recording_failed', new Error(`Recording failed: ${code}`), buildContext(code, meta), meta.userId ?? undefined);
   } catch { /* reporting must never cause a failure of its own */ }
 }
 
@@ -53,7 +55,8 @@ export function reportRecordingRetry(meta: RecordingFailureMeta = {}): void {
     reportFailure(
       'recording_recovery_retry',
       new Error('Recording processing retried after interruption'),
-      buildContext('RECOVERY_RETRY_1', meta)
+      buildContext('RECOVERY_RETRY_1', meta),
+      meta.userId ?? undefined
     );
   } catch { /* never throws */ }
 }
@@ -70,10 +73,10 @@ export function reportRecordingFailureById(recordingId: string, code: RecordingF
     try {
       const { data } = await supabaseAdmin
         .from('recordings')
-        .select('source, duration_seconds')
+        .select('source, duration_seconds, user_id')
         .eq('id', recordingId)
         .maybeSingle();
-      if (data) meta = { source: data.source, durationSeconds: data.duration_seconds };
+      if (data) meta = { source: data.source, durationSeconds: data.duration_seconds, userId: data.user_id };
     } catch { /* report without metadata */ }
     reportRecordingFailure(code, meta);
   })();

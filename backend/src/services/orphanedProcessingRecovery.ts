@@ -62,7 +62,7 @@ interface OrphanRow {
 }
 
 const short = (id: string) => id.slice(0, 8);
-const meta = (r: OrphanRow) => ({ source: r.source, durationSeconds: r.duration_seconds, stage: r.status });
+const meta = (r: OrphanRow) => ({ userId: r.user_id, source: r.source, durationSeconds: r.duration_seconds, stage: r.status });
 
 export async function recoverOrphanedProcessing(now: number = Date.now()): Promise<void> {
   const cutoffIso = new Date(now - ORPHAN_MIN_AGE_MS).toISOString();

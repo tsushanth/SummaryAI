@@ -34,8 +34,8 @@ export const ABANDONED_SCAN_INTERVAL_MS = 30 * 60 * 1000;
 const LOOP = 'AbandonedUploads';
 const TAG = '[AbandonedUploads]';
 
-const REPORT_COLUMNS = 'id, file_size_bytes, duration_seconds, content_type';
-interface FailedUploadRow { file_size_bytes?: number | null; duration_seconds?: number | null; content_type?: string | null }
+const REPORT_COLUMNS = 'id, user_id, file_size_bytes, duration_seconds, content_type';
+interface FailedUploadRow { user_id?: string | null; file_size_bytes?: number | null; duration_seconds?: number | null; content_type?: string | null }
 
 /** One report per upload given up on: the user lost it, and nothing else on the server notices. */
 function reportFailedUploads(rows: unknown, reason: 'NOT_COMPLETED_NO_LENGTH' | 'AUDIO_NEVER_ARRIVED'): void {
@@ -47,6 +47,7 @@ function reportFailedUploads(rows: unknown, reason: 'NOT_COMPLETED_NO_LENGTH' | 
       sizeBytes: r.file_size_bytes,
       durationSeconds: r.duration_seconds,
       contentType: r.content_type,
+      userId: r.user_id,
     });
   }
 }

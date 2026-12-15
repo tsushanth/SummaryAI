@@ -224,7 +224,8 @@ describe('failure reporting from the recovery pass', () => {
     expect(flow).toBe('recording_failed');
     expect(err.message).toBe('Recording failed: PROCESSING_INTERRUPTED');
     expect(ctx).toEqual({ code: 'PROCESSING_INTERRUPTED', source: 'meeting_bot', audio_minutes: '269', stage: 'transcribing' });
-    const blob = JSON.stringify(reportFailure.mock.calls[0]);
+    expect(reportFailure.mock.calls[0]![3]).toBe('user-secret-1'); // only as the report's user
+    const blob = JSON.stringify(reportFailure.mock.calls[0]!.slice(0, 3));
     expect(blob).not.toContain('user-secret-1');
     expect(blob).not.toContain('iiiiiiii');
   });
