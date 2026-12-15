@@ -51,7 +51,7 @@ export default function DeleteAccountPage() {
           <p className="text-muted-foreground leading-relaxed mb-4">
             We delete, in this order: your audio, video and export files from storage; the meeting media Recall.ai holds for your
             meeting bot recordings; any phone call recording still held at Twilio; your database records (recordings, transcripts,
-            summaries, questions and answers, meetings, bot runs, phone numbers, share links, folders, calendar connections,
+            summaries, questions and answers, meetings, bot runs and kept bot call times, phone numbers, share links, folders, calendar connections,
             integration settings and profile); and finally your sign-in account. If deleting at one of those providers fails,
             we retry it automatically.
           </p>

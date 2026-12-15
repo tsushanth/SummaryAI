@@ -7,6 +7,8 @@
  * If the queue cannot be written, Recall is asked directly, and without its confirmation nothing is deleted: the person
  * sees an error and can try again.
  *
+ * The text captured live during the meeting is ours, not Recall's: deleteLiveText removes it with the recording.
+ *
  * Only bots that belong to the person are ever queued, and only here: the reconciler that closes old runs never queues media.
  */
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -76,26 +78,31 @@ export async function botRunsOfMeeting(userId: string, meetingId: string): Promi
   return withoutSharedBots(userId, runs ?? []);
 }
 
-/** The bot runs that made this recording. When its meeting has other recordings too, their bots are left alone. */
-export async function botRunsOfRecording(
-  userId: string,
-  recording: { id: string; meeting_id?: string | null; created_at?: string | null }
-): Promise<OwnedRun[]> {
+interface RecordingRef { id: string; meeting_id?: string | null; created_at?: string | null }
+
+async function meetingIdsOfRecording(userId: string, recording: RecordingRef): Promise<string[]> {
   const linked = must(
     await supabaseAdmin.from('meetings').select('id').eq('recording_id', recording.id).eq('user_id', userId),
     'meeting lookup'
   ) as Array<{ id: string }> | null;
-  const meetingIds = [...new Set([...(linked ?? []).map((m) => m.id), ...(recording.meeting_id ? [recording.meeting_id] : [])])];
+  return [...new Set([...(linked ?? []).map((m) => m.id), ...(recording.meeting_id ? [recording.meeting_id] : [])])];
+}
 
+async function otherRecordings(userId: string, meetingId: string, recordingId: string): Promise<Array<{ id: string; created_at: string }>> {
+  const siblings = must(
+    await supabaseAdmin.from('recordings').select('id, created_at').eq('meeting_id', meetingId).eq('user_id', userId),
+    'recording lookup'
+  ) as Array<{ id: string; created_at: string }> | null;
+  return (siblings ?? []).filter((r) => r.id !== recordingId);
+}
+
+/** The bot runs that made this recording. When its meeting has other recordings too, their bots are left alone. */
+export async function botRunsOfRecording(userId: string, recording: RecordingRef): Promise<OwnedRun[]> {
   const out: OwnedRun[] = [];
-  for (const meetingId of meetingIds) {
+  for (const meetingId of await meetingIdsOfRecording(userId, recording)) {
     const runs = await botRunsOfMeeting(userId, meetingId);
     if (runs.length === 0) continue;
-    const siblings = must(
-      await supabaseAdmin.from('recordings').select('id, created_at').eq('meeting_id', meetingId).eq('user_id', userId),
-      'recording lookup'
-    ) as Array<{ id: string; created_at: string }> | null;
-    const others = (siblings ?? []).filter((r) => r.id !== recording.id);
+    const others = await otherRecordings(userId, meetingId, recording.id);
     if (others.length === 0) { out.push(...runs); continue; }
     // A recording row is written moments before its bot run: a run belongs to the newest recording that existed by then.
     const all = [...others, { id: recording.id, created_at: recording.created_at ?? '' }].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
@@ -164,6 +171,32 @@ export async function closeRunsOfDeletedRecording(runs: OwnedRun[], now: number 
       await supabaseAdmin.from('meetings').update({ status: 'cancelled' }).eq('id', run.meeting_id).in('status', OPEN_MEETING_STATUSES),
       'meeting close'
     );
+  }
+}
+
+/**
+ * The text captured live during the meeting, and the live notes made from it, go with the recording. `runs`: botRunsOfRecording.
+ * Throws when the database refuses, so that a delete never reports success while this text is still there.
+ */
+export async function deleteLiveText(userId: string, recording: RecordingRef, runs: OwnedRun[]): Promise<void> {
+  for (const meetingId of await meetingIdsOfRecording(userId, recording)) {
+    if ((await otherRecordings(userId, meetingId, recording.id)).length === 0) {
+      for (const table of ['live_transcripts', 'live_insights']) {
+        must(await supabaseAdmin.from(table).delete().eq('meeting_id', meetingId).eq('user_id', userId), `${table} delete`);
+      }
+      continue;
+    }
+    // Another recording of the same meeting stays, and so does its text. Notes name no bot: they belong to the latest run before them.
+    const all = must(
+      await supabaseAdmin.from('bot_runs').select('id, created_at').eq('meeting_id', meetingId).eq('user_id', userId),
+      'bot run lookup'
+    ) as Array<{ id: string; created_at: string }> | null;
+    for (const run of runs.filter((r) => r.meeting_id === meetingId)) {
+      must(await supabaseAdmin.from('live_transcripts').delete().eq('bot_run_id', run.id).eq('user_id', userId), 'live_transcripts delete');
+      const next = (all ?? []).map((r) => r.created_at).filter((t) => Date.parse(t) > Date.parse(run.created_at)).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
+      const notes = supabaseAdmin.from('live_insights').delete().eq('meeting_id', meetingId).eq('user_id', userId).gte('created_at', run.created_at);
+      must(await (next ? notes.lt('created_at', next) : notes), 'live_insights delete');
+    }
   }
 }
 

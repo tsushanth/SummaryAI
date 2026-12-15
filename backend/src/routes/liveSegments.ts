@@ -13,6 +13,7 @@
  *   200 stored (also when every segment was a duplicate)   400 invalid schema   401 bad/missing/stale signature
  *   404 route disabled or unknown ref (permanent)          413 body too large   429 rate limited   500 retryable
  */
+import { runIsClosedByDeletion } from '../services/recallMediaDeletion.js';
 import express, { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -139,7 +140,7 @@ export function liveSegmentsRouter(opts: { nowSec?: () => number } = {}): Router
 
       // Look up by live_stt_ref, not recall_bot_id: recall_bot_id is only stored after Recall answers the create call.
       // Tolerates a database without migration 030 (live_stt_fallback): the fallback state is then simply absent.
-      const { data: botRun, error: botError } = await selectLiveRun('live_stt_ref', body.ref, 'recall_bot_id');
+      const { data: botRun, error: botError } = await selectLiveRun('live_stt_ref', body.ref, 'recall_bot_id, status, error_code');
       if (botError) {
         console.error(`${TAG} bot run lookup failed`);
         return fail(res, 500, 'INTERNAL', 'Lookup failed');
@@ -148,6 +149,8 @@ export function liveSegmentsRouter(opts: { nowSec?: () => number } = {}): Router
       if (!botRun || (provider !== 'soniox' && provider !== 'shadow')) {
         return fail(res, 404, 'UNKNOWN_REF', 'Unknown ref');
       }
+      // The person deleted the recording: nothing is stored for it any more.
+      if (runIsClosedByDeletion(botRun as { status?: string; error_code?: string })) { res.json({ ok: true, ignored: true }); return; }
       const shadow = provider === 'shadow';
       const ns = shadow ? 'shadow' : 'live';
 

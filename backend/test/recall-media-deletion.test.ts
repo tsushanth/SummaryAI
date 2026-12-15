@@ -80,7 +80,30 @@ describe('DELETE /recordings/:id', () => {
     expect(db.rows('recordings')).toHaveLength(0);
     expect(h.removed).toEqual([[rec.file_path]]);
     const ops = db.log.filter((l) => ['upsert', 'delete'].includes(l.op)).map((l) => `${l.op} ${l.table}`);
-    expect(ops).toEqual(['upsert recall_media_deletions', 'delete recordings']);
+    expect(ops).toEqual(['upsert recall_media_deletions', 'delete live_transcripts', 'delete live_insights', 'delete recordings']);
+  });
+
+  it('deletes the text captured live and the notes made from it, of this meeting and this person only', async () => {
+    const mine = seed();
+    const kept = seed({ bot: 'bot-2' });
+    const theirs = seed({ user: OTHER, bot: 'bot-3' });
+    for (const [s, user] of [[mine, ME], [kept, ME], [theirs, OTHER]] as const) {
+      db.seed('live_transcripts', { meeting_id: s.meeting.id, bot_run_id: s.run.id, user_id: user });
+      db.seed('live_insights', { meeting_id: s.meeting.id, user_id: user });
+    }
+    expect((await del(`/recordings/${mine.rec.id}`)).status).toBe(204);
+    const left = [kept.meeting.id, theirs.meeting.id];
+    expect(db.rows('live_transcripts').map((r) => r.meeting_id)).toEqual(left);
+    expect(db.rows('live_insights').map((r) => r.meeting_id)).toEqual(left);
+    expect(db.rows('bot_runs')).toHaveLength(3); // the time in the call still counts
+  });
+
+  it('live text that cannot be deleted: an error, and the recording is still there to try again', async () => {
+    const { rec } = seed();
+    db.missingTables.add('live_transcripts');
+    expect((await del(`/recordings/${rec.id}`)).status).toBe(500);
+    expect(db.rows('recordings')).toHaveLength(1);
+    expect(h.removed).toEqual([]);
   });
 
   it('an uploaded recording has no bot: nothing is queued and Recall is not called', async () => {
@@ -114,8 +137,15 @@ describe('DELETE /recordings/:id', () => {
     const second = db.seed('recordings', { user_id: ME, meeting_id: meeting.id, status: 'completed', file_path: `${ME}/second.mp4`, created_at: '2026-12-01T12:00:00Z' });
     db.seed('bot_runs', { user_id: ME, meeting_id: meeting.id, recall_bot_id: 'bot-2', status: 'completed', joined_at: null, left_at: null, created_at: '2026-12-01T12:00:01Z' });
     meeting.recording_id = second.id;
+    const [one, two] = db.rows('bot_runs');
+    for (const [run, at] of [[one, '2026-12-01T10:30:00Z'], [two, '2026-12-01T12:30:00Z']] as const) {
+      db.seed('live_transcripts', { meeting_id: meeting.id, bot_run_id: run.id, user_id: ME });
+      db.seed('live_insights', { meeting_id: meeting.id, user_id: ME, created_at: at });
+    }
     await del(`/recordings/${rec.id}`);
     expect(queue().map((r) => r.recall_bot_id)).toEqual(['bot-1']);
+    expect(db.rows('live_transcripts').map((r) => r.bot_run_id)).toEqual([two.id]);
+    expect(db.rows('live_insights').map((r) => r.created_at)).toEqual(['2026-12-01T12:30:00Z']);
   });
 
   it('deleted during the meeting: the bot is asked to leave, the run and meeting are closed, the leave time is kept', async () => {
@@ -159,7 +189,23 @@ describe('DELETE /meetings/:id', () => {
     expect(queue()).toMatchObject([{ recall_bot_id: 'bot-1', reason: 'meeting_deleted', stop_bot: true }]);
     expect(db.rows('meetings')).toHaveLength(0);
     const ops = db.log.filter((l) => ['upsert', 'delete'].includes(l.op)).map((l) => `${l.op} ${l.table}`);
-    expect(ops).toEqual(['upsert recall_media_deletions', 'delete meetings']);
+    expect(ops).toEqual(['upsert recall_media_deletions', 'upsert bot_usage_kept', 'delete meetings']);
+  });
+
+  it('keeps the account and the start and end of the call, and nothing else', async () => {
+    const { meeting, run } = seed({ meeting: { title: 'Secret' } });
+    expect((await del(`/meetings/${meeting.id}`)).status).toBe(200);
+    const [kept] = db.rows('bot_usage_kept');
+    const { id: _id, created_at: _c, ...stored } = kept; // added by the fake database
+    expect(stored).toEqual({ run_id: run.id, user_id: ME, joined_at: '2026-12-01T10:00:00Z', left_at: '2026-12-01T11:00:00.000Z' });
+  });
+
+  it('the time cannot be kept: the meeting is deleted all the same, and we are told', async () => {
+    db.missingTables.add('bot_usage_kept');
+    const { meeting } = seed();
+    expect((await del(`/meetings/${meeting.id}`)).status).toBe(200);
+    expect(db.rows('meetings')).toHaveLength(0);
+    expect(alerts).toHaveBeenCalledWith('bot_cap', 'BOT_USAGE_NOT_KEPT');
   });
 
   it("somebody else's meeting: 404 and nothing queued", async () => {

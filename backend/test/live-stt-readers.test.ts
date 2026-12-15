@@ -27,7 +27,7 @@ describe('live_transcripts readers exclude shadow rows', () => {
 
   it('finds the known readers and the two writers', () => {
     expect(reads.map((r) => r.file).sort()).toEqual([
-      'lib/liveSttFallback.ts', 'lib/liveSttFallback.ts', 'routes/meetings.ts', 'routes/questions.ts', 'services/coachingService.ts', 'services/coachingService.ts', 'services/liveInsightsService.ts', 'services/stuckMeetingRecovery.ts', 'services/voiceAssistant/runtime.ts',
+      'lib/liveSttFallback.ts', 'lib/liveSttFallback.ts', 'routes/meetings.ts', 'routes/questions.ts', 'services/coachingService.ts', 'services/coachingService.ts', 'services/liveInsightsService.ts', 'services/liveInsightsService.ts', 'services/stuckMeetingRecovery.ts', 'services/voiceAssistant/runtime.ts',
     ]);
     expect(writes.map((r) => r.file).sort()).toEqual(['routes/liveSegments.ts', 'routes/webhooks.ts']);
   });

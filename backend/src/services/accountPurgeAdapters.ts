@@ -37,6 +37,7 @@ export const USER_TABLES: { table: string; col: string }[] = [
   { table: 'live_transcripts', col: 'user_id' },
   { table: 'live_insights', col: 'user_id' },
   { table: 'bot_runs', col: 'user_id' },
+  { table: 'bot_usage_kept', col: 'user_id' },
   { table: 'phone_calls', col: 'user_id' },
   { table: 'phone_return_routes', col: 'user_id' },
   { table: 'phone_subscriptions', col: 'user_id' },
