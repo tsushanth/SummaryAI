@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">עוד זמן בוט</string>
+    <string name="bot_plan_includes">תוכנית הבוט נותנת לכם %1$d דקות בוט לפגישות בחודש, כולל %2$d הדקות החינמיות. דקות שלא נוצלו לא עוברות לחודש הבא.</string>
+    <string name="bot_plan_still_free">הקלטת פגישות בעצמכם, תמלולים וסיכומים נשארים בחינם גם בלעדיה.</string>
+    <string name="bot_plan_terms">%1$s לחודש. מתחדש בכל חודש עד שתבטלו ב-Google Play.</string>
+    <string name="bot_plan_buy">הצטרפות למנוי ב-%1$s לחודש</string>
+    <string name="bot_plan_not_now">לא עכשיו</string>
+    <string name="bot_plan_active">תוכנית הבוט שלכם פעילה. דקות בוט שנותרו החודש: %1$d.</string>
+    <string name="bot_plan_pending">Google Play עדיין מעבד את התשלום שלכם. תקבלו את דקות הבוט כשהוא יאושר.</string>
+    <string name="bot_plan_store_error">Google Play לא הצליח להשלים את הרכישה. נסו שוב מאוחר יותר.</string>
+    <string name="bot_plan_not_confirmed">ל-Google Play יש את הרכישה שלכם, אבל עדיין לא הצלחנו לאשר אותה. פתחו את המסך הזה שוב בעוד כמה דקות.</string>
+    <string name="bot_plan_other_account">מנוי Google Play הזה שייך לחשבון MeetingMind אחר.</string>
+</resources>

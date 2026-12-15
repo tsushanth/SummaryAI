@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Бот үчүн кошумча убакыт</string>
+    <string name="bot_plan_includes">Бот планы айына %1$d мүнөт жолугушуу ботунун убактысын берет, анын ичинде %2$d акысыз мүнөт бар. Пайдаланылбаган мүнөттөр кийинки айга өтпөйт.</string>
+    <string name="bot_plan_still_free">Жолугушууларды өзүңүз жазуу, транскрипциялар жана кыскача мазмундар ансыз да акысыз бойдон калат.</string>
+    <string name="bot_plan_terms">Айына %1$s. Google Play аркылуу жокко чыгармайынча, ай сайын жаңырат.</string>
+    <string name="bot_plan_buy">Айына %1$s төлөп жазылуу</string>
+    <string name="bot_plan_not_now">Азыр эмес</string>
+    <string name="bot_plan_active">Бот планыңыз күйгүзүлгөн. Бул айда ботдун калган мүнөттөрү: %1$d.</string>
+    <string name="bot_plan_pending">Google Play төлөмүңүздү дагы эле иштетип жатат. Төлөм өткөндөн кийин бот мүнөттөрүн аласыз.</string>
+    <string name="bot_plan_store_error">Google Play сатып алууну аягына чыгара алган жок. Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="bot_plan_not_confirmed">Google Play сатып алууңузду кабыл алды, бирок аны азырынча ырастай албадык. Бир нече мүнөттөн кийин бул экранды кайра ачыңыз.</string>
+    <string name="bot_plan_other_account">Бул Google Play жазылуусу башка MeetingMind аккаунтуна таандык.</string>
+</resources>

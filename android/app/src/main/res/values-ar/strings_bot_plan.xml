@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">وقت إضافي للبوت</string>
+    <string name="bot_plan_includes">تمنحك خطة البوت %1$d دقيقة من بوت الاجتماعات شهرياً، منها %2$d دقيقة مجانية. الدقائق غير المستخدمة لا تُرحَّل.</string>
+    <string name="bot_plan_still_free">تسجيل الاجتماعات بنفسك والنصوص والملخصات تبقى مجانية بدونها.</string>
+    <string name="bot_plan_terms">%1$s شهرياً. يتجدد الاشتراك كل شهر حتى تلغيه في Google Play.</string>
+    <string name="bot_plan_buy">اشترك مقابل %1$s شهرياً</string>
+    <string name="bot_plan_not_now">ليس الآن</string>
+    <string name="bot_plan_active">خطة البوت مفعّلة. دقائق البوت المتبقية هذا الشهر: %1$d.</string>
+    <string name="bot_plan_pending">ما زال Google Play يعالج دفعتك. ستحصل على دقائق البوت عند اكتمالها.</string>
+    <string name="bot_plan_store_error">تعذّر على Google Play إتمام الشراء. حاول مرة أخرى لاحقاً.</string>
+    <string name="bot_plan_not_confirmed">لدى Google Play عملية الشراء، لكن لم نتمكن من تأكيدها بعد. افتح هذه الشاشة مرة أخرى بعد بضع دقائق.</string>
+    <string name="bot_plan_other_account">اشتراك Google Play هذا يخص حساب MeetingMind آخر.</string>
+</resources>

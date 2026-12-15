@@ -1,0 +1,145 @@
+package com.kreativekoala.summaryai.ui.botplan
+
+import android.app.Activity
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.kreativekoala.summaryai.data.api.BotAllowance
+import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
+import com.kreativekoala.summaryai.data.repository.PlanConfirmation
+import com.kreativekoala.summaryai.service.BotPlanPurchases
+import com.kreativekoala.summaryai.service.StoreAnswer
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+enum class BotPlanNotice { ACTIVE, PENDING, STORE_ERROR, NOT_CONFIRMED, OTHER_ACCOUNT }
+
+data class BotPlanUiState(
+    val allowance: BotAllowance? = null,
+    /** Google Play's price. Without it the plan is not offered. */
+    val price: String? = null,
+    val showOffer: Boolean = false,
+    /** Google Play's screen is open or the purchase is being confirmed. */
+    val busy: Boolean = false,
+    val notice: BotPlanNotice? = null,
+) {
+    /** The line that this month's bot time is used up. */
+    val showUsedUp: Boolean get() = allowance?.enabled == true && allowance.usedUp
+    val canOffer: Boolean get() = showUsedUp && allowance?.isFree == true && price != null
+}
+
+/** The bot plan on the Join Meeting screen: offered when the free bot time is used up, and nowhere else. */
+@HiltViewModel
+class BotPlanViewModel @Inject constructor(
+    private val source: BotAllowanceSource,
+    private val purchases: BotPlanPurchases,
+) : ViewModel() {
+    private val _uiState = MutableStateFlow(BotPlanUiState())
+    val uiState: StateFlow<BotPlanUiState> = _uiState.asStateFlow()
+
+    private var limitSeen = false
+    private var ownedTried = false
+
+    init {
+        viewModelScope.launch { purchases.answers.collect(::onStoreAnswer) }
+    }
+
+    /** The Join Meeting screen came up. */
+    fun opened() {
+        viewModelScope.launch { load() }
+    }
+
+    /** A join was refused for lack of bot time. True when the offer is on screen, so the caller need not say it again. */
+    suspend fun refused(): Boolean {
+        load()
+        if (!_uiState.value.canOffer) return false
+        showOffer("refused")
+        return true
+    }
+
+    fun openOffer() = showOffer("card")
+
+    private fun showOffer(from: String) {
+        _uiState.update { it.copy(showOffer = true) }
+        track("offer_shown", "source" to from)
+    }
+
+    fun closeOffer() = _uiState.update { it.copy(showOffer = false) }
+
+    fun clearNotice() = _uiState.update { it.copy(notice = null) }
+
+    fun buy(activity: Activity) {
+        val productId = _uiState.value.allowance?.productId ?: return
+        if (_uiState.value.busy) return
+        _uiState.update { it.copy(busy = true) }
+        track("buy_tapped")
+        viewModelScope.launch {
+            if (!purchases.buy(activity, productId)) {
+                track("store_unavailable")
+                _uiState.update { it.copy(busy = false, showOffer = false, notice = BotPlanNotice.STORE_ERROR) }
+            }
+        }
+    }
+
+    private suspend fun load() {
+        val allowance = source.allowance()
+        _uiState.update { it.copy(allowance = allowance) }
+        if (allowance?.enabled != true || !allowance.isFree) return limitSeen(allowance)
+
+        // A subscription the server does not know: bought before, or its confirmation got lost.
+        if (!ownedTried) {
+            ownedTried = true
+            val owned = purchases.owned()
+            val confirmed = owned?.let { source.confirm(it.productId, it.purchaseToken) }
+            if (confirmed is PlanConfirmation.Active) {
+                _uiState.update { it.copy(allowance = confirmed.allowance) }
+                return limitSeen(confirmed.allowance)
+            }
+        }
+        if (allowance.usedUp) {
+            val price = allowance.productId?.let { purchases.price(it) }
+            _uiState.update { it.copy(price = price) }
+        }
+        limitSeen(allowance)
+    }
+
+    private fun limitSeen(allowance: BotAllowance?) {
+        if (limitSeen || allowance?.enabled != true || !allowance.usedUp) return
+        limitSeen = true
+        track("limit_seen", "tier" to allowance.tier.orEmpty(), "offer" to _uiState.value.canOffer)
+    }
+
+    private suspend fun onStoreAnswer(answer: StoreAnswer) {
+        when (answer) {
+            is StoreAnswer.Bought -> when (val result = source.confirm(answer.productId, answer.purchaseToken)) {
+                is PlanConfirmation.Active -> finish(BotPlanNotice.ACTIVE, result.allowance)
+                PlanConfirmation.OtherAccount -> finish(BotPlanNotice.OTHER_ACCOUNT, step = "confirm_failed", "reason" to "other_account")
+                PlanConfirmation.NotConfirmed -> {
+                    ownedTried = false // the next visit tries again
+                    finish(BotPlanNotice.NOT_CONFIRMED, step = "confirm_failed", "reason" to "not_confirmed")
+                }
+            }
+            StoreAnswer.Pending -> finish(BotPlanNotice.PENDING, step = "store_pending")
+            // The person changed their mind: nothing to say, the offer stays open.
+            StoreAnswer.Cancelled -> {
+                track("store_cancelled")
+                _uiState.update { it.copy(busy = false) }
+            }
+            is StoreAnswer.Failed -> finish(BotPlanNotice.STORE_ERROR, step = "store_error", "code" to answer.code)
+        }
+    }
+
+    private fun finish(notice: BotPlanNotice, step: String, vararg props: Pair<String, Any>) {
+        track(step, *props)
+        _uiState.update { it.copy(busy = false, showOffer = false, notice = notice) }
+    }
+
+    private fun finish(notice: BotPlanNotice, allowance: BotAllowance) =
+        _uiState.update { it.copy(busy = false, showOffer = false, notice = notice, allowance = allowance) }
+
+    private fun track(step: String, vararg props: Pair<String, Any>) = source.track("bot_plan_step", step, props.toMap())
+}

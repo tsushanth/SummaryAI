@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Mer bottid</string>
+    <string name="bot_plan_includes">Botplanen ger dig %1$d minuters mötesbottid i månaden, inklusive de %2$d gratisminuterna. Oanvända minuter förs inte över.</string>
+    <string name="bot_plan_still_free">Att spela in möten själv, transkript och sammanfattningar är fortsatt gratis utan den.</string>
+    <string name="bot_plan_terms">%1$s per månad. Förnyas varje månad tills du avslutar i Google Play.</string>
+    <string name="bot_plan_buy">Prenumerera för %1$s per månad</string>
+    <string name="bot_plan_not_now">Inte nu</string>
+    <string name="bot_plan_active">Din botplan är aktiv. Bottid kvar den här månaden: %1$d minuter.</string>
+    <string name="bot_plan_pending">Google Play behandlar fortfarande din betalning. Du får bottiden när den har gått igenom.</string>
+    <string name="bot_plan_store_error">Google Play kunde inte slutföra köpet. Försök igen senare.</string>
+    <string name="bot_plan_not_confirmed">Google Play har ditt köp, men vi kunde inte bekräfta det ännu. Öppna den här skärmen igen om några minuter.</string>
+    <string name="bot_plan_other_account">Den här Google Play-prenumerationen tillhör ett annat MeetingMind-konto.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Vairāk robota laika</string>
+    <string name="bot_plan_includes">Robota plāns jums nodrošina %1$d sapulču robota minūtes mēnesī, ieskaitot %2$d bezmaksas minūtes. Neizmantotās minūtes netiek pārnestas.</string>
+    <string name="bot_plan_still_free">Sapulces varat ierakstīt pats, un transkripti un kopsavilkumi paliek bez maksas arī bez tā.</string>
+    <string name="bot_plan_terms">%1$s mēnesī. Atjaunojas katru mēnesi, līdz atcelsiet abonementu pakalpojumā Google Play.</string>
+    <string name="bot_plan_buy">Abonēt par %1$s mēnesī</string>
+    <string name="bot_plan_not_now">Ne tagad</string>
+    <string name="bot_plan_active">Jūsu robota plāns ir ieslēgts. Šomēnes atlikušas robota minūtes: %1$d.</string>
+    <string name="bot_plan_pending">Google Play joprojām apstrādā jūsu maksājumu. Robota minūtes saņemsiet, kad tas būs izdevies.</string>
+    <string name="bot_plan_store_error">Google Play neizdevās pabeigt pirkumu. Mēģiniet vēlreiz vēlāk.</string>
+    <string name="bot_plan_not_confirmed">Google Play ir saņēmis jūsu pirkumu, taču mēs to vēl nevarējām apstiprināt. Atveriet šo ekrānu vēlreiz pēc dažām minūtēm.</string>
+    <string name="bot_plan_other_account">Šis Google Play abonements pieder citam MeetingMind kontam.</string>
+</resources>

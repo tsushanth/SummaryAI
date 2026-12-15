@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">봇 이용 시간 더 받기</string>
+    <string name="bot_plan_includes">봇 플랜은 한 달에 미팅 봇 %1$d분을 제공해요. 무료 %2$d분도 포함돼 있어요. 사용하지 않은 시간은 이월되지 않아요.</string>
+    <string name="bot_plan_still_free">미팅을 직접 녹음하는 것, 전사와 요약은 봇 플랜 없이도 계속 무료예요.</string>
+    <string name="bot_plan_terms">월 %1$s. Google Play에서 취소하기 전까지 매달 갱신돼요.</string>
+    <string name="bot_plan_buy">월 %1$s에 구독하기</string>
+    <string name="bot_plan_not_now">나중에 할게요</string>
+    <string name="bot_plan_active">봇 플랜을 이용 중이에요. 이번 달 남은 봇 시간: %1$d분.</string>
+    <string name="bot_plan_pending">Google Play에서 아직 결제를 처리하고 있어요. 결제가 완료되면 봇 시간을 받을 수 있어요.</string>
+    <string name="bot_plan_store_error">Google Play에서 구매를 완료하지 못했어요. 나중에 다시 시도해 주세요.</string>
+    <string name="bot_plan_not_confirmed">Google Play에는 구매 내역이 있지만 아직 확인하지 못했어요. 몇 분 뒤에 이 화면을 다시 열어 주세요.</string>
+    <string name="bot_plan_other_account">이 Google Play 구독은 다른 MeetingMind 계정에 속해 있어요.</string>
+</resources>

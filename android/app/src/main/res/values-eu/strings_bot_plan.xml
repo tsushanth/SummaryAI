@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Bot denbora gehiago</string>
+    <string name="bot_plan_includes">Bot planak hilean %1$d minutu ematen dizkizu bilera-botarentzat, doakoak diren %2$d minutuak barne. Erabili gabeko minutuak ez dira hurrengo hilabetera pasatzen.</string>
+    <string name="bot_plan_still_free">Bilerak zuk zeuk grabatzea, transkripzioak eta laburpenak doakoak izaten jarraitzen dute plan hori gabe.</string>
+    <string name="bot_plan_terms">%1$s hilean. Hilero berritzen da, Google Playn bertan behera utzi arte.</string>
+    <string name="bot_plan_buy">Harpidetu: %1$s hilean</string>
+    <string name="bot_plan_not_now">Orain ez</string>
+    <string name="bot_plan_active">Zure bot plana aktibo dago. Hilabete honetan geratzen zaizkizun bot minutuak: %1$d.</string>
+    <string name="bot_plan_pending">Google Play oraindik zure ordainketa prozesatzen ari da. Ordainketa onartzen denean jasoko dituzu bot minutuak.</string>
+    <string name="bot_plan_store_error">Google Playk ezin izan du erosketa osatu. Saiatu berriro geroago.</string>
+    <string name="bot_plan_not_confirmed">Google Playk zure erosketa jasota dauka, baina oraindik ezin izan dugu baieztatu. Ireki pantaila hau berriro minutu batzuk barru.</string>
+    <string name="bot_plan_other_account">Google Play harpidetza hau beste MeetingMind kontu batena da.</string>
+</resources>

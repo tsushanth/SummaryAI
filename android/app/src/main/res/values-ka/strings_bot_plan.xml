@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">მეტი ბოტის დრო</string>
+    <string name="bot_plan_includes">ბოტის გეგმა გაძლევთ შეხვედრის ბოტის %1$d წუთს თვეში, მათ შორის %2$d უფასო წუთს. გამოუყენებელი წუთები არ გადადის.</string>
+    <string name="bot_plan_still_free">შეხვედრების თავად ჩაწერა, ტრანსკრიფციები და რეზიუმეები უამისოდაც უფასო რჩება.</string>
+    <string name="bot_plan_terms">%1$s თვეში. ყოველთვიურად ახლდება, სანამ Google Play-ში არ გააუქმებთ.</string>
+    <string name="bot_plan_buy">გამოწერა %1$s თვეში</string>
+    <string name="bot_plan_not_now">ახლა არა</string>
+    <string name="bot_plan_active">თქვენი ბოტის გეგმა ჩართულია. ამ თვეში ბოტის დარჩენილი წუთები: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ჯერ კიდევ ამუშავებს თქვენს გადახდას. ბოტის წუთებს მიიღებთ, როგორც კი გადახდა დასრულდება.</string>
+    <string name="bot_plan_store_error">Google Play-მ შეძენა ვერ დაასრულა. სცადეთ მოგვიანებით.</string>
+    <string name="bot_plan_not_confirmed">Google Play-ში თქვენი შეძენა დაფიქსირებულია, მაგრამ ჯერ ვერ დავადასტურეთ. რამდენიმე წუთში ეს ეკრანი ხელახლა გახსენით.</string>
+    <string name="bot_plan_other_account">ეს Google Play-ის გამოწერა სხვა MeetingMind ანგარიშს ეკუთვნის.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">បន្ថែមពេលបូត</string>
+    <string name="bot_plan_includes">គម្រោងបូតផ្តល់ឱ្យអ្នកនូវនាទីបូតប្រជុំ %1$d នាទីក្នុងមួយខែ រួមទាំង %2$d នាទីឥតគិតថ្លៃ។ នាទីដែលមិនបានប្រើនឹងមិនត្រូវបានបន្តទៅខែក្រោយទេ។</string>
+    <string name="bot_plan_still_free">ការថតការប្រជុំដោយខ្លួនឯង ប្រតិចារិក និងសេចក្តីសង្ខេបនៅតែឥតគិតថ្លៃ ដោយមិនចាំបាច់មានគម្រោងនេះ។</string>
+    <string name="bot_plan_terms">%1$s ក្នុងមួយខែ។ បន្តដោយស្វ័យប្រវត្តិរាល់ខែ រហូតដល់អ្នកបោះបង់នៅក្នុង Google Play។</string>
+    <string name="bot_plan_buy">ជាវក្នុងតម្លៃ %1$s ក្នុងមួយខែ</string>
+    <string name="bot_plan_not_now">កុំទាន់</string>
+    <string name="bot_plan_active">គម្រោងបូតរបស់អ្នកកំពុងដំណើរការ។ នាទីបូតដែលនៅសល់ក្នុងខែនេះ៖ %1$d។</string>
+    <string name="bot_plan_pending">Google Play កំពុងដំណើរការការទូទាត់របស់អ្នកនៅឡើយ។ អ្នកនឹងទទួលបាននាទីបូតនៅពេលវាបានជោគជ័យ។</string>
+    <string name="bot_plan_store_error">Google Play មិនអាចបញ្ចប់ការទិញបានទេ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="bot_plan_not_confirmed">Google Play មានការទិញរបស់អ្នក ប៉ុន្តែយើងមិនទាន់អាចបញ្ជាក់បានទេ។ សូមបើកអេក្រង់នេះម្តងទៀតក្នុងរយៈពេលប៉ុន្មាននាទីទៀត។</string>
+    <string name="bot_plan_other_account">ការជាវ Google Play នេះជារបស់គណនី MeetingMind ផ្សេង។</string>
+</resources>
