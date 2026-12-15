@@ -1,6 +1,6 @@
 /**
  * Steps of the bot plan offer and of the "record your next meeting" prompt, in the existing activation_events table
- * (names allowed by migration 042). Short codes and numbers only. Rows carry the account, so one person counts once; test
+ * (names allowed by migration 043). Short codes and numbers only. Rows carry the account, so one person counts once; test
  * accounts are marked by the database (migration 039). Queries: docs/BOT_PLAN.md.
  */
 import { createHash } from 'node:crypto';

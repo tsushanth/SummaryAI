@@ -19,7 +19,7 @@ plan off stops the offer only: a verified purchase keeps its minutes.
 
 ## Order
 
-1. Apply `backend/supabase/migrations/042_bot_plan.sql` (undo: `rollbacks/042_bot_plan_down.sql`).
+1. Apply `backend/supabase/migrations/043_bot_plan.sql` (undo: `rollbacks/043_bot_plan_down.sql`).
 2. Deploy the backend. Nothing changes for anyone while the switches are off.
 3. Release the Android app.
 4. Put one account in `BOT_PLAN_TESTER_IDS`, buy with a Google Play licence tester account, check the row in

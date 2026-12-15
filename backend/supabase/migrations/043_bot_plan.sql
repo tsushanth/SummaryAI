@@ -1,7 +1,7 @@
 -- The paid bot plan (services/botPlan.ts) and its step counts. NOT applied to any project; apply by hand after review, before
 -- BOT_PLAN_ENABLED or NEXT_MEETING_PROMPT_ENABLED is switched on. Safe to run more than once. Requires 032 (event names).
--- 041 is the profile country migration of PR #156; the two do not depend on each other.
--- Undo: ../rollbacks/042_bot_plan_down.sql
+-- 041 (PR #156) and 042 (PR #209) are not merged yet; none of the three depends on another.
+-- Undo: ../rollbacks/043_bot_plan_down.sql
 --
 -- bot_plan_purchases   one Google Play subscription per account, as Google last described it. A token can belong to one account
 --                      only (token_hash). Server only: it holds purchase tokens.
