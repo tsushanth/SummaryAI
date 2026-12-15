@@ -87,7 +87,11 @@ const STUCK_BATCH = 50;
 const AUDIO_BUCKET = () => process.env.STORAGE_BUCKET_AUDIO || 'recordings-audio';
 
 /** True only when the storage listing succeeded and shows no object with that name (any error counts as "maybe exists"). */
-async function audioObjectMissing(filePath: string): Promise<boolean> {
+async function audioObjectMissing(r: { id: string; file_path: string }): Promise<boolean> {
+  return (await audioMissingAt(r.file_path)) && (await findAttemptFile(r.file_path, r.id)) === null;
+}
+
+async function audioMissingAt(filePath: string): Promise<boolean> {
   const slash = filePath.lastIndexOf('/');
   const dir = slash >= 0 ? filePath.slice(0, slash) : '';
   const name = slash >= 0 ? filePath.slice(slash + 1) : filePath;
@@ -116,7 +120,7 @@ export async function sweepStuckUploadsWithDuration(now: number = Date.now()): P
   const rows = (Array.isArray(data) ? data : []) as Array<{ id: string; file_path: string | null }>;
   const ids: string[] = [];
   for (const r of rows) {
-    if (r.id && r.file_path && (await audioObjectMissing(r.file_path))) ids.push(r.id);
+    if (r.id && r.file_path && (await audioObjectMissing({ id: r.id, file_path: r.file_path }))) ids.push(r.id);
   }
   if (ids.length === 0) return 0;
   const { data: updated, error: updErr } = await supabaseAdmin
@@ -163,6 +167,16 @@ async function findAudioObject(filePath: string): Promise<LandedObject> {
   return { size: typeof hit.metadata?.size === 'number' ? hit.metadata.size : null };
 }
 
+/** A file uploaded by a later attempt at the same row (uploadAttempts.ts): `<user>/<recording id>.<attempt>.<ext>`. */
+async function findAttemptFile(filePath: string, recordingId: string): Promise<{ path: string; size: number | null } | null | 'unknown'> {
+  const dir = filePath.slice(0, Math.max(0, filePath.lastIndexOf('/')));
+  const { data, error } = await supabaseAdmin.storage.from(AUDIO_BUCKET()).list(dir, { limit: 100, search: `${recordingId}.` });
+  if (error || !Array.isArray(data)) return 'unknown';
+  const hit = (data as Array<{ name?: string; metadata?: { size?: number } | null }>).find((o) => o.name?.startsWith(`${recordingId}.`));
+  if (!hit) return null;
+  return { path: `${dir}/${hit.name}`, size: typeof hit.metadata?.size === 'number' ? hit.metadata.size : null };
+}
+
 /** Returns how many recordings were recovered. Idempotent: the update only matches a row that is still 'uploading'. */
 export async function recoverLandedUploads(now: number = Date.now()): Promise<number> {
   const cutoffIso = new Date(now - LANDED_MIN_IDLE_HOURS * 3600 * 1000).toISOString();
@@ -185,14 +199,16 @@ export async function recoverLandedUploads(now: number = Date.now()): Promise<nu
   let triggered = 0;
   for (const r of rows) {
     if (!r.id || !r.user_id || !r.file_path) continue;
-    const obj = await findAudioObject(r.file_path);
+    const own = await findAudioObject(r.file_path);
+    const attempt = own === null ? await findAttemptFile(r.file_path, r.id) : null;
+    const obj = own ?? attempt;
     if (obj === null || obj === 'unknown') continue; // no object: pass two handles it; listing error: maybe exists, touch nothing
     // Same 1% rule as complete-upload. A storage PUT is atomic, so a mismatch means this is not the upload the row describes.
     const expected = r.file_size_bytes ?? 0;
     if (expected > 0 && obj.size !== null && Math.abs(obj.size - expected) / expected > 0.01) continue;
     const { data: updated, error: updErr } = await supabaseAdmin
       .from('recordings')
-      .update({ status: 'uploaded', file_size_bytes: obj.size ?? r.file_size_bytes, updated_at: new Date(now).toISOString() })
+      .update({ status: 'uploaded', ...(attempt && attempt !== 'unknown' ? { file_path: attempt.path } : {}), file_size_bytes: obj.size ?? r.file_size_bytes, updated_at: new Date(now).toISOString() })
       .eq('id', r.id)
       .eq('status', 'uploading') // a row that moved on in the meantime no longer matches
       .select('id');

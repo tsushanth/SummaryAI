@@ -1,4 +1,5 @@
 // processRecordingAsync looks up the meeting's language and passes it to the STT provider (Deepgram language=).
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -16,7 +17,7 @@ function builder(table: string) {
   return q;
 }
 vi.mock('../src/lib/supabase.js', () => ({
-  supabaseAdmin: { from: vi.fn((t: string) => builder(t)), storage: { from: () => ({ download: async () => ({ data: new Blob(['audio']), error: null }) }) } },
+  supabaseAdmin: { from: vi.fn((t: string) => builder(t)), storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['audio']), error: null }) }) } },
 }));
 vi.mock('../src/config/index.js', () => ({ config: { STORAGE_BUCKET_AUDIO: 'audio', ANTHROPIC_API_KEY: 'sk-test', DEEPGRAM_API_KEY: 'dg-test', SUMMARY_MODEL: 'm' } }));
 vi.mock('@anthropic-ai/sdk', () => ({

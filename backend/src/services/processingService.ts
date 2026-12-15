@@ -6,6 +6,7 @@
 import { noteRecordingCompleted } from './outreachActivation.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { downloadStoredRecording } from '../lib/recordingFile.js';
 import { v4 as uuidv4 } from 'uuid';
 import Anthropic from '@anthropic-ai/sdk';
 import { dispatchRecordingCompleted } from './integrationsService.js';
@@ -21,7 +22,7 @@ import { evaluateSummaryEligibility, countSpeechUnits } from './shortRecordingGu
 import { languageHintForRecording } from './meetingLanguage.js';
 import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import { speakersForSummary } from '../lib/speakers.js';
-import { transcribeAudio, isSttConfigured, getSttMode, type NormalizedTranscript, type TranscriptSegment } from './stt/index.js';
+import { transcribeAudio, flushShadowRuns, isSttConfigured, getSttMode, type NormalizedTranscript, type TranscriptSegment } from './stt/index.js';
 
 export interface ProcessingJob {
   id: string;
@@ -82,6 +83,7 @@ async function processRecordingAsync(
 ): Promise<void> {
   console.log(`[Processing] Starting job ${jobId}`);
 
+  let removeFile: (() => Promise<void>) | undefined;
   // Non-content metadata for the failure reporter, filled in as the job progresses.
   let reportMeta: { source?: string | null; durationSeconds?: number | null; stage?: string | null } = {};
 
@@ -107,14 +109,10 @@ async function processRecordingAsync(
     await updateStatus(recordingId, 'transcribing');
     console.log(`[Processing] ${jobId}: Status -> transcribing (isPdf: ${isPdf})`);
 
-    // Step 2: Download file from storage
-    const { data: fileData, error: downloadError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .download(recording.file_path);
-
-    if (downloadError || !fileData) {
-      throw new Error(`Failed to download file: ${downloadError?.message}`);
-    }
+    // Step 2: Download file from storage, to a temporary file
+    const file = await downloadStoredRecording(config.STORAGE_BUCKET_AUDIO, recording.file_path);
+    const fileData = file.blob;
+    removeFile = file.remove;
 
     console.log(`[Processing] ${jobId}: Downloaded file (${fileData.size} bytes)`);
 
@@ -326,6 +324,11 @@ async function processRecordingAsync(
     } catch (updateErr) {
       console.error(`[Processing] ${jobId}: could not mark recording failed:`, updateErr);
       reportAlert('recording_failure_cause', 'MARK_FAILED_WRITE_FAILED');
+    }
+  } finally {
+    // A background shadow transcription may still be reading the file.
+    if (removeFile) {
+      void flushShadowRuns().then(removeFile).catch((e) => console.warn(`[Processing] ${jobId}: temporary file not removed:`, e instanceof Error ? e.message : e));
     }
   }
 }
