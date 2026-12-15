@@ -9,7 +9,7 @@
  * accepted for a second account. A purchase without a hash (bought in an app version from before this) goes to the first
  * account that sends it.
  *
- * Storage: bot_plan_purchases (migration 043). Without that table nobody has the plan and everything else works as before.
+ * Storage: bot_plan_purchases (migration 044). Without that table nobody has the plan and everything else works as before.
  */
 import { createHash } from 'node:crypto';
 import { supabaseAdmin } from '../lib/supabase.js';

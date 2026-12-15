@@ -7,10 +7,10 @@ const read = (p: string) => readFileSync(join(__dirname, '..', 'supabase', p), '
 const A = '11111111-1111-4111-8111-111111111111';
 const B = '22222222-2222-4222-8222-222222222222';
 
-describe.skipIf(!pgAvailable)('migration 043', () => {
+describe.skipIf(!pgAvailable)('migration 044', () => {
   let db: TestDb;
   beforeAll(() => {
-    db = startTestDb(['migrations/027_activation_events.sql', 'migrations/043_bot_plan.sql', 'migrations/043_bot_plan.sql']);
+    db = startTestDb(['migrations/027_activation_events.sql', 'migrations/044_bot_plan.sql', 'migrations/044_bot_plan.sql']);
     db.sql(`insert into auth.users values ('${A}'), ('${B}')`);
   }, 60_000);
   afterAll(() => db?.stop());
@@ -30,7 +30,7 @@ describe.skipIf(!pgAvailable)('migration 043', () => {
     expect(() => ev('junk')).toThrow(/check/);
   });
   it('rolls back with event rows present', () => {
-    db.sql(read('rollbacks/043_bot_plan_down.sql'));
+    db.sql(read('rollbacks/044_bot_plan_down.sql'));
     expect(db.sql(`select to_regclass('public.bot_plan_purchases') is null`)).toBe('t');
   });
 });

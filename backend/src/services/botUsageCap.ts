@@ -11,6 +11,9 @@
  *   - joined, still in the call (no left_at, status in_call/recording): elapsed time so far, but only while younger than the session
  *     ceiling; an older row with no left_at is a stale row (lost webhook) and is not charged to the user.
  *   - joined, no left_at, not in the call any more: duration_seconds if present, else 0.
+ * A run closed because its recording is gone (status cancelled, error_code recording_deleted or recording_gone) counts the same: the
+ * bot was in the call. Exception: deleting the recording stamps left_at on a run that never reported its end, which can be days
+ * after the call; such a run is a lost webhook like the one above, not time in a call.
  * A run is attributed to the month it joined in (a call that spans midnight on the 1st is not split). Runs that never joined
  * (waiting room timeout, failed to start) count as zero. No schema change: everything comes from existing columns.
  *
@@ -35,6 +38,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { hasBotPlanOffer } from '../config/featureFlags.js';
 import { hasVerifiedPlan } from './botPlan.js';
 import { trackBotStep } from './botEvents.js';
+import { RECORDING_DELETED_CODE } from './recallMediaDeletion.js';
 
 export const BOT_CAP_ERROR_CODE = 'BOT_MONTHLY_CAP_REACHED';
 export const DEFAULT_BOT_MONTHLY_CAP_MINUTES = 120;
@@ -87,9 +91,12 @@ export interface BotRunUsageRow {
   joined_at?: string | null;
   left_at?: string | null;
   duration_seconds?: number | null;
+  error_code?: string | null;
 }
 
 const IN_CALL_STATUSES = ['in_call', 'recording'];
+/** A bot told to leave at the ceiling takes a moment to report it. */
+const LEAVE_SLACK_SECONDS = 10 * 60;
 
 /**
  * Seconds of bot time one run is charged for. See the file header for the rules. This is the single usage computation: the
@@ -109,7 +116,13 @@ export function runSeconds(
   const fallback = row.duration_seconds && row.duration_seconds > 0 ? row.duration_seconds : 0;
   if (row.left_at) {
     const left = Date.parse(row.left_at);
-    if (Number.isFinite(left) && left >= joined) return (left - joined) / 1000;
+    if (Number.isFinite(left) && left >= joined) {
+      const seconds = (left - joined) / 1000;
+      if (row.error_code === RECORDING_DELETED_CODE && seconds > ceilingMinutes * 60 + LEAVE_SLACK_SECONDS) {
+        return staleCharge === 'ceiling' ? ceilingMinutes * 60 : 0;
+      }
+      return seconds;
+    }
     return fallback;
   }
   if (row.status && IN_CALL_STATUSES.includes(row.status)) {
@@ -163,7 +176,7 @@ async function usedSecondsThisMonth(userId: string, now: Date, ceilingMinutes: n
   const { start, next } = utcMonthWindow(now);
   const { data, error } = await supabaseAdmin
     .from('bot_runs')
-    .select('status, joined_at, left_at, duration_seconds')
+    .select('status, joined_at, left_at, duration_seconds, error_code')
     .eq('user_id', userId)
     .gte('joined_at', start.toISOString())
     .lt('joined_at', next.toISOString())
