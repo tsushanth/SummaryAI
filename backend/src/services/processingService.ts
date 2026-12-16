@@ -3,6 +3,7 @@
  * Handles async processing of recordings (transcription + summarization)
  */
 
+import { autoCreateTodosFromActionItems } from './actionItemTodos.js';
 import { noteRecordingCompleted } from './outreachActivation.js';
 import { isTestAccount } from './testTraffic.js';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -336,6 +337,10 @@ async function processRecordingAsync(
 
     // Fire-and-forget: integration failures must never affect processing.
     void dispatchRecordingCompleted(recordingId);
+
+    // To-dos from the summary's action items, at most once per recording (services/actionItemTodos.ts). Runs after the
+    // recording is marked completed and is not awaited: it never throws and must not delay or fail the summary.
+    void autoCreateTodosFromActionItems(recordingId, recording.user_id ?? userId);
 
   } catch (error) {
     console.error(`[Processing] ${jobId}: Error:`, error);

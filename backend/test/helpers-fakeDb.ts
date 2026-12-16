@@ -41,9 +41,13 @@ export class FakeDb {
         for (const r of upsertRows) if (!db.rows(table).some((x) => x[conflictCol] === r[conflictCol])) db.seed(table, { ...r });
         return { data: null, error: null };
       }
-      const touched = op === 'select' ? (cols[0] === '*' ? [] : cols) : Object.keys(payload);
+      const touched = op === 'select' ? (cols[0] === '*' ? [] : cols) : Array.isArray(payload) ? [...new Set(payload.flatMap((p) => Object.keys(p)))] : Object.keys(payload);
       const bad = db.missingIn(table, touched);
       if (bad) return { data: null, error: { code: '42703', message: `column "${bad}" of relation "${table}" does not exist` } };
+      if (op === 'insert' && Array.isArray(payload)) {
+        const rs = (payload as Row[]).map((p) => db.seed(table, p));
+        return { data: returning ? rs : null, error: null };
+      }
       if (op === 'insert') {
         if (db.unique.some(([t, ...on]) => t === table && db.rows(table).some((r) => on.every((c) => payload[c] != null && r[c] === payload[c])))) return { data: null, error: { code: '23505', message: 'duplicate key value violates unique constraint' } };
         const r = db.seed(table, payload);
@@ -63,7 +67,7 @@ export class FakeDb {
 
     const q: any = {
       select: (c?: string) => { if (op === 'select') cols = (c ?? '*').split(',').map((s) => s.trim()); else returning = true; return q; },
-      insert: (row: Row) => { op = 'insert'; payload = row; return q; },
+      insert: (row: Row | Row[]) => { op = 'insert'; payload = row as Row; return q; },
       upsert: (rows: Row | Row[], o: { onConflict: string; ignoreDuplicates: true }) => { op = 'upsert'; upsertRows = Array.isArray(rows) ? rows : [rows]; payload = rows; conflictCol = o.onConflict; return q; },
       update: (p: Row) => { op = 'update'; payload = p; return q; },
       delete: () => { op = 'delete'; return q; },
