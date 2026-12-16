@@ -22,6 +22,7 @@ import { queueInsightGeneration } from '../services/liveInsightsService.js';
 import { grantCredits, endSessionsIfBotGone } from '../services/coachingService.js';
 import { reportAlert } from '../lib/alerts.js';
 import { alertWebhookFailure, alertPaymentFailure } from '../services/alertingService.js';
+import { isMeetingMindEvent, applyStripeEvent } from '../services/stripeEvents.js';
 import { checkRecallEvidence, parseFallbackState, recallIsVisible, selectLiveRun } from '../lib/liveSttFallback.js';
 import { inc } from '../lib/liveSttMetrics.js';
 
@@ -796,53 +797,22 @@ router.post('/stripe', async (req: Request, res: Response) => {
     return;
   }
 
-  // Log the event for idempotency
-  await supabaseAdmin.from('stripe_webhook_events').insert({
-    id: event.id,
-    type: event.type,
-    payload: event.data.object as unknown as Record<string, unknown>,
-  });
-
   try {
-    switch (event.type) {
-      case 'checkout.session.completed': {
-        const session = event.data.object as Stripe.Checkout.Session;
-        await handleCheckoutCompleted(session);
-        break;
-      }
-
-      case 'customer.subscription.created':
-      case 'customer.subscription.updated': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionUpdated(subscription);
-        break;
-      }
-
-      case 'customer.subscription.deleted': {
-        const subscription = event.data.object as Stripe.Subscription;
-        await handleSubscriptionDeleted(subscription);
-        break;
-      }
-
-      case 'invoice.paid': {
-        const invoice = event.data.object as Stripe.Invoice;
-        await handleInvoicePaid(invoice);
-        break;
-      }
-
-      case 'invoice.payment_failed': {
-        const invoice = event.data.object as Stripe.Invoice;
-        await handleInvoicePaymentFailed(invoice);
-        break;
-      }
-
-      default:
-        console.log(`[Stripe Webhook] Unhandled event type: ${event.type}`);
-    }
+    // The Stripe account is shared with other apps and this endpoint receives their events too (services/stripeEvents.ts).
+    // Their events are kept for idempotency as id and type only: no payload, so no other app's customer data is stored.
+    const own = await isMeetingMindEvent(event, stripe);
+    await supabaseAdmin.from('stripe_webhook_events').insert({
+      id: event.id,
+      type: event.type,
+      payload: own ? (event.data.object as unknown as Record<string, unknown>) : null,
+    });
+    await applyStripeEvent(event, own, stripe);
 
     res.json({ received: true });
   } catch (error) {
     console.error('[Stripe Webhook] Error processing event:', error);
+    // Forget the event so Stripe's retry is processed instead of skipped as a duplicate.
+    await supabaseAdmin.from('stripe_webhook_events').delete().eq('id', event.id).then(() => undefined, () => undefined);
     // Send alert for webhook processing failures
     await alertWebhookFailure(event.type, error, {
       eventId: event.id,
@@ -852,248 +822,6 @@ router.post('/stripe', async (req: Request, res: Response) => {
   }
 });
 
-/**
- * Handle checkout.session.completed event
- */
-async function handleCheckoutCompleted(session: Stripe.Checkout.Session): Promise<void> {
-  const userId = session.metadata?.user_id;
-  const planType = session.metadata?.plan_type;
-
-  if (!userId) {
-    console.error('[Stripe Webhook] No user_id in checkout session metadata');
-    return;
-  }
-
-  console.log(`[Stripe Webhook] Checkout completed for user ${userId}, plan: ${planType}, subscription: ${session.subscription}`);
-
-  // Get the subscription to check its actual status (trialing vs active)
-  const stripe = getStripeClient();
-  let subscriptionStatus = 'active';
-  let expiresAt: string | null = null;
-
-  if (stripe && session.subscription) {
-    try {
-      const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
-      subscriptionStatus = subscription.status === 'trialing' ? 'trialing' : 'active';
-      expiresAt = subscription.current_period_end
-        ? new Date(subscription.current_period_end * 1000).toISOString()
-        : null;
-      console.log(`[Stripe Webhook] Subscription status: ${subscription.status}, trial_end: ${subscription.trial_end}`);
-    } catch (err) {
-      console.error('[Stripe Webhook] Failed to fetch subscription:', err);
-    }
-  }
-
-  // Update user profile with subscription info
-  await supabaseAdmin
-    .from('profiles')
-    .update({
-      subscription_status: subscriptionStatus,
-      subscription_provider: 'stripe',
-      subscription_plan: planType || null,
-      subscription_expires_at: expiresAt,
-      stripe_customer_id: session.customer as string,
-      stripe_subscription_id: session.subscription as string,
-      subscribed_at: new Date().toISOString(),
-    })
-    .eq('id', userId);
-
-  console.log(`[Stripe Webhook] Updated subscription for user ${userId}, status: ${subscriptionStatus}, plan: ${planType}`);
-}
-
-/**
- * Handle customer.subscription.created/updated events
- */
-async function handleSubscriptionUpdated(subscription: Stripe.Subscription): Promise<void> {
-  const userId = subscription.metadata?.user_id;
-
-  if (!userId) {
-    // Try to find user by stripe_customer_id
-    const { data: profile } = await supabaseAdmin
-      .from('profiles')
-      .select('id')
-      .eq('stripe_customer_id', subscription.customer as string)
-      .single();
-
-    if (!profile) {
-      console.error('[Stripe Webhook] No user found for subscription:', subscription.id);
-      return;
-    }
-
-    await updateSubscriptionStatus(profile.id, subscription);
-  } else {
-    await updateSubscriptionStatus(userId, subscription);
-  }
-}
-
-/**
- * Update subscription status in database
- */
-async function updateSubscriptionStatus(
-  userId: string,
-  subscription: Stripe.Subscription
-): Promise<void> {
-  // Map Stripe status to our status
-  let status: string;
-  switch (subscription.status) {
-    case 'active':
-      status = 'active';
-      break;
-    case 'trialing':
-      status = 'trialing';
-      break;
-    case 'past_due':
-      status = 'past_due';
-      break;
-    case 'canceled':
-    case 'unpaid':
-      status = 'canceled';
-      break;
-    default:
-      status = 'free';
-  }
-
-  // Get plan type from metadata, or try to infer from price
-  let planType = subscription.metadata?.plan_type || null;
-
-  // If no plan type in metadata, try to determine from the price interval
-  if (!planType && subscription.items?.data?.[0]?.price) {
-    const price = subscription.items.data[0].price;
-    if (price.recurring) {
-      const interval = price.recurring.interval;
-      const intervalCount = price.recurring.interval_count || 1;
-
-      if (interval === 'week') {
-        planType = 'weekly';
-      } else if (interval === 'month') {
-        planType = 'monthly';
-      } else if (interval === 'year') {
-        planType = 'yearly';
-      }
-      console.log(`[Stripe Webhook] Inferred plan type from price: ${planType} (${intervalCount} ${interval})`);
-    }
-  }
-
-  const currentPeriodEnd = subscription.current_period_end
-    ? new Date(subscription.current_period_end * 1000).toISOString()
-    : null;
-
-  await supabaseAdmin
-    .from('profiles')
-    .update({
-      subscription_status: status,
-      subscription_provider: 'stripe',
-      subscription_plan: planType,
-      subscription_expires_at: currentPeriodEnd,
-      stripe_subscription_id: subscription.id,
-    })
-    .eq('id', userId);
-
-  console.log(`[Stripe Webhook] Updated subscription status to ${status}, plan: ${planType} for user ${userId}`);
-}
-
-/**
- * Handle customer.subscription.deleted event
- */
-async function handleSubscriptionDeleted(subscription: Stripe.Subscription): Promise<void> {
-  // Find user by stripe_subscription_id
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('id')
-    .eq('stripe_subscription_id', subscription.id)
-    .single();
-
-  if (!profile) {
-    console.error('[Stripe Webhook] No user found for deleted subscription:', subscription.id);
-    return;
-  }
-
-  await supabaseAdmin
-    .from('profiles')
-    .update({
-      subscription_status: 'canceled',
-      // Keep the expiration date so user can use until end of period
-      subscription_expires_at: subscription.current_period_end
-        ? new Date(subscription.current_period_end * 1000).toISOString()
-        : new Date().toISOString(),
-    })
-    .eq('id', profile.id);
-
-  console.log(`[Stripe Webhook] Subscription canceled for user ${profile.id}`);
-}
-
-/**
- * Handle invoice.paid event
- */
-async function handleInvoicePaid(invoice: Stripe.Invoice): Promise<void> {
-  if (!invoice.subscription) return;
-
-  // Find user by stripe_subscription_id
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('id')
-    .eq('stripe_subscription_id', invoice.subscription as string)
-    .single();
-
-  if (!profile) {
-    console.log('[Stripe Webhook] No user found for invoice, might be new subscription');
-    return;
-  }
-
-  // Ensure subscription is marked as active after successful payment
-  await supabaseAdmin
-    .from('profiles')
-    .update({
-      subscription_status: 'active',
-    })
-    .eq('id', profile.id);
-
-  console.log(`[Stripe Webhook] Invoice paid, subscription active for user ${profile.id}`);
-}
-
-/**
- * Handle invoice.payment_failed event
- */
-async function handleInvoicePaymentFailed(invoice: Stripe.Invoice): Promise<void> {
-  if (!invoice.subscription) return;
-
-  // Find user by stripe_subscription_id
-  const { data: profile } = await supabaseAdmin
-    .from('profiles')
-    .select('id, email')
-    .eq('stripe_subscription_id', invoice.subscription as string)
-    .single();
-
-  if (!profile) {
-    console.error('[Stripe Webhook] No user found for failed invoice');
-    // Still send alert for orphaned payment failure
-    await alertPaymentFailure(
-      'unknown',
-      invoice.customer_email || null,
-      invoice.amount_due || 0,
-      'No user found for subscription'
-    );
-    return;
-  }
-
-  // Mark subscription as past_due
-  await supabaseAdmin
-    .from('profiles')
-    .update({
-      subscription_status: 'past_due',
-    })
-    .eq('id', profile.id);
-
-  // Send alert for payment failure
-  await alertPaymentFailure(
-    profile.id,
-    profile.email || invoice.customer_email || null,
-    invoice.amount_due || 0,
-    invoice.last_finalization_error?.message || 'Payment declined'
-  );
-
-  console.log(`[Stripe Webhook] Payment failed, subscription past_due for user ${profile.id}`);
-}
 
 // ============================================================================
 // RevenueCat Webhooks (Mobile Subscriptions)
