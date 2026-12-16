@@ -5,7 +5,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v97 | `registry.fly.io/summary-ai-backend:deployment-01MA0ABCFJE4ZWWN40ZRGT9VSJ` | `origin/main` at `63db17a` (#237; `backend/` tree `2805aa8171a2ca8474f103a3e2b6ddf52a9c7fee`) | 2026-12-16 21:00 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v54 | `registry.fly.io/meeting-mind-web:deployment-01M9XZJYR39G33QEV6H8VTWBXF` | `origin/main` at `68967d1` (#226, by the web-deploy workflow; `web/` tree `a8fcbb14f6b043eee7b6dad71855105b858658a3`, same as main `d70c713`) | 2026-12-15 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v55 | `registry.fly.io/meeting-mind-web:deployment-01MA0B4Z6Q3T1BJGJNZNQ5FFQG` | `origin/main` at `cf8260a` (#240, by the web-deploy workflow; `web/` tree `aa34aff3bfde54c196e6633ccd101f6430edeb5b`, equal to origin/main) | 2026-12-16 21:13 (UTC) |
+
+## 2026-12-16 21:13 (UTC) The action-items button opens the to-dos once a recording has them: web v55 (#240); Android #239 merged (no build)
+- Follows backend v97. `GET /api/recordings/:id` already returns `action_item_todos_at` (`select *`), so the backend was not changed. When the column is set, or when a press in this session found or made to-dos (`recording_todos` or `todos` not empty), the button under a summary's action items reads "View in my todos" and opens the to-dos. Otherwise it is still "Add to my todos", with the same messages.
+- Web v55: deployed by the web-deploy workflow (run 49905853447) on the merge of #240. `web/` tree `aa34aff`, equal to origin/main `cf8260a`. The only `web/` change since v54 is #240. claudevin deploy-notes: nothing waiting before or after; `agentctl deployed` recorded nothing.
+- Android #239 (`db3809b`): the same button (string in all 76 languages, opens the to-dos screen). `TodosScreen` now reloads each time it comes to the front (RESUMED), and after the first load the list stays on screen while it reloads. Rides the next build after 1.7.27 (80). Nothing was built or uploaded. Tests: `:app:testDebugUnitTest` 519, 0 failures.
+- Tests: web `npm test` 303 pass (5 new); `tsc` clean; `next build` OK.
+- Verified live with headless Chromium on meetingmind.org and the demo account (309e0bf0). The German 4164010c and Spanish 84463b39 recordings show "View in my todos" (href `/todos`) and no "Add to my todos" button. A click lands on /todos. The API returns `action_item_todos_at` for both, with 5 linked to-dos each. The demo data was not changed: the only non-GET calls were the site's anonymous activation events.
+- Pre-existing, not fixed here: Android `getTodos` sends `is_completed` and `recording_id`, but `GET /api/todos` reads `completed` and has no recording filter. So the Pending and Completed chips get every to-do from the server.
+- Rollback web: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01M9XZJYR39G33QEV6H8VTWBXF` (v54).
 
 ## 2026-12-16 (UTC) To-dos are made from action items when the summary is ready: backend v96 (#236), v97 (#237)
 - Owner decision: to-dos appear automatically from a recording's action items as soon as its summary is stored (processing of uploads, meeting bots, phone calls, re-processing; and regenerate-summary). Before, only the "Add to my todos" button did it, and no real user pressed it in 30 days (42 summarised recordings).
