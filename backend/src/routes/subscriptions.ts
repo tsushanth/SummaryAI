@@ -232,12 +232,15 @@ router.post(
         ],
         success_url: `${config.WEB_APP_URL}/subscription/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${config.WEB_APP_URL}/subscription?canceled=true`,
+        // app: the Stripe account is shared with other apps; the webhook only applies sessions that are Meeting Mind's.
         metadata: {
+          app: 'meetingmind',
           user_id: userId,
           plan_type: planType,
         },
         subscription_data: {
           metadata: {
+            app: 'meetingmind',
             user_id: userId,
             plan_type: planType,
           },
