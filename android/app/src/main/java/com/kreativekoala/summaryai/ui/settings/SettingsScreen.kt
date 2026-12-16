@@ -30,8 +30,10 @@ import com.kreativekoala.summaryai.domain.model.User
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmSectionHeader
 import com.kreativekoala.summaryai.ui.components.MmStatusPill
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
+import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -223,7 +225,12 @@ fun SettingsScreen(
                 }
             }
 
-            CrossPromoSection(currentApp = AppId.MEETINGMIND)
+            CrossPromoSection(
+                currentApp = AppId.MEETINGMIND,
+                onPromoTapped = { app ->
+                    FirebaseAnalyticsHelper.logCrossPromoTap(CrossPromoEvent.params(AppId.MEETINGMIND, app, placement = "settings"))
+                },
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
         }
