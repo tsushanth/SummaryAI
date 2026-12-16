@@ -20,7 +20,7 @@ import {
 import { normalizeActionItems, summaryWithStoredSpeakers } from '../services/summaryService.js';
 import { displaySummary, speakersForSummary, type SpeakerNames } from '../lib/speakers.js';
 import { generateSummary } from '../services/summaryGeneration.js';
-import { autoCreateTodosFromActionItems, createTodosFromActionItems, markActionItemTodosDone } from '../services/actionItemTodos.js';
+import { autoCreateTodosFromActionItems, buttonTodosFromActionItems } from '../services/actionItemTodos.js';
 import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import {
   completeText,
@@ -274,8 +274,8 @@ router.post(
 export { toIsoDueDate } from '../services/actionItemTodos.js';
 
 /**
- * Adds the action items that are not yet a to-do of this recording (the summary may have been made after the automatic
- * path ran, or the person deleted some). Never duplicates: `todos` is what this call created (installed apps read its
+ * Makes to-dos from the action items unless they were already made for this recording (automatically or by an
+ * earlier press); then it returns the existing ones. Never duplicates, also after a re-summarise that reworded them: `todos` is what this call created (installed apps read its
  * length as "added"), `skipped` the items that already were a to-do, and `recording_todos` every to-do of this
  * recording, existing ones included. See services/actionItemTodos.ts for the rules.
  */
@@ -289,12 +289,11 @@ router.post(
 
     let result;
     try {
-      result = await createTodosFromActionItems(recordingId, userId);
+      result = await buttonTodosFromActionItems(recordingId, userId);
     } catch (e) {
       console.error('action-items-to-todos failed:', e);
       throw Errors.internal('Failed to create todos');
     }
-    if (result.items > 0) await markActionItemTodosDone(recordingId);
     const shape = (t: any) => ({ ...t, notes: t.description ?? null });
     res.status(result.created.length > 0 ? 201 : 200).json({
       todos: result.created.map(shape),
