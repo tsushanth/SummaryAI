@@ -16,9 +16,13 @@
  *  - It never throws: a failure is logged and the claim is released, so the button (or a later re-summarise) can retry.
  *  - Without migration 046 (the column does not exist yet) it creates nothing and logs once per call.
  *
- * The button keeps its own rule: it adds the items that are not yet a to-do of this recording (matched on every wording
- * the title may have, see actionTitleForms) and returns the existing ones instead of duplicating them. It also stamps
- * `action_item_todos_at` so a later re-summarise does not add more automatically.
+ * The button follows the same once-per-recording rule (buttonTodosFromActionItems):
+ *  - `action_item_todos_at` set (the automatic path or an earlier press made them): it creates nothing and returns the
+ *    recording's existing to-dos. Title matching alone is not enough here: a re-summarise rewords the items (verified in
+ *    production on 2026-12-16: a press after two re-summarises made 5 near-duplicates), and a deleted to-do stays deleted.
+ *  - Not set (recordings summarised before this change, the automatic path failed, or migration 046 missing): it adds
+ *    the items that are not yet a to-do of this recording (matched on every wording the title may have, see
+ *    actionTitleForms), as it always did, then stamps the column.
  */
 import { v4 as uuidv4 } from 'uuid';
 
@@ -107,6 +111,27 @@ export async function createTodosFromActionItems(recordingId: string, userId: st
   const { data: created, error } = await supabaseAdmin.from('todos').insert(rows).select();
   if (error || !created) throw new Error(`todos insert failed: ${error?.message ?? 'no rows returned'}`);
   return { created, skipped: items.length - rows.length, all: [...existing, ...created], items: items.length };
+}
+
+/** True when to-dos were already made for this recording (column set). False when not, or when it cannot be read. */
+async function todosAlreadyMade(recordingId: string): Promise<boolean> {
+  try {
+    const { data, error } = await supabaseAdmin.from('recordings').select('action_item_todos_at').eq('id', recordingId).maybeSingle();
+    return !error && !!data?.action_item_todos_at;
+  } catch {
+    return false;
+  }
+}
+
+/** The button. See the header for the rule. Throws on a database error while creating. */
+export async function buttonTodosFromActionItems(recordingId: string, userId: string): Promise<ActionItemTodosResult> {
+  if (await todosAlreadyMade(recordingId)) {
+    const items = await loadActionItems(recordingId);
+    return { created: [], skipped: items.length, all: await linkedTodos(recordingId, userId), items: items.length };
+  }
+  const result = await createTodosFromActionItems(recordingId, userId);
+  if (result.items > 0) await markActionItemTodosDone(recordingId);
+  return result;
 }
 
 /** Best effort: marks the recording so the automatic path leaves it alone. Never throws. */

@@ -189,6 +189,42 @@ describe('the button after the automatic path', () => {
     expect(await svc.autoCreateTodosFromActionItems(REC, USER)).toBe('already_done');
   });
 
+  it('after a re-summarise that reworded the items it still creates nothing (production finding 2026-12-16)', async () => {
+    await svc.autoCreateTodosFromActionItems(REC, USER);
+    db.rows('summaries')[0].action_items = [{ task: 'Mandar el presupuesto a Laura hoy' }, { task: 'Reservar una sala' }];
+    const r = await call('POST', `/recordings/${REC}/action-items-to-todos`, USER);
+    expect(r.status).toBe(200);
+    expect(r.json.todos).toEqual([]);
+    expect(r.json.recording_todos).toHaveLength(2);
+    expect(todos()).toHaveLength(2);
+  });
+
+  it('does not bring back a to-do the person deleted', async () => {
+    await svc.autoCreateTodosFromActionItems(REC, USER);
+    db.tables.todos = todos().filter((t) => t.title !== 'Reservar la sala');
+    const r = await call('POST', `/recordings/${REC}/action-items-to-todos`, USER);
+    expect(r.json.todos).toEqual([]);
+    expect(todos().map((t) => t.title)).toEqual(['Enviar el presupuesto a Laura']);
+  });
+
+  it('on a recording from before this change (not stamped) adds only the missing items, as before', async () => {
+    db.seed('todos', { user_id: USER, recording_id: REC, title: 'Enviar el presupuesto a Laura' });
+    const r = await call('POST', `/recordings/${REC}/action-items-to-todos`, USER);
+    expect(r.status).toBe(201);
+    expect(r.json.todos.map((t: any) => t.title)).toEqual(['Reservar la sala']);
+    expect(r.json.skipped).toBe(1);
+    expect(todos()).toHaveLength(2);
+  });
+
+  it('works when the automatic path failed and released the claim', async () => {
+    db.missing.add('todos.assignee');
+    expect(await svc.autoCreateTodosFromActionItems(REC, USER)).toBe('failed');
+    db.missing.delete('todos.assignee');
+    const r = await call('POST', `/recordings/${REC}/action-items-to-todos`, USER);
+    expect(r.status).toBe(201);
+    expect(todos()).toHaveLength(2);
+  });
+
   it('is 404 for another person\'s recording and creates nothing', async () => {
     const r = await call('POST', `/recordings/${REC}/action-items-to-todos`, OTHER);
     expect(r.status).toBe(404);
