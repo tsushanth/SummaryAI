@@ -4,8 +4,16 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v97 | `registry.fly.io/summary-ai-backend:deployment-01MA0ABCFJE4ZWWN40ZRGT9VSJ` | `origin/main` at `63db17a` (#237; `backend/` tree `2805aa8171a2ca8474f103a3e2b6ddf52a9c7fee`) | 2026-12-16 21:00 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v98 | `registry.fly.io/summary-ai-backend:deployment-01MA0C3Q0R2GSHPANYTSATRS09` | `origin/main` at `7f8f01a` (#242; `backend/` tree `5c39a4b6e9381cce01d99a93aed2ff2667d0cbae`, equal to origin/main) | 2026-12-16 21:30 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v55 | `registry.fly.io/meeting-mind-web:deployment-01MA0B4Z6Q3T1BJGJNZNQ5FFQG` | `origin/main` at `cf8260a` (#240, by the web-deploy workflow; `web/` tree `aa34aff3bfde54c196e6633ccd101f6430edeb5b`, equal to origin/main) | 2026-12-16 21:13 (UTC) |
+
+## 2026-12-16 21:30 (UTC) Android to-do tabs filter on the server: backend v98 (#242)
+- Cause: the Android app (`SummaryAIApi.getTodos`, Retrofit `@Query("is_completed") Boolean?`, set by `TodosViewModel`: Pending false, Completed true, All omitted) sends `is_completed=true|false`, but `GET /api/todos` read only `completed`. So both chips got every to-do. Fixed on the server, no app build.
+- `is_completed` is now an alias of `completed` (`true|false|all`); `completed` wins when both are sent; an unknown `is_completed` value is ignored (no filter, no 400). The web app sends `status=pending|completed`, which is still not read: the page filters client-side and counts from the full list, so the web is unchanged. Android's `recording_id` is still not read (the app never sets it).
+- v98 from a clean sparse clone of `7f8f01a` (`backend/` tree `5c39a4b`, equal to origin/main). The only `backend/` change since v97 is #242. No secret or `fly.toml` change; `BOT_PLAN_ENABLED` not touched. No recording or bot run was in progress. `/health/detailed` healthy after the deploy. claudevin deploy-notes: nothing waiting; `agentctl deployed --through 242` recorded nothing (#242 was not a claudevin merge).
+- Tests: `tsc` clean; 9 new in `test/todos-list-filter.test.ts` (the two Android cases fail on the old route); full suite 1957 pass, 1 fail (`output-language.test.ts` drift guard, already fails on main). One full run also showed a flaky `organization-shares.test.ts` failure that passed alone 3/3 and on the next full run.
+- Verified live on the demo account (309e0bf0), GET only: `is_completed=false` 10 (all open), `is_completed=true` 0, no filter 10; the two sets are disjoint and together equal the full list. `status=pending` (web) still returns all 10. No data changed.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MA0ABCFJE4ZWWN40ZRGT9VSJ` (v97).
 
 ## 2026-12-16 21:13 (UTC) The action-items button opens the to-dos once a recording has them: web v55 (#240); Android #239 merged (no build)
 - Follows backend v97. `GET /api/recordings/:id` already returns `action_item_todos_at` (`select *`), so the backend was not changed. When the column is set, or when a press in this session found or made to-dos (`recording_todos` or `todos` not empty), the button under a summary's action items reads "View in my todos" and opens the to-dos. Otherwise it is still "Add to my todos", with the same messages.
@@ -13,7 +21,7 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 - Android #239 (`db3809b`): the same button (string in all 76 languages, opens the to-dos screen). `TodosScreen` now reloads each time it comes to the front (RESUMED), and after the first load the list stays on screen while it reloads. Rides the next build after 1.7.27 (80). Nothing was built or uploaded. Tests: `:app:testDebugUnitTest` 519, 0 failures.
 - Tests: web `npm test` 303 pass (5 new); `tsc` clean; `next build` OK.
 - Verified live with headless Chromium on meetingmind.org and the demo account (309e0bf0). The German 4164010c and Spanish 84463b39 recordings show "View in my todos" (href `/todos`) and no "Add to my todos" button. A click lands on /todos. The API returns `action_item_todos_at` for both, with 5 linked to-dos each. The demo data was not changed: the only non-GET calls were the site's anonymous activation events.
-- Pre-existing, not fixed here: Android `getTodos` sends `is_completed` and `recording_id`, but `GET /api/todos` reads `completed` and has no recording filter. So the Pending and Completed chips get every to-do from the server.
+- Pre-existing, not fixed here: Android `getTodos` sends `is_completed` and `recording_id`, but `GET /api/todos` reads `completed` and has no recording filter. So the Pending and Completed chips get every to-do from the server. (Filter fixed on the server in v98, #242.)
 - Rollback web: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01M9XZJYR39G33QEV6H8VTWBXF` (v54).
 
 ## 2026-12-16 (UTC) To-dos are made from action items when the summary is ready: backend v96 (#236), v97 (#237)
