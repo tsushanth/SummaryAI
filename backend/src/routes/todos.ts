@@ -116,7 +116,11 @@ const updateTodoSchema = z.object({
 const listQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional().default(1),
   per_page: z.coerce.number().int().positive().max(100).optional().default(50),
-  completed: z.enum(['true', 'false', 'all']).optional().default('all'),
+  completed: z.enum(['true', 'false', 'all']).optional(),
+  // The Android app (Retrofit `@Query("is_completed") Boolean?`) sends is_completed=true|false.
+  // Before this alias was read it was ignored, so both of the app's tabs got every to-do.
+  // A value other than true/false/all is ignored (no filter), as the whole parameter was before.
+  is_completed: z.enum(['true', 'false', 'all']).optional().catch(undefined),
   sort: z.enum(['created_at', 'updated_at', 'due_date', 'priority']).optional().default('created_at'),
   order: z.enum(['asc', 'desc']).optional().default('desc'),
 });
@@ -162,10 +166,12 @@ router.get(
       .select('*', { count: 'exact' })
       .eq('user_id', userId);
 
-    // Filter by completion status
-    if (query.completed === 'true') {
+    // Filter by completion status. `completed` wins when both are sent. The web app sends neither
+    // (its `status` parameter is not read here; it filters on its own side), so it still gets every to-do.
+    const completed = query.completed ?? query.is_completed ?? 'all';
+    if (completed === 'true') {
       dbQuery = dbQuery.eq('is_completed', true);
-    } else if (query.completed === 'false') {
+    } else if (completed === 'false') {
       dbQuery = dbQuery.eq('is_completed', false);
     }
 
