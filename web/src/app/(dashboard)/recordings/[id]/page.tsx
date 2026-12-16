@@ -372,7 +372,12 @@ export default function RecordingDetailPage() {
                 <SummaryCard
                   summary={summary}
                   speakerNames={transcript?.speaker_names}
-                  actionItemsFooter={<ActionItemsToTodosButton recordingId={recording.id} />}
+                  actionItemsFooter={
+                    <ActionItemsToTodosButton
+                      recordingId={recording.id}
+                      actionItemTodosAt={recording.action_item_todos_at}
+                    />
+                  }
                 />
                 {/* Style controls come after the content people came to read */}
                 <div className="mt-10">

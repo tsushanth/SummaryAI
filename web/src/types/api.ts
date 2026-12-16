@@ -41,6 +41,8 @@ export interface Recording {
   summary_template?: string | null;
   /** Linked meeting (live-transcript source); present on recordings made from meetings */
   meeting_id?: string | null;
+  /** Set once to-dos were made from the action items (automatically or by the button, backend v97+). */
+  action_item_todos_at?: string | null;
 }
 
 export interface TranscriptSegment {
@@ -526,8 +528,11 @@ export interface CrossMeetingChatResponse {
 }
 
 export interface ActionItemsToTodosResponse {
+  /** To-dos this call created. */
   todos: Todo[];
   skipped: number;
+  /** Every to-do of this recording after the call, existing ones included (backend v97+). */
+  recording_todos?: Todo[];
 }
 
 // Stitched live transcript (GET /api/meetings/:id/live-transcript/stitched)
