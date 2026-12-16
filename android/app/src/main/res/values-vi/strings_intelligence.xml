@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">Đã thêm %1$d vào công việc của bạn (%2$d đã có sẵn)</string>
     <string name="action_items_to_todos_none_new">Tất cả công việc đã có trong danh sách của bạn</string>
     <string name="action_items_to_todos_failed">Không thể thêm công việc vào danh sách</string>
+    <string name="action_items_view_todos">Xem trong công việc của tôi</string>
     <string name="chat_all_meetings">Hỏi trong tất cả cuộc họp</string>
     <string name="chat_all_meetings_title">Hỏi các cuộc họp của bạn</string>
     <string name="chat_all_meetings_placeholder">vd: Chúng ta đã quyết định gì về giá?</string>

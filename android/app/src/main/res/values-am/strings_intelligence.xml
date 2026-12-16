@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d ወደ ተግባሮችዎ ታክሏል (%2$d አስቀድሞ አለ)</string>
     <string name="action_items_to_todos_none_new">ሁሉም የተግባር ንጥሎች አስቀድመው በተግባሮችዎ ውስጥ አሉ</string>
     <string name="action_items_to_todos_failed">የተግባር ንጥሎችን ወደ ተግባሮች ማከል አልተቻለም</string>
+    <string name="action_items_view_todos">በተግባሮቼ ውስጥ ይመልከቱ</string>
     <string name="chat_all_meetings">በሁሉም ስብሰባዎች ውስጥ ጠይቅ</string>
     <string name="chat_all_meetings_title">ስብሰባዎችዎን ይጠይቁ</string>
     <string name="chat_all_meetings_placeholder">ለምሳሌ፦ ስለ ዋጋ ምን ወስነናል?</string>

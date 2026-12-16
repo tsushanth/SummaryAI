@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d உருப்படிகள் உங்கள் செய்ய வேண்டியவையில் சேர்க்கப்பட்டன (%2$d ஏற்கெனவே உள்ளன)</string>
     <string name="action_items_to_todos_none_new">அனைத்து செயல் உருப்படிகளும் ஏற்கெனவே உங்கள் செய்ய வேண்டியவையில் உள்ளன</string>
     <string name="action_items_to_todos_failed">செயல் உருப்படிகளை செய்ய வேண்டியவையில் சேர்க்க முடியவில்லை</string>
+    <string name="action_items_view_todos">எனது செய்ய வேண்டியவையில் பார்</string>
     <string name="chat_all_meetings">அனைத்து கூட்டங்களிலும் கேளுங்கள்</string>
     <string name="chat_all_meetings_title">உங்கள் கூட்டங்களிடம் கேளுங்கள்</string>
     <string name="chat_all_meetings_placeholder">எ.கா. விலை நிர்ணயம் குறித்து என்ன முடிவு செய்தோம்?</string>

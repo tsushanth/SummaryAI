@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d lades till i din att göra-lista (%2$d fanns redan)</string>
     <string name="action_items_to_todos_none_new">Alla åtgärdspunkter finns redan i din att göra-lista</string>
     <string name="action_items_to_todos_failed">Det gick inte att lägga till åtgärdspunkterna i att göra-listan</string>
+    <string name="action_items_view_todos">Visa i min att göra-lista</string>
     <string name="chat_all_meetings">Fråga bland alla möten</string>
     <string name="chat_all_meetings_title">Fråga dina möten</string>
     <string name="chat_all_meetings_placeholder">t.ex. Vad bestämde vi om prissättningen?</string>

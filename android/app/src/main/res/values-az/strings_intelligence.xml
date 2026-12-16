@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d tapşırığınıza əlavə edildi (%2$d artıq var)</string>
     <string name="action_items_to_todos_none_new">Bütün tapşırıqlar artıq siyahınızdadır</string>
     <string name="action_items_to_todos_failed">Tapşırıqları siyahıya əlavə etmək mümkün olmadı</string>
+    <string name="action_items_view_todos">Tapşırıqlarımda bax</string>
     <string name="chat_all_meetings">Bütün görüşlər üzrə soruşun</string>
     <string name="chat_all_meetings_title">Görüşlərinizdən soruşun</string>
     <string name="chat_all_meetings_placeholder">məs. Qiymətlər barədə nə qərar verdik?</string>

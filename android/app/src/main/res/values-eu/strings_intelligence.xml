@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d gehitu dira zure zereginetara (%2$d lehendik zeuden)</string>
     <string name="action_items_to_todos_none_new">Ekintza-elementu guztiak zure zereginetan daude jada</string>
     <string name="action_items_to_todos_failed">Ezin izan dira ekintza-elementuak zereginetara gehitu</string>
+    <string name="action_items_view_todos">Ikusi nire zereginetan</string>
     <string name="chat_all_meetings">Galdetu bilera guztietan</string>
     <string name="chat_all_meetings_title">Galdetu zure bilerei</string>
     <string name="chat_all_meetings_placeholder">adib. Zer erabaki genuen prezioei buruz?</string>

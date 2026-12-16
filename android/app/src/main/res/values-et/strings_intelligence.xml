@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Lisati %1$d ülesannet sinu ülesannetesse (%2$d oli juba olemas)</string>
     <string name="action_items_to_todos_none_new">Kõik tegevusülesanded on juba sinu ülesannete hulgas</string>
     <string name="action_items_to_todos_failed">Tegevusülesannete lisamine ülesannetesse ebaõnnestus</string>
+    <string name="action_items_view_todos">Vaata minu ülesannetes</string>
     <string name="chat_all_meetings">Küsi kõigi koosolekute kohta</string>
     <string name="chat_all_meetings_title">Küsi oma koosolekute kohta</string>
     <string name="chat_all_meetings_placeholder">nt Mida me hinnastamise kohta otsustasime?</string>

@@ -368,6 +368,13 @@ fun MeetingMindNavGraph(
                 RecordingDetailScreen(
                     recordingId = recordingId,
                     onNavigateBack = { navController.popBackStack() },
+                    // Back to the to-dos if the person came from there; otherwise open them on top.
+                    onViewTodos = {
+                        navController.navigate(Screen.Todos.route) {
+                            popUpTo(Screen.Todos.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onRecordYours = {
                         navController.navigate(Screen.Recording.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }

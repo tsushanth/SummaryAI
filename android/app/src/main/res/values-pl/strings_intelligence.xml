@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">Dodano do twoich zadań: %1$d (już istniejące: %2$d)</string>
     <string name="action_items_to_todos_none_new">Wszystkie zadania są już na twojej liście</string>
     <string name="action_items_to_todos_failed">Nie udało się dodać zadań do listy</string>
+    <string name="action_items_view_todos">Zobacz w moich zadaniach</string>
     <string name="chat_all_meetings">Zapytaj o wszystkie spotkania</string>
     <string name="chat_all_meetings_title">Zapytaj swoje spotkania</string>
     <string name="chat_all_meetings_placeholder">np. Co ustaliliśmy w sprawie cen?</string>

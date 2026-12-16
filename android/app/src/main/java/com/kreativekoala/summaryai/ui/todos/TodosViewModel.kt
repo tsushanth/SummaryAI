@@ -9,6 +9,7 @@ import com.kreativekoala.summaryai.domain.model.Todo
 import com.kreativekoala.summaryai.domain.model.TodoPriority
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,9 +47,12 @@ class TodosViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(TodosUiState())
     val uiState: StateFlow<TodosUiState> = _uiState.asStateFlow()
 
-    init {
-        loadTodos()
-    }
+    /**
+     * The screen came to the front (also the first time): reloads, so to-dos made elsewhere show up, such as the ones
+     * the backend makes from a recording's action items after the summary. After the first load the list stays on
+     * screen while it reloads.
+     */
+    fun onShown() = loadTodos(quiet = true)
 
     fun setFilter(filter: TodoFilter) {
         _uiState.value = _uiState.value.copy(filter = filter)
@@ -196,9 +200,14 @@ class TodosViewModel @Inject constructor(
         }
     }
 
-    private fun loadTodos() {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+    private var loadedOnce = false
+    private var loading: Job? = null
+
+    /** [quiet]: what is on screen stays there while it loads, after the first time. A newer load replaces an older one. */
+    private fun loadTodos(quiet: Boolean = false) {
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = !quiet || !loadedOnce)
 
             val isCompleted = when (_uiState.value.filter) {
                 TodoFilter.ALL -> null
@@ -210,6 +219,7 @@ class TodosViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = { todos ->
+                    loadedOnce = true
                     _uiState.value = _uiState.value.copy(
                         todos = todos,
                         isLoading = false,

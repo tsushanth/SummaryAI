@@ -360,7 +360,8 @@ private fun RecordingDto.toDomain() = Recording(
     meetingId = meetingId,
     tags = tags ?: emptyList(),
     folderId = folderId,
-    summaryTemplate = summaryTemplate
+    summaryTemplate = summaryTemplate,
+    actionItemTodosAt = actionItemTodosAt
 )
 
 private fun GetRecordingResponse.toDomain() = RecordingDetail(

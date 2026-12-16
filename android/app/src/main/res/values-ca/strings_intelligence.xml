@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">S\'han afegit %1$d a les vostres tasques (%2$d ja hi eren)</string>
     <string name="action_items_to_todos_none_new">Totes les tasques pendents ja són a les vostres tasques</string>
     <string name="action_items_to_todos_failed">No s\'han pogut afegir les tasques pendents a les tasques</string>
+    <string name="action_items_view_todos">Mostra a les meves tasques</string>
     <string name="chat_all_meetings">Pregunta sobre totes les reunions</string>
     <string name="chat_all_meetings_title">Pregunteu sobre les reunions</string>
     <string name="chat_all_meetings_placeholder">p. ex. Què vam decidir sobre els preus?</string>

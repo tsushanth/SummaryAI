@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Προστέθηκαν στη λίστα ενεργειών σου: %1$d (%2$d υπήρχαν ήδη)</string>
     <string name="action_items_to_todos_none_new">Όλες οι ενέργειες υπάρχουν ήδη στη λίστα ενεργειών σου</string>
     <string name="action_items_to_todos_failed">Δεν ήταν δυνατή η προσθήκη των ενεργειών στη λίστα ενεργειών</string>
+    <string name="action_items_view_todos">Προβολή στη λίστα ενεργειών μου</string>
     <string name="chat_all_meetings">Ρώτα σε όλες τις συσκέψεις</string>
     <string name="chat_all_meetings_title">Ρώτα τις συσκέψεις σου</string>
     <string name="chat_all_meetings_placeholder">π.χ. Τι αποφασίσαμε για την τιμολόγηση;</string>

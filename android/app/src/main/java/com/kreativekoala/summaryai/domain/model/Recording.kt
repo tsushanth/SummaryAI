@@ -60,7 +60,9 @@ data class Recording(
     val meetingId: String? = null,
     val tags: List<String> = emptyList(),
     val folderId: String? = null,
-    val summaryTemplate: String? = null
+    val summaryTemplate: String? = null,
+    /** When to-dos were made from the action items; null if not yet (the "Add to my todos" button then still adds them). */
+    val actionItemTodosAt: String? = null
 ) {
     val formattedDuration: String
         get() {

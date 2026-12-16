@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d føjet til dine opgaver (%2$d fandtes allerede)</string>
     <string name="action_items_to_todos_none_new">Alle handlingspunkter findes allerede i dine opgaver</string>
     <string name="action_items_to_todos_failed">Handlingspunkterne kunne ikke føjes til opgaverne</string>
+    <string name="action_items_view_todos">Se i mine opgaver</string>
     <string name="chat_all_meetings">Spørg på tværs af alle møder</string>
     <string name="chat_all_meetings_title">Spørg dine møder</string>
     <string name="chat_all_meetings_placeholder">F.eks. Hvad besluttede vi om prisfastsættelsen?</string>

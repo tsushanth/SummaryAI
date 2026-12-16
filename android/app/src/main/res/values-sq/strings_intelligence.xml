@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">U shtuan %1$d te detyrat tuaja (%2$d ishin tashmë aty)</string>
     <string name="action_items_to_todos_none_new">Të gjitha veprimet janë tashmë te detyrat tuaja</string>
     <string name="action_items_to_todos_failed">Veprimet nuk u shtuan dot te detyrat</string>
+    <string name="action_items_view_todos">Shiko te detyrat e mia</string>
     <string name="chat_all_meetings">Pyet nëpër të gjitha takimet</string>
     <string name="chat_all_meetings_title">Pyetni takimet tuaja</string>
     <string name="chat_all_meetings_placeholder">p.sh. Çfarë vendosëm për çmimet?</string>

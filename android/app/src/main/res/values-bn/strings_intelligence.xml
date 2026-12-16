@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">আপনার করণীয়তে %1$d টি যোগ করা হয়েছে (%2$d টি আগে থেকেই আছে)</string>
     <string name="action_items_to_todos_none_new">সব অ্যাকশন আইটেম আপনার করণীয়তে আগে থেকেই আছে</string>
     <string name="action_items_to_todos_failed">অ্যাকশন আইটেম করণীয়তে যোগ করা যায়নি</string>
+    <string name="action_items_view_todos">আমার করণীয়তে দেখুন</string>
     <string name="chat_all_meetings">সব মিটিং জুড়ে জিজ্ঞাসা করুন</string>
     <string name="chat_all_meetings_title">আপনার মিটিং সম্পর্কে জিজ্ঞাসা করুন</string>
     <string name="chat_all_meetings_placeholder">যেমন: মূল্য নিয়ে আমরা কী সিদ্ধান্ত নিয়েছি?</string>

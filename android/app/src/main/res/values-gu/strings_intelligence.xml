@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">તમારા ટૂ-ડૂમાં %1$d ઉમેર્યા (%2$d પહેલેથી છે)</string>
     <string name="action_items_to_todos_none_new">બધી એક્શન આઇટમ પહેલેથી તમારા ટૂ-ડૂમાં છે</string>
     <string name="action_items_to_todos_failed">એક્શન આઇટમ ટૂ-ડૂમાં ઉમેરી શકાઈ નથી</string>
+    <string name="action_items_view_todos">મારા ટૂ-ડૂમાં જુઓ</string>
     <string name="chat_all_meetings">બધી મીટિંગમાં પૂછો</string>
     <string name="chat_all_meetings_title">તમારી મીટિંગ વિશે પૂછો</string>
     <string name="chat_all_meetings_placeholder">દા.ત. કિંમત વિશે આપણે શું નક્કી કર્યું?</string>
