@@ -4,8 +4,15 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v91 | `registry.fly.io/summary-ai-backend:deployment-01M9XZJG8PBN50K4HR2T2CA3N9` | `origin/main` at `d70c713` (#208, #225; `backend/` tree `16186a3773c1885771db044ce46ee936e7e12a1f`) | 2026-12-15 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v92 | `registry.fly.io/summary-ai-backend:deployment-01M9Y6GRW2K5D9ZBZ0ZTY6W2HM` | `origin/main` at `ef298a1` (#230; `backend/` tree `b9e34b4f8018e70c7233089e8961a1028821776b`) | 2026-12-15 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v54 | `registry.fly.io/meeting-mind-web:deployment-01M9XZJYR39G33QEV6H8VTWBXF` | `origin/main` at `68967d1` (#226, by the web-deploy workflow; `web/` tree `a8fcbb14f6b043eee7b6dad71855105b858658a3`, same as main `d70c713`) | 2026-12-15 (UTC) |
+
+## 2026-12-15 (UTC) Stripe webhook acts only on Meeting Mind's own events: backend v92 (#230)
+- v92 from a clean checkout of `ef298a1`; only #230 changed under `backend/` since v91. No migration, secret or `fly.toml` change. Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01M9XZJG8PBN50K4HR2T2CA3N9` (v91).
+- What: the shared Stripe account sends every app's events here. An event is Meeting Mind's only with a price on `prod_Tp1rJYoyBNPUsv` or a configured `STRIPE_PRICE_*`, or (checkout) `metadata.app=meetingmind` (now set by the checkout) or Meeting Mind line items. Other apps' events: 200, logged `other_app`, no alert, stored in `stripe_webhook_events` as id and type with `payload` null. Unknown price = no change; the plan comes from the price. A cancellation still ends a profile holding that exact subscription.
+- Stored before v92, NOT deleted (owner's call): 74 rows; 69 are other apps' (24 subscription.updated, 17 invoice.paid, 11 subscription.created, 9 subscription.deleted, 8 checkout.session.completed), 4 Meeting Mind's, 1 checkout unclassified. All carry the full payload. No profile holds another app's subscription.
+- Tests: `tsc` clean; 9 new in `test/stripe-other-apps.test.ts`; full suite 1924 pass, 1 fail (`output-language` Android drift guard, fails on main without this change).
+- Verified live: `/health` 200; an unsigned POST to `/webhooks/stripe` 400.
 
 ## 2026-12-15 (UTC) Clean-up of leftovers from deleted or lost bot recordings (owner: "yes to delete leftovers")
 - Recall.ai media deleted (POST `/bot/{id}/delete_media/` with the backend's key, run on the server), each read back as `media_expired` with no recordings: 9 bots that MeetingMind's `bot_runs` proves are its own, whose meeting failed or has no finished recording: 7c78c8a2, 9555fa5b, c1a9cef5, 7e49b2e7, 8ec9f8a2, 04f1219c, d8f00eb1, 095ec9c9, a9b68ef9.
