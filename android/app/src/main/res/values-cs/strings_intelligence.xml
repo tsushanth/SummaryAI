@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Přidáno do tvých úkolů: %1$d (%2$d tam už bylo)</string>
     <string name="action_items_to_todos_none_new">Všechny úkoly už ve tvých úkolech jsou</string>
     <string name="action_items_to_todos_failed">Úkoly se nepodařilo přidat do tvých úkolů</string>
+    <string name="action_items_view_todos">Zobrazit v mých úkolech</string>
     <string name="chat_all_meetings">Ptát se napříč všemi schůzkami</string>
     <string name="chat_all_meetings_title">Zeptej se svých schůzek</string>
     <string name="chat_all_meetings_placeholder">např. Co jsme se rozhodli ohledně cen?</string>

@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d hozzáadva a teendőidhez (%2$d már szerepelt)</string>
     <string name="action_items_to_todos_none_new">Minden teendő már szerepel a teendőid között</string>
     <string name="action_items_to_todos_failed">A teendőket nem sikerült hozzáadni</string>
+    <string name="action_items_view_todos">Megtekintés a teendőim között</string>
     <string name="chat_all_meetings">Kérdezés az összes megbeszélésről</string>
     <string name="chat_all_meetings_title">Kérdezz a megbeszéléseidről</string>
     <string name="chat_all_meetings_placeholder">pl. Mit döntöttünk az árazásról?</string>

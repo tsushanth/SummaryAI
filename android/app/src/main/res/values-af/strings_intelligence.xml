@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d by jou taaklys gevoeg (%2$d reeds daar)</string>
     <string name="action_items_to_todos_none_new">Alle aksiepunte is reeds in jou taaklys</string>
     <string name="action_items_to_todos_failed">Kon nie aksiepunte by die taaklys voeg nie</string>
+    <string name="action_items_view_todos">Bekyk in my taaklys</string>
     <string name="chat_all_meetings">Vra oor al die vergaderings</string>
     <string name="chat_all_meetings_title">Vra jou vergaderings</string>
     <string name="chat_all_meetings_placeholder">bv. Wat het ons oor pryse besluit?</string>

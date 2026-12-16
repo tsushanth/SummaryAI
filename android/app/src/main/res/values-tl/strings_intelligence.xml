@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">Nadagdag ang %1$d sa iyong mga gawain (%2$d ang naroon na)</string>
     <string name="action_items_to_todos_none_new">Nasa iyong mga gawain na ang lahat ng action item</string>
     <string name="action_items_to_todos_failed">Hindi maidagdag ang mga action item sa iyong mga gawain</string>
+    <string name="action_items_view_todos">Tingnan sa aking mga gawain</string>
     <string name="chat_all_meetings">Magtanong sa lahat ng pulong</string>
     <string name="chat_all_meetings_title">Tanungin ang iyong mga pulong</string>
     <string name="chat_all_meetings_placeholder">hal. Ano ang napagpasyahan natin tungkol sa pagpepresyo?</string>

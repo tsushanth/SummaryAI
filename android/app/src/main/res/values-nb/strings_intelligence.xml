@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">La til %1$d i oppgavene dine (%2$d fantes allerede)</string>
     <string name="action_items_to_todos_none_new">Alle oppgavene ligger allerede i oppgavelisten din</string>
     <string name="action_items_to_todos_failed">Kunne ikke legge til oppgavene i oppgavelisten</string>
+    <string name="action_items_view_todos">Vis i oppgavene mine</string>
     <string name="chat_all_meetings">Spør på tvers av alle møter</string>
     <string name="chat_all_meetings_title">Spør møtene dine</string>
     <string name="chat_all_meetings_placeholder">f.eks. Hva bestemte vi om prising?</string>

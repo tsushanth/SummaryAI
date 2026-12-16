@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d görev görevlerinize eklendi (%2$d zaten vardı)</string>
     <string name="action_items_to_todos_none_new">Tüm görevler zaten görev listenizde</string>
     <string name="action_items_to_todos_failed">Görevler listeye eklenemedi</string>
+    <string name="action_items_view_todos">Görevlerimde görüntüle</string>
     <string name="chat_all_meetings">Tüm toplantılarda sor</string>
     <string name="chat_all_meetings_title">Toplantılarınıza sorun</string>
     <string name="chat_all_meetings_placeholder">örn. Fiyatlandırma konusunda ne kararlaştırdık?</string>

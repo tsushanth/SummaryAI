@@ -29,8 +29,17 @@ data class RecordingIntelligenceState(
     val showEmailSheet: Boolean = false,
     val isDraftingEmail: Boolean = false,
     val emailDraft: EmailDraft? = null,
-    val isAddingTodos: Boolean = false
+    val isAddingTodos: Boolean = false,
+    /** A press in this session found or made to-dos for this recording, so the button now opens them. */
+    val todosMadeThisSession: Boolean = false
 )
+
+/**
+ * The action-items button opens the to-dos instead of adding them once the recording has to-dos: the backend makes them
+ * automatically after the summary (v97+) and stamps `action_item_todos_at`, after which a press creates nothing.
+ */
+fun actionItemsButtonOpensTodos(actionItemTodosAt: String?, todosMadeThisSession: Boolean): Boolean =
+    todosMadeThisSession || !actionItemTodosAt.isNullOrBlank()
 
 sealed interface IntelligenceEvent {
     data object TemplatesFailed : IntelligenceEvent
@@ -125,7 +134,9 @@ class RecordingIntelligenceViewModel @Inject constructor(
         viewModelScope.launch {
             repository.actionItemsToTodos(recordingId).fold(
                 onSuccess = { r ->
-                    _state.update { it.copy(isAddingTodos = false) }
+                    _state.update {
+                        it.copy(isAddingTodos = false, todosMadeThisSession = it.todosMadeThisSession || r.recordingHasTodos)
+                    }
                     _events.tryEmit(IntelligenceEvent.TodosAdded(r.todos.size, r.skipped))
                 },
                 onFailure = {

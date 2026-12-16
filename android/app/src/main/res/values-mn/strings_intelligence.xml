@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Хийх жагсаалтад %1$d нэмлээ (%2$d аль хэдийн байсан)</string>
     <string name="action_items_to_todos_none_new">Бүх үйлдлийн зүйлс таны хийх жагсаалтад аль хэдийн байна</string>
     <string name="action_items_to_todos_failed">Үйлдлийн зүйлсийг хийх жагсаалтад нэмж чадсангүй</string>
+    <string name="action_items_view_todos">Миний хийх жагсаалтаас харах</string>
     <string name="chat_all_meetings">Бүх уулзалтаас асуух</string>
     <string name="chat_all_meetings_title">Уулзалтуудаасаа асуух</string>
     <string name="chat_all_meetings_placeholder">жнь: Үнийн талаар бид юу шийдсэн бэ?</string>

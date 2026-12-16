@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">तपाईंको कार्यसूचीमा %1$d थपियो (%2$d पहिल्यै छ)</string>
     <string name="action_items_to_todos_none_new">सबै कार्य बुँदाहरू पहिल्यै तपाईंको कार्यसूचीमा छन्</string>
     <string name="action_items_to_todos_failed">कार्य बुँदाहरू कार्यसूचीमा थप्न सकिएन</string>
+    <string name="action_items_view_todos">मेरो कार्यसूचीमा हेर्नुहोस्</string>
     <string name="chat_all_meetings">सबै मिटिङमा सोध्नुहोस्</string>
     <string name="chat_all_meetings_title">आफ्ना मिटिङबारे सोध्नुहोस्</string>
     <string name="chat_all_meetings_placeholder">जस्तै: मूल्यबारे हामीले के निर्णय गर्‍यौं?</string>

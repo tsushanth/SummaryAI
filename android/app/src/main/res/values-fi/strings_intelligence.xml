@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d lisätty tehtävälistaasi (%2$d oli jo siellä)</string>
     <string name="action_items_to_todos_none_new">Kaikki toimenpiteet ovat jo tehtävälistallasi</string>
     <string name="action_items_to_todos_failed">Toimenpiteiden lisääminen tehtävälistalle epäonnistui</string>
+    <string name="action_items_view_todos">Näytä tehtävälistallani</string>
     <string name="chat_all_meetings">Kysy kaikista kokouksista</string>
     <string name="chat_all_meetings_title">Kysy kokouksistasi</string>
     <string name="chat_all_meetings_placeholder">esim. Mitä päätimme hinnoittelusta?</string>

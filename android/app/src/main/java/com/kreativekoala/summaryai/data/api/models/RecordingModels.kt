@@ -42,7 +42,9 @@ data class RecordingDto(
     @SerializedName("updated_at") val updatedAt: String? = null,
     val tags: List<String>? = null,
     @SerializedName("folder_id") val folderId: String? = null,
-    @SerializedName("summary_template") val summaryTemplate: String? = null
+    @SerializedName("summary_template") val summaryTemplate: String? = null,
+    /** Set once to-dos were made from this recording's action items (automatically or by the button). */
+    @SerializedName("action_item_todos_at") val actionItemTodosAt: String? = null
 )
 
 // MARK: - Transcript

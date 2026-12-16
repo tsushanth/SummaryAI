@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Dodano u vaše zadatke: %1$d (već postoji: %2$d)</string>
     <string name="action_items_to_todos_none_new">Svi zadaci već su u vašim zadacima</string>
     <string name="action_items_to_todos_failed">Zadatke nije moguće dodati u popis zadataka</string>
+    <string name="action_items_view_todos">Pogledaj u mojim zadacima</string>
     <string name="chat_all_meetings">Pitaj u svim sastancima</string>
     <string name="chat_all_meetings_title">Pitajte svoje sastanke</string>
     <string name="chat_all_meetings_placeholder">npr. Što smo odlučili o cijenama?</string>

@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">మీ చేయవలసిన పనులకు %1$d జోడించబడ్డాయి (%2$d ఇప్పటికే ఉన్నాయి)</string>
     <string name="action_items_to_todos_none_new">అన్ని చర్యా అంశాలు ఇప్పటికే మీ చేయవలసిన పనులలో ఉన్నాయి</string>
     <string name="action_items_to_todos_failed">చర్యా అంశాలను చేయవలసిన పనులకు జోడించలేకపోయాం</string>
+    <string name="action_items_view_todos">నా చేయవలసిన పనులలో చూడండి</string>
     <string name="chat_all_meetings">అన్ని మీటింగ్‌లలో అడగండి</string>
     <string name="chat_all_meetings_title">మీ మీటింగ్‌లను అడగండి</string>
     <string name="chat_all_meetings_placeholder">ఉదా. ధరల గురించి మనం ఏమి నిర్ణయించాం?</string>

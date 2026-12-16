@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d എണ്ണം നിങ്ങളുടെ ടൂഡൂകളിൽ ചേർത്തു (%2$d എണ്ണം നേരത്തേ ഉണ്ട്)</string>
     <string name="action_items_to_todos_none_new">എല്ലാ ആക്ഷൻ ഐറ്റങ്ങളും നിങ്ങളുടെ ടൂഡൂകളിൽ ഇതിനകം ഉണ്ട്</string>
     <string name="action_items_to_todos_failed">ആക്ഷൻ ഐറ്റങ്ങൾ ടൂഡൂകളിലേക്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="action_items_view_todos">എന്റെ ടൂഡൂകളിൽ കാണുക</string>
     <string name="chat_all_meetings">എല്ലാ മീറ്റിംഗുകളിലുമായി ചോദിക്കുക</string>
     <string name="chat_all_meetings_title">നിങ്ങളുടെ മീറ്റിംഗുകളോട് ചോദിക്കുക</string>
     <string name="chat_all_meetings_placeholder">ഉദാ. വിലനിർണ്ണയത്തെക്കുറിച്ച് നമ്മൾ എന്താണ് തീരുമാനിച്ചത്?</string>

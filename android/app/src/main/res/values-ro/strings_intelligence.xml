@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d adăugate la sarcinile tale (%2$d existau deja)</string>
     <string name="action_items_to_todos_none_new">Toate sarcinile din întâlnire sunt deja în lista ta de sarcini</string>
     <string name="action_items_to_todos_failed">Nu s-au putut adăuga sarcinile în lista de sarcini</string>
+    <string name="action_items_view_todos">Vezi în sarcinile mele</string>
     <string name="chat_all_meetings">Întreabă în toate întâlnirile</string>
     <string name="chat_all_meetings_title">Întreabă-ți întâlnirile</string>
     <string name="chat_all_meetings_placeholder">ex.: Ce am decis în legătură cu prețurile?</string>

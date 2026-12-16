@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">تمت إضافة %1$d إلى مهامك (%2$d موجودة مسبقاً)</string>
     <string name="action_items_to_todos_none_new">جميع المهام موجودة بالفعل في قائمة مهامك</string>
     <string name="action_items_to_todos_failed">تعذّرت إضافة المهام إلى قائمتك</string>
+    <string name="action_items_view_todos">عرض في مهامي</string>
     <string name="chat_all_meetings">اسأل عبر جميع الاجتماعات</string>
     <string name="chat_all_meetings_title">اسأل اجتماعاتك</string>
     <string name="chat_all_meetings_placeholder">مثال: ماذا قررنا بشأن التسعير؟</string>

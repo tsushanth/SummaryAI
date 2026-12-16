@@ -37,6 +37,7 @@
     <string name="action_items_to_todos_added_skipped">Added %1$d to your todos (%2$d already there)</string>
     <string name="action_items_to_todos_none_new">All action items are already in your todos</string>
     <string name="action_items_to_todos_failed">Could not add action items to todos</string>
+    <string name="action_items_view_todos">View in my todos</string>
 
     <string name="chat_all_meetings">Ask across all meetings</string>
     <string name="chat_all_meetings_title">Ask your meetings</string>

@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d ajoutée(s) à vos tâches (%2$d déjà présente(s))</string>
     <string name="action_items_to_todos_none_new">Toutes les tâches sont déjà dans votre liste</string>
     <string name="action_items_to_todos_failed">Impossible d\'ajouter les tâches à votre liste</string>
+    <string name="action_items_view_todos">Voir dans mes tâches</string>
     <string name="chat_all_meetings">Poser une question sur toutes les réunions</string>
     <string name="chat_all_meetings_title">Interrogez vos réunions</string>
     <string name="chat_all_meetings_placeholder">p. ex. Qu\'avons-nous décidé sur les tarifs ?</string>

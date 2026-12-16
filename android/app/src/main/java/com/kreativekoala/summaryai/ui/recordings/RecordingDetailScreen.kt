@@ -59,7 +59,8 @@ fun RecordingDetailScreen(
     recordingId: String,
     viewModel: RecordingDetailViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
-    onRecordYours: () -> Unit = {}
+    onRecordYours: () -> Unit = {},
+    onViewTodos: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val detail = uiState.recordingDetail
@@ -291,7 +292,9 @@ fun RecordingDetailScreen(
                                 )
                             }
                         },
-                        actionItemsFooter = if (isSample) null else { { ActionItemsToTodosButton() } }
+                        actionItemsFooter = if (isSample) null else {
+                            { ActionItemsToTodosButton(detail.recording.actionItemTodosAt, onViewTodos) }
+                        }
                     )
                     DetailTab.TRANSCRIPT -> TranscriptTab(
                         transcript = detail.transcript,

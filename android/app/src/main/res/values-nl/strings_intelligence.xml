@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d toegevoegd aan je taken (%2$d stonden er al in)</string>
     <string name="action_items_to_todos_none_new">Alle actiepunten staan al in je taken</string>
     <string name="action_items_to_todos_failed">Actiepunten konden niet aan je taken worden toegevoegd</string>
+    <string name="action_items_view_todos">Bekijken in mijn taken</string>
     <string name="chat_all_meetings">Vraag over alle vergaderingen</string>
     <string name="chat_all_meetings_title">Vraag het aan je vergaderingen</string>
     <string name="chat_all_meetings_placeholder">bijv. Wat hebben we besloten over de prijzen?</string>

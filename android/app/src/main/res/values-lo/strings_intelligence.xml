@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">ເພີ່ມ %1$d ລາຍການໃສ່ລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານແລ້ວ (ມີຢູ່ແລ້ວ %2$d)</string>
     <string name="action_items_to_todos_none_new">ລາຍການດຳເນີນການທັງໝົດຢູ່ໃນລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານແລ້ວ</string>
     <string name="action_items_to_todos_failed">ບໍ່ສາມາດເພີ່ມລາຍການດຳເນີນການໃສ່ລາຍການທີ່ຕ້ອງເຮັດໄດ້</string>
+    <string name="action_items_view_todos">ເບິ່ງໃນລາຍການທີ່ຕ້ອງເຮັດຂອງຂ້ອຍ</string>
     <string name="chat_all_meetings">ຖາມຂ້າມທຸກການປະຊຸມ</string>
     <string name="chat_all_meetings_title">ຖາມການປະຊຸມຂອງທ່ານ</string>
     <string name="chat_all_meetings_placeholder">ເຊັ່ນ: ພວກເຮົາຕັດສິນໃຈຫຍັງກ່ຽວກັບລາຄາ?</string>

@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d आइटम आपकी कार्य सूची में जोड़े गए (%2$d पहले से मौजूद थे)</string>
     <string name="action_items_to_todos_none_new">सभी कार्य पहले से आपकी कार्य सूची में हैं</string>
     <string name="action_items_to_todos_failed">कार्य, कार्य सूची में नहीं जोड़े जा सके</string>
+    <string name="action_items_view_todos">मेरी कार्य सूची में देखें</string>
     <string name="chat_all_meetings">सभी मीटिंग में पूछें</string>
     <string name="chat_all_meetings_title">अपनी मीटिंग से पूछें</string>
     <string name="chat_all_meetings_placeholder">उदा. कीमतों के बारे में हमने क्या तय किया?</string>
