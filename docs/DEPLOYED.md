@@ -7,6 +7,18 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v99 (v98 image; secret `BOT_PLAN_ENABLED` added) | `registry.fly.io/summary-ai-backend:deployment-01MA0C3Q0R2GSHPANYTSATRS09` | `origin/main` at `7f8f01a` (#242; `backend/` tree `5c39a4b6e9381cce01d99a93aed2ff2667d0cbae`, equal to origin/main) | 2026-12-17 06:00 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v55 | `registry.fly.io/meeting-mind-web:deployment-01MA0B4Z6Q3T1BJGJNZNQ5FFQG` | `origin/main` at `cf8260a` (#240, by the web-deploy workflow; `web/` tree `aa34aff3bfde54c196e6633ccd101f6430edeb5b`, equal to origin/main) | 2026-12-16 21:13 (UTC) |
 
+## 2026-12-16 Android 1.7.28 (81): Google Play production, completed at 100%; internal completed (tag `play/1.7.28-81`)
+- Production completed 100% and internal completed, uploaded by hand through the Play edit API on the owner's instruction of 2026-12-17 ("complete all rollouts now and start the new builds immediately after", "just go 100 we will fix forward any issues we see"). No 20% step; the release engine has no queue entry for 81.
+- Contents since 80 (`play/1.7.27-80..origin/main`): Android #239 (the action-items button opens the to-dos once the recording has them; the to-dos list reloads when you come back to it). Everything else in the range is backend, web or docs (#236, #237, #240, #242 and records), already deployed on their own.
+- Built from a clean worktree of origin/main `9bcfe1b` plus the version bump (80 -> 81, 1.7.27 -> 1.7.28), `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`. Sibling kits from the local clones: PaywallKit-Android `7cc9b87`, RatingKit-Android `c7509a0`, CrossPromoKit-Android `2c0c9e2` (all clean).
+- Tests: `:app:testDebugUnitTest` 519 tests, 0 failures.
+- AAB sha256 `6dcf903230373e628661ad5d454ff21d12e3ddb42a1df7e6c6db1e77ffbad900` (equals the sha256 Play returned on upload); upload certificate SHA-256 ED:D1:37:83:69:02:CD:88:8B:BF:97:4D:E4:BC:68:11:58:73:BC:A7:DB:F6:66:A3:CF:4D:86:AB:C8:75:52:F7; manifest 1.7.28 (81).
+- Release name `1.7.28`; notes in all 21 listing languages (en-US: "The action items button now opens your to-dos once a recording has them, and the to-do list refreshes when you come back to it."; the others machine translated).
+- Play read back after the two commits: production `[('completed', (81,), None)]`, internal `[('completed', (81,), None)]` (80 and 77 dropped from internal).
+- claudevin: `deploy-notes tsushanth/SummaryAI` showed nothing waiting; #239 was not a claudevin merge, so nothing was marked deployed.
+- Not verified: the app on a device.
+- Rollback: Play cannot lower a completed rollout; fix forward with a new versionCode.
+
 ## 2026-12-17 06:00 (UTC) Android 1.7.27 (80): Google Play production, completed at 100%; bot plan switched on (backend v99)
 - Owner, 2026-12-17: "go 100 and switch on now". This lifts the "hold for owner" in the 1.7.27 internal entry below. 80 went straight to production as a `completed` release, in place of 1.7.26 (79, completed). There was no 20% step. The release engine has no queue entry for 80.
 - Play: dry run, then the real write (edit validated and committed), then read back: production `[('completed', (80,), None)]`, internal unchanged `[('completed', (77,), None), ('inProgress', (80,), 0.99)]`. Release name `1.7.27`. The release note was copied from the internal release (only en-US exists): "Bot time plan groundwork (off for now), a back button on Join Meeting, calendars refresh when you open the app, and fixes." The note still says "off for now", although the plan is now on.
