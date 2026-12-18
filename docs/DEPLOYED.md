@@ -4,8 +4,25 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v99 (v98 image; secret `BOT_PLAN_ENABLED` added) | `registry.fly.io/summary-ai-backend:deployment-01MA0C3Q0R2GSHPANYTSATRS09` | `origin/main` at `7f8f01a` (#242; `backend/` tree `5c39a4b6e9381cce01d99a93aed2ff2667d0cbae`, equal to origin/main) | 2026-12-17 06:00 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v100 | `registry.fly.io/summary-ai-backend:deployment-01MA3Q2DWZM8TDV3WPFQD9HSK4` | `origin/main` at `b5932ea` (#250; `backend/` tree `8e70805c17debc9456bf1eee433ea805ebe4a82b`, equal to origin/main) | 2026-12-18 04:39 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v55 | `registry.fly.io/meeting-mind-web:deployment-01MA0B4Z6Q3T1BJGJNZNQ5FFQG` | `origin/main` at `cf8260a` (#240, by the web-deploy workflow; `web/` tree `aa34aff3bfde54c196e6633ccd101f6430edeb5b`, equal to origin/main) | 2026-12-16 21:13 (UTC) |
+
+## 2026-12-18 04:39 (UTC) Meeting bot: lost status webhooks no longer lose recordings, other apps' bots no longer fail our webhook: backend v100 (#250)
+- What we found. All 21 bot runs that did not complete were checked against Recall (`get_bot`, webhook deliveries). By cause:
+  - 7 never admitted: 6 waiting-room timeouts after 10 min, and 1 removed by the host.
+  - 7 `STATUS_NEVER_REPORTED` (May to June). These bots did record. Our Fly webhook endpoint did not exist until 13 June, so their status webhooks were lost. The 15 Dec clean-up has since deleted their media.
+  - 5 bad links: 3 links that do not exist, 2 wrong Zoom passcodes.
+  - 1 meeting that requires sign-in.
+  - 1 cancelled run (3 Dec, 110 min). It recorded, but the meeting had no recording row, so nothing was stored.
+- Fix (#250):
+  - Every 3 min, a run left in pending/joining/in_call/recording for 20 min is checked against Recall. If the bot finished after recording, the run goes to `processing` and is stored by the existing pass. Before, it waited 24 h and was failed. If the bot never recorded, the run is failed with Recall's reason.
+  - Bots now carry `metadata.app = meetingmind`. A webhook for a bot with no run is answered 200 `ignored`, unless the bot is ours. Before, it got a 404, so Svix retried every ScribeAI event 8 times, and Svix disables an endpoint that only fails for 5 days.
+- Data correction: the 3 runs of 2 to 24 Nov that were stored with error_code NULL now hold Recall's sub_code, on the run, the meeting and 2 recordings. Those codes are `meeting_password_incorrect` x2 and `meeting_not_found`.
+- v100 is from a clean worktree of `b5932ea`; the only `backend/` change since v99 is #250. No secret, `fly.toml` or migration change, and `BOT_PLAN_ENABLED` was not touched. No bot run was open at the deploy. `/health/detailed` is healthy, with all loops fresh. claudevin deploy-notes: nothing waiting.
+- Tests: `tsc` is clean. 9 new tests in `test/bot-silent-runs.test.ts`. Full suite: 1961 pass. The known `output-language` drift guard fails, as it does on main. `free-tier`, `recording-summary-status` and `todos-list-filter` were flaky and pass 3 out of 3 alone.
+- Verified live: the real Svix message of ScribeAI bot c0f9d9d8 (`bot.fatal`) was replayed to our endpoint. It got 200 and was logged `ignored`; before, it got 404 eight times. The payload carries `data.bot.metadata`, as the check expects.
+- NOT verified live: a real bot through the new silent-run path (no run is open, and no Meet was created for a test), and a bot created with the new metadata.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MA0C3Q0R2GSHPANYTSATRS09` (v99).
 
 ## 2026-12-16 Android 1.7.28 (81): Google Play production, completed at 100%; internal completed (tag `play/1.7.28-81`)
 - Production completed 100% and internal completed, uploaded by hand through the Play edit API on the owner's instruction of 2026-12-17 ("complete all rollouts now and start the new builds immediately after", "just go 100 we will fix forward any issues we see"). No 20% step; the release engine has no queue entry for 81.
