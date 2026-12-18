@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">රැස්වීම් බොට්</string>
+    <string name="bot_push_waiting_title">ඔබේ බොට් ඇතුළට ගන්න</string>
+    <string name="bot_push_waiting_body">ඔබේ Meeting Mind බොට් %1$s වෙත ඇතුළු වීමට අවසර බලාපොරොත්තුවෙන් සිටී.</string>
+    <string name="bot_push_waiting_body_generic">ඔබේ Meeting Mind බොට් ඔබේ රැස්වීමට ඇතුළු වීමට අවසර බලාපොරොත්තුවෙන් සිටී.</string>
+    <string name="zoom_no_passcode_warning">මෙම Zoom සබැඳියේ මුරකේතයක් නැත. රැස්වීමට එය අවශ්‍ය නම්, බොට්ට සම්බන්ධ විය නොහැක. මුරකේතය ඇතුළත් ආරාධනා සබැඳිය පිටපත් කරන්න.</string>
+</resources>

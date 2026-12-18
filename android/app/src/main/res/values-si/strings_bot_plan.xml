@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">තවත් බොට් කාලය</string>
+    <string name="bot_plan_includes">බොට් සැලැස්ම මඟින් ඔබට මසකට රැස්වීම් බොට් විනාඩි %1$d ක් ලැබේ, නොමිලේ ලැබෙන %2$d ද ඇතුළුව. භාවිත නොකළ විනාඩි ඉදිරියට නොයයි.</string>
+    <string name="bot_plan_still_free">ඔබම රැස්වීම් පටිගත කිරීම, ලිඛිත පිටපත් සහ සාරාංශ එය නොමැතිව ද නොමිලේ පවතී.</string>
+    <string name="bot_plan_terms">මසකට %1$s. Google Play හි අවලංගු කරන තෙක් සෑම මසකම අලුත් වේ.</string>
+    <string name="bot_plan_buy">මසකට %1$s බැගින් දායක වන්න</string>
+    <string name="bot_plan_not_now">දැන් නොවේ</string>
+    <string name="bot_plan_active">ඔබේ බොට් සැලැස්ම ක්‍රියාත්මකයි. මෙම මාසයේ ඉතිරි බොට් විනාඩි: %1$d.</string>
+    <string name="bot_plan_pending">Google Play තවමත් ඔබේ ගෙවීම සකසමින් පවතී. එය සම්පූර්ණ වූ විට ඔබට බොට් විනාඩි ලැබේ.</string>
+    <string name="bot_plan_store_error">Google Play මඟින් මිලදී ගැනීම සම්පූර්ණ කළ නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="bot_plan_not_confirmed">ඔබේ මිලදී ගැනීම Google Play සතුව ඇත, නමුත් තවම එය තහවුරු කිරීමට අපට නොහැකි විය. විනාඩි කිහිපයකින් මෙම තිරය නැවත විවෘත කරන්න.</string>
+    <string name="bot_plan_other_account">මෙම Google Play දායකත්වය වෙනත් MeetingMind ගිණුමකට අයත් වේ.</string>
+</resources>

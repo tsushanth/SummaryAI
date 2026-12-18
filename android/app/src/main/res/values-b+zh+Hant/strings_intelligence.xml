@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">已將 %1$d 項新增到您的待辦（%2$d 項已存在）</string>
     <string name="action_items_to_todos_none_new">所有行動事項都已在您的待辦中</string>
     <string name="action_items_to_todos_failed">無法將行動事項新增到待辦</string>
+    <string name="action_items_view_todos">在我的待辦中查看</string>
     <string name="chat_all_meetings">向所有會議提問</string>
     <string name="chat_all_meetings_title">向您的會議提問</string>
     <string name="chat_all_meetings_placeholder">例如：我們對定價做了什麼決定？</string>

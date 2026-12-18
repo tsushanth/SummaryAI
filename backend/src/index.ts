@@ -13,6 +13,7 @@ import morgan from 'morgan';
 import { config, logConfig } from './config/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { reportFailure, reportCrash } from './lib/failureReporter.js';
+import { personalFailures } from './lib/personalFailures.js';
 import { serverErrorReporter } from './middleware/serverErrorReporter.js';
 import { checkStartupConfig } from './lib/startupConfig.js';
 import { startLoopWatchdog, reportLoopInitFailure } from './lib/loopMonitor.js';
@@ -90,6 +91,8 @@ app.set('trust proxy', true);
 
 // Report every 5xx, including ones handlers send directly (they never reach errorHandler).
 app.use(serverErrorReporter);
+// And every refusal (4xx) of a signed-in person's action, with the success after it.
+app.use(personalFailures.express());
 
 // API version prefix
 app.use(`/${config.API_VERSION}`, routes);
@@ -191,6 +194,9 @@ async function startServer(): Promise<void> {
     // Finishes account deletions whose Recall/Twilio/storage cleanup failed the first time (ledger-driven, backoff).
     import('./services/accountPurgeAdapters.js').then(m => m.startAccountPurgeRetryLoop())
       .catch(e => { console.error('[AccountPurge] init failed:', e); reportLoopInitFailure('AccountPurgeRetry'); });
+    // Deletes the Recall.ai copy of deleted recordings and meetings, retrying until Recall confirms.
+    import('./services/recallMediaDeletion.js').then(m => m.startRecallMediaDeletionLoop())
+      .catch(e => { console.error('[RecallMediaDeletion] init failed:', e); reportLoopInitFailure('RecallMediaDeletion'); });
     // Backstop for scheduleBotJoin's in-memory setTimeout getting dropped by
     // a Fly.io machine restart between scheduling and join time.
     import('./services/botSchedulerService.js').then(m => m.startBotJoinReconcilerLoop())

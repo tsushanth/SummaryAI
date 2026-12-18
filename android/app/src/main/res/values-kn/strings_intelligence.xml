@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">ನಿಮ್ಮ ಟುಡೂಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ (%2$d ಈಗಾಗಲೇ ಇವೆ)</string>
     <string name="action_items_to_todos_none_new">ಎಲ್ಲಾ ಕ್ರಿಯಾ ಐಟಂಗಳು ಈಗಾಗಲೇ ನಿಮ್ಮ ಟುಡೂಗಳಲ್ಲಿವೆ</string>
     <string name="action_items_to_todos_failed">ಕ್ರಿಯಾ ಐಟಂಗಳನ್ನು ಟುಡೂಗಳಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="action_items_view_todos">ನನ್ನ ಟುಡೂಗಳಲ್ಲಿ ನೋಡಿ</string>
     <string name="chat_all_meetings">ಎಲ್ಲಾ ಮೀಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕೇಳಿ</string>
     <string name="chat_all_meetings_title">ನಿಮ್ಮ ಮೀಟಿಂಗ್‌ಗಳನ್ನು ಕೇಳಿ</string>
     <string name="chat_all_meetings_placeholder">ಉದಾ. ಬೆಲೆ ನಿಗದಿ ಬಗ್ಗೆ ನಾವು ಏನು ನಿರ್ಧರಿಸಿದೆವು?</string>

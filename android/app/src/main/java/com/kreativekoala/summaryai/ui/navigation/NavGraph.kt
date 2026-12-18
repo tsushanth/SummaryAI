@@ -147,6 +147,9 @@ fun MeetingMindNavGraph(
     // Set by the quick-settings tile / home-screen widget; consumed once.
     startRecordingRequested: Boolean = false,
     onStartRecordingHandled: () -> Unit = {},
+    // A tap on a meeting-bot notification: open that recording once signed in; consumed once.
+    openRecordingId: String? = null,
+    onOpenRecordingHandled: () -> Unit = {},
     phoneEnabled: Boolean = false,
     // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
     calendarReturnPending: Boolean = false,
@@ -218,6 +221,14 @@ fun MeetingMindNavGraph(
     LaunchedEffect(calendarReturnPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
         if (calendarReturnPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
             navController.navigate(Screen.CalendarIntegration.route) { launchSingleTop = true }
+        }
+    }
+
+    LaunchedEffect(openRecordingId, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        val id = openRecordingId ?: return@LaunchedEffect
+        if (graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.RecordingDetail.createRoute(id)) { launchSingleTop = true }
+            onOpenRecordingHandled()
         }
     }
 
@@ -368,6 +379,13 @@ fun MeetingMindNavGraph(
                 RecordingDetailScreen(
                     recordingId = recordingId,
                     onNavigateBack = { navController.popBackStack() },
+                    // Back to the to-dos if the person came from there; otherwise open them on top.
+                    onViewTodos = {
+                        navController.navigate(Screen.Todos.route) {
+                            popUpTo(Screen.Todos.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onRecordYours = {
                         navController.navigate(Screen.Recording.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -423,10 +441,10 @@ fun MeetingMindNavGraph(
                 )
             }
 
-            // Join Meeting - shown as tab
+            // Join Meeting - pushed from the Meetings tab's "Join a Meeting" card (not a bottom tab)
             composable(Screen.JoinMeeting.route) {
                 JoinMeetingScreen(
-                    onNavigateBack = { navController.navigate(Screen.Recordings.route) },
+                    onNavigateBack = { navController.popBackStack() },
                     onMeetingJoined = { recordingId ->
                         if (recordingId != null) {
                             // Navigate to recording detail to show live transcript
@@ -437,8 +455,7 @@ fun MeetingMindNavGraph(
                             // Fallback to recordings list if no recording ID
                             navController.navigate(Screen.Recordings.route)
                         }
-                    },
-                    showAsTab = true
+                    }
                 )
             }
 

@@ -21,6 +21,8 @@ internal data class PendingUploadMeta(
     val retryAutomatically: Boolean = false,
     val automaticAttempts: Int = 0,
     val lastFailureMs: Long = 0,
+    /** Sent with every attempt to upload this file, so the server keeps one row for it. Made at the first attempt. */
+    val clientRecordingId: String? = null,
 ) {
     /** False for another account's recording. True when no owner was recorded (see above). */
     fun mayBeSentBy(userId: String?): Boolean = owner == null || owner == userId
@@ -36,6 +38,7 @@ internal data class PendingUploadMeta(
         append("auto_retry=").append(retryAutomatically).append('\n')
         append("auto_attempts=").append(automaticAttempts).append('\n')
         append("last_failure=").append(lastFailureMs).append('\n')
+        clientRecordingId?.let { append("client_id=").append(it).append('\n') }
     }
 
     companion object {
@@ -52,6 +55,7 @@ internal data class PendingUploadMeta(
                 retryAutomatically = values["auto_retry"] == "true",
                 automaticAttempts = values["auto_attempts"]?.toIntOrNull() ?: 0,
                 lastFailureMs = values["last_failure"]?.toLongOrNull() ?: 0,
+                clientRecordingId = values["client_id"],
             )
         }
     }

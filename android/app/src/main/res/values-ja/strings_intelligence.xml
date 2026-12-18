@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d 件をToDoに追加しました（%2$d 件は追加済み）</string>
     <string name="action_items_to_todos_none_new">すべてのアクションアイテムがすでにToDoに入っています</string>
     <string name="action_items_to_todos_failed">アクションアイテムをToDoに追加できませんでした</string>
+    <string name="action_items_view_todos">自分のToDoで見る</string>
     <string name="chat_all_meetings">すべての会議に質問</string>
     <string name="chat_all_meetings_title">会議に質問</string>
     <string name="chat_all_meetings_placeholder">例: 価格について何を決めましたか？</string>

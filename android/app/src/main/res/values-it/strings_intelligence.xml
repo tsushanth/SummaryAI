@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d aggiunte alle tue attività (%2$d già presenti)</string>
     <string name="action_items_to_todos_none_new">Tutte le attività sono già nella tua lista</string>
     <string name="action_items_to_todos_failed">Impossibile aggiungere le attività alla tua lista</string>
+    <string name="action_items_view_todos">Visualizza nelle mie attività</string>
     <string name="chat_all_meetings">Chiedi su tutte le riunioni</string>
     <string name="chat_all_meetings_title">Interroga le tue riunioni</string>
     <string name="chat_all_meetings_placeholder">es. Cosa abbiamo deciso sui prezzi?</string>

@@ -18,8 +18,8 @@ export function toCreateRecordingBody(req: CreateRecordingRequest): Record<strin
  * types said `upload_info`, so even with a valid request the page got undefined and crashed. Accept both, fail loudly on neither.
  */
 export function normalizeCreateRecordingResponse(raw: unknown): CreateRecordingResponse {
-  const r = raw as { recording?: unknown; upload?: unknown; upload_info?: unknown };
+  const r = raw as { recording?: unknown; upload?: unknown; upload_info?: unknown; already_uploaded?: unknown };
   const upload_info = (r?.upload_info ?? r?.upload) as CreateRecordingResponse['upload_info'] | undefined;
   if (!r?.recording || !upload_info?.url) throw new Error('Unexpected response from the server: missing upload details');
-  return { recording: r.recording as CreateRecordingResponse['recording'], upload_info };
+  return { recording: r.recording as CreateRecordingResponse['recording'], upload_info, already_uploaded: r.already_uploaded === true };
 }

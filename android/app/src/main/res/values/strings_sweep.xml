@@ -136,6 +136,7 @@
     <string name="share_export_title_transcript">%1$s - Transcript</string>
     <string name="share_export_title_live_transcript">%1$s - Live Transcript</string>
     <string name="share_export_live_caption">Captured live during the meeting. Words: %1$d, speakers: %2$d.</string>
+    <string name="share_export_meta" translatable="false">%1$s • %2$s</string>
     <string name="share_export_heading_summary">Summary</string>
     <string name="share_export_heading_key_points">Key Points</string>
     <string name="share_export_heading_action_items">Action Items</string>

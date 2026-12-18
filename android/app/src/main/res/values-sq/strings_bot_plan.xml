@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Më shumë kohë boti</string>
+    <string name="bot_plan_includes">Plani i botit ju jep %1$d minuta boti për takime në muaj, përfshirë %2$d minutat falas. Minutat e papërdorura nuk barten në muajin tjetër.</string>
+    <string name="bot_plan_still_free">Regjistrimi i takimeve vetë, transkriptet dhe përmbledhjet mbeten falas edhe pa të.</string>
+    <string name="bot_plan_terms">%1$s në muaj. Rinovohet çdo muaj derisa ta anuloni në Google Play.</string>
+    <string name="bot_plan_buy">Abonohuni për %1$s në muaj</string>
+    <string name="bot_plan_not_now">Jo tani</string>
+    <string name="bot_plan_active">Plani juaj i botit është aktiv. Minuta boti të mbetura këtë muaj: %1$d.</string>
+    <string name="bot_plan_pending">Google Play po e përpunon ende pagesën tuaj. Minutat e botit i merrni sapo të kalojë pagesa.</string>
+    <string name="bot_plan_store_error">Google Play nuk e plotësoi dot blerjen. Provoni përsëri më vonë.</string>
+    <string name="bot_plan_not_confirmed">Google Play e ka blerjen tuaj, por ende nuk e konfirmuam dot. Hapeni këtë ekran përsëri pas pak minutash.</string>
+    <string name="bot_plan_other_account">Ky abonim në Google Play i përket një llogarie tjetër MeetingMind.</string>
+</resources>

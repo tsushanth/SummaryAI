@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">בוט פגישות</string>
+    <string name="bot_push_waiting_title">הכניסו את הבוט</string>
+    <string name="bot_push_waiting_body">הבוט של Meeting Mind מחכה לאישור כניסה אל %1$s.</string>
+    <string name="bot_push_waiting_body_generic">הבוט של Meeting Mind מחכה לאישור כניסה לפגישה שלכם.</string>
+    <string name="zoom_no_passcode_warning">בקישור Zoom הזה אין קוד גישה. אם הפגישה דורשת קוד, הבוט לא יוכל להצטרף. העתיקו את קישור ההזמנה שכולל את הקוד.</string>
+</resources>

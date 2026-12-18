@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d bætt við verkefnalistann þinn (%2$d þegar til staðar)</string>
     <string name="action_items_to_todos_none_new">Öll verkefni eru þegar á verkefnalistanum þínum</string>
     <string name="action_items_to_todos_failed">Tókst ekki að bæta verkefnum á verkefnalistann</string>
+    <string name="action_items_view_todos">Skoða á verkefnalistanum mínum</string>
     <string name="chat_all_meetings">Spyrja um alla fundi</string>
     <string name="chat_all_meetings_title">Spyrðu fundina þína</string>
     <string name="chat_all_meetings_placeholder">t.d. Hvað ákváðum við um verðlagningu?</string>

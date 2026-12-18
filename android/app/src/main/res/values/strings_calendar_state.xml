@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- %1$s: Google Calendar or Microsoft Outlook -->
+    <string name="calendar_needs_reconnect">%1$s is no longer connected, so new meetings do not show up here. Connect it again.</string>
+    <string name="calendar_reconnect">Connect again</string>
+    <!-- The calendar was read and has nothing the bot could join -->
+    <string name="calendar_no_video_meetings">No meeting with a video link in the next 14 days. Meetings without a link are not shown.</string>
+</resources>

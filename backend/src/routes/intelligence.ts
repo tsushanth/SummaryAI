@@ -18,8 +18,9 @@ import {
   isSummaryTemplateId,
 } from '../services/summaryTemplates.js';
 import { normalizeActionItems, summaryWithStoredSpeakers } from '../services/summaryService.js';
-import { actionTitleForms, displayActionItem, displaySummary, speakersForSummary, type SpeakerNames } from '../lib/speakers.js';
+import { displaySummary, speakersForSummary, type SpeakerNames } from '../lib/speakers.js';
 import { generateSummary } from '../services/summaryGeneration.js';
+import { autoCreateTodosFromActionItems, buttonTodosFromActionItems } from '../services/actionItemTodos.js';
 import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import {
   completeText,
@@ -208,6 +209,10 @@ router.post(
 
     await supabaseAdmin.from('recordings').update({ summary_template: template }).eq('id', recordingId);
 
+    // To-dos from the new action items, at most once per recording (see services/actionItemTodos.ts). Not awaited:
+    // it never throws and must not delay or fail the summary.
+    void autoCreateTodosFromActionItems(recordingId, userId);
+
     res.json({ summary: { ...stored, action_items: normalizeActionItems(stored.action_items) }, template });
   })
 );
@@ -266,14 +271,14 @@ router.post(
 // Action items -> todos
 // ---------------------------------------------------------------------------
 
-/** Accept YYYY-MM-DD or a full ISO date; anything else (e.g. "next week") becomes null. */
-export function toIsoDueDate(value: string | null | undefined): string | null {
-  if (!value) return null;
-  if (!/^\d{4}-\d{2}-\d{2}/.test(value.trim())) return null;
-  const d = new Date(value.trim());
-  return Number.isNaN(d.getTime()) ? null : d.toISOString();
-}
+export { toIsoDueDate } from '../services/actionItemTodos.js';
 
+/**
+ * Makes to-dos from the action items unless they were already made for this recording (automatically or by an
+ * earlier press); then it returns the existing ones. Never duplicates, also after a re-summarise that reworded them: `todos` is what this call created (installed apps read its
+ * length as "added"), `skipped` the items that already were a to-do, and `recording_todos` every to-do of this
+ * recording, existing ones included. See services/actionItemTodos.ts for the rules.
+ */
 router.post(
   '/recordings/:id/action-items-to-todos',
   authenticate,
@@ -282,50 +287,18 @@ router.post(
     const recordingId = req.params.id;
     await loadOwnedRecording(recordingId, userId);
 
-    const { data: summary } = await supabaseAdmin
-      .from('summaries')
-      .select('action_items')
-      .eq('recording_id', recordingId)
-      .maybeSingle();
-    const items = normalizeActionItems(summary?.action_items);
-    if (items.length === 0) {
-      res.json({ todos: [], skipped: 0 });
-      return;
+    let result;
+    try {
+      result = await buttonTodosFromActionItems(recordingId, userId);
+    } catch (e) {
+      console.error('action-items-to-todos failed:', e);
+      throw Errors.internal('Failed to create todos');
     }
-
-    const { data: existing } = await supabaseAdmin
-      .from('todos')
-      .select('title')
-      .eq('user_id', userId)
-      .eq('recording_id', recordingId);
-    const have = new Set((existing ?? []).map((t: { title: string }) => t.title.trim().toLowerCase()));
-
-    // A to-do is a copy people read, so it is saved with names or numbers from 1.
-    const names = await speakerNamesOf(recordingId);
-    const key = (title: string) => title.slice(0, 500).trim().toLowerCase();
-    const fresh = items
-      .filter((i) => !actionTitleForms(i.task, names).some((t) => have.has(key(t))))
-      .map((i) => displayActionItem(i, names));
-    const rows = fresh.map((i) => ({
-      id: uuidv4(),
-      user_id: userId,
-      recording_id: recordingId,
-      title: i.task.slice(0, 500),
-      priority: i.priority,
-      assignee: i.assignee,
-      due_date: toIsoDueDate(i.due_date),
-      is_completed: false,
-    }));
-
-    if (rows.length === 0) {
-      res.json({ todos: [], skipped: items.length });
-      return;
-    }
-    const { data: todos, error } = await supabaseAdmin.from('todos').insert(rows).select();
-    if (error || !todos) throw Errors.internal('Failed to create todos');
-    res.status(201).json({
-      todos: todos.map((t: any) => ({ ...t, notes: t.description ?? null })),
-      skipped: items.length - rows.length,
+    const shape = (t: any) => ({ ...t, notes: t.description ?? null });
+    res.status(result.created.length > 0 ? 201 : 200).json({
+      todos: result.created.map(shape),
+      skipped: result.skipped,
+      recording_todos: result.all.map(shape),
     });
   })
 );

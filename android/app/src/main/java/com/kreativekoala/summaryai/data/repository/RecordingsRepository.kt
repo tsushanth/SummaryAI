@@ -111,12 +111,14 @@ class RecordingsRepository @Inject constructor(
 
     /**
      * Upload a new recording. [onRetryableFailure] is called before a failed result when the audio did not reach the
-     * server and the same upload may work later (see [AutomaticUploadRetry.worthRetrying]).
+     * server and the same upload may work later (see [AutomaticUploadRetry.worthRetrying]). [clientRecordingId] must be
+     * the same on every attempt for this file and never used for another one.
      */
     suspend fun uploadRecording(
         title: String,
         audioFile: File,
         durationSeconds: Int,
+        clientRecordingId: String? = null,
         onRetryableFailure: () -> Unit = {},
         onProgress: (Float) -> Unit = {}
     ): Result<Recording> = withContext(Dispatchers.IO) {
@@ -132,36 +134,41 @@ class RecordingsRepository @Inject constructor(
                     title = title,
                     durationSeconds = durationSeconds,
                     fileSizeBytes = fileSize,
-                    outputLanguage = outputLanguage.current()
+                    outputLanguage = outputLanguage.current(),
+                    clientRecordingId = clientRecordingId
                 )
             )
             Log.d(TAG, "Recording created: id=${createResponse.recording.id}")
 
-            // Step 2: Upload file to storage
-            stage = "storage_put"
-            val uploadInfo = createResponse.upload
-            val body = ProgressRequestBody(
-                delegate = audioFile.asRequestBody("audio/mp4".toMediaType()),
-                onProgress = onProgress
-            )
-            val request = Request.Builder()
-                .url(uploadInfo.url)
-                .apply {
-                    uploadInfo.headers.forEach { (key, value) ->
-                        addHeader(key, value)
+            // Step 2: Upload file to storage, unless an earlier attempt already got it there
+            if (createResponse.alreadyUploaded) {
+                onProgress(1f)
+            } else {
+                stage = "storage_put"
+                val uploadInfo = createResponse.upload
+                val body = ProgressRequestBody(
+                    delegate = audioFile.asRequestBody("audio/mp4".toMediaType()),
+                    onProgress = onProgress
+                )
+                val request = Request.Builder()
+                    .url(uploadInfo.url)
+                    .apply {
+                        uploadInfo.headers.forEach { (key, value) ->
+                            addHeader(key, value)
+                        }
                     }
-                }
-                .put(body)
-                .build()
+                    .put(body)
+                    .build()
 
-            val uploader = RetryingUploader(uploadClient) { d ->
-                putDiagnostics = d
-                // Host and numbers only, never the URL (it carries the signed token).
-                Log.w(TAG, "Upload attempt failed: ${d.toLogLine()}")
-            }
-            uploader.execute(request, fileSize).use { uploadResponse ->
-                if (!uploadResponse.isSuccessful) {
-                    throw Exception("Upload failed: ${uploadResponse.code}")
+                val uploader = RetryingUploader(uploadClient) { d ->
+                    putDiagnostics = d
+                    // Host and numbers only, never the URL (it carries the signed token).
+                    Log.w(TAG, "Upload attempt failed: ${d.toLogLine()}")
+                }
+                uploader.execute(request, fileSize).use { uploadResponse ->
+                    if (!uploadResponse.isSuccessful) {
+                        throw Exception("Upload failed: ${uploadResponse.code}")
+                    }
                 }
             }
 
@@ -226,7 +233,9 @@ class RecordingsRepository @Inject constructor(
             return@withContext Result.success(Unit)
         }
         try {
-            api.deleteRecording(id)
+            val response = api.deleteRecording(id)
+            // 404: already gone, which is what the person asked for. Any other refusal must not look like a delete.
+            if (!response.isSuccessful && response.code() != 404) throw HttpException(response)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -351,7 +360,8 @@ private fun RecordingDto.toDomain() = Recording(
     meetingId = meetingId,
     tags = tags ?: emptyList(),
     folderId = folderId,
-    summaryTemplate = summaryTemplate
+    summaryTemplate = summaryTemplate,
+    actionItemTodosAt = actionItemTodosAt
 )
 
 private fun GetRecordingResponse.toDomain() = RecordingDetail(

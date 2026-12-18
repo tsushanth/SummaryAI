@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { DefaultTemplateCard } from '@/components/settings/DefaultTemplateCard';
 import { DefaultLanguageCard } from '@/components/settings/DefaultLanguageCard';
 import { VoiceAssistantCard } from '@/components/settings/VoiceAssistantCard';
+import { DeleteAccountCard } from '@/components/settings/DeleteAccountCard';
 
 export default function SettingsPage() {
   const { user, signOut, loading } = useAuth();
@@ -150,6 +151,8 @@ export default function SettingsPage() {
             </Button>
           </CardContent>
         </Card>
+
+        <DeleteAccountCard />
 
         {/* About Card */}
         <Card>

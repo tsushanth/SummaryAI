@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot de reuniões</string>
+    <string name="bot_push_waiting_title">Deixe o seu bot entrar</string>
+    <string name="bot_push_waiting_body">O seu bot do Meeting Mind está à espera de ser admitido em %1$s.</string>
+    <string name="bot_push_waiting_body_generic">O seu bot do Meeting Mind está à espera de ser admitido na sua reunião.</string>
+    <string name="zoom_no_passcode_warning">Esta ligação do Zoom não tem código de acesso. Se a reunião precisar de um, o bot não consegue entrar. Copie a ligação de convite que inclui o código.</string>
+</resources>

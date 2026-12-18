@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ບໍ່ໄດ້ເຊື່ອມຕໍ່ອີກຕໍ່ໄປ ດັ່ງນັ້ນກອງປະຊຸມໃໝ່ຈຶ່ງບໍ່ສະແດງຢູ່ບ່ອນນີ້. ກະລຸນາເຊື່ອມຕໍ່ອີກຄັ້ງ.</string>
+    <string name="calendar_reconnect">ເຊື່ອມຕໍ່ອີກຄັ້ງ</string>
+    <string name="calendar_no_video_meetings">ບໍ່ມີກອງປະຊຸມທີ່ມີລິ້ງວິດີໂອໃນ 14 ວັນຂ້າງໜ້າ. ກອງປະຊຸມທີ່ບໍ່ມີລິ້ງຈະບໍ່ຖືກສະແດງ.</string>
+</resources>

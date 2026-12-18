@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">മീറ്റിംഗ് ബോട്ട്</string>
+    <string name="bot_push_waiting_title">നിങ്ങളുടെ ബോട്ടിനെ അകത്ത് കയറ്റുക</string>
+    <string name="bot_push_waiting_body">നിങ്ങളുടെ Meeting Mind ബോട്ട് %1$s ലേക്ക് പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു.</string>
+    <string name="bot_push_waiting_body_generic">നിങ്ങളുടെ Meeting Mind ബോട്ട് നിങ്ങളുടെ മീറ്റിംഗിലേക്ക് പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു.</string>
+    <string name="zoom_no_passcode_warning">ഈ Zoom ലിങ്കിൽ പാസ്‌കോഡ് ഇല്ല. മീറ്റിംഗിന് അത് ആവശ്യമെങ്കിൽ ബോട്ടിന് ചേരാനാവില്ല. പാസ്‌കോഡ് ഉൾപ്പെടുന്ന ക്ഷണ ലിങ്ക് പകർത്തുക.</string>
+</resources>

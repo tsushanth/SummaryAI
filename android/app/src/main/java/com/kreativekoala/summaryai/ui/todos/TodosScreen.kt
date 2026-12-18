@@ -16,7 +16,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.domain.model.Todo
 import com.kreativekoala.summaryai.ui.components.MmCard
@@ -35,6 +38,13 @@ fun TodosScreen(
     onBack: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
+
+    // Load each time the screen comes to the front, not only when the view model is made: to-dos made in the
+    // background (e.g. from a recording's action items) or on another screen show up when the person comes back.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.onShown() }
+    }
 
     // Error handling
     val snackbarHostState = remember { SnackbarHostState() }

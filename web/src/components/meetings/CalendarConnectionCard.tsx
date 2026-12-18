@@ -4,12 +4,14 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { RefreshCw, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
+import { calendarNeedsReconnectText } from '@/lib/calendarConnect';
 import type { CalendarConnection } from '@/types/api';
 
 interface CalendarConnectionCardProps {
   connection: CalendarConnection;
   onSync: () => Promise<unknown>;
   onDisconnect: () => Promise<void>;
+  onReconnect: () => Promise<void>;
   isSyncing: boolean;
   isDisconnecting: boolean;
 }
@@ -68,6 +70,7 @@ export function CalendarConnectionCard({
   connection,
   onSync,
   onDisconnect,
+  onReconnect,
   isSyncing,
   isDisconnecting,
 }: CalendarConnectionCardProps) {
@@ -109,6 +112,14 @@ export function CalendarConnectionCard({
           </Button>
         </div>
       </div>
+      {!connection.sync_enabled && (
+        <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-destructive">
+          <span>{calendarNeedsReconnectText(connection.provider)}</span>
+          <Button variant="outline" size="sm" onClick={onReconnect}>
+            Connect again
+          </Button>
+        </div>
+      )}
     </Card>
   );
 }

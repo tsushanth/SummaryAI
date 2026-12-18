@@ -35,9 +35,15 @@ data class FollowUpEmailResponse(
 )
 
 data class ActionItemsToTodosResponse(
+    /** To-dos this call created. */
     val todos: List<TodoDto> = emptyList(),
-    val skipped: Int = 0
-)
+    val skipped: Int = 0,
+    /** Every to-do of this recording after the call, existing ones included (backend v97+; null from older servers). */
+    @SerializedName("recording_todos") val recordingTodos: List<TodoDto>? = null
+) {
+    /** True when the recording has to-dos now, so the button should open them instead of adding. */
+    val recordingHasTodos: Boolean get() = todos.isNotEmpty() || !recordingTodos.isNullOrEmpty()
+}
 
 data class CrossMeetingChatRequest(
     val question: String,

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">روبوت الاجتماع</string>
+    <string name="bot_push_waiting_title">اسمح لروبوتك بالدخول</string>
+    <string name="bot_push_waiting_body">روبوت Meeting Mind ينتظر السماح له بالدخول إلى %1$s.</string>
+    <string name="bot_push_waiting_body_generic">روبوت Meeting Mind ينتظر السماح له بالدخول إلى اجتماعك.</string>
+    <string name="zoom_no_passcode_warning">رابط Zoom هذا لا يحتوي على رمز مرور. إذا كان الاجتماع يتطلب رمزًا، فلن يتمكن الروبوت من الانضمام. انسخ رابط الدعوة الذي يتضمن رمز المرور.</string>
+</resources>

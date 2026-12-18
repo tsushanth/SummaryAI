@@ -140,7 +140,7 @@ export async function recoverOrphanedProcessing(now: number = Date.now()): Promi
         continue;
       }
       console.log(`${TAG} ${tag} decision=mark_failed reason=${alreadyRetried ? 'already_retried' : 'older_than_24h'}`);
-      reportRecordingFailure(INTERRUPTED_CODE, meta(r));
+      reportRecordingFailure(INTERRUPTED_CODE, meta(r), r.user_id);
     } catch (e: any) {
       console.error(`${TAG} ${tag} decision=error message=${e?.message || e}`);
       reportAlert('recording_recovery_failed', 'ORPHAN_RECOVERY_ERROR', { loop: 'OrphanRecovery' });

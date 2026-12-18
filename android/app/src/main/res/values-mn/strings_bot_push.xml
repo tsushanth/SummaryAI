@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Уулзалтын бот</string>
+    <string name="bot_push_waiting_title">Ботоо оруулна уу</string>
+    <string name="bot_push_waiting_body">Таны Meeting Mind бот %1$s-д орохыг хүлээж байна.</string>
+    <string name="bot_push_waiting_body_generic">Таны Meeting Mind бот таны уулзалтад орохыг хүлээж байна.</string>
+    <string name="zoom_no_passcode_warning">Энэ Zoom холбоосонд нууц код алга. Уулзалтад шаардлагатай бол бот нэгдэж чадахгүй. Нууц кодтой урилгын холбоосыг хуулна уу.</string>
+</resources>

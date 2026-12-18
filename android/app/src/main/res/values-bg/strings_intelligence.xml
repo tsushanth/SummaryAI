@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Добавени към задачите: %1$d (%2$d вече съществуват)</string>
     <string name="action_items_to_todos_none_new">Всички задачи за изпълнение вече са във вашите задачи</string>
     <string name="action_items_to_todos_failed">Задачите за изпълнение не могат да се добавят към задачите</string>
+    <string name="action_items_view_todos">Виж в моите задачи</string>
     <string name="chat_all_meetings">Питайте във всички срещи</string>
     <string name="chat_all_meetings_title">Питайте срещите си</string>
     <string name="chat_all_meetings_placeholder">напр. Какво решихме относно цените?</string>

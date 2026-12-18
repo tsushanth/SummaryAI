@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s vairs nav pievienots, tāpēc jaunās sapulces šeit netiek rādītas. Pievienojiet to vēlreiz.</string>
+    <string name="calendar_reconnect">Pievienot vēlreiz</string>
+    <string name="calendar_no_video_meetings">Nākamajās 14 dienās nav sapulču ar video saiti. Sapulces bez saites netiek rādītas.</string>
+</resources>

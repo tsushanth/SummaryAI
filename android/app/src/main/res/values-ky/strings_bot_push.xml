@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Жолугушуу боту</string>
+    <string name="bot_push_waiting_title">Ботту киргизиңиз</string>
+    <string name="bot_push_waiting_body">Meeting Mind ботуңуз %1$s жолугушуусуна киргизүүнү күтүп жатат.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind ботуңуз жолугушууңузга киргизүүнү күтүп жатат.</string>
+    <string name="zoom_no_passcode_warning">Бул Zoom шилтемесинде сырсөз жок. Жолугушууга ал керек болсо, бот кошула албайт. Сырсөзү бар чакыруу шилтемесин көчүрүңүз.</string>
+</resources>

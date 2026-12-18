@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">נוספו %1$d למשימות שלך (%2$d כבר קיימים)</string>
     <string name="action_items_to_todos_none_new">כל פריטי הפעולה כבר ברשימת המשימות שלך</string>
     <string name="action_items_to_todos_failed">לא ניתן להוסיף את פריטי הפעולה למשימות</string>
+    <string name="action_items_view_todos">הצגה במשימות שלי</string>
     <string name="chat_all_meetings">שאלה על כל הפגישות</string>
     <string name="chat_all_meetings_title">שאלה על הפגישות שלך</string>
     <string name="chat_all_meetings_placeholder">לדוגמה: מה החלטנו לגבי התמחור?</string>

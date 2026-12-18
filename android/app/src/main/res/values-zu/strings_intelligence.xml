@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d engeziwe ohlwini lwakho lwezinto zokwenza (%2$d zivele zikhona)</string>
     <string name="action_items_to_todos_none_new">Zonke izinto okufanele zenziwe sezivele ohlwini lwakho lwezinto zokwenza</string>
     <string name="action_items_to_todos_failed">Ayikwazanga ukwengeza izinto okufanele zenziwe ohlwini lwezinto zokwenza</string>
+    <string name="action_items_view_todos">Buka ohlwini lwami lwezinto zokwenza</string>
     <string name="chat_all_meetings">Buza kuyo yonke imihlangano</string>
     <string name="chat_all_meetings_title">Buza imihlangano yakho</string>
     <string name="chat_all_meetings_placeholder">isb. Sanquma ini ngentengo?</string>

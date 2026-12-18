@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Mai mult timp pentru bot</string>
+    <string name="bot_plan_includes">Planul pentru bot include lunar %1$d min cu botul de întâlnire, inclusiv cele %2$d gratuite. Minutele nefolosite nu se reportează.</string>
+    <string name="bot_plan_still_free">Înregistrarea întâlnirilor de către tine, transcrierile și rezumatele rămân gratuite și fără acest plan.</string>
+    <string name="bot_plan_terms">%1$s pe lună. Se reînnoiește în fiecare lună până anulezi în Google Play.</string>
+    <string name="bot_plan_buy">Abonează-te pentru %1$s pe lună</string>
+    <string name="bot_plan_not_now">Nu acum</string>
+    <string name="bot_plan_active">Planul tău pentru bot este activ. Minute de bot rămase luna aceasta: %1$d.</string>
+    <string name="bot_plan_pending">Google Play încă îți procesează plata. Primești minutele de bot când se finalizează.</string>
+    <string name="bot_plan_store_error">Google Play nu a putut finaliza achiziția. Încearcă din nou mai târziu.</string>
+    <string name="bot_plan_not_confirmed">Google Play are achiziția ta, dar nu am putut-o confirma încă. Deschide din nou acest ecran peste câteva minute.</string>
+    <string name="bot_plan_other_account">Acest abonament Google Play aparține altui cont MeetingMind.</string>
+</resources>

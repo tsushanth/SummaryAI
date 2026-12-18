@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Více času pro bota</string>
+    <string name="bot_plan_includes">Tarif bota ti dá %1$d minut bota na schůzky měsíčně, včetně %2$d zdarma. Nevyužité minuty se nepřenášejí.</string>
+    <string name="bot_plan_still_free">Vlastní nahrávání schůzek, přepisy a shrnutí zůstávají zdarma i bez něj.</string>
+    <string name="bot_plan_terms">%1$s měsíčně. Obnovuje se každý měsíc, dokud ho nezrušíš v Google Play.</string>
+    <string name="bot_plan_buy">Předplatit za %1$s měsíčně</string>
+    <string name="bot_plan_not_now">Teď ne</string>
+    <string name="bot_plan_active">Tarif bota je zapnutý. Zbývající minuty bota v tomto měsíci: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ještě zpracovává tvou platbu. Minuty bota dostaneš, jakmile projde.</string>
+    <string name="bot_plan_store_error">Google Play nákup nedokončil. Zkus to později.</string>
+    <string name="bot_plan_not_confirmed">Google Play má tvůj nákup, ale zatím jsme ho nemohli potvrdit. Otevři tuto obrazovku znovu za pár minut.</string>
+    <string name="bot_plan_other_account">Toto předplatné v Google Play patří k jinému účtu MeetingMind.</string>
+</resources>

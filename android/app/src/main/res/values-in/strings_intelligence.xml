@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d ditambahkan ke tugas Anda (%2$d sudah ada)</string>
     <string name="action_items_to_todos_none_new">Semua tugas sudah ada di daftar tugas Anda</string>
     <string name="action_items_to_todos_failed">Tidak dapat menambahkan tugas ke daftar</string>
+    <string name="action_items_view_todos">Lihat di tugas saya</string>
     <string name="chat_all_meetings">Tanya di semua rapat</string>
     <string name="chat_all_meetings_title">Tanyakan rapat Anda</string>
     <string name="chat_all_meetings_placeholder">mis. Apa yang kita putuskan soal harga?</string>

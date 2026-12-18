@@ -12,7 +12,7 @@ import {
   useDisconnectCalendar,
   useSyncCalendars,
 } from '@/hooks/useCalendar';
-import { calendarConnectMessage } from '@/lib/calendarConnect';
+import { calendarConnectMessage, NO_VIDEO_MEETINGS_TEXT } from '@/lib/calendarConnect';
 import { reportUnexpectedWebFailure } from '@/components/WebFailureReporter';
 import { useMeetings, useCreateMeeting, useJoinMeeting, useUpdateMeeting } from '@/hooks/useMeetings';
 import { CalendarConnectionCard } from '@/components/meetings/CalendarConnectionCard';
@@ -194,6 +194,7 @@ export default function MeetingsPage() {
                 connection={connection}
                 onSync={sync}
                 onDisconnect={() => handleDisconnect(connection.provider)}
+                onReconnect={() => handleConnect(connection.provider)}
                 isSyncing={isSyncing}
                 isDisconnecting={isDisconnecting}
               />
@@ -258,9 +259,11 @@ export default function MeetingsPage() {
             </div>
             <h3 className="font-medium mb-2">No upcoming meetings</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              {connections.length > 0
-                ? 'Your calendar meetings will appear here'
-                : 'Connect a calendar or add a meeting manually'}
+              {connections.some((c) => c.sync_enabled)
+                ? NO_VIDEO_MEETINGS_TEXT
+                : connections.length > 0
+                  ? 'Connect your calendar again to see its meetings here'
+                  : 'Connect a calendar or add a meeting manually'}
             </p>
             <Button variant="outline" onClick={() => setIsModalOpen(true)}>
               <LinkIcon className="w-4 h-4 mr-2" />

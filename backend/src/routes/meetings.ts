@@ -52,8 +52,9 @@ import {
   LiveInsightType,
 } from '../types/meetings.js';
 import { getLiveInsights } from '../services/liveInsightsService.js';
-import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE } from '../services/botUsageCap.js';
+import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE, keepBotUsage } from '../services/botUsageCap.js';
 import { upcomingMeetingsFilter } from '../lib/meetingListFilter.js';
+import { botRunsOfMeeting, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { deriveBotState } from '../services/meetingBotState.js';
 
 const router = Router();
@@ -883,29 +884,18 @@ router.delete(
       throw Errors.notFound('Meeting');
     }
 
-    // Cancel any scheduled or active bot
+    // Deleting the meeting also deletes its bot_runs, the only link to the media at Recall.ai: queue that deletion first.
+    // Bots still in the call are asked to leave as part of it.
+    const botRuns = await botRunsOfMeeting(userId, meetingId);
+    await queueMediaDeletion(botRuns, 'meeting_deleted');
     if (['bot_queued', 'bot_joining', 'bot_in_meeting'].includes(meeting.status)) {
       await cancelScheduledBot(meetingId);
-
-      // Get active bot run and cancel via Recall.ai
-      const { data: botRun } = await supabaseAdmin
-        .from('bot_runs')
-        .select('recall_bot_id')
-        .eq('meeting_id', meetingId)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .single();
-
-      if (botRun?.recall_bot_id) {
-        try {
-          await RecallService.cancelBot(botRun.recall_bot_id);
-        } catch (cancelError) {
-          console.warn('[Meetings] Failed to cancel bot:', cancelError);
-        }
-      }
     }
 
-    // Delete meeting (cascades to bot_runs and scheduler_jobs)
+    // The bot minutes already used still count this month.
+    await keepBotUsage(userId, meetingId);
+
+    // Delete meeting (cascades to bot_runs, scheduler_jobs, live_transcripts and live_insights)
     const { error: deleteError } = await supabaseAdmin
       .from('meetings')
       .delete()
@@ -916,6 +906,7 @@ router.delete(
       throw deleteError;
     }
 
+    startMediaDeletion(botRuns);
     console.log(`[Meetings] Deleted meeting ${meetingId}`);
 
     res.json({ ok: true });

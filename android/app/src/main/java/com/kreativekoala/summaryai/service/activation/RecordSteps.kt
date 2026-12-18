@@ -10,7 +10,8 @@ import java.util.UUID
  *
  * The server accepts only its own event names, so the record flow reuses them:
  *   record_clicked           step = tap | mic_granted | mic_denied | start_failed | stop_ok | held_short |
- *                                   held_silent | keep_going | record_again | upload_anyway | check_dismissed
+ *                                   held_silent | keep_going | record_again | upload_anyway | check_dismissed |
+ *                                   auto_start | live_silent_warning
  *   first_recording_started  every recording that really started (again = true after "Record again")
  *   first_recording_done     every upload that finished: ok, seconds, auto
  *

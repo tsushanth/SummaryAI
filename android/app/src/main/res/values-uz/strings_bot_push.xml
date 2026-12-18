@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Uchrashuv boti</string>
+    <string name="bot_push_waiting_title">Botingizni kiriting</string>
+    <string name="bot_push_waiting_body">Meeting Mind botingiz %1$s uchrashuviga kiritilishini kutmoqda.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind botingiz uchrashuvingizga kiritilishini kutmoqda.</string>
+    <string name="zoom_no_passcode_warning">Bu Zoom havolasida parol yo’q. Agar uchrashuvga parol kerak bo’lsa, bot qo’shila olmaydi. Parol bor taklif havolasidan nusxa oling.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s כבר לא מחובר, ולכן פגישות חדשות לא מופיעות כאן. חברו אותו שוב.</string>
+    <string name="calendar_reconnect">חיבור מחדש</string>
+    <string name="calendar_no_video_meetings">אין פגישות עם קישור לווידאו ב-14 הימים הקרובים. פגישות ללא קישור לא מוצגות.</string>
+</resources>

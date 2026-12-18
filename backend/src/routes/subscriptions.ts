@@ -33,7 +33,7 @@ const PRICE_IDS: Record<string, string | undefined> = {
 // Plan prices in cents (for display)
 const PLAN_PRICES = {
   weekly: 489, // $4.89
-  monthly: 1049, // $10.49
+  monthly: 1499, // $14.99, as in Google Play
   yearly: 4899, // $48.99
 };
 
@@ -112,7 +112,8 @@ router.get('/status', async (req: Request, res: Response) => {
 
 /**
  * POST /api/subscriptions/checkout
- * Create a Stripe Checkout session
+ * Create a Stripe Checkout session. Closed (403 CHECKOUT_CLOSED) unless WEB_CHECKOUT_ENABLED is 'true'. Before opening it again,
+ * check that the Stripe prices match the ones shown: the Stripe monthly price was made as $10.49, the plan now costs $14.99.
  */
 router.post(
   '/checkout',
@@ -123,14 +124,22 @@ router.post(
     const userId = req.user?.id;
     const { planType } = req.body as { planType?: string };
 
-    console.log(`[Subscriptions] Checkout request - userId: ${userId}, planType: ${planType}, body:`, req.body);
-
     if (!userId) {
       console.log('[Subscriptions] Checkout failed: User not authenticated');
       res.status(401).json({
         error: {
           code: 'UNAUTHORIZED',
           message: 'User not authenticated',
+        },
+      });
+      return;
+    }
+
+    if ((config.WEB_CHECKOUT_ENABLED ?? '').trim().toLowerCase() !== 'true') {
+      res.status(403).json({
+        error: {
+          code: 'CHECKOUT_CLOSED',
+          message: 'New subscriptions are no longer sold on the website. Existing subscriptions are not affected.',
         },
       });
       return;
@@ -223,12 +232,15 @@ router.post(
         ],
         success_url: `${config.WEB_APP_URL}/subscription/success?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${config.WEB_APP_URL}/subscription?canceled=true`,
+        // app: the Stripe account is shared with other apps; the webhook only applies sessions that are Meeting Mind's.
         metadata: {
+          app: 'meetingmind',
           user_id: userId,
           plan_type: planType,
         },
         subscription_data: {
           metadata: {
+            app: 'meetingmind',
             user_id: userId,
             plan_type: planType,
           },
@@ -354,8 +366,8 @@ router.get('/prices', async (_req: Request, res: Response) => {
         price: PLAN_PRICES.monthly,
         currency: 'usd',
         interval: 'month',
-        displayPrice: '$10.49/month',
-        savingsVsAppStore: '30%',
+        displayPrice: '$14.99/month',
+        savingsVsAppStore: '0%',
         appStorePrice: '$14.99/month',
       },
       {

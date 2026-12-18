@@ -45,8 +45,11 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var sampleMeetingStore: SampleMeetingStore
     @Inject lateinit var phoneAvailability: com.kreativekoala.summaryai.service.PhoneAvailability
     @Inject lateinit var calendarReturnStore: CalendarReturnStore
+    @Inject lateinit var pushTokenRegistrar: com.kreativekoala.summaryai.push.PushTokenRegistrar
 
     private var startRecordingRequested by mutableStateOf(false)
+    /** Set by a tap on a meeting-bot notification: the recording to open, consumed once. */
+    private var openRecordingId by mutableStateOf<String?>(null)
     private var resumes by mutableStateOf(0)
 
     companion object {
@@ -62,6 +65,7 @@ class MainActivity : AppCompatActivity() {
         // The browser coming back from a calendar sign-in, connected or not.
         calendarReturnStore.offer(intent.dataString)
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
+        intent.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
     }
 
     override fun onResume() {
@@ -77,6 +81,9 @@ class MainActivity : AppCompatActivity() {
         // Only on a real start: a recreated activity still carries the intent whose message was already shown.
         if (savedInstanceState == null) calendarReturnStore.offer(intent?.dataString)
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
+        if (savedInstanceState == null) {
+            intent?.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
+        }
         enableEdgeToEdge()
 
         // RatingKit records the first open. It never asks here: see ReviewAsk.
@@ -114,6 +121,8 @@ class MainActivity : AppCompatActivity() {
                         val account = authState.user?.id?.takeIf { authState.isAuthenticated }
                         // Asked again every time the app comes to the front, so switching the feature needs no restart.
                         LaunchedEffect(account, resumes) { phoneAvailability.refresh(account) }
+                        // This device's push token, so the meeting bot can say when it waits to be let in.
+                        LaunchedEffect(account) { if (account != null) pushTokenRegistrar.register() }
 
                         val calendarReturn by calendarReturnStore.pending.collectAsState()
 
@@ -130,7 +139,9 @@ class MainActivity : AppCompatActivity() {
                                 lifecycleScope.launch { authService.setOnboardingCompleted() }
                             },
                             startRecordingRequested = startRecordingRequested,
-                            onStartRecordingHandled = { startRecordingRequested = false }
+                            onStartRecordingHandled = { startRecordingRequested = false },
+                            openRecordingId = openRecordingId,
+                            onOpenRecordingHandled = { openRecordingId = null }
                         )
                     }
                 }

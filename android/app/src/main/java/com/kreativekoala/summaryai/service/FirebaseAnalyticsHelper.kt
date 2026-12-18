@@ -6,6 +6,7 @@ import android.util.Log
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.ktx.analytics
 import com.google.firebase.ktx.Firebase
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 
 object FirebaseAnalyticsHelper {
     private const val TAG = "FirebaseAnalytics"
@@ -162,6 +163,14 @@ object FirebaseAnalyticsHelper {
 
     fun logSearchPerformed() {
         logEvent("search_performed")
+    }
+
+    /**
+     * A tap on a "More from us" row (CrossPromoKit). [params] come from CrossPromoEvent.params: the tapped app's package
+     * name, a placement code and this app's id. Nothing personal.
+     */
+    fun logCrossPromoTap(params: Map<String, String>) {
+        logEvent(CrossPromoEvent.NAME, Bundle().apply { params.forEach { (k, v) -> putString(k, v) } })
     }
 
     /** Generic scalar-param event (used by the activation funnel). Unsupported value types are dropped. */

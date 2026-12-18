@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s は接続されていないため、新しい会議はここに表示されません。もう一度接続してください。</string>
+    <string name="calendar_reconnect">もう一度接続</string>
+    <string name="calendar_no_video_meetings">今後14日間に、ビデオリンク付きの会議はありません。リンクのない会議は表示されません。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">會議機器人</string>
+    <string name="bot_push_waiting_title">讓機器人加入</string>
+    <string name="bot_push_waiting_body">您的 Meeting Mind 機器人正在等待獲准加入「%1$s」。</string>
+    <string name="bot_push_waiting_body_generic">您的 Meeting Mind 機器人正在等待獲准加入您的會議。</string>
+    <string name="zoom_no_passcode_warning">這個 Zoom 連結沒有密碼。如果會議需要密碼，機器人將無法加入。請複製包含密碼的邀請連結。</string>
+</resources>

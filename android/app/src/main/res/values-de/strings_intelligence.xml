@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d zu Ihren Aufgaben hinzugefügt (%2$d bereits vorhanden)</string>
     <string name="action_items_to_todos_none_new">Alle Aufgaben sind bereits in Ihrer Aufgabenliste</string>
     <string name="action_items_to_todos_failed">Die Aufgaben konnten nicht hinzugefügt werden</string>
+    <string name="action_items_view_todos">In meinen Aufgaben ansehen</string>
     <string name="chat_all_meetings">In allen Besprechungen fragen</string>
     <string name="chat_all_meetings_title">Ihre Besprechungen befragen</string>
     <string name="chat_all_meetings_placeholder">z. B. Was haben wir zur Preisgestaltung beschlossen?</string>

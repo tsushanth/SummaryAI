@@ -42,7 +42,9 @@ data class RecordingDto(
     @SerializedName("updated_at") val updatedAt: String? = null,
     val tags: List<String>? = null,
     @SerializedName("folder_id") val folderId: String? = null,
-    @SerializedName("summary_template") val summaryTemplate: String? = null
+    @SerializedName("summary_template") val summaryTemplate: String? = null,
+    /** Set once to-dos were made from this recording's action items (automatically or by the button). */
+    @SerializedName("action_item_todos_at") val actionItemTodosAt: String? = null
 )
 
 // MARK: - Transcript
@@ -102,7 +104,9 @@ data class CreateRecordingRequest(
     @SerializedName("file_size_bytes") val fileSizeBytes: Long,
     @SerializedName("content_type") val contentType: String = "audio/mp4",
     /** BCP-47 language the summary is written in. Null (not sent) keeps the server default. */
-    @SerializedName("output_language") val outputLanguage: String? = null
+    @SerializedName("output_language") val outputLanguage: String? = null,
+    /** Our own id for the recording, the same on every attempt, so that a retry keeps the row of the first attempt. */
+    @SerializedName("client_recording_id") val clientRecordingId: String? = null
 )
 
 data class CompleteUploadRequest(
@@ -134,7 +138,9 @@ data class UpdateRecordingResponse(
 
 data class CreateRecordingResponse(
     val recording: RecordingDto,
-    val upload: UploadInfoDto
+    val upload: UploadInfoDto,
+    /** The server already has this audio: only complete-upload is left. Older servers do not send it. */
+    @SerializedName("already_uploaded") val alreadyUploaded: Boolean = false
 )
 
 data class UploadInfoDto(

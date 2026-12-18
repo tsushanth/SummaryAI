@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-background text-foreground py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-11-27</p>
+        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-15</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -148,10 +148,16 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold mb-4">Data Retention</h2>
           <ul className="list-disc list-inside text-muted-foreground space-y-2">
             <li>We keep your recordings, transcripts, summaries and questions until you delete them or delete your account.</li>
+            <li>When you delete a recording made by the meeting bot, we also delete the text captured live during that meeting.</li>
+            <li>
+              When you delete a meeting the bot joined, we keep only the start and end time of the bot&apos;s call and your account
+              ID, so that the minutes still count towards your monthly bot time. We keep no title, participants, audio or text of
+              it, and we delete these times when you delete your account.
+            </li>
             <li>
               When you delete your account, we delete, in this order: your audio, video and export files from storage;
               the meeting media Recall.ai holds for your meeting bot recordings; any phone call recording still held at Twilio;
-              your database records (recordings, transcripts, summaries, questions and answers, meetings, bot runs, phone
+              your database records (recordings, transcripts, summaries, questions and answers, meetings, bot runs and kept bot call times, phone
               numbers, share links, folders, calendar connections, integration settings and profile); and finally your sign-in account.
             </li>
             <li>If deleting at one of those providers fails, your account is still deleted and we retry that deletion automatically.</li>

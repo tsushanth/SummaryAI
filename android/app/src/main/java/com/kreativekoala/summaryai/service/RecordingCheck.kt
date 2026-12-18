@@ -16,6 +16,16 @@ object RecordingCheck {
     /** The first MediaRecorder level read always returns 0, so one read says nothing. */
     const val MIN_LEVEL_SAMPLES = 2
 
+    /** A live warning appears once the recording has run this long without a single non-zero level reading. */
+    const val LIVE_SILENCE_SECONDS = 10
+
+    /**
+     * PROPOSED wording for the live warning, English only, NOT yet approved by the owner. When approved it moves to
+     * strings.xml with translations in every values-* folder (LocalizationParityTest requires them), and this constant goes.
+     */
+    const val LIVE_SILENCE_WARNING_TEXT = // i18n-ok
+        "The microphone seems to be capturing nothing. Check that it is not covered or switched off."
+
     /** [peak] is the loudest level of the whole recording (0..32767), null when it could not be measured. */
     fun problem(durationSeconds: Int, peak: Int?): RecordingProblem? = when {
         durationSeconds < MIN_SECONDS -> RecordingProblem.TOO_SHORT
@@ -24,9 +34,20 @@ object RecordingCheck {
     }
 
     /**
-     * A long recording that measured as silent can still be sent if the user asks: the level reading can be wrong
-     * (distant speakers, an unusual microphone) and a real meeting must never be stuck on the phone.
+     * Exactly zero means the microphone delivered no signal at all (blocked, muted by the system, held by another app);
+     * even a quiet room reads above zero. Only this case is certain enough to refuse an upload.
      */
-    fun canUploadAnyway(problem: RecordingProblem, durationSeconds: Int): Boolean =
-        problem == RecordingProblem.SILENT && durationSeconds >= MIN_SECONDS
+    fun isDeadSilence(peak: Int?): Boolean = peak == 0
+
+    /** True while a recording in progress has read nothing but zero for [LIVE_SILENCE_SECONDS] seconds. */
+    fun liveSilenceWarning(durationSeconds: Int, peak: Int?): Boolean =
+        isDeadSilence(peak) && durationSeconds >= LIVE_SILENCE_SECONDS
+
+    /**
+     * A long recording that measured as quiet can still be sent if the user asks: the level reading can be wrong
+     * (distant speakers, an unusual microphone) and a real meeting must never be stuck on the phone. Not when the
+     * peak is exactly zero: there is no audio in that file to send.
+     */
+    fun canUploadAnyway(problem: RecordingProblem, durationSeconds: Int, peak: Int? = null): Boolean =
+        problem == RecordingProblem.SILENT && durationSeconds >= MIN_SECONDS && !isDeadSilence(peak)
 }

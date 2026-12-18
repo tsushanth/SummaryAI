@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">बैठक बट</string>
+    <string name="bot_push_waiting_title">आफ्नो बटलाई भित्र आउन दिनुहोस्</string>
+    <string name="bot_push_waiting_body">तपाईंको Meeting Mind बट %1$s मा प्रवेशको प्रतीक्षामा छ।</string>
+    <string name="bot_push_waiting_body_generic">तपाईंको Meeting Mind बट तपाईंको बैठकमा प्रवेशको प्रतीक्षामा छ।</string>
+    <string name="zoom_no_passcode_warning">यो Zoom लिङ्कमा पासकोड छैन। बैठकलाई चाहिन्छ भने बट सामेल हुन सक्दैन। पासकोड भएको निमन्त्रणा लिङ्क प्रतिलिपि गर्नुहोस्।</string>
+</resources>

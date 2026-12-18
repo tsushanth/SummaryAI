@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot schôdzí</string>
+    <string name="bot_push_waiting_title">Vpustite svojho bota</string>
+    <string name="bot_push_waiting_body">Váš bot Meeting Mind čaká na vpustenie do %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Váš bot Meeting Mind čaká na vpustenie do vašej schôdze.</string>
+    <string name="zoom_no_passcode_warning">Tento odkaz na Zoom nemá prístupový kód. Ak ho schôdza vyžaduje, bot sa nepripojí. Skopírujte odkaz pozvánky, ktorý kód obsahuje.</string>
+</resources>

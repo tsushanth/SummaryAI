@@ -95,6 +95,14 @@ describe('webhooks', () => {
     });
   }
 
+  // Owner, 2026-12-18: signed-in Meet bots wait until real users hit this; the exact code on bot_runs is what gets counted
+  // (select count(*) from bot_runs where error_code = 'meeting_requires_sign_in').
+  it('bot.fatal meeting_requires_sign_in is stored on the bot run with that exact code', async () => {
+    const { botRun } = seed();
+    expect(await post(event('bot.fatal', 'meeting_requires_sign_in'))).toBe(200);
+    expect(botRun).toMatchObject({ status: 'failed', error_code: 'meeting_requires_sign_in', error_message: 'meeting_requires_sign_in' });
+  });
+
   it('bot.fatal without a sub_code stores a generic code', async () => {
     const { rec, botRun } = seed();
     await post(event('bot.fatal', null));
@@ -231,5 +239,49 @@ describe('upcoming list filter', () => {
     const f = upcomingMeetingsFilter(now, 14, true);
     expect(f).toContain('and(status.in.(bot_queued,bot_joining,bot_in_meeting,bot_left),scheduled_start.lt.2026-11-25T12:00:00.000Z,scheduled_start.gte.2026-11-24T12:00:00.000Z)');
     expect(f).toContain('and(status.eq.failed,scheduled_start.lt.2026-11-25T12:00:00.000Z,scheduled_start.gte.2026-11-18T12:00:00.000Z)');
+  });
+});
+
+describe('the recording was deleted', () => {
+  const recorded = { status_changes: [{ code: 'in_call_recording' }, { code: 'recording_done' }, { code: 'done' }], recordings: [{}] };
+  const gone = (updated_at: string) => {
+    const meeting = db.seed('meetings', { status: 'bot_left', recording_id: null });
+    const botRun = db.seed('bot_runs', { meeting_id: meeting.id, recall_bot_id: 'bot-1', status: 'processing', recall_status: 'done', joined_at: ago(1), updated_at, created_at: updated_at });
+    return { meeting, botRun };
+  };
+
+  it('a finished run whose recording has been gone for a day is closed; media at Recall is not touched or queued', async () => {
+    const { meeting, botRun } = gone(ago(25 * 3600_000));
+    recall.getBot.mockResolvedValue(recorded);
+    await reconcileStuckBotRecordings();
+    expect(botRun).toMatchObject({ status: 'cancelled', error_code: 'recording_gone' });
+    expect(meeting.status).toBe('cancelled');
+    expect(recall.finalize).not.toHaveBeenCalled();
+    expect(db.tables.recall_media_deletions).toBeUndefined();
+    expect(db.rows('recordings')).toHaveLength(0);
+  });
+
+  it('closes it too when Recall no longer knows the bot, but not on an outage or within the first day', async () => {
+    const old = gone(ago(25 * 3600_000));
+    recall.getBot.mockRejectedValueOnce(new Error('Recall API error: 500 - x'));
+    await reconcileStuckBotRecordings();
+    expect(old.botRun.status).toBe('processing');
+    recall.getBot.mockRejectedValueOnce(new Error('Recall API error: 404 - x'));
+    await reconcileStuckBotRecordings();
+    expect(old.botRun.status).toBe('cancelled');
+    const recent = gone(ago(3600_000));
+    recall.getBot.mockResolvedValue(recorded);
+    await reconcileStuckBotRecordings();
+    expect(recent.botRun.status).toBe('processing');
+  });
+
+  it('late webhooks neither reopen the run nor bring the recording back', async () => {
+    const { meeting, botRun } = gone(ago(60_000));
+    Object.assign(botRun, { status: 'cancelled', error_code: 'recording_deleted' });
+    meeting.status = 'cancelled';
+    for (const name of ['bot.in_call_recording', 'bot.call_ended', 'bot.done', 'recording.done']) expect(await post(event(name, null))).toBe(200);
+    expect(botRun).toMatchObject({ status: 'cancelled', error_code: 'recording_deleted' });
+    expect(meeting.status).toBe('cancelled');
+    expect(recall.finalize).not.toHaveBeenCalled();
   });
 });

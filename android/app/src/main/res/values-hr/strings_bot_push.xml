@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot za sastanke</string>
+    <string name="bot_push_waiting_title">Pustite svog bota</string>
+    <string name="bot_push_waiting_body">Vaš Meeting Mind bot čeka da bude primljen na %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Vaš Meeting Mind bot čeka da bude primljen na vaš sastanak.</string>
+    <string name="zoom_no_passcode_warning">Ova Zoom poveznica nema šifru. Ako je sastanak traži, bot se ne može pridružiti. Kopirajte poveznicu pozivnice koja sadrži šifru.</string>
+</resources>

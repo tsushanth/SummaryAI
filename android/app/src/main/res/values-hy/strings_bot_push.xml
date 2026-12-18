@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Հանդիպման բոտ</string>
+    <string name="bot_push_waiting_title">Թույլ տվեք բոտին մտնել</string>
+    <string name="bot_push_waiting_body">Ձեր Meeting Mind բոտը սպասում է, որ իրեն թույլ տան մտնել %1$s։</string>
+    <string name="bot_push_waiting_body_generic">Ձեր Meeting Mind բոտը սպասում է, որ իրեն թույլ տան մտնել ձեր հանդիպմանը։</string>
+    <string name="zoom_no_passcode_warning">Այս Zoom հղումը գաղտնաբառ չունի։ Եթե հանդիպումը պահանջում է, բոտը չի կարող միանալ։ Պատճենեք գաղտնաբառով հրավերի հղումը։</string>
+</resources>

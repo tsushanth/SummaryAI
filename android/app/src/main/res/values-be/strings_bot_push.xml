@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Бот сустрэчы</string>
+    <string name="bot_push_waiting_title">Упусціце бота</string>
+    <string name="bot_push_waiting_body">Ваш бот Meeting Mind чакае, каб яго ўпусцілі ў %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Ваш бот Meeting Mind чакае, каб яго ўпусцілі на сустрэчу.</string>
+    <string name="zoom_no_passcode_warning">У гэтай спасылцы Zoom няма пароля. Калі сустрэча патрабуе пароль, бот не зможа далучыцца. Скапіруйце спасылку-запрашэнне з паролем.</string>
+</resources>

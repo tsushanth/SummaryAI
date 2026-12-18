@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">បានបន្ថែម %1$d ទៅកិច្ចការរបស់អ្នក (មានរួចហើយ %2$d)</string>
     <string name="action_items_to_todos_none_new">ធាតុសកម្មភាពទាំងអស់មានក្នុងកិច្ចការរបស់អ្នករួចហើយ</string>
     <string name="action_items_to_todos_failed">មិនអាចបន្ថែមធាតុសកម្មភាពទៅកិច្ចការបានទេ</string>
+    <string name="action_items_view_todos">មើលក្នុងកិច្ចការរបស់ខ្ញុំ</string>
     <string name="chat_all_meetings">សួរក្នុងការប្រជុំទាំងអស់</string>
     <string name="chat_all_meetings_title">សួរអំពីការប្រជុំរបស់អ្នក</string>
     <string name="chat_all_meetings_placeholder">ឧ. តើយើងបានសម្រេចអ្វីអំពីតម្លៃ?</string>

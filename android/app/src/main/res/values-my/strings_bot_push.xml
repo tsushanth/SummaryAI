@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">အစည်းအဝေး ဘော့</string>
+    <string name="bot_push_waiting_title">သင့်ဘော့ကို ဝင်ခွင့်ပေးပါ</string>
+    <string name="bot_push_waiting_body">သင့် Meeting Mind ဘော့သည် %1$s သို့ ဝင်ခွင့်ကို စောင့်နေသည်။</string>
+    <string name="bot_push_waiting_body_generic">သင့် Meeting Mind ဘော့သည် သင့်အစည်းအဝေးသို့ ဝင်ခွင့်ကို စောင့်နေသည်။</string>
+    <string name="zoom_no_passcode_warning">ဤ Zoom လင့်ခ်တွင် လျှို့ဝှက်ကုဒ် မပါပါ။ အစည်းအဝေးက လိုအပ်ပါက ဘော့ ဝင်ရောက်နိုင်မည် မဟုတ်ပါ။ လျှို့ဝှက်ကုဒ်ပါသော ဖိတ်ကြားလင့်ခ်ကို ကူးယူပါ။</string>
+</resources>

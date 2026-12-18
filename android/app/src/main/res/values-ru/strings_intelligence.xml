@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">Добавлено в ваши задачи: %1$d (уже были: %2$d)</string>
     <string name="action_items_to_todos_none_new">Все задачи уже есть в вашем списке</string>
     <string name="action_items_to_todos_failed">Не удалось добавить задачи в список</string>
+    <string name="action_items_view_todos">Открыть в моих задачах</string>
     <string name="chat_all_meetings">Спросить по всем встречам</string>
     <string name="chat_all_meetings_title">Спросите свои встречи</string>
     <string name="chat_all_meetings_placeholder">например: что мы решили насчёт цен?</string>

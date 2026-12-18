@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">ເພີ່ມເວລາບັອດ</string>
+    <string name="bot_plan_includes">ແຜນບັອດໃຫ້ທ່ານມີ %1$d ນາທີບັອດກອງປະຊຸມຕໍ່ເດືອນ, ລວມທັງ %2$d ນາທີຟຣີ. ນາທີທີ່ບໍ່ໄດ້ໃຊ້ຈະບໍ່ຍົກໄປເດືອນຖັດໄປ.</string>
+    <string name="bot_plan_still_free">ການບັນທຶກກອງປະຊຸມດ້ວຍຕົນເອງ, ການຖອດຂໍ້ຄວາມ ແລະ ບົດສະຫຼຸບ ຍັງຟຣີ ເຖິງບໍ່ມີແຜນນີ້.</string>
+    <string name="bot_plan_terms">%1$s ຕໍ່ເດືອນ. ຕໍ່ອາຍຸທຸກເດືອນຈົນກວ່າທ່ານຈະຍົກເລີກໃນ Google Play.</string>
+    <string name="bot_plan_buy">ສະໝັກໃນລາຄາ %1$s ຕໍ່ເດືອນ</string>
+    <string name="bot_plan_not_now">ຍັງບໍ່ເທື່ອ</string>
+    <string name="bot_plan_active">ແຜນບັອດຂອງທ່ານເປີດໃຊ້ງານຢູ່. ນາທີບັອດທີ່ເຫຼືອໃນເດືອນນີ້: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ກຳລັງດຳເນີນການຊຳລະເງິນຂອງທ່ານຢູ່. ທ່ານຈະໄດ້ຮັບນາທີບັອດເມື່ອການຊຳລະສຳເລັດ.</string>
+    <string name="bot_plan_store_error">Google Play ບໍ່ສາມາດດຳເນີນການຊື້ໃຫ້ສຳເລັດໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="bot_plan_not_confirmed">Google Play ມີການຊື້ຂອງທ່ານແລ້ວ, ແຕ່ພວກເຮົາຍັງຢືນຢັນບໍ່ໄດ້. ກະລຸນາເປີດໜ້າຈໍນີ້ອີກໃນອີກສອງສາມນາທີ.</string>
+    <string name="bot_plan_other_account">ການສະໝັກ Google Play ນີ້ເປັນຂອງບັນຊີ MeetingMind ອື່ນ.</string>
+</resources>

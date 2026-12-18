@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ya no está conectado, por lo que las reuniones nuevas no aparecen aquí. Vuelve a conectarlo.</string>
+    <string name="calendar_reconnect">Conectar de nuevo</string>
+    <string name="calendar_no_video_meetings">No hay reuniones con enlace de videollamada en los próximos 14 días. Las reuniones sin enlace no se muestran.</string>
+</resources>

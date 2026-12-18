@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Értekezletbot</string>
+    <string name="bot_push_waiting_title">Engedje be a botot</string>
+    <string name="bot_push_waiting_body">A Meeting Mind botja arra vár, hogy beengedjék ide: %1$s.</string>
+    <string name="bot_push_waiting_body_generic">A Meeting Mind botja arra vár, hogy beengedjék az értekezletre.</string>
+    <string name="zoom_no_passcode_warning">Ebben a Zoom-linkben nincs jelkód. Ha az értekezlethez kell, a bot nem tud csatlakozni. Másolja ki a jelkódot tartalmazó meghívólinket.</string>
+</resources>

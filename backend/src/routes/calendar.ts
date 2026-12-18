@@ -27,7 +27,7 @@
  */
 
 import { reportAlert } from '../lib/alerts.js';
-import { callbackProviderCode, OAuthExchangeError } from '../lib/oauthError.js';
+import { callbackProviderCode, needsReconnect, OAuthExchangeError, ReconnectNeededError } from '../lib/oauthError.js';
 import { calendarErrorText, providerRefusalCode } from '../lib/calendarReturn.js';
 import { Router, Request, Response } from 'express';
 import crypto from 'crypto';
@@ -35,6 +35,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { encryptToken, decryptToken } from '../services/encryptionService.js';
 import {
   GoogleCalendarService,
+  calendarWasGranted,
   extractMeetingUrl,
   detectPlatformFromUrl,
   generateOAuthState,
@@ -100,7 +101,8 @@ async function reportProviderRefusal(provider: CalendarProviderName, state: unkn
 function startInitialSync(connection: CalendarConnection): void {
   syncCalendarConnection(connection).then(result => {
     console.log(`[Calendar] Initial ${connection.provider} sync complete: ${result.created} meetings created`);
-  }).catch(err => {
+  }).catch(async err => {
+    if (needsReconnect(err)) return handleSyncFailure(connection, err);
     console.error(`[Calendar] Initial ${connection.provider} sync failed:`, err);
     reportAlert('calendar_sync_failed', 'INITIAL_SYNC_FAILED', { provider: connection.provider }, 0);
   });
@@ -563,6 +565,12 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
     // Exchange code for tokens
     stage = 'TOKEN_EXCHANGE_FAILED';
     const tokens = await GoogleCalendarService.exchangeCode(code as string);
+    if (!calendarWasGranted(tokens.scope)) {
+      // Saving it would show "connected" for a calendar that can never be read.
+      reportCallbackFailure('google', 'CALENDAR_NOT_GRANTED', true);
+      sendError('access_denied');
+      return;
+    }
     stage = 'USERINFO_FAILED';
 
     // Get user info from Google
@@ -803,7 +811,8 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
 
 /**
  * GET /api/calendar/connections
- * List connected calendars for the user
+ * List connected calendars for the user. Reads calendars that were not read lately first, so the apps, which ask for this
+ * before the list of meetings, show current meetings. sync_enabled false = the person has to connect this calendar again.
  * Allows guest access (returns empty list for unauthenticated users)
  */
 router.get(
@@ -817,6 +826,7 @@ router.get(
     }
 
     const userId = req.user.id;
+    await refreshStaleConnections(userId);
 
     const { data, error } = await supabaseAdmin
       .from('calendar_connections')
@@ -940,12 +950,11 @@ router.post(
   asyncHandler(async (req: Request, res: Response) => {
     const userId = req.user!.id;
 
-    // Get all enabled connections
+    // Also the ones that need a reconnect: an access that works again switches itself back on
     const { data: connections, error: connError } = await supabaseAdmin
       .from('calendar_connections')
       .select('*')
-      .eq('user_id', userId)
-      .eq('sync_enabled', true);
+      .eq('user_id', userId);
 
     if (connError) {
       throw connError;
@@ -967,9 +976,7 @@ router.post(
         meetingsCreated += result.created;
         meetingsUpdated += result.updated;
       } catch (syncError) {
-        console.error(`[Calendar] Sync failed for connection ${connection.id}:`, syncError);
-        // The response is still 200 ("synced: 0"), so this is the only signal. invalid_grant = the user's refresh token is dead.
-        reportAlert('calendar_sync_failed', /refresh token|expired/i.test(syncError instanceof Error ? syncError.message : '') ? 'TOKEN_REFRESH_FAILED' : 'SYNC_ERROR', { provider: (connection as { provider?: string }).provider });
+        await handleSyncFailure(connection as CalendarConnection, syncError);
       }
     }
 
@@ -987,6 +994,44 @@ router.post(
 function reportMeetingWriteFailure(provider: string, code: string | undefined): void {
   console.error(`[Calendar] Failed to save an imported ${provider} meeting: ${code}`);
   reportAlert('calendar_sync_failed', 'MEETING_WRITE_FAILED', { provider, code });
+}
+
+/** Meetings change during the day; opening the app should not ask the provider every time. */
+const STALE_AFTER_MS = 10 * 60_000;
+/** A slow provider must not hold up the list: the read goes on and the next request shows it. */
+const REFRESH_WAIT_MS = 4_000;
+const lastAttempt = new Map<string, number>();
+
+/** Reads the person's calendars that were not read in the last ten minutes. Never throws. */
+async function refreshStaleConnections(userId: string): Promise<void> {
+  const { data, error } = await supabaseAdmin.from('calendar_connections').select('*').eq('user_id', userId);
+  if (error || !data) return;
+  const now = Date.now();
+  const recent = (at: string | number | null | undefined) => !!at && now - new Date(at).getTime() < STALE_AFTER_MS;
+  const stale = (data as CalendarConnection[]).filter((c) => !recent(c.last_synced_at) && !recent(lastAttempt.get(c.id)));
+  if (!stale.length) return;
+  if (lastAttempt.size > 10_000) lastAttempt.clear();
+  const reads = stale.map((c) => {
+    lastAttempt.set(c.id, now);
+    return syncCalendarConnection(c).then(() => undefined, (e) => handleSyncFailure(c, e));
+  });
+  let timer: NodeJS.Timeout | undefined;
+  await Promise.race([Promise.all(reads), new Promise<void>((r) => { timer = setTimeout(r, REFRESH_WAIT_MS); })]);
+  clearTimeout(timer);
+}
+
+/** A calendar that could not be read. When only the person can fix it, the connection is marked so the apps say so. Never throws. */
+async function handleSyncFailure(connection: CalendarConnection, err: unknown): Promise<void> {
+  console.error(`[Calendar] Sync failed for connection ${connection.id}:`, err);
+  const { provider } = connection;
+  if (!needsReconnect(err)) {
+    reportAlert('calendar_sync_failed', 'SYNC_ERROR', { provider });
+    return;
+  }
+  if (!connection.sync_enabled) return; // already marked and reported
+  reportAlert('calendar_sync_failed', 'RECONNECT_NEEDED', { provider });
+  const { error } = await supabaseAdmin.from('calendar_connections').update({ sync_enabled: false }).eq('id', connection.id);
+  if (error) console.error('[Calendar] Could not mark a broken connection:', error.code);
 }
 
 const syncsInFlight = new Map<string, Promise<{ created: number; updated: number }>>();
@@ -1019,7 +1064,7 @@ async function syncGoogleCalendarConnection(
   // Check if token needs refresh
   if (new Date(connection.token_expires_at) < new Date()) {
     if (!connection.refresh_token) {
-      throw new Error('Token expired and no refresh token available');
+      throw new ReconnectNeededError('Token expired and no refresh token available');
     }
 
     const refreshToken = decryptToken(connection.refresh_token);
@@ -1116,6 +1161,7 @@ async function syncGoogleCalendarConnection(
     .from('calendar_connections')
     .update({
       ...connectionUpdates,
+      sync_enabled: true,
       last_synced_at: new Date().toISOString(),
     })
     .eq('id', connection.id);
@@ -1139,7 +1185,7 @@ async function syncMicrosoftCalendarConnection(
   // Check if token needs refresh
   if (new Date(connection.token_expires_at) < new Date()) {
     if (!connection.refresh_token) {
-      throw new Error('Token expired and no refresh token available');
+      throw new ReconnectNeededError('Token expired and no refresh token available');
     }
 
     const refreshToken = decryptToken(connection.refresh_token);
@@ -1241,6 +1287,7 @@ async function syncMicrosoftCalendarConnection(
     .from('calendar_connections')
     .update({
       ...connectionUpdates,
+      sync_enabled: true,
       last_synced_at: new Date().toISOString(),
     })
     .eq('id', connection.id);

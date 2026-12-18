@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot mesyuarat</string>
+    <string name="bot_push_waiting_title">Benarkan bot anda masuk</string>
+    <string name="bot_push_waiting_body">Bot Meeting Mind anda sedang menunggu untuk dibenarkan masuk ke %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Bot Meeting Mind anda sedang menunggu untuk dibenarkan masuk ke mesyuarat anda.</string>
+    <string name="zoom_no_passcode_warning">Pautan Zoom ini tiada kod laluan. Jika mesyuarat memerlukannya, bot tidak boleh menyertai. Salin pautan jemputan yang mengandungi kod laluan.</string>
+</resources>

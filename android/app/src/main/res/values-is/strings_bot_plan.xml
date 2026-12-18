@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Meiri vélmennatími</string>
+    <string name="bot_plan_includes">Vélmennaáskriftin gefur þér %1$d mínútur með fundarvélmenni á mánuði, þar af %2$d ókeypis. Ónotaðar mínútur flytjast ekki yfir.</string>
+    <string name="bot_plan_still_free">Upptaka funda án vélmennis, afrit og samantektir haldast ókeypis.</string>
+    <string name="bot_plan_terms">%1$s á mánuði. Endurnýjast í hverjum mánuði þar til þú segir upp í Google Play.</string>
+    <string name="bot_plan_buy">Gerast áskrifandi fyrir %1$s á mánuði</string>
+    <string name="bot_plan_not_now">Ekki núna</string>
+    <string name="bot_plan_active">Vélmennaáskriftin þín er virk. Vélmennamínútur eftir í þessum mánuði: %1$d.</string>
+    <string name="bot_plan_pending">Google Play er enn að vinna úr greiðslunni þinni. Þú færð vélmennamínúturnar þegar hún gengur í gegn.</string>
+    <string name="bot_plan_store_error">Google Play gat ekki lokið kaupunum. Reyndu aftur síðar.</string>
+    <string name="bot_plan_not_confirmed">Google Play er með kaupin þín en við gátum ekki staðfest þau enn. Opnaðu þennan skjá aftur eftir nokkrar mínútur.</string>
+    <string name="bot_plan_other_account">Þessi Google Play áskrift tilheyrir öðrum MeetingMind aðgangi.</string>
+</resources>

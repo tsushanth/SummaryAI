@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot cuộc họp</string>
+    <string name="bot_push_waiting_title">Cho bot của bạn vào</string>
+    <string name="bot_push_waiting_body">Bot Meeting Mind của bạn đang chờ được cho vào %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Bot Meeting Mind của bạn đang chờ được cho vào cuộc họp của bạn.</string>
+    <string name="zoom_no_passcode_warning">Liên kết Zoom này không có mật mã. Nếu cuộc họp cần mật mã, bot sẽ không thể tham gia. Hãy sao chép liên kết mời có kèm mật mã.</string>
+</resources>

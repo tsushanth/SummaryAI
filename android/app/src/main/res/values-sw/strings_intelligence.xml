@@ -35,6 +35,7 @@
     <string name="action_items_to_todos_added_skipped">Imeongeza %1$d kwenye majukumu yako (%2$d tayari zipo)</string>
     <string name="action_items_to_todos_none_new">Vipengee vyote vya hatua tayari viko kwenye majukumu yako</string>
     <string name="action_items_to_todos_failed">Imeshindwa kuongeza vipengee vya hatua kwenye majukumu</string>
+    <string name="action_items_view_todos">Tazama kwenye majukumu yangu</string>
     <string name="chat_all_meetings">Uliza kwenye mikutano yote</string>
     <string name="chat_all_meetings_title">Uliza mikutano yako</string>
     <string name="chat_all_meetings_placeholder">k.m. Tuliamua nini kuhusu bei?</string>

@@ -34,6 +34,7 @@
     <string name="action_items_to_todos_added_skipped">%1$d adicionado(s) às suas tarefas (%2$d já estava(m) lá)</string>
     <string name="action_items_to_todos_none_new">Todos os itens de ação já estão nas suas tarefas</string>
     <string name="action_items_to_todos_failed">Não foi possível adicionar os itens de ação às tarefas</string>
+    <string name="action_items_view_todos">Ver nas minhas tarefas</string>
     <string name="chat_all_meetings">Pergunte sobre todas as reuniões</string>
     <string name="chat_all_meetings_title">Pergunte às suas reuniões</string>
     <string name="chat_all_meetings_placeholder">ex.: O que decidimos sobre os preços?</string>

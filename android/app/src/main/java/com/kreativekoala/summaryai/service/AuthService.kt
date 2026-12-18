@@ -1,5 +1,7 @@
 package com.kreativekoala.summaryai.service
 
+import retrofit2.HttpException
+import retrofit2.Response
 import com.kreativekoala.summaryai.R
 import android.content.Context
 import android.content.Intent
@@ -51,7 +53,9 @@ class AuthService @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val api: SummaryAIApi,
     private val supabase: SupabaseClient,
-    private val sessionEvents: com.kreativekoala.summaryai.data.auth.SessionEvents
+    private val sessionEvents: com.kreativekoala.summaryai.data.auth.SessionEvents,
+    // Provider: the registrar is only needed at sign-out, and the messaging service injects both.
+    private val pushTokenRegistrar: javax.inject.Provider<com.kreativekoala.summaryai.push.PushTokenRegistrar>
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -321,6 +325,10 @@ class AuthService @Inject constructor(
      * Sign out
      */
     suspend fun signOut() {
+        // While the session still works: this device stops getting the meeting-bot pushes of this account.
+        try {
+            kotlinx.coroutines.withTimeoutOrNull(3_000) { pushTokenRegistrar.get().unregister() }
+        } catch (_: Exception) {}
         try {
             supabase.auth.signOut()
             googleSignInClient.signOut()
@@ -339,11 +347,11 @@ class AuthService @Inject constructor(
     }
 
     /**
-     * Delete account
+     * Delete account. Signs out only when the server says the account is gone.
      */
     suspend fun deleteAccount(): Result<Unit> {
         return try {
-            api.deleteAccount()
+            api.deleteAccount().throwIfRefused()
             signOut()
             preferencesManager.clearAll()
             Result.success(Unit)
@@ -534,3 +542,11 @@ private fun JsonObject?.restoredProvider(): AuthProvider =
 
 private fun JsonObject?.metaString(key: String): String? =
     (this?.get(key) as? JsonPrimitive)?.contentOrNull
+
+/**
+ * Retrofit returns a refusal (for example 409 while Stripe still bills) as a normal [Response], not an exception. Signing
+ * out on it would look like the account was deleted when it was not.
+ */
+internal fun Response<*>.throwIfRefused() {
+    if (!isSuccessful) throw HttpException(this)
+}

@@ -74,6 +74,14 @@ class FreeAppNavigationTest {
         }
     }
 
+    /** The bot plan is offered on Join Meeting, when the free bot time is used up, and nowhere else. */
+    @Test fun theBotPlanAppearsOnTheJoinMeetingScreenOnly() {
+        val users = sources.walkTopDown()
+            .filter { it.extension == "kt" && "botplan" !in it.path && it.readText().contains("ui.botplan") }
+            .map { it.name }.toList()
+        assertEquals(listOf("JoinMeetingScreen.kt"), users)
+    }
+
     @Test fun noClientSideFeatureLockIsPassedToTheNavGraph() {
         assertFalse(source("ui/navigation/NavGraph.kt").contains("isPaidFeatureLocked"))
         assertFalse(source("MainActivity.kt").contains("isPaidFeatureLocked"))

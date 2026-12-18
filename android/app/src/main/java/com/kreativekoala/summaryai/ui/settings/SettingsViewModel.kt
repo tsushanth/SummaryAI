@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.settings
 
+import com.kreativekoala.summaryai.util.ApiErrors
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Build
@@ -128,7 +129,8 @@ class SettingsViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isDeleting = false,
-                        error = error.message
+                        // The server says why and what to do (for example cancel the web subscription first).
+                        error = ApiErrors.parse(error).message ?: error.message
                     )
                 }
             )

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Susitikimų robotas</string>
+    <string name="bot_push_waiting_title">Įleiskite robotą</string>
+    <string name="bot_push_waiting_body">Jūsų Meeting Mind robotas laukia, kol bus įleistas į %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Jūsų Meeting Mind robotas laukia, kol bus įleistas į jūsų susitikimą.</string>
+    <string name="zoom_no_passcode_warning">Šioje Zoom nuorodoje nėra slaptažodžio. Jei susitikimui jo reikia, robotas negalės prisijungti. Nukopijuokite kvietimo nuorodą su slaptažodžiu.</string>
+</resources>

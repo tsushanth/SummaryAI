@@ -126,6 +126,7 @@ fun CalendarIntegrationScreen(
                 uiState.connections.forEach { connection ->
                     ConnectedCalendarItem(
                         connection = connection,
+                        onReconnect = { if (connection.isGoogle) viewModel.connectGoogle() else viewModel.connectMicrosoft() },
                         onDisconnect = { viewModel.disconnect(connection.provider) }
                     )
                     Spacer(modifier = Modifier.height(12.dp))
@@ -160,6 +161,7 @@ fun CalendarIntegrationScreen(
 @Composable
 private fun ConnectedCalendarItem(
     connection: CalendarConnection,
+    onReconnect: () -> Unit,
     onDisconnect: () -> Unit
 ) {
     var showDisconnectDialog by remember { mutableStateOf(false) }
@@ -202,6 +204,17 @@ private fun ConnectedCalendarItem(
                 )
             ) {
                 Text(stringResource(R.string.disconnect))
+            }
+        }
+        if (!connection.syncEnabled) {
+            Text(
+                text = stringResource(R.string.calendar_needs_reconnect, connection.providerDisplayName),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+            TextButton(onClick = onReconnect, modifier = Modifier.padding(horizontal = 4.dp).heightIn(min = 48.dp)) {
+                Text(stringResource(R.string.calendar_reconnect))
             }
         }
     }

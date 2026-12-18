@@ -3,6 +3,7 @@ import express from 'express';
 import type { AddressInfo } from 'node:net';
 
 const purge = vi.fn();
+const billing = vi.fn();
 let authUser: { id: string } | undefined = { id: '11111111-1111-4111-8111-111111111111' };
 
 vi.mock('../src/lib/supabase.js', () => ({ supabaseAdmin: {} }));
@@ -11,6 +12,10 @@ vi.mock('../src/middleware/auth.js', () => ({
 }));
 vi.mock('../src/services/accountPurge.js', () => ({ runAccountPurge: (...a: unknown[]) => purge(...a) }));
 vi.mock('../src/services/accountPurgeAdapters.js', () => ({ createPurgeDeps: () => ({ marker: 'deps' }) }));
+
+vi.mock('../src/services/accountDeleteBilling.js', () => ({
+  checkDeleteBilling: (...a: unknown[]) => billing(...a), createDeleteBillingDeps: () => ({ marker: 'billing' }),
+}));
 
 const { default: router } = await import('../src/routes/users.js');
 
@@ -27,7 +32,7 @@ async function del(path = '/api/users/account', init: RequestInit = {}) {
 }
 
 const base = { counts: {}, pending: { storage: 0, recall: 0, twilio: 0 } };
-beforeEach(() => { purge.mockReset(); authUser = { id: '11111111-1111-4111-8111-111111111111' }; });
+beforeEach(() => { purge.mockReset(); billing.mockReset(); billing.mockResolvedValue('clear'); authUser = { id: '11111111-1111-4111-8111-111111111111' }; });
 
 describe('DELETE /api/users/account', () => {
   it('complete -> 200 success (unchanged for existing clients)', async () => {
@@ -66,6 +71,21 @@ describe('DELETE /api/users/account', () => {
     const r = await del();
     expect(r.status).toBe(500);
     expect(JSON.stringify(r.body)).not.toContain('secret internal detail');
+  });
+  it('Stripe can still charge -> 409, and the purge never starts', async () => {
+    billing.mockResolvedValue('stripe_active');
+    const r = await del();
+    expect(r.status).toBe(409);
+    expect(r.body.error.code).toBe('STRIPE_SUBSCRIPTION_ACTIVE');
+    expect(purge).not.toHaveBeenCalled();
+    expect(billing).toHaveBeenCalledWith('11111111-1111-4111-8111-111111111111', { marker: 'billing' });
+  });
+  it('billing unknown -> 503, and the purge never starts', async () => {
+    billing.mockResolvedValue('unknown');
+    const r = await del();
+    expect(r.status).toBe(503);
+    expect(r.body.error.code).toBe('BILLING_CHECK_FAILED');
+    expect(purge).not.toHaveBeenCalled();
   });
   it('unauthenticated -> 401 and nothing runs', async () => {
     authUser = undefined;
