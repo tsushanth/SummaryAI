@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Coba waktu bot tambahan gratis selama %1$d hari</string>
+    <string name="winback_terms">Gratis selama %1$d hari, lalu %2$s per bulan. Google Play menagih metode pembayaran Anda saat hari gratis berakhir, kecuali Anda membatalkan sebelumnya. Batalkan kapan saja di Google Play.</string>
+    <string name="winback_start">Mulai %1$d hari gratis</string>
+</resources>

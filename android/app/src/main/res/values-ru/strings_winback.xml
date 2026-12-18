@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Попробуйте больше времени бота бесплатно %1$d дней</string>
+    <string name="winback_terms">Бесплатно %1$d дней, затем %2$s в месяц. Если вы не отмените подписку до окончания бесплатных дней, Google Play спишет оплату с вашего способа оплаты. Отменить можно в любое время в Google Play.</string>
+    <string name="winback_start">Начать %1$d дней бесплатно</string>
+</resources>

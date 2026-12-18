@@ -4,6 +4,8 @@ import com.kreativekoala.summaryai.data.api.BotAllowance
 import com.kreativekoala.summaryai.data.api.BotAllowanceApi
 import com.kreativekoala.summaryai.data.api.BotEventRequest
 import com.kreativekoala.summaryai.data.api.BotPlanPurchaseRequest
+import com.kreativekoala.summaryai.data.api.WinbackEventRequest
+import com.kreativekoala.summaryai.service.WinbackOffer
 import com.kreativekoala.summaryai.util.PhoneDevice
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +30,10 @@ interface BotAllowanceSource {
     suspend fun confirm(productId: String, purchaseToken: String): PlanConfirmation
     /** Counts a step. Never fails and never waits. */
     fun track(name: String, step: String, props: Map<String, Any> = emptyMap())
+    /** True only when the server says this account may be shown the win-back offer. False on any failure. */
+    suspend fun winbackEligible(): Boolean = false
+    /** Reports a step of the win-back offer (offer_shown, offer_clicked, ...). Never fails and never waits. */
+    fun trackWinback(event: String, props: Map<String, Any> = emptyMap()) {}
 }
 
 @Singleton
@@ -51,5 +57,13 @@ class BotAllowanceRepository @Inject constructor(
         // "test" keeps debug builds, emulators and Test Lab out of the counts.
         val all = if (device.isTest) props + ("test" to true) else props
         scope.launch { runCatching { api.event(BotEventRequest(name, step, all)) } }
+    }
+
+    override suspend fun winbackEligible(): Boolean =
+        runCatching { api.winback() }.getOrNull()?.let { it.eligible && it.offerTag == WinbackOffer.TAG } ?: false
+
+    override fun trackWinback(event: String, props: Map<String, Any>) {
+        val all = if (device.isTest) props + ("test" to true) else props
+        scope.launch { runCatching { api.winbackEvent(WinbackEventRequest(event, all)) } }
     }
 }

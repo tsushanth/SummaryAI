@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">زمان بیشتر ربات را %1$d روز رایگان امتحان کنید</string>
+    <string name="winback_terms">%1$d روز رایگان، سپس ماهانه %2$s. اگر پیش از پایان روزهای رایگان لغو نکنید، Google Play از روش پرداخت شما هزینه را دریافت می‌کند. هر زمان در Google Play لغو کنید.</string>
+    <string name="winback_start">شروع %1$d روز رایگان</string>
+</resources>

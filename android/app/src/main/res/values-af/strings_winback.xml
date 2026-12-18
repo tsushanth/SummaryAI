@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Probeer meer bot-tyd %1$d dae gratis</string>
+    <string name="winback_terms">Gratis vir %1$d dae, daarna %2$s per maand. Google Play hef jou betaalmetode wanneer die gratis dae eindig, tensy jy voor dan kanselleer. Kanselleer enige tyd in Google Play.</string>
+    <string name="winback_start">Begin %1$d dae gratis</string>
+</resources>

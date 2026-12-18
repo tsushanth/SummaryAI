@@ -13,6 +13,8 @@ data class OfferCandidate(
     val offerToken: String,
     val offerId: String?,
     val phases: List<OfferPhase>,
+    /** Google Play's offer tags. Offers are told apart by tag, never by their place in the list. */
+    val tags: List<String> = emptyList(),
 )
 
 data class SelectedOffer(
@@ -47,7 +49,9 @@ object OfferSelector {
      * Ties are broken deterministically by offerId then offerToken. Null if no offer has a paid phase.
      */
     fun select(offers: List<OfferCandidate>): SelectedOffer? {
-        val usable = offers.filter { it.hasPaidPhase }
+        // The win-back offer is developer-determined: Google Play returns it to everyone, so it is only ever picked by tag
+        // (WinbackOffer.pick) for an account the server says is eligible.
+        val usable = offers.filter { it.hasPaidPhase && !WinbackOffer.isWinback(it) }
         fun tier(o: OfferCandidate): Int {
             val paid = o.phases.count { it.priceAmountMicros > 0 }
             val free = o.phases.count { it.priceAmountMicros == 0L }

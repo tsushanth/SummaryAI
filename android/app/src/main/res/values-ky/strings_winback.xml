@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Кошумча бот убактысын %1$d күн акысыз сынап көрүңүз</string>
+    <string name="winback_terms">%1$d күн акысыз, андан кийин айына %2$s. Акысыз күндөр бүткөнгө чейин жокко чыгарбасаңыз, Google Play төлөм ыкмаңыздан акы алат. Google Play\'де каалаган убакта жокко чыгарыңыз.</string>
+    <string name="winback_start">%1$d күн акысыз баштоо</string>
+</resources>

@@ -37,6 +37,8 @@ export type SubscriptionPurchaseV2 = {
     productId: string;
     expiryTime?: string;
     autoRenewingPlan?: { autoRenewEnabled?: boolean };
+    /** The offer the purchase was made with (none for the base plan). */
+    offerDetails?: { basePlanId?: string; offerId?: string; offerTags?: string[] };
   }>;
   startTime?: string;
   subscriptionState?:

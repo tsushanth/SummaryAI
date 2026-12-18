@@ -122,16 +122,13 @@ gcloud run deploy summary-ai-backend \
   --set-secrets "SUPABASE_SERVICE_ROLE_KEY=supabase-service-key:latest"
 ```
 
-## Drip email sender and the outreach metrics layer
+## Promo emails: retired
 
-`scripts/send-promo.ts` (the 3-touch drip) is wired to the shared outreach metrics layer (Calldesk `docs/OUTREACH-METRICS.md`). Always on:
-every send carries Resend tags `campaign_id` (`meetingmind-promoN-<yyyymm01>`) and `product`, and every accepted send is written to a
-local ledger (`~/.outreach-ledger/meetingmind.jsonl`, hashes only) so touch 1 skips anyone this product mailed in the last 90 days.
-Behind `OUTREACH_METRICS=1` (default off, set it in the environment of the cron that runs the script, together with `CRON_SECRET`
-and `OUTREACH_EVENT_SECRET`): campaign registration, the layer's dedupe, the bounce circuit breaker (`pause_recommended` stops the
-batch) and `sent` events. All layer calls are fail-open with a 3 s timeout; links are never rewritten by the drip. Enable only after
-`https://calldesk.tech/api/outreach/check` is verified live. `scripts/lib/outreach-metrics.mjs` is a verbatim copy of
-`harness/lib/outreach-metrics/outreach-metrics.mjs` in the ops repo; do not edit it here.
+The MeetingMind drip (`scripts/send-promo.ts`, "MM2024PROMO") was removed on 2026-12-18 (owner decision D6). It emailed a
+`play.google.com/redeem?code=MM2024PROMO` link, but `mm2024promo` was a Play offer id, not a promo code, so the link very likely
+never worked. Its Play offer `mm2024promo` was deactivated the same day. Promo codes are handed out by hand only (press, support,
+giveaways), tested on a real account first. `scripts/lib/outreach-metrics.mjs` and `scripts/lib/unsubscribe.mjs` stay as verbatim
+copies of the ops repo's shared libraries; nothing in this repo sends email with them.
 
 ## Project Structure
 

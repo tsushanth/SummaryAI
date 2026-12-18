@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">სცადეთ ბოტის დამატებითი დრო უფასოდ %1$d დღით</string>
+    <string name="winback_terms">უფასოდ %1$d დღე, შემდეგ თვეში %2$s. თუ უფასო დღეების დასრულებამდე არ გააუქმებთ, Google Play ჩამოგაჭრით თანხას გადახდის მეთოდიდან. გააუქმეთ ნებისმიერ დროს Google Play-ში.</string>
+    <string name="winback_start">დაიწყეთ %1$d დღე უფასოდ</string>
+</resources>

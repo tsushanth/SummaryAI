@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">សាកល្បងពេលវេលាបូតបន្ថែមដោយឥតគិតថ្លៃរយៈពេល %1$d ថ្ងៃ</string>
+    <string name="winback_terms">ឥតគិតថ្លៃ %1$d ថ្ងៃ បន្ទាប់មក %2$s ក្នុងមួយខែ។ Google Play នឹងគិតប្រាក់ពីវិធីបង់ប្រាក់របស់អ្នកនៅពេលថ្ងៃឥតគិតថ្លៃបញ្ចប់ លុះត្រាតែអ្នកបោះបង់មុននោះ។ បោះបង់បានគ្រប់ពេលនៅក្នុង Google Play។</string>
+    <string name="winback_start">ចាប់ផ្ដើម %1$d ថ្ងៃឥតគិតថ្លៃ</string>
+</resources>

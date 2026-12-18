@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Daha fazla bot süresini %1$d gün ücretsiz deneyin</string>
+    <string name="winback_terms">%1$d gün ücretsiz, ardından aylık %2$s. Ücretsiz günler bitmeden iptal etmezseniz Google Play ödeme yönteminizden ücret alır. Google Play\'de istediğiniz zaman iptal edin.</string>
+    <string name="winback_start">%1$d gün ücretsiz başlat</string>
+</resources>

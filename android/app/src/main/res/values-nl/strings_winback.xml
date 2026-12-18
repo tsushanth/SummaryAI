@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Probeer %1$d dagen gratis meer bottijd</string>
+    <string name="winback_terms">%1$d dagen gratis, daarna %2$s per maand. Google Play brengt je betaalmethode in rekening als de gratis dagen voorbij zijn, tenzij je daarvoor opzegt. Zeg op elk moment op in Google Play.</string>
+    <string name="winback_start">Start %1$d dagen gratis</string>
+</resources>

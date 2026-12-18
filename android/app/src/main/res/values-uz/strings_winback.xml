@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Qo‘shimcha bot vaqtini %1$d kun bepul sinab ko‘ring</string>
+    <string name="winback_terms">%1$d kun bepul, keyin oyiga %2$s. Bepul kunlar tugashidan oldin bekor qilmasangiz, Google Play to‘lov usulingizdan pul yechadi. Istalgan vaqtda Google Play’da bekor qiling.</string>
+    <string name="winback_start">%1$d kun bepul boshlash</string>
+</resources>

@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.api.BotAllowance
 import com.kreativekoala.summaryai.data.repository.formatBotCapResetDate
+import com.kreativekoala.summaryai.service.WinbackOffer
 import com.kreativekoala.summaryai.ui.components.MmCard
 import java.util.Locale
 
@@ -39,6 +40,7 @@ fun BotPlanSection(viewModel: BotPlanViewModel) {
             BotPlanOfferDialog(
                 allowance = allowance,
                 price = price,
+                trial = state.trial,
                 busy = state.busy,
                 onBuy = { activity?.let(viewModel::buy) },
                 onDismiss = viewModel::closeOffer,
@@ -93,10 +95,13 @@ internal fun BotPlanOfferDialog(
     busy: Boolean,
     onBuy: () -> Unit,
     onDismiss: () -> Unit,
+    trial: WinbackOffer.Terms? = null,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.bot_plan_title)) },
+        title = {
+            Text(if (trial != null) stringResource(R.string.winback_title, trial.trialDays) else stringResource(R.string.bot_plan_title))
+        },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
@@ -105,11 +110,18 @@ internal fun BotPlanOfferDialog(
                 Text(usedUpText(allowance))
                 Text(stringResource(R.string.bot_plan_includes, allowance.planMinutes, allowance.freeMinutes))
                 Text(stringResource(R.string.bot_plan_still_free))
-                Text(stringResource(R.string.bot_plan_terms, price), style = MaterialTheme.typography.bodySmall)
+                // The win-back terms: the free days, the price after them, that the card is charged unless cancelled, how to cancel.
+                if (trial != null) {
+                    Text(stringResource(R.string.winback_terms, trial.trialDays, trial.price), style = MaterialTheme.typography.bodySmall)
+                } else {
+                    Text(stringResource(R.string.bot_plan_terms, price), style = MaterialTheme.typography.bodySmall)
+                }
             }
         },
         confirmButton = {
-            TextButton(onClick = onBuy, enabled = !busy) { Text(stringResource(R.string.bot_plan_buy, price)) }
+            TextButton(onClick = onBuy, enabled = !busy) {
+                Text(if (trial != null) stringResource(R.string.winback_start, trial.trialDays) else stringResource(R.string.bot_plan_buy, price))
+            }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.bot_plan_not_now)) }

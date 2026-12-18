@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Қосымша бот уақытын %1$d күн тегін байқап көріңіз</string>
+    <string name="winback_terms">%1$d күн тегін, содан кейін айына %2$s. Тегін күндер біткенге дейін бас тартпасаңыз, Google Play төлем әдісіңізден ақы алады. Google Play-де кез келген уақытта бас тартыңыз.</string>
+    <string name="winback_start">%1$d күн тегін бастау</string>
+</resources>

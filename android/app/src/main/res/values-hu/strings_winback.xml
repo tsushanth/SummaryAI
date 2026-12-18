@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Próbáljon ki több botidőt ingyen %1$d napig</string>
+    <string name="winback_terms">%1$d napig ingyenes, utána havi %2$s. A Google Play az ingyenes napok végén megterheli a fizetési módját, hacsak előtte le nem mondja. Bármikor lemondhatja a Google Playen.</string>
+    <string name="winback_start">%1$d ingyenes nap indítása</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Provo më shumë kohë për botin falas për %1$d ditë</string>
+    <string name="winback_terms">Falas për %1$d ditë, pastaj %2$s në muaj. Google Play tarifon metodën tënde të pagesës kur mbarojnë ditët falas, përveç nëse anulon para kësaj. Anulo në çdo kohë në Google Play.</string>
+    <string name="winback_start">Fillo %1$d ditë falas</string>
+</resources>

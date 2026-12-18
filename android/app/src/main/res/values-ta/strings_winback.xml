@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d நாட்களுக்கு கூடுதல் பாட் நேரத்தை இலவசமாக முயற்சிக்கவும்</string>
+    <string name="winback_terms">%1$d நாட்கள் இலவசம், பிறகு மாதம் %2$s. இலவச நாட்கள் முடிவதற்கு முன் ரத்துசெய்யாவிட்டால் Google Play உங்கள் கட்டண முறையில் கட்டணம் வசூலிக்கும். Google Play இல் எப்போது வேண்டுமானாலும் ரத்துசெய்யலாம்.</string>
+    <string name="winback_start">%1$d நாட்கள் இலவசமாகத் தொடங்கு</string>
+</resources>

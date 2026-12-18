@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d ದಿನಗಳವರೆಗೆ ಹೆಚ್ಚಿನ ಬಾಟ್ ಸಮಯವನ್ನು ಉಚಿತವಾಗಿ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="winback_terms">%1$d ದಿನಗಳು ಉಚಿತ, ನಂತರ ತಿಂಗಳಿಗೆ %2$s. ಉಚಿತ ದಿನಗಳು ಮುಗಿಯುವ ಮೊದಲು ರದ್ದುಗೊಳಿಸದಿದ್ದರೆ Google Play ನಿಮ್ಮ ಪಾವತಿ ವಿಧಾನಕ್ಕೆ ಶುಲ್ಕ ವಿಧಿಸುತ್ತದೆ. Google Play ನಲ್ಲಿ ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದುಗೊಳಿಸಿ.</string>
+    <string name="winback_start">%1$d ದಿನಗಳ ಉಚಿತ ಪ್ರಾರಂಭಿಸಿ</string>
+</resources>

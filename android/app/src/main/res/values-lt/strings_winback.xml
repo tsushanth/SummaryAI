@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Išbandykite daugiau roboto laiko nemokamai %1$d d.</string>
+    <string name="winback_terms">Nemokamai %1$d d., vėliau %2$s per mėnesį. Jei neatšauksite prieš pasibaigiant nemokamoms dienoms, Google Play nuskaičiuos mokestį iš jūsų mokėjimo būdo. Atšaukite bet kada „Google Play“.</string>
+    <string name="winback_start">Pradėti %1$d d. nemokamai</string>
+</resources>

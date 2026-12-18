@@ -59,6 +59,10 @@ interface BotPlanPurchases {
     suspend fun buy(activity: Activity, productId: String): Boolean
     /** A plan this Google account already holds, so one the server has not seen can be confirmed. */
     suspend fun owned(): StoreAnswer.Bought?
+    /** The win-back offer's free days and later price, or null when Google Play does not offer it here. */
+    suspend fun winbackTerms(productId: String): WinbackOffer.Terms? = null
+    /** Opens Google Play's purchase screen for the win-back offer. False when it could not be opened. */
+    suspend fun buyWinback(activity: Activity, productId: String): Boolean = false
 }
 
 class PlayBotPlanPurchases @Inject constructor(
@@ -76,4 +80,11 @@ class PlayBotPlanPurchases @Inject constructor(
     }
 
     override suspend fun owned(): StoreAnswer.Bought? = billing.ownedBotPlan()
+
+    override suspend fun winbackTerms(productId: String): WinbackOffer.Terms? = billing.winbackTerms(productId)
+
+    override suspend fun buyWinback(activity: Activity, productId: String): Boolean {
+        val userId = tokens.userId ?: return false
+        return billing.launchWinbackPurchase(activity, productId, accountHash(userId))
+    }
 }

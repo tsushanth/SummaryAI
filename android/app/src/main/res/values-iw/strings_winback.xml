@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">נסו זמן בוט נוסף בחינם למשך %1$d ימים</string>
+    <string name="winback_terms">חינם למשך %1$d ימים, ואחר כך %2$s לחודש. Google Play יחייב את אמצעי התשלום שלך בסוף הימים החינמיים, אלא אם תבטל לפני כן. אפשר לבטל בכל עת ב-Google Play.</string>
+    <string name="winback_start">התחלת %1$d ימים בחינם</string>
+</resources>
