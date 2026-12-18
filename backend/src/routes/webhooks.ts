@@ -16,7 +16,7 @@ import { finalizeBotRecording } from '../services/recallService.js';
 import { runIsClosedByDeletion } from '../services/recallMediaDeletion.js';
 import { triggerProcessing } from '../services/processingService.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
-import { NOT_ADMITTED_SUB_CODES, recallStatusDetail } from '../lib/recallStatus.js';
+import { NOT_ADMITTED_SUB_CODES, recallStatusDetail, BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { failNeverRecordedRun } from '../services/botFailure.js';
 import { queueInsightGeneration } from '../services/liveInsightsService.js';
 import { grantCredits, endSessionsIfBotGone } from '../services/coachingService.js';
@@ -95,6 +95,12 @@ function legacyVerifyRecallSignature(
   }
 }
 
+/** True when the event's bot carries the metadata RecallService.createBot puts on every Meeting Mind bot. */
+export function isOwnBot(data: unknown): boolean {
+  const bot = (data as { bot?: { metadata?: Record<string, unknown> | null } } | null)?.bot;
+  return bot?.metadata?.[BOT_METADATA_KEY] === BOT_METADATA_APP;
+}
+
 /** Bot events after which the bot may be gone for good. */
 const BOT_OVER_EVENTS = new Set([
   'bot.call_ended', 'bot.done', 'bot.fatal', 'bot.recording_permission_denied',
@@ -158,8 +164,17 @@ router.post('/recall', async (req: Request, res: Response) => {
       .single();
 
     if (botError || !botRun) {
-      console.error(`[Webhook] Bot run not found for Recall bot ${botId}`);
-      res.status(404).json({ error: 'Bot run not found' });
+      // The Recall workspace is shared with ScribeAI, so this endpoint also gets its bots, and bots of deleted meetings.
+      // A 404 makes Svix retry each event 8 times over a day, and an endpoint that only fails for 5 days is disabled,
+      // which would silently drop every Meeting Mind bot after a quiet week. Only our own bot (metadata.app, set by
+      // RecallService.createBot) gets a 404: its joining_call can arrive before the bot_runs row is written, and the retry heals that.
+      if (isOwnBot(data)) {
+        console.warn(`[Webhook] Bot run not found yet for our Recall bot ${botId}; asking for a retry`);
+        res.status(404).json({ error: 'Bot run not found' });
+        return;
+      }
+      console.log(`[Webhook] ${event} ignored: Recall bot ${botId} is not a Meeting Mind bot run`);
+      res.json({ ok: true, ignored: true });
       return;
     }
 

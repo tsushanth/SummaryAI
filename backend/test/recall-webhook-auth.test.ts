@@ -109,11 +109,12 @@ describe('Recall routes over HTTP (phase 1: accept + log, but legacy rejections 
     expect(alerts).toEqual([]);
   });
 
-  it('/recall: unsigned still reaches the handler (404 bot-run-not-found from the mocked DB, not 401) and is logged unverified', async () => {
+  it('/recall: unsigned still reaches the handler (200 ignored for a bot with no run in the mocked DB, not 401) and is logged unverified', async () => {
     const base = await start();
     const raw = JSON.stringify({ event: 'bot.done', data: { bot_id: 'b1' } });
     const res = await post(base, '/v1/webhooks/recall', raw);
-    expect(res.status).toBe(404);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ ok: true, ignored: true });
     expect(alerts).toContain('webhook_auth_recall:NO_SIGNATURE_HEADERS');
   });
 
@@ -129,7 +130,7 @@ describe('Recall routes over HTTP (phase 1: accept + log, but legacy rejections 
     const base = await start();
     const raw = '{"event": "bot.done",  "data": {"bot_id": "b1"}}';
     const res = await post(base, '/v1/webhooks/recall', raw, nowSig(raw));
-    expect(res.status).toBe(404); // reached the handler; bot run not found in the mock
+    expect(res.status).toBe(200); // reached the handler; no bot run in the mock, not our bot, so ignored
     const lines = vi.mocked(console.log).mock.calls.map((c) => String(c[0])).filter((l) => l.includes('"event":"webhook_auth"'));
     expect(JSON.parse(lines[0]!)).toMatchObject({ outcome: 'ok' });
   });
