@@ -31,8 +31,11 @@ android {
         applicationId = "com.kreativekoala.meetingmind"
         minSdk = 26
         targetSdk = 36
-        versionCode = 83
-        versionName = "1.7.30"
+        versionCode = 84
+        versionName = "1.7.31"
+        // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
+        // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_MEETINGMIND -a app-lifecycle -w)"
+        buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -127,6 +130,8 @@ android {
 }
 
 dependencies {
+    // UserSignalKit: the exit and check-in questions (feedback/ExitFeedback.kt)
+    implementation(project(":usersignal"))
     // Core Android
     implementation(libs.androidx.core.ktx)
     implementation("androidx.appcompat:appcompat:1.7.0")
@@ -216,4 +221,12 @@ dependencies {
 
     // RatingKit (Play In-App Review wrapper)
     implementation(project(":ratingkit"))
+}
+
+// A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.
+val exitFeedbackKeyForRelease = (project.findProperty("exitFeedbackKey") as String?).orEmpty()
+tasks.matching { it.name == "bundleRelease" }.configureEach {
+    doFirst {
+        if (exitFeedbackKeyForRelease.isBlank()) throw GradleException("exitFeedbackKey is not set (Keychain LIFECYCLE_KEY_MEETINGMIND, account app-lifecycle)")
+    }
 }

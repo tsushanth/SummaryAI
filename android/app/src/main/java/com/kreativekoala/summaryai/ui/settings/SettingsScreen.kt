@@ -182,6 +182,13 @@ fun SettingsScreen(
                 )
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
                 SettingsItem(
+                    icon = Icons.Default.Feedback,
+                    title = "Send feedback",
+                    subtitle = "What is not working for you?",
+                    onClick = { com.kreativekoala.summaryai.feedback.ExitFeedback.onSettingsFeedback(context) }
+                )
+                HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                SettingsItem(
                     icon = Icons.Default.Email,
                     title = stringResource(R.string.contact_us),
                     onClick = {

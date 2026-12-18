@@ -121,6 +121,8 @@ class SettingsViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = {
+                    // "Why are you leaving?" (once, dismissible); the dialog sits at the app root, so the sign-out does not close it.
+                    com.kreativekoala.summaryai.feedback.ExitFeedback.onAccountDeleted(context)
                     _uiState.value = _uiState.value.copy(
                         isDeleting = false,
                         signedOut = true
