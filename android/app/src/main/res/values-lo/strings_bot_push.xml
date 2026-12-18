@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">ບອດປະຊຸມ</string>
+    <string name="bot_push_waiting_title">ໃຫ້ບອດຂອງທ່ານເຂົ້າ</string>
+    <string name="bot_push_waiting_body">ບອດ Meeting Mind ຂອງທ່ານກຳລັງລໍຖ້າໃຫ້ຮັບເຂົ້າ %1$s.</string>
+    <string name="bot_push_waiting_body_generic">ບອດ Meeting Mind ຂອງທ່ານກຳລັງລໍຖ້າໃຫ້ຮັບເຂົ້າກອງປະຊຸມຂອງທ່ານ.</string>
+    <string name="zoom_no_passcode_warning">ລິ້ງ Zoom ນີ້ບໍ່ມີລະຫັດຜ່ານ. ຖ້າກອງປະຊຸມຕ້ອງການ, ບອດຈະເຂົ້າຮ່ວມບໍ່ໄດ້. ສຳເນົາລິ້ງເຊີນທີ່ມີລະຫັດຜ່ານ.</string>
+</resources>

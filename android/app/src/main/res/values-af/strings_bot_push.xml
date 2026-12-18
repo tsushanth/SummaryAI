@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Vergaderbot</string>
+    <string name="bot_push_waiting_title">Laat jou bot in</string>
+    <string name="bot_push_waiting_body">Jou Meeting Mind-bot wag om tot %1$s toegelaat te word.</string>
+    <string name="bot_push_waiting_body_generic">Jou Meeting Mind-bot wag om tot jou vergadering toegelaat te word.</string>
+    <string name="zoom_no_passcode_warning">Hierdie Zoom-skakel het geen wagkode nie. As die vergadering een nodig het, kan die bot nie aansluit nie. Kopieer die uitnodigingskakel wat die wagkode insluit.</string>
+</resources>

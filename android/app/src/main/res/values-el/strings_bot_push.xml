@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot συσκέψεων</string>
+    <string name="bot_push_waiting_title">Αφήστε το bot να μπει</string>
+    <string name="bot_push_waiting_body">Το bot του Meeting Mind περιμένει να γίνει δεκτό στη σύσκεψη %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Το bot του Meeting Mind περιμένει να γίνει δεκτό στη σύσκεψή σας.</string>
+    <string name="zoom_no_passcode_warning">Αυτός ο σύνδεσμος Zoom δεν έχει κωδικό πρόσβασης. Αν η σύσκεψη χρειάζεται κωδικό, το bot δεν μπορεί να συνδεθεί. Αντιγράψτε τον σύνδεσμο πρόσκλησης που περιέχει τον κωδικό.</string>
+</resources>

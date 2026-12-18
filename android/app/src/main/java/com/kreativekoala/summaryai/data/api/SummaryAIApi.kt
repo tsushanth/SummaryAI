@@ -12,6 +12,14 @@ import retrofit2.http.*
  */
 interface SummaryAIApi {
 
+    // MARK: - Push notifications (backend/src/routes/pushTokens.ts)
+
+    @POST("api/push-tokens")
+    suspend fun registerPushToken(@Body request: PushTokenRequest): Response<Unit>
+
+    @HTTP(method = "DELETE", path = "api/push-tokens", hasBody = true)
+    suspend fun deletePushToken(@Body request: PushTokenRequest): Response<Unit>
+
     // MARK: - Health
 
     @GET("health")
@@ -398,3 +406,6 @@ interface SummaryAIApi {
     @GET("api/search")
     suspend fun searchRecordings(@Query("q") query: String, @Query("limit") limit: Int = 50): SearchResponse
 }
+
+/** A device's FCM token. Only Android sends it, so platform is fixed. */
+data class PushTokenRequest(val token: String, val platform: String = "android")

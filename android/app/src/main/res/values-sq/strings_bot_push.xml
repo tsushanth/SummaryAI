@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot takimesh</string>
+    <string name="bot_push_waiting_title">Lejoni botin të hyjë</string>
+    <string name="bot_push_waiting_body">Boti juaj Meeting Mind po pret të pranohet në %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Boti juaj Meeting Mind po pret të pranohet në takimin tuaj.</string>
+    <string name="zoom_no_passcode_warning">Kjo lidhje Zoom nuk ka kod kalimi. Nëse takimi kërkon një, boti nuk mund të bashkohet. Kopjoni lidhjen e ftesës që përmban kodin.</string>
+</resources>

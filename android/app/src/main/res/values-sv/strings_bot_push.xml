@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Mötesbot</string>
+    <string name="bot_push_waiting_title">Släpp in din bot</string>
+    <string name="bot_push_waiting_body">Din Meeting Mind-bot väntar på att släppas in i %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Din Meeting Mind-bot väntar på att släppas in i ditt möte.</string>
+    <string name="zoom_no_passcode_warning">Den här Zoom-länken har inget lösenord. Om mötet kräver ett kan boten inte delta. Kopiera inbjudningslänken som innehåller lösenordet.</string>
+</resources>

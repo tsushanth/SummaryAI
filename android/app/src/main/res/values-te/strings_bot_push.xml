@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">మీటింగ్ బాట్</string>
+    <string name="bot_push_waiting_title">మీ బాట్‌ను లోపలికి అనుమతించండి</string>
+    <string name="bot_push_waiting_body">మీ Meeting Mind బాట్ %1$sలోకి ప్రవేశం కోసం వేచి ఉంది.</string>
+    <string name="bot_push_waiting_body_generic">మీ Meeting Mind బాట్ మీ మీటింగ్‌లోకి ప్రవేశం కోసం వేచి ఉంది.</string>
+    <string name="zoom_no_passcode_warning">ఈ Zoom లింక్‌లో పాస్‌కోడ్ లేదు. మీటింగ్‌కు అది అవసరమైతే, బాట్ చేరలేదు. పాస్‌కోడ్ ఉన్న ఆహ్వాన లింక్‌ను కాపీ చేయండి.</string>
+</resources>

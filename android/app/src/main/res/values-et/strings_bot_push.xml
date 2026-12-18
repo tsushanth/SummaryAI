@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Koosolekubot</string>
+    <string name="bot_push_waiting_title">Laske bot sisse</string>
+    <string name="bot_push_waiting_body">Teie Meeting Mindi bot ootab, et ta lastaks sisse: %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Teie Meeting Mindi bot ootab, et ta lastaks teie koosolekule.</string>
+    <string name="zoom_no_passcode_warning">Sellel Zoomi lingil pole pääsukoodi. Kui koosolek seda nõuab, ei saa bot liituda. Kopeerige kutse link, milles on pääsukood.</string>
+</resources>

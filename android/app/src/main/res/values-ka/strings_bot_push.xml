@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">შეხვედრის ბოტი</string>
+    <string name="bot_push_waiting_title">შეუშვით ბოტი</string>
+    <string name="bot_push_waiting_body">თქვენი Meeting Mind ბოტი ელოდება, რომ შეუშვან %1$s-ში.</string>
+    <string name="bot_push_waiting_body_generic">თქვენი Meeting Mind ბოტი ელოდება, რომ შეუშვან თქვენს შეხვედრაში.</string>
+    <string name="zoom_no_passcode_warning">ამ Zoom ბმულს პაროლი არ აქვს. თუ შეხვედრას სჭირდება, ბოტი ვერ შეუერთდება. დააკოპირეთ მოწვევის ბმული, რომელიც პაროლს შეიცავს.</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot riunioni</string>
+    <string name="bot_push_waiting_title">Fai entrare il tuo bot</string>
+    <string name="bot_push_waiting_body">Il tuo bot di Meeting Mind è in attesa di essere ammesso a %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Il tuo bot di Meeting Mind è in attesa di essere ammesso alla riunione.</string>
+    <string name="zoom_no_passcode_warning">Questo link Zoom non ha un passcode. Se la riunione lo richiede, il bot non potrà partecipare. Copia il link di invito che include il passcode.</string>
+</resources>

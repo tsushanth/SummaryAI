@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bileretako bota</string>
+    <string name="bot_push_waiting_title">Utzi botari sartzen</string>
+    <string name="bot_push_waiting_body">Zure Meeting Mind bota %1$s bileran onartzeko zain dago.</string>
+    <string name="bot_push_waiting_body_generic">Zure Meeting Mind bota zure bileran onartzeko zain dago.</string>
+    <string name="zoom_no_passcode_warning">Zoom esteka honek ez du pasakoderik. Bilerak behar badu, botak ezin izango du sartu. Kopiatu pasakodea duen gonbidapen-esteka.</string>
+</resources>

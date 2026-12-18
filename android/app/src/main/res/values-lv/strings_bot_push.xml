@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Sapulču robots</string>
+    <string name="bot_push_waiting_title">Ielaidiet savu robotu</string>
+    <string name="bot_push_waiting_body">Jūsu Meeting Mind robots gaida, kad to ielaistu %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Jūsu Meeting Mind robots gaida, kad to ielaistu jūsu sapulcē.</string>
+    <string name="zoom_no_passcode_warning">Šajā Zoom saitē nav piekļuves koda. Ja sapulcei tas ir vajadzīgs, robots nevarēs pievienoties. Nokopējiet ielūguma saiti, kurā ir piekļuves kods.</string>
+</resources>

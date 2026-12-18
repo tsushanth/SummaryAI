@@ -18,6 +18,7 @@ import { triggerProcessing } from '../services/processingService.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
 import { NOT_ADMITTED_SUB_CODES, recallStatusDetail, BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { failNeverRecordedRun } from '../services/botFailure.js';
+import { scheduleWaitingRoomPush } from '../services/pushNotifications.js';
 import { queueInsightGeneration } from '../services/liveInsightsService.js';
 import { grantCredits, endSessionsIfBotGone } from '../services/coachingService.js';
 import { reportAlert } from '../lib/alerts.js';
@@ -207,6 +208,8 @@ router.post('/recall', async (req: Request, res: Response) => {
 
       case 'bot.in_waiting_room':
         await handleBotInWaitingRoom(botRun);
+        // Tell the user to let the bot in, if it is still waiting a little later (one push per run; never throws).
+        if (botRun.status !== 'failed') scheduleWaitingRoomPush(botRun.id, meeting);
         break;
 
       case 'bot.in_call_recording':

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Vergaderbot</string>
+    <string name="bot_push_waiting_title">Laat je bot binnen</string>
+    <string name="bot_push_waiting_body">Je Meeting Mind-bot wacht om te worden toegelaten tot %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Je Meeting Mind-bot wacht om te worden toegelaten tot je vergadering.</string>
+    <string name="zoom_no_passcode_warning">Deze Zoom-link heeft geen toegangscode. Als de vergadering er een vereist, kan de bot niet deelnemen. Kopieer de uitnodigingslink met de toegangscode.</string>
+</resources>

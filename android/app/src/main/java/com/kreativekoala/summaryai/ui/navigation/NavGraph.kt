@@ -147,6 +147,9 @@ fun MeetingMindNavGraph(
     // Set by the quick-settings tile / home-screen widget; consumed once.
     startRecordingRequested: Boolean = false,
     onStartRecordingHandled: () -> Unit = {},
+    // A tap on a meeting-bot notification: open that recording once signed in; consumed once.
+    openRecordingId: String? = null,
+    onOpenRecordingHandled: () -> Unit = {},
     phoneEnabled: Boolean = false,
     // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
     calendarReturnPending: Boolean = false,
@@ -218,6 +221,14 @@ fun MeetingMindNavGraph(
     LaunchedEffect(calendarReturnPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
         if (calendarReturnPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
             navController.navigate(Screen.CalendarIntegration.route) { launchSingleTop = true }
+        }
+    }
+
+    LaunchedEffect(openRecordingId, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        val id = openRecordingId ?: return@LaunchedEffect
+        if (graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.RecordingDetail.createRoute(id)) { launchSingleTop = true }
+            onOpenRecordingHandled()
         }
     }
 

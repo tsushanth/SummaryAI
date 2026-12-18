@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot de reunions</string>
+    <string name="bot_push_waiting_title">Deixa entrar el bot</string>
+    <string name="bot_push_waiting_body">El teu bot de Meeting Mind espera que l’admetin a %1$s.</string>
+    <string name="bot_push_waiting_body_generic">El teu bot de Meeting Mind espera que l’admetin a la reunió.</string>
+    <string name="zoom_no_passcode_warning">Aquest enllaç de Zoom no té codi d’accés. Si la reunió en necessita un, el bot no hi podrà entrar. Copia l’enllaç d’invitació que inclou el codi.</string>
+</resources>

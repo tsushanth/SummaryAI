@@ -15,8 +15,20 @@ test('a Zoom link without pwd= warns', () => {
   }
 });
 
+test('a vanity subdomain without pwd= warns, with pwd= does not; the warning is the owner\'s wording', () => {
+  assert.equal(zoomLinkWarning('https://company.zoom.us/j/98765432100'), ZOOM_NO_PASSCODE_WARNING);
+  assert.equal(zoomLinkWarning('https://company.zoom.us/j/98765432100?pwd=xyz'), null);
+  assert.equal(ZOOM_NO_PASSCODE_WARNING, "This Zoom link has no passcode. If the meeting needs one, the bot can't join. Copy the invite link that includes the passcode.");
+});
+
+test('Zoom links that are not /j/ or /my/ (webinars, registration) never warn: they can rightly have no passcode', () => {
+  for (const url of ['https://zoom.us/w/12345678901', 'https://us02web.zoom.us/webinar/register/WN_abc', 'https://zoom.us/s/12345678901']) {
+    assert.equal(zoomLinkWarning(url), null, url);
+  }
+});
+
 test('invite links, other platforms, look-alike hosts and non-URLs do not warn', () => {
-  for (const url of ['https://us05web.zoom.us/j/12345678901?pwd=AbC.1', 'https://meet.google.com/abc-defg-hij', 'https://notzoom.us/j/1', 'https://zoom.us.example.com/j/1', 'zoom']) {
+  for (const url of ['https://us05web.zoom.us/j/12345678901?pwd=AbC.1', 'https://meet.google.com/abc-defg-hij', 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_x', 'https://notzoom.us/j/1', 'https://zoom.us.example.com/j/1', 'zoom']) {
     assert.equal(zoomLinkWarning(url), null, url);
   }
 });

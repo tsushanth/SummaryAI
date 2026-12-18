@@ -95,6 +95,14 @@ describe('webhooks', () => {
     });
   }
 
+  // Owner, 2026-12-18: signed-in Meet bots wait until real users hit this; the exact code on bot_runs is what gets counted
+  // (select count(*) from bot_runs where error_code = 'meeting_requires_sign_in').
+  it('bot.fatal meeting_requires_sign_in is stored on the bot run with that exact code', async () => {
+    const { botRun } = seed();
+    expect(await post(event('bot.fatal', 'meeting_requires_sign_in'))).toBe(200);
+    expect(botRun).toMatchObject({ status: 'failed', error_code: 'meeting_requires_sign_in', error_message: 'meeting_requires_sign_in' });
+  });
+
   it('bot.fatal without a sub_code stores a generic code', async () => {
     const { rec, botRun } = seed();
     await post(event('bot.fatal', null));

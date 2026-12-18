@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">会議ボット</string>
+    <string name="bot_push_waiting_title">ボットを入室させてください</string>
+    <string name="bot_push_waiting_body">Meeting Mind ボットが「%1$s」への入室許可を待っています。</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind ボットが会議への入室許可を待っています。</string>
+    <string name="zoom_no_passcode_warning">この Zoom リンクにはパスコードがありません。会議にパスコードが必要な場合、ボットは参加できません。パスコードを含む招待リンクをコピーしてください。</string>
+</resources>

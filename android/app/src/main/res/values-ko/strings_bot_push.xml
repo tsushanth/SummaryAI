@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">회의 봇</string>
+    <string name="bot_push_waiting_title">봇을 입장시켜 주세요</string>
+    <string name="bot_push_waiting_body">Meeting Mind 봇이 %1$s 입장 허락을 기다리고 있습니다.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind 봇이 회의 입장 허락을 기다리고 있습니다.</string>
+    <string name="zoom_no_passcode_warning">이 Zoom 링크에는 암호가 없습니다. 회의에 암호가 필요하면 봇이 참가할 수 없습니다. 암호가 포함된 초대 링크를 복사하세요.</string>
+</resources>

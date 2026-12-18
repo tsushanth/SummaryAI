@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Görüş botu</string>
+    <string name="bot_push_waiting_title">Botunuzu içəri buraxın</string>
+    <string name="bot_push_waiting_body">Meeting Mind botunuz %1$s görüşünə buraxılmağı gözləyir.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind botunuz görüşünüzə buraxılmağı gözləyir.</string>
+    <string name="zoom_no_passcode_warning">Bu Zoom linkində parol kodu yoxdur. Görüş onu tələb edirsə, bot qoşula bilməz. Parol kodunu ehtiva edən dəvət linkini kopyalayın.</string>
+</resources>
