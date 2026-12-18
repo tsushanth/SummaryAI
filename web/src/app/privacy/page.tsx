@@ -14,7 +14,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-background text-foreground py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-15</p>
+        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-18</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -58,6 +58,7 @@ export default function PrivacyPage() {
             <li>Generate AI-powered summaries, action items, and Q&amp;A from your transcripts</li>
             <li>Join meetings and place calls that you ask for</li>
             <li>Send account emails and emails you ask us to send</li>
+            <li>Email you about new features; you can unsubscribe at any time</li>
             <li>Fix errors and understand how the app and website are used</li>
           </ul>
         </section>
