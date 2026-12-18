@@ -7,6 +7,11 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v103 | `registry.fly.io/summary-ai-backend:deployment-01MA53MFGH4GJV3M4HQVCS92J2` | `origin/main` at `fef212f1` (#255; build inputs `backend/{package.json,package-lock.json,tsconfig.json,src}` equal to origin/main; main since then only adds SQL migrations under `backend/supabase/` (#256), which are not in the image) | 2026-12-18 17:36 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v62 | `registry.fly.io/meeting-mind-web:deployment-01MA5FYSJ52QFYFPMMR7KEG0DA` | `origin/main` at `15e7172` (#268, by the web-deploy workflow run 50389277902) | 2026-12-18 21:17 (UTC) |
 
+## 2026-12-18 Play store listing: en-US full description (committed)
+- Play store listing, en-US full description updated (committed). Prior text of every locale and the exact change: docs/play-listing-history/2026-12-18-before.json and 2026-12-18-change.md. No build or track change.
+- committed through the Android Publisher API on 2026-12-18 (edit 01375256896624603308, commit with changesInReviewBehavior=ERROR_IF_IN_REVIEW); en-US read back from Play equal to the new text, every other locale unchanged. Google reviews listing changes before the store shows them.
+- Only the main store listing's en-US fullDescription was written (one short-lived edit, nothing else in it). Custom store listings were not touched.
+
 ## 2026-12-18 21:17 (UTC) Privacy: feature emails sentence, web v62 (#268)
 - What (#268): /privacy "How We Use Your Information" adds "Email you about new features; you can unsubscribe at any time"; Last updated 2026-12-18. Owner approved 2026-12-18 ~13:10 PT so feature emails can be sent. Text only.
 - Deployed by the web-deploy workflow (run 50389277902, success) on the push of origin/main `15e717291b7af79064599827321e33c6d9f6632c` (squash of #268). Release v62, image `deployment-01MA5FYSJ52QFYFPMMR7KEG0DA`.
