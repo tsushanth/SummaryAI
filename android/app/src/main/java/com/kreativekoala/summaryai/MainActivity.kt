@@ -71,8 +71,14 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         resumes++
+        com.kreativekoala.summaryai.feedback.ExitFeedback.onVisible(this, true)
         // Show Play billing in-app messages (subscription management, lapsed sub recovery)
         billingManager.showInAppMessages(this)
+    }
+
+    override fun onPause() {
+        com.kreativekoala.summaryai.feedback.ExitFeedback.onVisible(this, false)
+        super.onPause()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,6 +94,8 @@ class MainActivity : AppCompatActivity() {
 
         // RatingKit records the first open. It never asks here: see ReviewAsk.
         RatingKit.trackAppOpen(this)
+        // Exit and check-in questions: "What kept you away?" after 14+ days away (asked once, dismissible).
+        if (savedInstanceState == null) com.kreativekoala.summaryai.feedback.ExitFeedback.onColdStart(this)
 
         // Initialize billing (connects to Play Billing, loads products, checks existing purchases)
         billingManager.initialize()
@@ -105,6 +113,8 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
+                    // The exit / check-in question, if one is pending (a dialog window, so it sits above any screen).
+                    com.kreativekoala.summaryai.feedback.ExitFeedbackHost()
                     val authState by authService.authState.collectAsState()
 
                     if (authState.isLoading) {
