@@ -7,6 +7,7 @@ import android.util.Log
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
 import com.kreativekoala.summaryai.BuildConfig
+import com.kreativekoala.summaryai.data.local.TokenManager
 import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
 import com.kreativekoala.summaryai.util.TestInstall
 import okhttp3.Call
@@ -75,6 +76,7 @@ object ActivationBootstrap {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences(ActivationTracker.PREFS_NAME, Context.MODE_PRIVATE)
         val tracker = ActivationTracker(prefs, FirebaseActivationSink)
+        appContext = app
         Activation.install(tracker)
         val kind = try {
             val info = app.packageManager.getPackageInfo(app.packageName, 0)
@@ -86,7 +88,23 @@ object ActivationBootstrap {
         )
     }
 
-    private val stepClient by lazy { OkHttpClient() }
+    @Volatile private var appContext: Context? = null
+    // Built on first send (an OkHttp thread), not in Application.onCreate: the encrypted store is slow to open.
+    private val tokens: TokenManager? by lazy { appContext?.let { try { TokenManager(it) } catch (_: Exception) { null } } }
+
+    /** Signed-in users' events carry their access token so the server fills `user_id`; runs on OkHttp's thread. */
+    private val stepClient by lazy {
+        OkHttpClient.Builder().addInterceptor { chain ->
+            val header = try {
+                val t = tokens ?: return@addInterceptor chain.proceed(chain.request())
+                stepAuthHeader(t.accessToken, t.tokenExpiry, System.currentTimeMillis())
+            } catch (_: Exception) { null }
+            chain.proceed(
+                if (header == null) chain.request()
+                else chain.request().newBuilder().header("Authorization", header).build()
+            )
+        }.build()
+    }
 
     private fun postStep(json: String) {
         val request = Request.Builder()
