@@ -19,6 +19,7 @@ import { buildIngestUrl, liveSttEnvFrom, mintLiveSttRef, planLiveStt } from '../
 import { assertAdmitted, sonioxHasCapacity } from '../lib/liveSttAdmission.js';
 import { inc, logEvent } from '../lib/liveSttMetrics.js';
 import { planVoiceAssistant } from './voiceAssistant/recallIntegration.js';
+import { BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { isMissingColumn } from './meetingLanguage.js';
 import {
   languageToStore,
@@ -208,6 +209,8 @@ export class RecallService {
           : {}),
       },
       recording_config: recordingConfig,
+      // Lets the webhook tell our bots from ScribeAI's in the shared workspace (routes/webhooks.ts isOwnBot).
+      metadata: { [BOT_METADATA_KEY]: BOT_METADATA_APP },
     };
 
     // Only add join_at if specified (for scheduled bots)

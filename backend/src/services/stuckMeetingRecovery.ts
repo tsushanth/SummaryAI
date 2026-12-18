@@ -15,7 +15,7 @@ import { randomUUID } from 'node:crypto';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { finalizeBotRecording, RecallService } from './recallService.js';
 import { failNeverRecordedRun, type FailableRun } from './botFailure.js';
-import { neverRecordedOutcome } from '../lib/recallStatus.js';
+import { neverRecordedOutcome, finishedRecordingOutcome } from '../lib/recallStatus.js';
 import { reportRecordingFailureById, botFailureCode } from '../lib/recordingFailure.js';
 import type { BotRun, Meeting } from '../types/meetings.js';
 import { registerLoop, runLoopPass, reportLoopScanError } from '../lib/loopMonitor.js';
@@ -451,6 +451,87 @@ export async function reconcileStuckBotRecordings(): Promise<void> {
   }
 }
 
+/** A run in a live status this long without any change is checked against Recall (its status webhooks may be lost). */
+export const SILENT_BOT_RUN_MS = 20 * 60 * 1000;
+/** Older runs are left to expireStaleBotRuns: Recall's media is gone by then anyway. */
+export const SILENT_BOT_RUN_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const LIVE_RUN_STATUSES = ['pending', 'joining', 'in_call', 'recording'];
+
+/**
+ * Recall's status webhooks are the only thing that moves a run out of pending/joining/in_call/recording. When they are lost
+ * (stale webhook endpoint in May-June 2026: 7 bots recorded meetings that were never stored), the run used to wait 24 h and
+ * then be failed with STATUS_NEVER_REPORTED, recording and all. Instead, after SILENT_BOT_RUN_MS of silence, ask Recall:
+ * - finished after recording: the run goes to `processing` and its pending recording to `uploading`, so
+ *   reconcileStuckBotRecordings stores it on its next pass, exactly as when only recording.done was lost;
+ * - finished without recording: failed with Recall's reason (closeIfNeverRecorded);
+ * - still running, or Recall does not know the bot: left alone.
+ * Returns the number of runs moved on.
+ */
+export async function reconcileSilentBotRuns(now: number = Date.now()): Promise<number> {
+  const { data: silent, error } = await supabaseAdmin
+    .from('bot_runs')
+    .select('id, meeting_id, recall_bot_id, created_at, joined_at, left_at')
+    .in('status', LIVE_RUN_STATUSES)
+    .lt('updated_at', new Date(now - SILENT_BOT_RUN_MS).toISOString())
+    .gte('created_at', new Date(now - SILENT_BOT_RUN_MAX_AGE_MS).toISOString())
+    .limit(50);
+  if (error) {
+    console.error(`${BOT_RUN_TAG} silent run scan failed:`, error.message);
+    reportLoopScanError('BotRecordingReconciler');
+    return 0;
+  }
+
+  let moved = 0;
+  for (const run of (silent ?? []) as Array<FailableRun & { recall_bot_id: string | null; joined_at: string | null; left_at: string | null }>) {
+    if (!run.recall_bot_id) continue;
+    try {
+      const bot = await RecallService.getBot(run.recall_bot_id);
+      const recorded = finishedRecordingOutcome(bot);
+      if (!recorded) {
+        const outcome = neverRecordedOutcome(bot);
+        if (!outcome) continue; // still running
+        const { data: meeting } = await supabaseAdmin.from('meetings').select('id, recording_id').eq('id', run.meeting_id).maybeSingle();
+        await failNeverRecordedRun(run, (meeting as { id: string; recording_id: string | null } | null) ?? { id: run.meeting_id }, outcome.code);
+        console.log(`${BOT_RUN_TAG} bot_run=${run.id.slice(0, 8)} never recorded (${outcome.code}); marked failed (no status webhook)`);
+        moved++;
+        continue;
+      }
+
+      // The recording first: reconcileStuckBotRecordings only finalizes a run whose recording is `uploading`.
+      const { data: meeting } = await supabaseAdmin.from('meetings').select('id, recording_id').eq('id', run.meeting_id).maybeSingle();
+      const recordingId = (meeting as { recording_id: string | null } | null)?.recording_id;
+      if (recordingId) {
+        const { error: recError } = await supabaseAdmin.from('recordings').update({ status: 'uploading' }).eq('id', recordingId).eq('status', 'pending');
+        if (recError) throw new Error(`could not mark the recording uploading: ${recError.message}`);
+      }
+      const { error: meetingError } = await supabaseAdmin
+        .from('meetings').update({ status: 'bot_left' }).eq('id', run.meeting_id).in('status', OPEN_MEETING_STATUSES);
+      if (meetingError) throw new Error(`could not update the meeting: ${meetingError.message}`);
+      const { error: runError } = await supabaseAdmin
+        .from('bot_runs')
+        .update({
+          status: 'processing',
+          recall_status: 'done',
+          joined_at: run.joined_at ?? recorded.joinedAt,
+          left_at: run.left_at ?? recorded.leftAt,
+        })
+        .eq('id', run.id)
+        .in('status', LIVE_RUN_STATUSES); // never overwrite a status a late webhook just set
+      if (runError) throw new Error(`could not update the bot run: ${runError.message}`);
+      reportAlert('bot_webhook_missed', 'BOT_STATUS_WEBHOOK_MISSED', { loop: 'BotRecordingReconciler' });
+      console.log(`${BOT_RUN_TAG} bot_run=${run.id.slice(0, 8)} finished at Recall with a recording but no status webhook arrived; queued for storing`);
+      moved++;
+    } catch (e: any) {
+      // Recall no longer knows the bot: expireStaleBotRuns closes it after 24 h. Anything else is retried on the next scan.
+      const message = e?.message || String(e);
+      if (/Recall API error: 404/.test(message)) continue;
+      console.error(`${BOT_RUN_TAG} silent run check failed for bot_run=${run.id.slice(0, 8)}: ${message}`);
+    }
+  }
+  if (moved) console.log(`${BOT_RUN_TAG} moved ${moved} silent bot run(s) on from Recall's own status`);
+  return moved;
+}
+
 /** A bot run still pending/joining this long after its last update will never get a status webhook. */
 export const STALE_BOT_RUN_MS = 24 * 60 * 60 * 1000;
 
@@ -569,6 +650,7 @@ export async function closeMeetingsOfClosedRuns(now: number = Date.now()): Promi
 }
 
 async function reconcilePass(): Promise<void> {
+  await reconcileSilentBotRuns();
   await reconcileStuckBotRecordings();
   await expireStaleBotRuns();
   await closeMeetingsOfClosedRuns();
