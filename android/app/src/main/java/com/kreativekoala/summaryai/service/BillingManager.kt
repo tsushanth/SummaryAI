@@ -315,8 +315,7 @@ class BillingManager @Inject constructor(
         }?.purchaseToken
     }
 
-    /** The bot plan at its plain monthly price, or null when Google Play does not offer it here. */
-    suspend fun botPlanProduct(productId: String): BillingProduct? {
+    private suspend fun botPlanDetails(productId: String): ProductDetails? {
         if (productId !in BotPlanProducts.ALL || !billingClient.isReady) return null
         val params = QueryProductDetailsParams.newBuilder()
             .setProductList(
@@ -330,7 +329,12 @@ class BillingManager @Inject constructor(
             .build()
         val result = billingClient.queryProductDetails(params)
         if (result.billingResult.responseCode != BillingClient.BillingResponseCode.OK) return null
-        val details = result.productDetailsList?.firstOrNull() ?: return null
+        return result.productDetailsList?.firstOrNull()
+    }
+
+    /** The bot plan at its plain monthly price, or null when Google Play does not offer it here. */
+    suspend fun botPlanProduct(productId: String): BillingProduct? {
+        val details = botPlanDetails(productId) ?: return null
         val selected = monthlyBasePlan(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate)) ?: return null
         return BillingProduct(
             productId = details.productId,
@@ -342,6 +346,39 @@ class BillingManager @Inject constructor(
             productDetails = details,
             offerToken = selected.offer.offerToken,
         )
+    }
+
+    /** The bot plan's win-back offer (found by its tag), or null when Google Play does not return it here. */
+    suspend fun winbackTerms(productId: String): WinbackOffer.Terms? {
+        val details = botPlanDetails(productId) ?: return null
+        return WinbackOffer.pick(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate))
+    }
+
+    /**
+     * Opens Google Play's purchase screen for the win-back offer. The offer is chosen for this account by our server, so it is
+     * marked personalized (EU consumer law: Google Play then says the price was personalized).
+     */
+    suspend fun launchWinbackPurchase(activity: Activity, productId: String, accountHash: String): Boolean {
+        val details = botPlanDetails(productId) ?: return false
+        val terms = WinbackOffer.pick(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate)) ?: return false
+        return kotlinx.coroutines.withContext(Dispatchers.Main) {
+            botPlanScreenOpen = true
+            val params = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(
+                    listOf(
+                        BillingFlowParams.ProductDetailsParams.newBuilder()
+                            .setProductDetails(details)
+                            .setOfferToken(terms.offerToken)
+                            .build()
+                    )
+                )
+                .setObfuscatedAccountId(accountHash)
+                .setIsOfferPersonalized(true)
+                .build()
+            val opened = billingClient.launchBillingFlow(activity, params).responseCode == BillingClient.BillingResponseCode.OK
+            if (!opened) botPlanScreenOpen = false
+            opened
+        }
     }
 
     /** Opens the purchase screen; [accountHash] ties the purchase to the signed-in account. */
@@ -370,6 +407,7 @@ class BillingManager @Inject constructor(
         phases = o.pricingPhases.pricingPhaseList.map {
             OfferPhase(it.priceAmountMicros, it.billingPeriod, it.formattedPrice, it.priceCurrencyCode)
         },
+        tags = o.offerTags,
     )
 
     fun launchBillingFlow(activity: Activity, product: BillingProduct) {

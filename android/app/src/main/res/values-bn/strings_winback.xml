@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d দিন বিনামূল্যে আরও বট সময় ব্যবহার করে দেখুন</string>
+    <string name="winback_terms">%1$d দিন বিনামূল্যে, তারপর প্রতি মাসে %2$s। বিনামূল্যের দিন শেষ হওয়ার আগে বাতিল না করলে Google Play আপনার পেমেন্ট পদ্ধতি থেকে চার্জ নেবে। যেকোনো সময় Google Play-এ বাতিল করুন।</string>
+    <string name="winback_start">%1$d দিন বিনামূল্যে শুরু করুন</string>
+</resources>

@@ -16,7 +16,22 @@ interface BotAllowanceApi {
 
     @POST("api/bot-allowance/events")
     suspend fun event(@Body body: BotEventRequest): Response<Unit>
+
+    /** Whether this account may be shown the win-back offer. An older server answers 404: it is not shown. */
+    @GET("api/offers/winback")
+    suspend fun winback(): WinbackEligibility
+
+    @POST("api/offers/winback/events")
+    suspend fun winbackEvent(@Body body: WinbackEventRequest): Response<Unit>
 }
+
+data class WinbackEligibility(
+    val eligible: Boolean = false,
+    /** Google Play's tag of the offer to show. */
+    val offerTag: String? = null,
+)
+
+data class WinbackEventRequest(val event: String, val props: Map<String, @JvmSuppressWildcards Any> = emptyMap())
 
 /** The server's answer. With a switch off only the two booleans are there. */
 data class BotAllowance(

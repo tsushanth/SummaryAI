@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Proovi rohkem boti aega %1$d päeva tasuta</string>
+    <string name="winback_terms">%1$d päeva tasuta, seejärel %2$s kuus. Google Play võtab tasu sinu makseviisilt, kui tasuta päevad lõppevad, kui sa enne seda ei tühista. Tühista igal ajal Google Plays.</string>
+    <string name="winback_start">Alusta %1$d päeva tasuta</string>
+</resources>

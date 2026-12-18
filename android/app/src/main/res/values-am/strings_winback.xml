@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">ተጨማሪ የቦት ጊዜን ለ%1$d ቀናት በነጻ ይሞክሩ</string>
+    <string name="winback_terms">ለ%1$d ቀናት ነጻ፣ ከዚያ በወር %2$s። ነጻዎቹ ቀናት ከማለቃቸው በፊት ካልሰረዙ Google Play የክፍያ ዘዴዎን ያስከፍላል። በማንኛውም ጊዜ በGoogle Play ይሰርዙ።</string>
+    <string name="winback_start">%1$d ቀናት በነጻ ይጀምሩ</string>
+</resources>

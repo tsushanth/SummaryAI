@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Probatu bot-denbora gehiago doan %1$d egunez</string>
+    <string name="winback_terms">Doan %1$d egunez, gero %2$s hilean. Google Play-k zure ordainketa-metodoa kobratuko du doako egunak amaitzean, aurretik bertan behera uzten ez baduzu. Utzi bertan behera noiznahi Google Play-n.</string>
+    <string name="winback_start">Hasi %1$d egun doan</string>
+</resources>

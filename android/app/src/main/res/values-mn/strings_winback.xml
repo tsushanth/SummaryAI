@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Ботын нэмэлт хугацааг %1$d хоног үнэгүй туршаарай</string>
+    <string name="winback_terms">%1$d хоног үнэгүй, дараа нь сард %2$s. Үнэгүй өдрүүд дуусахаас өмнө цуцлахгүй бол Google Play таны төлбөрийн хэрэгслээс төлбөр авна. Google Play-д хүссэн үедээ цуцлаарай.</string>
+    <string name="winback_start">%1$d хоног үнэгүй эхлэх</string>
+</resources>

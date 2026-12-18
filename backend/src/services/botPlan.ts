@@ -17,6 +17,7 @@ import { reportAlert } from '../lib/alerts.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { acknowledgeSubscription, getSubscriptionPurchase, type SubscriptionPurchaseV2 } from './googlePlayBilling.js';
 import { trackBotStep } from './botEvents.js';
+import { recordOfferStarted } from './winbackOffer.js';
 
 /** The product offered: monthly. */
 export const PLAN_PRODUCT_ID = 'monthly';
@@ -162,5 +163,7 @@ export async function verifyPlanPurchase(userId: string, token: string, productI
   }
   if (!ownedBy) {
     await trackBotStep('bot_plan_step', 'bought', userId, { product: productId, ...(info.testPurchase ? { test: true } : {}) });
+    // Bought with the win-back offer: from Google's own answer, not the app's.
+    if (line.offerDetails?.offerId) await recordOfferStarted(userId, productId, line.offerDetails.offerId, now);
   }
 }

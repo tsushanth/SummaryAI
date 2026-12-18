@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Mehr Bot-Zeit %1$d Tage kostenlos testen</string>
+    <string name="winback_terms">%1$d Tage kostenlos, danach %2$s pro Monat. Google Play belastet deine Zahlungsmethode am Ende der kostenlosen Tage, wenn du nicht vorher kündigst. Jederzeit in Google Play kündbar.</string>
+    <string name="winback_start">%1$d Tage kostenlos starten</string>
+</resources>

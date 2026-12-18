@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d రోజుల పాటు మరింత బాట్ సమయాన్ని ఉచితంగా ప్రయత్నించండి</string>
+    <string name="winback_terms">%1$d రోజులు ఉచితం, ఆ తర్వాత నెలకు %2$s. ఉచిత రోజులు ముగిసేలోపు రద్దు చేయకపోతే Google Play మీ చెల్లింపు పద్ధతి నుండి ఛార్జ్ చేస్తుంది. Google Playలో ఎప్పుడైనా రద్దు చేయండి.</string>
+    <string name="winback_start">%1$d రోజులు ఉచితంగా ప్రారంభించండి</string>
+</resources>

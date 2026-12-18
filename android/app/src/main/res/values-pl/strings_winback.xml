@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Wypróbuj więcej czasu bota za darmo przez %1$d dni</string>
+    <string name="winback_terms">Za darmo przez %1$d dni, potem %2$s miesięcznie. Google Play obciąży Twoją metodę płatności po zakończeniu darmowych dni, chyba że wcześniej anulujesz. Anuluj w dowolnym momencie w Google Play.</string>
+    <string name="winback_start">Zacznij %1$d dni za darmo</string>
+</resources>
