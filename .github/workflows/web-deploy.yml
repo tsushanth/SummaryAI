@@ -96,9 +96,11 @@ jobs:
         timeout-minutes: 20
         env:
           FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+          # Public PostHog project key (phc_...), a repository variable, not a secret. Unset = PostHog stays off in the build.
+          NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
         run: |
           set -euo pipefail
-          flyctl deploy web -a "$FLY_APP" --remote-only
+          flyctl deploy web -a "$FLY_APP" --remote-only --build-arg "NEXT_PUBLIC_POSTHOG_KEY=${NEXT_PUBLIC_POSTHOG_KEY}"
 
       - name: Watch health (settle 90 s, then 5 checks 30 s apart, 2 consecutive failures = unhealthy)
         timeout-minutes: 10
