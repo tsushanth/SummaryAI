@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">Não foi possível carregar esta configuração. Verifique sua conexão.</string>
     <string name="voice_assistant_save_error">Não foi possível salvar sua alteração. Verifique sua conexão e tente novamente.</string>
     <string name="onboarding_transcribe_desc">Obtenha transcrições precisas com identificação de falantes em mais de 30 idiomas</string>
+
+    <string name="update_ready">Atualização pronta</string>
+    <string name="update_restart">Reiniciar</string>
 </resources>

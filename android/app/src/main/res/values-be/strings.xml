@@ -241,4 +241,7 @@
     <string name="language_portuguese">Партугальская</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хіндзі</string>
+
+    <string name="update_ready">Абнаўленне гатова</string>
+    <string name="update_restart">Перазапусціць</string>
 </resources>

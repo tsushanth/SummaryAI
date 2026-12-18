@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">無法加載此設置。請檢查網絡連接。</string>
     <string name="voice_assistant_save_error">無法保存您的更改。請檢查網絡連接後重試。</string>
     <string name="onboarding_transcribe_desc">支持 30 多種語言，獲得帶説話人識別的準確轉寫文本</string>
+
+    <string name="update_ready">更新已準備就緒</string>
+    <string name="update_restart">重新啟動</string>
 </resources>

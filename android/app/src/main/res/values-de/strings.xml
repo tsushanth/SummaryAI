@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">Diese Einstellung konnte nicht geladen werden. Prüfe deine Verbindung.</string>
     <string name="voice_assistant_save_error">Deine Änderung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="onboarding_transcribe_desc">Erhalte präzise Transkripte mit Sprechererkennung in mehr als 30 Sprachen</string>
+
+    <string name="update_ready">Update bereit</string>
+    <string name="update_restart">Neu starten</string>
 </resources>

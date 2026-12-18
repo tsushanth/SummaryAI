@@ -17,6 +17,7 @@ securityCrypto = "1.1.0-alpha06"
 media3 = "1.5.1"
 playServicesAuth = "21.3.0"
 billing = "7.1.1"
+playAppUpdate = "2.1.0"
 supabase = "2.6.1"
 ktor = "2.3.12"
 coil = "2.7.0"
@@ -67,6 +68,9 @@ media3-session = { group = "androidx.media3", name = "media3-session", version.r
 
 # Google Sign-In
 play-services-auth = { group = "com.google.android.gms", name = "play-services-auth", version.ref = "playServicesAuth" }
+
+# Play in-app updates
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 
 # Play Billing
 billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billing" }

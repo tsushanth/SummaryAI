@@ -10,20 +10,33 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.lifecycleScope
 import com.kreativekoala.summaryai.data.preferences.ThemeMode
 import com.kreativekoala.summaryai.data.preferences.ThemePreferences
 import com.kreativekoala.summaryai.service.AuthService
+import com.kreativekoala.summaryai.service.AudioRecordingService
 import com.kreativekoala.summaryai.service.BillingManager
+import com.kreativekoala.summaryai.service.VoipCallState
+import com.kreativekoala.summaryai.service.VoipService
+import com.kreativekoala.summaryai.service.LiveSpeechRecognizer
+import com.kreativekoala.summaryai.ui.coaching.ActiveCoachingSession
+import com.kreativekoala.summaryai.ui.coaching.CoachingPhase
+import com.kreativekoala.summaryai.update.InAppUpdateManager
+import com.kreativekoala.summaryai.update.UpdateInterruptGuard
 import com.kreativekoala.summaryai.ui.calendar.CalendarReturnStore
 import com.kreativekoala.summaryai.data.sample.SampleMeetingStore
 import com.kreativekoala.summaryai.ui.onboarding.FirstRunRouting
@@ -45,6 +58,14 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var sampleMeetingStore: SampleMeetingStore
     @Inject lateinit var phoneAvailability: com.kreativekoala.summaryai.service.PhoneAvailability
     @Inject lateinit var calendarReturnStore: CalendarReturnStore
+    @Inject lateinit var liveSpeechRecognizer: LiveSpeechRecognizer
+    @Inject lateinit var coachingSession: ActiveCoachingSession
+    @Inject lateinit var voipService: VoipService
+
+    // Play in-app update (flexible). The "Update ready" banner is shown by the compose tree below.
+    private var updateManager: InAppUpdateManager? = null
+    private var updateReadyVisible by mutableStateOf(false)
+    @Volatile private var currentRoute: String? = null
 
     private var startRecordingRequested by mutableStateOf(false)
     private var resumes by mutableStateOf(0)
@@ -79,6 +100,15 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         enableEdgeToEdge()
 
+        // Offer the Play in-app update. Never throws: see InAppUpdateManager.
+        runCatching {
+            updateManager = InAppUpdateManager(
+                activity = this,
+                canInterrupt = ::canInterruptForUpdate,
+                onUpdateReady = { updateReadyVisible = true },
+            ).also { lifecycle.addObserver(it) }
+        }.onFailure { android.util.Log.w("InAppUpdate", "Setup failed: ${it.message}") }
+
         // RatingKit records the first open. It never asks here: see ReviewAsk.
         RatingKit.trackAppOpen(this)
 
@@ -86,6 +116,21 @@ class MainActivity : AppCompatActivity() {
         billingManager.initialize()
 
         setContent {
+            val updateSnackbar = remember { SnackbarHostState() }
+            val updateReadyText = stringResource(R.string.update_ready)
+            val updateRestartText = stringResource(R.string.update_restart)
+            LaunchedEffect(updateReadyVisible) {
+                if (!updateReadyVisible) return@LaunchedEffect
+                val result = updateSnackbar.showSnackbar(
+                    message = updateReadyText,
+                    actionLabel = updateRestartText,
+                    duration = SnackbarDuration.Indefinite,
+                )
+                updateReadyVisible = false
+                // Declined or dismissed: Play still installs it later; the next resume offers the restart again.
+                if (result == SnackbarResult.ActionPerformed) updateManager?.completeUpdate()
+            }
+
             val themeMode by themePreferences.themeMode.collectAsState(initial = ThemeMode.LIGHT)
             val isDarkTheme = when (themeMode) {
                 ThemeMode.LIGHT -> false
@@ -119,6 +164,8 @@ class MainActivity : AppCompatActivity() {
 
                         MeetingMindNavGraph(
                             calendarReturnPending = calendarReturn != null,
+                            snackbarHostState = updateSnackbar,
+                            onRouteChanged = { currentRoute = it },
                             phoneEnabled = phoneEnabled,
                             isAuthenticated = authState.isAuthenticated,
                             hasCompletedOnboarding = authState.hasCompletedOnboarding,
@@ -137,4 +184,22 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    /** False while an update prompt, or a restart to finish one, would cut something off (see [UpdateInterruptGuard]). */
+    private fun canInterruptForUpdate(): Boolean = runCatching {
+        val auth = authService.authState.value
+        UpdateInterruptGuard.canInterrupt(
+            recording = AudioRecordingService.busyFiles.recording != null,
+            liveCaptions = liveSpeechRecognizer.isRunning.value,
+            coachingActive = coachingSession.state.value.phase in setOf(
+                CoachingPhase.STARTING, CoachingPhase.LIVE, CoachingPhase.RECONNECTING
+            ),
+            callActive = voipService.callState.value.let { it is VoipCallState.Connecting || it is VoipCallState.Connected },
+            authLoading = auth.isLoading,
+            signedIn = auth.isAuthenticated,
+            onboardingDone = auth.hasCompletedOnboarding,
+            firstRunActive = firstRunState.active,
+            route = currentRoute,
+        )
+    }.getOrDefault(false)
 }

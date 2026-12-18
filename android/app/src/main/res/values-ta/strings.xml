@@ -241,4 +241,7 @@
     <string name="language_portuguese">போர்ச்சுகீசியம்</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">இந்தி</string>
+
+    <string name="update_ready">புதுப்பிப்பு தயார்</string>
+    <string name="update_restart">மறுதொடக்கு</string>
 </resources>

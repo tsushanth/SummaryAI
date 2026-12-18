@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">Tidak dapat memuatkan tetapan ini. Semak sambungan anda.</string>
     <string name="voice_assistant_save_error">Tidak dapat menyimpan perubahan anda. Semak sambungan anda dan cuba lagi.</string>
     <string name="onboarding_transcribe_desc">Dapatkan transkrip yang tepat dengan pengecaman penutur dalam lebih 30 bahasa</string>
+
+    <string name="update_ready">Kemas kini sedia</string>
+    <string name="update_restart">Mulakan semula</string>
 </resources>

@@ -245,4 +245,7 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+
+    <string name="update_ready">Η ενημέρωση είναι έτοιμη</string>
+    <string name="update_restart">Επανεκκίνηση</string>
 </resources>

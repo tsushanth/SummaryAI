@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">이 설정을 불러오지 못했어요. 연결 상태를 확인해 주세요.</string>
     <string name="voice_assistant_save_error">변경 사항을 저장하지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.</string>
     <string name="onboarding_transcribe_desc">30개가 넘는 언어에서 화자를 구분한 정확한 스크립트를 받아보세요</string>
+
+    <string name="update_ready">업데이트 준비 완료</string>
+    <string name="update_restart">다시 시작</string>
 </resources>

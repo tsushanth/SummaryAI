@@ -241,4 +241,7 @@
     <string name="language_korean">Корејски</string>
     <string name="language_portuguese">Португалски</string>
     <string name="language_hindi">Хинди</string>
+
+    <string name="update_ready">Ажурирање је спремно</string>
+    <string name="update_restart">Покрени поново</string>
 </resources>

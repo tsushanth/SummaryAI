@@ -241,4 +241,7 @@
     <string name="language_portuguese">ಪೋರ್ಚುಗೀಸ್</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ಹಿಂದಿ</string>
+
+    <string name="update_ready">ಅಪ್‌ಡೇಟ್ ಸಿದ್ಧವಾಗಿದೆ</string>
+    <string name="update_restart">ಮರುಪ್ರಾರಂಭಿಸಿ</string>
 </resources>

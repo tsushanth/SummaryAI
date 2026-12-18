@@ -241,4 +241,7 @@
     <string name="language_portuguese">Португалча</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хиндиче</string>
+
+    <string name="update_ready">Жаңыртуу даяр</string>
+    <string name="update_restart">Кайра иштетүү</string>
 </resources>

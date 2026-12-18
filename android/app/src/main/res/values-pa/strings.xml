@@ -241,4 +241,7 @@
     <string name="language_portuguese">ਪੁਰਤਗਾਲੀ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ਹਿੰਦੀ</string>
+
+    <string name="update_ready">ਅੱਪਡੇਟ ਤਿਆਰ ਹੈ</string>
+    <string name="update_restart">ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ</string>
 </resources>

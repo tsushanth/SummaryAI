@@ -241,4 +241,7 @@
     <string name="language_portuguese">पोर्तुगाली</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+
+    <string name="update_ready">अपडेट तयार छ</string>
+    <string name="update_restart">पुनःसुरु गर्नुहोस्</string>
 </resources>

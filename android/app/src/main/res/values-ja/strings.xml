@@ -246,4 +246,7 @@
     <string name="voice_assistant_load_error">この設定を読み込めませんでした。接続を確認してください。</string>
     <string name="voice_assistant_save_error">変更を保存できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="onboarding_transcribe_desc">30以上の言語で、話者を識別した正確な文字起こしを取得できます</string>
+
+    <string name="update_ready">アップデートの準備完了</string>
+    <string name="update_restart">再起動</string>
 </resources>

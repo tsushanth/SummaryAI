@@ -282,4 +282,7 @@
     <string name="voice_assistant_load_error">تعذّر تحميل هذا الإعداد. تحقق من اتصالك.</string>
     <string name="voice_assistant_save_error">تعذّر حفظ التغيير. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="onboarding_transcribe_desc">احصل على نصوص دقيقة مع تحديد المتحدثين بأكثر من 30 لغة</string>
+
+    <string name="update_ready">التحديث جاهز</string>
+    <string name="update_restart">إعادة التشغيل</string>
 </resources>

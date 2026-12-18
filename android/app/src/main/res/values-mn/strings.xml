@@ -241,4 +241,7 @@
     <string name="language_portuguese">Португали</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
+
+    <string name="update_ready">Шинэчлэлт бэлэн боллоо</string>
+    <string name="update_restart">Дахин эхлүүлэх</string>
 </resources>
