@@ -12,6 +12,9 @@ primary_region = "iad"
     NEXT_PUBLIC_GOOGLE_CLIENT_ID = "753424767416-54viqmpd45g10oohm7vug13o8tdhb8qp.apps.googleusercontent.com"
     NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_z2oPrlsfqmjKzPHrXCyPxg_f7rOs8QJ"
     NEXT_PUBLIC_SUPABASE_URL = "https://mlofjzlmncgnhxbiuemf.supabase.co"
+    # PostHog (signed-in pages only) is switched on by passing the public project key at deploy time:
+    #   flyctl deploy --build-arg NEXT_PUBLIC_POSTHOG_KEY=phc_... (PostHog > Project settings > Project API key; see docs/DEPLOYED.md).
+    # It is not written here because the pre-push secrets scan flags it. A deploy without it ships PostHog switched off.
 
 [http_service]
   internal_port = 8080

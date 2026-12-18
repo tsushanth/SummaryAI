@@ -105,6 +105,18 @@ test('PostHog does not init without the key', () => {
   assert.equal(calls.length, 0, 'nothing is called on the client when there is no key');
 });
 
+test('only a public project key (phc_) turns PostHog on', () => {
+  for (const bad of ['k', 'phx_personalKey0123456789abcdef', 'phc_short']) assert.equal(posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: bad }), undefined);
+  assert.equal(posthogKey({ NEXT_PUBLIC_POSTHOG_KEY: ' phc_testProjectKey0123456789abcdef ' }), 'phc_testProjectKey0123456789abcdef');
+});
+
+test('the page title is dropped and emails are replaced anywhere in an event, exception stacks included', () => {
+  const cp = scrubEvent({ properties: { title: 'Board call with Acme', $exception_list: [{ value: 'No user maria@example.com', stacktrace: { frames: [{ filename: 'https://meetingmind.org/share/abc?email=a@b.co' }] } }] } });
+  assert.equal('title' in cp.properties, false);
+  assert.equal(cp.properties.$exception_list[0].value, 'No user <email>');
+  assert.equal(cp.properties.$exception_list[0].stacktrace.frames[0].filename, 'https://meetingmind.org/share/<private>?email=<private>');
+});
+
 test('PostHog does not init outside a browser, and PostHog only runs on app routes', () => {
   _resetForTests();
   const { ph, calls } = fakePostHog();

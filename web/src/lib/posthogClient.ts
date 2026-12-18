@@ -27,6 +27,8 @@ interface CapturedEvent {
 /** before_send: strips share tokens, bearer tokens and reset tokens from every string of every event. */
 export function scrubEvent<T extends CapturedEvent | null>(cp: T): T {
   if (!cp) return cp;
+  // posthog-js puts document.title on $pageview; a page whose title names a recording must not send it.
+  if (cp.properties && 'title' in cp.properties) delete cp.properties.title;
   cp.properties = scrubProps(cp.properties);
   cp.$set = scrubProps(cp.$set);
   cp.$set_once = scrubProps(cp.$set_once);
