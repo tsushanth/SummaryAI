@@ -4,8 +4,31 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v100 | `registry.fly.io/summary-ai-backend:deployment-01MA3Q2DWZM8TDV3WPFQD9HSK4` | `origin/main` at `b5932ea` (#250; `backend/` tree `8e70805c17debc9456bf1eee433ea805ebe4a82b`, equal to origin/main) | 2026-12-18 04:39 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v55 | `registry.fly.io/meeting-mind-web:deployment-01MA0B4Z6Q3T1BJGJNZNQ5FFQG` | `origin/main` at `cf8260a` (#240, by the web-deploy workflow; `web/` tree `aa34aff3bfde54c196e6633ccd101f6430edeb5b`, equal to origin/main) | 2026-12-16 21:13 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v101 | `registry.fly.io/summary-ai-backend:deployment-01MA3RHYBVVKAXGP83C72VNEPA` | `origin/main` at `530a8a0` (#252; `backend/` tree `f12294006961ec1def73732bec8cfd9da5e7b71d`, equal to origin/main) | 2026-12-18 05:05 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v56 | `registry.fly.io/meeting-mind-web:deployment-01MA3RJMGWMW2VVH6X26ZHDH83` | `origin/main` at `530a8a0` (#252, by the web-deploy workflow; `web/` tree `425e34248dcf654b05da04068e13847796d0172f`, equal to origin/main) | 2026-12-18 05:06 (UTC) |
+
+## 2026-12-18 05:05 (UTC) Bot waiting-room push, Zoom passcode warning: backend v101, web v56, Android 1.7.29 (82) production 100% (#252, #253)
+- What (#252):
+  - When Recall reports `bot.in_waiting_room`, the backend waits 15 s, re-reads the run and, if the bot is still waiting, sends one FCM push per bot run. The push says "Your Meeting Mind bot is waiting to be admitted to <title/platform>". `bot_runs.waiting_room_push_at` claims the run. Dead tokens are deleted. A push error never fails the webhook.
+  - New `POST`/`DELETE /api/push-tokens` routes. The account purge covers `push_tokens`.
+  - Android: the app registers the FCM token on sign-in and on refresh and removes it on sign-out. It has a `meeting_bot` channel. On Android 13+ it asks for POST_NOTIFICATIONS when the user sends a bot. A tap opens the recording.
+  - Android and web: Zoom `/j/` and `/my/` links without `pwd=` get an inline warning. It does not block.
+  - A test checks that `meeting_requires_sign_in` is stored as `error_code`. Count it with `select count(*) from bot_runs where error_code='meeting_requires_sign_in'`.
+- **Pushes are OFF until the Fly secret `FCM_SERVICE_ACCOUNT_JSON` is set** (owner). It needs a JSON key of a service account that can send FCM messages in Firebase project `meetingmind-kk` (for example `firebase-adminsdk-fbsvc@meetingmind-kk.iam.gserviceaccount.com`). Until then, tokens are stored and no push is sent. Web push is not built.
+- Migration 047 (`push_tokens`, `bot_runs.waiting_room_push_at`) was applied to `mlofjzlmncgnhxbiuemf` before the deploy and read back: RLS on, `authenticated` has no SELECT.
+- No bot run was open at the deploy. claudevin deploy-notes: nothing waiting. Health 200, and both reconciler loops started.
+- Android 1.7.29 (82): built from origin/main `f948404` (#253 version bump; tag `play/1.7.29-82`; `android/` tree `0a50fecbdd0206563d65152c4e8db2981a05cdbf`) with `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`. Sibling kits: PaywallKit-Android `7cc9b87`, RatingKit-Android `c7509a0`, CrossPromoKit-Android `2c0c9e2` (all clean).
+  - AAB sha256 `6b0158815872bd529ab28789115531e8b13c4af3fd5bad4d6acf645c8553e745` (Play returned the same). The upload certificate is ED:D1:37:...:52:F7.
+  - Production and internal got a `completed` release. A dry run came first. Read back: production `[('completed', (82,), None)]`, internal `[('completed', (82,), None)]`.
+  - Release notes cover the 21 listing languages and mention only the Zoom warning, because pushes are off.
+- Tests: backend `tsc` is clean and vitest shows 1978 pass, 1 fail; the failing `output-language` drift guard also fails on main. Web: 305/305. Android: 523/523.
+- Verified live:
+  - `POST /api/push-tokens` without auth returns 401.
+  - On the test phone, an upload-key `assembleRelease` APK of the same tree was installed over 80. The app sent `POST /api/push-tokens` and got 204, and the row is stored (android, 142-character token).
+- NOT verified live:
+  - An actual push. There is no FCM credential.
+  - The Zoom warning and the permission prompt on the device. The phone was needed back. Both are covered by unit tests.
+- Rollback: backend `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MA3Q2DWZM8TDV3WPFQD9HSK4` (v100). Android: fix forward.
 
 ## 2026-12-18 04:39 (UTC) Meeting bot: lost status webhooks no longer lose recordings, other apps' bots no longer fail our webhook: backend v100 (#250)
 - What we found. All 21 bot runs that did not complete were checked against Recall (`get_bot`, webhook deliveries). By cause:
