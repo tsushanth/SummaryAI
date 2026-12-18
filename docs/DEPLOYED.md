@@ -7,6 +7,19 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 | Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v103 | `registry.fly.io/summary-ai-backend:deployment-01MA53MFGH4GJV3M4HQVCS92J2` | `origin/main` at `fef212f1` (#255; build inputs `backend/{package.json,package-lock.json,tsconfig.json,src}` equal to origin/main; main since then only adds SQL migrations under `backend/supabase/` (#256), which are not in the image) | 2026-12-18 17:36 (UTC) |
 | Web (`web/`, meetingmind.org) | `meeting-mind-web` | v59 | `registry.fly.io/meeting-mind-web:deployment-01MA53WC5G1T70XD4C9WBDEC3X` | `origin/main` at `fef212f1` (#255, by the web-deploy workflow; carries #190). The workflow run for #257 (PostHog key build arg) was deploying right after; its session records that release | 2026-12-18 17:42 (UTC) |
 
+## 2026-12-18 17:55 (UTC) Android 1.7.30 (83): user_id on activation events, summary_viewed event; Play production 100% (#258)
+- What (#258):
+  - The app's POST to `/api/activation/events` now carries the signed-in user's access token (only when not expired). The server already verifies it (`optionalAuth`) and stores `activation_events.user_id`. Before, every Android row had `user_id` NULL (last 30 days: 486 android rows, 0 with a user). The request body still holds no account id or email.
+  - New `summary_viewed` (`state` = `ok` | `no_speech`) and `sample_viewed` (`state` = `ok`) events from the recording detail Summary tab, once per recording per app process. Same names as the web app; already on the server allow-list, so no backend change. Firebase `act_*` events are unchanged.
+  - Count them: `select name, props->>'state', count(*), count(user_id) from activation_events where platform in ('android','android_test') and name in ('summary_viewed','sample_viewed') group by 1,2`.
+- Built from origin/main `00c1d644` (squash of #258; tag `play/1.7.30-83`; `android/` tree `422acd5497e8b72bda576b5974149365bc42a375`) with `:app:testDebugUnitTest :app:bundleRelease --no-build-cache`. Sibling kits: PaywallKit-Android `7cc9b87`, RatingKit-Android `c7509a0`, CrossPromoKit-Android `2c0c9e2` (all clean; their stale Kotlin 2.3 debug jars were rebuilt first).
+  - AAB sha256 `439f4fca1d7d75b7f8c4eb68326f752eb10dd377202ac9d348cc5ff919887cb3` (Play returned the same). Upload certificate ED:D1:37:...:52:F7. Manifest 1.7.30 (83).
+  - Uploaded through the Play edit API (validated, then committed). Read back: production `[('completed', (83,), None)]`, internal `[('completed', (83,), None)]`. Release notes in the 21 listing languages: "Reliability improvements and small fixes."
+- Tests: `:app:testDebugUnitTest` 526 tests, 0 failures (new `SummaryViewsTest`).
+- claudevin deploy-notes: nothing waiting.
+- NOT verified live: no device run yet (both phones were held by other sessions). Rows with `user_id` and the new event names appear only as users update to 83; check with the query above.
+- Rollback: fix forward with a new versionCode.
+
 ## 2026-12-18 17:36 (UTC) Fly HTTP health checks: backend v103, web v59 (#255)
 - What: `[[http_service.checks]]` GET, interval 30s, timeout 5s. Backend `/health` (grace 60s; the basic route in `routes/health.ts`, no dependency calls; `/health/detailed` is the deep one and is not used). Web `/` (grace 30s; no health route exists, the landing page is static).
 - Backend: `flyctl deploy -a summary-ai-backend --remote-only` from a clean detached worktree of origin/main `fef212f1`. No secret change. claudevin deploy-notes: nothing waiting.
