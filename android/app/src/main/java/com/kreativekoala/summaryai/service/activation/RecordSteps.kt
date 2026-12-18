@@ -16,7 +16,9 @@ import java.util.UUID
  *   first_recording_done     every upload that finished: ok, seconds, auto
  *
  * Same privacy contract as [ActivationTracker]: a random id made for this purpose, numbers, booleans and short
- * words only. No account, title or audio.
+ * words only. No title or audio. When the user is signed in, the POST carries their access token (see
+ * [stepAuthHeader]) and the server stores the verified account id in `activation_events.user_id`; the body never
+ * holds an account id or email.
  */
 object RecordStepNames {
     const val CLICKED = "record_clicked"

@@ -44,6 +44,7 @@ import com.kreativekoala.summaryai.ui.recordings.share.ShareExportSheet
 import kotlinx.coroutines.launch
 import com.kreativekoala.summaryai.data.sample.SampleMeeting
 import com.kreativekoala.summaryai.service.activation.Activation
+import com.kreativekoala.summaryai.service.activation.SummaryViews
 import com.kreativekoala.summaryai.ui.coaching.CoachingLivePanel
 import com.kreativekoala.summaryai.ui.coaching.CoachingPhase
 import com.kreativekoala.summaryai.ui.meetings.BotStatusCard
@@ -73,6 +74,13 @@ fun RecordingDetailScreen(
         uiState.selectedTab == DetailTab.SUMMARY
     LaunchedEffect(summaryShown, isSample) {
         if (summaryShown) Activation.track { summaryViewed(sample = isSample) }
+    }
+    // Server-side funnel (activation_events): summary_viewed / sample_viewed, once per recording per process.
+    val onSummaryTab = detail != null && uiState.selectedTab == DetailTab.SUMMARY
+    val hasSummary = detail?.summary != null
+    val hasNoSpeech = detail?.transcript?.hasNoSpeech == true
+    LaunchedEffect(recordingId, onSummaryTab, hasSummary, hasNoSpeech) {
+        SummaryViews.report(recordingId, onSummaryTab, hasSummary, hasNoSpeech, isSample)
     }
 
     var showDeleteDialog by remember { mutableStateOf(false) }
