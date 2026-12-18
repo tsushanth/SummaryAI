@@ -17,7 +17,8 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
   - Uploaded through the Play edit API (validated, then committed). Read back: production `[('completed', (83,), None)]`, internal `[('completed', (83,), None)]`. Release notes in the 21 listing languages: "Reliability improvements and small fixes."
 - Tests: `:app:testDebugUnitTest` 526 tests, 0 failures (new `SummaryViewsTest`).
 - claudevin deploy-notes: nothing waiting.
-- NOT verified live: no device run yet (both phones were held by other sessions). Rows with `user_id` and the new event names appear only as users update to 83; check with the query above.
+- Verified live (2026-12-18 18:00 UTC): an upload-key `assembleRelease` APK of the same commit on the test phone (S22), signed in, opened a recording's Summary tab. `activation_events` got `summary_viewed` `{state: ok}`, app_version 1.7.30, `user_id` set (platform `android_test`, test device). Play's pre-launch robot rows on 1.7.30 (`record_clicked`, `first_recording_started`) also carry `user_id`. Real users' rows appear as they update to 83.
+- NOT verified live: `no_speech` and `sample_viewed` states on a device (unit tests only).
 - Rollback: fix forward with a new versionCode.
 
 ## 2026-12-18 17:36 (UTC) Fly HTTP health checks: backend v103, web v59 (#255)
