@@ -100,7 +100,10 @@ jobs:
           NEXT_PUBLIC_POSTHOG_KEY: ${{ vars.NEXT_PUBLIC_POSTHOG_KEY }}
         run: |
           set -euo pipefail
-          flyctl deploy web -a "$FLY_APP" --remote-only --build-arg "NEXT_PUBLIC_POSTHOG_KEY=${NEXT_PUBLIC_POSTHOG_KEY}"
+          # web/fly.toml [build.args] already carries the key; the repository variable only overrides it when set (an empty value would switch PostHog off).
+          args=()
+          if [[ -n "${NEXT_PUBLIC_POSTHOG_KEY}" ]]; then args+=(--build-arg "NEXT_PUBLIC_POSTHOG_KEY=${NEXT_PUBLIC_POSTHOG_KEY}"); fi
+          flyctl deploy web -a "$FLY_APP" --remote-only "${args[@]}"
 
       - name: Watch health (settle 90 s, then 5 checks 30 s apart, 2 consecutive failures = unhealthy)
         timeout-minutes: 10
