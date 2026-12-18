@@ -4,8 +4,15 @@ Newest first. Parity rule: what runs in production is on `main` (tree compared f
 
 | Component | Fly app | Release | Image | Built from | Date |
 |---|---|---|---|---|---|
-| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v101 | `registry.fly.io/summary-ai-backend:deployment-01MA3RHYBVVKAXGP83C72VNEPA` | `origin/main` at `530a8a0` (#252; `backend/` tree `f12294006961ec1def73732bec8cfd9da5e7b71d`, equal to origin/main) | 2026-12-18 05:05 (UTC) |
-| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v56 | `registry.fly.io/meeting-mind-web:deployment-01MA3RJMGWMW2VVH6X26ZHDH83` | `origin/main` at `530a8a0` (#252, by the web-deploy workflow; `web/` tree `425e34248dcf654b05da04068e13847796d0172f`, equal to origin/main) | 2026-12-18 05:06 (UTC) |
+| Backend (`backend/`, summary-ai-backend.fly.dev) | `summary-ai-backend` | v103 | `registry.fly.io/summary-ai-backend:deployment-01MA53MFGH4GJV3M4HQVCS92J2` | `origin/main` at `fef212f1` (#255; build inputs `backend/{package.json,package-lock.json,tsconfig.json,src}` equal to origin/main; main since then only adds SQL migrations under `backend/supabase/` (#256), which are not in the image) | 2026-12-18 17:36 (UTC) |
+| Web (`web/`, meetingmind.org) | `meeting-mind-web` | v59 | `registry.fly.io/meeting-mind-web:deployment-01MA53WC5G1T70XD4C9WBDEC3X` | `origin/main` at `fef212f1` (#255, by the web-deploy workflow; carries #190). The workflow run for #257 (PostHog key build arg) was deploying right after; its session records that release | 2026-12-18 17:42 (UTC) |
+
+## 2026-12-18 17:36 (UTC) Fly HTTP health checks: backend v103, web v59 (#255)
+- What: `[[http_service.checks]]` GET, interval 30s, timeout 5s. Backend `/health` (grace 60s; the basic route in `routes/health.ts`, no dependency calls; `/health/detailed` is the deep one and is not used). Web `/` (grace 30s; no health route exists, the landing page is static).
+- Backend: `flyctl deploy -a summary-ai-backend --remote-only` from a clean detached worktree of origin/main `fef212f1`. No secret change. claudevin deploy-notes: nothing waiting.
+- Web: deployed by the web-deploy workflow (run 50351077944, success) at `fef212f1`. That push also carried #190 (web analytics, merged by another session 90 s earlier; its own workflow run deployed v58 first).
+- Verified: `flyctl checks list` passing on the started machine of each app (backend `{"status":"ok"}`, web the landing HTML); the other machine of each app is auto-stopped and shows "the machine hasn't started", which is expected. `curl` /health and meetingmind.org 200.
+- Rollback: remove the `[[http_service.checks]]` block and deploy; backend image before this was v102 `deployment-01MA3RHYBVVKAXGP83C72VNEPA`.
 
 ## 2026-12-18 05:05 (UTC) Bot waiting-room push, Zoom passcode warning: backend v101, web v56, Android 1.7.29 (82) production 100% (#252, #253)
 - What (#252):
