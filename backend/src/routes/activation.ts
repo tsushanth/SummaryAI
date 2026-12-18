@@ -15,13 +15,15 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { authenticate, optionalAuth } from '../middleware/auth.js';
 import { outreachAttribution, outreachEnabled, reportOutreachEvent, type OutreachAttribution } from '../services/outreachEvents.js';
 import {
-  ANON_LIMIT, IP_LIMIT, createLimiter, validateAttribution, validateEvent,
+  ANON_LIMIT, IP_LIMIT, createLimiter, funnelFieldsEnabled, validateAttribution, validateEvent,
   type ActivationEventRow, type AttributionRow,
 } from '../services/activationEvents.js';
 import { isAutomatedUserAgent, isTestAccount } from '../services/testTraffic.js';
 
 export interface ActivationDeps {
   enabled(): boolean;
+  /** ACTIVATION_FUNNEL_FIELDS_ENABLED: closed install-label / language fields (docs/FUNNEL_BY_LANGUAGE.md). Off = events stored as before. */
+  funnelFields(): boolean;
   insertEvent(row: ActivationEventRow): Promise<void>;
   /** Resolves false when the user already had a row (first write wins); anything else counts as newly written. */
   insertAttribution(row: AttributionRow): Promise<boolean | void>;
@@ -45,6 +47,7 @@ async function resolveUserViaMiddleware(req: Request): Promise<string | null> {
 
 const defaults = (): ActivationDeps => ({
   enabled: () => process.env.ACTIVATION_EVENTS_ENABLED === 'true',
+  funnelFields: () => funnelFieldsEnabled(),
   insertEvent: async (row) => { const { error } = await supabaseAdmin.from('activation_events').insert(row); if (error) throw new Error(error.code ?? 'db'); },
   insertAttribution: async (row) => {
     // With ignoreDuplicates only a newly written row comes back, so an empty result means the first touch was already stored.
@@ -68,7 +71,7 @@ export function createActivationRouter(overrides: Partial<ActivationDeps> = {}, 
     const ip = req.ip || 'unknown';
     if (!d.limiter.take(`ip:${ip}`, 1, IP_LIMIT.limit, IP_LIMIT.windowMs)) return void res.status(429).json({ error: 'rate_limited' });
     // Validate before touching auth so junk never costs a Supabase call.
-    const probe = validateEvent(req.body, null);
+    const probe = validateEvent(req.body, null, { funnelFields: d.funnelFields() });
     if (!probe) return void res.status(400).json({ error: 'bad_request' });
     if (!d.limiter.take(`anon:${probe.anon_id}`, 1, ANON_LIMIT.limit, ANON_LIMIT.windowMs)) return void res.status(429).json({ error: 'rate_limited' });
     let userId: string | null = null;
@@ -86,7 +89,7 @@ export function createActivationRouter(overrides: Partial<ActivationDeps> = {}, 
     if (!d.enabled() && !d.outreachEnabled()) return void res.status(204).end();
     authMw(req, res, next);
   }, async (req: Request, res: Response) => {
-    const row = validateAttribution(req.body, req.user!.id);
+    const row = validateAttribution(req.body, req.user!.id, { funnelFields: d.funnelFields() });
     if (!row) return void res.status(204).end();
     let inserted = true;
     if (d.enabled()) {

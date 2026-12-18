@@ -1,0 +1,210 @@
+{
+  "scheme": "install-referrer-v1",
+  "note": "Shared by the Android InstallReferrerParser (Kotlin test) and the server allow-list (backend test). Same label set as RiddleVerse's install-referrer scheme. Keep the labels and campaign tags byte-identical in every place that carries them. See docs/FUNNEL_BY_LANGUAGE.md.",
+  "labels": [
+    "none",
+    "organic",
+    "invite",
+    "share",
+    "web",
+    "ads",
+    "other"
+  ],
+  "campaign_tags": [
+    "exp100_m"
+  ],
+  "cases": [
+    {
+      "name": "missing referrer",
+      "referrer": null,
+      "label": "none",
+      "camp": "none"
+    },
+    {
+      "name": "empty string",
+      "referrer": "",
+      "label": "none",
+      "camp": "none"
+    },
+    {
+      "name": "blank string",
+      "referrer": "   ",
+      "label": "none",
+      "camp": "none"
+    },
+    {
+      "name": "play organic",
+      "referrer": "utm_source=google-play&utm_medium=organic",
+      "label": "organic",
+      "camp": "none"
+    },
+    {
+      "name": "play no campaign data, decoded",
+      "referrer": "utm_source=(not set)&utm_medium=(not set)",
+      "label": "none",
+      "camp": "none"
+    },
+    {
+      "name": "play no campaign data, encoded",
+      "referrer": "utm_source=(not%20set)&utm_medium=(not%20set)",
+      "label": "none",
+      "camp": "none"
+    },
+    {
+      "name": "web page link",
+      "referrer": "utm_source=web&utm_medium=play_page&utm_campaign=home",
+      "label": "web",
+      "camp": "none"
+    },
+    {
+      "name": "web page link, whole value encoded",
+      "referrer": "utm_source%3Dweb%26utm_medium%3Dplay_page%26utm_campaign%3Dhome",
+      "label": "web",
+      "camp": "none"
+    },
+    {
+      "name": "web page link, encoded twice",
+      "referrer": "utm_source%253Dweb%2526utm_medium%253Dplay_page",
+      "label": "web",
+      "camp": "none"
+    },
+    {
+      "name": "web page link, upper case source",
+      "referrer": "UTM_SOURCE=WEB&utm_medium=play_page",
+      "label": "web",
+      "camp": "none"
+    },
+    {
+      "name": "invite by medium",
+      "referrer": "utm_source=share&utm_medium=invite&utm_campaign=ref&ref=AB12CD34",
+      "label": "invite",
+      "camp": "none"
+    },
+    {
+      "name": "invite by medium only",
+      "referrer": "utm_medium=INVITE",
+      "label": "invite",
+      "camp": "none"
+    },
+    {
+      "name": "a bare ref= parameter is not an invite",
+      "referrer": "ref=AB12CD34",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "plain utm_source=share",
+      "referrer": "utm_source=share&utm_medium=app_share",
+      "label": "share",
+      "camp": "none"
+    },
+    {
+      "name": "src=share",
+      "referrer": "src=share",
+      "label": "share",
+      "camp": "none"
+    },
+    {
+      "name": "ads by gclid and cpc",
+      "referrer": "gclid=abc123&utm_medium=cpc",
+      "label": "ads",
+      "camp": "none"
+    },
+    {
+      "name": "ads by gclid alone",
+      "referrer": "gclid=abc123",
+      "label": "ads",
+      "camp": "none"
+    },
+    {
+      "name": "ads by medium",
+      "referrer": "utm_medium=cpc&utm_source=google",
+      "label": "ads",
+      "camp": "none"
+    },
+    {
+      "name": "experiment arm M by tagged link",
+      "referrer": "utm_source=google&utm_medium=cpc&utm_campaign=exp100_m",
+      "label": "ads",
+      "camp": "exp100_m"
+    },
+    {
+      "name": "experiment arm M, gclid and tag",
+      "referrer": "gclid=abc123&utm_campaign=exp100_m",
+      "label": "ads",
+      "camp": "exp100_m"
+    },
+    {
+      "name": "experiment arm M, upper case tag",
+      "referrer": "utm_medium=cpc&utm_campaign=EXP100_M",
+      "label": "ads",
+      "camp": "exp100_m"
+    },
+    {
+      "name": "experiment arm M, whole value encoded",
+      "referrer": "gclid%3Dabc123%26utm_campaign%3Dexp100_m",
+      "label": "ads",
+      "camp": "exp100_m"
+    },
+    {
+      "name": "campaign not on the list is dropped",
+      "referrer": "utm_medium=cpc&utm_campaign=spring_sale",
+      "label": "ads",
+      "camp": "none"
+    },
+    {
+      "name": "campaign tag as a substring is not the tag",
+      "referrer": "utm_medium=cpc&utm_campaign=exp100_m_extra",
+      "label": "ads",
+      "camp": "none"
+    },
+    {
+      "name": "campaign tag without ads still a tag",
+      "referrer": "utm_source=google-play&utm_medium=organic&utm_campaign=exp100_m",
+      "label": "organic",
+      "camp": "exp100_m"
+    },
+    {
+      "name": "outreach link is other",
+      "referrer": "utm_source=outreach&utm_campaign=selftest&utm_content=x",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "newsletter",
+      "referrer": "utm_source=newsletter&utm_medium=email",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "html garbage",
+      "referrer": "<script>alert(1)</script>",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "percent garbage",
+      "referrer": "%%%&&==",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "longer than 1024 chars (would be ads if it were read)",
+      "referrer": "utm_medium=cpc&utm_content=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "label": "other",
+      "camp": "none"
+    },
+    {
+      "name": "first duplicate key wins",
+      "referrer": "utm_source=google-play&utm_medium=organic&utm_source=web",
+      "label": "organic",
+      "camp": "none"
+    },
+    {
+      "name": "campaign: first duplicate wins",
+      "referrer": "utm_campaign=exp100_m&utm_campaign=other&utm_medium=cpc",
+      "label": "ads",
+      "camp": "exp100_m"
+    }
+  ]
+}
