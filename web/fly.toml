@@ -12,10 +12,8 @@ primary_region = "iad"
     NEXT_PUBLIC_GOOGLE_CLIENT_ID = "753424767416-54viqmpd45g10oohm7vug13o8tdhb8qp.apps.googleusercontent.com"
     NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_z2oPrlsfqmjKzPHrXCyPxg_f7rOs8QJ"
     NEXT_PUBLIC_SUPABASE_URL = "https://mlofjzlmncgnhxbiuemf.supabase.co"
-    # PostHog (signed-in pages only) is switched on by the public project key passed as a build arg, not written here (the pre-push
-    # secrets scan flags it). The web-deploy workflow passes the repository variable NEXT_PUBLIC_POSTHOG_KEY; a manual deploy needs
-    #   flyctl deploy --build-arg NEXT_PUBLIC_POSTHOG_KEY=phc_... (PostHog > Project settings > Project API key).
-    # A deploy without it ships PostHog switched off.
+    # PostHog public project key (write-only, ships in the browser bundle anyway), signed-in pages only. Off: remove the next line.
+    NEXT_PUBLIC_POSTHOG_KEY = "phc_rusZvdY7jczUGJWzQh2dZneuHN3uEiueYTimkNvNQGLR" # gitleaks:allow
 
 [http_service]
   internal_port = 8080
