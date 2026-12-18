@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">கூட்ட பாட்</string>
+    <string name="bot_push_waiting_title">உங்கள் பாட்டை உள்ளே அனுமதியுங்கள்</string>
+    <string name="bot_push_waiting_body">உங்கள் Meeting Mind பாட் %1$s இல் நுழைய அனுமதிக்காகக் காத்திருக்கிறது.</string>
+    <string name="bot_push_waiting_body_generic">உங்கள் Meeting Mind பாட் உங்கள் கூட்டத்தில் நுழைய அனுமதிக்காகக் காத்திருக்கிறது.</string>
+    <string name="zoom_no_passcode_warning">இந்த Zoom இணைப்பில் கடவுக்குறியீடு இல்லை. கூட்டத்திற்கு அது தேவைப்பட்டால், பாட் சேர முடியாது. கடவுக்குறியீடு உள்ள அழைப்பு இணைப்பை நகலெடுக்கவும்.</string>
+</resources>

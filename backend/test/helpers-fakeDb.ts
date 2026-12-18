@@ -25,6 +25,7 @@ export class FakeDb {
     let op: 'select' | 'insert' | 'update' | 'delete' | 'upsert' = 'select';
     let conflictCol = 'id';
     let upsertRows: Row[] = [];
+    let ignoreDuplicates = true;
     let cols: string[] = ['*'];
     let payload: Row = {};
     const filters: Array<(r: Row) => boolean> = [];
@@ -37,8 +38,11 @@ export class FakeDb {
       db.log.push({ table, op, payload: op === 'select' ? undefined : payload });
       if (db.missingTables.has(table)) return { data: null, error: { code: 'PGRST205', message: `Could not find the table '${table}' in the schema cache` } };
       if (op === 'upsert') {
-        // ignoreDuplicates only
-        for (const r of upsertRows) if (!db.rows(table).some((x) => x[conflictCol] === r[conflictCol])) db.seed(table, { ...r });
+        for (const r of upsertRows) {
+          const existing = db.rows(table).find((x) => x[conflictCol] === r[conflictCol]);
+          if (!existing) db.seed(table, { ...r });
+          else if (!ignoreDuplicates) Object.assign(existing, r);
+        }
         return { data: null, error: null };
       }
       const touched = op === 'select' ? (cols[0] === '*' ? [] : cols) : Array.isArray(payload) ? [...new Set(payload.flatMap((p) => Object.keys(p)))] : Object.keys(payload);
@@ -68,7 +72,7 @@ export class FakeDb {
     const q: any = {
       select: (c?: string) => { if (op === 'select') cols = (c ?? '*').split(',').map((s) => s.trim()); else returning = true; return q; },
       insert: (row: Row | Row[]) => { op = 'insert'; payload = row as Row; return q; },
-      upsert: (rows: Row | Row[], o: { onConflict: string; ignoreDuplicates: true }) => { op = 'upsert'; upsertRows = Array.isArray(rows) ? rows : [rows]; payload = rows; conflictCol = o.onConflict; return q; },
+      upsert: (rows: Row | Row[], o: { onConflict: string; ignoreDuplicates?: boolean }) => { op = 'upsert'; upsertRows = Array.isArray(rows) ? rows : [rows]; payload = rows; conflictCol = o.onConflict; ignoreDuplicates = o.ignoreDuplicates === true; return q; },
       update: (p: Row) => { op = 'update'; payload = p; return q; },
       delete: () => { op = 'delete'; return q; },
       eq: (c: string, v: any) => { filters.push((r) => r[c] === v); return q; },

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot rapat</string>
+    <string name="bot_push_waiting_title">Izinkan bot Anda masuk</string>
+    <string name="bot_push_waiting_body">Bot Meeting Mind Anda menunggu untuk diizinkan masuk ke %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Bot Meeting Mind Anda menunggu untuk diizinkan masuk ke rapat Anda.</string>
+    <string name="zoom_no_passcode_warning">Link Zoom ini tidak memiliki kode sandi. Jika rapat memerlukannya, bot tidak dapat bergabung. Salin link undangan yang berisi kode sandi.</string>
+</resources>

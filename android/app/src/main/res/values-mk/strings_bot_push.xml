@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Бот за состаноци</string>
+    <string name="bot_push_waiting_title">Пуштете го ботот</string>
+    <string name="bot_push_waiting_body">Вашиот бот Meeting Mind чека да биде примен во %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Вашиот бот Meeting Mind чека да биде примен на вашиот состанок.</string>
+    <string name="zoom_no_passcode_warning">Оваа Zoom врска нема лозинка. Ако состанокот бара лозинка, ботот не може да се приклучи. Копирајте ја врската за покана што ја содржи лозинката.</string>
+</resources>

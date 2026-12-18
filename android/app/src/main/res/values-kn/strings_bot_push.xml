@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">ಸಭೆ ಬಾಟ್</string>
+    <string name="bot_push_waiting_title">ನಿಮ್ಮ ಬಾಟ್ ಅನ್ನು ಒಳಗೆ ಬಿಡಿ</string>
+    <string name="bot_push_waiting_body">ನಿಮ್ಮ Meeting Mind ಬಾಟ್ %1$s ಗೆ ಪ್ರವೇಶಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ.</string>
+    <string name="bot_push_waiting_body_generic">ನಿಮ್ಮ Meeting Mind ಬಾಟ್ ನಿಮ್ಮ ಸಭೆಗೆ ಪ್ರವೇಶಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ.</string>
+    <string name="zoom_no_passcode_warning">ಈ Zoom ಲಿಂಕ್‌ನಲ್ಲಿ ಪಾಸ್‌ಕೋಡ್ ಇಲ್ಲ. ಸಭೆಗೆ ಅದು ಬೇಕಾದರೆ, ಬಾಟ್ ಸೇರಲು ಸಾಧ್ಯವಿಲ್ಲ. ಪಾಸ್‌ಕೋಡ್ ಇರುವ ಆಹ್ವಾನ ಲಿಂಕ್ ಅನ್ನು ನಕಲಿಸಿ.</string>
+</resources>

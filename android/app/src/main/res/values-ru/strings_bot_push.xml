@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Бот встреч</string>
+    <string name="bot_push_waiting_title">Впустите бота</string>
+    <string name="bot_push_waiting_body">Ваш бот Meeting Mind ждёт, когда его впустят в %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Ваш бот Meeting Mind ждёт, когда его впустят на встречу.</string>
+    <string name="zoom_no_passcode_warning">В этой ссылке Zoom нет кода доступа. Если встреча его требует, бот не сможет подключиться. Скопируйте ссылку-приглашение с кодом доступа.</string>
+</resources>

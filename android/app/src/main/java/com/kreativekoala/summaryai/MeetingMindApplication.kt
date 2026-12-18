@@ -44,5 +44,8 @@ class MeetingMindApplication : Application() {
 
         // Play In-App Review (RatingKit): when it asks is decided in ReviewAsk
         ReviewAsk.init(this)
+
+        // The channel the meeting-bot pushes arrive on (push/BotPushNotifications.kt).
+        com.kreativekoala.summaryai.push.BotPushNotifications.ensureChannel(this)
     }
 }

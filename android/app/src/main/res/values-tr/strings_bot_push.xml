@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Toplantı botu</string>
+    <string name="bot_push_waiting_title">Botunuzu içeri alın</string>
+    <string name="bot_push_waiting_body">Meeting Mind botunuz %1$s toplantısına kabul edilmeyi bekliyor.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind botunuz toplantınıza kabul edilmeyi bekliyor.</string>
+    <string name="zoom_no_passcode_warning">Bu Zoom bağlantısında parola yok. Toplantı parola istiyorsa bot katılamaz. Parolayı içeren davet bağlantısını kopyalayın.</string>
+</resources>

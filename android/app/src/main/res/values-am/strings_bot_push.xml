@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">የስብሰባ ቦት</string>
+    <string name="bot_push_waiting_title">ቦትዎን ያስገቡ</string>
+    <string name="bot_push_waiting_body">የእርስዎ Meeting Mind ቦት ወደ %1$s ለመግባት እየጠበቀ ነው።</string>
+    <string name="bot_push_waiting_body_generic">የእርስዎ Meeting Mind ቦት ወደ ስብሰባዎ ለመግባት እየጠበቀ ነው።</string>
+    <string name="zoom_no_passcode_warning">ይህ የZoom አገናኝ የይለፍ ኮድ የለውም። ስብሰባው የሚያስፈልገው ከሆነ ቦቱ መቀላቀል አይችልም። የይለፍ ኮዱን የያዘውን የግብዣ አገናኝ ይቅዱ።</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Ibhothi lomhlangano</string>
+    <string name="bot_push_waiting_title">Vumela ibhothi lakho lingene</string>
+    <string name="bot_push_waiting_body">Ibhothi lakho le-Meeting Mind lilinde ukuvunyelwa ukungena ku-%1$s.</string>
+    <string name="bot_push_waiting_body_generic">Ibhothi lakho le-Meeting Mind lilinde ukuvunyelwa ukungena emhlanganweni wakho.</string>
+    <string name="zoom_no_passcode_warning">Lesi sixhumanisi se-Zoom asinayo ikhodi yokungena. Uma umhlangano uyidinga, ibhothi ngeke likwazi ukujoyina. Kopisha isixhumanisi sesimemo esinekhodi yokungena.</string>
+</resources>

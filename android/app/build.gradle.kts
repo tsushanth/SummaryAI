@@ -198,6 +198,8 @@ dependencies {
     // Firebase Analytics (for Google Ads conversion tracking)
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-analytics")
+    // Meeting-bot pushes ("let your bot in"): push/MeetingMindMessagingService.kt
+    implementation("com.google.firebase:firebase-messaging")
     // Play install referrer (utm_* capture). Already on the classpath transitively via the Facebook SDK (1.0);
     // declared so the version is ours. ~20 KB, Google-published.
     implementation("com.android.installreferrer:installreferrer:2.2")

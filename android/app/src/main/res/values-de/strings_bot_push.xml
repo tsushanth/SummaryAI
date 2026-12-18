@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Meeting-Bot</string>
+    <string name="bot_push_waiting_title">Lass deinen Bot herein</string>
+    <string name="bot_push_waiting_body">Dein Meeting Mind-Bot wartet darauf, in %1$s eingelassen zu werden.</string>
+    <string name="bot_push_waiting_body_generic">Dein Meeting Mind-Bot wartet darauf, in dein Meeting eingelassen zu werden.</string>
+    <string name="zoom_no_passcode_warning">Dieser Zoom-Link hat keinen Kenncode. Wenn das Meeting einen braucht, kann der Bot nicht teilnehmen. Kopiere den Einladungslink mit dem Kenncode.</string>
+</resources>

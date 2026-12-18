@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">会议机器人</string>
+    <string name="bot_push_waiting_title">让机器人进入</string>
+    <string name="bot_push_waiting_body">您的 Meeting Mind 机器人正在等待获准进入“%1$s”。</string>
+    <string name="bot_push_waiting_body_generic">您的 Meeting Mind 机器人正在等待获准进入您的会议。</string>
+    <string name="zoom_no_passcode_warning">此 Zoom 链接没有密码。如果会议需要密码，机器人将无法加入。请复制包含密码的邀请链接。</string>
+</resources>

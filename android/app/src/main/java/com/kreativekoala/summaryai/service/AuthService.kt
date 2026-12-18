@@ -53,7 +53,9 @@ class AuthService @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val api: SummaryAIApi,
     private val supabase: SupabaseClient,
-    private val sessionEvents: com.kreativekoala.summaryai.data.auth.SessionEvents
+    private val sessionEvents: com.kreativekoala.summaryai.data.auth.SessionEvents,
+    // Provider: the registrar is only needed at sign-out, and the messaging service injects both.
+    private val pushTokenRegistrar: javax.inject.Provider<com.kreativekoala.summaryai.push.PushTokenRegistrar>
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -323,6 +325,10 @@ class AuthService @Inject constructor(
      * Sign out
      */
     suspend fun signOut() {
+        // While the session still works: this device stops getting the meeting-bot pushes of this account.
+        try {
+            kotlinx.coroutines.withTimeoutOrNull(3_000) { pushTokenRegistrar.get().unregister() }
+        } catch (_: Exception) {}
         try {
             supabase.auth.signOut()
             googleSignInClient.signOut()
