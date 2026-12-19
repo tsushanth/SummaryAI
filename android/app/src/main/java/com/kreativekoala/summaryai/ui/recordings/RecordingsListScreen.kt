@@ -95,7 +95,13 @@ fun RecordingsListScreen(
     val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(1_500)
-        whatsNewActivity?.let { com.kreativekoala.whatsnew.WhatsNew.maybeShow(it) }
+        whatsNewActivity?.let {
+            com.kreativekoala.whatsnew.WhatsNew.maybeShow(it)
+            // "Enjoying Meeting Mind?": stays away when the WhatsNew card or the review ask showed this session.
+            com.kreativekoala.summaryai.service.review.EnjoyPrompt.maybeShow(
+                it, com.kreativekoala.summaryai.service.review.EnjoyPrompt.PLACEMENT_HOME
+            )
+        }
     }
 
     // Auto-refresh when tab becomes visible (ON_RESUME)

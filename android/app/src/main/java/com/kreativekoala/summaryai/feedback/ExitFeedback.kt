@@ -225,8 +225,15 @@ object ExitFeedback {
         flushAsync()
     }
 
+    /** True once one of these questions was granted, or another in-app question ("Enjoying?") showed, in this process. */
+    @Volatile var promptThisProcess = false
+        private set
+
+    /** Another in-app question showed this process: the automatic check-in waits for a later session. */
+    fun noteOtherPromptShown() { promptThisProcess = true }
+
     private fun tryReturn() {
-        if (!returnDue || !visible) return
+        if (!returnDue || !visible || promptThisProcess) return
         when (val r = request(TRIGGER_RETURN, FormFamily.RETURN, Origin.AUTOMATIC)) {
             is PromptResult.Granted -> returnDue = false
             is PromptResult.Denied -> if (r.reason !in TRANSIENT) returnDue = false
@@ -243,6 +250,7 @@ object ExitFeedback {
         val e = signals ?: return null
         val r = try { e.requestPrompt(trigger, origin, family, PromptContext()) } catch (_: Throwable) { return null }
         if (r is PromptResult.Granted) {
+            promptThisProcess = true
             _pending.value?.ignore()
             _pending.value = r.handle
         }

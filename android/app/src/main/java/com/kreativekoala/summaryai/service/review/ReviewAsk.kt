@@ -3,6 +3,7 @@ package com.kreativekoala.summaryai.service.review
 import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
+import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.ratingkit.RatingKit
 import com.kreativekoala.ratingkit.RatingPolicy
 import com.kreativekoala.summaryai.domain.model.RecordingDetail
@@ -35,7 +36,15 @@ object ReviewAsk {
     /** The summary of [recordingId] is visible and has been for [SETTLE_MILLIS]. */
     fun onSummaryOnScreen(activity: Activity?, recordingId: String) {
         // Each recording counts once. A reopened one only picks up an ask that was lost when its screen closed.
-        if (seen?.firstTime(recordingId) == true) RatingKit.trackAction(activity) else RatingKit.askIfPending(activity)
+        if (seen?.firstTime(recordingId) == true) {
+            // The same success moment counts towards "Enjoying Meeting Mind?" (3 summaries on 3 days, or 5 in total).
+            activity?.let { Enjoy.recordSuccess(it) }
+            RatingKit.trackAction(activity)
+        } else {
+            RatingKit.askIfPending(activity)
+        }
+        // Same calm moment, after the review ask: shows only if the review flow was not requested this session.
+        activity?.let { EnjoyPrompt.maybeShow(it, EnjoyPrompt.PLACEMENT_SUMMARY) }
     }
 
     /** A visible failure: stay quiet for a while. */
