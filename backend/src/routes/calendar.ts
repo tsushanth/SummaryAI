@@ -65,6 +65,20 @@ const OAUTH_STATE_EXPIRY = 15 * 60 * 1000;
 
 type CalendarProviderName = 'google' | 'microsoft';
 
+// A direct visit has no OAuth response to deliver. In particular, do not tell an
+// open Meeting Mind tab or the Android app that its connection attempt failed.
+calendarCallbackRouter.get(['/callback/google', '/callback/microsoft'], (req, res, next) => {
+  if (Object.keys(req.query).length > 0) return next();
+  res.set('Cache-Control', 'no-store').type('text/plain').send(
+    'Start a new calendar connection in Meeting Mind. This page only receives the result of a sign-in.'
+  );
+});
+
+function missingCallbackReason(code: unknown, state: unknown): string {
+  if (!code && !state) return 'MISSING_PARAMS';
+  return code ? 'MISSING_STATE' : 'MISSING_CODE';
+}
+
 /**
  * Every OAuth callback failure goes to the failure reporter with a reason. Failures tied to a sign-in this server started
  * (a known state) are never throttled; the others can be produced by anyone calling the public URL, so each reason is sent
@@ -515,7 +529,7 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
   }
 
   if (!code || !state) {
-    reportCallbackFailure('google', 'MISSING_PARAMS', false);
+    reportCallbackFailure('google', missingCallbackReason(code, state), false);
     sendError('missing_params');
     return;
   }
@@ -681,7 +695,7 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
   }
 
   if (!code || !state) {
-    reportCallbackFailure('microsoft', 'MISSING_PARAMS', false);
+    reportCallbackFailure('microsoft', missingCallbackReason(code, state), false);
     sendError('missing_params');
     return;
   }
