@@ -2,6 +2,12 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-19 23:42 UTC Calendar callbacks, backend v105 (#278)
+
+- Deployed backend tree from main 32060b8d8f91813043244af1924b42af52dbcc84 to summary-ai-backend with a rolling Fly deployment. Image deployment-01MA8AVCJQAMSHSZQJB210GZ4H. Previous release v104. No migrations or secret changes.
+- Bare callback visits show guidance. Partial sign-ins still fail safely and report the missing field. Historical #249 events cannot be attributed to a specific case.
+- Four regressions reproduced before the fix. Backend suite 1,998 passed, one skipped. TypeScript passed. Fly health and /health passed. Google and Microsoft bare callbacks passed on /api and /v1/api. No live account sign-in performed.
+
 ## 2026-12-19 Android 1.7.33 (86): "Enjoying Meeting Mind?" question; Play production 100% (#276)
 - What: RatingKit-Android `:enjoy` (6b8187d). Yes -> "Thanks!"; No -> optional "What could be better?" text, Send / Skip. Once per install after 3 own summaries on 3 days or 5 in total (counted where ReviewAsk counts a first-time own summary). Placements `summary_screen` (settled own summary, right after the RatingKit call) and `home` (recordings list, after the WhatsNew check). One question per session with the review ask, WhatsNew and ExitFeedback. The answer never decides whether Play's review card shows. Sink: HttpSink to kreativekoala.llc/api/feedback (Supabase `app_feedback`).
 - Built on the Mac mini from the branch tree that was squash-merged as `a3e5fee0` (`android/` tree identical; tag `play/1.7.33-86`), `:app:testDebugUnitTest :app:bundleRelease :app:assembleDebug --no-build-cache` with the exit-feedback key from the Keychain: 544 tests, 0 failures. Kits: RatingKit `6b8187d`, PaywallKit `7cc9b87`, CrossPromoKit `2c0c9e2`, UserSignalKit `da8cc36` (clean). AAB sha256 `d88926192c3a677b98a24130a1fe7515ad86b5721ba56fa3fe3cc95ec93db14f` (Play returned the same).
