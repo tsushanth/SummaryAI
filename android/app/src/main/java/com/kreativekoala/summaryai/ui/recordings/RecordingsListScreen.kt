@@ -91,6 +91,13 @@ fun RecordingsListScreen(
         Log.i(TAG, "=== RecordingsListScreen composed ===")
     }
 
+    // "Update available / What's new" card (RatingKit-Android :whatsnew): on the main list, about 1.5 s after it shows.
+    val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(1_500)
+        whatsNewActivity?.let { com.kreativekoala.whatsnew.WhatsNew.maybeShow(it) }
+    }
+
     // Auto-refresh when tab becomes visible (ON_RESUME)
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {

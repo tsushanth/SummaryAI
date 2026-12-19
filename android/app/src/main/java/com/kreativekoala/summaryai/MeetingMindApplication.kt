@@ -45,6 +45,13 @@ class MeetingMindApplication : Application() {
         // Play In-App Review (RatingKit): when it asks is decided in ReviewAsk
         ReviewAsk.init(this)
 
+        // "Update available / What's new" card from the per-app changelog feed (RatingKit-Android :whatsnew).
+        com.kreativekoala.whatsnew.WhatsNew.init(
+            this,
+            com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_launcher_foreground)
+        )
+        com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) }
+
         // The channel the meeting-bot pushes arrive on (push/BotPushNotifications.kt).
         com.kreativekoala.summaryai.push.BotPushNotifications.ensureChannel(this)
     }
