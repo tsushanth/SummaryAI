@@ -31,8 +31,8 @@ android {
         applicationId = "com.kreativekoala.meetingmind"
         minSdk = 26
         targetSdk = 36
-        versionCode = 85
-        versionName = "1.7.32"
+        versionCode = 86
+        versionName = "1.7.33"
         // Exit and check-in questions (feedback/ExitFeedback.kt): the per-app key for the lifecycle server. Blank = nothing is sent.
         // Release: ORG_GRADLE_PROJECT_exitFeedbackKey="$(security find-generic-password -s LIFECYCLE_KEY_MEETINGMIND -a app-lifecycle -w)"
         buildConfigField("String", "EXIT_FEEDBACK_KEY", "\"${(project.findProperty("exitFeedbackKey") as String?) ?: ""}\"")
@@ -222,6 +222,7 @@ dependencies {
     // RatingKit (Play In-App Review wrapper)
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew"))
+    implementation(project(":enjoy"))
 }
 
 // A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.

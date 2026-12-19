@@ -8,6 +8,7 @@ import com.kreativekoala.summaryai.service.activation.ActivationBootstrap
 import com.kreativekoala.paywallkit.manager.ExperimentManager
 import com.kreativekoala.paywallkit.manager.PaywallManager
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
+import com.kreativekoala.summaryai.service.review.EnjoyPrompt
 import com.kreativekoala.summaryai.service.review.ReviewAsk
 import com.kreativekoala.summaryai.util.preserveFrameworkAppLocales
 import dagger.hilt.android.HiltAndroidApp
@@ -51,6 +52,16 @@ class MeetingMindApplication : Application() {
             com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_launcher_foreground)
         )
         com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) }
+
+        // "Enjoying Meeting Mind?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
+        // Answers go to kreativekoala.llc/api/feedback (HttpSink: package, version, locale, answer, optional text, placement).
+        com.kreativekoala.enjoy.Enjoy.init(
+            this,
+            com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.HttpSink())
+        )
+        com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
+            FirebaseAnalyticsHelper.logCustom(name, EnjoyPrompt.analyticsParams(params))
+        }
 
         // The channel the meeting-bot pushes arrive on (push/BotPushNotifications.kt).
         com.kreativekoala.summaryai.push.BotPushNotifications.ensureChannel(this)
