@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-19 Android 1.7.33 (86): "Enjoying Meeting Mind?" question; Play production 100% (#276)
+- What: RatingKit-Android `:enjoy` (6b8187d). Yes -> "Thanks!"; No -> optional "What could be better?" text, Send / Skip. Once per install after 3 own summaries on 3 days or 5 in total (counted where ReviewAsk counts a first-time own summary). Placements `summary_screen` (settled own summary, right after the RatingKit call) and `home` (recordings list, after the WhatsNew check). One question per session with the review ask, WhatsNew and ExitFeedback. The answer never decides whether Play's review card shows. Sink: HttpSink to kreativekoala.llc/api/feedback (Supabase `app_feedback`).
+- Built on the Mac mini from the branch tree that was squash-merged as `a3e5fee0` (`android/` tree identical; tag `play/1.7.33-86`), `:app:testDebugUnitTest :app:bundleRelease :app:assembleDebug --no-build-cache` with the exit-feedback key from the Keychain: 544 tests, 0 failures. Kits: RatingKit `6b8187d`, PaywallKit `7cc9b87`, CrossPromoKit `2c0c9e2`, UserSignalKit `da8cc36` (clean). AAB sha256 `d88926192c3a677b98a24130a1fe7515ad86b5721ba56fa3fe3cc95ec93db14f` (Play returned the same).
+- Play edit `00490847025041136097`: production and internal 1.7.33 (86) completed, validate, commit with `ERROR_IF_IN_REVIEW` (accepted). Read back: production `1.7.33 (86) completed`, internal the same. en-US note: "Small improvements and a quick way to tell us what to fix." Changelog feed entry pending (kreative-koala-legal #115).
+- Checks: S22: upload-key-signed universal APK from the AAB installed over the existing install, launched to the signed-in recordings list, no crash; `Enjoy` logs "not shown: not_enough_use" at both placements (wiring runs). POST to /api/feedback with package com.kreativekoala.meetingmind, placement summary_screen -> 204, row seen in `app_feedback` with that placement, then deleted.
+- NOT verified: the card itself on a device for this app (the S22 test account has no summaries left that count as first-time, and the emulator has no signed-in account); the card UI was verified in RiddleVerse with the same library.
+- Rollback: fix forward (owner rule).
+
 ## 2026-12-18 Play custom store listing for lapsed and churned users: saved, NOT sent for review
 
 | Field | Value |
