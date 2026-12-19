@@ -109,10 +109,25 @@ describe('every calendar callback failure is reported with a reason', () => {
       expect(only().ctx.provider_error).toMatch(/^access_denied( AADSTS65004)?$/);
       expect(JSON.stringify(only().ctx)).not.toContain('@');
     });
+    it(`${provider}: a bare visit cannot signal a failed sign-in to the app or opener`, async () => {
+      for (const ua of [ANDROID, DESKTOP]) {
+        const r = await callback('', provider, ua);
+        expect(r.location).toBeNull();
+        expect(r.body).toContain('Start a new calendar connection');
+        expect(r.body).not.toContain('postMessage');
+      }
+      expect(alerts).toHaveLength(0);
+    });
+    it(`${provider}: incomplete returns still report which parameter is missing without its value`, async () => {
+      for (const [query, reason] of [['state=abc', 'MISSING_CODE'], ['code=c', 'MISSING_STATE'], ['code=&state=', 'MISSING_PARAMS']] as const) {
+        alerts.length = 0;
+        const r = await callback(query, provider, DESKTOP);
+        expect(r.body).toContain('connect your calendar again');
+        expect(only()).toMatchObject({ code: `${P}_${reason}`, throttle: undefined });
+        expect(only().ctx).toEqual({ provider, reason });
+      }
+    });
     it(`${provider}: junk requests are reported but throttled`, async () => {
-      await callback('', provider);
-      expect(only()).toMatchObject({ code: `${P}_MISSING_PARAMS`, throttle: undefined });
-      alerts.length = 0;
       await callback('code=c&state=garbage', provider);
       expect(only()).toMatchObject({ code: `${P}_STATE_UNREADABLE`, throttle: undefined });
       alerts.length = 0;

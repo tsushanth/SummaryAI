@@ -20,6 +20,7 @@ const EXPIRED = 'This sign-in took too long or was already used. Go back to Meet
 const MESSAGES: Record<string, string> = {
   access_denied: 'Access to your calendar was not given, so nothing was connected.',
   admin_consent_required: 'Your work or school account needs an administrator to approve Meeting Mind. Ask your IT team, or connect a personal account.',
+  missing_params: 'The sign-in response was incomplete. Go back to Meeting Mind and connect your calendar again.',
   invalid_state: EXPIRED,
   state_expired: EXPIRED,
 };
