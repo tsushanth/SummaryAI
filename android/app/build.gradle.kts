@@ -221,6 +221,7 @@ dependencies {
 
     // RatingKit (Play In-App Review wrapper)
     implementation(project(":ratingkit"))
+    implementation(project(":whatsnew"))
 }
 
 // A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.
