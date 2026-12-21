@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-21 Web (meeting-mind-web) v63: "30 languages" instead of "36+" (#282)
+
+- Deployed by `.github/workflows/web-deploy.yml` run 50898932209 on the squash merge of #282 (main 13f30eccb6f1b45e625574ef887966783fcd9201); run succeeded, no rollback. v62 (`deployment-01MA5FYSJ52QFYFPMMR7KEG0DA`) -> v63 (`registry.fly.io/meeting-mind-web:deployment-01MAD6T4J5QKFTJ6VF9VGES21X`). Deployed `web/` tree equals the merged branch's `web/` tree.
+- Changed: landing feature tile and pricing-section line (`web/src/app/page.tsx`) and `web/public/llms.txt`. Matches the live Play listing ("transcripts in 30 languages"). Basis: auto-detected transcription verified for 30 languages (docs/play-listing-drafts-2026-11-26/README.md); the meeting-bot picker allows 35 (backend/src/lib/transcriptionLanguage.ts).
+- Verified live with curl: meetingmind.org shows "30 languages" (tile) and "Supports 30 languages, including ..."; /llms.txt shows "(30 languages)"; no "36+" left.
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MA5FYSJ52QFYFPMMR7KEG0DA`, then revert #282 on main.
+
 ## 2026-12-19 23:42 UTC Calendar callbacks, backend v105 (#278)
 
 - Deployed backend tree from main 32060b8d8f91813043244af1924b42af52dbcc84 to summary-ai-backend with a rolling Fly deployment. Image deployment-01MA8AVCJQAMSHSZQJB210GZ4H. Previous release v104. No migrations or secret changes.
