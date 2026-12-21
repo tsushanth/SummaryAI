@@ -5,7 +5,7 @@
 ## What it does
 
 - Record with your device microphone (in person, lectures) or upload existing audio
-- Speech-to-text transcription with speaker identification and timestamps, language detected automatically (36+ languages)
+- Speech-to-text transcription with speaker identification and timestamps, language detected automatically (30 languages)
 - AI-generated summaries: key points, decisions, and action items
 - Q&A over your own recordings, with citations
 - Meeting bot for Zoom, Microsoft Teams, and Google Meet: connect a Google or Outlook calendar (or paste a meeting link) and the bot joins as a visible participant named "Meeting Mind". The live transcript during a bot meeting is English only.
