@@ -55,7 +55,7 @@ const FEATURES: { title: string; body: string; icon: LucideIcon }[] = [
     icon: Plug,
   },
   {
-    title: '36+ languages',
+    title: '30 languages',
     body: 'Detected automatically as people talk, with speaker renaming built in.',
     icon: Languages,
   },
@@ -284,7 +284,7 @@ export default function LandingPage() {
             where your audio and text go.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
-            Supports 36+ languages, including Spanish, French, German, Japanese, Korean,
+            Supports 30 languages, including Spanish, French, German, Japanese, Korean,
             Mandarin, and Hindi, detected automatically.
           </p>
         </div>
