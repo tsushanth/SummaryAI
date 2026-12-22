@@ -92,6 +92,15 @@ fun SettingsScreen(
             uiState.user?.let { user ->
                 SettingsSection(title = stringResource(R.string.account)) {
                     AccountCard(user = user)
+                    HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                    // Google Play's own manage/cancel page; the exit question asks when the user comes back.
+                    SettingsItem(
+                        icon = Icons.Default.CreditCard,
+                        title = "Manage subscription",
+                        subtitle = "Google Play",
+                        onClick = { com.kreativekoala.summaryai.feedback.SubscriptionPage.open(context) },
+                        trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                    )
                 }
             }
 
