@@ -37,7 +37,7 @@ object ReviewAsk {
     fun onSummaryOnScreen(activity: Activity?, recordingId: String) {
         // Each recording counts once. A reopened one only picks up an ask that was lost when its screen closed.
         if (seen?.firstTime(recordingId) == true) {
-            // The same success moment counts towards "Enjoying Meeting Mind?" (3 summaries on 3 days, or 5 in total).
+            // The same success moment makes "Enjoying Meeting Mind?" eligible for this session (library rule: any finished action).
             activity?.let { Enjoy.recordSuccess(it) }
             RatingKit.trackAction(activity)
         } else {
