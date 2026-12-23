@@ -59,8 +59,12 @@ class MeetingMindApplication : Application() {
             this,
             com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.HttpSink(), replyEmail = "support@kreativekoala.llc")
         )
+        // The ONE Enjoy listener (a second setEventListener call would replace it): Firebase Analytics plus the id-free
+        // daily counters (feedback/RatingCounters.kt, app_lifecycle.prompt_counters).
+        com.kreativekoala.summaryai.feedback.RatingCounters.init(this)
         com.kreativekoala.enjoy.Enjoy.setEventListener { name, params ->
             FirebaseAnalyticsHelper.logCustom(name, EnjoyPrompt.analyticsParams(params))
+            com.kreativekoala.summaryai.feedback.RatingCounters.onEnjoy(name, params)
         }
 
         // The channel the meeting-bot pushes arrive on (push/BotPushNotifications.kt).
