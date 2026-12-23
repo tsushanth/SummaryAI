@@ -33,4 +33,19 @@ class EnjoyPromptTest {
             assertTrue(p, Regex("[a-z0-9_]{1,40}").matches(p))
         }
     }
+
+    /** Every finished own summary is a success for the Enjoy question, recorded before it is offered at the same moment. */
+    @Test fun finishedSummaryRecordsASuccessBeforeOffering() {
+        val review = File(src, "service/review/ReviewAsk.kt").readText()
+        val record = review.indexOf("Enjoy.recordSuccess(it)")
+        val show = review.indexOf("EnjoyPrompt.maybeShow(it, EnjoyPrompt.PLACEMENT_SUMMARY)")
+        assertTrue(record in 0 until show)
+        assertTrue(review.indexOf("RatingKit.trackAction(activity)") in record until show)
+    }
+
+    /** No app-side eligibility override on top of the library. */
+    @Test fun noEligibilityOverrides() {
+        val app = File(src, "MeetingMindApplication.kt").readText()
+        for (k in listOf("minSuccesses", "minDistinctDays", "totalSuccesses")) assertFalse(k, app.contains(k))
+    }
 }

@@ -5,10 +5,10 @@ import com.kreativekoala.enjoy.Enjoy
 import com.kreativekoala.summaryai.feedback.ExitFeedback
 
 /**
- * App glue for "Enjoying Meeting Mind?" (RatingKit-Android `:enjoy`). The module owns eligibility (3 own summaries on 3
- * different days, or 5 in total; once per install; never after an answer or two dismissals) and keeps apart from the Play
- * review ask and the WhatsNew card: never in a session where either was shown. One question per session with
- * [ExitFeedback] too.
+ * App glue for "Enjoying Meeting Mind?" (RatingKit-Android `:enjoy`). The module owns eligibility: after any finished own
+ * summary from the first one, only in a session (process) where [ReviewAsk] recorded one, at most once per session; Yes waits
+ * 14 days, No 3 days, a dismissal only until the next session. It keeps apart from the Play review ask and the WhatsNew card:
+ * never in a session where either was shown. One question per session with [ExitFeedback] too.
  *
  * Offered only at calm moments: on the user's own finished summary after it has settled on screen ([ReviewAsk], right after
  * the RatingKit call, so a due review ask always goes first), and on the recordings list after the WhatsNew check. Never
