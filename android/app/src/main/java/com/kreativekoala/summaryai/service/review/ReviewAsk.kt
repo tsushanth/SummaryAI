@@ -38,7 +38,7 @@ object ReviewAsk {
         // Each recording counts once. A reopened one only picks up an ask that was lost when its screen closed.
         if (seen?.firstTime(recordingId) == true) {
             // The same success moment makes "Enjoying Meeting Mind?" eligible for this session (library rule: any finished action).
-            activity?.let { Enjoy.recordSuccess(it) }
+            activity?.let { Enjoy.recordSuccess(it, "summary_ready") }
             RatingKit.trackAction(activity)
         } else {
             RatingKit.askIfPending(activity)

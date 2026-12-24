@@ -57,7 +57,7 @@ class MeetingMindApplication : Application() {
         // Answers go to kreativekoala.llc/api/feedback (HttpSink: package, version, locale, answer, optional text, placement).
         com.kreativekoala.enjoy.Enjoy.init(
             this,
-            com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.HttpSink(), replyEmail = "support@kreativekoala.llc")
+            com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.HttpSink())
         )
         // The ONE Enjoy listener (a second setEventListener call would replace it): Firebase Analytics plus the id-free
         // daily counters (feedback/RatingCounters.kt, app_lifecycle.prompt_counters).
