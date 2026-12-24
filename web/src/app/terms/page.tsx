@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 
 export const metadata: Metadata = {
   title: 'Terms of Service - Meeting Mind',
@@ -176,6 +177,7 @@ export default function TermsPage() {
           </p>
         </section>
       </div>
+      <CloudflareBeacon />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { posthogKey } from '@/lib/analytics';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Meeting Mind',
@@ -14,7 +15,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-background text-foreground py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-18</p>
+        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-23</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -40,6 +41,7 @@ export default function PrivacyPage() {
           <ul className="list-disc list-inside text-muted-foreground space-y-2">
             <li><strong>Analytics (Android):</strong> app usage events and device identifiers collected through Firebase Analytics.</li>
             <li><strong>Website visits (the public pages of this site):</strong> we count visits with Gaugemint, our own analytics. It sets no cookies and stores no IP address. It records the page address, the referring page, your browser and your country.</li>
+            <li><strong>Page speed on the public pages (Cloudflare Web Analytics):</strong> Cloudflare measures how fast the public pages load and counts page loads. It sets no cookies and does not identify you. It receives the page address, the referring page, your browser and device type, page load timings and and your IP address, which it uses for approximate location and not to track you. It does not run on the signed-in website.</li>
             {POSTHOG_ON && (
               <li><strong>Product analytics on the signed-in website (PostHog):</strong> When you are signed in on the website, we use PostHog to count which pages are opened and which errors happen. PostHog receives your Meeting Mind account ID (not your email address), the address of each page you open, error details, your browser and device type, your approximate location worked out from your IP address, and, if you arrived through a link with a source tag, the source tag, the name of the site that referred you and the first page you opened. It stores an identifier in your browser, in a cookie and in local storage. It does not record your screen, and it does not receive your recordings, transcripts, summaries or what you type. We do not run PostHog on the public pages of the website.</li>
             )}
@@ -103,6 +105,7 @@ export default function PrivacyPage() {
           <h3 className="text-lg font-medium text-foreground/80 mb-3">Analytics, Sign-in and Calendar</h3>
           <ul className="list-disc list-inside text-muted-foreground space-y-2">
             <li><strong>Google Firebase Analytics</strong> &mdash; usage analytics in the Android app</li>
+            <li><strong>Cloudflare Web Analytics</strong> (cloudflare.com) &mdash; page speed and page-load counts on the public pages, as described above</li>
             {POSTHOG_ON && <li><strong>PostHog</strong> (posthog.com) &mdash; product analytics on the signed-in website, as described above</li>}
             <li><strong>Meta and TikTok</strong> &mdash; The Android app includes the Meta SDK and the TikTok Business SDK for advertising measurement. They receive app events, such as the screens you open, sign-up and purchase events, and when a recording is started, finished or uploaded, together with device identifiers, including your Android advertising ID where your phone provides one, and your approximate location through your IP address.</li>
             <li><strong>Google and Microsoft</strong> &mdash; Google sign-in, and read-only calendar access if you connect Google Calendar or Outlook</li>
@@ -190,6 +193,7 @@ export default function PrivacyPage() {
           </p>
         </section>
       </div>
+      <CloudflareBeacon />
     </div>
   );
 }

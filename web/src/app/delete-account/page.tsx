@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 
 export const metadata: Metadata = {
   title: 'Delete your account - Meeting Mind',
@@ -65,6 +66,7 @@ export default function DeleteAccountPage() {
           </p>
         </section>
       </div>
+      <CloudflareBeacon />
     </div>
   );
 }
