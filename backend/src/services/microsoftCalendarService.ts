@@ -48,6 +48,8 @@ export interface MicrosoftUserInfo {
 export interface MicrosoftCalendarEvent {
   id: string;
   changeKey: string; // Similar to Google's etag
+  /** A cancelled meeting stays in attendees' calendars until they remove it; the bot must not join it. */
+  isCancelled?: boolean;
   subject: string;
   bodyPreview?: string;
   body?: {
@@ -226,7 +228,7 @@ export class MicrosoftCalendarService {
       $orderby: 'start/dateTime',
       $top: '100',
       $select:
-        'id,changeKey,subject,bodyPreview,body,start,end,location,isOnlineMeeting,onlineMeetingUrl,onlineMeeting,webLink,attendees',
+        'id,changeKey,isCancelled,subject,bodyPreview,body,start,end,location,isOnlineMeeting,onlineMeetingUrl,onlineMeeting,webLink,attendees',
     });
 
     const response = await fetch(

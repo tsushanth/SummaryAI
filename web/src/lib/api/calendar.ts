@@ -29,3 +29,14 @@ export async function syncCalendars(): Promise<SyncCalendarsResponse> {
     method: 'POST',
   });
 }
+
+/** The off (and on) switch for recording every meeting from one calendar. Answers with all connections. */
+export async function setCalendarAutoJoin(
+  provider: CalendarProvider,
+  autoJoin: boolean
+): Promise<ListCalendarConnectionsResponse> {
+  return apiClient<ListCalendarConnectionsResponse>(`/api/calendar/connections/${provider}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ auto_join: autoJoin }),
+  });
+}
