@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-24 07:40 UTC Web (meeting-mind-web) v66: canonicals, noindex sign-in/app pages, www to apex (#298)
+
+- Deployed by `.github/workflows/web-deploy.yml` run 51537142774 on the squash merge of #298 (main 4709a5314e988354051b7804b18195a3187e3c23); run succeeded. v65 -> v66 (`registry.fly.io/meeting-mind-web:deployment-01MAKFKQ8J77Y50R7VW6KJE614`). Parity: deployed image GH_SHA = origin/main; `web/` tree `e1486093`.
+- Changed: Search Console "Duplicate without user-selected canonical" (2026-12-20). `alternates.canonical` on /privacy, /terms, /delete-account; `X-Robots-Tag: noindex` on /auth, /subscription, /admin and the signed-in app paths (17 patterns, `web/next.config.mjs`); www.meetingmind.org 308 to https://meetingmind.org.
+- Verified live with curl: www.meetingmind.org/privacy 308 to the apex; /privacy, /terms, /delete-account carry their own canonical; /auth and /subscription send noindex; / unchanged (canonical, no noindex).
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MAK4A35SWZWXQNNWDYJREPNK`, then revert #298 on main.
+
 ## 2026-12-24 06:25 UTC Android 1.7.37 (90): Play production 100% (main 9a14f261, tag play/1.7.37-90)
 
 - Production committed `completed` (100%) through the Android Publisher API, edit 03150945331120708361; read back: production holds only 1.7.37 (90) completed (replaces 1.7.35 / 88; 1.7.36 / 89 was never uploaded). Google review and storefront availability are separate. Owner approved the mic-warning wording 2026-12-23 23:20.
