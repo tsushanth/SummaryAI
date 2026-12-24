@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-24 04:20 UTC Calendar auto-join + Recall 30-day retention: backend v106, web v65 (#293)
+
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `9c53681f` (deployed `backend/` tree = main's). v105 -> v106, image `registry.fly.io/summary-ai-backend:deployment-01MAK49HTYFZ99TKMREX9REDKN`. No secret changes. /health ok.
+- Web: `.github/workflows/web-deploy.yml` run 51507723145 on the same merge, v64 -> v65 (`deployment-01MAK4A35SWZWXQNNWDYJREPNK`).
+- Database: migration `052_calendar_auto_join` (calendar_connections.auto_join default false; activation_events names calendar_step, join_meeting_step) applied before the deploy and read back; all 13 existing connections stay off. Rollback `supabase/rollbacks/052_calendar_auto_join_down.sql`.
+- Changed: new calendar connections record every upcoming video meeting (bot queued); off/on switch `PATCH /api/calendar/connections/:provider`; background CalendarSync every 15 min; removed/moved events handled; alerts `calendar_bot_schedule_failed`, `calendar_bot_not_sent`; funnel events calendar_step / join_meeting_step. Recall bots now created with `recording_config.retention {type: timed, hours: 720}`.
+- Verified live: first CalendarSync pass read every enabled connection (one imported 3 meetings, none queued because that connection is off; expired Google tokens marked for reconnect as before).
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MA8AVCJQAMSHSZQJB210GZ4H` (v105), then revert #293.
+
 ## 2026-12-24 03:50 UTC Web (meeting-mind-web) v64: Cloudflare Web Analytics beacon on the public pages (#291)
 
 - Deployed by `.github/workflows/web-deploy.yml` run 51502791089 on the squash merge of #291 (main 923f416e51f2321f559f3f9d2f39172e4cc8ab4a); tests, deploy and health watch passed, no rollback. v63 (`deployment-01MAD6T4J5QKFTJ6VF9VGES21X`) -> v64 (`registry.fly.io/meeting-mind-web:deployment-01MAK2BD87DN038J4AMZ56HTJ3`). Parity: `web/` tree of the deployed commit = origin/main `web/` tree (`20bce401`).
