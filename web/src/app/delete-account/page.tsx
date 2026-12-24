@@ -5,6 +5,7 @@ import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 export const metadata: Metadata = {
   title: 'Delete your account - Meeting Mind',
   description: 'How to delete your Meeting Mind account and what happens to your data.',
+  alternates: { canonical: '/delete-account' },
 };
 
 export default function DeleteAccountPage() {

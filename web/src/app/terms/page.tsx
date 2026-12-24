@@ -4,6 +4,7 @@ import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 export const metadata: Metadata = {
   title: 'Terms of Service - Meeting Mind',
   description: 'Meeting Mind Terms of Service - Terms and conditions for using the application.',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {
