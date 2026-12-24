@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { RibbonMark } from '@/components/ui/ribbon-mark';
 import { ActivationBeacon } from '@/components/ActivationBeacon';
 import { playUrl } from '@/lib/playLinks';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 import {
   ArrowUpRight,
   Sparkles,
@@ -322,6 +323,7 @@ export default function LandingPage() {
           <p>&copy; {new Date().getFullYear()} MeetingMind</p>
         </div>
       </footer>
+      <CloudflareBeacon />
     </div>
   );
 }
