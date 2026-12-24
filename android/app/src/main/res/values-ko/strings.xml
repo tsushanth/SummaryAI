@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">이 설정을 불러오지 못했어요. 연결 상태를 확인해 주세요.</string>
     <string name="voice_assistant_save_error">변경 사항을 저장하지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.</string>
     <string name="onboarding_transcribe_desc">30개가 넘는 언어에서 화자를 구분한 정확한 스크립트를 받아보세요</string>
+    <string name="mic_warning_title">소리가 감지되지 않음</string>
+    <string name="mic_warning_other_app">다른 앱이나 통화에서 마이크를 사용 중이라 이 녹음에는 소리가 담기지 않습니다. 온라인 회의를 녹음하려면 대신 Meeting Mind 노트 도우미를 보내세요.</string>
+    <string name="mic_warning_zero">마이크에 아무 소리도 잡히지 않습니다. 마이크가 가려져 있지 않은지, 휴대전화의 개인정보 보호 설정에서 꺼져 있지 않은지 확인하세요.</string>
+    <string name="calendar_auto_join_label">이 캘린더의 모든 회의 녹음</string>
+    <string name="calendar_next_meeting_recorded">다음 회의(%1$s)가 녹음됩니다. Meeting Mind 노트 도우미가 1분 일찍 참여합니다.</string>
+    <string name="calendar_no_upcoming_meetings">앞으로 14일 동안 온라인 회의가 없습니다. 새 회의는 자동으로 녹음됩니다.</string>
+    <string name="calendar_auto_join_failed">자동 녹음을 변경할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
 </resources>

@@ -241,4 +241,11 @@
     <string name="language_portuguese">პორტუგალიური</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ჰინდი</string>
+    <string name="mic_warning_title">ხმა ვერ აღმოჩნდა</string>
+    <string name="mic_warning_other_app">მიკროფონს სხვა აპი ან ზარი იყენებს, ამიტომ ამ ჩანაწერს ხმა არ აქვს. ონლაინ შეხვედრის ჩასაწერად, ამის ნაცვლად გაგზავნეთ Meeting Mind-ის ჩანაწერების ასისტენტი.</string>
+    <string name="mic_warning_zero">მიკროფონი ვერაფერს იჭერს. შეამოწმეთ, რომ არ არის დაფარული და არ არის გამორთული ტელეფონის კონფიდენციალურობის პარამეტრებში.</string>
+    <string name="calendar_auto_join_label">ამ კალენდრის ყველა შეხვედრის ჩაწერა</string>
+    <string name="calendar_next_meeting_recorded">თქვენი შემდეგი შეხვედრა (%1$s) ჩაიწერება. Meeting Mind-ის ჩანაწერების ასისტენტი ერთი წუთით ადრე უერთდება.</string>
+    <string name="calendar_no_upcoming_meetings">მომდევნო 14 დღეში ონლაინ შეხვედრები არ არის. ახალი შეხვედრები ავტომატურად ჩაიწერება.</string>
+    <string name="calendar_auto_join_failed">ავტომატური ჩაწერის შეცვლა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
 </resources>

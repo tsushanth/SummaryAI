@@ -407,6 +407,7 @@ fun MeetingMindNavGraph(
                     onOpenSample = {
                         navController.navigate(Screen.RecordingDetail.createRoute(SampleMeeting.ID))
                     },
+                    onJoinMeeting = { navController.navigate(Screen.JoinMeeting.route) },
                     showAsTab = true
                 )
             }

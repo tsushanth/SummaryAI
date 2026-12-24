@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Deze instelling kon niet worden geladen. Controleer je verbinding.</string>
     <string name="voice_assistant_save_error">Je wijziging kon niet worden opgeslagen. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="onboarding_transcribe_desc">Krijg nauwkeurige transcripten met sprekeridentificatie in meer dan 30 talen</string>
+    <string name="mic_warning_title">Geen geluid gedetecteerd</string>
+    <string name="mic_warning_other_app">Een andere app of een gesprek gebruikt de microfoon, dus deze opname heeft geen geluid. Stuur in plaats daarvan de Meeting Mind-notulist om een online meeting op te nemen.</string>
+    <string name="mic_warning_zero">De microfoon vangt niets op. Controleer of hij niet bedekt is en niet is uitgeschakeld in de privacyinstellingen van je telefoon.</string>
+    <string name="calendar_auto_join_label">Elke meeting uit deze agenda opnemen</string>
+    <string name="calendar_next_meeting_recorded">Je volgende meeting (%1$s) wordt opgenomen. De Meeting Mind-notulist neemt een minuut eerder deel.</string>
+    <string name="calendar_no_upcoming_meetings">Geen online meetings in de komende 14 dagen. Nieuwe worden automatisch opgenomen.</string>
+    <string name="calendar_auto_join_failed">Automatisch opnemen kon niet worden gewijzigd. Controleer je verbinding en probeer het opnieuw.</string>
 </resources>

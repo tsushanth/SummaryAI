@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Không thể tải cài đặt này. Hãy kiểm tra kết nối của bạn.</string>
     <string name="voice_assistant_save_error">Không thể lưu thay đổi của bạn. Hãy kiểm tra kết nối rồi thử lại.</string>
     <string name="onboarding_transcribe_desc">Nhận bản chép lời chính xác kèm nhận diện người nói bằng hơn 30 ngôn ngữ</string>
+    <string name="mic_warning_title">Không phát hiện âm thanh</string>
+    <string name="mic_warning_other_app">Một ứng dụng khác hoặc cuộc gọi đang dùng micrô, nên bản ghi này không có âm thanh. Để ghi cuộc họp trực tuyến, hãy gửi trợ lý ghi chú Meeting Mind thay thế.</string>
+    <string name="mic_warning_zero">Micrô không thu được gì. Hãy kiểm tra để chắc rằng micrô không bị che và không bị tắt trong cài đặt quyền riêng tư của điện thoại.</string>
+    <string name="calendar_auto_join_label">Ghi lại mọi cuộc họp từ lịch này</string>
+    <string name="calendar_next_meeting_recorded">Cuộc họp tiếp theo của bạn (%1$s) sẽ được ghi lại. Trợ lý ghi chú Meeting Mind sẽ tham gia sớm một phút.</string>
+    <string name="calendar_no_upcoming_meetings">Không có cuộc họp trực tuyến nào trong 14 ngày tới. Các cuộc họp mới sẽ được ghi tự động.</string>
+    <string name="calendar_auto_join_failed">Không thể thay đổi chế độ ghi tự động. Hãy kiểm tra kết nối và thử lại.</string>
 </resources>

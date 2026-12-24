@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Nie udało się wczytać tego ustawienia. Sprawdź połączenie.</string>
     <string name="voice_assistant_save_error">Nie udało się zapisać zmiany. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="onboarding_transcribe_desc">Uzyskuj dokładne transkrypcje z rozpoznawaniem mówców w ponad 30 językach</string>
+    <string name="mic_warning_title">Nie wykryto dźwięku</string>
+    <string name="mic_warning_other_app">Inna aplikacja lub połączenie używa mikrofonu, więc to nagranie nie ma dźwięku. Aby nagrać spotkanie online, wyślij zamiast tego asystenta notatek Meeting Mind.</string>
+    <string name="mic_warning_zero">Mikrofon nic nie rejestruje. Sprawdź, czy nie jest zakryty i czy nie jest wyłączony w ustawieniach prywatności telefonu.</string>
+    <string name="calendar_auto_join_label">Nagrywaj każde spotkanie z tego kalendarza</string>
+    <string name="calendar_next_meeting_recorded">Twoje następne spotkanie (%1$s) zostanie nagrane. Asystent notatek Meeting Mind dołączy minutę wcześniej.</string>
+    <string name="calendar_no_upcoming_meetings">Brak spotkań online w ciągu najbliższych 14 dni. Nowe będą nagrywane automatycznie.</string>
+    <string name="calendar_auto_join_failed">Nie udało się zmienić automatycznego nagrywania. Sprawdź połączenie i spróbuj ponownie.</string>
 </resources>

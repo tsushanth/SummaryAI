@@ -245,4 +245,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Inget ljud registrerat</string>
+    <string name="mic_warning_other_app">En annan app eller ett samtal använder mikrofonen, så den här inspelningen får inget ljud. Skicka Meeting Mind-anteckningsassistenten i stället för att spela in ett onlinemöte.</string>
+    <string name="mic_warning_zero">Mikrofonen fångar inte upp något. Kontrollera att den inte är övertäckt och inte avstängd i telefonens integritetsinställningar.</string>
+    <string name="calendar_auto_join_label">Spela in alla möten från den här kalendern</string>
+    <string name="calendar_next_meeting_recorded">Ditt nästa möte (%1$s) kommer att spelas in. Meeting Mind-anteckningsassistenten ansluter en minut tidigare.</string>
+    <string name="calendar_no_upcoming_meetings">Inga onlinemöten de kommande 14 dagarna. Nya spelas in automatiskt.</string>
+    <string name="calendar_auto_join_failed">Det gick inte att ändra automatisk inspelning. Kontrollera anslutningen och försök igen.</string>
 </resources>

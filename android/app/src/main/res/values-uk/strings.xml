@@ -245,4 +245,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Звук не виявлено</string>
+    <string name="mic_warning_other_app">Мікрофон використовує інший застосунок або дзвінок, тому в цьому записі немає звуку. Щоб записати онлайн-зустріч, надішліть натомість помічника нотаток Meeting Mind.</string>
+    <string name="mic_warning_zero">Мікрофон нічого не вловлює. Перевірте, чи він не закритий і чи не вимкнений у налаштуваннях конфіденційності телефона.</string>
+    <string name="calendar_auto_join_label">Записувати всі зустрічі з цього календаря</string>
+    <string name="calendar_next_meeting_recorded">Вашу наступну зустріч (%1$s) буде записано. Помічник нотаток Meeting Mind приєднається на хвилину раніше.</string>
+    <string name="calendar_no_upcoming_meetings">Найближчі 14 днів онлайн-зустрічей немає. Нові записуватимуться автоматично.</string>
+    <string name="calendar_auto_join_failed">Не вдалося змінити автоматичний запис. Перевірте з\'єднання та спробуйте ще раз.</string>
 </resources>

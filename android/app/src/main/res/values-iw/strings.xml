@@ -241,4 +241,11 @@
     <string name="language_portuguese">פורטוגזית</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">הינדי</string>
+    <string name="mic_warning_title">לא זוהה קול</string>
+    <string name="mic_warning_other_app">אפליקציה אחרת או שיחה משתמשת במיקרופון, ולכן בהקלטה הזו אין קול. כדי להקליט פגישה אונליין, אפשר לשלוח במקום זאת את עוזר הסיכומים של Meeting Mind.</string>
+    <string name="mic_warning_zero">המיקרופון לא קולט כלום. כדאי לבדוק שהוא לא מכוסה ולא כבוי בהגדרות הפרטיות של הטלפון.</string>
+    <string name="calendar_auto_join_label">הקלטת כל הפגישות מהיומן הזה</string>
+    <string name="calendar_next_meeting_recorded">הפגישה הבאה שלך (%1$s) תוקלט. עוזר הסיכומים של Meeting Mind מצטרף דקה לפני.</string>
+    <string name="calendar_no_upcoming_meetings">אין פגישות אונליין ב-14 הימים הקרובים. פגישות חדשות יוקלטו אוטומטית.</string>
+    <string name="calendar_auto_join_failed">לא ניתן לשנות את ההקלטה האוטומטית. כדאי לבדוק את החיבור ולנסות שוב.</string>
 </resources>

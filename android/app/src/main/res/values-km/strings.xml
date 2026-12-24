@@ -241,4 +241,11 @@
     <string name="language_portuguese">ព័រទុយហ្គាល់</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ហិណ្ឌី</string>
+    <string name="mic_warning_title">រកមិនឃើញសំឡេងទេ</string>
+    <string name="mic_warning_other_app">កម្មវិធីផ្សេង ឬការហៅទូរសព្ទកំពុងប្រើមីក្រូហ្វូន ដូច្នេះការថតនេះគ្មានសំឡេងទេ។ ដើម្បីថតកិច្ចប្រជុំអនឡាញ សូមផ្ញើជំនួយការកត់ត្រា Meeting Mind ជំនួសវិញ។</string>
+    <string name="mic_warning_zero">មីក្រូហ្វូនមិនចាប់បានអ្វីសោះ។ សូមពិនិត្យថាវាមិនត្រូវបានបិទបាំង និងមិនត្រូវបានបិទនៅក្នុងការកំណត់ឯកជនភាពនៃទូរសព្ទរបស់អ្នក។</string>
+    <string name="calendar_auto_join_label">ថតរាល់កិច្ចប្រជុំពីប្រតិទិននេះ</string>
+    <string name="calendar_next_meeting_recorded">កិច្ចប្រជុំបន្ទាប់របស់អ្នក (%1$s) នឹងត្រូវបានថត។ ជំនួយការកត់ត្រា Meeting Mind ចូលរួមមុនមួយនាទី។</string>
+    <string name="calendar_no_upcoming_meetings">គ្មានកិច្ចប្រជុំអនឡាញក្នុងរយៈពេល 14 ថ្ងៃខាងមុខទេ។ កិច្ចប្រជុំថ្មីៗនឹងត្រូវបានថតដោយស្វ័យប្រវត្តិ។</string>
+    <string name="calendar_auto_join_failed">មិនអាចប្ដូរការថតដោយស្វ័យប្រវត្តិបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្ដងទៀត។</string>
 </resources>

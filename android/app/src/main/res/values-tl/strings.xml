@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Hindi ma-load ang setting na ito. Suriin ang iyong koneksyon.</string>
     <string name="voice_assistant_save_error">Hindi na-save ang pagbabago mo. Suriin ang iyong koneksyon at subukan muli.</string>
     <string name="onboarding_transcribe_desc">Makakuha ng tumpak na mga transcript na may pagkilala sa nagsasalita sa mahigit 30 wika</string>
+    <string name="mic_warning_title">Walang natukoy na tunog</string>
+    <string name="mic_warning_other_app">May ibang app o tawag na gumagamit ng mikropono, kaya walang tunog ang recording na ito. Para mag-record ng online meeting, ipadala na lang ang note-taker ng Meeting Mind.</string>
+    <string name="mic_warning_zero">Walang nasasagap ang mikropono. Tiyaking hindi ito natatakpan at hindi naka-off sa mga privacy setting ng iyong phone.</string>
+    <string name="calendar_auto_join_label">I-record ang bawat meeting mula sa kalendaryong ito</string>
+    <string name="calendar_next_meeting_recorded">Ire-record ang susunod mong meeting (%1$s). Sasali ang note-taker ng Meeting Mind nang isang minutong mas maaga.</string>
+    <string name="calendar_no_upcoming_meetings">Walang online meeting sa susunod na 14 na araw. Awtomatikong ire-record ang mga bago.</string>
+    <string name="calendar_auto_join_failed">Hindi mabago ang awtomatikong pag-record. Tingnan ang iyong koneksyon at subukang muli.</string>
 </resources>

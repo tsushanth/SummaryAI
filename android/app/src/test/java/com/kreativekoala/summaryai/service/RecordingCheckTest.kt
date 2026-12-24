@@ -48,16 +48,35 @@ class RecordingCheckTest {
         assertTrue(RecordingCheck.canUploadAnyway(RecordingProblem.SILENT, 60, peak = null))
     }
 
-    @Test fun liveWarningNeedsAboutTenSecondsOfExactlyZero() {
-        assertFalse(RecordingCheck.liveSilenceWarning(9, 0))
-        assertTrue(RecordingCheck.liveSilenceWarning(10, 0))
-        assertTrue(RecordingCheck.liveSilenceWarning(300, 0))
+    @Test fun liveWarningNeedsTenSecondsInARowOfExactlyZero() {
+        assertFalse(RecordingCheck.liveSilenceWarning(0))
+        assertFalse(RecordingCheck.liveSilenceWarning(9))
+        assertTrue(RecordingCheck.liveSilenceWarning(10))
+        assertTrue(RecordingCheck.liveSilenceWarning(300))
     }
 
-    @Test fun liveWarningNeverShowsForAnyNonZeroSoundOrAnUnmeasuredLevel() {
-        assertFalse(RecordingCheck.liveSilenceWarning(30, 1))
-        assertFalse(RecordingCheck.liveSilenceWarning(30, RecordingCheck.SILENT_PEAK - 1))
-        assertFalse(RecordingCheck.liveSilenceWarning(30, 12_000))
-        assertFalse(RecordingCheck.liveSilenceWarning(30, null))
+    @Test fun aWorkingMicrophoneHasNoBlock() {
+        assertNull(RecordingCheck.micBlock(systemSilenced = false, audioMode = 0, otherRecordings = 0, zeroRunSeconds = 0))
+        assertNull(RecordingCheck.micBlock(systemSilenced = false, audioMode = 0, otherRecordings = 0, zeroRunSeconds = 9))
+        // A call alone does not mean the mic is taken: only a mute or ten seconds of zero do.
+        assertNull(RecordingCheck.micBlock(systemSilenced = false, audioMode = RecordingCheck.MODE_IN_COMMUNICATION, otherRecordings = 1, zeroRunSeconds = 3))
+    }
+
+    @Test fun androidMutingUsIsShownAtOnceWithoutWaiting() {
+        assertEquals(MicBlock.SILENCED_BY_SYSTEM, RecordingCheck.micBlock(true, 0, 0, 0))
+        assertEquals(MicBlock.IN_CALL, RecordingCheck.micBlock(true, RecordingCheck.MODE_IN_CALL, 0, 0))
+        assertEquals(MicBlock.IN_CALL, RecordingCheck.micBlock(true, 0, 1, 0))
+    }
+
+    @Test fun tenSecondsOfZeroIsACallWhenACallOrOtherRecordingIsGoingOn() {
+        assertEquals(MicBlock.ZERO_LEVEL, RecordingCheck.micBlock(false, 0, 0, 10))
+        assertEquals(MicBlock.IN_CALL, RecordingCheck.micBlock(false, RecordingCheck.MODE_IN_COMMUNICATION, 0, 10))
+        assertEquals(MicBlock.IN_CALL, RecordingCheck.micBlock(false, 0, 2, 10))
+    }
+
+    @Test fun onlyAnotherAppHoldingTheMicOffersJoinMeeting() {
+        assertTrue(MicBlock.SILENCED_BY_SYSTEM.otherAppHasMic)
+        assertTrue(MicBlock.IN_CALL.otherAppHasMic)
+        assertFalse(MicBlock.ZERO_LEVEL.otherAppHasMic)
     }
 }

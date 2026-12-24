@@ -241,4 +241,11 @@
     <string name="language_korean">Корејски</string>
     <string name="language_portuguese">Португалски</string>
     <string name="language_hindi">Хинди</string>
+    <string name="mic_warning_title">Звук није откривен</string>
+    <string name="mic_warning_other_app">Друга апликација или позив користи микрофон, па овај снимак нема звук. Да бисте снимили онлајн састанак, уместо тога пошаљите Meeting Mind асистента за белешке.</string>
+    <string name="mic_warning_zero">Микрофон не хвата ништа. Проверите да није покривен и да није искључен у подешавањима приватности телефона.</string>
+    <string name="calendar_auto_join_label">Снимај сваки састанак из овог календара</string>
+    <string name="calendar_next_meeting_recorded">Ваш следећи састанак (%1$s) биће снимљен. Meeting Mind асистент за белешке се придружује минут раније.</string>
+    <string name="calendar_no_upcoming_meetings">Нема онлајн састанака у наредних 14 дана. Нови ће се снимати аутоматски.</string>
+    <string name="calendar_auto_join_failed">Није могуће променити аутоматско снимање. Проверите везу и покушајте поново.</string>
 </resources>

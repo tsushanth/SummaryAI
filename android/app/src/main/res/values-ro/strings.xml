@@ -245,4 +245,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Nu s-a detectat sunet</string>
+    <string name="mic_warning_other_app">O altă aplicație sau un apel folosește microfonul, așa că această înregistrare nu are sunet. Pentru a înregistra o întâlnire online, trimite în schimb asistentul de notițe Meeting Mind.</string>
+    <string name="mic_warning_zero">Microfonul nu captează nimic. Verifică să nu fie acoperit și să nu fie dezactivat în setările de confidențialitate ale telefonului.</string>
+    <string name="calendar_auto_join_label">Înregistrează fiecare întâlnire din acest calendar</string>
+    <string name="calendar_next_meeting_recorded">Următoarea ta întâlnire (%1$s) va fi înregistrată. Asistentul de notițe Meeting Mind se alătură cu un minut mai devreme.</string>
+    <string name="calendar_no_upcoming_meetings">Nicio întâlnire online în următoarele 14 zile. Cele noi vor fi înregistrate automat.</string>
+    <string name="calendar_auto_join_failed">Nu s-a putut modifica înregistrarea automată. Verifică conexiunea și încearcă din nou.</string>
 </resources>

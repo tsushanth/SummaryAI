@@ -245,4 +245,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Nem észlelhető hang</string>
+    <string name="mic_warning_other_app">Egy másik alkalmazás vagy hívás használja a mikrofont, ezért ez a felvétel hang nélkül készül. Online megbeszélés rögzítéséhez inkább küldd el a Meeting Mind jegyzetelőt.</string>
+    <string name="mic_warning_zero">A mikrofon semmit sem érzékel. Ellenőrizd, hogy nincs-e letakarva, és nincs-e kikapcsolva a telefon adatvédelmi beállításaiban.</string>
+    <string name="calendar_auto_join_label">A naptár minden megbeszélésének rögzítése</string>
+    <string name="calendar_next_meeting_recorded">A következő megbeszélésed (%1$s) rögzítve lesz. A Meeting Mind jegyzetelő egy perccel korábban csatlakozik.</string>
+    <string name="calendar_no_upcoming_meetings">A következő 14 napban nincs online megbeszélés. Az újakat automatikusan rögzítjük.</string>
+    <string name="calendar_auto_join_failed">Nem sikerült módosítani az automatikus rögzítést. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
 </resources>

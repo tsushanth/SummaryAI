@@ -3,6 +3,19 @@ package com.kreativekoala.summaryai.service
 /** Why a stopped recording is held back from upload until the user chooses what to do with it. */
 enum class RecordingProblem { TOO_SHORT, SILENT }
 
+/** Why a recording in progress gets no sound. [code] is the value sent with the record step events. */
+enum class MicBlock(val code: String) {
+    /** Android mutes this recording, most often because a call or meeting app holds the microphone. */
+    SILENCED_BY_SYSTEM("silenced"),
+    /** A call is going on (or another app records) while the microphone gives nothing. */
+    IN_CALL("in_call"),
+    /** Nothing but zero for [RecordingCheck.LIVE_SILENCE_SECONDS] seconds, no other explanation known. */
+    ZERO_LEVEL("zero");
+
+    /** Another app has the microphone: sending the meeting bot is the way to record an online meeting. */
+    val otherAppHasMic: Boolean get() = this != ZERO_LEVEL
+}
+
 /**
  * Looked at when the user taps Stop. A recording that would only come back as "no speech" is not uploaded; the
  * recorder is paused (nothing is finalised or deleted) and the user chooses to keep going or to record again.
@@ -16,15 +29,11 @@ object RecordingCheck {
     /** The first MediaRecorder level read always returns 0, so one read says nothing. */
     const val MIN_LEVEL_SAMPLES = 2
 
-    /** A live warning appears once the recording has run this long without a single non-zero level reading. */
+    /** A live warning appears once the microphone has read nothing but zero for this many seconds in a row. */
     const val LIVE_SILENCE_SECONDS = 10
 
-    /**
-     * PROPOSED wording for the live warning, English only, NOT yet approved by the owner. When approved it moves to
-     * strings.xml with translations in every values-* folder (LocalizationParityTest requires them), and this constant goes.
-     */
-    const val LIVE_SILENCE_WARNING_TEXT = // i18n-ok
-        "The microphone seems to be capturing nothing. Check that it is not covered or switched off."
+    /** Level reads per second (the recording service reads the level every 100 ms). */
+    const val LEVEL_READS_PER_SECOND = 10
 
     /** [peak] is the loudest level of the whole recording (0..32767), null when it could not be measured. */
     fun problem(durationSeconds: Int, peak: Int?): RecordingProblem? = when {
@@ -39,9 +48,29 @@ object RecordingCheck {
      */
     fun isDeadSilence(peak: Int?): Boolean = peak == 0
 
-    /** True while a recording in progress has read nothing but zero for [LIVE_SILENCE_SECONDS] seconds. */
-    fun liveSilenceWarning(durationSeconds: Int, peak: Int?): Boolean =
-        isDeadSilence(peak) && durationSeconds >= LIVE_SILENCE_SECONDS
+    /**
+     * True when the last [LIVE_SILENCE_SECONDS] seconds of level reads were all exactly zero. A rolling window: a microphone
+     * taken away in the middle of a recording (a call starts) is caught too, not only one that was dead from the start.
+     */
+    fun liveSilenceWarning(zeroRunSeconds: Int): Boolean = zeroRunSeconds >= LIVE_SILENCE_SECONDS
+
+    /**
+     * Why the microphone gives nothing, or null while it works. [systemSilenced] is Android's own report that it is
+     * muting this recording (AudioRecordingConfiguration.isClientSilenced): shown at once, no wait. [audioMode] is
+     * AudioManager.getMode(); [otherRecordings] counts the other apps' active recordings.
+     */
+    fun micBlock(systemSilenced: Boolean, audioMode: Int, otherRecordings: Int, zeroRunSeconds: Int): MicBlock? {
+        val callLikely = audioMode == MODE_IN_CALL || audioMode == MODE_IN_COMMUNICATION || otherRecordings > 0
+        return when {
+            systemSilenced -> if (callLikely) MicBlock.IN_CALL else MicBlock.SILENCED_BY_SYSTEM
+            liveSilenceWarning(zeroRunSeconds) -> if (callLikely) MicBlock.IN_CALL else MicBlock.ZERO_LEVEL
+            else -> null
+        }
+    }
+
+    // AudioManager.MODE_IN_CALL / MODE_IN_COMMUNICATION, repeated so the rule stays a plain JVM function.
+    const val MODE_IN_CALL = 2
+    const val MODE_IN_COMMUNICATION = 3
 
     /**
      * A long recording that measured as quiet can still be sent if the user asks: the level reading can be wrong

@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Ovoz aniqlanmadi</string>
+    <string name="mic_warning_other_app">Mikrofondan boshqa ilova yoki qo‘ng‘iroq foydalanmoqda, shuning uchun bu yozuvda ovoz yo‘q. Onlayn uchrashuvni yozib olish uchun uning o‘rniga Meeting Mind qayd yordamchisini yuboring.</string>
+    <string name="mic_warning_zero">Mikrofon hech narsani eshitmayapti. U yopilib qolmaganini va telefoningizning maxfiylik sozlamalarida o‘chirilmaganini tekshiring.</string>
+    <string name="calendar_auto_join_label">Bu taqvimdagi har bir uchrashuvni yozib olish</string>
+    <string name="calendar_next_meeting_recorded">Keyingi uchrashuvingiz (%1$s) yozib olinadi. Meeting Mind qayd yordamchisi bir daqiqa oldin qo‘shiladi.</string>
+    <string name="calendar_no_upcoming_meetings">Keyingi 14 kunda onlayn uchrashuvlar yo‘q. Yangilari avtomatik yozib olinadi.</string>
+    <string name="calendar_auto_join_failed">Avtomatik yozib olishni o‘zgartirib bo‘lmadi. Ulanishni tekshiring va qaytadan urinib ko‘ring.</string>
 </resources>

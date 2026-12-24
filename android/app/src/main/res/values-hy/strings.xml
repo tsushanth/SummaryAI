@@ -241,4 +241,11 @@
     <string name="language_portuguese">Պորտուգալերեն</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Հինդի</string>
+    <string name="mic_warning_title">Ձայն չի հայտնաբերվել</string>
+    <string name="mic_warning_other_app">Մեկ այլ հավելված կամ զանգ օգտագործում է խոսափողը, ուստի այս ձայնագրությունում ձայն չկա։ Առցանց հանդիպումը ձայնագրելու համար փոխարենը ուղարկեք Meeting Mind-ի նշումների օգնականին։</string>
+    <string name="mic_warning_zero">Խոսափողը ոչինչ չի որսում։ Ստուգեք, որ այն ծածկված չէ և անջատված չէ հեռախոսի գաղտնիության կարգավորումներում։</string>
+    <string name="calendar_auto_join_label">Ձայնագրել այս օրացույցի բոլոր հանդիպումները</string>
+    <string name="calendar_next_meeting_recorded">Ձեր հաջորդ հանդիպումը (%1$s) կձայնագրվի։ Meeting Mind-ի նշումների օգնականը միանում է մեկ րոպե շուտ։</string>
+    <string name="calendar_no_upcoming_meetings">Հաջորդ 14 օրում առցանց հանդիպումներ չկան։ Նորերը կձայնագրվեն ավտոմատ։</string>
+    <string name="calendar_auto_join_failed">Չհաջողվեց փոխել ավտոմատ ձայնագրումը։ Ստուգեք կապը և նորից փորձեք։</string>
 </resources>

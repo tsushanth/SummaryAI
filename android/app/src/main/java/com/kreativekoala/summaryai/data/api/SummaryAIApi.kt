@@ -250,6 +250,13 @@ interface SummaryAIApi {
     @POST("api/calendar/sync")
     suspend fun syncCalendar(): Response<Unit>
 
+    /** Switches automatic recording of this calendar's meetings on or off. */
+    @PATCH("api/calendar/connections/{provider}")
+    suspend fun setCalendarAutoJoin(
+        @Path("provider") provider: String,
+        @Body body: CalendarAutoJoinRequest
+    ): CalendarConnectionUpdateResponse
+
     // MARK: - In-meeting voice assistant (docs/VOICE_ASSISTANT.md)
 
     @GET("api/voice-assistant")

@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">無法載入此設定。請檢查網路連線。</string>
     <string name="voice_assistant_save_error">無法儲存您的更改。請檢查網路連線後重試。</string>
     <string name="onboarding_transcribe_desc">支援 30 多種語言，獲得帶說話人識別的準確轉寫文字</string>
+    <string name="mic_warning_title">未偵測到聲音</string>
+    <string name="mic_warning_other_app">其他應用程式或通話正在使用麥克風，因此這段錄音沒有聲音。如要錄製線上會議，請改為派出 Meeting Mind 筆記助理。</string>
+    <string name="mic_warning_zero">麥克風沒有收到任何聲音。請確認麥克風沒有被遮住，也沒有在手機的隱私權設定中關閉。</string>
+    <string name="calendar_auto_join_label">錄製這個日曆中的每場會議</string>
+    <string name="calendar_next_meeting_recorded">你的下一場會議（%1$s）將會錄製。Meeting Mind 筆記助理會提早一分鐘加入。</string>
+    <string name="calendar_no_upcoming_meetings">未來 14 天內沒有線上會議。新的會議將自動錄製。</string>
+    <string name="calendar_auto_join_failed">無法變更自動錄製設定。請檢查網路連線後再試一次。</string>
 </resources>

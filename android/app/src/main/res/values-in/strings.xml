@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Tidak dapat memuat pengaturan ini. Periksa koneksi Anda.</string>
     <string name="voice_assistant_save_error">Tidak dapat menyimpan perubahan Anda. Periksa koneksi Anda dan coba lagi.</string>
     <string name="onboarding_transcribe_desc">Dapatkan transkrip akurat dengan identifikasi pembicara dalam lebih dari 30 bahasa</string>
+    <string name="mic_warning_title">Tidak ada suara terdeteksi</string>
+    <string name="mic_warning_other_app">Aplikasi lain atau panggilan sedang memakai mikrofon, jadi rekaman ini tidak ada suaranya. Untuk merekam rapat online, kirim asisten catatan Meeting Mind saja.</string>
+    <string name="mic_warning_zero">Mikrofon tidak menangkap apa pun. Pastikan mikrofon tidak tertutup dan tidak dinonaktifkan di setelan privasi ponsel.</string>
+    <string name="calendar_auto_join_label">Rekam setiap rapat dari kalender ini</string>
+    <string name="calendar_next_meeting_recorded">Rapat berikutnya (%1$s) akan direkam. Asisten catatan Meeting Mind bergabung satu menit lebih awal.</string>
+    <string name="calendar_no_upcoming_meetings">Tidak ada rapat online dalam 14 hari ke depan. Rapat baru akan direkam otomatis.</string>
+    <string name="calendar_auto_join_failed">Tidak dapat mengubah perekaman otomatis. Periksa koneksi Anda lalu coba lagi.</string>
 </resources>

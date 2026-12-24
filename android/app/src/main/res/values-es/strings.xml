@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">No se pudo cargar este ajuste. Comprueba tu conexión.</string>
     <string name="voice_assistant_save_error">No se pudo guardar el cambio. Comprueba tu conexión e inténtalo de nuevo.</string>
     <string name="onboarding_transcribe_desc">Obtén transcripciones precisas con identificación de hablantes en más de 30 idiomas</string>
+    <string name="mic_warning_title">No se detecta sonido</string>
+    <string name="mic_warning_other_app">Otra app o una llamada está usando el micrófono, así que esta grabación no tiene sonido. Para grabar una reunión en línea, envía el asistente de notas de Meeting Mind.</string>
+    <string name="mic_warning_zero">El micrófono no capta nada. Comprueba que no esté tapado ni desactivado en los ajustes de privacidad del teléfono.</string>
+    <string name="calendar_auto_join_label">Grabar todas las reuniones de este calendario</string>
+    <string name="calendar_next_meeting_recorded">Tu próxima reunión (%1$s) se grabará. El asistente de notas de Meeting Mind se une un minuto antes.</string>
+    <string name="calendar_no_upcoming_meetings">No hay reuniones en línea en los próximos 14 días. Las nuevas se grabarán automáticamente.</string>
+    <string name="calendar_auto_join_failed">No se pudo cambiar la grabación automática. Comprueba tu conexión e inténtalo de nuevo.</string>
 </resources>

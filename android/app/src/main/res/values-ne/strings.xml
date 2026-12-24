@@ -241,4 +241,11 @@
     <string name="language_portuguese">पोर्तुगाली</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">कुनै आवाज भेटिएन</string>
+    <string name="mic_warning_other_app">अर्को एप वा कलले माइक्रोफोन प्रयोग गरिरहेको छ, त्यसैले यो रेकर्डिङमा आवाज आउँदैन। अनलाइन मिटिङ रेकर्ड गर्न, यसको सट्टा Meeting Mind नोट-टेकर पठाउनुहोस्।</string>
+    <string name="mic_warning_zero">माइक्रोफोनले केही पनि समातिरहेको छैन। यो छोपिएको छैन र फोनको गोपनीयता सेटिङमा बन्द गरिएको छैन भनी जाँच गर्नुहोस्।</string>
+    <string name="calendar_auto_join_label">यो क्यालेन्डरका सबै मिटिङ रेकर्ड गर्नुहोस्</string>
+    <string name="calendar_next_meeting_recorded">तपाईंको अर्को मिटिङ (%1$s) रेकर्ड हुनेछ। Meeting Mind नोट-टेकर एक मिनेट अगाडि सामेल हुन्छ।</string>
+    <string name="calendar_no_upcoming_meetings">आगामी 14 दिनमा कुनै अनलाइन मिटिङ छैन। नयाँ मिटिङहरू स्वतः रेकर्ड हुनेछन्।</string>
+    <string name="calendar_auto_join_failed">स्वचालित रेकर्डिङ परिवर्तन गर्न सकिएन। आफ्नो कनेक्सन जाँच गरी फेरि प्रयास गर्नुहोस्।</string>
 </resources>

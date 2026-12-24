@@ -241,4 +241,11 @@
     <string name="language_portuguese">പോർച്ചുഗീസ്</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ഹിന്ദി</string>
+    <string name="mic_warning_title">ശബ്‌ദമൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="mic_warning_other_app">മറ്റൊരു ആപ്പോ കോളോ മൈക്രോഫോൺ ഉപയോഗിക്കുന്നതിനാൽ ഈ റെക്കോർഡിംഗിൽ ശബ്‌ദമില്ല. ഓൺലൈൻ മീറ്റിംഗ് റെക്കോർഡ് ചെയ്യാൻ, പകരം Meeting Mind നോട്ട്-ടേക്കറെ അയയ്‌ക്കുക.</string>
+    <string name="mic_warning_zero">മൈക്രോഫോൺ ഒന്നും പിടിച്ചെടുക്കുന്നില്ല. അത് മൂടിയിട്ടില്ലെന്നും ഫോണിന്റെ സ്വകാര്യതാ ക്രമീകരണത്തിൽ ഓഫാക്കിയിട്ടില്ലെന്നും ഉറപ്പാക്കുക.</string>
+    <string name="calendar_auto_join_label">ഈ കലണ്ടറിലെ എല്ലാ മീറ്റിംഗുകളും റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="calendar_next_meeting_recorded">നിങ്ങളുടെ അടുത്ത മീറ്റിംഗ് (%1$s) റെക്കോർഡ് ചെയ്യും. Meeting Mind നോട്ട്-ടേക്കർ ഒരു മിനിറ്റ് മുമ്പേ ചേരും.</string>
+    <string name="calendar_no_upcoming_meetings">അടുത്ത 14 ദിവസത്തിനുള്ളിൽ ഓൺലൈൻ മീറ്റിംഗുകളൊന്നുമില്ല. പുതിയവ സ്വയമേവ റെക്കോർഡ് ചെയ്യും.</string>
+    <string name="calendar_auto_join_failed">സ്വയമേവയുള്ള റെക്കോർഡിംഗ് മാറ്റാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

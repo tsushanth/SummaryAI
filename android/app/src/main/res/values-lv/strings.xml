@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Skaņa nav konstatēta</string>
+    <string name="mic_warning_other_app">Mikrofonu izmanto cita lietotne vai zvans, tāpēc šajā ierakstā nav skaņas. Lai ierakstītu tiešsaistes sapulci, tā vietā nosūtiet Meeting Mind piezīmju asistentu.</string>
+    <string name="mic_warning_zero">Mikrofons neko neuztver. Pārbaudiet, vai tas nav aizsegts un nav izslēgts tālruņa privātuma iestatījumos.</string>
+    <string name="calendar_auto_join_label">Ierakstīt katru šī kalendāra sapulci</string>
+    <string name="calendar_next_meeting_recorded">Jūsu nākamā sapulce (%1$s) tiks ierakstīta. Meeting Mind piezīmju asistents pievienojas minūti agrāk.</string>
+    <string name="calendar_no_upcoming_meetings">Nākamajās 14 dienās nav tiešsaistes sapulču. Jaunās tiks ierakstītas automātiski.</string>
+    <string name="calendar_auto_join_failed">Neizdevās mainīt automātisko ierakstīšanu. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
 </resources>

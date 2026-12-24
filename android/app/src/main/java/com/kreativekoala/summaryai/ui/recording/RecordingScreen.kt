@@ -38,6 +38,7 @@ import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.accompanist.permissions.shouldShowRationale
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.service.MicBlock
 import com.kreativekoala.summaryai.service.RecordingCheck
 import com.kreativekoala.summaryai.service.RecordingProblem
 import com.kreativekoala.summaryai.ui.components.ConfirmDeleteAudioDialog
@@ -63,6 +64,8 @@ fun RecordingScreen(
     onRecordingComplete: (String) -> Unit,
     onCancel: () -> Unit,
     onOpenSample: () -> Unit = {},
+    /** Opens Join Meeting: the way to record an online meeting when a call app holds the microphone. */
+    onJoinMeeting: () -> Unit = {},
     showAsTab: Boolean = false
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -204,7 +207,8 @@ fun RecordingScreen(
                     amplitudes = recordingState.amplitudes,
                     title = uiState.title,
                     pulseScale = if (!recordingState.isPaused) pulseScale else 1f,
-                    silenceWarning = uiState.silenceWarning,
+                    micBlock = uiState.micBlock,
+                    onJoinMeeting = onJoinMeeting,
                     liveTranscribeEnabled = uiState.liveTranscribeEnabled,
                     liveTranscript = uiState.liveTranscript,
                     liveTranscribeError = uiState.liveTranscribeError,
@@ -500,7 +504,8 @@ private fun RecordingContent(
     amplitudes: List<Float>,
     title: String,
     pulseScale: Float,
-    silenceWarning: Boolean,
+    micBlock: MicBlock?,
+    onJoinMeeting: () -> Unit,
     liveTranscribeEnabled: Boolean,
     liveTranscript: String,
     liveTranscribeError: String?,
@@ -573,8 +578,8 @@ private fun RecordingContent(
                 style = MaterialTheme.typography.displayMedium
             )
 
-            // Exactly-zero level for ~10 s: the microphone gives nothing. Wording is pending owner approval.
-            if (silenceWarning) {
+            // The microphone gives nothing: Android mutes us (a call or meeting app holds the mic), or ~10 s of exact zero.
+            micBlock?.let { block ->
                 Spacer(modifier = Modifier.height(12.dp))
                 Surface(
                     modifier = Modifier
@@ -583,12 +588,26 @@ private fun RecordingContent(
                     shape = MaterialTheme.shapes.medium,
                     color = MaterialTheme.colorScheme.errorContainer
                 ) {
-                    Text(
-                        text = RecordingCheck.LIVE_SILENCE_WARNING_TEXT,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onErrorContainer,
-                        modifier = Modifier.padding(12.dp)
-                    )
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(
+                            text = stringResource(R.string.mic_warning_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(
+                                if (block.otherAppHasMic) R.string.mic_warning_other_app else R.string.mic_warning_zero
+                            ),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                        if (block.otherAppHasMic) {
+                            TextButton(onClick = onJoinMeeting, modifier = Modifier.heightIn(min = 48.dp)) {
+                                Text(stringResource(R.string.join_meeting))
+                            }
+                        }
+                    }
                 }
             }
 

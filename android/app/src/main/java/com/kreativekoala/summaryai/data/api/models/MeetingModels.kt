@@ -43,8 +43,22 @@ data class CalendarConnectionDto(
     @SerializedName("provider_email") val providerEmail: String?,
     @SerializedName("sync_enabled") val syncEnabled: Boolean,
     @SerializedName("last_synced_at") val lastSyncedAt: String?,
-    @SerializedName("created_at") val createdAt: String
+    @SerializedName("created_at") val createdAt: String,
+    /** The meeting bot joins this calendar's online meetings by itself. Absent (false) on older servers. */
+    @SerializedName("auto_join") val autoJoin: Boolean? = null,
+    @SerializedName("next_recorded_meeting") val nextRecordedMeeting: NextRecordedMeetingDto? = null,
+    @SerializedName("upcoming_meetings") val upcomingMeetings: Int? = null
 )
+
+data class NextRecordedMeetingDto(
+    val id: String,
+    @SerializedName("scheduled_start") val scheduledStart: String,
+    val platform: String? = null
+)
+
+data class CalendarAutoJoinRequest(@SerializedName("auto_join") val autoJoin: Boolean)
+
+data class CalendarConnectionUpdateResponse(val connection: CalendarConnectionDto)
 
 // MARK: - API Requests
 

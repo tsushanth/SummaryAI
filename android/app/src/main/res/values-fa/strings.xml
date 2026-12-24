@@ -241,4 +241,11 @@
     <string name="language_portuguese">پرتغالی</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">هندی</string>
+    <string name="mic_warning_title">صدایی شناسایی نشد</string>
+    <string name="mic_warning_other_app">برنامه‌ای دیگر یا یک تماس در حال استفاده از میکروفون است، بنابراین این ضبط صدایی ندارد. برای ضبط جلسه آنلاین، به‌جای آن دستیار یادداشت‌برداری Meeting Mind را بفرستید.</string>
+    <string name="mic_warning_zero">میکروفون هیچ صدایی دریافت نمی‌کند. بررسی کنید که پوشانده نشده باشد و در تنظیمات حریم خصوصی گوشی خاموش نباشد.</string>
+    <string name="calendar_auto_join_label">ضبط همه جلسه‌های این تقویم</string>
+    <string name="calendar_next_meeting_recorded">جلسه بعدی شما (%1$s) ضبط خواهد شد. دستیار یادداشت‌برداری Meeting Mind یک دقیقه زودتر وارد می‌شود.</string>
+    <string name="calendar_no_upcoming_meetings">در ۱۴ روز آینده جلسه آنلاینی وجود ندارد. جلسه‌های جدید به‌طور خودکار ضبط می‌شوند.</string>
+    <string name="calendar_auto_join_failed">تغییر ضبط خودکار ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
 </resources>

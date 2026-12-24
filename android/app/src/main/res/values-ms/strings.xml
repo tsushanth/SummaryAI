@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Tidak dapat memuatkan tetapan ini. Semak sambungan anda.</string>
     <string name="voice_assistant_save_error">Tidak dapat menyimpan perubahan anda. Semak sambungan anda dan cuba lagi.</string>
     <string name="onboarding_transcribe_desc">Dapatkan transkrip yang tepat dengan pengecaman penutur dalam lebih 30 bahasa</string>
+    <string name="mic_warning_title">Tiada bunyi dikesan</string>
+    <string name="mic_warning_other_app">Apl lain atau panggilan sedang menggunakan mikrofon, jadi rakaman ini tiada bunyi. Untuk merakam mesyuarat dalam talian, hantar pembantu nota Meeting Mind sebagai ganti.</string>
+    <string name="mic_warning_zero">Mikrofon tidak menangkap apa-apa. Pastikan ia tidak ditutup dan tidak dimatikan dalam tetapan privasi telefon anda.</string>
+    <string name="calendar_auto_join_label">Rakam setiap mesyuarat daripada kalendar ini</string>
+    <string name="calendar_next_meeting_recorded">Mesyuarat anda yang seterusnya (%1$s) akan dirakam. Pembantu nota Meeting Mind menyertai seminit lebih awal.</string>
+    <string name="calendar_no_upcoming_meetings">Tiada mesyuarat dalam talian dalam 14 hari akan datang. Mesyuarat baharu akan dirakam secara automatik.</string>
+    <string name="calendar_auto_join_failed">Tidak dapat menukar rakaman automatik. Semak sambungan anda dan cuba lagi.</string>
 </resources>

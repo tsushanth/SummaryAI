@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Ez da soinurik hauteman</string>
+    <string name="mic_warning_other_app">Beste aplikazio bat edo dei bat mikrofonoa erabiltzen ari da; beraz, grabazio honek ez du soinurik. Lineako bilera bat grabatzeko, bidali Meeting Mind-en ohar-laguntzailea.</string>
+    <string name="mic_warning_zero">Mikrofonoak ez du ezer jasotzen. Egiaztatu ez dagoela estalita eta telefonoaren pribatutasun-ezarpenetan desaktibatuta ez dagoela.</string>
+    <string name="calendar_auto_join_label">Grabatu egutegi honetako bilera guztiak</string>
+    <string name="calendar_next_meeting_recorded">Zure hurrengo bilera (%1$s) grabatu egingo da. Meeting Mind-en ohar-laguntzailea minutu bat lehenago sartzen da.</string>
+    <string name="calendar_no_upcoming_meetings">Ez dago lineako bilerarik hurrengo 14 egunetan. Berriak automatikoki grabatuko dira.</string>
+    <string name="calendar_auto_join_failed">Ezin izan da grabazio automatikoa aldatu. Egiaztatu konexioa eta saiatu berriro.</string>
 </resources>

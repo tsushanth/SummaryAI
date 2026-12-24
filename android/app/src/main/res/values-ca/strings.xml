@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">No s\'ha detectat cap so</string>
+    <string name="mic_warning_other_app">Una altra app o una trucada està fent servir el micròfon, així que aquesta gravació no té so. Per gravar una reunió en línia, envia-hi l\'assistent de notes de Meeting Mind.</string>
+    <string name="mic_warning_zero">El micròfon no capta res. Comprova que no estigui tapat ni desactivat a la configuració de privadesa del telèfon.</string>
+    <string name="calendar_auto_join_label">Grava totes les reunions d\'aquest calendari</string>
+    <string name="calendar_next_meeting_recorded">La teva propera reunió (%1$s) es gravarà. L\'assistent de notes de Meeting Mind s\'hi uneix un minut abans.</string>
+    <string name="calendar_no_upcoming_meetings">No hi ha reunions en línia en els propers 14 dies. Les noves es gravaran automàticament.</string>
+    <string name="calendar_auto_join_failed">No s\'ha pogut canviar la gravació automàtica. Comprova la connexió i torna-ho a provar.</string>
 </resources>

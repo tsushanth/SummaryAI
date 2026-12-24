@@ -284,4 +284,11 @@
     <!-- Facebook SDK -->
     <string name="facebook_app_id" translatable="false">2151317385689073</string>
     <string name="facebook_client_token" translatable="false">d50af257c9bd994081b1686067f83e24</string>
+    <string name="mic_warning_title">No sound detected</string>
+    <string name="mic_warning_other_app">Another app or a call is using the microphone, so this recording gets no sound. To record an online meeting, send the Meeting Mind note-taker instead.</string>
+    <string name="mic_warning_zero">The microphone is picking up nothing. Check that it is not covered and not switched off in your phone\'s privacy settings.</string>
+    <string name="calendar_auto_join_label">Record every meeting from this calendar</string>
+    <string name="calendar_next_meeting_recorded">Your next meeting (%1$s) will be recorded. The Meeting Mind note-taker joins it a minute early.</string>
+    <string name="calendar_no_upcoming_meetings">No online meetings in the next 14 days. New ones will be recorded automatically.</string>
+    <string name="calendar_auto_join_failed">Could not change automatic recording. Check your connection and try again.</string>
 </resources>

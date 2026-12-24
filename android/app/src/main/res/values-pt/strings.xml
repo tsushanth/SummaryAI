@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">Não foi possível carregar esta configuração. Verifique sua conexão.</string>
     <string name="voice_assistant_save_error">Não foi possível salvar sua alteração. Verifique sua conexão e tente novamente.</string>
     <string name="onboarding_transcribe_desc">Obtenha transcrições precisas com identificação de falantes em mais de 30 idiomas</string>
+    <string name="mic_warning_title">Nenhum som detetado</string>
+    <string name="mic_warning_other_app">Outra app ou uma chamada está a usar o microfone, por isso esta gravação não tem som. Para gravar uma reunião online, envie antes o assistente de notas do Meeting Mind.</string>
+    <string name="mic_warning_zero">O microfone não está a captar nada. Verifique se não está tapado nem desativado nas definições de privacidade do telemóvel.</string>
+    <string name="calendar_auto_join_label">Gravar todas as reuniões deste calendário</string>
+    <string name="calendar_next_meeting_recorded">A sua próxima reunião (%1$s) vai ser gravada. O assistente de notas do Meeting Mind entra um minuto antes.</string>
+    <string name="calendar_no_upcoming_meetings">Não há reuniões online nos próximos 14 dias. As novas serão gravadas automaticamente.</string>
+    <string name="calendar_auto_join_failed">Não foi possível alterar a gravação automática. Verifique a ligação e tente novamente.</string>
 </resources>

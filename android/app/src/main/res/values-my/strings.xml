@@ -241,4 +241,11 @@
     <string name="language_portuguese">ပေါ်တူဂီ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ဟိန္ဒီ</string>
+    <string name="mic_warning_title">အသံ မတွေ့ပါ</string>
+    <string name="mic_warning_other_app">အခြားအက်ပ် သို့မဟုတ် ဖုန်းခေါ်ဆိုမှုက မိုက်ခရိုဖုန်းကို သုံးနေသောကြောင့် ဤအသံဖမ်းမှုတွင် အသံမပါပါ။ အွန်လိုင်းအစည်းအဝေးကို မှတ်တမ်းတင်ရန် Meeting Mind မှတ်စုလက်ထောက်ကို အစားပို့ပါ။</string>
+    <string name="mic_warning_zero">မိုက်ခရိုဖုန်းက ဘာမှ မဖမ်းယူနိုင်ပါ။ ၎င်းကို ဖုံးအုပ်မထားကြောင်းနှင့် ဖုန်း၏ ကိုယ်ရေးကိုယ်တာ ဆက်တင်များတွင် ပိတ်မထားကြောင်း စစ်ဆေးပါ။</string>
+    <string name="calendar_auto_join_label">ဤပြက္ခဒိန်မှ အစည်းအဝေးတိုင်းကို အသံဖမ်းရန်</string>
+    <string name="calendar_next_meeting_recorded">သင်၏ နောက်အစည်းအဝေး (%1$s) ကို အသံဖမ်းပါမည်။ Meeting Mind မှတ်စုလက်ထောက်က တစ်မိနစ်စော၍ ဝင်ရောက်ပါမည်။</string>
+    <string name="calendar_no_upcoming_meetings">နောက် 14 ရက်အတွင်း အွန်လိုင်းအစည်းအဝေး မရှိပါ။ အသစ်များကို အလိုအလျောက် အသံဖမ်းပါမည်။</string>
+    <string name="calendar_auto_join_failed">အလိုအလျောက် အသံဖမ်းခြင်းကို ပြောင်း၍မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
 </resources>

@@ -241,4 +241,11 @@
     <string name="language_portuguese">போர்ச்சுகீசியம்</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">இந்தி</string>
+    <string name="mic_warning_title">ஒலி எதுவும் கண்டறியப்படவில்லை</string>
+    <string name="mic_warning_other_app">வேறொரு ஆப்ஸ் அல்லது அழைப்பு மைக்ரோஃபோனைப் பயன்படுத்துவதால் இந்த ரெக்கார்டிங்கில் ஒலி இல்லை. ஆன்லைன் மீட்டிங்கை ரெக்கார்டு செய்ய, அதற்குப் பதிலாக Meeting Mind குறிப்பு உதவியாளரை அனுப்புங்கள்.</string>
+    <string name="mic_warning_zero">மைக்ரோஃபோன் எதையும் பதிவுசெய்யவில்லை. அது மூடப்படவில்லை என்பதையும் மொபைலின் தனியுரிமை அமைப்புகளில் முடக்கப்படவில்லை என்பதையும் சரிபார்க்கவும்.</string>
+    <string name="calendar_auto_join_label">இந்த கேலெண்டரின் ஒவ்வொரு மீட்டிங்கையும் ரெக்கார்டு செய்</string>
+    <string name="calendar_next_meeting_recorded">உங்கள் அடுத்த மீட்டிங் (%1$s) ரெக்கார்டு செய்யப்படும். Meeting Mind குறிப்பு உதவியாளர் ஒரு நிமிடம் முன்னதாகவே சேரும்.</string>
+    <string name="calendar_no_upcoming_meetings">அடுத்த 14 நாட்களில் ஆன்லைன் மீட்டிங்குகள் இல்லை. புதியவை தானாக ரெக்கார்டு செய்யப்படும்.</string>
+    <string name="calendar_auto_join_failed">தானியங்கு ரெக்கார்டிங்கை மாற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
 </resources>

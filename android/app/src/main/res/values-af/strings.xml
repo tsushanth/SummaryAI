@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Geen klank bespeur nie</string>
+    <string name="mic_warning_other_app">\'n Ander app of \'n oproep gebruik die mikrofoon, so hierdie opname kry geen klank nie. Om \'n aanlyn vergadering op te neem, stuur eerder die Meeting Mind-notulehouer.</string>
+    <string name="mic_warning_zero">Die mikrofoon tel niks op nie. Kyk dat dit nie bedek is nie en nie in jou foon se privaatheidsinstellings afgeskakel is nie.</string>
+    <string name="calendar_auto_join_label">Neem elke vergadering van hierdie kalender op</string>
+    <string name="calendar_next_meeting_recorded">Jou volgende vergadering (%1$s) sal opgeneem word. Die Meeting Mind-notulehouer sluit \'n minuut vroeër aan.</string>
+    <string name="calendar_no_upcoming_meetings">Geen aanlyn vergaderings in die volgende 14 dae nie. Nuwes sal outomaties opgeneem word.</string>
+    <string name="calendar_auto_join_failed">Kon nie outomatiese opname verander nie. Kontroleer jou verbinding en probeer weer.</string>
 </resources>

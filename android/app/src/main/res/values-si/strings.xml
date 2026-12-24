@@ -241,4 +241,11 @@
     <string name="language_portuguese">පෘතුගීසි</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">හින්දි</string>
+    <string name="mic_warning_title">ශබ්දයක් අනාවරණය නොවීය</string>
+    <string name="mic_warning_other_app">වෙනත් යෙදුමක් හෝ ඇමතුමක් මයික්‍රොෆෝනය භාවිත කරන නිසා මෙම පටිගත කිරීමට ශබ්දයක් නැත. සබැඳි රැස්වීමක් පටිගත කිරීමට, ඒ වෙනුවට Meeting Mind සටහන් සහායකයා යවන්න.</string>
+    <string name="mic_warning_zero">මයික්‍රොෆෝනයට කිසිවක් ග්‍රහණය නොවේ. එය ආවරණය වී නැති බවත් ඔබේ දුරකථනයේ පෞද්ගලිකත්ව සැකසීම්වල ක්‍රියාවිරහිත කර නැති බවත් පරීක්ෂා කරන්න.</string>
+    <string name="calendar_auto_join_label">මෙම දින දර්ශනයේ සෑම රැස්වීමක්ම පටිගත කරන්න</string>
+    <string name="calendar_next_meeting_recorded">ඔබේ ඊළඟ රැස්වීම (%1$s) පටිගත කෙරේ. Meeting Mind සටහන් සහායකයා විනාඩියකට කලින් එක්වේ.</string>
+    <string name="calendar_no_upcoming_meetings">ඉදිරි දින 14 තුළ සබැඳි රැස්වීම් නැත. නව ඒවා ස්වයංක්‍රීයව පටිගත කෙරේ.</string>
+    <string name="calendar_auto_join_failed">ස්වයංක්‍රීය පටිගත කිරීම වෙනස් කළ නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
 </resources>
