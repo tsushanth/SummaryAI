@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-24 06:25 UTC Android 1.7.37 (90): Play production 100% (main 9a14f261, tag play/1.7.37-90)
+
+- Production committed `completed` (100%) through the Android Publisher API, edit 03150945331120708361; read back: production holds only 1.7.37 (90) completed (replaces 1.7.35 / 88; 1.7.36 / 89 was never uploaded). Google review and storefront availability are separate. Owner approved the mic-warning wording 2026-12-23 23:20.
+- Contents: #295 (mic-gets-no-sound warning, calendar auto-join switch, Join Meeting and calendar funnel steps), the Enjoy change f3adbcb8 (Enjoying? after any finished action), version bump #296.
+- AAB from a clean detached checkout of origin/main 9a14f261 (`:app:bundleRelease`, R8 on, exitFeedbackKey from Keychain), sha256 `6e0fb9d23d1468fcf386446e6ea5e0231b96183c8c29998f2d387ed30f6e9eb8`, copy `~/Documents/MeetingMind-releases/1.7.37-90/app-release.aab`. `:app:testDebugUnitTest` 560 tests, 0 failures.
+- S22 (SM-S901U), release APK of the same tree installed over 1.7.36 (same key, data kept: existing recordings listed). Recording 1: 48 s in a silent room, no live warning during recording; at stop the existing whole-recording check (peak under 328) said "We could not hear anything", which is correct for that room. Keep going, then speech played on the phone speaker: stopped at 2:42, uploaded and transcribing; no false warning. Enjoying Meeting Mind? appeared after the finished recording. Calendar tab and Calendar Integration open (Google / Outlook providers listed). The auto-join switch is drawn only for a connected calendar, so it was not visible: no calendar was connected and auto-join was not touched, as instructed. App force-stopped.
+- Release notes from the changelog feed (kreative-koala-legal #275). Rollback: upload 88 again as a new completed release.
+
 ## 2026-12-24 04:20 UTC Calendar auto-join + Recall 30-day retention: backend v106, web v65 (#293)
 
 - Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `9c53681f` (deployed `backend/` tree = main's). v105 -> v106, image `registry.fly.io/summary-ai-backend:deployment-01MAK49HTYFZ99TKMREX9REDKN`. No secret changes. /health ok.
