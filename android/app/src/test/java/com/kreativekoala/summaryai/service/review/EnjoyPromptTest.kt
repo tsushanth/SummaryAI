@@ -37,7 +37,7 @@ class EnjoyPromptTest {
     /** Every finished own summary is a success for the Enjoy question, recorded before it is offered at the same moment. */
     @Test fun finishedSummaryRecordsASuccessBeforeOffering() {
         val review = File(src, "service/review/ReviewAsk.kt").readText()
-        val record = review.indexOf("Enjoy.recordSuccess(it)")
+        val record = review.indexOf("Enjoy.recordSuccess(it, \"summary_ready\")")
         val show = review.indexOf("EnjoyPrompt.maybeShow(it, EnjoyPrompt.PLACEMENT_SUMMARY)")
         assertTrue(record in 0 until show)
         assertTrue(review.indexOf("RatingKit.trackAction(activity)") in record until show)
