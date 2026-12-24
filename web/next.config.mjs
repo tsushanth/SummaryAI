@@ -1,9 +1,20 @@
+// Paths kept out of search results (X-Robots-Tag: noindex). Public pages with a canonical: /, /privacy, /terms, /delete-account.
+const NOINDEX_PATHS = [
+  '/auth', '/auth/:path*', '/subscription', '/subscription/:path*', '/admin', '/admin/:path*',
+  '/recordings', '/recordings/:path*', '/meetings', '/meetings/:path*', '/chat', '/phone', '/phone/:path*',
+  '/search', '/settings', '/settings/:path*', '/todos',
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
   async redirects() {
     // The old Stripe checkout return URL; MeetingMind is free now and there is no checkout.
-    return [{ source: "/subscription/success", destination: "/recordings", permanent: false }];
+    return [
+      { source: "/subscription/success", destination: "/recordings", permanent: false },
+      // One host for search: www.meetingmind.org served the same pages (Search Console "Duplicate without user-selected canonical", 2026-12-20).
+      { source: "/:path*", has: [{ type: "host", value: "www.meetingmind.org" }], destination: "https://meetingmind.org/:path*", permanent: true },
+    ];
   },
   async headers() {
     // Public share pages: never cached, indexed, or leaked via Referer (the token is in the URL).
@@ -26,6 +37,9 @@ const nextConfig = {
           { key: 'Referrer-Policy', value: 'no-referrer' },
         ],
       },
+      // Sign-in, checkout, admin and the signed-in app answer 200 (or 307 to /auth) but are not search results.
+      // /auth?next=... variants were duplicates with no canonical. The sitemap lists only /, /privacy, /terms, /delete-account.
+      ...NOINDEX_PATHS.map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })),
       {
         // Landing-page screenshots: replaced by publishing new files, so a day of caching is plenty.
         source: '/landing/:path*',

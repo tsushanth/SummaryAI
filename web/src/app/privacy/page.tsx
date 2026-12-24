@@ -5,6 +5,7 @@ import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 export const metadata: Metadata = {
   title: 'Privacy Policy - Meeting Mind',
   description: 'Meeting Mind Privacy Policy - How we collect, use, and protect your information.',
+  alternates: { canonical: '/privacy' },
 };
 
 // The PostHog sentences ship only in a build that has the PostHog key, the same condition that switches PostHog on (lib/analytics.ts posthogKey).
