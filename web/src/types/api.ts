@@ -235,6 +235,12 @@ export interface CalendarConnection {
   last_synced_at: string | null;
   created_at: string;
   updated_at: string;
+  /** The note-taker joins every upcoming video meeting from this calendar (on for a new connection). */
+  auto_join?: boolean;
+  /** The soonest meeting from this calendar the note-taker will join. */
+  next_recorded_meeting?: { id: string; scheduled_start: string; platform: string } | null;
+  /** Upcoming video meetings imported from this calendar (next 14 days). */
+  upcoming_meetings?: number;
 }
 
 export interface ListCalendarConnectionsResponse {

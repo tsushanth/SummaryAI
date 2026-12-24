@@ -14,6 +14,23 @@ interface CalendarConnectionCardProps {
   onReconnect: () => Promise<void>;
   isSyncing: boolean;
   isDisconnecting: boolean;
+  /** The off switch for recording every meeting from this calendar. */
+  onToggleAutoJoin: (on: boolean) => Promise<void>;
+  isTogglingAutoJoin: boolean;
+}
+
+/** "Your next meeting will be recorded" line under the switch. */
+export function autoJoinStatusText(connection: CalendarConnection, now: Date = new Date()): string {
+  if (!connection.auto_join) return 'Meetings from this calendar are not recorded automatically.';
+  const next = connection.next_recorded_meeting;
+  if (next) {
+    const when = new Date(next.scheduled_start);
+    const sameDay = when.toDateString() === now.toDateString();
+    const time = when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+    const day = sameDay ? 'today' : when.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    return `Your next meeting (${day}, ${time}) will be recorded. The Meeting Mind note-taker joins it a minute early.`;
+  }
+  return 'No video meetings in the next 14 days. New ones will be recorded automatically.';
 }
 
 function getProviderIcon(provider: string) {
@@ -73,7 +90,10 @@ export function CalendarConnectionCard({
   onReconnect,
   isSyncing,
   isDisconnecting,
+  onToggleAutoJoin,
+  isTogglingAutoJoin,
 }: CalendarConnectionCardProps) {
+  const autoJoin = connection.auto_join === true;
   return (
     <Card className="p-4">
       <div className="flex items-center justify-between">
@@ -112,6 +132,37 @@ export function CalendarConnectionCard({
           </Button>
         </div>
       </div>
+      {connection.sync_enabled && (
+        <div className="mt-3 flex items-start justify-between gap-3 border-t pt-3">
+          <div>
+            <label htmlFor={`auto-join-${connection.id}`} className="text-sm font-medium">
+              Record every meeting from this calendar
+            </label>
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+              {autoJoinStatusText(connection)}
+            </p>
+          </div>
+          <button
+            id={`auto-join-${connection.id}`}
+            type="button"
+            role="switch"
+            aria-checked={autoJoin}
+            disabled={isTogglingAutoJoin}
+            onClick={() => onToggleAutoJoin(!autoJoin)}
+            className={cn(
+              'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50',
+              autoJoin ? 'bg-primary' : 'bg-muted'
+            )}
+          >
+            <span
+              className={cn(
+                'inline-block h-5 w-5 rounded-full bg-white shadow transition-transform',
+                autoJoin ? 'translate-x-5' : 'translate-x-0.5'
+              )}
+            />
+          </button>
+        </div>
+      )}
       {!connection.sync_enabled && (
         <div role="alert" className="mt-3 flex flex-wrap items-center justify-between gap-3 text-sm text-destructive">
           <span>{calendarNeedsReconnectText(connection.provider)}</span>

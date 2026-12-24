@@ -11,6 +11,7 @@ import {
   useConnectCalendar,
   useDisconnectCalendar,
   useSyncCalendars,
+  useCalendarAutoJoin,
 } from '@/hooks/useCalendar';
 import { calendarConnectMessage, NO_VIDEO_MEETINGS_TEXT } from '@/lib/calendarConnect';
 import { reportUnexpectedWebFailure } from '@/components/WebFailureReporter';
@@ -35,6 +36,7 @@ export default function MeetingsPage() {
   const { connect, isConnecting } = useConnectCalendar();
   const { disconnect, isDisconnecting } = useDisconnectCalendar();
   const { sync, isSyncing } = useSyncCalendars();
+  const { toggle: toggleCalendarAutoJoin, isToggling: isTogglingAutoJoin } = useCalendarAutoJoin();
 
   // Meetings hooks
   const { meetings, isLoading: isLoadingMeetings, refresh: refreshMeetings, isValidating: isRefreshing } = useMeetings();
@@ -197,6 +199,11 @@ export default function MeetingsPage() {
                 onReconnect={() => handleConnect(connection.provider)}
                 isSyncing={isSyncing}
                 isDisconnecting={isDisconnecting}
+                onToggleAutoJoin={async (on) => {
+                  await toggleCalendarAutoJoin(connection.provider, on);
+                  refreshMeetings();
+                }}
+                isTogglingAutoJoin={isTogglingAutoJoin}
               />
             ))}
             <div className="flex gap-3 mt-3">

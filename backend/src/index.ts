@@ -201,6 +201,10 @@ async function startServer(): Promise<void> {
     // a Fly.io machine restart between scheduling and join time.
     import('./services/botSchedulerService.js').then(m => m.startBotJoinReconcilerLoop())
       .catch(e => { console.error('[BotJoinReconciler] init failed:', e); reportLoopInitFailure('BotJoinReconciler'); });
+    // Reads connected calendars on a timer (imports meetings, queues auto-join bots, removes cancelled ones) and reports
+    // queued calendar bots that never went.
+    import('./routes/calendar.js').then(m => m.startCalendarSyncLoop())
+      .catch(e => { console.error('[CalendarSync] init failed:', e); reportLoopInitFailure('CalendarSync'); });
   });
 }
 

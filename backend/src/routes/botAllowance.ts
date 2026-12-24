@@ -14,7 +14,7 @@ import { AppError, Errors } from '../middleware/errorHandler.js';
 import { hasBotPlanOffer, hasNextMeetingPrompt } from '../config/featureFlags.js';
 import { botMonthlyCapMinutes, botPlanCapMinutes, checkBotMonthlyCap } from '../services/botUsageCap.js';
 import { PLAN_PRODUCT_ID, verifyPlanPurchase } from '../services/botPlan.js';
-import { isClientBotStep, trackBotStep } from '../services/botEvents.js';
+import { ALWAYS_COUNTED, isClientBotStep, trackBotStep } from '../services/botEvents.js';
 import { createLimiter } from '../services/activationEvents.js';
 
 const router = Router();
@@ -67,7 +67,7 @@ router.post('/events', wrap(async (req, res) => {
   const userId = req.user!.id;
   const { name, step, props } = (req.body ?? {}) as { name?: unknown; step?: unknown; props?: unknown };
   if (!isClientBotStep(name, step)) throw Errors.badRequest('Unknown event');
-  const on = name === 'bot_plan_step' ? hasBotPlanOffer(userId) : hasNextMeetingPrompt(userId);
+  const on = ALWAYS_COUNTED.has(name) || (name === 'bot_plan_step' ? hasBotPlanOffer(userId) : hasNextMeetingPrompt(userId));
   if (on && limiter.take(`event:${userId}`, 1, 120, HOUR_MS)) {
     await trackBotStep(name, step as string, userId, props && typeof props === 'object' ? (props as Record<string, unknown>) : {});
   }

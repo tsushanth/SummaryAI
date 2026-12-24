@@ -33,6 +33,7 @@ import {
 } from '../services/botSchedulerService.js';
 import { authenticate, optionalAuth, internalAuth } from '../middleware/auth.js';
 import { AppError, asyncHandler, Errors } from '../middleware/errorHandler.js';
+import { trackBotStep } from '../services/botEvents.js';
 import {
   CreateManualMeetingSchema,
   UpdateMeetingSchema,
@@ -291,6 +292,7 @@ router.post(
     const platform = detectPlatform(join_url);
 
     if (platform === 'unknown') {
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, { reason: 'unsupported_platform' });
       throw Errors.badRequest('Unsupported meeting platform. Please use Zoom, Teams, Google Meet, or other supported platforms.');
     }
 
@@ -323,7 +325,13 @@ router.post(
     }
 
     // Monthly bot allowance. Checked before anything is created so a refused request leaves no meeting row behind.
-    const botLimits = await enforceBotMonthlyCap(userId);
+    const botLimits = await enforceBotMonthlyCap(userId).catch((capError: unknown) => {
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, {
+        platform,
+        reason: capError instanceof AppError ? capError.code : 'cap_check_failed',
+      });
+      throw capError;
+    });
 
     // Generate a title if not provided
     const meetingTitle = title || `${platform.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Meeting`;
@@ -392,6 +400,7 @@ router.post(
       }, 'transcription_language');
 
       console.log(`[Meetings] Instant join: created meeting ${meeting.id} with bot ${bot.id}, pending recording ${pendingRecording?.id}`);
+      void trackBotStep('join_meeting_step', 'bot_scheduled', userId, { platform });
 
       res.status(201).json({
         meeting: {
@@ -407,6 +416,10 @@ router.post(
       });
     } catch (botError) {
       console.error('[Meetings] Failed to create bot:', botError);
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, {
+        platform,
+        reason: botError instanceof AppError ? botError.code : 'bot_create_failed',
+      });
 
       // Update meeting status to failed
       await supabaseAdmin

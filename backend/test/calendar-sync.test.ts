@@ -12,6 +12,8 @@ vi.mock('../src/middleware/auth.js', () => {
   const use = (req: any, _res: any, next: any) => { req.user = { id: 'u1' }; next(); };
   return { authenticate: use, optionalAuth: use };
 });
+const scheduler = vi.hoisted(() => ({ scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn() }));
+vi.mock('../src/services/botSchedulerService.js', () => scheduler);
 vi.mock('../src/services/encryptionService.js', () => ({ encryptToken: (v: string) => v, decryptToken: (v: string) => v }));
 vi.mock('../src/config/index.js', () => ({ config: { NODE_ENV: 'test', GOOGLE_CLIENT_ID: 'i', GOOGLE_CLIENT_SECRET: 's', MICROSOFT_CLIENT_ID: 'i', MICROSOFT_CLIENT_SECRET: 's' } }));
 
@@ -33,6 +35,7 @@ let asked: string[];
 
 beforeAll(async () => {
   const app = express();
+  app.use(express.json());
   app.use('/api/calendar', router);
   app.use(errorHandler);
   await new Promise<void>((r) => (server = app.listen(0, '127.0.0.1', r)));
@@ -42,6 +45,8 @@ afterAll(() => new Promise<void>((r) => server.close(() => r())));
 beforeEach(() => {
   h.db = db = new FakeDb();
   alerts.reportAlert.mockClear();
+  scheduler.scheduleBotJoin.mockReset().mockResolvedValue('job');
+  scheduler.cancelScheduledBot.mockReset().mockResolvedValue(undefined);
   asked = [];
   provider = { 'calendar/v3': () => [200, { items: [event('abc')] }], 'googleapis.com/token': () => [200, { access_token: 'new', expires_in: 3600 }] };
   vi.stubGlobal('fetch', vi.fn(async (url: any, init: any) => {
@@ -87,7 +92,7 @@ describe('opening the app reads the calendar again', () => {
     const first = asked.length;
     await open();
     expect(asked).toHaveLength(first);
-    expect(alerts.reportAlert).toHaveBeenCalledWith('calendar_sync_failed', 'SYNC_ERROR', { provider: 'google' });
+    expect(alerts.reportAlert).toHaveBeenCalledWith('calendar_sync_failed', 'SYNC_ERROR', { provider: 'google', trigger: 'app_open' });
   });
   it('somebody else\'s calendar is left alone', async () => {
     connect({ user_id: 'u2' });
@@ -131,4 +136,71 @@ it.each([
 ])('finds %s', (_n, url) => {
   expect(extractMeetingUrl({ description: `Join: <a href="${url}">here</a>` } as any)).toBe(url);
   expect(extractMicrosoftMeetingUrl({ body: { content: `Join ${url}` } } as any)).toBe(url);
+});
+
+describe('calendar auto-join (10 of 11 people who connected a calendar never got a bot)', () => {
+  const steps = (step: string) => db.rows('activation_events').filter((r) => r.name === 'calendar_step' && r.props.step === step);
+  it('a connection with auto-join queues the bot for each upcoming video meeting and says which one is next', async () => {
+    const c = connect({ auto_join: true });
+    const [shown] = await open();
+    expect(db.rows('meetings')).toMatchObject([{ auto_join: true, status: 'bot_queued' }]);
+    const m = db.rows('meetings')[0]!;
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledWith(m.id, 'u1', m.scheduled_start, 1);
+    expect(shown).toMatchObject({ id: c.id, auto_join: true, upcoming_meetings: 1, next_recorded_meeting: { id: m.id, platform: 'google_meet' } });
+    expect(steps('bot_scheduled')).toHaveLength(1);
+    expect(steps('sync_ok')[0]!.props).toMatchObject({ trigger: 'app_open', created: 1, scheduled: 1 });
+  });
+  it('without auto-join nothing is queued, and the app still shows the meeting count', async () => {
+    connect();
+    const [shown] = await open();
+    expect(scheduler.scheduleBotJoin).not.toHaveBeenCalled();
+    expect(shown).toMatchObject({ auto_join: false, upcoming_meetings: 1, next_recorded_meeting: null });
+  });
+  it('the off switch cancels the queued bots; the on switch queues them again', async () => {
+    connect({ auto_join: true });
+    await open();
+    const offRes = await fetch(`${base}/connections/google`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ auto_join: false }) });
+    const off = await offRes.json() as any;
+    expect({ status: offRes.status, off }).toMatchObject({ status: 200 });
+    expect(off.connections).toMatchObject([{ auto_join: false, next_recorded_meeting: null }]);
+    expect(scheduler.cancelScheduledBot).toHaveBeenCalledTimes(1);
+    expect(db.rows('meetings')).toMatchObject([{ auto_join: false, status: 'scheduled' }]);
+    expect(steps('auto_join_off')).toHaveLength(1);
+    const on = await (await fetch(`${base}/connections/google`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ auto_join: true }) })).json() as any;
+    expect(on.connections[0].next_recorded_meeting).not.toBeNull();
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledTimes(2);
+  });
+  it('a meeting someone turned off is not turned back on by the next read', async () => {
+    connect({ auto_join: true });
+    await open();
+    const m = db.rows('meetings')[0]!;
+    Object.assign(m, { auto_join: false, status: 'scheduled' });
+    provider['calendar/v3'] = () => [200, { items: [{ ...event('abc'), etag: '2' }] }];
+    await fetch(`${base}/sync`, { method: 'POST' });
+    expect(db.rows('meetings')[0]!.calendar_event_etag).toBe('2');
+    expect(db.rows('meetings')).toMatchObject([{ auto_join: false, status: 'scheduled' }]);
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledTimes(1);
+  });
+  it('a meeting removed from the calendar loses its bot and its row', async () => {
+    connect({ auto_join: true });
+    await open();
+    provider['calendar/v3'] = () => [200, { items: [] }];
+    await fetch(`${base}/sync`, { method: 'POST' });
+    expect(db.rows('meetings')).toEqual([]);
+    expect(scheduler.cancelScheduledBot).toHaveBeenCalledTimes(1);
+  });
+  it('a full page of events (may be cut short) removes nothing', async () => {
+    connect();
+    await open();
+    provider['calendar/v3'] = () => [200, { items: Array.from({ length: 100 }, (_, i) => ({ id: `x${i}`, etag: '1', start: { dateTime: ago(-HOUR) } })) }];
+    await fetch(`${base}/sync`, { method: 'POST' });
+    expect(db.rows('meetings').map((r) => r.calendar_event_id)).toContain('abc');
+  });
+  it('the background pass reads calendars without the app and skips ones read lately', async () => {
+    const { runCalendarSyncPass } = await import('../src/routes/calendar.js');
+    connect({ auto_join: true });
+    connect({ user_id: 'u2', last_synced_at: ago(60_000) });
+    expect(await runCalendarSyncPass()).toEqual({ synced: 1, failed: 0 });
+    expect(db.rows('meetings')).toMatchObject([{ user_id: 'u1', status: 'bot_queued' }]);
+  });
 });
