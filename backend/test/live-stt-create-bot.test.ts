@@ -53,13 +53,15 @@ const LEAVE = '{"waiting_room_timeout":600,"noone_joined_timeout":300,"everyone_
 const METADATA = '"metadata":{"app":"meetingmind"}';
 
 describe('createBot default (LIVE_STT_PROVIDER unset = recall) is byte-for-byte today\'s request', () => {
+  // 30-day Recall retention (owner, 2026-12-23): the only change to the default request.
+  const RETENTION = '"retention":{"type":"timed","hours":720}';
   it('realtime (SERVICE_URL set)', async () => {
     const { RecallService } = await load({ SERVICE_URL: 'https://svc.example' });
     await RecallService.createBot({ meeting_url: 'https://zoom.us/j/1' });
     expect(raw[0]).toBe(
       '{"meeting_url":"https://zoom.us/j/1","bot_name":"Meeting Mind","automatic_leave":' + LEAVE +
       ',"recording_config":{"transcript":{"provider":{"recallai_streaming":{"mode":"prioritize_low_latency","language_code":"en"}}},' +
-      '"realtime_endpoints":[{"type":"webhook","url":"https://svc.example/v1/webhooks/recall/transcript","events":' + WEBHOOK_EVENTS + '}]},' + METADATA + '}'
+      '"realtime_endpoints":[{"type":"webhook","url":"https://svc.example/v1/webhooks/recall/transcript","events":' + WEBHOOK_EVENTS + '}],' + RETENTION + '},' + METADATA + '}'
     );
   });
   it('no SERVICE_URL (accuracy mode, no endpoints)', async () => {
@@ -67,7 +69,7 @@ describe('createBot default (LIVE_STT_PROVIDER unset = recall) is byte-for-byte 
     await RecallService.createBot({ meeting_url: 'https://zoom.us/j/1', join_at: '2026-11-04T10:00:00Z' });
     expect(raw[0]).toBe(
       '{"meeting_url":"https://zoom.us/j/1","bot_name":"Meeting Mind","automatic_leave":' + LEAVE +
-      ',"recording_config":{"transcript":{"provider":{"recallai_streaming":{"mode":"prioritize_accuracy","language_code":"en"}}}},' + METADATA + ',"join_at":"2026-11-04T10:00:00Z"}'
+      ',"recording_config":{"transcript":{"provider":{"recallai_streaming":{"mode":"prioritize_accuracy","language_code":"en"}}},' + RETENTION + '},' + METADATA + ',"join_at":"2026-11-04T10:00:00Z"}'
     );
   });
   it('ignores the soniox env vars when LIVE_STT_PROVIDER is recall, and returns no live_stt info', async () => {

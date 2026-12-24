@@ -42,6 +42,9 @@ export const BOT_ANNOUNCEMENT_MESSAGE =
 /**
  * Recall.ai API Service
  */
+/** Recall's recording_config.retention (docs: storage-and-playback): media deleted 30 days after the recording is done. */
+export const RECALL_RETENTION = { type: 'timed', hours: 30 * 24 } as const;
+
 export class RecallService {
   private static get apiKey(): string {
     const key = config.RECALL_API_KEY;
@@ -208,7 +211,9 @@ export class RecallService {
           ? { in_call_recording_timeout: Math.floor(options.maxDurationSeconds) }
           : {}),
       },
-      recording_config: recordingConfig,
+      // Recall keeps the media 30 days (owner, 2026-12-23), then deletes it. Safe: every recording is copied to Supabase storage
+      // when it finishes and the app only reads that copy; the reconcilers that poll Recall run within hours.
+      recording_config: { ...recordingConfig, retention: RECALL_RETENTION },
       // Lets the webhook tell our bots from ScribeAI's in the shared workspace (routes/webhooks.ts isOwnBot).
       metadata: { [BOT_METADATA_KEY]: BOT_METADATA_APP },
     };
