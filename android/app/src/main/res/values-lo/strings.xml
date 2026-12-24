@@ -241,4 +241,11 @@
     <string name="language_portuguese">ພາສາໂປຕຸເກັດ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ພາສາຮິນດີ</string>
+    <string name="mic_warning_title">ບໍ່ພົບສຽງ</string>
+    <string name="mic_warning_other_app">ແອັບອື່ນ ຫຼື ການໂທກຳລັງໃຊ້ໄມໂຄຣໂຟນຢູ່, ສະນັ້ນການບັນທຶກນີ້ຈຶ່ງບໍ່ມີສຽງ. ເພື່ອບັນທຶກການປະຊຸມອອນລາຍ, ໃຫ້ສົ່ງຜູ້ຊ່ວຍຈົດບັນທຶກ Meeting Mind ແທນ.</string>
+    <string name="mic_warning_zero">ໄມໂຄຣໂຟນບໍ່ໄດ້ຮັບສຽງຫຍັງເລີຍ. ກວດເບິ່ງວ່າມັນບໍ່ໄດ້ຖືກປິດບັງ ແລະ ບໍ່ໄດ້ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າຄວາມເປັນສ່ວນຕົວຂອງໂທລະສັບ.</string>
+    <string name="calendar_auto_join_label">ບັນທຶກທຸກການປະຊຸມຈາກປະຕິທິນນີ້</string>
+    <string name="calendar_next_meeting_recorded">ການປະຊຸມຕໍ່ໄປຂອງທ່ານ (%1$s) ຈະຖືກບັນທຶກ. ຜູ້ຊ່ວຍຈົດບັນທຶກ Meeting Mind ຈະເຂົ້າຮ່ວມກ່ອນໜຶ່ງນາທີ.</string>
+    <string name="calendar_no_upcoming_meetings">ບໍ່ມີການປະຊຸມອອນລາຍໃນ 14 ມື້ຂ້າງໜ້າ. ການປະຊຸມໃໝ່ຈະຖືກບັນທຶກອັດຕະໂນມັດ.</string>
+    <string name="calendar_auto_join_failed">ບໍ່ສາມາດປ່ຽນການບັນທຶກອັດຕະໂນມັດໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານ ແລ້ວລອງໃໝ່.</string>
 </resources>

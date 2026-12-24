@@ -241,4 +241,11 @@
     <string name="language_portuguese">Португалски</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
+    <string name="mic_warning_title">Не е открит звук</string>
+    <string name="mic_warning_other_app">Друго приложение или разговор използва микрофона, затова този запис няма звук. За да запишете онлайн среща, изпратете вместо това асистента за бележки на Meeting Mind.</string>
+    <string name="mic_warning_zero">Микрофонът не улавя нищо. Проверете дали не е покрит и дали не е изключен в настройките за поверителност на телефона.</string>
+    <string name="calendar_auto_join_label">Записвай всяка среща от този календар</string>
+    <string name="calendar_next_meeting_recorded">Следващата ви среща (%1$s) ще бъде записана. Асистентът за бележки на Meeting Mind се присъединява минута по-рано.</string>
+    <string name="calendar_no_upcoming_meetings">Няма онлайн срещи през следващите 14 дни. Новите ще се записват автоматично.</string>
+    <string name="calendar_auto_join_failed">Автоматичното записване не можа да бъде променено. Проверете връзката си и опитайте отново.</string>
 </resources>

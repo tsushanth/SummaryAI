@@ -241,4 +241,11 @@
     <string name="language_portuguese">Партугальская</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хіндзі</string>
+    <string name="mic_warning_title">Гук не выяўлены</string>
+    <string name="mic_warning_other_app">Мікрафон выкарыстоўвае іншая праграма або званок, таму ў гэтым запісе няма гуку. Каб запісаць анлайн-сустрэчу, адпраўце замест гэтага памочніка нататак Meeting Mind.</string>
+    <string name="mic_warning_zero">Мікрафон нічога не ўлоўлівае. Праверце, ці не закрыты ён і ці не адключаны ў наладах прыватнасці тэлефона.</string>
+    <string name="calendar_auto_join_label">Запісваць усе сустрэчы з гэтага календара</string>
+    <string name="calendar_next_meeting_recorded">Ваша наступная сустрэча (%1$s) будзе запісана. Памочнік нататак Meeting Mind далучыцца на хвіліну раней.</string>
+    <string name="calendar_no_upcoming_meetings">У бліжэйшыя 14 дзён няма анлайн-сустрэч. Новыя будуць запісвацца аўтаматычна.</string>
+    <string name="calendar_auto_join_failed">Не ўдалося змяніць аўтаматычны запіс. Праверце злучэнне і паспрабуйце яшчэ раз.</string>
 </resources>

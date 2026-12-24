@@ -241,4 +241,11 @@
     <string name="language_portuguese">Португалша</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
+    <string name="mic_warning_title">Дыбыс анықталмады</string>
+    <string name="mic_warning_other_app">Микрофонды басқа қолданба немесе қоңырау пайдаланып жатыр, сондықтан бұл жазбада дыбыс жоқ. Онлайн кездесуді жазу үшін оның орнына Meeting Mind жазба көмекшісін жіберіңіз.</string>
+    <string name="mic_warning_zero">Микрофон ештеңе қабылдамай тұр. Оның жабылмағанын және телефонның құпиялылық параметрлерінде өшірілмегенін тексеріңіз.</string>
+    <string name="calendar_auto_join_label">Осы күнтізбедегі барлық кездесуді жазу</string>
+    <string name="calendar_next_meeting_recorded">Келесі кездесуіңіз (%1$s) жазылады. Meeting Mind жазба көмекшісі бір минут бұрын қосылады.</string>
+    <string name="calendar_no_upcoming_meetings">Алдағы 14 күнде онлайн кездесу жоқ. Жаңалары автоматты түрде жазылады.</string>
+    <string name="calendar_auto_join_failed">Автоматты жазуды өзгерту мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
 </resources>

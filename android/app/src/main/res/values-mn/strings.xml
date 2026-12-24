@@ -241,4 +241,11 @@
     <string name="language_portuguese">Португали</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хинди</string>
+    <string name="mic_warning_title">Дуу илрээгүй</string>
+    <string name="mic_warning_other_app">Өөр апп эсвэл дуудлага микрофоныг ашиглаж байгаа тул энэ бичлэгт дуу орохгүй. Онлайн уулзалт бичихийн тулд оронд нь Meeting Mind тэмдэглэлийн туслахыг илгээнэ үү.</string>
+    <string name="mic_warning_zero">Микрофон юу ч хүлээн авахгүй байна. Таглагдаагүй, утасныхаа нууцлалын тохиргоонд унтраагдаагүй эсэхийг шалгана уу.</string>
+    <string name="calendar_auto_join_label">Энэ хуанлийн уулзалт бүрийг бичих</string>
+    <string name="calendar_next_meeting_recorded">Таны дараагийн уулзалт (%1$s) бичигдэнэ. Meeting Mind тэмдэглэлийн туслах нэг минутын өмнө нэгдэнэ.</string>
+    <string name="calendar_no_upcoming_meetings">Ойрын 14 хоногт онлайн уулзалт алга. Шинэ уулзалтууд автоматаар бичигдэнэ.</string>
+    <string name="calendar_auto_join_failed">Автомат бичлэгийг өөрчилж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
 </resources>

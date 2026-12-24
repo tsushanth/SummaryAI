@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Awukho umsindo otholakele</string>
+    <string name="mic_warning_other_app">Enye i-app noma ikholi isebenzisa imakrofoni, ngakho lokhu kuqopha akunawo umsindo. Ukuze uqophe umhlangano we-inthanethi, thumela umsizi wamanothi we-Meeting Mind esikhundleni salokho.</string>
+    <string name="mic_warning_zero">Imakrofoni ayitholi lutho. Hlola ukuthi ayimbozwanga futhi ayicishiwe kumasethingi obumfihlo efoni yakho.</string>
+    <string name="calendar_auto_join_label">Qopha yonke imihlangano evela kule khalenda</string>
+    <string name="calendar_next_meeting_recorded">Umhlangano wakho olandelayo (%1$s) uzoqoshwa. Umsizi wamanothi we-Meeting Mind ujoyina umzuzu ngaphambili.</string>
+    <string name="calendar_no_upcoming_meetings">Ayikho imihlangano ye-inthanethi ezinsukwini ezingu-14 ezizayo. Emisha izoqoshwa ngokuzenzakalelayo.</string>
+    <string name="calendar_auto_join_failed">Ayikwazanga ukushintsha ukuqopha okuzenzakalelayo. Hlola uxhumano lwakho bese uzama futhi.</string>
 </resources>

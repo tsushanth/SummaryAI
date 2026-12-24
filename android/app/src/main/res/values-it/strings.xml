@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">Impossibile caricare questa impostazione. Controlla la connessione.</string>
     <string name="voice_assistant_save_error">Impossibile salvare la modifica. Controlla la connessione e riprova.</string>
     <string name="onboarding_transcribe_desc">Ottieni trascrizioni accurate con identificazione dei parlanti in più di 30 lingue</string>
+    <string name="mic_warning_title">Nessun suono rilevato</string>
+    <string name="mic_warning_other_app">Un\'altra app o una chiamata sta usando il microfono, quindi questa registrazione non ha audio. Per registrare una riunione online, invia invece l\'assistente note di Meeting Mind.</string>
+    <string name="mic_warning_zero">Il microfono non rileva nulla. Controlla che non sia coperto e che non sia disattivato nelle impostazioni della privacy del telefono.</string>
+    <string name="calendar_auto_join_label">Registra ogni riunione di questo calendario</string>
+    <string name="calendar_next_meeting_recorded">La tua prossima riunione (%1$s) verrà registrata. L\'assistente note di Meeting Mind si collega un minuto prima.</string>
+    <string name="calendar_no_upcoming_meetings">Nessuna riunione online nei prossimi 14 giorni. Le nuove verranno registrate automaticamente.</string>
+    <string name="calendar_auto_join_failed">Impossibile modificare la registrazione automatica. Controlla la connessione e riprova.</string>
 </resources>

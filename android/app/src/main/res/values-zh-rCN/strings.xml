@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">无法加载此设置。请检查网络连接。</string>
     <string name="voice_assistant_save_error">无法保存您的更改。请检查网络连接后重试。</string>
     <string name="onboarding_transcribe_desc">支持 30 多种语言，获得带说话人识别的准确转写文本</string>
+    <string name="mic_warning_title">未检测到声音</string>
+    <string name="mic_warning_other_app">其他应用或通话正在使用麦克风，因此这段录音没有声音。如需录制线上会议，请改为派出 Meeting Mind 笔记助手。</string>
+    <string name="mic_warning_zero">麦克风没有收到任何声音。请检查麦克风是否被遮挡，或是否在手机的隐私设置中被关闭。</string>
+    <string name="calendar_auto_join_label">录制此日历中的所有会议</string>
+    <string name="calendar_next_meeting_recorded">你的下一场会议（%1$s）将被录制。Meeting Mind 笔记助手会提前一分钟加入。</string>
+    <string name="calendar_no_upcoming_meetings">未来 14 天内没有线上会议。新会议将自动录制。</string>
+    <string name="calendar_auto_join_failed">无法更改自动录制设置。请检查网络连接后重试。</string>
 </resources>

@@ -241,4 +241,11 @@
     <string name="language_portuguese">ಪೋರ್ಚುಗೀಸ್</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ಹಿಂದಿ</string>
+    <string name="mic_warning_title">ಯಾವುದೇ ಧ್ವನಿ ಪತ್ತೆಯಾಗಿಲ್ಲ</string>
+    <string name="mic_warning_other_app">ಬೇರೆ ಆ್ಯಪ್ ಅಥವಾ ಕರೆ ಮೈಕ್ರೊಫೋನ್ ಬಳಸುತ್ತಿದೆ, ಆದ್ದರಿಂದ ಈ ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಧ್ವನಿ ಇಲ್ಲ. ಆನ್‌ಲೈನ್ ಮೀಟಿಂಗ್ ರೆಕಾರ್ಡ್ ಮಾಡಲು, ಅದರ ಬದಲು Meeting Mind ನೋಟ್-ಟೇಕರ್ ಕಳುಹಿಸಿ.</string>
+    <string name="mic_warning_zero">ಮೈಕ್ರೊಫೋನ್ ಏನನ್ನೂ ಗ್ರಹಿಸುತ್ತಿಲ್ಲ. ಅದು ಮುಚ್ಚಿಲ್ಲ ಮತ್ತು ನಿಮ್ಮ ಫೋನ್‌ನ ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಆಫ್ ಆಗಿಲ್ಲ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="calendar_auto_join_label">ಈ ಕ್ಯಾಲೆಂಡರ್‌ನ ಪ್ರತಿಯೊಂದು ಮೀಟಿಂಗ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="calendar_next_meeting_recorded">ನಿಮ್ಮ ಮುಂದಿನ ಮೀಟಿಂಗ್ (%1$s) ರೆಕಾರ್ಡ್ ಆಗುತ್ತದೆ. Meeting Mind ನೋಟ್-ಟೇಕರ್ ಒಂದು ನಿಮಿಷ ಮುಂಚಿತವಾಗಿ ಸೇರುತ್ತದೆ.</string>
+    <string name="calendar_no_upcoming_meetings">ಮುಂದಿನ 14 ದಿನಗಳಲ್ಲಿ ಯಾವುದೇ ಆನ್‌ಲೈನ್ ಮೀಟಿಂಗ್‌ಗಳಿಲ್ಲ. ಹೊಸವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರೆಕಾರ್ಡ್ ಆಗುತ್ತವೆ.</string>
+    <string name="calendar_auto_join_failed">ಸ್ವಯಂಚಾಲಿತ ರೆಕಾರ್ಡಿಂಗ್ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

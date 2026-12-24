@@ -241,4 +241,11 @@
     <string name="language_portuguese">ਪੁਰਤਗਾਲੀ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ਹਿੰਦੀ</string>
+    <string name="mic_warning_title">ਕੋਈ ਆਵਾਜ਼ ਨਹੀਂ ਮਿਲੀ</string>
+    <string name="mic_warning_other_app">ਕੋਈ ਹੋਰ ਐਪ ਜਾਂ ਕਾਲ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਵਰਤ ਰਹੀ ਹੈ, ਇਸ ਲਈ ਇਸ ਰਿਕਾਰਡਿੰਗ ਵਿੱਚ ਆਵਾਜ਼ ਨਹੀਂ ਆ ਰਹੀ। ਆਨਲਾਈਨ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰਨ ਲਈ, ਇਸਦੀ ਬਜਾਏ Meeting Mind ਨੋਟ-ਟੇਕਰ ਭੇਜੋ।</string>
+    <string name="mic_warning_zero">ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਕੁਝ ਵੀ ਨਹੀਂ ਫੜ ਰਿਹਾ। ਜਾਂਚ ਕਰੋ ਕਿ ਇਹ ਢੱਕਿਆ ਨਹੀਂ ਹੋਇਆ ਅਤੇ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀਆਂ ਪਰਦੇਦਾਰੀ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਬੰਦ ਨਹੀਂ ਹੈ।</string>
+    <string name="calendar_auto_join_label">ਇਸ ਕੈਲੰਡਰ ਦੀ ਹਰ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰੋ</string>
+    <string name="calendar_next_meeting_recorded">ਤੁਹਾਡੀ ਅਗਲੀ ਮੀਟਿੰਗ (%1$s) ਰਿਕਾਰਡ ਕੀਤੀ ਜਾਵੇਗੀ। Meeting Mind ਨੋਟ-ਟੇਕਰ ਇੱਕ ਮਿੰਟ ਪਹਿਲਾਂ ਸ਼ਾਮਲ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="calendar_no_upcoming_meetings">ਅਗਲੇ 14 ਦਿਨਾਂ ਵਿੱਚ ਕੋਈ ਆਨਲਾਈਨ ਮੀਟਿੰਗ ਨਹੀਂ। ਨਵੀਆਂ ਮੀਟਿੰਗਾਂ ਆਪਣੇ-ਆਪ ਰਿਕਾਰਡ ਹੋਣਗੀਆਂ।</string>
+    <string name="calendar_auto_join_failed">ਸਵੈਚਲਿਤ ਰਿਕਾਰਡਿੰਗ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
 </resources>

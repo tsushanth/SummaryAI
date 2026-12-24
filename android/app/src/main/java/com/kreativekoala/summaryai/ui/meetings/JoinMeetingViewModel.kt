@@ -10,6 +10,7 @@ import com.kreativekoala.summaryai.data.LanguageSuggestion
 import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
 import com.kreativekoala.summaryai.data.local.PreferencesManager
+import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.data.repository.BotCapReachedException
 import com.kreativekoala.summaryai.data.repository.CoachingRepository
 import com.kreativekoala.summaryai.data.repository.MeetingsRepository
@@ -62,7 +63,11 @@ class JoinMeetingViewModel @Inject constructor(
     private val billingManager: BillingManager,
     private val preferencesManager: PreferencesManager,
     private val languagesRepository: TranscriptionLanguagesRepository,
+    private val funnel: BotAllowanceSource,
 ) : ViewModel() {
+
+    /** A link was entered on this visit (link_pasted is counted once per visit). */
+    private var linkCounted = false
 
     private var userPickedLanguage = false
 
@@ -70,6 +75,7 @@ class JoinMeetingViewModel @Inject constructor(
     val uiState: StateFlow<JoinMeetingUiState> = _uiState.asStateFlow()
 
     init {
+        funnel.track(JoinFunnel.EVENT, "screen_opened")
         viewModelScope.launch {
             // Local copy first (instant), then the backend's list and saved default.
             val saved = preferencesManager.meetingLanguage.first()
@@ -110,6 +116,10 @@ class JoinMeetingViewModel @Inject constructor(
 
     fun updateMeetingUrl(url: String) {
         _uiState.value = _uiState.value.copy(meetingUrl = url)
+        if (!linkCounted && url.isNotBlank()) {
+            linkCounted = true
+            funnel.track(JoinFunnel.EVENT, "link_pasted", mapOf("platform" to JoinFunnel.platform(url)))
+        }
     }
 
     fun updateBotName(name: String) {
@@ -147,6 +157,10 @@ class JoinMeetingViewModel @Inject constructor(
 
         // Normalize URL - add https:// if no protocol specified
         val normalizedUrl = normalizeUrl(state.meetingUrl)
+        // Counted, not enforced: the server is the judge of which links it can join.
+        JoinFunnel.invalidReason(normalizedUrl)?.let { funnel.track(JoinFunnel.EVENT, "link_invalid", mapOf("reason" to it)) }
+        // bot_scheduled / bot_failed are written by the server (POST /meetings/join); the app counts the tap only.
+        funnel.track(JoinFunnel.EVENT, "submitted", mapOf("platform" to JoinFunnel.platform(normalizedUrl)))
 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isJoining = true, error = null)

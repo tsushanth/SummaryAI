@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">Bu ayar yüklenemedi. Bağlantını kontrol et.</string>
     <string name="voice_assistant_save_error">Değişikliğin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="onboarding_transcribe_desc">30\'dan fazla dilde konuşmacı tanımayla doğru dökümler al</string>
+    <string name="mic_warning_title">Ses algılanmadı</string>
+    <string name="mic_warning_other_app">Mikrofonu başka bir uygulama veya arama kullanıyor, bu yüzden bu kayıtta ses yok. Online bir toplantıyı kaydetmek için bunun yerine Meeting Mind not asistanını gönder.</string>
+    <string name="mic_warning_zero">Mikrofon hiçbir şey algılamıyor. Üzerinin kapalı olmadığını ve telefonunun gizlilik ayarlarında kapatılmadığını kontrol et.</string>
+    <string name="calendar_auto_join_label">Bu takvimdeki her toplantıyı kaydet</string>
+    <string name="calendar_next_meeting_recorded">Sonraki toplantın (%1$s) kaydedilecek. Meeting Mind not asistanı bir dakika erken katılır.</string>
+    <string name="calendar_no_upcoming_meetings">Önümüzdeki 14 gün içinde online toplantı yok. Yeni toplantılar otomatik olarak kaydedilecek.</string>
+    <string name="calendar_auto_join_failed">Otomatik kayıt değiştirilemedi. Bağlantını kontrol edip tekrar dene.</string>
 </resources>

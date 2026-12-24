@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Nezistil sa žiadny zvuk</string>
+    <string name="mic_warning_other_app">Mikrofón používa iná aplikácia alebo hovor, takže táto nahrávka nemá zvuk. Ak chcete nahrať online stretnutie, pošlite naň radšej zapisovateľa Meeting Mind.</string>
+    <string name="mic_warning_zero">Mikrofón nič nezachytáva. Skontrolujte, či nie je zakrytý a či nie je vypnutý v nastaveniach ochrany súkromia telefónu.</string>
+    <string name="calendar_auto_join_label">Nahrávať každé stretnutie z tohto kalendára</string>
+    <string name="calendar_next_meeting_recorded">Vaše ďalšie stretnutie (%1$s) bude nahrané. Zapisovateľ Meeting Mind sa pripojí o minútu skôr.</string>
+    <string name="calendar_no_upcoming_meetings">V najbližších 14 dňoch nie sú žiadne online stretnutia. Nové sa budú nahrávať automaticky.</string>
+    <string name="calendar_auto_join_failed">Automatické nahrávanie sa nepodarilo zmeniť. Skontrolujte pripojenie a skúste to znova.</string>
 </resources>

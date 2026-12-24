@@ -241,4 +241,11 @@
     <string name="language_portuguese">پرتگالی</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ہندی</string>
+    <string name="mic_warning_title">کوئی آواز نہیں ملی</string>
+    <string name="mic_warning_other_app">کوئی دوسری ایپ یا کال مائیکروفون استعمال کر رہی ہے، اس لیے اس ریکارڈنگ میں آواز نہیں آ رہی۔ آن لائن میٹنگ ریکارڈ کرنے کے لیے، اس کے بجائے Meeting Mind نوٹ ٹیکر بھیجیں۔</string>
+    <string name="mic_warning_zero">مائیکروفون کچھ بھی نہیں پکڑ رہا۔ چیک کریں کہ یہ ڈھکا ہوا نہ ہو اور آپ کے فون کی رازداری کی ترتیبات میں بند نہ ہو۔</string>
+    <string name="calendar_auto_join_label">اس کیلنڈر کی ہر میٹنگ ریکارڈ کریں</string>
+    <string name="calendar_next_meeting_recorded">آپ کی اگلی میٹنگ (%1$s) ریکارڈ کی جائے گی۔ Meeting Mind نوٹ ٹیکر ایک منٹ پہلے شامل ہو جاتا ہے۔</string>
+    <string name="calendar_no_upcoming_meetings">اگلے 14 دنوں میں کوئی آن لائن میٹنگ نہیں ہے۔ نئی میٹنگز خود بخود ریکارڈ ہوں گی۔</string>
+    <string name="calendar_auto_join_failed">خودکار ریکارڈنگ تبدیل نہیں ہو سکی۔ اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
 </resources>

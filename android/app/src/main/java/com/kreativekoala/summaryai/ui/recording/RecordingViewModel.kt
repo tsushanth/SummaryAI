@@ -11,6 +11,7 @@ import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.local.TokenManager
 import com.kreativekoala.summaryai.service.AudioRecordingService
 import com.kreativekoala.summaryai.service.LiveSpeechRecognizer
+import com.kreativekoala.summaryai.service.MicBlock
 import com.kreativekoala.summaryai.service.RecordingCheck
 import com.kreativekoala.summaryai.service.RecordingProblem
 import com.kreativekoala.summaryai.service.RecordingState
@@ -42,8 +43,8 @@ data class RecordingUiState(
     val firstRun: Boolean = false,
     /** Set when Stop found a recording not worth uploading; the recorder is paused until the user chooses. */
     val held: HeldRecording? = null,
-    /** A recording in progress has read exactly zero for [RecordingCheck.LIVE_SILENCE_SECONDS]: the mic gives nothing. */
-    val silenceWarning: Boolean = false
+    /** The recording in progress gets no sound, and why; null while the microphone works. */
+    val micBlock: MicBlock? = null
 )
 
 data class HeldRecording(val problem: RecordingProblem, val durationSeconds: Int, val peak: Int? = null) {
@@ -70,7 +71,10 @@ class RecordingViewModel @Inject constructor(
     private var startRequested = false
     /** A record tap that had to ask for the microphone first: the grant answer then starts the recording. */
     private val startAfterGrant = StartAfterGrant()
+    /** The recording file the step flags below belong to; a new file (start or "Record again") resets them. */
+    private var flagsFor: java.io.File? = null
     private var silenceWarningReported = false
+    private var silencedReported = false
     private var recordingObserverJob: Job? = null
     private var uploadObserverJob: Job? = null
 
@@ -89,16 +93,26 @@ class RecordingViewModel @Inject constructor(
                         RecordSteps.track(RecordStepNames.STARTED, "again" to false)
                         firstRunState.finish()
                     }
-                    val silent = state.isRecording && RecordingCheck.liveSilenceWarning(state.durationSeconds, state.peak)
-                    if (silent && !silenceWarningReported) {
+                    if (state.outputFile != null && state.outputFile != flagsFor) {
+                        flagsFor = state.outputFile
+                        silenceWarningReported = false
+                        silencedReported = false
+                    }
+                    val live = state.isRecording && !state.isPaused
+                    val block = if (live) {
+                        RecordingCheck.micBlock(state.systemSilenced, state.audioMode, state.otherRecordings, state.zeroRunSeconds)
+                    } else null
+                    if (live && state.systemSilenced && !silencedReported) {
+                        silencedReported = true
+                        RecordSteps.step("mic_silenced", "seconds" to state.durationSeconds, *micProps(state, block))
+                    }
+                    if (live && RecordingCheck.liveSilenceWarning(state.zeroRunSeconds) && !silenceWarningReported) {
                         silenceWarningReported = true
-                        RecordSteps.step("live_silent_warning", "seconds" to state.durationSeconds)
-                    } else if (state.durationSeconds < RecordingCheck.LIVE_SILENCE_SECONDS) {
-                        silenceWarningReported = false // a new recording (first start or "Record again")
+                        RecordSteps.step("live_silent_warning", "seconds" to state.durationSeconds, *micProps(state, block))
                     }
                     _uiState.value = _uiState.value.copy(
                         recordingState = state,
-                        silenceWarning = silent,
+                        micBlock = block,
                         // A recording stopped from the notification has nothing left to ask about.
                         held = _uiState.value.held.takeIf { state.isRecording }
                     )
@@ -234,19 +248,33 @@ class RecordingViewModel @Inject constructor(
 
         val problem = RecordingCheck.problem(duration, peak)
         if (problem != null) {
+            // Read before pausing: a pause clears the live microphone readings.
+            val state = service.recordingState.value
             // Pause only: the audio is not finalised, uploaded or deleted until the user chooses.
-            if (!service.recordingState.value.isPaused) service.pauseRecording()
+            if (!state.isPaused) service.pauseRecording()
             _uiState.value = _uiState.value.copy(held = HeldRecording(problem, duration, peak))
-            RecordSteps.step(
-                if (problem == RecordingProblem.TOO_SHORT) "held_short" else "held_silent",
-                "seconds" to duration,
-                "peak" to (peak ?: -1)
-            )
+            if (problem == RecordingProblem.TOO_SHORT) {
+                RecordSteps.step("held_short", "seconds" to duration, "peak" to (peak ?: -1))
+            } else {
+                val block = RecordingCheck.micBlock(state.systemSilenced, state.audioMode, state.otherRecordings, state.zeroRunSeconds)
+                RecordSteps.step("held_silent", "seconds" to duration, "peak" to (peak ?: -1), *micProps(state, block))
+            }
             return
         }
         RecordSteps.step("stop_ok", "seconds" to duration, "peak" to (peak ?: -1))
         finishAndUpload(service, duration)
     }
+
+    /**
+     * Diagnostics for the silence steps: why (silenced | in_call | zero | none), the phone's audio mode, other active
+     * recordings and the Android version. Numbers and short words only (the server drops anything else).
+     */
+    private fun micProps(state: RecordingState, block: MicBlock?): Array<Pair<String, Any>> = arrayOf(
+        "reason" to (block?.code ?: "none"),
+        "audio_mode" to state.audioMode,
+        "others" to state.otherRecordings,
+        "sdk" to android.os.Build.VERSION.SDK_INT,
+    )
 
     /** Continue the same recording; what was already said stays in it. */
     fun keepGoing() {

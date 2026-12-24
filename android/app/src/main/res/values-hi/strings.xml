@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">यह सेटिंग लोड नहीं हो सकी। अपना कनेक्शन जाँचें।</string>
     <string name="voice_assistant_save_error">आपका बदलाव सहेजा नहीं जा सका। अपना कनेक्शन जाँचें और दोबारा कोशिश करें।</string>
     <string name="onboarding_transcribe_desc">30 से ज़्यादा भाषाओं में वक्ता की पहचान के साथ सटीक ट्रांसक्रिप्ट पाएँ</string>
+    <string name="mic_warning_title">कोई आवाज़ नहीं मिली</string>
+    <string name="mic_warning_other_app">कोई दूसरा ऐप या कॉल माइक्रोफ़ोन का इस्तेमाल कर रहा है, इसलिए इस रिकॉर्डिंग में आवाज़ नहीं आ रही। ऑनलाइन मीटिंग रिकॉर्ड करने के लिए, इसकी जगह Meeting Mind नोट-टेकर भेजें।</string>
+    <string name="mic_warning_zero">माइक्रोफ़ोन कुछ भी नहीं पकड़ रहा है। देखें कि वह ढका हुआ न हो और फ़ोन की निजता सेटिंग में बंद न हो।</string>
+    <string name="calendar_auto_join_label">इस कैलेंडर की हर मीटिंग रिकॉर्ड करें</string>
+    <string name="calendar_next_meeting_recorded">आपकी अगली मीटिंग (%1$s) रिकॉर्ड की जाएगी। Meeting Mind नोट-टेकर एक मिनट पहले जुड़ जाता है।</string>
+    <string name="calendar_no_upcoming_meetings">अगले 14 दिनों में कोई ऑनलाइन मीटिंग नहीं है। नई मीटिंग अपने-आप रिकॉर्ड होंगी।</string>
+    <string name="calendar_auto_join_failed">अपने-आप रिकॉर्डिंग नहीं बदली जा सकी। अपना कनेक्शन जांचें और फिर से कोशिश करें।</string>
 </resources>

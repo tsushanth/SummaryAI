@@ -8,6 +8,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.media.AudioManager
+import android.media.AudioRecordingConfiguration
 import android.media.MediaRecorder
 import android.os.Binder
 import android.os.Build
@@ -49,6 +51,14 @@ data class RecordingState(
     val amplitudes: List<Float> = emptyList(),
     /** Loudest level so far (0..32767); null until enough readings exist to say. Drives the live silence warning. */
     val peak: Int? = null,
+    /** Seconds in a row that the level read exactly zero, up to now. Drives the rolling silence warning. */
+    val zeroRunSeconds: Int = 0,
+    /** Android reports that it mutes this recording (API 29+), usually because a call or meeting app holds the mic. */
+    val systemSilenced: Boolean = false,
+    /** AudioManager.getMode() at the last check (2 = in call, 3 = in communication). */
+    val audioMode: Int = 0,
+    /** Other active recordings on the phone (other apps' configurations are visible, anonymised). */
+    val otherRecordings: Int = 0,
     val outputFile: File? = null,
     val error: String? = null
 )
@@ -146,6 +156,9 @@ class AudioRecordingService : Service() {
 
     private var peakLevel = 0
     private var levelSamples = 0
+    /** Level reads in a row that were exactly zero. */
+    private var zeroReads = 0
+    private var silencedCallback: Any? = null
 
     // SupervisorJob so a failed upload doesn't take down the timer scope
     private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
@@ -294,7 +307,9 @@ class AudioRecordingService : Service() {
             tokenManager.userId?.let { PendingUploadMeta(owner = it).writeFor(outputFile) }
             peakLevel = 0
             levelSamples = 0
+            zeroReads = 0
             startForegroundAs(ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE, createRecordingNotification())
+            watchSilencing()
             startTimer()
             startAmplitudeMonitor()
         } catch (e: Exception) {
@@ -318,6 +333,7 @@ class AudioRecordingService : Service() {
     fun restartRecording() {
         timerJob?.cancel()
         amplitudeJob?.cancel()
+        unwatchSilencing()
         val old = _recordingState.value.outputFile
         mediaRecorder?.apply {
             runCatching { stop() }
@@ -351,7 +367,9 @@ class AudioRecordingService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             try {
                 mediaRecorder?.pause()
-                _recordingState.value = _recordingState.value.copy(isPaused = true)
+                unwatchSilencing()
+                zeroReads = 0
+                _recordingState.value = _recordingState.value.copy(isPaused = true, zeroRunSeconds = 0, systemSilenced = false)
                 timerJob?.cancel()
                 amplitudeJob?.cancel()
                 updateNotification(createRecordingNotification())
@@ -367,6 +385,7 @@ class AudioRecordingService : Service() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             try {
                 mediaRecorder?.resume()
+                watchSilencing()
                 _recordingState.value = _recordingState.value.copy(isPaused = false)
                 startTimer()
                 startAmplitudeMonitor()
@@ -387,6 +406,7 @@ class AudioRecordingService : Service() {
     fun stopRecording(): File? {
         timerJob?.cancel()
         amplitudeJob?.cancel()
+        unwatchSilencing()
 
         val outputFile = _recordingState.value.outputFile
 
@@ -412,6 +432,7 @@ class AudioRecordingService : Service() {
 
     /** Drops the in-progress recording entirely and stops the service. */
     fun discardRecording() {
+        unwatchSilencing()
         val file = _recordingState.value.outputFile
         try {
             mediaRecorder?.apply {
@@ -570,6 +591,7 @@ class AudioRecordingService : Service() {
                 delay(100)
                 try {
                     val amplitude = readLevel() ?: 0
+                    zeroReads = if (amplitude == 0) zeroReads + 1 else 0
                     val normalized = (amplitude.toFloat() / 32767f).coerceIn(0f, 1f)
 
                     val currentAmplitudes = _recordingState.value.amplitudes.toMutableList()
@@ -578,15 +600,64 @@ class AudioRecordingService : Service() {
                         currentAmplitudes.removeAt(0)
                     }
 
+                    val ticks = levelSamples
+                    val diag = if (ticks % RecordingCheck.LEVEL_READS_PER_SECOND == 0) micDiagnostics() else null
                     _recordingState.value = _recordingState.value.copy(
                         amplitudes = currentAmplitudes,
-                        peak = measuredPeak()
+                        peak = measuredPeak(),
+                        zeroRunSeconds = zeroReads / RecordingCheck.LEVEL_READS_PER_SECOND,
+                        systemSilenced = diag?.silenced ?: _recordingState.value.systemSilenced,
+                        audioMode = diag?.mode ?: _recordingState.value.audioMode,
+                        otherRecordings = diag?.others ?: _recordingState.value.otherRecordings,
                     )
                 } catch (e: Exception) {
                     // Ignore amplitude errors
                 }
             }
         }
+    }
+
+    private data class MicDiagnostics(val silenced: Boolean, val mode: Int, val others: Int)
+
+    /**
+     * Whether Android mutes our recording (API 29+), the phone's audio mode, and how many other recordings are active.
+     * Polled once a second as a backstop for [watchSilencing]: the callback does not fire for a state that was already
+     * there when the recording started on every device. Never throws.
+     */
+    private fun micDiagnostics(): MicDiagnostics? = runCatching {
+        val audioManager = getSystemService(AudioManager::class.java) ?: return null
+        val mode = audioManager.mode
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return MicDiagnostics(false, mode, 0)
+        val own = mediaRecorder?.activeRecordingConfiguration
+        val all = audioManager.activeRecordingConfigurations
+        val others = (all.size - (if (own != null) 1 else 0)).coerceAtLeast(0)
+        MicDiagnostics(own?.isClientSilenced == true, mode, others)
+    }.getOrNull()
+
+    /** Reports Android muting this recording the moment it happens (API 29+), so the warning needs no 10 s wait. */
+    private fun watchSilencing() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val recorder = mediaRecorder ?: return
+        unwatchSilencing()
+        val callback = object : android.media.AudioManager.AudioRecordingCallback() {
+            override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>?) {
+                val diag = micDiagnostics() ?: return
+                _recordingState.value = _recordingState.value.copy(
+                    systemSilenced = diag.silenced,
+                    audioMode = diag.mode,
+                    otherRecordings = diag.others,
+                )
+            }
+        }
+        runCatching { recorder.registerAudioRecordingCallback(mainExecutor, callback) }
+            .onSuccess { silencedCallback = callback }
+    }
+
+    private fun unwatchSilencing() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val callback = silencedCallback as? android.media.AudioManager.AudioRecordingCallback ?: return
+        silencedCallback = null
+        runCatching { mediaRecorder?.unregisterAudioRecordingCallback(callback) }
     }
 
     private fun startForegroundAs(type: Int, notification: Notification) {
@@ -620,6 +691,7 @@ class AudioRecordingService : Service() {
         super.onDestroy()
         timerJob?.cancel()
         amplitudeJob?.cancel()
+        unwatchSilencing()
         mediaRecorder?.release()
         mediaRecorder = null
         busyFiles.recording = null

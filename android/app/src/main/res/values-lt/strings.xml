@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Garsas neaptiktas</string>
+    <string name="mic_warning_other_app">Mikrofoną naudoja kita programa arba skambutis, todėl šiame įraše nėra garso. Norėdami įrašyti internetinį susitikimą, verčiau nusiųskite Meeting Mind užrašų asistentą.</string>
+    <string name="mic_warning_zero">Mikrofonas nieko negirdi. Patikrinkite, ar jis neuždengtas ir neišjungtas telefono privatumo nustatymuose.</string>
+    <string name="calendar_auto_join_label">Įrašyti kiekvieną šio kalendoriaus susitikimą</string>
+    <string name="calendar_next_meeting_recorded">Kitas jūsų susitikimas (%1$s) bus įrašytas. Meeting Mind užrašų asistentas prisijungia minute anksčiau.</string>
+    <string name="calendar_no_upcoming_meetings">Per artimiausias 14 dienų internetinių susitikimų nėra. Nauji bus įrašomi automatiškai.</string>
+    <string name="calendar_auto_join_failed">Nepavyko pakeisti automatinio įrašymo. Patikrinkite ryšį ir bandykite dar kartą.</string>
 </resources>

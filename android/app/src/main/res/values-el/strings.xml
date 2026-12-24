@@ -245,4 +245,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Δεν εντοπίστηκε ήχος</string>
+    <string name="mic_warning_other_app">Μια άλλη εφαρμογή ή μια κλήση χρησιμοποιεί το μικρόφωνο, γι\' αυτό αυτή η εγγραφή δεν έχει ήχο. Για να καταγράψετε μια διαδικτυακή σύσκεψη, στείλτε καλύτερα τον βοηθό σημειώσεων του Meeting Mind.</string>
+    <string name="mic_warning_zero">Το μικρόφωνο δεν πιάνει τίποτα. Ελέγξτε ότι δεν είναι καλυμμένο και ότι δεν είναι απενεργοποιημένο στις ρυθμίσεις απορρήτου του τηλεφώνου σας.</string>
+    <string name="calendar_auto_join_label">Εγγραφή κάθε σύσκεψης από αυτό το ημερολόγιο</string>
+    <string name="calendar_next_meeting_recorded">Η επόμενη σύσκεψή σας (%1$s) θα καταγραφεί. Ο βοηθός σημειώσεων του Meeting Mind συνδέεται ένα λεπτό νωρίτερα.</string>
+    <string name="calendar_no_upcoming_meetings">Δεν υπάρχουν διαδικτυακές συσκέψεις τις επόμενες 14 ημέρες. Οι νέες θα καταγράφονται αυτόματα.</string>
+    <string name="calendar_auto_join_failed">Δεν ήταν δυνατή η αλλαγή της αυτόματης εγγραφής. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
 </resources>

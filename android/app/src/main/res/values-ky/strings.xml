@@ -241,4 +241,11 @@
     <string name="language_portuguese">Португалча</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">Хиндиче</string>
+    <string name="mic_warning_title">Үн аныкталган жок</string>
+    <string name="mic_warning_other_app">Микрофонду башка колдонмо же чалуу колдонуп жатат, ошондуктан бул жазууда үн жок. Онлайн жолугушууну жазуу үчүн анын ордуна Meeting Mind жазуу жардамчысын жөнөтүңүз.</string>
+    <string name="mic_warning_zero">Микрофон эч нерсе кабыл албай жатат. Анын жабылып калбаганын жана телефондун купуялык жөндөөлөрүндө өчүрүлбөгөнүн текшериңиз.</string>
+    <string name="calendar_auto_join_label">Бул жылнаамадагы ар бир жолугушууну жазуу</string>
+    <string name="calendar_next_meeting_recorded">Кийинки жолугушууңуз (%1$s) жазылат. Meeting Mind жазуу жардамчысы бир мүнөт эрте кошулат.</string>
+    <string name="calendar_no_upcoming_meetings">Кийинки 14 күндө онлайн жолугушуу жок. Жаңылары автоматтык түрдө жазылат.</string>
+    <string name="calendar_auto_join_failed">Автоматтык жазууну өзгөртүү мүмкүн болгон жок. Байланышты текшерип, кайра аракет кылыңыз.</string>
 </resources>

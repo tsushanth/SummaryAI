@@ -59,6 +59,7 @@ fun CalendarIntegrationScreen(
     }
     LaunchedEffect(calendarReturn) {
         val shown = calendarReturn ?: return@LaunchedEffect
+        viewModel.onCalendarReturn(shown)
         returnMessage?.let {
             // Consumed also when the person leaves while the message is up, so it is not shown again later.
             try {
@@ -66,6 +67,18 @@ fun CalendarIntegrationScreen(
             } finally {
                 viewModel.consumeCalendarReturn(shown)
             }
+        }
+    }
+
+    // A calendar was just connected: say whether, and when, its next meeting will be recorded.
+    val justConnected = uiState.justConnected
+    val confirmation = justConnected?.let { autoJoinStatusText(it) }
+    LaunchedEffect(justConnected) {
+        if (justConnected == null) return@LaunchedEffect
+        try {
+            confirmation?.let { snackbarHostState.showSnackbar(it, duration = SnackbarDuration.Long) }
+        } finally {
+            viewModel.onConnectedConfirmationShown()
         }
     }
 
@@ -127,7 +140,8 @@ fun CalendarIntegrationScreen(
                     ConnectedCalendarItem(
                         connection = connection,
                         onReconnect = { if (connection.isGoogle) viewModel.connectGoogle() else viewModel.connectMicrosoft() },
-                        onDisconnect = { viewModel.disconnect(connection.provider) }
+                        onDisconnect = { viewModel.disconnect(connection.provider) },
+                        onAutoJoinChange = { on -> viewModel.setAutoJoin(connection.provider, on) }
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                 }
@@ -162,7 +176,8 @@ fun CalendarIntegrationScreen(
 private fun ConnectedCalendarItem(
     connection: CalendarConnection,
     onReconnect: () -> Unit,
-    onDisconnect: () -> Unit
+    onDisconnect: () -> Unit,
+    onAutoJoinChange: (Boolean) -> Unit
 ) {
     var showDisconnectDialog by remember { mutableStateOf(false) }
 
@@ -206,6 +221,28 @@ private fun ConnectedCalendarItem(
                 Text(stringResource(R.string.disconnect))
             }
         }
+        // The easy off switch for the meeting bot joining this calendar's meetings by itself.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.calendar_auto_join_label),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f)
+            )
+            Switch(checked = connection.autoJoin, onCheckedChange = onAutoJoinChange)
+        }
+        autoJoinStatusText(connection)?.let { status ->
+            Text(
+                text = status,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
+            )
+        }
         if (!connection.syncEnabled) {
             Text(
                 text = stringResource(R.string.calendar_needs_reconnect, connection.providerDisplayName),
@@ -240,6 +277,18 @@ private fun ConnectedCalendarItem(
                 }
             }
         )
+    }
+}
+
+/** What automatic recording will do for this calendar; null while it is switched off. */
+@Composable
+private fun autoJoinStatusText(connection: CalendarConnection): String? {
+    if (!connection.autoJoin) return null
+    val start = connection.nextRecordedStart?.let { formatMeetingStart(it) }
+    return if (start != null) {
+        stringResource(R.string.calendar_next_meeting_recorded, start)
+    } else {
+        stringResource(R.string.calendar_no_upcoming_meetings)
     }
 }
 

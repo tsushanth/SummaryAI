@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Hakuna sauti iliyotambuliwa</string>
+    <string name="mic_warning_other_app">Programu nyingine au simu inatumia maikrofoni, kwa hivyo rekodi hii haina sauti. Ili kurekodi mkutano wa mtandaoni, tuma msaidizi wa madokezo wa Meeting Mind badala yake.</string>
+    <string name="mic_warning_zero">Maikrofoni haipokei chochote. Hakikisha haijafunikwa na haijazimwa katika mipangilio ya faragha ya simu yako.</string>
+    <string name="calendar_auto_join_label">Rekodi kila mkutano kutoka kalenda hii</string>
+    <string name="calendar_next_meeting_recorded">Mkutano wako ujao (%1$s) utarekodiwa. Msaidizi wa madokezo wa Meeting Mind hujiunga dakika moja mapema.</string>
+    <string name="calendar_no_upcoming_meetings">Hakuna mikutano ya mtandaoni katika siku 14 zijazo. Mipya itarekodiwa kiotomatiki.</string>
+    <string name="calendar_auto_join_failed">Imeshindwa kubadilisha kurekodi kiotomatiki. Angalia muunganisho wako na ujaribu tena.</string>
 </resources>

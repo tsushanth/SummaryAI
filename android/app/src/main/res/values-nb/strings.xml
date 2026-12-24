@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Ingen lyd oppdaget</string>
+    <string name="mic_warning_other_app">En annen app eller en samtale bruker mikrofonen, så dette opptaket får ingen lyd. For å ta opp et nettmøte kan du sende Meeting Mind-referenten i stedet.</string>
+    <string name="mic_warning_zero">Mikrofonen fanger ikke opp noe. Sjekk at den ikke er tildekket og ikke er slått av i personverninnstillingene på telefonen.</string>
+    <string name="calendar_auto_join_label">Ta opp alle møter fra denne kalenderen</string>
+    <string name="calendar_next_meeting_recorded">Det neste møtet ditt (%1$s) blir tatt opp. Meeting Mind-referenten blir med ett minutt før.</string>
+    <string name="calendar_no_upcoming_meetings">Ingen nettmøter de neste 14 dagene. Nye blir tatt opp automatisk.</string>
+    <string name="calendar_auto_join_failed">Kunne ikke endre automatisk opptak. Sjekk tilkoblingen og prøv igjen.</string>
 </resources>

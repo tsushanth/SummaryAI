@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Ekkert hljóð greindist</string>
+    <string name="mic_warning_other_app">Annað forrit eða símtal er að nota hljóðnemann, svo þessi upptaka fær ekkert hljóð. Til að taka upp netfund skaltu frekar senda glósuaðstoð Meeting Mind.</string>
+    <string name="mic_warning_zero">Hljóðneminn nemur ekkert. Athugaðu að ekkert hylji hann og að ekki sé slökkt á honum í persónuverndarstillingum símans.</string>
+    <string name="calendar_auto_join_label">Taka upp alla fundi úr þessu dagatali</string>
+    <string name="calendar_next_meeting_recorded">Næsti fundur þinn (%1$s) verður tekinn upp. Glósuaðstoð Meeting Mind tengist mínútu fyrr.</string>
+    <string name="calendar_no_upcoming_meetings">Engir netfundir næstu 14 daga. Nýir fundir verða teknir upp sjálfkrafa.</string>
+    <string name="calendar_auto_join_failed">Ekki tókst að breyta sjálfvirkri upptöku. Athugaðu tenginguna og reyndu aftur.</string>
 </resources>

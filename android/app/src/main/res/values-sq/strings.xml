@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Nuk u zbulua zë</string>
+    <string name="mic_warning_other_app">Një aplikacion tjetër ose një telefonatë po përdor mikrofonin, ndaj ky regjistrim nuk ka zë. Për të regjistruar një takim në internet, dërgo në vend të kësaj asistentin e shënimeve të Meeting Mind.</string>
+    <string name="mic_warning_zero">Mikrofoni nuk kap asgjë. Kontrollo që të mos jetë i mbuluar dhe të mos jetë i çaktivizuar te cilësimet e privatësisë së telefonit.</string>
+    <string name="calendar_auto_join_label">Regjistro çdo takim nga ky kalendar</string>
+    <string name="calendar_next_meeting_recorded">Takimi yt i radhës (%1$s) do të regjistrohet. Asistenti i shënimeve të Meeting Mind bashkohet një minutë më herët.</string>
+    <string name="calendar_no_upcoming_meetings">Nuk ka takime në internet në 14 ditët e ardhshme. Të rejat do të regjistrohen automatikisht.</string>
+    <string name="calendar_auto_join_failed">Regjistrimi automatik nuk mund të ndryshohej. Kontrollo lidhjen dhe provo përsëri.</string>
 </resources>

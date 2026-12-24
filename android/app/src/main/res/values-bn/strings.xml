@@ -241,4 +241,11 @@
     <string name="language_portuguese">পর্তুগিজ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">হিন্দি</string>
+    <string name="mic_warning_title">কোনো শব্দ শনাক্ত হয়নি</string>
+    <string name="mic_warning_other_app">অন্য একটি অ্যাপ বা কল মাইক্রোফোন ব্যবহার করছে, তাই এই রেকর্ডিংয়ে কোনো শব্দ আসছে না। অনলাইন মিটিং রেকর্ড করতে, এর বদলে Meeting Mind নোট-টেকার পাঠান।</string>
+    <string name="mic_warning_zero">মাইক্রোফোন কিছুই ধরছে না। দেখে নিন এটি ঢাকা পড়েনি এবং আপনার ফোনের গোপনীয়তা সেটিংসে বন্ধ করা নেই।</string>
+    <string name="calendar_auto_join_label">এই ক্যালেন্ডারের প্রতিটি মিটিং রেকর্ড করুন</string>
+    <string name="calendar_next_meeting_recorded">আপনার পরবর্তী মিটিং (%1$s) রেকর্ড করা হবে। Meeting Mind নোট-টেকার এক মিনিট আগে যোগ দেবে।</string>
+    <string name="calendar_no_upcoming_meetings">আগামী ১৪ দিনে কোনো অনলাইন মিটিং নেই। নতুন মিটিংগুলো স্বয়ংক্রিয়ভাবে রেকর্ড হবে।</string>
+    <string name="calendar_auto_join_failed">স্বয়ংক্রিয় রেকর্ডিং পরিবর্তন করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
 </resources>

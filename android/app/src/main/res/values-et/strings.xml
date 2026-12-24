@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Heli ei tuvastatud</string>
+    <string name="mic_warning_other_app">Mikrofoni kasutab mõni teine rakendus või kõne, seega sellel salvestisel heli pole. Veebikoosoleku salvestamiseks saada selle asemel märkmete abiline Meeting Mind.</string>
+    <string name="mic_warning_zero">Mikrofon ei püüa midagi. Kontrolli, et see poleks kaetud ega telefoni privaatsusseadetes välja lülitatud.</string>
+    <string name="calendar_auto_join_label">Salvesta kõik selle kalendri koosolekud</string>
+    <string name="calendar_next_meeting_recorded">Sinu järgmine koosolek (%1$s) salvestatakse. Märkmete abiline Meeting Mind liitub minut varem.</string>
+    <string name="calendar_no_upcoming_meetings">Järgmise 14 päeva jooksul pole veebikoosolekuid. Uued salvestatakse automaatselt.</string>
+    <string name="calendar_auto_join_failed">Automaatset salvestamist ei õnnestunud muuta. Kontrolli ühendust ja proovi uuesti.</string>
 </resources>

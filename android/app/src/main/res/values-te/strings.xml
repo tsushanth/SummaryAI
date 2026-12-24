@@ -241,4 +241,11 @@
     <string name="language_portuguese">పోర్చుగీస్</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">హిందీ</string>
+    <string name="mic_warning_title">ఎలాంటి శబ్దం గుర్తించబడలేదు</string>
+    <string name="mic_warning_other_app">వేరే యాప్ లేదా కాల్ మైక్రోఫోన్‌ను ఉపయోగిస్తోంది, కాబట్టి ఈ రికార్డింగ్‌లో శబ్దం లేదు. ఆన్‌లైన్ మీటింగ్‌ను రికార్డ్ చేయడానికి, బదులుగా Meeting Mind నోట్-టేకర్‌ను పంపండి.</string>
+    <string name="mic_warning_zero">మైక్రోఫోన్ ఏమీ గ్రహించడం లేదు. అది కప్పబడలేదని, మీ ఫోన్ గోప్యతా సెట్టింగ్‌లలో ఆఫ్ చేయబడలేదని చెక్ చేయండి.</string>
+    <string name="calendar_auto_join_label">ఈ క్యాలెండర్‌లోని ప్రతి మీటింగ్‌ను రికార్డ్ చేయండి</string>
+    <string name="calendar_next_meeting_recorded">మీ తదుపరి మీటింగ్ (%1$s) రికార్డ్ చేయబడుతుంది. Meeting Mind నోట్-టేకర్ ఒక నిమిషం ముందుగానే చేరుతుంది.</string>
+    <string name="calendar_no_upcoming_meetings">రాబోయే 14 రోజుల్లో ఆన్‌లైన్ మీటింగ్‌లు లేవు. కొత్తవి ఆటోమేటిక్‌గా రికార్డ్ చేయబడతాయి.</string>
+    <string name="calendar_auto_join_failed">ఆటోమేటిక్ రికార్డింగ్‌ను మార్చడం సాధ్యపడలేదు. మీ కనెక్షన్‌ను చెక్ చేసి, మళ్లీ ట్రై చేయండి.</string>
 </resources>

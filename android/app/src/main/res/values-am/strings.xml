@@ -241,4 +241,11 @@
     <string name="language_portuguese">ፖርቱጋልኛ</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">ሂንዲ</string>
+    <string name="mic_warning_title">ምንም ድምፅ አልተገኘም</string>
+    <string name="mic_warning_other_app">ሌላ መተግበሪያ ወይም ጥሪ ማይክሮፎኑን እየተጠቀመ ስለሆነ ይህ ቀረጻ ድምፅ አያገኝም። የመስመር ላይ ስብሰባን ለመቅዳት በምትኩ የMeeting Mind ማስታወሻ ያዡን ይላኩ።</string>
+    <string name="mic_warning_zero">ማይክሮፎኑ ምንም ድምፅ እየያዘ አይደለም። እንዳልተሸፈነ እና በስልክዎ የግላዊነት ቅንብሮች ውስጥ እንዳልጠፋ ያረጋግጡ።</string>
+    <string name="calendar_auto_join_label">ከዚህ ቀን መቁጠሪያ እያንዳንዱን ስብሰባ ቅዳ</string>
+    <string name="calendar_next_meeting_recorded">ቀጣዩ ስብሰባዎ (%1$s) ይቀዳል። የMeeting Mind ማስታወሻ ያዡ አንድ ደቂቃ ቀደም ብሎ ይቀላቀላል።</string>
+    <string name="calendar_no_upcoming_meetings">በሚቀጥሉት 14 ቀናት ውስጥ ምንም የመስመር ላይ ስብሰባዎች የሉም። አዳዲሶች በራስ-ሰር ይቀዳሉ።</string>
+    <string name="calendar_auto_join_failed">ራስ-ሰር ቀረጻን መቀየር አልተቻለም። ግንኙነትዎን ይፈትሹ እና እንደገና ይሞክሩ።</string>
 </resources>

@@ -246,4 +246,11 @@
     <string name="voice_assistant_load_error">この設定を読み込めませんでした。接続を確認してください。</string>
     <string name="voice_assistant_save_error">変更を保存できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="onboarding_transcribe_desc">30以上の言語で、話者を識別した正確な文字起こしを取得できます</string>
+    <string name="mic_warning_title">音声が検出されません</string>
+    <string name="mic_warning_other_app">別のアプリまたは通話がマイクを使用しているため、この録音には音声が入りません。オンライン会議を記録するには、代わりに Meeting Mind のメモアシスタントを参加させてください。</string>
+    <string name="mic_warning_zero">マイクが何も拾っていません。マイクがふさがれていないか、スマートフォンのプライバシー設定でオフになっていないか確認してください。</string>
+    <string name="calendar_auto_join_label">このカレンダーのすべての会議を録音</string>
+    <string name="calendar_next_meeting_recorded">次の会議（%1$s）は録音されます。Meeting Mind のメモアシスタントが 1 分前に参加します。</string>
+    <string name="calendar_no_upcoming_meetings">今後 14 日間にオンライン会議はありません。新しい会議は自動的に録音されます。</string>
+    <string name="calendar_auto_join_failed">自動録音を変更できませんでした。接続を確認して、もう一度お試しください。</string>
 </resources>

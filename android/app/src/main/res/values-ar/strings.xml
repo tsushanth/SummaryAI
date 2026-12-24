@@ -282,4 +282,11 @@
     <string name="voice_assistant_load_error">تعذّر تحميل هذا الإعداد. تحقق من اتصالك.</string>
     <string name="voice_assistant_save_error">تعذّر حفظ التغيير. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="onboarding_transcribe_desc">احصل على نصوص دقيقة مع تحديد المتحدثين بأكثر من 30 لغة</string>
+    <string name="mic_warning_title">لم يُرصد أي صوت</string>
+    <string name="mic_warning_other_app">يستخدم تطبيق آخر أو مكالمة الميكروفون، لذا لن يلتقط هذا التسجيل أي صوت. لتسجيل اجتماع عبر الإنترنت، أرسل مساعد الملاحظات من Meeting Mind بدلاً من ذلك.</string>
+    <string name="mic_warning_zero">لا يلتقط الميكروفون أي شيء. تأكد من أنه غير مغطى وغير مُعطَّل في إعدادات الخصوصية في هاتفك.</string>
+    <string name="calendar_auto_join_label">تسجيل كل اجتماع من هذا التقويم</string>
+    <string name="calendar_next_meeting_recorded">سيتم تسجيل اجتماعك التالي (%1$s). ينضم مساعد الملاحظات من Meeting Mind قبل الموعد بدقيقة.</string>
+    <string name="calendar_no_upcoming_meetings">لا توجد اجتماعات عبر الإنترنت خلال الأيام الـ 14 القادمة. سيتم تسجيل الاجتماعات الجديدة تلقائيًا.</string>
+    <string name="calendar_auto_join_failed">تعذّر تغيير التسجيل التلقائي. تحقق من اتصالك وحاول مرة أخرى.</string>
 </resources>

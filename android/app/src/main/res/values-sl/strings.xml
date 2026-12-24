@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Zvok ni zaznan</string>
+    <string name="mic_warning_other_app">Mikrofon uporablja druga aplikacija ali klic, zato ta posnetek nima zvoka. Če želite posneti spletni sestanek, raje pošljite Meeting Mind pomočnika za zapiske.</string>
+    <string name="mic_warning_zero">Mikrofon ne zajema ničesar. Preverite, ali ni prekrit in ali ni izklopljen v nastavitvah zasebnosti telefona.</string>
+    <string name="calendar_auto_join_label">Snemaj vsak sestanek iz tega koledarja</string>
+    <string name="calendar_next_meeting_recorded">Vaš naslednji sestanek (%1$s) bo posnet. Meeting Mind pomočnik za zapiske se pridruži minuto prej.</string>
+    <string name="calendar_no_upcoming_meetings">V naslednjih 14 dneh ni spletnih sestankov. Novi bodo posneti samodejno.</string>
+    <string name="calendar_auto_join_failed">Samodejnega snemanja ni bilo mogoče spremeniti. Preverite povezavo in poskusite znova.</string>
 </resources>

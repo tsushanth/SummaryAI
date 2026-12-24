@@ -241,4 +241,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Səs aşkarlanmadı</string>
+    <string name="mic_warning_other_app">Mikrofondan başqa tətbiq və ya zəng istifadə edir, ona görə bu yazıda səs yoxdur. Onlayn görüşü yazmaq üçün əvəzində Meeting Mind qeyd köməkçisini göndərin.</string>
+    <string name="mic_warning_zero">Mikrofon heç nə qəbul etmir. Onun örtülü olmadığını və telefonunuzun məxfilik ayarlarında söndürülmədiyini yoxlayın.</string>
+    <string name="calendar_auto_join_label">Bu təqvimdəki hər görüşü yaz</string>
+    <string name="calendar_next_meeting_recorded">Növbəti görüşünüz (%1$s) yazılacaq. Meeting Mind qeyd köməkçisi bir dəqiqə tez qoşulur.</string>
+    <string name="calendar_no_upcoming_meetings">Növbəti 14 gündə onlayn görüş yoxdur. Yeniləri avtomatik yazılacaq.</string>
+    <string name="calendar_auto_join_failed">Avtomatik yazmanı dəyişmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
 </resources>
