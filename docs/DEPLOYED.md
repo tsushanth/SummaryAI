@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-24 03:50 UTC Web (meeting-mind-web) v64: Cloudflare Web Analytics beacon on the public pages (#291)
+
+- Deployed by `.github/workflows/web-deploy.yml` run 51502791089 on the squash merge of #291 (main 923f416e51f2321f559f3f9d2f39172e4cc8ab4a); tests, deploy and health watch passed, no rollback. v63 (`deployment-01MAD6T4J5QKFTJ6VF9VGES21X`) -> v64 (`registry.fly.io/meeting-mind-web:deployment-01MAK2BD87DN038J4AMZ56HTJ3`). Parity: `web/` tree of the deployed commit = origin/main `web/` tree (`20bce401`).
+- Changed: `web/src/components/analytics/CloudflareBeacon.tsx` (new) rendered server-side on `/`, `/auth`, `/privacy`, `/terms`, `/delete-account` (Gaugemint's COUNTED_PATHS); token `3a07797911e2432ab06781818580b2a2` (public), `"spa": false` so client-side hops into the signed-in app are not reported. Not on app pages (PostHog). Gaugemint and PostHog unchanged. CSP has no script-src/connect-src, so no CSP change. Privacy policy adds Cloudflare Web Analytics (last updated 2026-12-23).
+- Verified live with curl: all five public pages on meetingmind.org, and www.meetingmind.org, contain the beacon with the token; `/recordings`, `/settings`, `/chat` return 307 to /auth with no beacon in their own response.
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MAD6T4J5QKFTJ6VF9VGES21X`, then revert #291 on main.
+
 ## 2026-12-21 Web (meeting-mind-web) v63: "30 languages" instead of "36+" (#282)
 
 - Deployed by `.github/workflows/web-deploy.yml` run 50898932209 on the squash merge of #282 (main 13f30eccb6f1b45e625574ef887966783fcd9201); run succeeded, no rollback. v62 (`deployment-01MA5FYSJ52QFYFPMMR7KEG0DA`) -> v63 (`registry.fly.io/meeting-mind-web:deployment-01MAD6T4J5QKFTJ6VF9VGES21X`). Deployed `web/` tree equals the merged branch's `web/` tree.
