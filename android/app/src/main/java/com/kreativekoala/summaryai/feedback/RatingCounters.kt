@@ -24,6 +24,26 @@ import java.util.concurrent.Executors
  * The app sets ONE Enjoy event listener (Application.onCreate); it calls [onEnjoy] alongside its analytics forwarding.
  */
 object RatingCounters {
+    /**
+     * (trigger, event) for a RatingKit (Play review card) event, or null when it is not counted. Same names as the other apps
+     * (coverage gap 2026-12-25): the card's asks and results, each counted success, and why the card was held back.
+     * Reason names only; no id, no version, no text.
+     */
+    fun forRating(event: com.kreativekoala.ratingkit.RatingEvent): Pair<String, LifecycleEvent>? = when (event) {
+        is com.kreativekoala.ratingkit.RatingEvent.AskAttempted -> "rating_ask" to LifecycleEvent.SHOWN
+        is com.kreativekoala.ratingkit.RatingEvent.FlowResult -> "rating_card" to if (event.likelyShown) LifecycleEvent.SHOWN else LifecycleEvent.IGNORED
+        is com.kreativekoala.ratingkit.RatingEvent.FlowRequestFailed -> "rating_request_failed" to LifecycleEvent.SHOWN
+        is com.kreativekoala.ratingkit.RatingEvent.MomentRecorded ->
+            (if (event.source == com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_PURCHASE) "rating_purchase" else "rating_moment") to LifecycleEvent.SHOWN
+        is com.kreativekoala.ratingkit.RatingEvent.Blocked -> "rating_blocked_" + event.reason.name.lowercase(java.util.Locale.US) to LifecycleEvent.IGNORED
+        is com.kreativekoala.ratingkit.RatingEvent.Eligible -> null
+    }
+
+    /** Counts one RatingKit event (no-op when disabled or not counted). Never throws. Called from the app's RatingKit listener. */
+    fun onRating(event: com.kreativekoala.ratingkit.RatingEvent) {
+        try { forRating(event)?.let { send(it) } } catch (_: Throwable) {}
+    }
+
     /** (trigger, event) for a RatingKit-Android :enjoy event, or null when it is not counted. [params] carries `step` for enjoy_abandoned. */
     fun forEnjoy(name: String, params: Map<String, String> = emptyMap()): Pair<String, LifecycleEvent>? = when (name) {
         "enjoy_prompt_shown" -> "enjoy" to LifecycleEvent.SHOWN
