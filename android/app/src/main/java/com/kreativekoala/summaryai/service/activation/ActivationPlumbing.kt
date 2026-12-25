@@ -106,10 +106,18 @@ object ActivationBootstrap {
         }.build()
     }
 
+    /** Robot filtering (owner 2026-12-25): RatingKit DeviceTags as top-level keys (the route ignores keys it does not store). */
+    private fun withDeviceTags(json: String): String = try {
+        val c = appContext ?: return json
+        val o = org.json.JSONObject(json)
+        for ((k, v) in com.kreativekoala.ratingkit.DeviceTags.fields(c)) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
+        o.toString()
+    } catch (_: Throwable) { json }
+
     private fun postStep(json: String) {
         val request = Request.Builder()
             .url(BuildConfig.API_BASE_URL + "/api/activation/events")
-            .post(json.toRequestBody("application/json".toMediaType()))
+            .post(withDeviceTags(json).toRequestBody("application/json".toMediaType()))
             .build()
         stepClient.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) = Unit
