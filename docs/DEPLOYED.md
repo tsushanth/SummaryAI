@@ -2,6 +2,12 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-25 23:58 UTC Backend v108: summary-ready push (#307)
+- `summary-ai-backend` v108, image `registry.fly.io/summary-ai-backend:deployment-01MAQSNF7P3SMWQKHEM4XS0B3V`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `d8ddd8c6` (`backend/` tree 28de7f48; only #307 in `backend/` since v107). No secret, `fly.toml` or schema change. `/health` 200.
+- After a summary is stored, the server sends a data-only FCM push type `summary_ready` (recording_id, meeting_id, meeting_label = meeting title > recording title > platform name; no push without a label). The app builds the owner-approved text "Your meeting summary is ready" / "\"{meeting title}\": summary and action items are in. Tap to read." from Android 1.7.40 (93, PR #305). Older apps ignore the type, so nothing changes for users until then.
+- Tests: push-waiting-room.test.ts 15/15 (+4); full suite 2019 pass / 1 known fail (output-language drift guard, fails on main too); tsc clean.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MAQC39MJABKW6H1KR5DS526X` (v107).
+
 ## 2026-12-25 19:51 UTC Backend v107: upload relay for phones whose network stalls direct Storage uploads (#302)
 - `summary-ai-backend` v107, image `registry.fly.io/summary-ai-backend:deployment-01MAQC39MJABKW6H1KR5DS526X`, from a clean checkout of origin/main `a8ab829d` (only #302 in `backend/` since v106). No secret, `fly.toml` or schema change. No recording was processing and no bot meeting was updated in the 30 min / 3 h before.
 - New `PUT /api/uploads/relay` (signed-in): streams the body to the signed Storage upload URL given in `X-Storage-Upload-Url`, only for this project's host, the audio bucket and the caller's own folder; size capped like create. Nothing buffered or stored. Used by the Android fallback (branch `fix/upload-relay-android-1225`, not yet released).
