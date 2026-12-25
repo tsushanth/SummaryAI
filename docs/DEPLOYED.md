@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-25 19:51 UTC Backend v107: upload relay for phones whose network stalls direct Storage uploads (#302)
+- `summary-ai-backend` v107, image `registry.fly.io/summary-ai-backend:deployment-01MAQC39MJABKW6H1KR5DS526X`, from a clean checkout of origin/main `a8ab829d` (only #302 in `backend/` since v106). No secret, `fly.toml` or schema change. No recording was processing and no bot meeting was updated in the 30 min / 3 h before.
+- New `PUT /api/uploads/relay` (signed-in): streams the body to the signed Storage upload URL given in `X-Storage-Upload-Url`, only for this project's host, the audio bucket and the caller's own folder; size capped like create. Nothing buffered or stored. Used by the Android fallback (branch `fix/upload-relay-android-1225`, not yet released).
+- Why: 3 of the 6 Russian users with recordings (MTS, Beeline, MegaFon mobile, by session IP) never got their first recording into Storage (FAILED_UPLOAD / AUDIO_NEVER_ARRIVED, 31-35 s, ~0.5 MB) while sign-in and the API worked; the HONOR REA-NX9 report shows 3 PUT attempts over 258 s ending in SocketException. Storage is behind Cloudflare; Fly is not.
+- The 18 "upload failed at create: HTTP 400" reports were one person (SM-A075M, Venezuela) retrying a 4 h 21 min recording against the old 4 h limit, 9-12 Dec; fixed by v86 (8 h) and that recording completed on 16 Dec. None since.
+- Tests: 7 new, full suite 2015 pass / 1 known fail (output-language drift guard, fails on main too); tsc clean. Verified live: `/health` 200; relay without auth 401 at `/api/uploads/relay` and `/v1/api/uploads/relay`. NOT verified live yet: an authenticated relay upload (done with the Android phone test).
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MAK49HTYFZ99TKMREX9REDKN` (v106).
+
 ## 2026-12-24 07:40 UTC Web (meeting-mind-web) v66: canonicals, noindex sign-in/app pages, www to apex (#298)
 
 - Deployed by `.github/workflows/web-deploy.yml` run 51537142774 on the squash merge of #298 (main 4709a5314e988354051b7804b18195a3187e3c23); run succeeded. v65 -> v66 (`registry.fly.io/meeting-mind-web:deployment-01MAKFKQ8J77Y50R7VW6KJE614`). Parity: deployed image GH_SHA = origin/main; `web/` tree `e1486093`.
