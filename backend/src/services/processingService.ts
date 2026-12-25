@@ -4,6 +4,7 @@
  */
 
 import { autoCreateTodosFromActionItems } from './actionItemTodos.js';
+import { notifySummaryReady } from './pushNotifications.js';
 import { noteRecordingCompleted } from './outreachActivation.js';
 import { isTestAccount } from './testTraffic.js';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -341,6 +342,9 @@ async function processRecordingAsync(
     // To-dos from the summary's action items, at most once per recording (services/actionItemTodos.ts). Runs after the
     // recording is marked completed and is not awaited: it never throws and must not delay or fail the summary.
     void autoCreateTodosFromActionItems(recordingId, recording.user_id ?? userId);
+
+    // "Your meeting summary is ready" push (owner 2026-12-25). Not awaited; never throws.
+    void notifySummaryReady(recordingId, recording.user_id ?? userId);
 
   } catch (error) {
     console.error(`[Processing] ${jobId}: Error:`, error);

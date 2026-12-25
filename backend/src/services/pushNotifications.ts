@@ -208,3 +208,44 @@ export function scheduleWaitingRoomPush(
   const timer = setTimeout(() => { void notifyIfStillWaiting(botRunId, meeting); }, delayMs);
   timer.unref?.();
 }
+
+/** The type the app switches on for "Your meeting summary is ready" (app 1.7.40+; older apps ignore unknown types). */
+export const SUMMARY_READY_PUSH = 'summary_ready';
+
+/**
+ * A recording's summary was stored and the recording marked completed: tell the user, with the meeting's name. The app
+ * builds the notice ("Your meeting summary is ready" / "\"{meeting title}\": summary and action items are in. Tap to
+ * read.") and skips it while that recording is open. No name at all (no meeting title, platform or recording title):
+ * nothing is sent, because the approved text needs a name. Never throws.
+ */
+export async function notifySummaryReady(
+  recordingId: string,
+  userId: string
+): Promise<'sent' | 'no_devices' | 'no_label' | 'disabled' | 'failed'> {
+  try {
+    if (!pushClient()) return 'disabled';
+    const { data: rec } = await supabaseAdmin.from('recordings').select('id, title').eq('id', recordingId).maybeSingle();
+    const { data: meeting } = await supabaseAdmin
+      .from('meetings').select('id, title, platform').eq('recording_id', recordingId).maybeSingle();
+    const label = summaryLabel(meeting as { title?: string | null; platform?: string | null } | null, (rec as { title?: string | null } | null)?.title);
+    if (!label) return 'no_label';
+    const reached = await sendToUser(userId, {
+      type: SUMMARY_READY_PUSH,
+      recording_id: recordingId,
+      meeting_id: (meeting as { id?: string } | null)?.id ?? '',
+      meeting_label: label,
+    });
+    console.log(`${TAG} summary-ready push for recording=${recordingId.slice(0, 8)} reached ${reached} device(s)`);
+    return reached > 0 ? 'sent' : 'no_devices';
+  } catch (e) {
+    console.error(`${TAG} summary-ready push failed: ${e instanceof Error ? e.message : e}`);
+    return 'failed';
+  }
+}
+
+/** The name the summary notice uses: the meeting's title, else the recording's title, else the platform; '' when none. */
+export function summaryLabel(meeting: { title?: string | null; platform?: string | null } | null, recordingTitle?: string | null): string {
+  const t = meeting?.title?.trim() || recordingTitle?.trim();
+  if (t) return t.slice(0, 120);
+  return (meeting?.platform && PLATFORM_NAMES[meeting.platform]) || '';
+}
