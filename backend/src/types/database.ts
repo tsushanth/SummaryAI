@@ -26,6 +26,11 @@ export interface Profile {
   recording_consent_acknowledged_at: string | null;
   terms_accepted_at: string | null;
   privacy_policy_accepted_at: string | null;
+  /** ISO 3166-1 alpha-2, set by the server when USER_COUNTRY_ENABLED (migration 041). Never an address. */
+  country?: string | null;
+  /** header | sim | network | ip | region: where `country` came from. */
+  country_source?: string | null;
+  country_updated_at?: string | null;
   created_at: string;
   updated_at: string;
 }
