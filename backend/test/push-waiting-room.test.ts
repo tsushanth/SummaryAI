@@ -183,3 +183,36 @@ describe('/api/push-tokens', () => {
     expect((await call('POST', 'u1', { token: TOKEN_A })).status).toBe(503);
   });
 });
+
+describe('summary-ready push', () => {
+  it('sends summary_ready with the meeting title and the recording to open', async () => {
+    const { rec, meeting } = seed();
+    expect(await push.notifySummaryReady(rec.id, 'u1')).toBe('sent');
+    expect(sent.map((s) => s.token)).toEqual([TOKEN_A, TOKEN_B]);
+    expect(sent[0].data).toEqual({ type: 'summary_ready', recording_id: rec.id, meeting_id: meeting.id, meeting_label: 'Weekly sync' });
+  });
+
+  it('an upload (no meeting) uses the recording title; with no name at all nothing is sent', async () => {
+    db.seed('push_tokens', { token: TOKEN_A, user_id: 'u1', platform: 'android' });
+    const named = db.seed('recordings', { status: 'completed', title: 'Lecture 4' });
+    expect(await push.notifySummaryReady(named.id, 'u1')).toBe('sent');
+    expect(sent[0].data.meeting_label).toBe('Lecture 4');
+    const unnamed = db.seed('recordings', { status: 'completed', title: null });
+    expect(await push.notifySummaryReady(unnamed.id, 'u1')).toBe('no_label');
+    expect(sent).toHaveLength(1);
+  });
+
+  it('label order: meeting title, recording title, platform', () => {
+    expect(push.summaryLabel({ title: ' Standup ', platform: 'zoom' }, 'Rec')).toBe('Standup');
+    expect(push.summaryLabel({ title: '', platform: 'zoom' }, 'Rec')).toBe('Rec');
+    expect(push.summaryLabel({ title: null, platform: 'zoom' }, null)).toBe('Zoom');
+    expect(push.summaryLabel(null, null)).toBe('');
+  });
+
+  it('without an FCM credential it is off and never throws', async () => {
+    const { rec } = seed();
+    push.setPushClient(null);
+    expect(await push.notifySummaryReady(rec.id, 'u1')).toBe('disabled');
+    expect(sent).toEqual([]);
+  });
+});
