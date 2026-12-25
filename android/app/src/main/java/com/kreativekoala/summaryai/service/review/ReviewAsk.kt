@@ -28,7 +28,11 @@ object ReviewAsk {
     /** Call once from Application.onCreate, after Firebase Analytics is initialised. */
     fun init(context: Context) {
         // rating_ask = requested, rating_flow = finished, rating_request_failed = failed. Counters and reasons only.
-        RatingKit.setEventListener { FirebaseAnalyticsHelper.logCustom(it.analyticsName, it.analyticsParams) }
+        // Firebase Analytics plus the id-free daily counters on our own server (feedback/RatingCounters.kt), like the other apps.
+        RatingKit.setEventListener {
+            FirebaseAnalyticsHelper.logCustom(it.analyticsName, it.analyticsParams)
+            com.kreativekoala.summaryai.feedback.RatingCounters.onRating(it)
+        }
         RatingKit.init(context, appId = "meetingmind", config = CONFIG)
         seen = SeenSummaries(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE))
     }

@@ -4,6 +4,7 @@ import com.kreativekoala.usersignal.LifecycleEvent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import com.kreativekoala.ratingkit.RatingEvent as E
 import org.junit.Test
 import java.io.File
 
@@ -48,5 +49,23 @@ class RatingCountersTest {
         val app = File("src/main/java/com/kreativekoala/summaryai/MeetingMindApplication.kt").readText()
         assertTrue(app.contains("RatingCounters.init(this)"))
         assertTrue(app.contains("RatingCounters.onEnjoy(name, params)"))
+    }
+
+    @Test fun reviewCardEventsBecomeCounters() {
+        val S = com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_ACTION
+        assertEquals("rating_ask" to com.kreativekoala.usersignal.LifecycleEvent.SHOWN, RatingCounters.forRating(E.AskAttempted(S, 1)))
+        assertEquals("rating_card" to com.kreativekoala.usersignal.LifecycleEvent.SHOWN, RatingCounters.forRating(E.FlowResult(S, 1500, true)))
+        assertEquals("rating_card" to com.kreativekoala.usersignal.LifecycleEvent.IGNORED, RatingCounters.forRating(E.FlowResult(S, 80, false)))
+        assertEquals("rating_request_failed" to com.kreativekoala.usersignal.LifecycleEvent.SHOWN, RatingCounters.forRating(E.FlowRequestFailed(S)))
+        assertEquals("rating_moment" to com.kreativekoala.usersignal.LifecycleEvent.SHOWN, RatingCounters.forRating(E.MomentRecorded(S, 1)))
+        assertEquals("rating_purchase" to com.kreativekoala.usersignal.LifecycleEvent.SHOWN,
+            RatingCounters.forRating(E.MomentRecorded(com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_PURCHASE, 0)))
+        assertEquals("rating_blocked_too_early" to com.kreativekoala.usersignal.LifecycleEvent.IGNORED,
+            RatingCounters.forRating(E.Blocked(S, com.kreativekoala.ratingkit.RatingEvent.BlockReason.TOO_EARLY)))
+        org.junit.Assert.assertNull(RatingCounters.forRating(E.Eligible(S)))
+        for (r in com.kreativekoala.ratingkit.RatingEvent.BlockReason.values()) {
+            val t = RatingCounters.forRating(E.Blocked(S, r))!!.first + ".robot_maybe"
+            org.junit.Assert.assertTrue(t, Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$").matches(t))
+        }
     }
 }
