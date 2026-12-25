@@ -5,6 +5,7 @@
 import { Router } from 'express';
 import healthRoutes from './health.js';
 import recordingsRoutes from './recordings.js';
+import uploadRelayRouter from './uploadRelay.js';
 import todosRoutes from './todos.js';
 import intelligenceRoutes from './intelligence.js';
 import usersRoutes from './users.js';
@@ -83,6 +84,8 @@ router.use('/internal/worker', meetingsWorkerRouter);
 router.use('/api/public/shares', publicSharesRouter);
 
 // API routes (require auth)
+// Audio passed on to Supabase Storage for phones whose network stalls direct uploads (see uploadRelay.ts).
+router.use('/api/uploads/relay', uploadRelayRouter);
 router.use('/api', intelligenceRoutes);
 router.use('/api/recordings/:id/shares', recordingSharesRouter);
 router.use('/api/recordings/:id/email-summary', summaryEmailRouter);
