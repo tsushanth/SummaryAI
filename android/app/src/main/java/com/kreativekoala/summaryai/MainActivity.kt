@@ -66,6 +66,7 @@ class MainActivity : AppCompatActivity() {
         calendarReturnStore.offer(intent.dataString)
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
         intent.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
+        com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
     }
 
     override fun onResume() {
@@ -89,6 +90,7 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         if (savedInstanceState == null) {
             intent?.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
+            com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
         }
         enableEdgeToEdge()
 

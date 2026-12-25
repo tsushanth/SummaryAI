@@ -26,6 +26,7 @@ class MeetingMindMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         when (message.data["type"]) {
             BotPushNotifications.TYPE_WAITING_ROOM -> BotPushNotifications.showWaitingRoom(applicationContext, message.data)
+            SummaryPushNotifications.TYPE -> SummaryPushNotifications.show(applicationContext, message.data)
         }
     }
 }

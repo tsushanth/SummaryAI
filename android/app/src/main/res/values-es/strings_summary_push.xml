@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">El resumen de tu reunión está listo</string>
+    <string name="summary_push_body">«%1$s»: ya están el resumen y las tareas. Toca para leer.</string>
+</resources>

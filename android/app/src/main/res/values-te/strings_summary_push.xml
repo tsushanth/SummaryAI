@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">మీ మీటింగ్ సారాంశం సిద్ధంగా ఉంది</string>
+    <string name="summary_push_body">“%1$s”: సారాంశం మరియు చేయాల్సిన పనులు వచ్చాయి. చదవడానికి నొక్కండి.</string>
+</resources>
