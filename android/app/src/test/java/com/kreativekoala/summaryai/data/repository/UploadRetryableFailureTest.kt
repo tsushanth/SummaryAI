@@ -38,7 +38,7 @@ class UploadRetryableFailureTest {
         val api = Proxy.newProxyInstance(SummaryAIApi::class.java.classLoader, arrayOf(SummaryAIApi::class.java)) { _, method, _ ->
             if (method.name == "createRecording") created else throw AssertionError("unexpected ${method.name}")
         } as SummaryAIApi
-        val repo = RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null })
+        val repo = RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null }, OkHttpClient())
         val audio = folder.newFile("recording_a.m4a").apply { writeText("audio") }
 
         var asked = 0

@@ -47,7 +47,13 @@ data class RecordingUiState(
     val micBlock: MicBlock? = null
 )
 
-data class HeldRecording(val problem: RecordingProblem, val durationSeconds: Int, val peak: Int? = null) {
+data class HeldRecording(
+    val problem: RecordingProblem,
+    val durationSeconds: Int,
+    val peak: Int? = null,
+    /** Why the microphone gave nothing, read before the recording was paused; null when not known. */
+    val micBlock: MicBlock? = null,
+) {
     val canUploadAnyway: Boolean get() = RecordingCheck.canUploadAnyway(problem, durationSeconds, peak)
 }
 
@@ -251,12 +257,12 @@ class RecordingViewModel @Inject constructor(
             // Read before pausing: a pause clears the live microphone readings.
             val state = service.recordingState.value
             // Pause only: the audio is not finalised, uploaded or deleted until the user chooses.
+            val block = RecordingCheck.heldMicBlock(problem, peak, state.systemSilenced, state.audioMode, state.otherRecordings, state.zeroRunSeconds)
             if (!state.isPaused) service.pauseRecording()
-            _uiState.value = _uiState.value.copy(held = HeldRecording(problem, duration, peak))
+            _uiState.value = _uiState.value.copy(held = HeldRecording(problem, duration, peak, block))
             if (problem == RecordingProblem.TOO_SHORT) {
                 RecordSteps.step("held_short", "seconds" to duration, "peak" to (peak ?: -1))
             } else {
-                val block = RecordingCheck.micBlock(state.systemSilenced, state.audioMode, state.otherRecordings, state.zeroRunSeconds)
                 RecordSteps.step("held_silent", "seconds" to duration, "peak" to (peak ?: -1), *micProps(state, block))
             }
             return

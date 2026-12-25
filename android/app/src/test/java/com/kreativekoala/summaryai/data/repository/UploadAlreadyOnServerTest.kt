@@ -48,7 +48,7 @@ class UploadAlreadyOnServerTest {
                 else -> throw AssertionError("unexpected ${method.name}")
             }
         } as SummaryAIApi
-        val repo = RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null })
+        val repo = RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null }, OkHttpClient())
         val audio = folder.newFile().apply { writeText("audio") }
         assertTrue(repo.uploadRecording("t", audio, 31, clientRecordingId = "id-1").isSuccess)
         server.requestCount

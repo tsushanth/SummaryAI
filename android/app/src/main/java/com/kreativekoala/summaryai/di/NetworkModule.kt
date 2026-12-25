@@ -88,6 +88,14 @@ object NetworkModule {
 
     @Provides
     @Singleton
+    @RelayUploadClient
+    fun provideRelayUploadOkHttpClient(
+        @UploadClient uploadClient: OkHttpClient,
+        authInterceptor: AuthInterceptor
+    ): OkHttpClient = uploadClient.newBuilder().addInterceptor(0, authInterceptor).build()
+
+    @Provides
+    @Singleton
     fun provideRetrofit(
         okHttpClient: OkHttpClient
     ): Retrofit {

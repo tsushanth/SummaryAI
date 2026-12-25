@@ -47,11 +47,11 @@ class OutputLanguageRequestsTest {
             } else throw AssertionError("unexpected ${method.name}")
         } as SummaryAIApi
         val store = SampleMeetingStore(FakeSharedPreferences())
-        val withLanguage = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { "tr" })
+        val withLanguage = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { "tr" }, OkHttpClient())
         assertEquals("answer", withLanguage.askQuestion("rec-1", "ne karar alindi?").getOrThrow())
         assertEquals("tr", seen!!.outputLanguage)
 
-        val without = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { null })
+        val without = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { null }, OkHttpClient())
         without.askQuestion("rec-1", "q").getOrThrow()
         assertEquals(null, seen!!.outputLanguage)
     }

@@ -26,7 +26,7 @@ class DeleteRecordingResultTest {
         server.enqueue(MockResponse().setResponseCode(status))
         val api = Retrofit.Builder().baseUrl(server.url("/")).addConverterFactory(GsonConverterFactory.create()).build()
             .create(SummaryAIApi::class.java)
-        RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null })
+        RecordingsRepository(api, OkHttpClient(), SampleMeetingStore(FakeSharedPreferences()), OutputLanguageSource { null }, OkHttpClient())
             .deleteRecording("r1").isSuccess
     }
 

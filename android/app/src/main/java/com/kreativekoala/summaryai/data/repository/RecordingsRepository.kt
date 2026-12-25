@@ -7,6 +7,9 @@ import com.kreativekoala.summaryai.data.api.SummaryAIApi
 import com.kreativekoala.summaryai.data.api.UploadDiagnostics
 import com.kreativekoala.summaryai.data.api.models.*
 import com.kreativekoala.summaryai.di.UploadClient
+import com.kreativekoala.summaryai.di.RelayUploadClient
+import com.kreativekoala.summaryai.data.api.StorageRelay
+import com.kreativekoala.summaryai.data.api.UploadRetryPolicy
 import com.kreativekoala.summaryai.service.AutomaticUploadRetry
 import com.kreativekoala.summaryai.service.activation.Activation
 import com.kreativekoala.summaryai.data.sample.SampleMeeting
@@ -41,8 +44,12 @@ class RecordingsRepository @Inject constructor(
     private val api: SummaryAIApi,
     @UploadClient private val uploadClient: OkHttpClient,
     private val sampleStore: SampleMeetingStore,
-    private val outputLanguage: OutputLanguageSource
+    private val outputLanguage: OutputLanguageSource,
+    @RelayUploadClient private val relayClient: OkHttpClient,
 ) {
+    /** Where the upload relay lives; tests point it at a local server. */
+    internal var apiBaseUrl: String = com.kreativekoala.summaryai.BuildConfig.API_BASE_URL
+
     /**
      * Get paginated list of recordings
      */
@@ -160,12 +167,23 @@ class RecordingsRepository @Inject constructor(
                     .put(body)
                     .build()
 
-                val uploader = RetryingUploader(uploadClient) { d ->
+                val onAttemptFailed: (UploadDiagnostics) -> Unit = { d ->
                     putDiagnostics = d
                     // Host and numbers only, never the URL (it carries the signed token).
                     Log.w(TAG, "Upload attempt failed: ${d.toLogLine()}")
                 }
-                uploader.execute(request, fileSize).use { uploadResponse ->
+                // A broken connection gets one direct try, then goes through the API's relay (see StorageRelay);
+                // storage answering 5xx is still retried directly.
+                val direct = RetryingUploader(uploadClient, UploadRetryPolicy(maxIoAttempts = 1), onAttemptFailed = onAttemptFailed)
+                val uploadResponse = try {
+                    direct.execute(request, fileSize)
+                } catch (e: java.io.IOException) {
+                    if (!StorageRelay.worthRelaying(e)) throw e
+                    val relayRequest = StorageRelay.request(apiBaseUrl, uploadInfo.url, "audio/mp4", body)
+                    RetryingUploader(relayClient, stage = "relay_put", onAttemptFailed = onAttemptFailed)
+                        .execute(relayRequest, fileSize)
+                }
+                uploadResponse.use { uploadResponse ->
                     if (!uploadResponse.isSuccessful) {
                         throw Exception("Upload failed: ${uploadResponse.code}")
                     }
