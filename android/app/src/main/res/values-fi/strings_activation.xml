@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Tallenna oma</string>
     <string name="sample_chat_locked">Tallenna oma kokouksesi, niin voit esittää siitä kysymyksiä.</string>
     <string name="sample_badge">Esimerkki, fiktiivinen</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Tallenne tallennettu tähän puhelimeen</string>
+    <string name="guest_saved_line">Rekisteröidy saadaksesi yhteenvedon. Mitään ei ladata ennen sitä.</string>
+    <string name="guest_get_summary">Hae yhteenveto</string>
+    <string name="guest_record_another">Tallenna uusi</string>
 </resources>

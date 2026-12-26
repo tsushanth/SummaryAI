@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Rekodi yako mwenyewe</string>
     <string name="sample_chat_locked">Rekodi mkutano wako mwenyewe ili uulize maswali kuuhusu.</string>
     <string name="sample_badge">Mfano, wa kubuni</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Rekodi imehifadhiwa kwenye simu hii</string>
+    <string name="guest_saved_line">Jisajili upate muhtasari wako. Hakuna kinachopakiwa hadi utakapojisajili.</string>
+    <string name="guest_get_summary">Pata muhtasari</string>
+    <string name="guest_record_another">Rekodi nyingine</string>
 </resources>

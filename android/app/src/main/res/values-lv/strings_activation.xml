@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Ierakstīt savu</string>
     <string name="sample_chat_locked">Ierakstiet savu sapulci, lai varētu uzdot jautājumus par to.</string>
     <string name="sample_badge">Paraugs, izdomāts</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Ieraksts saglabāts šajā tālrunī</string>
+    <string name="guest_saved_line">Reģistrējies, lai saņemtu kopsavilkumu. Nekas netiek augšupielādēts, kamēr to neizdarīsi.</string>
+    <string name="guest_get_summary">Saņemt kopsavilkumu</string>
+    <string name="guest_record_another">Ierakstīt vēl</string>
 </resources>

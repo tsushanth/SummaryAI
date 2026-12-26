@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Nahrát vlastní</string>
     <string name="sample_chat_locked">Nahraj vlastní schůzku a ptej se na ni.</string>
     <string name="sample_badge">Ukázka, smyšlená</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Nahrávka uložena v tomto telefonu</string>
+    <string name="guest_saved_line">Zaregistruj se a získej shrnutí. Dokud to neuděláš, nic se nenahraje.</string>
+    <string name="guest_get_summary">Získat shrnutí</string>
+    <string name="guest_record_another">Nahrát další</string>
 </resources>

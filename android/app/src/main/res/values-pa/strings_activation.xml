@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ਆਪਣੀ ਰਿਕਾਰਡ ਕਰੋ</string>
     <string name="sample_chat_locked">ਸਵਾਲ ਪੁੱਛਣ ਲਈ ਆਪਣੀ ਮੀਟਿੰਗ ਰਿਕਾਰਡ ਕਰੋ।</string>
     <string name="sample_badge">ਨਮੂਨਾ, ਕਾਲਪਨਿਕ</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ਰਿਕਾਰਡਿੰਗ ਇਸ ਫ਼ੋਨ ਉੱਤੇ ਸੇਵ ਹੋ ਗਈ</string>
+    <string name="guest_saved_line">ਆਪਣਾ ਸਾਰ ਲੈਣ ਲਈ ਸਾਈਨ ਅੱਪ ਕਰੋ। ਸਾਈਨ ਅੱਪ ਕਰਨ ਤੱਕ ਕੁਝ ਵੀ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦਾ।</string>
+    <string name="guest_get_summary">ਸਾਰ ਲਓ</string>
+    <string name="guest_record_another">ਹੋਰ ਰਿਕਾਰਡ ਕਰੋ</string>
 </resources>

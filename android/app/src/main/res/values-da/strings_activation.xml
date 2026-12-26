@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Optag dit eget</string>
     <string name="sample_chat_locked">Optag dit eget møde for at stille spørgsmål om det.</string>
     <string name="sample_badge">Eksempel, fiktivt</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Optagelse gemt på denne telefon</string>
+    <string name="guest_saved_line">Tilmeld dig for at få dit resumé. Intet bliver uploadet, før du gør det.</string>
+    <string name="guest_get_summary">Få resumé</string>
+    <string name="guest_record_another">Optag en til</string>
 </resources>

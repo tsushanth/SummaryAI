@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Grava a túa propia</string>
     <string name="sample_chat_locked">Grava a túa propia reunión para facer preguntas sobre ela.</string>
     <string name="sample_badge">Exemplo, ficticio</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Gravación gardada neste teléfono</string>
+    <string name="guest_saved_line">Rexístrate para obter o teu resumo. Non se sube nada ata que o fagas.</string>
+    <string name="guest_get_summary">Obter resumo</string>
+    <string name="guest_record_another">Gravar outra</string>
 </resources>

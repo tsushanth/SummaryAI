@@ -17,6 +17,9 @@ import com.kreativekoala.summaryai.service.RecordingProblem
 import com.kreativekoala.summaryai.service.RecordingState
 import com.kreativekoala.summaryai.service.UploadState
 import com.kreativekoala.summaryai.service.activation.Activation
+import com.kreativekoala.summaryai.service.activation.GuestFlow
+import com.kreativekoala.summaryai.service.GuestRecordings
+import com.kreativekoala.summaryai.service.PendingUploadMeta
 import com.kreativekoala.summaryai.service.activation.RecordStepNames
 import com.kreativekoala.summaryai.service.activation.RecordSteps
 import com.kreativekoala.summaryai.ui.onboarding.FirstRunState
@@ -44,7 +47,11 @@ data class RecordingUiState(
     /** Set when Stop found a recording not worth uploading; the recorder is paused until the user chooses. */
     val held: HeldRecording? = null,
     /** The recording in progress gets no sound, and why; null while the microphone works. */
-    val micBlock: MicBlock? = null
+    val micBlock: MicBlock? = null,
+    /** Record-first: no account yet. Recordings stay on the phone until sign-up at "Get summary". */
+    val guest: Boolean = false,
+    /** A guest recording is waiting on the phone and the "Get summary" screen is showing. */
+    val guestSaved: Boolean = false,
 )
 
 data class HeldRecording(
@@ -68,7 +75,14 @@ class RecordingViewModel @Inject constructor(
     private val isDemoMode: Boolean
         get() = tokenManager.userId?.startsWith("demo-user-") == true
 
-    private val _uiState = MutableStateFlow(RecordingUiState(firstRun = firstRunState.active))
+    private val isGuest: Boolean
+        get() = tokenManager.userId == null
+
+    private val _uiState = MutableStateFlow(RecordingUiState(firstRun = firstRunState.active, guest = tokenManager.userId == null))
+    /** "Record another" hides the saved screen for this visit; the recording itself stays on the phone. */
+    private var guestSavedHidden = false
+    /** Sign-up finished while the service was not bound yet: claim and upload once it is. */
+    private var claimWhenBound = false
     val uiState: StateFlow<RecordingUiState> = _uiState.asStateFlow()
 
     private var recordingService: AudioRecordingService? = null
@@ -96,7 +110,9 @@ class RecordingViewModel @Inject constructor(
                     if (state.isRecording && startRequested) {
                         startRequested = false
                         Activation.track { recordingStarted() }
-                        RecordSteps.track(RecordStepNames.STARTED, "again" to false)
+                        val guest = isGuest
+                        GuestFlow.track { recordingStarted(guest) }
+                        RecordSteps.track(RecordStepNames.STARTED, "again" to false, "guest" to guest)
                         firstRunState.finish()
                     }
                     if (state.outputFile != null && state.outputFile != flagsFor) {
@@ -130,6 +146,7 @@ class RecordingViewModel @Inject constructor(
             uploadObserverJob = viewModelScope.launch {
                 recordingService?.uploadState?.collect { state -> applyUploadState(state) }
             }
+            if (claimWhenBound) onAccountReady()
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
@@ -140,6 +157,7 @@ class RecordingViewModel @Inject constructor(
 
     init {
         bindService()
+        refreshGuest()
         viewModelScope.launch {
             firstRunState.activeFlow.collect { active ->
                 _uiState.value = _uiState.value.copy(firstRun = active)
@@ -320,7 +338,14 @@ class RecordingViewModel @Inject constructor(
         val title = _uiState.value.title.ifBlank { context.getString(R.string.untitled_recording) }
 
         val outputFile = service.stopRecording()
-        if (outputFile != null && outputFile.exists()) {
+        if (outputFile != null && outputFile.exists() && isGuest) {
+            // Record-first: no account, so nothing is uploaded. The recording waits on the phone for "Get summary".
+            Activation.track { recordingFinished(duration) }
+            RecordSteps.step("guest_saved", "seconds" to duration)
+            service.keepOnPhone(outputFile, title, duration)
+            guestSavedHidden = false
+            refreshGuest()
+        } else if (outputFile != null && outputFile.exists()) {
             Activation.track { recordingFinished(duration) }
             // Hand off to the service so the upload survives Activity death.
             service.startUpload(outputFile, title, duration)
@@ -330,6 +355,48 @@ class RecordingViewModel @Inject constructor(
                 error = context.getString(R.string.error_recording_file_not_found)
             )
         }
+    }
+
+    /** Re-reads whether there is an account and a guest recording waiting (start, after Stop, after sign-up). */
+    fun refreshGuest() {
+        val guest = isGuest
+        val saved = guest && !guestSavedHidden && GuestRecordings.list(context).isNotEmpty()
+        _uiState.value = _uiState.value.copy(guest = guest, guestSaved = saved)
+    }
+
+    /** "Get summary": the screen opens sign-up next. */
+    fun onGetSummary() {
+        GuestFlow.track { getSummaryTapped() }
+    }
+
+    /** "Record another": back to the record button; the saved recording stays on the phone. */
+    fun recordAnother() {
+        RecordSteps.step("guest_record_another")
+        guestSavedHidden = true
+        refreshGuest()
+    }
+
+    /**
+     * Signed in (after "Get summary", or any sign-in on this install): the guest recordings become this account's, and the
+     * newest is uploaded now, so its summary opens like any recording's. Others wait in the list with their Upload button.
+     */
+    fun onAccountReady() {
+        val userId = tokenManager.userId ?: return
+        if (!isBound || recordingService == null) { claimWhenBound = true; return }
+        claimWhenBound = false
+        refreshGuest()
+        val claimed = GuestRecordings.claim(context, userId)
+        val newest = claimed.firstOrNull() ?: return
+        RecordSteps.step("guest_claimed", "count" to claimed.size)
+        val meta = PendingUploadMeta.read(newest)
+        val intent = Intent(context, AudioRecordingService::class.java).apply {
+            action = AudioRecordingService.ACTION_UPLOAD
+            putExtra(AudioRecordingService.EXTRA_FILE_PATH, newest.absolutePath)
+            putExtra(AudioRecordingService.EXTRA_TITLE, meta.title ?: context.getString(R.string.untitled_recording))
+            putExtra(AudioRecordingService.EXTRA_DURATION, meta.durationSeconds)
+        }
+        runCatching { context.startForegroundService(intent) }
+            .onFailure { RecordSteps.step("guest_upload_start_failed") }
     }
 
     fun cancel() {

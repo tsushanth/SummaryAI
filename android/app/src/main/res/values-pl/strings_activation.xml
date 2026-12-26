@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Nagraj własne</string>
     <string name="sample_chat_locked">Nagraj własne spotkanie, aby zadawać pytania na jego temat.</string>
     <string name="sample_badge">Przykład, fikcyjny</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Nagranie zapisane na tym telefonie</string>
+    <string name="guest_saved_line">Zarejestruj się, aby otrzymać podsumowanie. Do tego czasu nic nie zostanie przesłane.</string>
+    <string name="guest_get_summary">Pobierz podsumowanie</string>
+    <string name="guest_record_another">Nagraj kolejne</string>
 </resources>

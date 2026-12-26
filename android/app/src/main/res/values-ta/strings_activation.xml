@@ -9,4 +9,9 @@
     <string name="sample_cta_button">உங்களுடையதைப் பதிவு செய்யுங்கள்</string>
     <string name="sample_chat_locked">கேள்விகள் கேட்க உங்கள் சொந்தக் கூட்டத்தைப் பதிவு செய்யுங்கள்.</string>
     <string name="sample_badge">மாதிரி, கற்பனை</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">பதிவு இந்த மொபைலில் சேமிக்கப்பட்டது</string>
+    <string name="guest_saved_line">உங்கள் சுருக்கத்தைப் பெற பதிவுசெய்யுங்கள். நீங்கள் பதிவுசெய்யும் வரை எதுவும் பதிவேற்றப்படாது.</string>
+    <string name="guest_get_summary">சுருக்கத்தைப் பெறு</string>
+    <string name="guest_record_another">மற்றொன்றைப் பதிவுசெய்</string>
 </resources>

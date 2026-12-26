@@ -150,6 +150,11 @@ class MainActivity : AppCompatActivity() {
                                 sampleMeetingStore.seed()
                                 lifecycleScope.launch { authService.setOnboardingCompleted() }
                             },
+                            onGuestStarted = {
+                                // Record-first: first-run prompt and the local sample; onboarding stays not done.
+                                firstRunState.begin()
+                                sampleMeetingStore.seed()
+                            },
                             startRecordingRequested = startRecordingRequested,
                             onStartRecordingHandled = { startRecordingRequested = false },
                             openRecordingId = openRecordingId,
