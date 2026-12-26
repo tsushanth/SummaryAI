@@ -92,7 +92,7 @@ object NetworkModule {
     fun provideRelayUploadOkHttpClient(
         @UploadClient uploadClient: OkHttpClient,
         authInterceptor: AuthInterceptor
-    ): OkHttpClient = uploadClient.newBuilder().addInterceptor(0, authInterceptor).build()
+    ): OkHttpClient = uploadClient.newBuilder().apply { interceptors().add(0, authInterceptor) }.build()
 
     @Provides
     @Singleton
