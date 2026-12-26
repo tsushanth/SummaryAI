@@ -9,4 +9,9 @@
     <string name="sample_cta_button">직접 녹음하기</string>
     <string name="sample_chat_locked">내 미팅을 녹음하면 그 내용에 대해 질문할 수 있어요.</string>
     <string name="sample_badge">샘플(가상)</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">이 휴대폰에 녹음이 저장됨</string>
+    <string name="guest_saved_line">가입하면 요약을 받을 수 있어요. 가입하기 전에는 아무것도 업로드되지 않아요.</string>
+    <string name="guest_get_summary">요약 받기</string>
+    <string name="guest_record_another">새로 녹음하기</string>
 </resources>

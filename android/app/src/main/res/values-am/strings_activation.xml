@@ -9,4 +9,9 @@
     <string name="sample_cta_button">የራስዎን ይቅረጹ</string>
     <string name="sample_chat_locked">ስለ ስብሰባው ጥያቄ ለመጠየቅ የራስዎን ስብሰባ ይቅረጹ።</string>
     <string name="sample_badge">ናሙና፣ ልብ ወለድ</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ቀረጻው በዚህ ስልክ ላይ ተቀምጧል</string>
+    <string name="guest_saved_line">ማጠቃለያህን ለማግኘት ተመዝገብ። እስክትመዘገብ ድረስ ምንም ነገር አይሰቀልም።</string>
+    <string name="guest_get_summary">ማጠቃለያ አግኝ</string>
+    <string name="guest_record_another">ሌላ ቅረጽ</string>
 </resources>

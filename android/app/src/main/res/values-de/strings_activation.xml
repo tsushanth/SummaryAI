@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Eigene aufnehmen</string>
     <string name="sample_chat_locked">Nimm dein eigenes Meeting auf, um Fragen dazu zu stellen.</string>
     <string name="sample_badge">Beispiel, fiktiv</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Aufnahme auf diesem Handy gespeichert</string>
+    <string name="guest_saved_line">Registriere dich, um deine Zusammenfassung zu erhalten. Bis dahin wird nichts hochgeladen.</string>
+    <string name="guest_get_summary">Zusammenfassung erhalten</string>
+    <string name="guest_record_another">Weitere aufnehmen</string>
 </resources>

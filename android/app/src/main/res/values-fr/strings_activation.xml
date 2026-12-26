@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Enregistrer la tienne</string>
     <string name="sample_chat_locked">Enregistre ta propre réunion pour poser des questions à son sujet.</string>
     <string name="sample_badge">Exemple, fictif</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Enregistrement sauvegardé sur ce téléphone</string>
+    <string name="guest_saved_line">Inscris-toi pour obtenir ton résumé. Rien n’est envoyé tant que tu ne l’as pas fait.</string>
+    <string name="guest_get_summary">Obtenir le résumé</string>
+    <string name="guest_record_another">Enregistrer à nouveau</string>
 </resources>

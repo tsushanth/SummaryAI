@@ -9,4 +9,9 @@
     <string name="sample_cta_button">మీ స్వంతం రికార్డ్ చేయండి</string>
     <string name="sample_chat_locked">దాని గురించి ప్రశ్నలు అడగడానికి మీ స్వంత సమావేశాన్ని రికార్డ్ చేయండి.</string>
     <string name="sample_badge">నమూనా, కల్పితం</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">రికార్డింగ్ ఈ ఫోన్‌లో సేవ్ అయింది</string>
+    <string name="guest_saved_line">మీ సారాంశం పొందడానికి సైన్ అప్ చేయండి. మీరు సైన్ అప్ చేసే వరకు ఏదీ అప్‌లోడ్ కాదు.</string>
+    <string name="guest_get_summary">సారాంశం పొందండి</string>
+    <string name="guest_record_another">మరొకటి రికార్డ్ చేయండి</string>
 </resources>

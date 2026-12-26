@@ -9,4 +9,9 @@
     <string name="sample_cta_button">स्वतःचे रेकॉर्ड करा</string>
     <string name="sample_chat_locked">प्रश्न विचारण्यासाठी तुमची स्वतःची मीटिंग रेकॉर्ड करा.</string>
     <string name="sample_badge">नमुना, काल्पनिक</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">रेकॉर्डिंग या फोनवर सेव्ह झाले</string>
+    <string name="guest_saved_line">तुझा सारांश मिळवण्यासाठी साइन अप कर. तू साइन अप करेपर्यंत काहीही अपलोड होणार नाही.</string>
+    <string name="guest_get_summary">सारांश मिळव</string>
+    <string name="guest_record_another">आणखी एक रेकॉर्ड कर</string>
 </resources>

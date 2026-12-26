@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Înregistrează-ți propria întâlnire</string>
     <string name="sample_chat_locked">Înregistrează-ți propria întâlnire pentru a pune întrebări despre ea.</string>
     <string name="sample_badge">Exemplu, fictiv</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Înregistrare salvată pe acest telefon</string>
+    <string name="guest_saved_line">Înscrie-te ca să primești rezumatul. Nimic nu se încarcă până nu faci asta.</string>
+    <string name="guest_get_summary">Obține rezumatul</string>
+    <string name="guest_record_another">Înregistrează alta</string>
 </resources>

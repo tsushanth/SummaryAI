@@ -78,6 +78,7 @@ object ActivationBootstrap {
         val tracker = ActivationTracker(prefs, FirebaseActivationSink)
         appContext = app
         Activation.install(tracker)
+        GuestFlow.init(app)
         val kind = try {
             val info = app.packageManager.getPackageInfo(app.packageName, 0)
             installKind(info.firstInstallTime, info.lastUpdateTime)

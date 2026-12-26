@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Өзүңүздүкүн жазыңыз</string>
     <string name="sample_chat_locked">Суроо берүү үчүн өз жолугушууңузду жазыңыз.</string>
     <string name="sample_badge">Үлгү, ойдон чыгарылган</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Жазуу ушул телефонго сакталды</string>
+    <string name="guest_saved_line">Корутундуну алуу үчүн катталып ал. Катталмайынча эч нерсе жүктөлбөйт.</string>
+    <string name="guest_get_summary">Корутундуну алуу</string>
+    <string name="guest_record_another">Дагы жаздыруу</string>
 </resources>

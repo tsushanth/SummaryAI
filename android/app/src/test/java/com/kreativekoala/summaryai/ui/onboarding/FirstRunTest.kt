@@ -13,9 +13,16 @@ class FirstRunTest {
 
     // ---- routing -----------------------------------------------------------------------------
 
+    @Test fun aFreshInstallWithNoAccountOpensOnRecord() {
+        // Record-first (2026-12-25): sign-up is asked at "Get summary", not before the first recording.
+        assertEquals(Screen.Recording.route, FirstRunRouting.target(isAuthenticated = false, hasCompletedOnboarding = false, emailMissing = false))
+        assertTrue(FirstRunRouting.isGuest(false, false))
+    }
+
     @Test fun signedOutUsersGoToAuth() {
-        assertEquals(Screen.Auth.route, FirstRunRouting.target(isAuthenticated = false, hasCompletedOnboarding = false, emailMissing = false))
         assertEquals(Screen.Auth.route, FirstRunRouting.target(false, true, false))
+        assertFalse(FirstRunRouting.isGuest(false, true))
+        assertFalse(FirstRunRouting.isGuest(true, false))
     }
 
     @Test fun aNewSignedInUserLandsOnRecordWithNoSlidesAndNoEmailScreen() {

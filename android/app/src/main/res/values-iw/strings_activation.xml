@@ -9,4 +9,9 @@
     <string name="sample_cta_button">הקלטה משלכם</string>
     <string name="sample_chat_locked">הקליטו פגישה משלכם כדי לשאול עליה שאלות.</string>
     <string name="sample_badge">דוגמה, בדיונית</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ההקלטה נשמרה בטלפון הזה</string>
+    <string name="guest_saved_line">כדי לקבל את הסיכום יש להירשם. שום דבר לא יועלה לפני ההרשמה.</string>
+    <string name="guest_get_summary">לקבלת הסיכום</string>
+    <string name="guest_record_another">הקלטה נוספת</string>
 </resources>

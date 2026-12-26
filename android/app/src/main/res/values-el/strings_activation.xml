@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Ηχογράφησε τη δική σου</string>
     <string name="sample_chat_locked">Ηχογράφησε τη δική σου σύσκεψη για να κάνεις ερωτήσεις γι\' αυτήν.</string>
     <string name="sample_badge">Δείγμα, φανταστικό</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Η ηχογράφηση αποθηκεύτηκε σε αυτό το τηλέφωνο</string>
+    <string name="guest_saved_line">Εγγράψου για να λάβεις τη σύνοψή σου. Τίποτα δεν ανεβαίνει μέχρι να το κάνεις.</string>
+    <string name="guest_get_summary">Λήψη σύνοψης</string>
+    <string name="guest_record_another">Νέα ηχογράφηση</string>
 </resources>

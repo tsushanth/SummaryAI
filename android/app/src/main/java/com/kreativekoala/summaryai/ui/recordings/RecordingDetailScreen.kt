@@ -74,6 +74,7 @@ fun RecordingDetailScreen(
         uiState.selectedTab == DetailTab.SUMMARY
     LaunchedEffect(summaryShown, isSample) {
         if (summaryShown) Activation.track { summaryViewed(sample = isSample) }
+        if (summaryShown && !isSample) com.kreativekoala.summaryai.service.activation.GuestFlow.track { summaryViewed() }
     }
     // Server-side funnel (activation_events): summary_viewed / sample_viewed, once per recording per process.
     val onSummaryTab = detail != null && uiState.selectedTab == DetailTab.SUMMARY

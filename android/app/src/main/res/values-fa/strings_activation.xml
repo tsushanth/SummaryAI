@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ضبط جلسه خودتان</string>
     <string name="sample_chat_locked">برای پرسیدن سؤال درباره جلسه، جلسه خودتان را ضبط کنید.</string>
     <string name="sample_badge">نمونه، تخیلی</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ضبط روی همین گوشی ذخیره شد</string>
+    <string name="guest_saved_line">برای دریافت خلاصه ثبت‌نام کن. تا وقتی ثبت‌نام نکنی چیزی بارگذاری نمی‌شود.</string>
+    <string name="guest_get_summary">دریافت خلاصه</string>
+    <string name="guest_record_another">ضبط یکی دیگر</string>
 </resources>

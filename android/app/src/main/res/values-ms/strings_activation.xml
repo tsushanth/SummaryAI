@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Rakam mesyuarat anda</string>
     <string name="sample_chat_locked">Rakam mesyuarat anda sendiri untuk bertanya soalan tentangnya.</string>
     <string name="sample_badge">Contoh, rekaan</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Rakaman disimpan pada telefon ini</string>
+    <string name="guest_saved_line">Daftar untuk dapatkan ringkasan anda. Tiada apa-apa dimuat naik sehingga anda mendaftar.</string>
+    <string name="guest_get_summary">Dapatkan ringkasan</string>
+    <string name="guest_record_another">Rakam lagi</string>
 </resources>

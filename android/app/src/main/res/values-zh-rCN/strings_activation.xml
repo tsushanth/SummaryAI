@@ -9,4 +9,9 @@
     <string name="sample_cta_button">录制您自己的</string>
     <string name="sample_chat_locked">录制您自己的会议，即可就其内容提问。</string>
     <string name="sample_badge">示例，纯属虚构</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">录音已保存在此手机上</string>
+    <string name="guest_saved_line">注册即可获取摘要。注册前不会上传任何内容。</string>
+    <string name="guest_get_summary">获取摘要</string>
+    <string name="guest_record_another">再录一段</string>
 </resources>

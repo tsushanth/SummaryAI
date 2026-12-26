@@ -23,9 +23,14 @@ internal data class PendingUploadMeta(
     val lastFailureMs: Long = 0,
     /** Sent with every attempt to upload this file, so the server keeps one row for it. Made at the first attempt. */
     val clientRecordingId: String? = null,
+    /**
+     * Recorded before the person had an account (record-first, 2026-12-25). Never uploaded while it is a guest recording:
+     * it waits on the phone until they sign up at "Get summary", then gets their account as owner and is sent.
+     */
+    val guest: Boolean = false,
 ) {
     /** False for another account's recording. True when no owner was recorded (see above). */
-    fun mayBeSentBy(userId: String?): Boolean = owner == null || owner == userId
+    fun mayBeSentBy(userId: String?): Boolean = !guest && (owner == null || owner == userId)
 
     fun writeFor(audio: File) {
         runCatching { fileFor(audio).writeText(encode()) }
@@ -39,6 +44,7 @@ internal data class PendingUploadMeta(
         append("auto_attempts=").append(automaticAttempts).append('\n')
         append("last_failure=").append(lastFailureMs).append('\n')
         clientRecordingId?.let { append("client_id=").append(it).append('\n') }
+        if (guest) append("guest=true\n")
     }
 
     companion object {
@@ -56,6 +62,7 @@ internal data class PendingUploadMeta(
                 automaticAttempts = values["auto_attempts"]?.toIntOrNull() ?: 0,
                 lastFailureMs = values["last_failure"]?.toLongOrNull() ?: 0,
                 clientRecordingId = values["client_id"],
+                guest = values["guest"] == "true",
             )
         }
     }
