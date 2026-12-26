@@ -68,6 +68,23 @@ object RecordingCheck {
         }
     }
 
+    /**
+     * The reason shown when Stop holds back a silent recording: the live reason if there is one, else "the microphone
+     * read exactly zero" when the whole recording peaked at zero. Null for a short recording or a quiet-but-not-dead one.
+     */
+    fun heldMicBlock(
+        problem: RecordingProblem,
+        peak: Int?,
+        systemSilenced: Boolean,
+        audioMode: Int,
+        otherRecordings: Int,
+        zeroRunSeconds: Int,
+    ): MicBlock? {
+        if (problem != RecordingProblem.SILENT) return null
+        return micBlock(systemSilenced, audioMode, otherRecordings, zeroRunSeconds)
+            ?: MicBlock.ZERO_LEVEL.takeIf { isDeadSilence(peak) }
+    }
+
     // AudioManager.MODE_IN_CALL / MODE_IN_COMMUNICATION, repeated so the rule stays a plain JVM function.
     const val MODE_IN_CALL = 2
     const val MODE_IN_COMMUNICATION = 3

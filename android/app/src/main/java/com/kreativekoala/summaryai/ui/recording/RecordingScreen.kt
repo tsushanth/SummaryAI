@@ -152,6 +152,7 @@ fun RecordingScreen(
                 onKeepGoing = viewModel::keepGoing,
                 onRecordAgain = { confirmRecordAgain = true },
                 onUploadAnyway = viewModel::uploadAnyway,
+                onJoinMeeting = onJoinMeeting,
                 onDismiss = viewModel::dismissRecordingCheck
             )
         }
@@ -243,22 +244,42 @@ private fun RecordingCheckDialog(
     onKeepGoing: () -> Unit,
     onRecordAgain: () -> Unit,
     onUploadAnyway: () -> Unit,
+    onJoinMeeting: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val short = held.problem == RecordingProblem.TOO_SHORT
+    // The microphone gave nothing and we know why: the same words as the live warning ("No sound detected").
+    val block = held.micBlock.takeIf { !short }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
-            Text(stringResource(if (short) R.string.recording_check_short_title else R.string.recording_check_silent_title))
+            Text(
+                stringResource(
+                    when {
+                        short -> R.string.recording_check_short_title
+                        block != null -> R.string.mic_warning_title
+                        else -> R.string.recording_check_silent_title
+                    }
+                )
+            )
         },
         text = {
-            Text(
-                if (short) {
-                    stringResource(R.string.recording_check_short_message, RecordingCheck.MIN_SECONDS)
-                } else {
-                    stringResource(R.string.recording_check_silent_message)
+            Column {
+                Text(
+                    when {
+                        short -> stringResource(R.string.recording_check_short_message, RecordingCheck.MIN_SECONDS)
+                        block != null -> stringResource(
+                            if (block.otherAppHasMic) R.string.mic_warning_other_app else R.string.mic_warning_zero
+                        )
+                        else -> stringResource(R.string.recording_check_silent_message)
+                    }
+                )
+                if (block?.otherAppHasMic == true) {
+                    TextButton(onClick = onJoinMeeting, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.join_meeting))
+                    }
                 }
-            )
+            }
         },
         confirmButton = {
             Button(onClick = onKeepGoing) { Text(stringResource(R.string.recording_check_keep_going)) }

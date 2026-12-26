@@ -79,4 +79,19 @@ class RecordingCheckTest {
         assertTrue(MicBlock.IN_CALL.otherAppHasMic)
         assertFalse(MicBlock.ZERO_LEVEL.otherAppHasMic)
     }
+
+    @Test
+    fun `a held silent recording says why the microphone gave nothing`() {
+        val silent = RecordingProblem.SILENT
+        // A call holds the mic: the live reason is kept after the pause.
+        assertEquals(MicBlock.IN_CALL, RecordingCheck.heldMicBlock(silent, 0, systemSilenced = true, audioMode = 3, otherRecordings = 0, zeroRunSeconds = 0))
+        assertEquals(MicBlock.SILENCED_BY_SYSTEM, RecordingCheck.heldMicBlock(silent, 0, true, 0, 0, 0))
+        // No live reason, but the whole recording read exactly zero.
+        assertEquals(MicBlock.ZERO_LEVEL, RecordingCheck.heldMicBlock(silent, 0, false, 0, 0, 3))
+        // Quiet but not dead, or unmeasured: the general "could not hear anything" text stays.
+        assertNull(RecordingCheck.heldMicBlock(silent, 120, false, 0, 0, 0))
+        assertNull(RecordingCheck.heldMicBlock(silent, null, false, 0, 0, 0))
+        // Too short is never about the microphone.
+        assertNull(RecordingCheck.heldMicBlock(RecordingProblem.TOO_SHORT, 0, true, 3, 1, 20))
+    }
 }
