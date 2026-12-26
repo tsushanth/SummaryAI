@@ -10,6 +10,7 @@
  *
  * Nothing here throws: a push is a courtesy, and the Recall webhook that triggers it must never fail because of it.
  */
+import { createHash } from 'node:crypto';
 import { GoogleAuth } from 'google-auth-library';
 import { supabaseAdmin } from '../lib/supabase.js';
 
@@ -86,24 +87,66 @@ export function setPushClient(c: PushClient | null | undefined): void {
   warnedMissing = false;
 }
 
+/**
+ * Why a notice reached no device, for notif_failed: no token on file (no_token), the token lookup failed (token_lookup),
+ * FCM said the token is dead (invalid_token, the token is then deleted), FCM refused it (fcm_error), the request threw or
+ * timed out (send_error), the server has no FCM key (disabled), or there was no name for the approved text (no_label).
+ */
+export type NotifFailReason = 'no_token' | 'token_lookup' | 'invalid_token' | 'fcm_error' | 'send_error' | 'disabled' | 'no_label';
+
+/**
+ * One row per device per notice in activation_events (names notif_sent / notif_failed, migration 053): the notice's type
+ * and, for a failure, the reason. No token, title or text. Never throws and never holds up the caller's result.
+ */
+export async function recordNotif(
+  name: 'notif_sent' | 'notif_failed',
+  userId: string,
+  kind: string,
+  reason?: NotifFailReason
+): Promise<void> {
+  try {
+    const { error } = await supabaseAdmin.from('activation_events').insert({
+      anon_id: `push-${createHash('sha256').update(userId).digest('hex').slice(0, 32)}`,
+      user_id: userId,
+      name,
+      platform: 'server',
+      props: { kind: /^[a-z_]{1,40}$/.test(kind) ? kind : 'other', ...(reason ? { reason } : {}) },
+    });
+    if (error) console.error(`${TAG} ${name} not stored: ${error.code ?? 'error'}`);
+  } catch {
+    console.error(`${TAG} ${name} not stored`);
+  }
+}
+
 /** Send to every device of the user. Dead tokens are deleted. Returns the number of devices reached. */
 export async function sendToUser(userId: string, data: Record<string, string>): Promise<number> {
+  const kind = data.type || 'other';
   const c = pushClient();
-  if (!c) return 0;
+  if (!c) {
+    await recordNotif('notif_failed', userId, kind, 'disabled');
+    return 0;
+  }
   const { data: rows, error } = await supabaseAdmin.from('push_tokens').select('token').eq('user_id', userId);
   if (error) {
     console.error(`${TAG} token lookup failed: ${error.message}`);
+    await recordNotif('notif_failed', userId, kind, 'token_lookup');
     return 0;
   }
+  const tokens = (rows ?? []) as Array<{ token: string }>;
+  if (!tokens.length) await recordNotif('notif_failed', userId, kind, 'no_token');
   let reached = 0;
-  for (const { token } of (rows ?? []) as Array<{ token: string }>) {
+  for (const { token } of tokens) {
     let result: PushResult;
+    let threw = false;
     try {
       result = await c.send(token, data);
     } catch (e) {
       console.error(`${TAG} send failed: ${e instanceof Error ? e.message : e}`);
       result = 'failed';
+      threw = true;
     }
+    if (result === 'sent') await recordNotif('notif_sent', userId, kind);
+    else await recordNotif('notif_failed', userId, kind, result === 'invalid_token' ? 'invalid_token' : threw ? 'send_error' : 'fcm_error');
     if (result === 'sent') reached++;
     if (result === 'invalid_token') {
       const { error: delError } = await supabaseAdmin.from('push_tokens').delete().eq('token', token);
@@ -223,12 +266,18 @@ export async function notifySummaryReady(
   userId: string
 ): Promise<'sent' | 'no_devices' | 'no_label' | 'disabled' | 'failed'> {
   try {
-    if (!pushClient()) return 'disabled';
+    if (!pushClient()) {
+      await recordNotif('notif_failed', userId, SUMMARY_READY_PUSH, 'disabled');
+      return 'disabled';
+    }
     const { data: rec } = await supabaseAdmin.from('recordings').select('id, title').eq('id', recordingId).maybeSingle();
     const { data: meeting } = await supabaseAdmin
       .from('meetings').select('id, title, platform').eq('recording_id', recordingId).maybeSingle();
     const label = summaryLabel(meeting as { title?: string | null; platform?: string | null } | null, (rec as { title?: string | null } | null)?.title);
-    if (!label) return 'no_label';
+    if (!label) {
+      await recordNotif('notif_failed', userId, SUMMARY_READY_PUSH, 'no_label');
+      return 'no_label';
+    }
     const reached = await sendToUser(userId, {
       type: SUMMARY_READY_PUSH,
       recording_id: recordingId,

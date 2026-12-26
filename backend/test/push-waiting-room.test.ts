@@ -216,3 +216,31 @@ describe('summary-ready push', () => {
     expect(sent).toEqual([]);
   });
 });
+
+describe('notif_sent / notif_failed rows', () => {
+  const notifRows = () => db.rows('activation_events').filter((r: { name: string }) => r.name.startsWith('notif_'));
+
+  it('one notif_sent per device reached, with the type and no token or text', async () => {
+    const { rec } = seed();
+    expect(await push.notifySummaryReady(rec.id, 'u1')).toBe('sent');
+    const rows = notifRows();
+    expect(rows.map((r: { name: string }) => r.name)).toEqual(['notif_sent', 'notif_sent']);
+    expect(rows[0]).toMatchObject({ user_id: 'u1', platform: 'server', props: { kind: 'summary_ready' } });
+    expect(JSON.stringify(rows)).not.toContain(TOKEN_A);
+    expect(JSON.stringify(rows)).not.toContain('Weekly sync');
+  });
+
+  it('notif_failed with the reason: no token, no name, a dead token', async () => {
+    const lone = db.seed('recordings', { status: 'completed', title: 'Solo' });
+    expect(await push.notifySummaryReady(lone.id, 'nobody')).toBe('no_devices');
+    expect(notifRows().at(-1)).toMatchObject({ name: 'notif_failed', props: { kind: 'summary_ready', reason: 'no_token' } });
+    const unnamed = db.seed('recordings', { status: 'completed', title: null });
+    expect(await push.notifySummaryReady(unnamed.id, 'u1')).toBe('no_label');
+    expect(notifRows().at(-1)).toMatchObject({ name: 'notif_failed', props: { reason: 'no_label' } });
+    db.seed('push_tokens', { token: TOKEN_A, user_id: 'u3', platform: 'android' });
+    push.setPushClient({ send: async () => 'invalid_token' });
+    expect(await push.sendToUser('u3', { type: 'summary_ready' })).toBe(0);
+    expect(notifRows().at(-1)).toMatchObject({ name: 'notif_failed', props: { reason: 'invalid_token' } });
+    expect(db.rows('push_tokens').filter((r: { user_id: string }) => r.user_id === 'u3')).toHaveLength(0);
+  });
+});
