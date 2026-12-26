@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 03:00 UTC Android 1.7.41 (94): Play production 100% (main 2337e37d, tag play/1.7.41-94)
+
+- Production committed `completed` (100%) through the Android Publisher API, edit 13683787895630926916; read back: production holds only 1.7.41 (94) completed, notes "Improvements and fixes." (replaces 1.7.40 / 93).
+- Contents: #310. Upload: a direct Storage PUT that breaks without an HTTP answer gets one direct try, then goes through the backend relay `PUT /api/uploads/relay` (v107); Storage 5xx still retried directly; a cancel is never relayed. Silent hold at Stop: when the reason is known (call/other app holds the mic, or level exactly zero) the dialog uses the existing owner-approved live-warning strings (12-23); no new strings. Compile fix on the branch: the relay client adds the auth interceptor with `interceptors().add(0, ...)`.
+- AAB built from branch 873c9835 (android tree 7f0f693d = main 2337e37d android tree), R8 on, no READ_MEDIA_*, sha256 `74dc5f44cb7a32ab344f641383f87a2b1012c1e83d977ce427205a297071781c`, copy `~/Documents/MeetingMind-releases/1.7.41-94/app-release.aab`. `:app:testDebugUnitTest` passed (incl. new UploadRelayFallbackTest).
+- Phone test (S22, .prtest, synthetic `+mmsynth` account): 39 s recording uploaded by the direct path and processed; an under-10 s recording was held with the existing "That was very short" dialog; notification permission asked at the first stop. NOT tested on the phone: the relay fallback itself (needs a network that stalls the Storage host) and the new silent-hold reasons (need a call/other app on the mic or a dead mic); both are unit-tested.
+
 ## 2026-12-26 00:50 UTC Backend v109: notif_sent / notif_failed rows (#311)
 
 - Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `cf5ff1e4` (deployed `backend/` tree e6983620 = main's). v108 -> v109, image `registry.fly.io/summary-ai-backend:deployment-01MAQX51B5EQ3EPW48VKS77R1E`. No secret changes. /health 200.
