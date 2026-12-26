@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 00:50 UTC Backend v109: notif_sent / notif_failed rows (#311)
+
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `cf5ff1e4` (deployed `backend/` tree e6983620 = main's). v108 -> v109, image `registry.fly.io/summary-ai-backend:deployment-01MAQX51B5EQ3EPW48VKS77R1E`. No secret changes. /health 200.
+- Database: migration `053_notif_events` (activation_events names notif_sent, notif_failed) applied via the Supabase management API before the deploy and read back. Rollback `supabase/rollbacks/053_notif_events_down.sql` (names stay allowed).
+- Changed: every push notice (summary_ready, bot_waiting_room) writes one activation_events row per device: notif_sent, or notif_failed with props.reason (no_token, token_lookup, invalid_token, fcm_error, send_error, disabled, no_label). props.kind = notice type. No token, title or text. Push payload unchanged (1.7.40 clients unaffected).
+- Verified live: summary_ready for a test account recording reached 15 devices -> 15 notif_sent rows (test-marked by the database); a send to the uninstalled prtest install's token -> notif_failed reason invalid_token and the token deleted.
+- Rollback: `flyctl releases rollback v108 -a summary-ai-backend`.
+
 ## 2026-12-26 00:30 UTC Android 1.7.40 (93): Play production 100% (main 3def611a, tag play/1.7.40-93)
 
 - Production committed `completed` (100%) through the Android Publisher API, edit 14518804308551324805; read back: production holds only 1.7.40 (93) completed, notes "Improvements and fixes." (replaces 1.7.39 / 92).
