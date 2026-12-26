@@ -17,6 +17,11 @@ export const ACTIVATION_EVENT_NAMES = [
   'summary_viewed',
   'sample_viewed',
   'upload_chosen',
+  // Feature use (migration 054): the app sends these with counts only, never the query, question or to-do text.
+  'todo_opened',
+  'search_used',
+  'ask_all_used',
+  'live_caption_started',
 ] as const;
 export type ActivationEventName = (typeof ACTIVATION_EVENT_NAMES)[number];
 const NAME_SET = new Set<string>(ACTIVATION_EVENT_NAMES);

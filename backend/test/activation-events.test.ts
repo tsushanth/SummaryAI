@@ -55,7 +55,7 @@ beforeEach(() => { outreachOn = false; insertResult = undefined; signups = []; e
 
 describe('allow-list and validation', () => {
   it('has exactly the nine contract names', () => {
-    expect([...ACTIVATION_EVENT_NAMES].sort()).toEqual(['first_recording_done', 'first_recording_started', 'landed', 'record_clicked', 'sample_viewed', 'signup_done', 'signup_started', 'summary_viewed', 'upload_chosen']);
+    expect([...ACTIVATION_EVENT_NAMES].sort()).toEqual(['ask_all_used', 'first_recording_done', 'first_recording_started', 'landed', 'live_caption_started', 'record_clicked', 'sample_viewed', 'search_used', 'signup_done', 'signup_started', 'summary_viewed', 'todo_opened', 'upload_chosen']);
   });
   it('accepts every allowed name with 204 and stores one row each', async () => {
     for (const name of ACTIVATION_EVENT_NAMES) expect((await post('/events', { anon_id: ANON, name })).status).toBe(204);
@@ -176,10 +176,15 @@ describe('migration file', () => {
     expect(sql).toMatch(/alter table activation_events enable row level security/);
     expect(sql).toMatch(/alter table signup_attribution enable row level security/);
     expect(sql).not.toMatch(/create policy/i);
-    for (const n of ACTIVATION_EVENT_NAMES) expect(sql).toContain(`'${n}'`);
   });
   it('has a rollback', () => {
     expect(fs.existsSync(path.join(__dirname, '../supabase/rollbacks/027_activation_events_down.sql'))).toBe(true);
+  });
+  it('the latest name constraint (054) allows every event the route accepts, and keeps the older names', () => {
+    const latest = fs.readFileSync(path.join(__dirname, '../supabase/migrations/054_feature_events.sql'), 'utf8');
+    for (const n of ACTIVATION_EVENT_NAMES) expect(latest).toContain(`'${n}'`);
+    for (const n of ['phone_step', 'bot_plan_step', 'next_meeting_step', 'calendar_step', 'join_meeting_step', 'notif_sent', 'notif_failed']) expect(latest).toContain(`'${n}'`);
+    expect(fs.existsSync(path.join(__dirname, '../supabase/rollbacks/054_feature_events_down.sql'))).toBe(true);
   });
 });
 

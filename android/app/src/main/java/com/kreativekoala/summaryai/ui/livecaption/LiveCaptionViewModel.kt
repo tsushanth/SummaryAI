@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.livecaption
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.service.LiveSpeechRecognizer
@@ -60,7 +61,10 @@ class LiveCaptionViewModel @Inject constructor(
             // The meeting language picker when set, else the phone's default locale (see LiveCaptionLanguage).
             viewModelScope.launch {
                 val tag = recognizer.pickerLanguageTag()
-                if (!recognizer.isRunning.value) recognizer.start(languageTag = tag)
+                if (!recognizer.isRunning.value) {
+                    recognizer.start(languageTag = tag)
+                    FeatureEvents.track(FeatureEvents.LIVE_CAPTION_STARTED)
+                }
             }
         }
     }
