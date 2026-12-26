@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 00:30 UTC Android 1.7.40 (93): Play production 100% (main 3def611a, tag play/1.7.40-93)
+
+- Production committed `completed` (100%) through the Android Publisher API, edit 14518804308551324805; read back: production holds only 1.7.40 (93) completed, notes "Improvements and fixes." (replaces 1.7.39 / 92).
+- Contents: #305 summary-ready notification (shows the owner-approved "Your meeting summary is ready" / "\"{meeting title}\": summary and action items are in. Tap to read." from the v108 `summary_ready` push; only while the app is not in front and the switch is on), notification permission asked once at the first recording stop, Settings switch under Appearance, events `notif_shown` / `notif_opened` / `notif_permission` / `notif_setting` (names and parameters only). Also carries the FC change #306.
+- AAB built from be4608a2 (android tree 5a0fefaf = main 3def611a android tree), R8 on, sha256 `8c9bc3d2b8f7afa6f8105977ce18d58354c00230ef5aeb99d1bd8172af2c871c`, copy `~/Documents/MeetingMind-releases/1.7.40-93/app-release.aab`. Unit tests passed.
+- Phone test (S22, prtest build): permission dialog at the first Stop; server push shown with the approved text and the meeting title; tap opened the recording with its summary; Settings switch present.
+
 ## 2026-12-25 23:58 UTC Backend v108: summary-ready push (#307)
 - `summary-ai-backend` v108, image `registry.fly.io/summary-ai-backend:deployment-01MAQSNF7P3SMWQKHEM4XS0B3V`, `flyctl deploy --remote-only` from a clean detached checkout of origin/main `d8ddd8c6` (`backend/` tree 28de7f48; only #307 in `backend/` since v107). No secret, `fly.toml` or schema change. `/health` 200.
 - After a summary is stored, the server sends a data-only FCM push type `summary_ready` (recording_id, meeting_id, meeting_label = meeting title > recording title > platform name; no push without a label). The app builds the owner-approved text "Your meeting summary is ready" / "\"{meeting title}\": summary and action items are in. Tap to read." from Android 1.7.40 (93, PR #305). Older apps ignore the type, so nothing changes for users until then.
