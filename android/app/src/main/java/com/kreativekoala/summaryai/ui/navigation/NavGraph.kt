@@ -171,6 +171,7 @@ fun MeetingMindNavGraph(
         }
     }
 
+    val latestEmailMissing by androidx.compose.runtime.rememberUpdatedState(emailMissing)
     val guest = FirstRunRouting.isGuest(isAuthenticated, hasCompletedOnboarding)
     LaunchedEffect(guest) { if (guest) onGuestStarted() }
 
@@ -336,7 +337,9 @@ fun MeetingMindNavGraph(
                 AuthScreen(
                     onAuthSuccess = {
                         navController.navigate(
-                            FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, emailMissing)
+                            // Read at the moment of success: a record-first guest had no account (so no email) when this
+                            // screen was composed, and a stale value would send them to the email screen.
+                            FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, latestEmailMissing)
                         ) {
                             popUpTo(Screen.Auth.route) { inclusive = true }
                             launchSingleTop = true
