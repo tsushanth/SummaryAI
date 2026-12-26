@@ -2,6 +2,12 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 ~22:45 UTC Backend v111: output-language names for 35 more Android languages (#319)
+
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `ef40669f` (deployed `backend/` tree b17b46ab = main's). v110 -> v111, image `registry.fly.io/summary-ai-backend:deployment-01MAT844JKCZ8GP236GTFSFGED`. No secret changes, no migration. /health 200.
+- Changed: `LANGUAGE_NAMES` in `backend/src/lib/outputLanguage.ts` names the 35 Android UI languages from the 12-06 translation waves (af ... zu), so an explicit output language in one of them is written in that language instead of following the content. Fixes the one failing backend test (output-language drift guard). `vitest run` 2023/2023 pass.
+- Rollback: `flyctl releases rollback v110 -a summary-ai-backend`.
+
 ## 2026-12-26 ~22:30 UTC Android 1.7.42 (95): feature events, Play production 100% (main 2ba441fb)
 
 - Production committed `completed` (100%), edit 08577261707900797792; read back: production holds only 1.7.42 (95), notes "Improvements and fixes.".
