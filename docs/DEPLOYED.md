@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 19:13 UTC Backend v110: feature use events accepted (#316)
+
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `e96bcd02` (deployed `backend/` tree eaa84c85 = main's). v109 -> v110, image `registry.fly.io/summary-ai-backend:deployment-01MASW9RBH0WVGKNEAA9C2DFHF`. No secret changes. /health 200. claudevin deploy-notes: nothing waiting.
+- Database: migration `054_feature_events` (activation_events names todo_opened, search_used, ask_all_used, live_caption_started) applied via the Supabase management API before the deploy and read back. Rollback `supabase/rollbacks/054_feature_events_down.sql` (names stay allowed).
+- Changed: POST /api/activation/events accepts the four names (counts only, same sanitizer). Sent by Android 1.7.42 (95). Verified live: a probe todo_opened was stored (test-marked, automated agent) and then deleted.
+- Rollback: `flyctl releases rollback v109 -a summary-ai-backend`.
+
 ## 2026-12-26 03:00 UTC Android 1.7.41 (94): Play production 100% (main 2337e37d, tag play/1.7.41-94)
 
 - Production committed `completed` (100%) through the Android Publisher API, edit 13683787895630926916; read back: production holds only 1.7.41 (94) completed, notes "Improvements and fixes." (replaces 1.7.40 / 93).
