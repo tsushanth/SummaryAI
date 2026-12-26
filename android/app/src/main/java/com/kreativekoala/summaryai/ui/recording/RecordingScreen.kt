@@ -80,6 +80,19 @@ fun RecordingScreen(
         micDenied = !granted
     }
 
+    // Android 13+: the "summary is ready" push needs this permission. Asked once, at the first Stop (not at launch).
+    val notifContext = androidx.compose.ui.platform.LocalContext.current
+    val notifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted -> com.kreativekoala.summaryai.push.SummaryPushNotifications.permissionResult(notifContext, granted, "first_stop") }
+    val stopAndAsk: () -> Unit = {
+        viewModel.stopAndUpload()
+        if (com.kreativekoala.summaryai.push.SummaryPushNotifications.shouldAskAfterSubmit(notifContext)) {
+            com.kreativekoala.summaryai.push.SummaryPushNotifications.markAsked(notifContext)
+            notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
     // Funnel: the first-run prompt is on screen (once per install; the tracker de-dupes).
     val promptVisible = uiState.firstRun && !recordingState.isRecording && !uiState.isUploading
     LaunchedEffect(promptVisible) {
@@ -216,7 +229,7 @@ fun RecordingScreen(
                     onTitleChange = viewModel::updateTitle,
                     onPause = viewModel::pauseRecording,
                     onResume = viewModel::resumeRecording,
-                    onStop = viewModel::stopAndUpload
+                    onStop = stopAndAsk
                 )
             }
         }

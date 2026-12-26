@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">你的会议摘要已就绪</string>
+    <string name="summary_push_body">“%1$s”：摘要和待办事项已生成。点按即可阅读。</string>
+</resources>

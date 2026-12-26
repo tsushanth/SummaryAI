@@ -113,6 +113,23 @@ fun SettingsScreen(
                     currentMode = uiState.themeMode,
                     onModeSelected = viewModel::setThemeMode
                 )
+                HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                // Per-user off switch for the "summary is ready" push (push/SummaryPushNotifications.kt).
+                var summaryPushOn by remember { mutableStateOf(com.kreativekoala.summaryai.push.SummaryPushNotifications.isOn(context)) }
+                SettingsItem(
+                    icon = Icons.Default.Notifications,
+                    title = stringResource(R.string.summary_push_title),
+                    onClick = {
+                        summaryPushOn = !summaryPushOn
+                        com.kreativekoala.summaryai.push.SummaryPushNotifications.setOn(context, summaryPushOn)
+                    },
+                    trailing = {
+                        Switch(checked = summaryPushOn, onCheckedChange = {
+                            summaryPushOn = it
+                            com.kreativekoala.summaryai.push.SummaryPushNotifications.setOn(context, it)
+                        })
+                    }
+                )
             }
 
             // Default summary template
