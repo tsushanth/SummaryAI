@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Ձայնագրել ձերը</string>
     <string name="sample_chat_locked">Ձայնագրեք ձեր հանդիպումը՝ դրա մասին հարցեր տալու համար։</string>
     <string name="sample_badge">Նմուշ, գեղարվեստական</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Ձայնագրությունը պահվեց այս հեռախոսում</string>
+    <string name="guest_saved_line">Գրանցվիր՝ ամփոփումը ստանալու համար։ Մինչ այդ ոչինչ չի վերբեռնվում։</string>
+    <string name="guest_get_summary">Ստանալ ամփոփումը</string>
+    <string name="guest_record_another">Ձայնագրել ևս մեկը</string>
 </resources>

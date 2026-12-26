@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Salvestage enda oma</string>
     <string name="sample_chat_locked">Salvestage oma koosolek, et selle kohta küsimusi esitada.</string>
     <string name="sample_badge">Näidis, väljamõeldud</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Salvestis on sellesse telefoni salvestatud</string>
+    <string name="guest_saved_line">Registreeru, et saada kokkuvõte. Midagi ei laadita üles enne, kui seda teed.</string>
+    <string name="guest_get_summary">Hangi kokkuvõte</string>
+    <string name="guest_record_another">Salvesta veel üks</string>
 </resources>

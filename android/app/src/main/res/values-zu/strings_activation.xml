@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Rekhoda owakho</string>
     <string name="sample_chat_locked">Rekhoda umhlangano wakho ukuze ubuze imibuzo ngawo.</string>
     <string name="sample_badge">Isibonelo, eqanjiwe</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Okuqoshiwe kulondolozwe kule foni</string>
+    <string name="guest_saved_line">Bhalisa ukuze uthole isifinyezo sakho. Akukho okulayishwayo uze ubhalise.</string>
+    <string name="guest_get_summary">Thola isifinyezo</string>
+    <string name="guest_record_another">Qopha okunye</string>
 </resources>

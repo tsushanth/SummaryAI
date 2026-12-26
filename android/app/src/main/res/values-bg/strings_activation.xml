@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Запишете своя</string>
     <string name="sample_chat_locked">Запишете своя среща, за да задавате въпроси за нея.</string>
     <string name="sample_badge">Пример, измислен</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Записът е запазен на този телефон</string>
+    <string name="guest_saved_line">Регистрирай се, за да получиш резюмето си. Нищо не се качва, докато не го направиш.</string>
+    <string name="guest_get_summary">Получи резюме</string>
+    <string name="guest_record_another">Запиши още един</string>
 </resources>

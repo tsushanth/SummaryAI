@@ -9,4 +9,9 @@
     <string name="sample_cta_button">سجّل اجتماعك</string>
     <string name="sample_chat_locked">سجّل اجتماعك الخاص لتتمكن من طرح أسئلة عنه.</string>
     <string name="sample_badge">مثال خيالي</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">تم حفظ التسجيل على هذا الهاتف</string>
+    <string name="guest_saved_line">سجّل للحصول على الملخص. لن يتم رفع أي شيء حتى تقوم بذلك.</string>
+    <string name="guest_get_summary">احصل على الملخص</string>
+    <string name="guest_record_another">تسجيل آخر</string>
 </resources>

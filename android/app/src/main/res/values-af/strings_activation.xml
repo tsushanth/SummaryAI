@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Neem jou eie op</string>
     <string name="sample_chat_locked">Neem jou eie vergadering op om vrae daaroor te vra.</string>
     <string name="sample_badge">Voorbeeld, fiktief</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Opname op hierdie foon gestoor</string>
+    <string name="guest_saved_line">Teken aan om jou opsomming te kry. Niks word opgelaai voordat jy dit doen nie.</string>
+    <string name="guest_get_summary">Kry opsomming</string>
+    <string name="guest_record_another">Neem nog een op</string>
 </resources>

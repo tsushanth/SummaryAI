@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Өөрийнхөө бичлэгийг хийх</string>
     <string name="sample_chat_locked">Асуулт асуухын тулд өөрийн уулзалтыг бичиж аваарай.</string>
     <string name="sample_badge">Жишээ, зохиомол</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Бичлэг энэ утсанд хадгалагдлаа</string>
+    <string name="guest_saved_line">Хураангуйгаа авахын тулд бүртгүүлээрэй. Бүртгүүлэх хүртэл юу ч байршуулагдахгүй.</string>
+    <string name="guest_get_summary">Хураангуй авах</string>
+    <string name="guest_record_another">Дахин бичих</string>
 </resources>

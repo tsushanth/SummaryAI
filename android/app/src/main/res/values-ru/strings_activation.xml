@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Записать свою</string>
     <string name="sample_chat_locked">Запишите собственную встречу, чтобы задавать вопросы по ней.</string>
     <string name="sample_badge">Пример, вымышленный</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Запись сохранена на этом телефоне</string>
+    <string name="guest_saved_line">Зарегистрируйся, чтобы получить сводку. Пока ты этого не сделаешь, ничего не загружается.</string>
+    <string name="guest_get_summary">Получить сводку</string>
+    <string name="guest_record_another">Записать ещё</string>
 </resources>

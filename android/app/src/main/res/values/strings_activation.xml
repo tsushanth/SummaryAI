@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Record your own</string>
     <string name="sample_chat_locked">Record your own meeting to ask questions about it.</string>
     <string name="sample_badge">Sample, fictional</string>
+    <!-- Record-first (2026-12-25): a recording made before sign-up waits on the phone. -->
+    <string name="guest_saved_title">Recording saved on this phone</string>
+    <string name="guest_saved_line">Sign up to get your summary. Nothing is uploaded until you do.</string>
+    <string name="guest_get_summary">Get summary</string>
+    <string name="guest_record_another">Record another</string>
 </resources>

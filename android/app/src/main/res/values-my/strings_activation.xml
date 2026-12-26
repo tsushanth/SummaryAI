@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ကိုယ်တိုင် အသံသွင်းရန်</string>
     <string name="sample_chat_locked">မေးခွန်းများမေးရန် သင့်ကိုယ်ပိုင်အစည်းအဝေးကို အသံသွင်းပါ။</string>
     <string name="sample_badge">နမူနာ၊ စိတ်ကူးယဉ်</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">အသံဖမ်းချက်ကို ဤဖုန်းတွင် သိမ်းထားပြီး</string>
+    <string name="guest_saved_line">အနှစ်ချုပ်ရယူရန် စာရင်းသွင်းပါ။ စာရင်းမသွင်းမချင်း ဘာမှ အပ်လုဒ်မလုပ်ပါ။</string>
+    <string name="guest_get_summary">အနှစ်ချုပ် ရယူရန်</string>
+    <string name="guest_record_another">နောက်တစ်ခု ဖမ်းရန်</string>
 </resources>

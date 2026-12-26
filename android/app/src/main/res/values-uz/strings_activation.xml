@@ -9,4 +9,9 @@
     <string name="sample_cta_button">O\'zingiznikini yozing</string>
     <string name="sample_chat_locked">Savollar berish uchun o\'z yig\'ilishingizni yozib oling.</string>
     <string name="sample_badge">Namuna, xayoliy</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Yozuv shu telefonda saqlandi</string>
+    <string name="guest_saved_line">Xulosani olish uchun roʻyxatdan oʻt. Sen roʻyxatdan oʻtmaguningcha hech narsa yuklanmaydi.</string>
+    <string name="guest_get_summary">Xulosani olish</string>
+    <string name="guest_record_another">Yana yozib olish</string>
 </resources>

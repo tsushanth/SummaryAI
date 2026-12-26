@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Снимите свој</string>
     <string name="sample_chat_locked">Снимите свој састанак да бисте постављали питања о њему.</string>
     <string name="sample_badge">Пример, измишљено</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Снимак је сачуван на овом телефону</string>
+    <string name="guest_saved_line">Региструј се да добијеш резиме. Ништа се не отпрема док то не урадиш.</string>
+    <string name="guest_get_summary">Преузми резиме</string>
+    <string name="guest_record_another">Сними још један</string>
 </resources>

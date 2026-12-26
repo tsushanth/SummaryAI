@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Spela in ditt eget</string>
     <string name="sample_chat_locked">Spela in ditt eget möte för att ställa frågor om det.</string>
     <string name="sample_badge">Exempel, fiktivt</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Inspelningen sparad på den här telefonen</string>
+    <string name="guest_saved_line">Registrera dig för att få din sammanfattning. Inget laddas upp förrän du gör det.</string>
+    <string name="guest_get_summary">Hämta sammanfattning</string>
+    <string name="guest_record_another">Spela in en till</string>
 </resources>

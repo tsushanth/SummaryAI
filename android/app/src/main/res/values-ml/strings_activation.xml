@@ -9,4 +9,9 @@
     <string name="sample_cta_button">സ്വന്തമായി റെക്കോർഡ് ചെയ്യുക</string>
     <string name="sample_chat_locked">ചോദ്യങ്ങൾ ചോദിക്കാൻ നിങ്ങളുടെ സ്വന്തം മീറ്റിംഗ് റെക്കോർഡ് ചെയ്യുക.</string>
     <string name="sample_badge">സാമ്പിൾ, സാങ്കൽപ്പികം</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">റെക്കോർഡിംഗ് ഈ ഫോണിൽ സേവ് ചെയ്തു</string>
+    <string name="guest_saved_line">സംഗ്രഹം ലഭിക്കാൻ സൈൻ അപ്പ് ചെയ്യുക. നിങ്ങൾ സൈൻ അപ്പ് ചെയ്യുന്നതുവരെ ഒന്നും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="guest_get_summary">സംഗ്രഹം നേടുക</string>
+    <string name="guest_record_another">മറ്റൊന്ന് റെക്കോർഡ് ചെയ്യുക</string>
 </resources>

@@ -16,7 +16,15 @@ object FirstRunRouting {
     fun isFirstRun(isAuthenticated: Boolean, hasCompletedOnboarding: Boolean): Boolean =
         isAuthenticated && !hasCompletedOnboarding
 
+    /**
+     * Record-first (owner 2026-12-25): a fresh install with no account opens on Record; sign-up is asked at "Get summary".
+     * Someone who signed out (onboarding was done on this install) gets the sign-in screen as before.
+     */
+    fun isGuest(isAuthenticated: Boolean, hasCompletedOnboarding: Boolean): Boolean =
+        !isAuthenticated && !hasCompletedOnboarding
+
     fun target(isAuthenticated: Boolean, hasCompletedOnboarding: Boolean, emailMissing: Boolean): String = when {
+        isGuest(isAuthenticated, hasCompletedOnboarding) -> Screen.Recording.route
         !isAuthenticated -> Screen.Auth.route
         !hasCompletedOnboarding && emailMissing -> Screen.Onboarding.route
         !hasCompletedOnboarding -> Screen.Recording.route

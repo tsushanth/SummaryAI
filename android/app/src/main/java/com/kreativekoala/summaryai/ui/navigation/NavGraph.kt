@@ -144,6 +144,9 @@ fun MeetingMindNavGraph(
     emailMissing: Boolean = false,
     // Called once when a brand-new signed-in user lands on Record: seeds the sample, marks onboarding done.
     onFirstRunStarted: () -> Unit = {},
+    // Called when a fresh install with no account lands on Record (record-first): first-run prompt and sample, but
+    // onboarding stays not done so the next start still opens on Record.
+    onGuestStarted: () -> Unit = {},
     // Set by the quick-settings tile / home-screen widget; consumed once.
     startRecordingRequested: Boolean = false,
     onStartRecordingHandled: () -> Unit = {},
@@ -168,6 +171,9 @@ fun MeetingMindNavGraph(
         }
     }
 
+    val guest = FirstRunRouting.isGuest(isAuthenticated, hasCompletedOnboarding)
+    LaunchedEffect(guest) { if (guest) onGuestStarted() }
+
     // Tile / widget shortcut: jump to the recording tab once signed in and onboarded.
     LaunchedEffect(startRecordingRequested, isAuthenticated, hasCompletedOnboarding) {
         if (startRecordingRequested && isAuthenticated && hasCompletedOnboarding) {
@@ -188,6 +194,8 @@ fun MeetingMindNavGraph(
         if (isAuthenticated && !hasCompletedOnboarding && currentRoute == Screen.Auth.route) {
             navController.navigate(targetRoute) {
                 popUpTo(Screen.Auth.route) { inclusive = true }
+                // Record-first: Record is already under the sign-in screen; reuse it (and its saved recording).
+                launchSingleTop = true
             }
         }
         // If authenticated and should be on recordings, navigate there from auth or onboarding
@@ -204,8 +212,8 @@ fun MeetingMindNavGraph(
                 }
             }
         }
-        // If not authenticated, navigate to auth
-        else if (!isAuthenticated && currentRoute != Screen.Auth.route && currentRoute != null) {
+        // If not authenticated, navigate to auth (not for record-first guests: they stay on Record until "Get summary")
+        else if (!isAuthenticated && hasCompletedOnboarding && currentRoute != Screen.Auth.route && currentRoute != null) {
             android.util.Log.i("NavGraph", "Navigating to auth (not authenticated)")
             navController.navigate(Screen.Auth.route) {
                 popUpTo(0) { inclusive = true }
@@ -331,6 +339,7 @@ fun MeetingMindNavGraph(
                             FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, emailMissing)
                         ) {
                             popUpTo(Screen.Auth.route) { inclusive = true }
+                            launchSingleTop = true
                         }
                     }
                 )
@@ -408,7 +417,10 @@ fun MeetingMindNavGraph(
                         navController.navigate(Screen.RecordingDetail.createRoute(SampleMeeting.ID))
                     },
                     onJoinMeeting = { navController.navigate(Screen.JoinMeeting.route) },
-                    showAsTab = true
+                    showAsTab = true,
+                    isAuthenticated = isAuthenticated,
+                    // Pushed on top of Record, so Back (or a failed sign-in) returns to the saved recording.
+                    onSignUp = { navController.navigate(Screen.Auth.route) { launchSingleTop = true } }
                 )
             }
 
