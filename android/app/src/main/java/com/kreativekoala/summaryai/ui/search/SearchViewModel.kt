@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.search
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.data.repository.OrganizeRepository
@@ -37,6 +38,9 @@ class SearchViewModel @Inject constructor(
         const val PAGE_SIZE = 50
         const val MAX_PAGES = 6
     }
+
+    /** One search_used row per Search screen visit. */
+    private var searchReported = false
 
     init {
         loadAllRecordings()
@@ -97,6 +101,10 @@ class SearchViewModel @Inject constructor(
             organizeRepository.search(query.trim()).getOrNull().orEmpty()
         } else emptyList()
         val results = mergeSearchResults(query, all, hits)
+        if (!searchReported) {
+            searchReported = true
+            FeatureEvents.track(FeatureEvents.SEARCH_USED, "results" to results.size)
+        }
 
         _uiState.value = _uiState.value.copy(results = results)
     }

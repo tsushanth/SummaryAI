@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.todos
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -52,7 +53,10 @@ class TodosViewModel @Inject constructor(
      * the backend makes from a recording's action items after the summary. After the first load the list stays on
      * screen while it reloads.
      */
-    fun onShown() = loadTodos(quiet = true)
+    fun onShown() {
+        FeatureEvents.track(FeatureEvents.TODO_OPENED)
+        loadTodos(quiet = true)
+    }
 
     fun setFilter(filter: TodoFilter) {
         _uiState.value = _uiState.value.copy(filter = filter)
