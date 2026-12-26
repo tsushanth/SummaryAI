@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-26 ~22:30 UTC Android 1.7.42 (95): feature events, Play production 100% (main 2ba441fb)
+
+- Production committed `completed` (100%), edit 08577261707900797792; read back: production holds only 1.7.42 (95), notes "Improvements and fixes.".
+- Contents: #315. activation_events rows through the existing RecordSteps path (anonymous id, test mark, device tags): todo_opened, search_used (results count), ask_all_used (answered true/false), live_caption_started. No query/question/caption/to-do text, no new strings. Server side: v110 (#316, migration 054).
+- AAB built from a detached checkout of main 2ba441fb (R8 on), sha256 d934b97b984597042f79e0957459341a781ba6ff39b3a9dcd11a93a000a6d0b7, copy ~/Documents/MeetingMind-releases/1.7.42-95/. `:app:testDebugUnitTest` passed.
+- Phone test (Pixel 9, .prtest, mmprtest account): search_used results=2, ask_all_used answered=true, live_caption_started stored (test-marked). Not phone-tested: todo_opened (To-dos screen not reached from the Recordings tab in this build's navigation; one line in TodosViewModel.onShown).
+- Rollback: ship a build from main before #315 with the next versionCode.
+
 ## 2026-12-26 19:13 UTC Backend v110: feature use events accepted (#316)
 
 - Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `e96bcd02` (deployed `backend/` tree eaa84c85 = main's). v109 -> v110, image `registry.fly.io/summary-ai-backend:deployment-01MASW9RBH0WVGKNEAA9C2DFHF`. No secret changes. /health 200. claudevin deploy-notes: nothing waiting.
