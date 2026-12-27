@@ -7,6 +7,7 @@ import { autoCreateTodosFromActionItems } from './actionItemTodos.js';
 import { notifySummaryReady } from './pushNotifications.js';
 import { noteRecordingCompleted } from './outreachActivation.js';
 import { isTestAccount } from './testTraffic.js';
+import { isGuestHolder } from './guestSummary.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { downloadStoredRecording } from '../lib/recordingFile.js';
@@ -330,6 +331,10 @@ async function processRecordingAsync(
     }
 
     console.log(`[Processing] ${jobId}: Completed successfully, status updated to 'completed'`);
+
+    // A guest recording (owned by the guest holder until sign-up) gets none of the per-account steps below: no to-dos,
+    // push or activation for the holder. Claiming it runs the to-dos and activation for the new owner (routes/guest.ts).
+    if (await isGuestHolder(recording.user_id ?? userId)) return;
 
     noteRecordingResult(userId, null);
 

@@ -19,6 +19,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import subscriptionsRoutes from './subscriptions.js';
 import attributionRoutes from './attribution.js';
 import activationRoutes from './activation.js';
+import guestRoutes from './guest.js';
 import botAllowanceRoutes from './botAllowance.js';
 import offersRoutes from './offers.js';
 import pushTokensRoutes from './pushTokens.js';
@@ -66,6 +67,9 @@ router.use('/api/attribution', attributionRoutes);
 
 // Activation funnel (flag ACTIVATION_EVENTS_ENABLED, off by default; events are anonymous, attribution authenticates itself)
 router.use('/api/activation', activationRoutes);
+
+// Guest first summary: one recording per device before sign-up (guest token; limits in services/guestSummary.ts)
+router.use('/api/guest', guestRoutes);
 
 // Calendar OAuth callback (no auth required - browser redirect)
 router.use('/api/calendar', calendarCallbackRouter);

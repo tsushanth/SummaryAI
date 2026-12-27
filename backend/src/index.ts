@@ -191,6 +191,9 @@ async function startServer(): Promise<void> {
     // Uploads created but never completed (0 s taps): status 'uploading' forever. Marks them failed; never deletes.
     import('./services/abandonedUploadRecovery.js').then(m => m.startAbandonedUploadSweepLoop())
       .catch(e => { console.error('[AbandonedUploads] init failed:', e); reportLoopInitFailure('AbandonedUploads'); });
+    // Guest first summary: deletes guest recordings 24 h after upload unless claimed (services/guestSummary.ts).
+    import('./services/guestSummary.js').then(m => m.startGuestSweepLoop())
+      .catch((e) => { console.error('[Guest] sweep init failed:', e); reportLoopInitFailure('GuestSweep'); });
     // Finishes account deletions whose Recall/Twilio/storage cleanup failed the first time (ledger-driven, backoff).
     import('./services/accountPurgeAdapters.js').then(m => m.startAccountPurgeRetryLoop())
       .catch(e => { console.error('[AccountPurge] init failed:', e); reportLoopInitFailure('AccountPurgeRetry'); });
