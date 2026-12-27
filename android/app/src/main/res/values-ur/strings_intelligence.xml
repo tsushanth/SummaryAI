@@ -29,13 +29,13 @@
     <string name="followup_email_copied">ای میل کاپی ہو گئی</string>
     <string name="followup_email_send">بھیجیں</string>
     <string name="followup_email_no_app">کوئی ای میل ایپ نہیں ملی</string>
-    <string name="action_items_to_todos">میرے ٹو ڈوز میں شامل کریں</string>
+    <string name="action_items_to_todos">ایکشن آئٹمز میں شامل کریں</string>
     <string name="action_items_to_todos_adding">شامل کیا جا رہا ہے…</string>
     <string name="action_items_to_todos_added">%1$d آپ کے ٹو ڈوز میں شامل کر دیے گئے</string>
     <string name="action_items_to_todos_added_skipped">%1$d آپ کے ٹو ڈوز میں شامل کر دیے گئے (%2$d پہلے سے موجود ہیں)</string>
     <string name="action_items_to_todos_none_new">تمام ایکشن آئٹمز پہلے ہی آپ کے ٹو ڈوز میں موجود ہیں</string>
     <string name="action_items_to_todos_failed">ایکشن آئٹمز ٹو ڈوز میں شامل نہیں ہو سکے</string>
-    <string name="action_items_view_todos">میرے ٹو ڈوز میں دیکھیں</string>
+    <string name="action_items_view_todos">ایکشن آئٹمز میں دیکھیں</string>
     <string name="chat_all_meetings">تمام میٹنگز میں پوچھیں</string>
     <string name="chat_all_meetings_title">اپنی میٹنگز سے پوچھیں</string>
     <string name="chat_all_meetings_placeholder">مثلاً: قیمتوں کے بارے میں ہم نے کیا فیصلہ کیا؟</string>

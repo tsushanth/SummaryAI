@@ -184,8 +184,8 @@ fun SummaryIntelligenceCard(
 }
 
 /**
- * "Add to my todos" button shown under the summary's action items. Once the recording has to-dos ([actionItemTodosAt]
- * set by the backend, or a press in this session found some) it reads "View in my todos" and calls [onViewTodos].
+ * "Add to Action Items" button shown under the summary's action items. Once the recording has to-dos ([actionItemTodosAt]
+ * set by the backend, or a press in this session found some) it reads "View in Action Items" and calls [onViewTodos].
  * Result messages are shown by [SummaryIntelligenceCard], which must be on screen alongside it (it owns the event
  * collector).
  */

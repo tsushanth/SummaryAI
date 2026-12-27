@@ -35,7 +35,7 @@ import java.util.concurrent.Executors
 
 /**
  * Backend v97 makes to-dos from the action items automatically and stamps `recordings.action_item_todos_at`; a press
- * after that creates nothing. The button then reads "View in my todos" and opens the to-dos.
+ * after that creates nothing. The button then reads "View in Action Items" and opens the to-dos.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ActionItemsButtonStateTest {

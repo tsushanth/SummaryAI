@@ -29,13 +29,13 @@
     <string name="followup_email_copied">အီးမေးလ် ကူးယူပြီးပါပြီ</string>
     <string name="followup_email_send">ပို့ရန်</string>
     <string name="followup_email_no_app">အီးမေးလ် အက်ပ် မတွေ့ပါ</string>
-    <string name="action_items_to_todos">ကျွန်ုပ်၏ todo များသို့ ထည့်ရန်</string>
+    <string name="action_items_to_todos">လုပ်ဆောင်ရန်များသို့ ထည့်ရန်</string>
     <string name="action_items_to_todos_adding">ထည့်နေသည်…</string>
     <string name="action_items_to_todos_added">သင့် todo များထဲသို့ %1$d ခု ထည့်ပြီးပါပြီ</string>
     <string name="action_items_to_todos_added_skipped">သင့် todo များထဲသို့ %1$d ခု ထည့်ပြီးပါပြီ (%2$d ခု ရှိပြီးသား)</string>
     <string name="action_items_to_todos_none_new">လုပ်ဆောင်ရန် အချက်အားလုံး သင့် todo များထဲတွင် ရှိပြီးသားဖြစ်သည်</string>
     <string name="action_items_to_todos_failed">လုပ်ဆောင်ရန် အချက်များကို todo များထဲသို့ ထည့်၍ မရပါ</string>
-    <string name="action_items_view_todos">ကျွန်ုပ်၏ todo များတွင် ကြည့်ရန်</string>
+    <string name="action_items_view_todos">လုပ်ဆောင်ရန်များတွင် ကြည့်ရန်</string>
     <string name="chat_all_meetings">အစည်းအဝေးအားလုံးတွင် မေးရန်</string>
     <string name="chat_all_meetings_title">သင့်အစည်းအဝေးများကို မေးရန်</string>
     <string name="chat_all_meetings_placeholder">ဥပမာ - စျေးနှုန်းအကြောင်း ကျွန်ုပ်တို့ ဘာဆုံးဖြတ်ခဲ့လဲ။</string>

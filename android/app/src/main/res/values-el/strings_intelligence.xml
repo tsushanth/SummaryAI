@@ -29,13 +29,13 @@
     <string name="followup_email_copied">Το email αντιγράφηκε</string>
     <string name="followup_email_send">Αποστολή</string>
     <string name="followup_email_no_app">Δεν βρέθηκε εφαρμογή email</string>
-    <string name="action_items_to_todos">Προσθήκη στη λίστα ενεργειών μου</string>
+    <string name="action_items_to_todos">Προσθήκη στις Ενέργειες</string>
     <string name="action_items_to_todos_adding">Προσθήκη…</string>
     <string name="action_items_to_todos_added">Προστέθηκαν στη λίστα ενεργειών σου: %1$d</string>
     <string name="action_items_to_todos_added_skipped">Προστέθηκαν στη λίστα ενεργειών σου: %1$d (%2$d υπήρχαν ήδη)</string>
     <string name="action_items_to_todos_none_new">Όλες οι ενέργειες υπάρχουν ήδη στη λίστα ενεργειών σου</string>
     <string name="action_items_to_todos_failed">Δεν ήταν δυνατή η προσθήκη των ενεργειών στη λίστα ενεργειών</string>
-    <string name="action_items_view_todos">Προβολή στη λίστα ενεργειών μου</string>
+    <string name="action_items_view_todos">Προβολή στις Ενέργειες</string>
     <string name="chat_all_meetings">Ρώτα σε όλες τις συσκέψεις</string>
     <string name="chat_all_meetings_title">Ρώτα τις συσκέψεις σου</string>
     <string name="chat_all_meetings_placeholder">π.χ. Τι αποφασίσαμε για την τιμολόγηση;</string>
