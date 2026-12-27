@@ -2,6 +2,16 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~08:30 UTC Android 1.7.47 (100): Action Items button shows View once the automatic to-dos exist + pop-up reword, Play production 100% (main 1ff1c413)
+
+- Production committed `completed` (100%), edit 14783814370811905413; read back: production holds only 1.7.47 (100).
+- Cause of the button bug: the backend adds a recording's action items to Action Items on its own (`autoCreateTodosFromActionItems`, owner decision 2026-12-16, intended, not a duplicate), but it runs un-awaited after the recording is marked `completed`. The app's first completed fetch had `action_item_todos_at` still null, so the button read "Add to Action Items" and a tap gave the "already in" pop-up.
+- Fix (app only, no backend deploy): new `ActionItemTodosRecheck` re-fetches the recording at 1.5/3/5/8 s after processing ends (or on opening a recording that ended within 15 min) while it is completed, has action items and no stamp; once the stamp appears the existing logic shows "View in Action Items". Unit test `ActionItemTodosRecheckTest`. Existing strings only.
+- Pop-up reword (owner-approved, all 76 locales with each locale's Action Items term): `action_items_to_todos_failed` "Couldn't add to Action Items. Please try again.", `action_items_to_todos_none_new` "These are already in Action Items". The two "Added" pop-ups unchanged.
+- AAB built from branch head (android tree 52bae742 = main 1ff1c413 android tree), R8 on, upload key; full `testDebugUnitTest` passed. Bundle checked: versionCode 100, 76 locale values per reworded string.
+- Phone test (Pixel 9, .prtest, synthetic example.com account): fresh 1:10 recording with 5 action items showed "View in Action Items" with no Add tap; View opened the Action Items screen with the 5 items. Test recording deleted afterwards.
+- Rollback: ship a build from main before #334 with the next versionCode.
+
 ## 2026-12-27 ~07:15 UTC Android 1.7.46 (99): add-to-Action-Items pop-ups say "Action Items", Play production 100% (main 45dc41ca)
 
 - Production committed `completed` (100%), edit 07097736646732113411; read back: production holds only 1.7.46 (99), notes "Improvements and fixes.".
