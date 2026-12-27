@@ -33,9 +33,11 @@ test('invite links, other platforms, look-alike hosts and non-URLs do not warn',
   }
 });
 
-test('the default is the next quarter hour from the given moment, rolling over the hour and the day', () => {
-  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 18, 32, 15)), { date: '2026-11-23', time: '18:45' });
-  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 23, 50)), { date: '2026-11-24', time: '00:00' });
+test('the default is now, to the minute (not rounded up to the next quarter hour)', () => {
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 11, 26, 21, 3, 13)), { date: '2026-12-26', time: '21:03' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 18, 32, 59)), { date: '2026-11-23', time: '18:32' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 23, 59, 30)), { date: '2026-11-23', time: '23:59' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 0, 5, 7, 0)), { date: '2026-01-05', time: '07:00' });
 });
 
 test('it does not modify the date it is given', () => {

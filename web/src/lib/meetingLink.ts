@@ -24,13 +24,15 @@ export function zoomLinkWarning(url: string): string | null {
   return parsed.searchParams.get('pwd') ? null : ZOOM_NO_PASSCODE_WARNING;
 }
 
-/** The next quarter hour, as local date and time input values (toISOString() is UTC and gave tomorrow's date in the evening). */
+/**
+ * Now (to the minute), as local date and time input values (toISOString() is UTC and gave tomorrow's date in the evening).
+ * Not the next quarter hour: a user adding the meeting they are in got 9:15 at 9:03 and the bot waited until then (12-26).
+ * The backend sends the bot immediately for a start that is past or at most 5 minutes away.
+ */
 export function getDefaultDateTime(now: Date = new Date()): { date: string; time: string } {
-  const next = new Date(now);
-  next.setMinutes(Math.ceil(next.getMinutes() / 15) * 15, 0, 0);
   const pad = (n: number) => String(n).padStart(2, '0');
   return {
-    date: `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}`,
-    time: `${pad(next.getHours())}:${pad(next.getMinutes())}`,
+    date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+    time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
   };
 }

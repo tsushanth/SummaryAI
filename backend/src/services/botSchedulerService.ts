@@ -21,6 +21,7 @@ import { registerLoop, runLoopPass, reportLoopScanError } from '../lib/loopMonit
 import { reportAlert } from '../lib/alerts.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { shouldJoinImmediately } from '../lib/joinTiming.js';
 
 // Track in-memory timers so we can cancel/replace them; the DB row is what
 // actually survives a restart.
@@ -40,9 +41,9 @@ export async function scheduleBotJoin(
   const joinTime = new Date(startTime.getTime() - offsetMinutes * 60 * 1000);
   const now = new Date();
 
-  // Don't schedule if join time is in the past (join immediately instead)
-  if (joinTime <= now) {
-    console.log(`[Scheduler] Join time is in the past, triggering immediately`);
+  // Start already past or only minutes away (lib/joinTiming.ts): the user is in the meeting or about to be, so send the bot now.
+  if (shouldJoinImmediately(startTime, offsetMinutes, now)) {
+    console.log(`[Scheduler] Meeting starts within the immediate-join window or already started, triggering immediately`);
     // Trigger immediately but asynchronously
     setImmediate(() => triggerBotJoin(meetingId, userId));
     return 'immediate';
