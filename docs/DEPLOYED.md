@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~06:35 UTC Android 1.7.45 (98): "Add to Action Items" / "View in Action Items", Play production 100% (main f5082976)
+
+- Production committed `completed` (100%), edit 14934593820247535873; read back: production holds only 1.7.45 (98), notes "Improvements and fixes.".
+- Contents: #324 (owner-approved status item mm-todos-naming). Recording-screen buttons `action_items_to_todos` / `action_items_view_todos` renamed in all 76 locales to use each locale's existing Action Items term (`R.string.todos`, the chip and screen title). No other strings or behaviour changed. versionCode 97 was left for the held #314.
+- AAB built from branch head e2731648 (android tree 74badb4a = main f5082976 android tree), R8 on, upload key; `ActionItemsButtonStateTest` passed. Bundle checked: 76 locale values, versionCode 98.
+- Phone test (Pixel 9, .prtest, synthetic example.com account): recording processed with 3 action items; button read "Add to Action Items", after tapping it read "View in Action Items", tapping that opened the Action Items screen with the 3 items. German: "In Aufgaben ansehen".
+- Rollback: ship a build from main before #324 with the next versionCode.
+
 ## 2026-12-27 ~06:21 UTC Backend v115: bot-join worker claims the meeting atomically, no duplicate bots (#329, main 202f0829)
 
 - Cause: two bot-join worker calls for one meeting (an old timer firing as the meeting is moved, the reconciler racing a timer) could both pass the status and bot_runs checks and each send a Recall bot (race noted in #327).
