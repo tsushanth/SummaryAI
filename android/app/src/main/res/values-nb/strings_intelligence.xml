@@ -29,13 +29,13 @@
     <string name="followup_email_copied">E-posten er kopiert</string>
     <string name="followup_email_send">Send</string>
     <string name="followup_email_no_app">Fant ingen e-postapp</string>
-    <string name="action_items_to_todos">Legg til i oppgavene mine</string>
+    <string name="action_items_to_todos">Legg til i Oppgaver</string>
     <string name="action_items_to_todos_adding">Legger til…</string>
     <string name="action_items_to_todos_added">La til %1$d i oppgavene dine</string>
     <string name="action_items_to_todos_added_skipped">La til %1$d i oppgavene dine (%2$d fantes allerede)</string>
     <string name="action_items_to_todos_none_new">Alle oppgavene ligger allerede i oppgavelisten din</string>
     <string name="action_items_to_todos_failed">Kunne ikke legge til oppgavene i oppgavelisten</string>
-    <string name="action_items_view_todos">Vis i oppgavene mine</string>
+    <string name="action_items_view_todos">Vis i Oppgaver</string>
     <string name="chat_all_meetings">Spør på tvers av alle møter</string>
     <string name="chat_all_meetings_title">Spør møtene dine</string>
     <string name="chat_all_meetings_placeholder">f.eks. Hva bestemte vi om prising?</string>

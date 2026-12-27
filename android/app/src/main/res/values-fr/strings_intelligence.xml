@@ -28,13 +28,13 @@
     <string name="followup_email_copied">E-mail copié</string>
     <string name="followup_email_send">Envoyer</string>
     <string name="followup_email_no_app">Aucune application de messagerie trouvée</string>
-    <string name="action_items_to_todos">Ajouter à mes tâches</string>
+    <string name="action_items_to_todos">Ajouter aux Tâches à Faire</string>
     <string name="action_items_to_todos_adding">Ajout…</string>
     <string name="action_items_to_todos_added">%1$d ajoutée(s) à vos tâches</string>
     <string name="action_items_to_todos_added_skipped">%1$d ajoutée(s) à vos tâches (%2$d déjà présente(s))</string>
     <string name="action_items_to_todos_none_new">Toutes les tâches sont déjà dans votre liste</string>
     <string name="action_items_to_todos_failed">Impossible d\'ajouter les tâches à votre liste</string>
-    <string name="action_items_view_todos">Voir dans mes tâches</string>
+    <string name="action_items_view_todos">Voir dans les Tâches à Faire</string>
     <string name="chat_all_meetings">Poser une question sur toutes les réunions</string>
     <string name="chat_all_meetings_title">Interrogez vos réunions</string>
     <string name="chat_all_meetings_placeholder">p. ex. Qu\'avons-nous décidé sur les tarifs ?</string>

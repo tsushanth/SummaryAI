@@ -29,13 +29,13 @@
     <string name="followup_email_copied">ඊමේල් පිටපත් කරන ලදී</string>
     <string name="followup_email_send">යවන්න</string>
     <string name="followup_email_no_app">ඊමේල් යෙදුමක් හමු නොවීය</string>
-    <string name="action_items_to_todos">මගේ කළ යුතු දෑට එක් කරන්න</string>
+    <string name="action_items_to_todos">කාර්ය අයිතමවලට එක් කරන්න</string>
     <string name="action_items_to_todos_adding">එක් කරමින්…</string>
     <string name="action_items_to_todos_added">ඔබේ කළ යුතු දෑට %1$d ක් එක් කරන ලදී</string>
     <string name="action_items_to_todos_added_skipped">ඔබේ කළ යුතු දෑට %1$d ක් එක් කරන ලදී (%2$d ක් දැනටමත් ඇත)</string>
     <string name="action_items_to_todos_none_new">සියලුම ක්‍රියාකාරී අයිතම දැනටමත් ඔබේ කළ යුතු දෑ අතර ඇත</string>
     <string name="action_items_to_todos_failed">ක්‍රියාකාරී අයිතම කළ යුතු දෑට එක් කිරීමට නොහැකි විය</string>
-    <string name="action_items_view_todos">මගේ කළ යුතු දෑ තුළ බලන්න</string>
+    <string name="action_items_view_todos">කාර්ය අයිතම තුළ බලන්න</string>
     <string name="chat_all_meetings">සියලු රැස්වීම් පුරා ඇසීම</string>
     <string name="chat_all_meetings_title">ඔබේ රැස්වීම්වලින් ඇසීම</string>
     <string name="chat_all_meetings_placeholder">උදා: මිල ගණන් පිළිබඳව අප තීරණය කළේ කුමක්ද?</string>

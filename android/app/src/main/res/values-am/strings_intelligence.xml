@@ -29,13 +29,13 @@
     <string name="followup_email_copied">ኢሜይሉ ተቀድቷል</string>
     <string name="followup_email_send">ላክ</string>
     <string name="followup_email_no_app">ምንም የኢሜይል መተግበሪያ አልተገኘም</string>
-    <string name="action_items_to_todos">ወደ ተግባሮቼ አክል</string>
+    <string name="action_items_to_todos">ወደ የተግባር ንጥሎች አክል</string>
     <string name="action_items_to_todos_adding">በማከል ላይ…</string>
     <string name="action_items_to_todos_added">%1$d ወደ ተግባሮችዎ ታክሏል</string>
     <string name="action_items_to_todos_added_skipped">%1$d ወደ ተግባሮችዎ ታክሏል (%2$d አስቀድሞ አለ)</string>
     <string name="action_items_to_todos_none_new">ሁሉም የተግባር ንጥሎች አስቀድመው በተግባሮችዎ ውስጥ አሉ</string>
     <string name="action_items_to_todos_failed">የተግባር ንጥሎችን ወደ ተግባሮች ማከል አልተቻለም</string>
-    <string name="action_items_view_todos">በተግባሮቼ ውስጥ ይመልከቱ</string>
+    <string name="action_items_view_todos">በተግባር ንጥሎች ውስጥ ይመልከቱ</string>
     <string name="chat_all_meetings">በሁሉም ስብሰባዎች ውስጥ ጠይቅ</string>
     <string name="chat_all_meetings_title">ስብሰባዎችዎን ይጠይቁ</string>
     <string name="chat_all_meetings_placeholder">ለምሳሌ፦ ስለ ዋጋ ምን ወስነናል?</string>

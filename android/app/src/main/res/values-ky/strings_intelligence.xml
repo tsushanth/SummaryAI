@@ -29,13 +29,13 @@
     <string name="followup_email_copied">Кат көчүрүлдү</string>
     <string name="followup_email_send">Жөнөтүү</string>
     <string name="followup_email_no_app">Электрондук почта колдонмосу табылган жок</string>
-    <string name="action_items_to_todos">Милдеттериме кошуу</string>
+    <string name="action_items_to_todos">Иштерге кошуу</string>
     <string name="action_items_to_todos_adding">Кошулууда…</string>
     <string name="action_items_to_todos_added">Милдеттериңизге %1$d кошулду</string>
     <string name="action_items_to_todos_added_skipped">Милдеттериңизге %1$d кошулду (%2$d буга чейин бар)</string>
     <string name="action_items_to_todos_none_new">Бардык аракет пункттары милдеттериңизде бар</string>
     <string name="action_items_to_todos_failed">Аракет пункттарын милдеттерге кошуу мүмкүн болгон жок</string>
-    <string name="action_items_view_todos">Милдеттеримден көрүү</string>
+    <string name="action_items_view_todos">Иштерден көрүү</string>
     <string name="chat_all_meetings">Бардык жолугушуулар боюнча суроо</string>
     <string name="chat_all_meetings_title">Жолугушууларыңыздан сураңыз</string>
     <string name="chat_all_meetings_placeholder">мис., Баа боюнча эмне чечтик?</string>

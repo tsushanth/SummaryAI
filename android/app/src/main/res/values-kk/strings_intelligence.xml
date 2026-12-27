@@ -29,13 +29,13 @@
     <string name="followup_email_copied">Хат көшірілді</string>
     <string name="followup_email_send">Жіберу</string>
     <string name="followup_email_no_app">Пошта қолданбасы табылмады</string>
-    <string name="action_items_to_todos">Менің тапсырмаларыма қосу</string>
+    <string name="action_items_to_todos">Әрекеттерге қосу</string>
     <string name="action_items_to_todos_adding">Қосылуда…</string>
     <string name="action_items_to_todos_added">Тапсырмаларыңызға %1$d қосылды</string>
     <string name="action_items_to_todos_added_skipped">Тапсырмаларыңызға %1$d қосылды (%2$d бұрыннан бар)</string>
     <string name="action_items_to_todos_none_new">Барлық әрекет тармақтары тапсырмаларыңызда бар</string>
     <string name="action_items_to_todos_failed">Әрекет тармақтарын тапсырмаларға қосу мүмкін болмады</string>
-    <string name="action_items_view_todos">Менің тапсырмаларымнан көру</string>
+    <string name="action_items_view_todos">Әрекеттерден көру</string>
     <string name="chat_all_meetings">Барлық кездесулер бойынша сұрау</string>
     <string name="chat_all_meetings_title">Кездесулеріңізден сұраңыз</string>
     <string name="chat_all_meetings_placeholder">мысалы, баға туралы не шештік?</string>

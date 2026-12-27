@@ -29,13 +29,13 @@
     <string name="followup_email_copied">E-pasts nokopēts</string>
     <string name="followup_email_send">Sūtīt</string>
     <string name="followup_email_no_app">Nav atrasta e-pasta lietotne</string>
-    <string name="action_items_to_todos">Pievienot manām uzdevumu sarakstam</string>
+    <string name="action_items_to_todos">Pievienot Uzdevumiem</string>
     <string name="action_items_to_todos_adding">Pievieno…</string>
     <string name="action_items_to_todos_added">Pievienoti uzdevumi: %1$d</string>
     <string name="action_items_to_todos_added_skipped">Pievienoti uzdevumi: %1$d (%2$d jau bija)</string>
     <string name="action_items_to_todos_none_new">Visi uzdevumi jau ir jūsu uzdevumu sarakstā</string>
     <string name="action_items_to_todos_failed">Neizdevās pievienot uzdevumus uzdevumu sarakstam</string>
-    <string name="action_items_view_todos">Skatīt manā uzdevumu sarakstā</string>
+    <string name="action_items_view_todos">Skatīt Uzdevumos</string>
     <string name="chat_all_meetings">Jautāt par visām sapulcēm</string>
     <string name="chat_all_meetings_title">Jautājiet par savām sapulcēm</string>
     <string name="chat_all_meetings_placeholder">piem., Ko mēs izlēmām par cenām?</string>

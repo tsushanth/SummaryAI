@@ -29,13 +29,13 @@
     <string name="followup_email_copied">წერილი დაკოპირდა</string>
     <string name="followup_email_send">გაგზავნა</string>
     <string name="followup_email_no_app">ელფოსტის აპი ვერ მოიძებნა</string>
-    <string name="action_items_to_todos">ჩემს ამოცანებში დამატება</string>
+    <string name="action_items_to_todos">გასაკეთებელ საქმეებში დამატება</string>
     <string name="action_items_to_todos_adding">ემატება…</string>
     <string name="action_items_to_todos_added">თქვენს ამოცანებში დაემატა: %1$d</string>
     <string name="action_items_to_todos_added_skipped">თქვენს ამოცანებში დაემატა: %1$d (უკვე არსებობს: %2$d)</string>
     <string name="action_items_to_todos_none_new">ყველა სამოქმედო საკითხი უკვე თქვენს ამოცანებშია</string>
     <string name="action_items_to_todos_failed">სამოქმედო საკითხების ამოცანებში დამატება ვერ მოხერხდა</string>
-    <string name="action_items_view_todos">ჩემს ამოცანებში ნახვა</string>
+    <string name="action_items_view_todos">გასაკეთებელ საქმეებში ნახვა</string>
     <string name="chat_all_meetings">კითხვა ყველა შეხვედრაზე</string>
     <string name="chat_all_meetings_title">ჰკითხეთ თქვენს შეხვედრებს</string>
     <string name="chat_all_meetings_placeholder">მაგ.: რა გადავწყვიტეთ ფასების შესახებ?</string>

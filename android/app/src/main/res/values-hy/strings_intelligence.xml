@@ -29,13 +29,13 @@
     <string name="followup_email_copied">Նամակը պատճենվեց</string>
     <string name="followup_email_send">Ուղարկել</string>
     <string name="followup_email_no_app">Էլ. փոստի հավելված չի գտնվել</string>
-    <string name="action_items_to_todos">Ավելացնել իմ առաջադրանքներին</string>
+    <string name="action_items_to_todos">Ավելացնել Առաջադրանքներին</string>
     <string name="action_items_to_todos_adding">Ավելացվում է…</string>
     <string name="action_items_to_todos_added">%1$d ավելացվեց ձեր առաջադրանքներին</string>
     <string name="action_items_to_todos_added_skipped">%1$d ավելացվեց ձեր առաջադրանքներին (%2$d արդեն կար)</string>
     <string name="action_items_to_todos_none_new">Բոլոր անելիքներն արդեն ձեր առաջադրանքներում են</string>
     <string name="action_items_to_todos_failed">Չհաջողվեց անելիքները ավելացնել առաջադրանքներին</string>
-    <string name="action_items_view_todos">Դիտել իմ առաջադրանքներում</string>
+    <string name="action_items_view_todos">Դիտել Առաջադրանքներում</string>
     <string name="chat_all_meetings">Հարցնել բոլոր հանդիպումների մասին</string>
     <string name="chat_all_meetings_title">Հարցրեք ձեր հանդիպումների մասին</string>
     <string name="chat_all_meetings_placeholder">օր․ Ի՞նչ որոշեցինք գնագոյացման վերաբերյալ։</string>
