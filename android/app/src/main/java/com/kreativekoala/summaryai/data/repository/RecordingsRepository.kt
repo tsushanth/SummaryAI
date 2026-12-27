@@ -286,7 +286,7 @@ class RecordingsRepository @Inject constructor(
                 com.kreativekoala.summaryai.FailureReporter.failure(
                     flow = "guest_upload",
                     t = e,
-                    message = "Guest upload failed at $stage: ${e.javaClass.simpleName}",
+                    message = "Guest upload failed at $stage: ${e.javaClass.simpleName}", // i18n-ok: failure report, not shown
                     context = mapOf("stage" to stage, "status" to ((e as? HttpException)?.code()?.toString() ?: "none")),
                 )
             }
