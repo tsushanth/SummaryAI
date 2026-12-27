@@ -1,6 +1,7 @@
 package com.kreativekoala.summaryai.service
 
 import android.app.Activity
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.content.Context
 import android.util.Log
@@ -498,6 +499,16 @@ class BillingManager @Inject constructor(
         storeAnswerOf(result.responseCode, purchases.orEmpty().map { it.toStorePurchase() }, botPlanScreenOpen)
             ?.let { _botPlanAnswers.tryEmit(it) }
         botPlanScreenOpen = false
+        // purchase_step counts (no product, token or account): ok per purchase, fail with a fixed reason.
+        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+            purchases.orEmpty().forEach { p ->
+                FeatureEvents.track(FeatureEvents.PURCHASE_STEP,
+                    *FeatureEvents.purchaseProps(true, false, p.purchaseState == Purchase.PurchaseState.PENDING))
+            }
+        } else {
+            FeatureEvents.track(FeatureEvents.PURCHASE_STEP,
+                *FeatureEvents.purchaseProps(false, result.responseCode == BillingClient.BillingResponseCode.USER_CANCELED, false))
+        }
         when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
                 purchases?.forEach { purchase ->

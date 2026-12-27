@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-background text-foreground py-16">
       <div className="max-w-[900px] mx-auto px-6">
         <h1 className="text-3xl md:text-4xl font-bold mb-2">Privacy Policy</h1>
-        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-23</p>
+        <p className="text-muted-foreground text-sm mb-12">Last updated: 2026-12-26</p>
 
         <section className="mb-10">
           <h2 className="text-xl font-semibold mb-4">Introduction</h2>
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
               <li><strong>Product analytics on the signed-in website (PostHog):</strong> When you are signed in on the website, we use PostHog to count which pages are opened and which errors happen. PostHog receives your Meeting Mind account ID (not your email address), the address of each page you open, error details, your browser and device type, your approximate location worked out from your IP address, and, if you arrived through a link with a source tag, the source tag, the name of the site that referred you and the first page you opened. It stores an identifier in your browser, in a cookie and in local storage. It does not record your screen, and it does not receive your recordings, transcripts, summaries or what you type. We do not run PostHog on the public pages of the website.</li>
             )}
             <li><strong>Website steps:</strong> when you sign up and use this website, we count a few steps (page opened, sign-up started and finished, recording started and finished, summary viewed). They carry a random identifier kept in your browser and, once you sign up, are linked to your account with the page or campaign that brought you here. They hold no audio, text or file names, and are not sent when your browser asks not to be tracked (Do Not Track or Global Privacy Control).</li>
-            <li><strong>Android app steps:</strong> The Android app also sends a few recording steps to our server (record tapped, microphone allowed or not, recording started, held back as too short or silent, upload finished or failed). They carry a random identifier created on your phone and the app version, are not linked to your account, and hold no audio, text or file names.</li>
+            <li><strong>Android app steps:</strong> The Android app also sends a few recording steps to our server (record tapped, microphone allowed or not, recording started, held back as too short or silent, upload finished or failed), and counts of whether a few features worked (which screens and features were used, whether live captions showed text or which kind of error stopped them, and whether a Play purchase went through or why it did not: cancelled, pending or an error). They carry a random identifier created on your phone and the app version and, when you are signed in, are linked to your account. They hold no audio, caption text, transcript, product or file names.</li>
             <li><strong>Country, for phone calls:</strong> When the app checks whether phone calls are available, and when you use them, it sends the country of your SIM card and mobile network, or your device&apos;s region setting if there is neither. We use it to decide whether to offer calling, and we keep the country with our counts of how the phone feature is used.</li>
             <li><strong>Error reports:</strong> error details, app version, device make and model, operating system version, and an account identifier.</li>
           </ul>
