@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~06:21 UTC Backend v115: bot-join worker claims the meeting atomically, no duplicate bots (#329, main 202f0829)
+
+- Cause: two bot-join worker calls for one meeting (an old timer firing as the meeting is moved, the reconciler racing a timer) could both pass the status and bot_runs checks and each send a Recall bot (race noted in #327).
+- Backend: before calling Recall the worker runs one conditional UPDATE `status IN (scheduled, bot_queued) -> bot_joining` RETURNING id and sends only if the row came back; the loser answers 200 `skipped/already_claimed` and closes its job. A failure after the claim sets the meeting `failed` as before. No migration (`bot_joining` already exists). Not covered: user `POST /:id/join-now` (cancels the timer first).
+- `flyctl deploy --remote-only` from a clean detached checkout of main 202f0829 (deployed `backend/` tree 8a305546 = main's), after list_bots showed no Recall bot ready/joining/in call. v114 -> v115, image `registry.fly.io/summary-ai-backend:deployment-01MAV2G17XYCGQXSPM621058HA`. No secret changes. /health 200, Fly check passing (one failed check during boot, before the app listened). vitest 2047/2047 (new test/bot-join-claim.test.ts: two concurrent calls send one bot; without the fix it sends two).
+- Rollback: `flyctl releases rollback v114 -a summary-ai-backend` or `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MAV21QXCFNCWN6G3JK39H459` (v114).
+
 ## 2026-12-27 ~06:13 UTC Backend v114: moving a meeting's start time moves its queued bot (#327, main 0f6e0567)
 
 - Cause (owner 12-26): editing an existing meeting's start time left the bot on the old timer; only auto-record off/on moved it. `PATCH /api/meetings/:id` dropped `scheduled_start` (not in the zod schema) and returned 200.
