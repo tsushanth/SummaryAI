@@ -334,7 +334,14 @@ async function processRecordingAsync(
 
     // A guest recording (owned by the guest holder until sign-up) gets none of the per-account steps below: no to-dos,
     // push or activation for the holder. Claiming it runs the to-dos and activation for the new owner (routes/guest.ts).
-    if (await isGuestHolder(recording.user_id ?? userId)) return;
+    // A guest who signed up while this ran has already been given the recording: the steps below go to them.
+    if (await isGuestHolder(recording.user_id ?? userId)) {
+      const { data: nowOwned } = await supabaseAdmin.from('recordings').select('user_id').eq('id', recordingId).maybeSingle();
+      const owner = (nowOwned as { user_id?: string } | null)?.user_id;
+      if (!owner || (await isGuestHolder(owner))) return;
+      recording.user_id = owner;
+      userId = owner;
+    }
 
     noteRecordingResult(userId, null);
 
