@@ -11,7 +11,7 @@
     <string name="sample_badge">Նմուշ, գեղարվեստական</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Ձայնագրությունը պահվեց այս հեռախոսում</string>
-    <string name="guest_saved_line">Գրանցվիր՝ ամփոփումը ստանալու համար։ Մինչ այդ ոչինչ չի վերբեռնվում։</string>
+    <string name="guest_saved_line">Ստացիր ամփոփումը հիմա։ Ոչինչ չի վերբեռնվում, մինչև չսեղմես «Ստանալ ամփոփումը»։</string>
     <string name="guest_get_summary">Ստանալ ամփոփումը</string>
     <string name="guest_record_another">Ձայնագրել ևս մեկը</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">သင့်အနှစ်ချုပ်ကို ယခုရယူမလား။</string>
+    <string name="guest_notice_body">အနှစ်ချုပ်ပြုလုပ်ရန် ဤအသံဖမ်းချက်ကို ကျွန်ုပ်တို့၏ ဆာဗာသို့ အပ်လုဒ်လုပ်ပါမည်။ 24 နာရီအတွင်း အကောင့်မဖန်တီးပါက အသံဖမ်းချက်နှင့် ၎င်း၏ အနှစ်ချုပ်ကို ဖျက်ပါမည်။ ဖုန်းတစ်လုံးလျှင် အခမဲ့ အနှစ်ချုပ် တစ်ခု။</string>
+    <string name="guest_notice_accept">အပ်လုဒ်လုပ်ပြီး အနှစ်ချုပ်ရန်</string>
+    <string name="guest_sign_up_instead">ယင်းအစား စာရင်းသွင်းရန်</string>
+    <string name="guest_making_summary">သင့်အနှစ်ချုပ်ကို ပြုလုပ်နေသည်…</string>
+    <string name="guest_summary_title">သင့်အနှစ်ချုပ်</string>
+    <string name="guest_keep_button">သိမ်းထားရန် အကောင့်ဖန်တီးပါ</string>
+    <string name="guest_keep_line">အကောင့်မရှိပါက ဤအသံဖမ်းချက်နှင့် အနှစ်ချုပ်ကို 24 နာရီအတွင်း ဖျက်ပါမည်။</string>
+    <string name="guest_too_short_title">အနှစ်ချုပ်ရန် တိုလွန်းသည်</string>
+    <string name="guest_too_short_line">အနှစ်ချုပ်ရန် အနည်းဆုံး %1$d စက္ကန့် အသံဖမ်းရန် လိုအပ်သည်။ ထပ်မံအသံဖမ်းပြီး နည်းနည်းပိုကြာအောင် ပြောပါ။</string>
+    <string name="guest_failed_line">သင့်အနှစ်ချုပ်ကို ပြုလုပ်၍မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားပါ။</string>
+    <string name="guest_try_again">ထပ်ကြိုးစားရန်</string>
+    <string name="guest_keep_going_hint">ဆက်ပြောပါ- အနှစ်ချုပ်ရန် အနည်းဆုံး %1$d စက္ကန့် လိုအပ်သည်။</string>
+</resources>

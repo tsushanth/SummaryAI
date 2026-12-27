@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ඔබේ සාරාංශය දැන් ලබා ගන්නද?</string>
+    <string name="guest_notice_body">ඔබේ සාරාංශය සෑදීමට, අපි මෙම පටිගත කිරීම අපේ සේවාදායකයට උඩුගත කරමු. ඔබ පැය 24ක් ඇතුළත ගිණුමක් සාදා නොගතහොත්, අපි පටිගත කිරීම සහ එහි සාරාංශය මකා දමමු. එක් දුරකථනයකට එක් නොමිලේ සාරාංශයක්.</string>
+    <string name="guest_notice_accept">උඩුගත කර සාරාංශ කරන්න</string>
+    <string name="guest_sign_up_instead">ඒ වෙනුවට ලියාපදිංචි වන්න</string>
+    <string name="guest_making_summary">ඔබේ සාරාංශය සාදමින්…</string>
+    <string name="guest_summary_title">ඔබේ සාරාංශය</string>
+    <string name="guest_keep_button">එය තබා ගැනීමට ගිණුමක් සාදන්න</string>
+    <string name="guest_keep_line">ගිණුමක් නොමැතිව, මෙම පටිගත කිරීම සහ සාරාංශය පැය 24කින් මකා දැමේ.</string>
+    <string name="guest_too_short_title">සාරාංශයකට ඉතා කෙටියි</string>
+    <string name="guest_too_short_line">සාරාංශයකට අවම වශයෙන් තත්පර %1$d ක පටිගත කිරීමක් අවශ්‍යයි. නැවත පටිගත කර තව ටිකක් වැඩි වේලාවක් කතා කරන්න.</string>
+    <string name="guest_failed_line">අපට ඔබේ සාරාංශය සෑදීමට නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="guest_try_again">නැවත උත්සාහ කරන්න</string>
+    <string name="guest_keep_going_hint">දිගටම කතා කරන්න: සාරාංශයකට අවම වශයෙන් තත්පර %1$d ක් අවශ්‍යයි.</string>
+</resources>

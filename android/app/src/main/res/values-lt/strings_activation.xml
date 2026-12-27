@@ -11,7 +11,7 @@
     <string name="sample_badge">Pavyzdys, išgalvotas</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Įrašas išsaugotas šiame telefone</string>
-    <string name="guest_saved_line">Užsiregistruok, kad gautum santrauką. Kol to nepadarysi, niekas nebus įkelta.</string>
+    <string name="guest_saved_line">Gauk santrauką dabar. Niekas nebus įkelta, kol nepaliesi „Gauti santrauką“.</string>
     <string name="guest_get_summary">Gauti santrauką</string>
     <string name="guest_record_another">Įrašyti dar vieną</string>
 </resources>

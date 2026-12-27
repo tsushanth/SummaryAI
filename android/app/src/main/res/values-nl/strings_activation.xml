@@ -11,7 +11,7 @@
     <string name="sample_badge">Voorbeeld, fictief</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Opname opgeslagen op deze telefoon</string>
-    <string name="guest_saved_line">Meld je aan om je samenvatting te krijgen. Er wordt niets geüpload totdat je dat doet.</string>
+    <string name="guest_saved_line">Haal nu je samenvatting op. Er wordt niets geüpload totdat je op ‘Samenvatting ophalen’ tikt.</string>
     <string name="guest_get_summary">Samenvatting ophalen</string>
     <string name="guest_record_another">Nog een opnemen</string>
 </resources>

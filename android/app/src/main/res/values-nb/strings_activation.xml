@@ -11,7 +11,7 @@
     <string name="sample_badge">Eksempel, fiktivt</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Opptak lagret på denne telefonen</string>
-    <string name="guest_saved_line">Registrer deg for å få sammendraget. Ingenting lastes opp før du gjør det.</string>
+    <string name="guest_saved_line">Få sammendraget nå. Ingenting lastes opp før du trykker på «Få sammendrag».</string>
     <string name="guest_get_summary">Få sammendrag</string>
     <string name="guest_record_another">Ta opp en til</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Vil du få sammendraget nå?</string>
+    <string name="guest_notice_body">For å lage sammendraget laster vi opp dette opptaket til serveren vår. Hvis du ikke oppretter en konto innen 24 timer, sletter vi opptaket og sammendraget. Ett gratis sammendrag per telefon.</string>
+    <string name="guest_notice_accept">Last opp og oppsummer</string>
+    <string name="guest_sign_up_instead">Registrer deg i stedet</string>
+    <string name="guest_making_summary">Lager sammendraget…</string>
+    <string name="guest_summary_title">Sammendraget ditt</string>
+    <string name="guest_keep_button">Opprett en konto for å beholde det</string>
+    <string name="guest_keep_line">Uten konto slettes dette opptaket og sammendraget om 24 timer.</string>
+    <string name="guest_too_short_title">For kort til et sammendrag</string>
+    <string name="guest_too_short_line">Sammendrag krever minst %1$d sekunder med opptak. Ta opp på nytt og snakk litt lenger.</string>
+    <string name="guest_failed_line">Vi klarte ikke å lage sammendraget. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="guest_try_again">Prøv igjen</string>
+    <string name="guest_keep_going_hint">Fortsett: sammendrag krever minst %1$d sekunder.</string>
+</resources>

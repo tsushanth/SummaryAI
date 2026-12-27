@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Upate muhtasari wako sasa?</string>
+    <string name="guest_notice_body">Ili kutengeneza muhtasari wako, tunapakia rekodi hii kwenye seva yetu. Usipofungua akaunti ndani ya saa 24, tunafuta rekodi hiyo na muhtasari wake. Muhtasari mmoja wa bure kwa kila simu.</string>
+    <string name="guest_notice_accept">Pakia na ufanye muhtasari</string>
+    <string name="guest_sign_up_instead">Jisajili badala yake</string>
+    <string name="guest_making_summary">Tunatengeneza muhtasari wako…</string>
+    <string name="guest_summary_title">Muhtasari wako</string>
+    <string name="guest_keep_button">Fungua akaunti ili uuhifadhi</string>
+    <string name="guest_keep_line">Bila akaunti, rekodi hii na muhtasari wake vitafutwa baada ya saa 24.</string>
+    <string name="guest_too_short_title">Fupi mno kwa muhtasari</string>
+    <string name="guest_too_short_line">Muhtasari unahitaji angalau sekunde %1$d za rekodi. Rekodi tena na uongee kwa muda mrefu kidogo.</string>
+    <string name="guest_failed_line">Hatukuweza kutengeneza muhtasari wako. Angalia muunganisho wako kisha ujaribu tena.</string>
+    <string name="guest_try_again">Jaribu tena</string>
+    <string name="guest_keep_going_hint">Endelea: muhtasari unahitaji angalau sekunde %1$d.</string>
+</resources>

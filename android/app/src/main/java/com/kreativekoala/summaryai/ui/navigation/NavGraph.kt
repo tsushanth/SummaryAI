@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.kreativekoala.summaryai.R
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -75,6 +76,9 @@ class TabReselectionState {
 }
 
 // Navigation routes
+/** Set on Record's back-stack entry by the guest summary screen's "Record again": show the record button, not the saved recording. */
+private const val GUEST_RECORD_AGAIN = "guest_record_again"
+
 sealed class Screen(val route: String) {
     object Auth : Screen("auth")
     object Onboarding : Screen("onboarding")
@@ -93,6 +97,8 @@ sealed class Screen(val route: String) {
     object AskAllMeetings : Screen("ask_all_meetings")
     object Phone : Screen("phone")
     object Settings : Screen("settings")
+    /** Guest first summary (no account yet): notice, upload, summary, "Create an account to keep it". */
+    object GuestSummary : Screen("guest_summary")
 }
 
 // Bottom navigation items
@@ -408,8 +414,11 @@ fun MeetingMindNavGraph(
             }
 
             // Recording (Active Recording) - shown as tab
-            composable(Screen.Recording.route) {
+            composable(Screen.Recording.route) { recordEntry ->
+                val guestRecordAgain by recordEntry.savedStateHandle.getStateFlow(GUEST_RECORD_AGAIN, false).collectAsState()
                 RecordingScreen(
+                    guestRecordAgain = guestRecordAgain,
+                    onGuestRecordAgainHandled = { recordEntry.savedStateHandle[GUEST_RECORD_AGAIN] = false },
                     onRecordingComplete = { recordingId ->
                         navController.navigate(Screen.RecordingDetail.createRoute(recordingId)) {
                             popUpTo(Screen.Recordings.route) { inclusive = false }
@@ -423,7 +432,26 @@ fun MeetingMindNavGraph(
                     showAsTab = true,
                     isAuthenticated = isAuthenticated,
                     // Pushed on top of Record, so Back (or a failed sign-in) returns to the saved recording.
-                    onSignUp = { navController.navigate(Screen.Auth.route) { launchSingleTop = true } }
+                    onSignUp = { navController.navigate(Screen.Auth.route) { launchSingleTop = true } },
+                    onGuestSummary = { navController.navigate(Screen.GuestSummary.route) { launchSingleTop = true } }
+                )
+            }
+
+            composable(Screen.GuestSummary.route) {
+                com.kreativekoala.summaryai.ui.guest.GuestSummaryScreen(
+                    // Replaces this screen, so after sign-up the stack is Record -> (claim) -> the recording, as before.
+                    onSignUp = {
+                        navController.navigate(Screen.Auth.route) {
+                            popUpTo(Screen.GuestSummary.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
+                    onRecordAgain = {
+                        runCatching { navController.getBackStackEntry(Screen.Recording.route).savedStateHandle[GUEST_RECORD_AGAIN] = true }
+                        if (!navController.popBackStack(Screen.Recording.route, inclusive = false)) {
+                            navController.navigate(Screen.Recording.route) { launchSingleTop = true }
+                        }
+                    }
                 )
             }
 

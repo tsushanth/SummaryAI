@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Gauti santrauką dabar?</string>
+    <string name="guest_notice_body">Kad sukurtume santrauką, įkeliame šį įrašą į savo serverį. Jei per 24 valandas nesusikursi paskyros, ištrinsime įrašą ir jo santrauką. Viena nemokama santrauka vienam telefonui.</string>
+    <string name="guest_notice_accept">Įkelti ir apibendrinti</string>
+    <string name="guest_sign_up_instead">Geriau užsiregistruoti</string>
+    <string name="guest_making_summary">Kuriama santrauka…</string>
+    <string name="guest_summary_title">Tavo santrauka</string>
+    <string name="guest_keep_button">Susikurk paskyrą, kad ją išsaugotum</string>
+    <string name="guest_keep_line">Be paskyros šis įrašas ir santrauka bus ištrinti po 24 valandų.</string>
+    <string name="guest_too_short_title">Per trumpa santraukai</string>
+    <string name="guest_too_short_line">Santraukai reikia bent %1$d sekundžių įrašo. Įrašyk dar kartą ir kalbėk šiek tiek ilgiau.</string>
+    <string name="guest_failed_line">Nepavyko sukurti santraukos. Patikrink ryšį ir bandyk dar kartą.</string>
+    <string name="guest_try_again">Bandyti dar kartą</string>
+    <string name="guest_keep_going_hint">Tęsk: santraukai reikia bent %1$d sekundžių.</string>
+</resources>

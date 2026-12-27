@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Kéred most az összefoglalót?</string>
+    <string name="guest_notice_body">Az összefoglaló elkészítéséhez feltöltjük ezt a felvételt a szerverünkre. Ha 24 órán belül nem hozol létre fiókot, töröljük a felvételt és az összefoglalóját. Telefononként egy ingyenes összefoglaló.</string>
+    <string name="guest_notice_accept">Feltöltés és összefoglalás</string>
+    <string name="guest_sign_up_instead">Inkább regisztrálok</string>
+    <string name="guest_making_summary">Készül az összefoglalód…</string>
+    <string name="guest_summary_title">Az összefoglalód</string>
+    <string name="guest_keep_button">Hozz létre fiókot a megtartásához</string>
+    <string name="guest_keep_line">Fiók nélkül ez a felvétel és az összefoglaló 24 órán belül törlődik.</string>
+    <string name="guest_too_short_title">Túl rövid egy összefoglalóhoz</string>
+    <string name="guest_too_short_line">Az összefoglalóhoz legalább %1$d másodperc felvétel kell. Vegyél fel újra, és beszélj egy kicsit tovább.</string>
+    <string name="guest_failed_line">Nem sikerült elkészíteni az összefoglalót. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="guest_try_again">Próbáld újra</string>
+    <string name="guest_keep_going_hint">Folytasd: az összefoglalóhoz legalább %1$d másodperc kell.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Vuoi il tuo riepilogo ora?</string>
+    <string name="guest_notice_body">Per creare il riepilogo, carichiamo questa registrazione sul nostro server. Se non crei un account entro 24 ore, eliminiamo la registrazione e il suo riepilogo. Un riepilogo gratuito per telefono.</string>
+    <string name="guest_notice_accept">Carica e riepiloga</string>
+    <string name="guest_sign_up_instead">Preferisco registrarmi</string>
+    <string name="guest_making_summary">Creazione del riepilogo…</string>
+    <string name="guest_summary_title">Il tuo riepilogo</string>
+    <string name="guest_keep_button">Crea un account per conservarlo</string>
+    <string name="guest_keep_line">Senza un account, questa registrazione e il riepilogo vengono eliminati entro 24 ore.</string>
+    <string name="guest_too_short_title">Troppo breve per un riepilogo</string>
+    <string name="guest_too_short_line">Per un riepilogo servono almeno %1$d secondi di registrazione. Registra di nuovo e parla un po\' più a lungo.</string>
+    <string name="guest_failed_line">Non siamo riusciti a creare il riepilogo. Controlla la connessione e riprova.</string>
+    <string name="guest_try_again">Riprova</string>
+    <string name="guest_keep_going_hint">Continua: per un riepilogo servono almeno %1$d secondi.</string>
+</resources>

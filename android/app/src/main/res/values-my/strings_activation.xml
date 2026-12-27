@@ -11,7 +11,7 @@
     <string name="sample_badge">နမူနာ၊ စိတ်ကူးယဉ်</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">အသံဖမ်းချက်ကို ဤဖုန်းတွင် သိမ်းထားပြီး</string>
-    <string name="guest_saved_line">အနှစ်ချုပ်ရယူရန် စာရင်းသွင်းပါ။ စာရင်းမသွင်းမချင်း ဘာမှ အပ်လုဒ်မလုပ်ပါ။</string>
+    <string name="guest_saved_line">သင့်အနှစ်ချုပ်ကို ယခုရယူပါ။ “အနှစ်ချုပ် ရယူရန်” ကို မနှိပ်မချင်း ဘာမှ အပ်လုဒ်မလုပ်ပါ။</string>
     <string name="guest_get_summary">အနှစ်ချုပ် ရယူရန်</string>
     <string name="guest_record_another">နောက်တစ်ခု ဖမ်းရန်</string>
 </resources>

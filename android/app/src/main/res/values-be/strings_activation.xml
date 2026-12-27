@@ -11,7 +11,7 @@
     <string name="sample_badge">Прыклад, выдуманы</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Запіс захаваны на гэтым тэлефоне</string>
-    <string name="guest_saved_line">Зарэгіструйся, каб атрымаць зводку. Нічога не загружаецца, пакуль ты гэтага не зробіш.</string>
+    <string name="guest_saved_line">Атрымай зводку зараз. Нічога не загружаецца, пакуль ты не націснеш «Атрымаць зводку».</string>
     <string name="guest_get_summary">Атрымаць зводку</string>
     <string name="guest_record_another">Запісаць яшчэ</string>
 </resources>

@@ -510,6 +510,9 @@ class AudioRecordingService : Service() {
             owner = previous.owner,
             automaticAttempts = if (automatic) previous.automaticAttempts else 0,
             clientRecordingId = previous.clientRecordingId ?: UUID.randomUUID().toString(),
+            guestRecordingId = previous.guestRecordingId,
+            guestToken = previous.guestToken,
+            guestExpiresMs = previous.guestExpiresMs,
         )
         meta.writeFor(file)
 
@@ -521,7 +524,28 @@ class AudioRecordingService : Service() {
         uploadJob = scope.launch(Dispatchers.IO) {
             var lastPct = -1
             var retryLater = false
-            val result = runCatching {
+            // Guest first summary: the server already has this recording (uploaded before sign-up). Move it to the
+            // account instead of sending it again; only when the server no longer has it (24 h) is the copy uploaded.
+            val claimed: Result<com.kreativekoala.summaryai.domain.model.Recording>? =
+                if (meta.claimableGuestUpload(System.currentTimeMillis())) {
+                    when (val c = recordingsRepository.claimGuestRecording(meta.guestRecordingId!!, meta.guestToken!!)) {
+                        is com.kreativekoala.summaryai.data.repository.GuestClaim.Claimed -> {
+                            RecordSteps.step("guest_claim", "ok" to true)
+                            Result.success(c.recording)
+                        }
+                        is com.kreativekoala.summaryai.data.repository.GuestClaim.Gone -> {
+                            RecordSteps.step("guest_claim", "ok" to false, "reason" to "gone")
+                            meta.copy(guestRecordingId = null, guestToken = null, guestExpiresMs = 0).writeFor(file)
+                            null
+                        }
+                        is com.kreativekoala.summaryai.data.repository.GuestClaim.Failed -> {
+                            RecordSteps.step("guest_claim", "ok" to false, "reason" to "error")
+                            retryLater = true
+                            Result.failure(c.error)
+                        }
+                    }
+                } else null
+            val result = claimed ?: runCatching {
                 recordingsRepository.uploadRecording(
                     title = title,
                     audioFile = file,

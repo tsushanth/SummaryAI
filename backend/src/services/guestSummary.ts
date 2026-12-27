@@ -329,7 +329,7 @@ export async function createGuestUpload(input: GuestCreateInput, limits = getGue
 
 /** The active guest row for this token and recording, or a GuestError (404 not found, 410 deleted or already claimed). */
 export async function guestByToken(token: string | undefined | null, recordingId: string): Promise<GuestRow> {
-  if (!token || !GUEST_TOKEN_RE.test(token)) throw new GuestError(401, 'GUEST_TOKEN_INVALID', 'Missing or invalid guest token');
+  if (!token || !GUEST_TOKEN_RE.test(token)) throw new GuestError(404, 'GUEST_TOKEN_INVALID', 'Missing or invalid guest token');
   const { data } = await supabaseAdmin.from('guest_uploads').select('*').eq('token_hash', sha256(token)).maybeSingle();
   const row = data as GuestRow | null;
   if (!row || row.recording_id !== recordingId) throw new GuestError(404, 'RECORDING_NOT_FOUND', 'Recording not found');
@@ -349,7 +349,7 @@ export async function noteGuestOutcome(row: GuestRow, rec: { status: string; err
  * same account. Returns the moved recording. Throws GuestError 410 when it was deleted (24 h) or claimed by someone else.
  */
 export async function claimGuestRecording(token: string | undefined | null, recordingId: string, userId: string): Promise<RecordingRow> {
-  if (!token || !GUEST_TOKEN_RE.test(token)) throw new GuestError(401, 'GUEST_TOKEN_INVALID', 'Missing or invalid guest token');
+  if (!token || !GUEST_TOKEN_RE.test(token)) throw new GuestError(404, 'GUEST_TOKEN_INVALID', 'Missing or invalid guest token');
   const { data } = await supabaseAdmin.from('guest_uploads').select('*').eq('recording_id', recordingId).maybeSingle();
   const row = data as GuestRow | null;
   if (row?.status === 'claimed' && row.claimed_by === userId) {

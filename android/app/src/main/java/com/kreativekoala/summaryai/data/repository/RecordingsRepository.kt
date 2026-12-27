@@ -215,6 +215,113 @@ class RecordingsRepository @Inject constructor(
         }
     }
 
+    // ---------------------------------------------------------------------------------------------------------------
+    // Guest first summary (2026-12-27): the phone's one recording summarized before sign-up (backend routes/guest.ts)
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /** Whether this phone may still make its guest upload. Null when the server could not be asked. */
+    suspend fun guestEligibility(deviceId: String): GuestEligibilityResponse? = withContext(Dispatchers.IO) {
+        runCatching { api.guestEligibility(deviceId) }.getOrNull()
+    }
+
+    /**
+     * Uploads [audioFile] as this phone's guest recording and starts its summary. [onStarted] gets the recording id, token
+     * and expiry as soon as the server made them (before the audio is sent), so a retry after a failure or app death
+     * resumes the same guest recording ([savedToken]) instead of using up another try.
+     */
+    suspend fun uploadGuestRecording(
+        deviceId: String,
+        title: String,
+        audioFile: File,
+        durationSeconds: Int,
+        clientRecordingId: String?,
+        savedToken: String?,
+        onStarted: (recordingId: String, token: String, expiresAtMs: Long) -> Unit,
+        onProgress: (Float) -> Unit = {},
+    ): Result<String> = withContext(Dispatchers.IO) {
+        var stage = "guest_create"
+        val fileSize = audioFile.length()
+        try {
+            val created = api.createGuestRecording(
+                GuestCreateRequest(
+                    deviceId = deviceId,
+                    title = title,
+                    durationSeconds = durationSeconds,
+                    fileSizeBytes = fileSize,
+                    outputLanguage = outputLanguage.current(),
+                    clientRecordingId = clientRecordingId,
+                ),
+                token = savedToken,
+            )
+            val recordingId = created.recording.id
+            val token = created.guestToken
+            onStarted(recordingId, token, parseIsoMs(created.guestExpiresAt) ?: (System.currentTimeMillis() + 24 * 3600_000L))
+
+            stage = "guest_put"
+            val body = ProgressRequestBody(delegate = audioFile.asRequestBody("audio/mp4".toMediaType()), onProgress = onProgress)
+            val request = Request.Builder()
+                .url(created.upload.url)
+                .apply { created.upload.headers.forEach { (k, v) -> addHeader(k, v) } }
+                .put(body)
+                .build()
+            val direct = RetryingUploader(uploadClient, UploadRetryPolicy(maxIoAttempts = 1))
+            val response = try {
+                direct.execute(request, fileSize)
+            } catch (e: java.io.IOException) {
+                if (!StorageRelay.worthRelaying(e)) throw e
+                val relay = StorageRelay.request(apiBaseUrl, created.upload.url, "audio/mp4", body).newBuilder()
+                    .header("X-Guest-Token", token)
+                    .header("X-Guest-Recording", recordingId)
+                    .build()
+                RetryingUploader(relayClient, stage = "relay_put").execute(relay, fileSize)
+            }
+            response.use { if (!it.isSuccessful) throw Exception("Upload failed: ${it.code}") }
+
+            stage = "guest_complete"
+            val done = api.completeGuestUpload(recordingId, token, CompleteUploadRequest(fileSizeBytes = fileSize))
+            if (!done.isSuccessful) throw HttpException(done)
+            Result.success(recordingId)
+        } catch (e: Exception) {
+            if (e !is kotlinx.coroutines.CancellationException) {
+                com.kreativekoala.summaryai.FailureReporter.failure(
+                    flow = "guest_upload",
+                    t = e,
+                    message = "Guest upload failed at $stage: ${e.javaClass.simpleName}", // i18n-ok: failure report, not shown
+                    context = mapOf("stage" to stage, "status" to ((e as? HttpException)?.code()?.toString() ?: "none")),
+                )
+            }
+            Result.failure(e)
+        }
+    }
+
+    /** The guest recording with its summary once ready, and why there is none ([GuestRecording.summaryStatus]). */
+    suspend fun getGuestRecording(recordingId: String, token: String): Result<GuestRecording> = withContext(Dispatchers.IO) {
+        runCatching {
+            val r = api.getGuestRecording(recordingId, token)
+            GuestRecording(
+                recording = r.recording.toDomain(),
+                summary = r.summary?.toDomain(),
+                summaryStatus = r.summaryStatus ?: "processing",
+                expiresAtMs = r.guestExpiresAt?.let { parseIsoMs(it) },
+            )
+        }
+    }
+
+    /**
+     * Signed in now: moves the guest recording to the account on the server. [GuestClaim.Gone] when the server no longer
+     * has it (24 h passed, or the token is not known): the phone's copy must then be uploaded as a normal recording.
+     */
+    suspend fun claimGuestRecording(recordingId: String, token: String): GuestClaim = withContext(Dispatchers.IO) {
+        try {
+            GuestClaim.Claimed(api.claimGuestRecording(recordingId, token).recording.toDomain())
+        } catch (e: HttpException) {
+            if (e.code() == 404 || e.code() == 410) GuestClaim.Gone else GuestClaim.Failed(e)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            GuestClaim.Failed(e)
+        }
+    }
+
     /**
      * Context sent with a final upload failure. The storage PUT carries the diagnostics of its last attempt; an
      * API call that failed with an HTTP error (create / complete) carries the same fields from its response.
@@ -413,3 +520,20 @@ private fun SummaryDto.toDomain() = Summary(
     actionItems = actionItems?.mapNotNull { it.title ?: it.task } ?: emptyList(),
     topics = topics ?: emptyList()
 )
+
+data class GuestRecording(
+    val recording: Recording,
+    val summary: Summary?,
+    /** ready | processing | too_short | no_speech | failed_upload | failed | unavailable (server summary_status) */
+    val summaryStatus: String,
+    val expiresAtMs: Long?,
+)
+
+sealed class GuestClaim {
+    data class Claimed(val recording: Recording) : GuestClaim()
+    /** The server no longer has the guest recording: upload the phone's copy instead. */
+    object Gone : GuestClaim()
+    data class Failed(val error: Throwable) : GuestClaim()
+}
+
+internal fun parseIsoMs(iso: String): Long? = runCatching { java.time.Instant.parse(iso).toEpochMilli() }.getOrNull()

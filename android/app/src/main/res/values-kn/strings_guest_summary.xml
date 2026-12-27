@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ಈಗಲೇ ನಿಮ್ಮ ಸಾರಾಂಶ ಪಡೆಯುವಿರಾ?</string>
+    <string name="guest_notice_body">ನಿಮ್ಮ ಸಾರಾಂಶ ತಯಾರಿಸಲು, ನಾವು ಈ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ನಮ್ಮ ಸರ್ವರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಮಾಡುತ್ತೇವೆ. ನೀವು 24 ಗಂಟೆಗಳ ಒಳಗೆ ಖಾತೆ ರಚಿಸದಿದ್ದರೆ, ನಾವು ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಅದರ ಸಾರಾಂಶವನ್ನು ಅಳಿಸುತ್ತೇವೆ. ಪ್ರತಿ ಫೋನ್‌ಗೆ ಒಂದು ಉಚಿತ ಸಾರಾಂಶ.</string>
+    <string name="guest_notice_accept">ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಸಾರಾಂಶ ಮಾಡಿ</string>
+    <string name="guest_sign_up_instead">ಬದಲಿಗೆ ಸೈನ್ ಅಪ್ ಮಾಡಿ</string>
+    <string name="guest_making_summary">ನಿಮ್ಮ ಸಾರಾಂಶ ತಯಾರಾಗುತ್ತಿದೆ…</string>
+    <string name="guest_summary_title">ನಿಮ್ಮ ಸಾರಾಂಶ</string>
+    <string name="guest_keep_button">ಇದನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="guest_keep_line">ಖಾತೆ ಇಲ್ಲದಿದ್ದರೆ, ಈ ರೆಕಾರ್ಡಿಂಗ್ ಮತ್ತು ಸಾರಾಂಶವನ್ನು 24 ಗಂಟೆಗಳಲ್ಲಿ ಅಳಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="guest_too_short_title">ಸಾರಾಂಶಕ್ಕೆ ತುಂಬಾ ಚಿಕ್ಕದಾಗಿದೆ</string>
+    <string name="guest_too_short_line">ಸಾರಾಂಶಕ್ಕೆ ಕನಿಷ್ಠ %1$d ಸೆಕೆಂಡುಗಳ ರೆಕಾರ್ಡಿಂಗ್ ಬೇಕು. ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಮತ್ತು ಸ್ವಲ್ಪ ಹೆಚ್ಚು ಹೊತ್ತು ಮಾತನಾಡಿ.</string>
+    <string name="guest_failed_line">ನಿಮ್ಮ ಸಾರಾಂಶ ತಯಾರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="guest_try_again">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="guest_keep_going_hint">ಮುಂದುವರಿಸಿ: ಸಾರಾಂಶಕ್ಕೆ ಕನಿಷ್ಠ %1$d ಸೆಕೆಂಡುಗಳು ಬೇಕು.</string>
+</resources>

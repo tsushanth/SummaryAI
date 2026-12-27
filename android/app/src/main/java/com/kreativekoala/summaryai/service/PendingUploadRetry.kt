@@ -28,7 +28,18 @@ internal data class PendingUploadMeta(
      * it waits on the phone until they sign up at "Get summary", then gets their account as owner and is sent.
      */
     val guest: Boolean = false,
+    /**
+     * Guest first summary (2026-12-27): this recording was already uploaded as the phone's one guest recording. After
+     * sign-up it is claimed (moved to the account on the server) instead of uploaded again, until [guestExpiresMs]
+     * (the server deletes it 24 h after the upload). The token is the phone's only proof it owns the guest recording.
+     */
+    val guestRecordingId: String? = null,
+    val guestToken: String? = null,
+    val guestExpiresMs: Long = 0,
 ) {
+    /** A guest upload the server still keeps for this phone (claim it rather than upload again). */
+    fun claimableGuestUpload(nowMs: Long): Boolean = guestRecordingId != null && guestToken != null && nowMs < guestExpiresMs
+
     /** False for another account's recording. True when no owner was recorded (see above). */
     fun mayBeSentBy(userId: String?): Boolean = !guest && (owner == null || owner == userId)
 
@@ -45,6 +56,9 @@ internal data class PendingUploadMeta(
         append("last_failure=").append(lastFailureMs).append('\n')
         clientRecordingId?.let { append("client_id=").append(it).append('\n') }
         if (guest) append("guest=true\n")
+        guestRecordingId?.let { append("guest_recording=").append(it).append('\n') }
+        guestToken?.let { append("guest_token=").append(it).append('\n') }
+        if (guestExpiresMs > 0) append("guest_expires=").append(guestExpiresMs).append('\n')
     }
 
     companion object {
@@ -63,6 +77,9 @@ internal data class PendingUploadMeta(
                 lastFailureMs = values["last_failure"]?.toLongOrNull() ?: 0,
                 clientRecordingId = values["client_id"],
                 guest = values["guest"] == "true",
+                guestRecordingId = values["guest_recording"],
+                guestToken = values["guest_token"],
+                guestExpiresMs = values["guest_expires"]?.toLongOrNull() ?: 0,
             )
         }
     }

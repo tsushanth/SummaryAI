@@ -187,3 +187,41 @@ data class AskQuestionResponse(
 data class UpdateSpeakerNamesResponse(
     val transcript: TranscriptDto
 )
+
+// MARK: - Guest first summary (2026-12-27): one recording per phone summarized before sign-up (backend routes/guest.ts)
+
+data class GuestEligibilityResponse(
+    val eligible: Boolean,
+    val reason: String? = null,
+    @SerializedName("min_seconds") val minSeconds: Int = 30
+)
+
+data class GuestCreateRequest(
+    @SerializedName("device_id") val deviceId: String,
+    val title: String,
+    @SerializedName("duration_seconds") val durationSeconds: Int,
+    @SerializedName("file_size_bytes") val fileSizeBytes: Long,
+    @SerializedName("content_type") val contentType: String = "audio/mp4",
+    @SerializedName("output_language") val outputLanguage: String? = null,
+    @SerializedName("client_recording_id") val clientRecordingId: String? = null
+)
+
+data class GuestCreateResponse(
+    @SerializedName("guest_token") val guestToken: String,
+    @SerializedName("guest_expires_at") val guestExpiresAt: String,
+    val recording: RecordingDto,
+    val upload: UploadInfoDto
+)
+
+data class GuestRecordingResponse(
+    val recording: RecordingDto,
+    val summary: SummaryDto?,
+    @SerializedName("guest_expires_at") val guestExpiresAt: String? = null,
+    /** ready | processing | too_short | no_speech | failed_upload | failed | unavailable */
+    @SerializedName("summary_status") val summaryStatus: String? = null,
+    @SerializedName("summary_min_seconds") val summaryMinSeconds: Int? = null
+)
+
+data class GuestClaimResponse(
+    val recording: RecordingDto
+)

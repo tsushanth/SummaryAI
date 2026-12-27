@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Obtenir ton résumé maintenant ?</string>
+    <string name="guest_notice_body">Pour créer ton résumé, nous envoyons cet enregistrement sur notre serveur. Si tu ne crées pas de compte dans les 24 heures, nous supprimons l’enregistrement et son résumé. Un résumé gratuit par téléphone.</string>
+    <string name="guest_notice_accept">Envoyer et résumer</string>
+    <string name="guest_sign_up_instead">M’inscrire plutôt</string>
+    <string name="guest_making_summary">Création de ton résumé…</string>
+    <string name="guest_summary_title">Ton résumé</string>
+    <string name="guest_keep_button">Crée un compte pour le garder</string>
+    <string name="guest_keep_line">Sans compte, cet enregistrement et son résumé sont supprimés sous 24 heures.</string>
+    <string name="guest_too_short_title">Trop court pour un résumé</string>
+    <string name="guest_too_short_line">Un résumé nécessite au moins %1$d secondes d’enregistrement. Enregistre à nouveau et parle un peu plus longtemps.</string>
+    <string name="guest_failed_line">Impossible de créer ton résumé. Vérifie ta connexion et réessaie.</string>
+    <string name="guest_try_again">Réessayer</string>
+    <string name="guest_keep_going_hint">Continue : un résumé nécessite au moins %1$d secondes.</string>
+</resources>

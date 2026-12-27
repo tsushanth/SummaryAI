@@ -386,7 +386,9 @@ class RecordingViewModel @Inject constructor(
         claimWhenBound = false
         refreshGuest()
         val claimed = GuestRecordings.claim(context, userId)
-        val newest = claimed.firstOrNull() ?: return
+        // The one with a guest summary goes first: its upload is the claim, so the summary is in the account at once.
+        val now = System.currentTimeMillis()
+        val newest = claimed.firstOrNull { PendingUploadMeta.read(it).claimableGuestUpload(now) } ?: claimed.firstOrNull() ?: return
         RecordSteps.step("guest_claimed", "count" to claimed.size)
         // Taken for this upload now, so the recordings list's automatic retry cannot send it a second time meanwhile.
         AudioRecordingService.busyFiles.uploading = newest

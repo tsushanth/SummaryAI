@@ -71,8 +71,19 @@ fun RecordingScreen(
     isAuthenticated: Boolean = true,
     /** Record-first: "Get summary" or "Already have an account? Sign In" opens the sign-up screen. */
     onSignUp: () -> Unit = {},
+    /** Guest first summary: "Get summary" opens the guest summary screen (which falls back to sign-up when not allowed). */
+    onGuestSummary: () -> Unit = onSignUp,
+    /** The guest summary screen's "Record again" came back here: show the record button. */
+    guestRecordAgain: Boolean = false,
+    onGuestRecordAgainHandled: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(guestRecordAgain) {
+        if (guestRecordAgain) {
+            viewModel.recordAnother()
+            onGuestRecordAgainHandled()
+        }
+    }
     val recordingState = uiState.recordingState
 
     // Record-first: a sign-in that just finished hands the phone's guest recordings to the account and uploads the newest.
@@ -200,7 +211,7 @@ fun RecordingScreen(
                 GuestSavedContent(
                     onGetSummary = {
                         viewModel.onGetSummary()
-                        onSignUp()
+                        onGuestSummary()
                     },
                     onRecordAnother = viewModel::recordAnother
                 )
@@ -252,7 +263,9 @@ fun RecordingScreen(
                     onTitleChange = viewModel::updateTitle,
                     onPause = viewModel::pauseRecording,
                     onResume = viewModel::resumeRecording,
-                    onStop = stopAndAsk
+                    onStop = stopAndAsk,
+                    // New users (no account yet): say how long a summary needs until the recording gets there.
+                    summaryMinSeconds = if (uiState.guest) GUEST_SUMMARY_MIN_SECONDS else null
                 )
             }
         }
@@ -607,6 +620,9 @@ private fun ReadyToRecordContentIOS(
     }
 }
 
+/** The server's summary minimum (backend recordingLimits.minSummarySeconds). */
+private const val GUEST_SUMMARY_MIN_SECONDS = 30
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecordingContent(
@@ -624,7 +640,8 @@ private fun RecordingContent(
     onTitleChange: (String) -> Unit,
     onPause: () -> Unit,
     onResume: () -> Unit,
-    onStop: () -> Unit
+    onStop: () -> Unit,
+    summaryMinSeconds: Int? = null
 ) {
     // While the title is being typed the waveform makes way, and Pause and Stop stay above the keyboard.
     val typing = WindowInsets.isImeVisible
@@ -688,6 +705,17 @@ private fun RecordingContent(
                 text = formatDuration(durationSeconds),
                 style = MaterialTheme.typography.displayMedium
             )
+
+            // Held-short / too-short guard for new users: the summary needs this much, so say it before they stop.
+            if (summaryMinSeconds != null && durationSeconds < summaryMinSeconds) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.guest_keep_going_hint, summaryMinSeconds),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
 
             // The microphone gives nothing: Android mutes us (a call or meeting app holds the mic), or ~10 s of exact zero.
             micBlock?.let { block ->

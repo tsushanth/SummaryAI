@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Атрымаць зводку зараз?</string>
+    <string name="guest_notice_body">Каб зрабіць зводку, мы загружаем гэты запіс на наш сервер. Калі ты не створыш уліковы запіс на працягу 24 гадзін, мы выдалім запіс і яго зводку. Адна бясплатная зводка на тэлефон.</string>
+    <string name="guest_notice_accept">Загрузіць і зрабіць зводку</string>
+    <string name="guest_sign_up_instead">Лепш зарэгістравацца</string>
+    <string name="guest_making_summary">Робім тваю зводку…</string>
+    <string name="guest_summary_title">Твая зводка</string>
+    <string name="guest_keep_button">Ствары ўліковы запіс, каб захаваць яе</string>
+    <string name="guest_keep_line">Без уліковага запісу гэты запіс і зводка будуць выдалены праз 24 гадзіны.</string>
+    <string name="guest_too_short_title">Занадта коратка для зводкі</string>
+    <string name="guest_too_short_line">Для зводкі патрэбна прынамсі %1$d секунд запісу. Запішы яшчэ раз і гавары крыху даўжэй.</string>
+    <string name="guest_failed_line">Не атрымалася зрабіць зводку. Правер злучэнне і паспрабуй яшчэ раз.</string>
+    <string name="guest_try_again">Паспрабаваць яшчэ раз</string>
+    <string name="guest_keep_going_hint">Працягвай: для зводкі патрэбна прынамсі %1$d секунд.</string>
+</resources>
