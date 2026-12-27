@@ -11,7 +11,7 @@
     <string name="sample_badge">Contoh, fiktif</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Rekaman disimpan di ponsel ini</string>
-    <string name="guest_saved_line">Daftar untuk mendapatkan ringkasanmu. Tidak ada yang diunggah sampai kamu mendaftar.</string>
+    <string name="guest_saved_line">Dapatkan ringkasanmu sekarang. Tidak ada yang diunggah sampai kamu mengetuk “Dapatkan ringkasan”.</string>
     <string name="guest_get_summary">Dapatkan ringkasan</string>
     <string name="guest_record_another">Rekam lagi</string>
 </resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Ստանա՞լ ամփոփումը հիմա</string>
+    <string name="guest_notice_body">Ամփոփումը պատրաստելու համար մենք այս ձայնագրությունը վերբեռնում ենք մեր սերվեր։ Եթե 24 ժամվա ընթացքում հաշիվ չստեղծես, մենք կջնջենք ձայնագրությունը և դրա ամփոփումը։ Մեկ անվճար ամփոփում յուրաքանչյուր հեռախոսի համար։</string>
+    <string name="guest_notice_accept">Վերբեռնել և ամփոփել</string>
+    <string name="guest_sign_up_instead">Փոխարենը գրանցվել</string>
+    <string name="guest_making_summary">Ամփոփումը պատրաստվում է…</string>
+    <string name="guest_summary_title">Քո ամփոփումը</string>
+    <string name="guest_keep_button">Ստեղծիր հաշիվ՝ այն պահելու համար</string>
+    <string name="guest_keep_line">Առանց հաշվի այս ձայնագրությունը և ամփոփումը կջնջվեն 24 ժամից։</string>
+    <string name="guest_too_short_title">Չափազանց կարճ է ամփոփման համար</string>
+    <string name="guest_too_short_line">Ամփոփման համար անհրաժեշտ է առնվազն %1$d վայրկյան ձայնագրություն։ Կրկին ձայնագրիր և խոսիր մի փոքր ավելի երկար։</string>
+    <string name="guest_failed_line">Չհաջողվեց պատրաստել ամփոփումը։ Ստուգիր կապը և նորից փորձիր։</string>
+    <string name="guest_try_again">Նորից փորձել</string>
+    <string name="guest_keep_going_hint">Շարունակիր՝ ամփոփման համար պետք է առնվազն %1$d վայրկյան։</string>
+</resources>

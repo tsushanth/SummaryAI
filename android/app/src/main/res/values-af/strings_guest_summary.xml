@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Kry jou opsomming nou?</string>
+    <string name="guest_notice_body">Om jou opsomming te maak, laai ons hierdie opname na ons bediener op. As jy nie binne 24 uur \'n rekening skep nie, vee ons die opname en die opsomming uit. Een gratis opsomming per foon.</string>
+    <string name="guest_notice_accept">Laai op en som op</string>
+    <string name="guest_sign_up_instead">Registreer eerder</string>
+    <string name="guest_making_summary">Jou opsomming word gemaak…</string>
+    <string name="guest_summary_title">Jou opsomming</string>
+    <string name="guest_keep_button">Skep \'n rekening om dit te hou</string>
+    <string name="guest_keep_line">Sonder \'n rekening word hierdie opname en opsomming binne 24 uur uitgevee.</string>
+    <string name="guest_too_short_title">Te kort vir \'n opsomming</string>
+    <string name="guest_too_short_line">Opsommings benodig minstens %1$d sekondes se opname. Neem weer op en praat \'n bietjie langer.</string>
+    <string name="guest_failed_line">Ons kon nie jou opsomming maak nie. Kontroleer jou verbinding en probeer weer.</string>
+    <string name="guest_try_again">Probeer weer</string>
+    <string name="guest_keep_going_hint">Hou aan: opsommings benodig minstens %1$d sekondes.</string>
+</resources>

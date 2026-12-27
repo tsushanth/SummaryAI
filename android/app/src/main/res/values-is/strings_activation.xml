@@ -11,7 +11,7 @@
     <string name="sample_badge">Dæmi, uppspuni</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Upptaka vistuð í þessum síma</string>
-    <string name="guest_saved_line">Skráðu þig til að fá samantektina. Ekkert er hlaðið upp fyrr en þú gerir það.</string>
+    <string name="guest_saved_line">Fáðu samantektina núna. Engu er hlaðið upp fyrr en þú ýtir á „Fá samantekt“.</string>
     <string name="guest_get_summary">Fá samantekt</string>
     <string name="guest_record_another">Taka upp aðra</string>
 </resources>

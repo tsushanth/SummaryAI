@@ -11,7 +11,7 @@
     <string name="sample_badge">नमूना, काल्पनिक</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">रिकॉर्डिंग इस फ़ोन पर सेव हो गई</string>
-    <string name="guest_saved_line">अपना सारांश पाने के लिए साइन अप करो। जब तक तुम साइन अप नहीं करते, कुछ भी अपलोड नहीं होगा।</string>
+    <string name="guest_saved_line">अभी अपना सारांश पाओ। जब तक तुम “सारांश पाओ” पर टैप नहीं करते, कुछ भी अपलोड नहीं होगा।</string>
     <string name="guest_get_summary">सारांश पाओ</string>
     <string name="guest_record_another">एक और रिकॉर्ड करो</string>
 </resources>

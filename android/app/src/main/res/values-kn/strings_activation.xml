@@ -11,7 +11,7 @@
     <string name="sample_badge">ಮಾದರಿ, ಕಾಲ್ಪನಿಕ</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">ರೆಕಾರ್ಡಿಂಗ್ ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ</string>
-    <string name="guest_saved_line">ನಿಮ್ಮ ಸಾರಾಂಶ ಪಡೆಯಲು ಸೈನ್ ಅಪ್ ಮಾಡಿ. ನೀವು ಸೈನ್ ಅಪ್ ಮಾಡುವವರೆಗೆ ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="guest_saved_line">ಈಗಲೇ ನಿಮ್ಮ ಸಾರಾಂಶ ಪಡೆಯಿರಿ. ನೀವು “ಸಾರಾಂಶ ಪಡೆಯಿರಿ” ಟ್ಯಾಪ್ ಮಾಡುವವರೆಗೆ ಏನನ್ನೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</string>
     <string name="guest_get_summary">ಸಾರಾಂಶ ಪಡೆಯಿರಿ</string>
     <string name="guest_record_another">ಇನ್ನೊಂದು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
 </resources>

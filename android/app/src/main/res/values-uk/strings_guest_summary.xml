@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Отримати підсумок зараз?</string>
+    <string name="guest_notice_body">Щоб створити підсумок, ми завантажуємо цей запис на наш сервер. Якщо ти не створиш обліковий запис протягом 24 годин, ми видалимо запис і його підсумок. Один безкоштовний підсумок на телефон.</string>
+    <string name="guest_notice_accept">Завантажити й підсумувати</string>
+    <string name="guest_sign_up_instead">Краще зареєструватися</string>
+    <string name="guest_making_summary">Створюємо підсумок…</string>
+    <string name="guest_summary_title">Твій підсумок</string>
+    <string name="guest_keep_button">Створи обліковий запис, щоб зберегти його</string>
+    <string name="guest_keep_line">Без облікового запису цей запис і підсумок буде видалено через 24 години.</string>
+    <string name="guest_too_short_title">Закоротко для підсумку</string>
+    <string name="guest_too_short_line">Для підсумку потрібно щонайменше %1$d с запису. Запиши ще раз і говори трохи довше.</string>
+    <string name="guest_failed_line">Не вдалося створити підсумок. Перевір з’єднання й спробуй ще раз.</string>
+    <string name="guest_try_again">Спробувати ще раз</string>
+    <string name="guest_keep_going_hint">Продовжуй: для підсумку потрібно щонайменше %1$d с.</string>
+</resources>

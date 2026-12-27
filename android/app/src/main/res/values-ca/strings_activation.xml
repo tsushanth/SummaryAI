@@ -11,7 +11,7 @@
     <string name="sample_badge">Exemple fictici</string>
     <!-- record-first 2026-12-25: machine-translated, needs native review -->
     <string name="guest_saved_title">Enregistrament desat en aquest telèfon</string>
-    <string name="guest_saved_line">Registra’t per obtenir el resum. No es puja res fins que no ho facis.</string>
+    <string name="guest_saved_line">Obtén el resum ara. No es puja res fins que no toquis «Obtén el resum».</string>
     <string name="guest_get_summary">Obtén el resum</string>
     <string name="guest_record_another">Enregistra’n un altre</string>
 </resources>

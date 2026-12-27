@@ -25,6 +25,36 @@ interface SummaryAIApi {
     @GET("health")
     suspend fun healthCheck(): Response<Unit>
 
+    // MARK: - Guest first summary (no account; X-Guest-Token proves ownership)
+
+    @GET("api/guest/eligibility")
+    suspend fun guestEligibility(@Query("device") deviceId: String): GuestEligibilityResponse
+
+    @POST("api/guest/recordings")
+    suspend fun createGuestRecording(
+        @Body request: GuestCreateRequest,
+        @Header("X-Guest-Token") token: String? = null
+    ): GuestCreateResponse
+
+    @POST("api/guest/recordings/{id}/complete-upload")
+    suspend fun completeGuestUpload(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String,
+        @Body request: CompleteUploadRequest
+    ): Response<Unit>
+
+    @GET("api/guest/recordings/{id}")
+    suspend fun getGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestRecordingResponse
+
+    @POST("api/guest/recordings/{id}/claim")
+    suspend fun claimGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestClaimResponse
+
     // MARK: - Recordings
 
     @POST("api/recordings")

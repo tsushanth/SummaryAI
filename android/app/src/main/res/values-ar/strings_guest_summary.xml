@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">هل تريد ملخصك الآن؟</string>
+    <string name="guest_notice_body">لإعداد ملخصك، نرفع هذا التسجيل إلى خادمنا. إذا لم تنشئ حسابًا خلال 24 ساعة، نحذف التسجيل وملخصه. ملخص واحد مجاني لكل هاتف.</string>
+    <string name="guest_notice_accept">الرفع والتلخيص</string>
+    <string name="guest_sign_up_instead">إنشاء حساب بدلاً من ذلك</string>
+    <string name="guest_making_summary">جارٍ إعداد ملخصك…</string>
+    <string name="guest_summary_title">ملخصك</string>
+    <string name="guest_keep_button">أنشئ حسابًا للاحتفاظ به</string>
+    <string name="guest_keep_line">بدون حساب، يُحذف هذا التسجيل والملخص خلال 24 ساعة.</string>
+    <string name="guest_too_short_title">أقصر من أن يُلخَّص</string>
+    <string name="guest_too_short_line">تحتاج الملخصات إلى %1$d ثانية من التسجيل على الأقل. سجّل مرة أخرى وتحدّث لفترة أطول قليلاً.</string>
+    <string name="guest_failed_line">تعذّر إعداد ملخصك. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="guest_try_again">حاول مرة أخرى</string>
+    <string name="guest_keep_going_hint">تابع: تحتاج الملخصات إلى %1$d ثانية على الأقل.</string>
+</resources>

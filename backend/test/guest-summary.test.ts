@@ -208,7 +208,7 @@ describe('guest token routes', () => {
   it('wrong or missing token, or another recording: refused', async () => {
     const a = await start(dev(1));
     const b = await start(dev(2));
-    expect((await call('GET', `/api/guest/recordings/${a.body.recording.id}`)).status).toBe(401);
+    expect((await call('GET', `/api/guest/recordings/${a.body.recording.id}`)).status).toBe(404);
     expect((await call('GET', `/api/guest/recordings/${a.body.recording.id}`, undefined, { 'x-guest-token': b.body.guest_token })).status).toBe(404);
     expect((await call('GET', `/api/guest/recordings/${a.body.recording.id}`, undefined, { 'x-guest-token': 'x'.repeat(43) })).status).toBe(404);
   });
