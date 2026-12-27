@@ -33,12 +33,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthScreen(
     viewModel: AuthViewModel = hiltViewModel(),
+    startInSignUp: Boolean = false,
     onAuthSuccess: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -49,7 +52,11 @@ fun AuthScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var isSignUpMode by remember { mutableStateOf(false) }
+    // Opened from a guest "Create an account" / "Sign up" button: show Create Account first (Sign In is one tap away).
+    var isSignUpMode by rememberSaveable { mutableStateOf(startInSignUp) }
+    LaunchedEffect(startInSignUp) {
+        if (startInSignUp) { isSignUpMode = true; RecordSteps.step("auth_create_mode") } // i18n-ok: event name
+    }
 
     // With the keyboard open there is little room: drop the logo block and keep the submit button on screen.
     val imeVisible = WindowInsets.isImeVisible

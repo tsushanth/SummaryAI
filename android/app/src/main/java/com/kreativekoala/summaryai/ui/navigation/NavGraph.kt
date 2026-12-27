@@ -78,6 +78,7 @@ class TabReselectionState {
 // Navigation routes
 /** Set on Record's back-stack entry by the guest summary screen's "Record again": show the record button, not the saved recording. */
 private const val GUEST_RECORD_AGAIN = "guest_record_again"
+private const val AUTH_START_SIGN_UP = "auth_start_sign_up"
 
 sealed class Screen(val route: String) {
     object Auth : Screen("auth")
@@ -339,8 +340,9 @@ fun MeetingMindNavGraph(
                 .then(if (needsStatusBarPadding) Modifier.statusBarsPadding() else Modifier)
         ) {
             // Auth
-            composable(Screen.Auth.route) {
+            composable(Screen.Auth.route) { entry ->
                 AuthScreen(
+                    startInSignUp = entry.savedStateHandle.getStateFlow(AUTH_START_SIGN_UP, false).collectAsState().value,
                     onAuthSuccess = {
                         navController.navigate(
                             // Read at the moment of success: a record-first guest had no account (so no email) when this
@@ -445,6 +447,9 @@ fun MeetingMindNavGraph(
                             popUpTo(Screen.GuestSummary.route) { inclusive = true }
                             launchSingleTop = true
                         }
+                        // A guest is here to make an account: open in Create Account mode, not Sign In.
+                        navController.currentBackStackEntry?.takeIf { it.destination.route == Screen.Auth.route }
+                            ?.savedStateHandle?.set(AUTH_START_SIGN_UP, true)
                     },
                     onRecordAgain = {
                         runCatching { navController.getBackStackEntry(Screen.Recording.route).savedStateHandle[GUEST_RECORD_AGAIN] = true }

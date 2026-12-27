@@ -34,7 +34,21 @@ object GuestRecordings {
      */
     fun claim(context: Context, userId: String): List<File> = claimAll(list(context), userId)
 
-    internal fun claimAll(files: List<File>, userId: String): List<File> = files.onEach { f ->
+    /**
+     * The server gives no summary under [SUMMARY_MIN_SECONDS], so such a recording is not handed to the account: it would
+     * only sit in the list as "didn't upload" with Retry. It stays on the phone as a guest recording (a known length of 0
+     * means the length was never written, e.g. after a crash, and is claimed as before).
+     */
+    internal fun tooShortForSummary(meta: PendingUploadMeta): Boolean = meta.durationSeconds in 1 until SUMMARY_MIN_SECONDS
+
+    /** Guest recordings that [claim] leaves on the phone because they are too short for a summary. */
+    fun keptLocal(context: Context): Int = list(context).count { tooShortForSummary(PendingUploadMeta.read(it)) }
+
+    const val SUMMARY_MIN_SECONDS = 30
+
+    internal fun claimAll(files: List<File>, userId: String): List<File> = files.filter { f ->
+        !tooShortForSummary(PendingUploadMeta.read(f))
+    }.onEach { f ->
         PendingUploadMeta.read(f).copy(
             owner = userId,
             guest = false,
