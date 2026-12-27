@@ -388,6 +388,8 @@ class RecordingViewModel @Inject constructor(
         val claimed = GuestRecordings.claim(context, userId)
         val newest = claimed.firstOrNull() ?: return
         RecordSteps.step("guest_claimed", "count" to claimed.size)
+        // Taken for this upload now, so the recordings list's automatic retry cannot send it a second time meanwhile.
+        AudioRecordingService.busyFiles.uploading = newest
         val meta = PendingUploadMeta.read(newest)
         val intent = Intent(context, AudioRecordingService::class.java).apply {
             action = AudioRecordingService.ACTION_UPLOAD
@@ -396,7 +398,11 @@ class RecordingViewModel @Inject constructor(
             putExtra(AudioRecordingService.EXTRA_DURATION, meta.durationSeconds)
         }
         runCatching { context.startForegroundService(intent) }
-            .onFailure { RecordSteps.step("guest_upload_start_failed") }
+            .onFailure {
+                // Still due for an automatic upload (see GuestRecordings.claim): the recordings list sends it later.
+                AudioRecordingService.busyFiles.finishedUploading(newest)
+                RecordSteps.step("guest_upload_start_failed")
+            }
     }
 
     fun cancel() {

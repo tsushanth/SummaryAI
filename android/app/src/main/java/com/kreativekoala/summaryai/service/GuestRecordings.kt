@@ -24,12 +24,23 @@ object GuestRecordings {
         .sortedByDescending { it.lastModified() }
 
     /**
-     * Gives every guest recording to [userId] (owner set, guest mark removed) and returns them newest first. The caller
-     * uploads the newest; the others appear in the recordings list as not uploaded yet, with their Upload button.
+     * Gives every guest recording to [userId] (owner set, guest mark removed) and returns them newest first. Each is also
+     * marked due for an automatic upload, so a recording whose upload never started (the app was closed or killed between
+     * sign-up and the upload) is sent by the next automatic retry. The file is deleted only after the server confirms the
+     * upload ([AudioRecordingService.startUpload]).
+     *
+     * Called right after sign-up from the Record screen, and on every signed-in visit to the recordings list, which picks
+     * up guest recordings left behind when the app died during or just after sign-up.
      */
     fun claim(context: Context, userId: String): List<File> = claimAll(list(context), userId)
 
     internal fun claimAll(files: List<File>, userId: String): List<File> = files.onEach { f ->
-        PendingUploadMeta.read(f).copy(owner = userId, guest = false).writeFor(f)
+        PendingUploadMeta.read(f).copy(
+            owner = userId,
+            guest = false,
+            retryAutomatically = true,
+            automaticAttempts = 0,
+            lastFailureMs = 0,
+        ).writeFor(f)
     }
 }

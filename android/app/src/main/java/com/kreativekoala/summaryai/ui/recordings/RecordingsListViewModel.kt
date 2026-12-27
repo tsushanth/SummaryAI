@@ -18,6 +18,8 @@ import com.kreativekoala.summaryai.domain.model.RecordingType
 import com.kreativekoala.summaryai.data.repository.RecordingsFilter
 import com.kreativekoala.summaryai.data.repository.UNFILED_FOLDER_ID
 import com.kreativekoala.summaryai.service.AudioRecordingService
+import com.kreativekoala.summaryai.service.GuestRecordings
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 import com.kreativekoala.summaryai.service.PendingUploadMeta
 import com.kreativekoala.summaryai.ui.recordings.organize.DateRangeSelection
 import com.kreativekoala.summaryai.ui.recordings.organize.buildRecordingsFilter
@@ -141,6 +143,12 @@ class RecordingsListViewModel @Inject constructor(
     }
 
     fun refreshPendingUploads() {
+        // Record-first: a guest recording still on the phone after sign-up (the app died before its upload started) gets
+        // this account now and is sent by the automatic retry.
+        tokenManager.userId?.let { userId ->
+            val claimed = GuestRecordings.claim(context, userId)
+            if (claimed.isNotEmpty()) RecordSteps.step("guest_claimed_later", "count" to claimed.size)
+        }
         _pendingUploads.value = AudioRecordingService.listPendingUploads(context, tokenManager.userId)
             .map { file -> readPendingUpload(file) }
     }

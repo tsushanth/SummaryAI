@@ -32,4 +32,20 @@ class GuestRecordingsTest {
         assertFalse(m.mayBeSentBy("u2"))
         assertEquals("u1", m.owner); assertEquals("t", m.title); assertEquals(40, m.durationSeconds); assertFalse(m.guest)
     }
+
+    @Test
+    fun aClaimedRecordingIsDueForTheAutomaticUploadAtOnce() {
+        // The app may die between sign-up and the upload; the automatic retry must then send it, and only for its owner.
+        val f = audio("b.m4a", PendingUploadMeta(title = "t", durationSeconds = 40, guest = true), 1_000)
+        GuestRecordings.claimAll(listOf(f), "u1")
+        assertEquals(null, AutomaticUploadRetry.claim(listOf(f), "u2", nowMs = System.currentTimeMillis()))
+        val claim = AutomaticUploadRetry.claim(listOf(f), "u1", nowMs = System.currentTimeMillis())
+        assertEquals(f, claim?.file)
+    }
+
+    @Test
+    fun aGuestRecordingIsNeverSentAutomatically() {
+        val f = audio("c.m4a", PendingUploadMeta(title = "t", durationSeconds = 40, guest = true, retryAutomatically = true), 1_000)
+        assertEquals(null, AutomaticUploadRetry.claim(listOf(f), "u1", nowMs = 10 * 60_000L + 5_000))
+    }
 }
