@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">थपिँदै…</string>
     <string name="action_items_to_todos_added">कार्य सूचीमा %1$d थपियो</string>
     <string name="action_items_to_todos_added_skipped">कार्य सूचीमा %1$d थपियो (%2$d पहिल्यै छ)</string>
-    <string name="action_items_to_todos_none_new">सबै कार्य बुँदाहरू पहिल्यै कार्य सूचीमा छन्</string>
-    <string name="action_items_to_todos_failed">कार्य बुँदाहरू कार्य सूचीमा थप्न सकिएन</string>
+    <string name="action_items_to_todos_none_new">यी पहिल्यै कार्य सूचीमा छन्</string>
+    <string name="action_items_to_todos_failed">कार्य सूचीमा थप्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।</string>
     <string name="action_items_view_todos">कार्य सूचीमा हेर्नुहोस्</string>
     <string name="chat_all_meetings">सबै मिटिङमा सोध्नुहोस्</string>
     <string name="chat_all_meetings_title">आफ्ना मिटिङबारे सोध्नुहोस्</string>

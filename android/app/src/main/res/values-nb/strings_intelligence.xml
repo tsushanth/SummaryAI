@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Legger til…</string>
     <string name="action_items_to_todos_added">La til %1$d i Oppgaver</string>
     <string name="action_items_to_todos_added_skipped">La til %1$d i Oppgaver (%2$d fantes allerede)</string>
-    <string name="action_items_to_todos_none_new">Alle oppgavene ligger allerede i Oppgaver</string>
-    <string name="action_items_to_todos_failed">Kunne ikke legge til oppgavene i Oppgaver</string>
+    <string name="action_items_to_todos_none_new">Disse ligger allerede i Oppgaver</string>
+    <string name="action_items_to_todos_failed">Kunne ikke legge til i Oppgaver. Prøv igjen.</string>
     <string name="action_items_view_todos">Vis i Oppgaver</string>
     <string name="chat_all_meetings">Spør på tvers av alle møter</string>
     <string name="chat_all_meetings_title">Spør møtene dine</string>

@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Engadindo…</string>
     <string name="action_items_to_todos_added">Engadidas %1$d a Tarefas</string>
     <string name="action_items_to_todos_added_skipped">Engadidas %1$d a Tarefas (%2$d xa estaban)</string>
-    <string name="action_items_to_todos_none_new">Todas as accións xa están en Tarefas</string>
-    <string name="action_items_to_todos_failed">Non se puideron engadir as accións a Tarefas</string>
+    <string name="action_items_to_todos_none_new">Estes xa están en Tarefas</string>
+    <string name="action_items_to_todos_failed">Non se puido engadir a Tarefas. Téntao de novo.</string>
     <string name="action_items_view_todos">Ver en Tarefas</string>
     <string name="chat_all_meetings">Preguntar en todas as reunións</string>
     <string name="chat_all_meetings_title">Pregunta sobre as túas reunións</string>

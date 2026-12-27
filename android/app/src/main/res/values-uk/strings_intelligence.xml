@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Додається…</string>
     <string name="action_items_to_todos_added">Додано до Завдань: %1$d</string>
     <string name="action_items_to_todos_added_skipped">Додано до Завдань: %1$d (ще %2$d уже є)</string>
-    <string name="action_items_to_todos_none_new">Усі завдання вже є в Завданнях</string>
-    <string name="action_items_to_todos_failed">Не вдалося додати завдання до Завдань</string>
+    <string name="action_items_to_todos_none_new">Це вже є в Завданнях</string>
+    <string name="action_items_to_todos_failed">Не вдалося додати до Завдань. Спробуйте ще раз.</string>
     <string name="action_items_view_todos">Переглянути в Завданнях</string>
     <string name="chat_all_meetings">Запитати по всіх зустрічах</string>
     <string name="chat_all_meetings_title">Запитайте свої зустрічі</string>

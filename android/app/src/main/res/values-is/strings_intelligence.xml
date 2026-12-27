@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Bæti við…</string>
     <string name="action_items_to_todos_added">%1$d bætt við Verkefni</string>
     <string name="action_items_to_todos_added_skipped">%1$d bætt við Verkefni (%2$d þegar til staðar)</string>
-    <string name="action_items_to_todos_none_new">Öll verkefni eru þegar í Verkefnum</string>
-    <string name="action_items_to_todos_failed">Tókst ekki að bæta verkefnum við Verkefni</string>
+    <string name="action_items_to_todos_none_new">Þetta er þegar í Verkefnum</string>
+    <string name="action_items_to_todos_failed">Tókst ekki að bæta við Verkefni. Reyndu aftur.</string>
     <string name="action_items_view_todos">Skoða í Verkefnum</string>
     <string name="chat_all_meetings">Spyrja um alla fundi</string>
     <string name="chat_all_meetings_title">Spyrðu fundina þína</string>

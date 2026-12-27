@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Afegint…</string>
     <string name="action_items_to_todos_added">S\'han afegit %1$d a Tasques</string>
     <string name="action_items_to_todos_added_skipped">S\'han afegit %1$d a Tasques (%2$d ja hi eren)</string>
-    <string name="action_items_to_todos_none_new">Totes les tasques pendents ja són a Tasques</string>
-    <string name="action_items_to_todos_failed">No s\'han pogut afegir les tasques pendents a Tasques</string>
+    <string name="action_items_to_todos_none_new">Aquests elements ja són a Tasques</string>
+    <string name="action_items_to_todos_failed">No s\'ha pogut afegir a Tasques. Torna-ho a provar.</string>
     <string name="action_items_view_todos">Mostra a Tasques</string>
     <string name="chat_all_meetings">Pregunta sobre totes les reunions</string>
     <string name="chat_all_meetings_title">Pregunteu sobre les reunions</string>

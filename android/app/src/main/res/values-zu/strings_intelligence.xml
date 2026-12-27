@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Kuyengezwa…</string>
     <string name="action_items_to_todos_added">%1$d engeziwe Ezintweni Ezizokwenziwa</string>
     <string name="action_items_to_todos_added_skipped">%1$d engeziwe Ezintweni Ezizokwenziwa (%2$d zivele zikhona)</string>
-    <string name="action_items_to_todos_none_new">Zonke izinto okufanele zenziwe sezivele Ezintweni Ezizokwenziwa</string>
-    <string name="action_items_to_todos_failed">Ayikwazanga ukwengeza izinto okufanele zenziwe Ezintweni Ezizokwenziwa</string>
+    <string name="action_items_to_todos_none_new">Lezi sezivele Ezintweni Ezizokwenziwa</string>
+    <string name="action_items_to_todos_failed">Ayikwazanga ukwengeza Ezintweni Ezizokwenziwa. Sicela uzame futhi.</string>
     <string name="action_items_view_todos">Buka Ezintweni Ezizokwenziwa</string>
     <string name="chat_all_meetings">Buza kuyo yonke imihlangano</string>
     <string name="chat_all_meetings_title">Buza imihlangano yakho</string>

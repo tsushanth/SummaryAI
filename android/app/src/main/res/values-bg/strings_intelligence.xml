@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Добавяне…</string>
     <string name="action_items_to_todos_added">Добавени към Задачи: %1$d</string>
     <string name="action_items_to_todos_added_skipped">Добавени към Задачи: %1$d (%2$d вече съществуват)</string>
-    <string name="action_items_to_todos_none_new">Всички задачи за изпълнение вече са в Задачи</string>
-    <string name="action_items_to_todos_failed">Задачите за изпълнение не могат да се добавят към Задачи</string>
+    <string name="action_items_to_todos_none_new">Тези вече са в Задачи</string>
+    <string name="action_items_to_todos_failed">Неуспешно добавяне към Задачи. Моля, опитайте отново.</string>
     <string name="action_items_view_todos">Виж в Задачи</string>
     <string name="chat_all_meetings">Питайте във всички срещи</string>
     <string name="chat_all_meetings_title">Питайте срещите си</string>

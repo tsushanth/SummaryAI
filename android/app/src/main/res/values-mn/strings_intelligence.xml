@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Нэмж байна…</string>
     <string name="action_items_to_todos_added">Үйлдлийн жагсаалтад %1$d нэмлээ</string>
     <string name="action_items_to_todos_added_skipped">Үйлдлийн жагсаалтад %1$d нэмлээ (%2$d аль хэдийн байсан)</string>
-    <string name="action_items_to_todos_none_new">Бүх үйлдлийн зүйлс Үйлдлийн жагсаалтад аль хэдийн байна</string>
-    <string name="action_items_to_todos_failed">Үйлдлийн зүйлсийг Үйлдлийн жагсаалтад нэмж чадсангүй</string>
+    <string name="action_items_to_todos_none_new">Эдгээр нь Үйлдлийн жагсаалтад аль хэдийн байна</string>
+    <string name="action_items_to_todos_failed">Үйлдлийн жагсаалтад нэмж чадсангүй. Дахин оролдоно уу.</string>
     <string name="action_items_view_todos">Үйлдлийн жагсаалтаас харах</string>
     <string name="chat_all_meetings">Бүх уулзалтаас асуух</string>
     <string name="chat_all_meetings_title">Уулзалтуудаасаа асуух</string>

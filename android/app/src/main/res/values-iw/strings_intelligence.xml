@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">מוסיף…</string>
     <string name="action_items_to_todos_added">נוספו %1$d למשימות</string>
     <string name="action_items_to_todos_added_skipped">נוספו %1$d למשימות (%2$d כבר קיימים)</string>
-    <string name="action_items_to_todos_none_new">כל פריטי הפעולה כבר במשימות</string>
-    <string name="action_items_to_todos_failed">לא ניתן להוסיף את פריטי הפעולה למשימות</string>
+    <string name="action_items_to_todos_none_new">הפריטים האלה כבר במשימות</string>
+    <string name="action_items_to_todos_failed">לא ניתן להוסיף למשימות. יש לנסות שוב.</string>
     <string name="action_items_view_todos">הצגה במשימות</string>
     <string name="chat_all_meetings">שאלה על כל הפגישות</string>
     <string name="chat_all_meetings_title">שאלה על הפגישות שלך</string>

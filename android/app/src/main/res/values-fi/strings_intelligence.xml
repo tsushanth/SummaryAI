@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Lisätään…</string>
     <string name="action_items_to_todos_added">%1$d lisätty Toimenpiteisiin</string>
     <string name="action_items_to_todos_added_skipped">%1$d lisätty Toimenpiteisiin (%2$d oli jo siellä)</string>
-    <string name="action_items_to_todos_none_new">Kaikki toimenpiteet ovat jo Toimenpiteissä</string>
-    <string name="action_items_to_todos_failed">Toimenpiteiden lisääminen Toimenpiteisiin epäonnistui</string>
+    <string name="action_items_to_todos_none_new">Nämä ovat jo Toimenpiteissä</string>
+    <string name="action_items_to_todos_failed">Toimenpiteisiin lisääminen epäonnistui. Yritä uudelleen.</string>
     <string name="action_items_view_todos">Näytä Toimenpiteissä</string>
     <string name="chat_all_meetings">Kysy kaikista kokouksista</string>
     <string name="chat_all_meetings_title">Kysy kokouksistasi</string>

@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Əlavə edilir…</string>
     <string name="action_items_to_todos_added">%1$d Tapşırıqlara əlavə edildi</string>
     <string name="action_items_to_todos_added_skipped">%1$d Tapşırıqlara əlavə edildi (%2$d artıq var)</string>
-    <string name="action_items_to_todos_none_new">Bütün tapşırıqlar artıq Tapşırıqlardadır</string>
-    <string name="action_items_to_todos_failed">Tapşırıqları Tapşırıqlara əlavə etmək mümkün olmadı</string>
+    <string name="action_items_to_todos_none_new">Bunlar artıq Tapşırıqlardadır</string>
+    <string name="action_items_to_todos_failed">Tapşırıqlara əlavə etmək mümkün olmadı. Yenidən cəhd edin.</string>
     <string name="action_items_view_todos">Tapşırıqlarda bax</string>
     <string name="chat_all_meetings">Bütün görüşlər üzrə soruşun</string>
     <string name="chat_all_meetings_title">Görüşlərinizdən soruşun</string>

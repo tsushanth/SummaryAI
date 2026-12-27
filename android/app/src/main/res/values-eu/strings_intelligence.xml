@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Gehitzen…</string>
     <string name="action_items_to_todos_added">%1$d gehitu dira Ekintzetara</string>
     <string name="action_items_to_todos_added_skipped">%1$d gehitu dira Ekintzetara (%2$d lehendik zeuden)</string>
-    <string name="action_items_to_todos_none_new">Ekintza-elementu guztiak Ekintzetan daude jada</string>
-    <string name="action_items_to_todos_failed">Ezin izan dira ekintza-elementuak Ekintzetara gehitu</string>
+    <string name="action_items_to_todos_none_new">Hauek Ekintzetan daude jada</string>
+    <string name="action_items_to_todos_failed">Ezin izan da Ekintzetara gehitu. Saiatu berriro.</string>
     <string name="action_items_view_todos">Ikusi Ekintzetan</string>
     <string name="chat_all_meetings">Galdetu bilera guztietan</string>
     <string name="chat_all_meetings_title">Galdetu zure bilerei</string>

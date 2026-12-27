@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">Menambahkan…</string>
     <string name="action_items_to_todos_added">%1$d ditambahkan ke Tugas</string>
     <string name="action_items_to_todos_added_skipped">%1$d ditambahkan ke Tugas (%2$d sudah ada)</string>
-    <string name="action_items_to_todos_none_new">Semua tugas sudah ada di Tugas</string>
-    <string name="action_items_to_todos_failed">Tidak dapat menambahkan tugas ke Tugas</string>
+    <string name="action_items_to_todos_none_new">Ini sudah ada di Tugas</string>
+    <string name="action_items_to_todos_failed">Tidak dapat menambahkan ke Tugas. Coba lagi.</string>
     <string name="action_items_view_todos">Lihat di Tugas</string>
     <string name="chat_all_meetings">Tanya di semua rapat</string>
     <string name="chat_all_meetings_title">Tanyakan rapat Anda</string>

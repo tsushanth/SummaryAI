@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">Toevoegen…</string>
     <string name="action_items_to_todos_added">%1$d toegevoegd aan Actiepunten</string>
     <string name="action_items_to_todos_added_skipped">%1$d toegevoegd aan Actiepunten (%2$d stonden er al in)</string>
-    <string name="action_items_to_todos_none_new">Alle actiepunten staan al in Actiepunten</string>
-    <string name="action_items_to_todos_failed">Actiepunten konden niet aan Actiepunten worden toegevoegd</string>
+    <string name="action_items_to_todos_none_new">Deze staan al in Actiepunten</string>
+    <string name="action_items_to_todos_failed">Toevoegen aan Actiepunten is mislukt. Probeer het opnieuw.</string>
     <string name="action_items_view_todos">Bekijken in Actiepunten</string>
     <string name="chat_all_meetings">Vraag over alle vergaderingen</string>
     <string name="chat_all_meetings_title">Vraag het aan je vergaderingen</string>

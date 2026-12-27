@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Dodavanje…</string>
     <string name="action_items_to_todos_added">Dodano u Zadatke: %1$d</string>
     <string name="action_items_to_todos_added_skipped">Dodano u Zadatke: %1$d (već postoji: %2$d)</string>
-    <string name="action_items_to_todos_none_new">Svi zadaci već su u Zadacima</string>
-    <string name="action_items_to_todos_failed">Zadatke nije moguće dodati u Zadatke</string>
+    <string name="action_items_to_todos_none_new">Ovo je već u Zadacima</string>
+    <string name="action_items_to_todos_failed">Dodavanje u Zadatke nije uspjelo. Pokušajte ponovno.</string>
     <string name="action_items_view_todos">Pogledaj u Zadacima</string>
     <string name="chat_all_meetings">Pitaj u svim sastancima</string>
     <string name="chat_all_meetings_title">Pitajte svoje sastanke</string>

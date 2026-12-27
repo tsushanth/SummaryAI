@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">Đang thêm…</string>
     <string name="action_items_to_todos_added">Đã thêm %1$d vào Công việc</string>
     <string name="action_items_to_todos_added_skipped">Đã thêm %1$d vào Công việc (%2$d đã có sẵn)</string>
-    <string name="action_items_to_todos_none_new">Tất cả công việc đã có trong Công việc</string>
-    <string name="action_items_to_todos_failed">Không thể thêm công việc vào Công việc</string>
+    <string name="action_items_to_todos_none_new">Các mục này đã có trong Công việc</string>
+    <string name="action_items_to_todos_failed">Không thể thêm vào Công việc. Vui lòng thử lại.</string>
     <string name="action_items_view_todos">Xem trong Công việc</string>
     <string name="chat_all_meetings">Hỏi trong tất cả cuộc họp</string>
     <string name="chat_all_meetings_title">Hỏi các cuộc họp của bạn</string>

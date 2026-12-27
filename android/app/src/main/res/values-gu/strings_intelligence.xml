@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">ઉમેરી રહ્યા છીએ…</string>
     <string name="action_items_to_todos_added">એક્શન આઇટમ્સમાં %1$d ઉમેર્યા</string>
     <string name="action_items_to_todos_added_skipped">એક્શન આઇટમ્સમાં %1$d ઉમેર્યા (%2$d પહેલેથી છે)</string>
-    <string name="action_items_to_todos_none_new">બધી એક્શન આઇટમ પહેલેથી એક્શન આઇટમ્સમાં છે</string>
-    <string name="action_items_to_todos_failed">એક્શન આઇટમ એક્શન આઇટમ્સમાં ઉમેરી શકાઈ નથી</string>
+    <string name="action_items_to_todos_none_new">આ પહેલેથી એક્શન આઇટમ્સમાં છે</string>
+    <string name="action_items_to_todos_failed">એક્શન આઇટમ્સમાં ઉમેરી શકાયું નથી. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
     <string name="action_items_view_todos">એક્શન આઇટમ્સમાં જુઓ</string>
     <string name="chat_all_meetings">બધી મીટિંગમાં પૂછો</string>
     <string name="chat_all_meetings_title">તમારી મીટિંગ વિશે પૂછો</string>

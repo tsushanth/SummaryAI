@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">በማከል ላይ…</string>
     <string name="action_items_to_todos_added">%1$d ወደ የተግባር ንጥሎች ታክሏል</string>
     <string name="action_items_to_todos_added_skipped">%1$d ወደ የተግባር ንጥሎች ታክሏል (%2$d አስቀድሞ አለ)</string>
-    <string name="action_items_to_todos_none_new">ሁሉም የተግባር ንጥሎች አስቀድመው በተግባር ንጥሎች ውስጥ አሉ</string>
-    <string name="action_items_to_todos_failed">የተግባር ንጥሎችን ወደ የተግባር ንጥሎች ማከል አልተቻለም</string>
+    <string name="action_items_to_todos_none_new">እነዚህ አስቀድመው በተግባር ንጥሎች ውስጥ አሉ</string>
+    <string name="action_items_to_todos_failed">ወደ የተግባር ንጥሎች ማከል አልተቻለም። እባክዎ እንደገና ይሞክሩ።</string>
     <string name="action_items_view_todos">በተግባር ንጥሎች ውስጥ ይመልከቱ</string>
     <string name="chat_all_meetings">በሁሉም ስብሰባዎች ውስጥ ጠይቅ</string>
     <string name="chat_all_meetings_title">ስብሰባዎችዎን ይጠይቁ</string>
