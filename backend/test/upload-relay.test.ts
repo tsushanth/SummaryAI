@@ -14,6 +14,8 @@ vi.mock('../src/config/index.js', () => ({
   config: { SUPABASE_URL: 'https://proj.supabase.co', STORAGE_BUCKET_AUDIO: 'recordings-audio', MAX_AUDIO_FILE_SIZE_MB: 1 },
 }));
 
+vi.mock('../src/lib/supabase.js', () => ({ supabaseAdmin: {} }));
+
 const { parseRelayTarget, createUploadRelayRouter } = await import('../src/routes/uploadRelay.js');
 
 const signed = (path: string, token = 'tok') => `https://proj.supabase.co/storage/v1/object/upload/sign/recordings-audio/${path}?token=${token}`;

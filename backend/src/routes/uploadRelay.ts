@@ -9,16 +9,18 @@
  * The signed URL comes in the X-Storage-Upload-Url header (never the query string, which is logged). It is only
  * followed when it points at our own project's audio bucket, under the signed-in person's own folder.
  */
-import { Router, type Request, type Response } from 'express';
+import { Router, type Request, type Response, type NextFunction } from 'express';
+import { supabaseAdmin } from '../lib/supabase.js';
 import https from 'node:https';
 import type { ClientRequest, IncomingMessage, RequestOptions } from 'node:http';
 import { authenticate } from '../middleware/auth.js';
 import { config } from '../config/index.js';
+import { guestByToken, GuestError } from '../services/guestSummary.js';
 
 export const RELAY_URL_HEADER = 'x-storage-upload-url';
 
 /** The signed upload URL to send the audio to, or null when it is not one this person may upload to. */
-export function parseRelayTarget(raw: string | undefined, userId: string, supabaseUrl: string, bucket: string): URL | null {
+export function parseRelayTarget(raw: string | undefined, userId: string, supabaseUrl: string, bucket: string, recordingId?: string): URL | null {
   if (!raw || !userId) return null;
   let target: URL;
   let base: URL;
@@ -38,6 +40,8 @@ export function parseRelayTarget(raw: string | undefined, userId: string, supaba
     return null;
   }
   if (!objectPath.startsWith(`${userId}/`) || objectPath.split('/').some((p) => p === '..' || p === '.' || p === '')) return null;
+  // A guest may only send its one recording's audio (`<holder>/<recording id>.<ext>` or an attempt path of it).
+  if (recordingId && !objectPath.slice(userId.length + 1).startsWith(`${recordingId}.`)) return null;
   if (!target.searchParams.get('token')) return null;
   return target;
 }
@@ -51,8 +55,24 @@ function refuse(res: Response, status: number, code: string, message: string) {
 
 export function createUploadRelayRouter(send: Send = httpsSend): Router {
   const router = Router();
-  router.put('/', authenticate, (req: Request, res: Response) => {
-    const target = parseRelayTarget(req.header(RELAY_URL_HEADER), req.user?.id ?? '', config.SUPABASE_URL, config.STORAGE_BUCKET_AUDIO);
+  // Guests (no account yet, guest first summary) prove ownership with X-Guest-Token + X-Guest-Recording instead.
+  const who = (req: Request, res: Response, next: NextFunction) => {
+    const token = req.header('x-guest-token');
+    if (!token || req.header('authorization')) return authenticate(req, res, next);
+    const recordingId = req.header('x-guest-recording') ?? '';
+    guestByToken(token, recordingId)
+      .then(async (row) => {
+        const { data } = await supabaseAdmin.from('recordings').select('user_id').eq('id', row.recording_id!).single();
+        if (!data?.user_id) return refuse(res, 410, 'GUEST_EXPIRED', 'This guest recording was deleted');
+        res.locals.guestOwner = data.user_id;
+        res.locals.guestRecording = row.recording_id;
+        next();
+      })
+      .catch((e) => (e instanceof GuestError ? refuse(res, e.status, e.code, e.message) : refuse(res, 500, 'INTERNAL', 'Relay unavailable')));
+  };
+  router.put('/', who, (req: Request, res: Response) => {
+    const owner = (res.locals.guestOwner as string | undefined) ?? req.user?.id ?? '';
+    const target = parseRelayTarget(req.header(RELAY_URL_HEADER), owner, config.SUPABASE_URL, config.STORAGE_BUCKET_AUDIO, res.locals.guestRecording as string | undefined);
     if (!target) return refuse(res, 400, 'INVALID_UPLOAD_URL', 'Not an upload URL for this account');
 
     const length = Number(req.header('content-length'));
