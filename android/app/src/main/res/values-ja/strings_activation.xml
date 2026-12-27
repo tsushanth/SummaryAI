@@ -9,4 +9,9 @@
     <string name="sample_cta_button">自分で録音する</string>
     <string name="sample_chat_locked">自分のミーティングを録音すると、その内容について質問できます。</string>
     <string name="sample_badge">サンプル(架空)</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">録音をこのスマホに保存しました</string>
+    <string name="guest_saved_line">登録すると要約を受け取れます。登録するまで何もアップロードされません。</string>
+    <string name="guest_get_summary">要約を取得</string>
+    <string name="guest_record_another">もう一度録音</string>
 </resources>

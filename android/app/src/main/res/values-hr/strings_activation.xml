@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Snimite vlastiti</string>
     <string name="sample_chat_locked">Snimite vlastiti sastanak kako biste mogli postavljati pitanja o njemu.</string>
     <string name="sample_badge">Primjer, izmišljeno</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Snimka spremljena na ovaj telefon</string>
+    <string name="guest_saved_line">Registriraj se da dobiješ sažetak. Ništa se ne prenosi dok to ne učiniš.</string>
+    <string name="guest_get_summary">Dohvati sažetak</string>
+    <string name="guest_record_another">Snimi još jednu</string>
 </resources>

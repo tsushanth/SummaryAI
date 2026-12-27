@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Mag-record ng sarili mo</string>
     <string name="sample_chat_locked">Mag-record ng sarili mong pulong para makapagtanong tungkol dito.</string>
     <string name="sample_badge">Sample, kathang-isip</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Na-save ang recording sa phone na ito</string>
+    <string name="guest_saved_line">Mag-sign up para makuha ang summary mo. Walang ia-upload hangga’t hindi ka nagsa-sign up.</string>
+    <string name="guest_get_summary">Kunin ang summary</string>
+    <string name="guest_record_another">Mag-record ulit</string>
 </resources>

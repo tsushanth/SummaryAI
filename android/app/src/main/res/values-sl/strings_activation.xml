@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Posnemite svojega</string>
     <string name="sample_chat_locked">Posnemite svoj sestanek, da mu lahko postavljate vprašanja.</string>
     <string name="sample_badge">Vzorec, izmišljen</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Posnetek shranjen v tem telefonu</string>
+    <string name="guest_saved_line">Registriraj se, da dobiš povzetek. Dokler tega ne narediš, se nič ne naloži.</string>
+    <string name="guest_get_summary">Pridobi povzetek</string>
+    <string name="guest_record_another">Posnemi še enega</string>
 </resources>

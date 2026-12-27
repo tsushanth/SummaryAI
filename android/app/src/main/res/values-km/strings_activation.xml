@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ថតរបស់អ្នកផ្ទាល់</string>
     <string name="sample_chat_locked">ថតការប្រជុំរបស់អ្នកផ្ទាល់ ដើម្បីសួរសំណួរអំពីវា។</string>
     <string name="sample_badge">គំរូ ប្រឌិត</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ការថតត្រូវបានរក្សាទុកនៅលើទូរសព្ទនេះ</string>
+    <string name="guest_saved_line">ចុះឈ្មោះ ដើម្បីទទួលបានសេចក្ដីសង្ខេប។ គ្មានអ្វីត្រូវបានផ្ទុកឡើងទេ រហូតដល់អ្នកចុះឈ្មោះ។</string>
+    <string name="guest_get_summary">ទទួលសេចក្ដីសង្ខេប</string>
+    <string name="guest_record_another">ថតមួយទៀត</string>
 </resources>

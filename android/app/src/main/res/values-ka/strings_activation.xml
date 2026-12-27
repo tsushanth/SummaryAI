@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ჩაიწერეთ საკუთარი</string>
     <string name="sample_chat_locked">ჩაიწერეთ საკუთარი შეხვედრა, რომ მის შესახებ კითხვები დასვათ.</string>
     <string name="sample_badge">სანიმუშო, გამოგონილი</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ჩანაწერი შენახულია ამ ტელეფონში</string>
+    <string name="guest_saved_line">დარეგისტრირდი შეჯამების მისაღებად. სანამ ამას არ გააკეთებ, არაფერი აიტვირთება.</string>
+    <string name="guest_get_summary">შეჯამების მიღება</string>
+    <string name="guest_record_another">კიდევ ერთის ჩაწერა</string>
 </resources>

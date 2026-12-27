@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Registra la tua</string>
     <string name="sample_chat_locked">Registra una tua riunione per fare domande su di essa.</string>
     <string name="sample_badge">Esempio, fittizio</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Registrazione salvata su questo telefono</string>
+    <string name="guest_saved_line">Registrati per ricevere il tuo riepilogo. Nulla viene caricato finché non lo fai.</string>
+    <string name="guest_get_summary">Ottieni riepilogo</string>
+    <string name="guest_record_another">Registrane un’altra</string>
 </resources>

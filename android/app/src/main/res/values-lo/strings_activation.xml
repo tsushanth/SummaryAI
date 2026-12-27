@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ບັນທຶກຂອງທ່ານເອງ</string>
     <string name="sample_chat_locked">ບັນທຶກກອງປະຊຸມຂອງທ່ານເອງ ເພື່ອຖາມຄຳຖາມກ່ຽວກັບມັນ.</string>
     <string name="sample_badge">ຕົວຢ່າງ, ເລື່ອງສົມມຸດ</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">ບັນທຶກສຽງໄວ້ໃນໂທລະສັບນີ້ແລ້ວ</string>
+    <string name="guest_saved_line">ລົງທະບຽນເພື່ອຮັບບົດສະຫຼຸບ. ບໍ່ມີຫຍັງຖືກອັບໂຫຼດຈົນກວ່າເຈົ້າຈະລົງທະບຽນ.</string>
+    <string name="guest_get_summary">ຮັບບົດສະຫຼຸບ</string>
+    <string name="guest_record_another">ບັນທຶກອີກ</string>
 </resources>

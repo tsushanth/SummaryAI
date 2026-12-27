@@ -7,6 +7,7 @@ import com.kreativekoala.summaryai.domain.model.AuthState
 import com.kreativekoala.summaryai.service.AuthService
 import com.kreativekoala.summaryai.service.FacebookSDKHelper
 import com.kreativekoala.summaryai.service.activation.Activation
+import com.kreativekoala.summaryai.service.activation.GuestFlow
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,6 +47,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("google")
                 Activation.track { signupDone("google") }
+                GuestFlow.track { signedIn("google") }
             }
         }
     }
@@ -66,6 +68,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("email")
                 Activation.track { signupDone("email") }
+                GuestFlow.track { signedIn("email") }
             }
         }
     }
@@ -81,6 +84,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("email")
                 Activation.track { signupDone("email") }
+                GuestFlow.track { signedIn("email") }
             }
         }
     }

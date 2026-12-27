@@ -9,4 +9,9 @@
     <string name="sample_cta_button">ඔබේම එක පටිගත කරන්න</string>
     <string name="sample_chat_locked">ප්‍රශ්න ඇසීමට ඔබේම රැස්වීමක් පටිගත කරන්න.</string>
     <string name="sample_badge">නියැදිය, ප්‍රබන්ධ</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">පටිගත කිරීම මෙම දුරකථනයේ සුරකින ලදී</string>
+    <string name="guest_saved_line">ඔබේ සාරාංශය ලබා ගැනීමට ලියාපදිංචි වන්න. ඔබ එසේ කරන තුරු කිසිවක් උඩුගත නොකෙරේ.</string>
+    <string name="guest_get_summary">සාරාංශය ලබා ගන්න</string>
+    <string name="guest_record_another">තවත් එකක් පටිගත කරන්න</string>
 </resources>

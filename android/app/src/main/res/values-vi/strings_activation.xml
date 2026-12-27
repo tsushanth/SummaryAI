@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Ghi âm của riêng bạn</string>
     <string name="sample_chat_locked">Hãy ghi âm cuộc họp của chính bạn để đặt câu hỏi về cuộc họp đó.</string>
     <string name="sample_badge">Mẫu, hư cấu</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Đã lưu bản ghi âm trên điện thoại này</string>
+    <string name="guest_saved_line">Đăng ký để nhận bản tóm tắt. Không có gì được tải lên cho đến khi bạn đăng ký.</string>
+    <string name="guest_get_summary">Nhận bản tóm tắt</string>
+    <string name="guest_record_another">Ghi âm tiếp</string>
 </resources>

@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Grabatu zurea</string>
     <string name="sample_chat_locked">Grabatu zure bilera bat horri buruzko galderak egiteko.</string>
     <string name="sample_badge">Adibidea, fikziozkoa</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Grabazioa telefono honetan gorde da</string>
+    <string name="guest_saved_line">Erregistratu zure laburpena lortzeko. Ez da ezer igoko hori egin arte.</string>
+    <string name="guest_get_summary">Lortu laburpena</string>
+    <string name="guest_record_another">Grabatu beste bat</string>
 </resources>

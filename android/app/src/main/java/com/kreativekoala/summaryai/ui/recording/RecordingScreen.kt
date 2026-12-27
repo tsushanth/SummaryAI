@@ -66,10 +66,20 @@ fun RecordingScreen(
     onOpenSample: () -> Unit = {},
     /** Opens Join Meeting: the way to record an online meeting when a call app holds the microphone. */
     onJoinMeeting: () -> Unit = {},
-    showAsTab: Boolean = false
+    showAsTab: Boolean = false,
+    /** False on a fresh install with no account yet (record-first): recordings stay on the phone. */
+    isAuthenticated: Boolean = true,
+    /** Record-first: "Get summary" or "Already have an account? Sign In" opens the sign-up screen. */
+    onSignUp: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val recordingState = uiState.recordingState
+
+    // Record-first: a sign-in that just finished hands the phone's guest recordings to the account and uploads the newest.
+    LaunchedEffect(isAuthenticated) {
+        viewModel.refreshGuest()
+        if (isAuthenticated) viewModel.onAccountReady()
+    }
 
     var micDenied by rememberSaveable { mutableStateOf(false) }
 
@@ -87,7 +97,8 @@ fun RecordingScreen(
     ) { granted -> com.kreativekoala.summaryai.push.SummaryPushNotifications.permissionResult(notifContext, granted, "first_stop") }
     val stopAndAsk: () -> Unit = {
         viewModel.stopAndUpload()
-        if (com.kreativekoala.summaryai.push.SummaryPushNotifications.shouldAskAfterSubmit(notifContext)) {
+        // A guest recording is not submitted (nothing is processing yet), so the summary-ready permission waits.
+        if (isAuthenticated && com.kreativekoala.summaryai.push.SummaryPushNotifications.shouldAskAfterSubmit(notifContext)) {
             com.kreativekoala.summaryai.push.SummaryPushNotifications.markAsked(notifContext)
             notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
@@ -184,13 +195,23 @@ fun RecordingScreen(
                 .consumeWindowInsets(paddingValues)
                 .imePadding()
         ) {
-            if (!microphonePermission.status.isGranted && uiState.firstRun && !micDenied) {
+            val signIn: (() -> Unit)? = if (uiState.guest) onSignUp else null
+            if (uiState.guestSaved && !recordingState.isRecording && !uiState.isUploading) {
+                GuestSavedContent(
+                    onGetSummary = {
+                        viewModel.onGetSummary()
+                        onSignUp()
+                    },
+                    onRecordAnother = viewModel::recordAnother
+                )
+            } else if (!microphonePermission.status.isGranted && uiState.firstRun && !micDenied) {
                 FirstRunRecordPrompt(
                     onRecord = {
                         viewModel.onRecordTapped(needsPermission = true)
                         microphonePermission.launchPermissionRequest()
                     },
-                    onOpenSample = onOpenSample
+                    onOpenSample = onOpenSample,
+                    onSignIn = signIn
                 )
             } else if (!microphonePermission.status.isGranted) {
                 // Permission not granted
@@ -211,7 +232,8 @@ fun RecordingScreen(
                         viewModel.startRecording()
                     },
                     firstRun = uiState.firstRun,
-                    onOpenSample = onOpenSample
+                    onOpenSample = onOpenSample,
+                    onSignIn = signIn
                 )
             } else {
                 // Recording in progress
@@ -305,7 +327,8 @@ private fun RecordingCheckDialog(
 @Composable
 private fun FirstRunRecordPrompt(
     onRecord: () -> Unit,
-    onOpenSample: () -> Unit
+    onOpenSample: () -> Unit,
+    onSignIn: (() -> Unit)? = null
 ) {
     Column(
         modifier = Modifier
@@ -349,6 +372,58 @@ private fun FirstRunRecordPrompt(
         Spacer(modifier = Modifier.height(32.dp))
         TextButton(onClick = onOpenSample, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(stringResource(R.string.first_run_see_sample))
+        }
+        onSignIn?.let { SignInLink(it) }
+    }
+}
+
+/** Record-first, no account: the existing "Already have an account? Sign In" link. */
+@Composable
+private fun SignInLink(onSignIn: () -> Unit) {
+    TextButton(onClick = onSignIn, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.already_have_account))
+    }
+}
+
+/**
+ * Record-first, no account, after Stop: the recording is on this phone only. "Get summary" asks for sign-up; after it the
+ * recording uploads and its summary opens. "Record another" keeps this one and shows the record button again.
+ */
+@Composable
+private fun GuestSavedContent(onGetSummary: () -> Unit, onRecordAnother: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = Icons.Default.Mic,
+            contentDescription = null,
+            modifier = Modifier.size(48.dp),
+            tint = MaterialTheme.colorScheme.primary
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(
+            text = stringResource(R.string.guest_saved_title),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.guest_saved_line),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        Button(onClick = onGetSummary, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+            Text(stringResource(R.string.guest_get_summary))
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        TextButton(onClick = onRecordAnother, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.guest_record_another))
         }
     }
 }
@@ -418,7 +493,8 @@ private fun ReadyToRecordContentIOS(
     onTitleChange: (String) -> Unit,
     onStartRecording: () -> Unit,
     firstRun: Boolean = false,
-    onOpenSample: () -> Unit = {}
+    onOpenSample: () -> Unit = {},
+    onSignIn: (() -> Unit)? = null
 ) {
     // While the title is being typed only the field and the record button need the room.
     val typing = WindowInsets.isImeVisible
@@ -525,6 +601,7 @@ private fun ReadyToRecordContentIOS(
                 Text(stringResource(R.string.first_run_see_sample))
             }
         }
+        if (!typing) onSignIn?.let { SignInLink(it) }
 
         Spacer(modifier = Modifier.weight(1f))
     }

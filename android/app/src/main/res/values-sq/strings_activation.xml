@@ -9,4 +9,9 @@
     <string name="sample_cta_button">Regjistroni të vetin</string>
     <string name="sample_chat_locked">Regjistroni takimin tuaj për të bërë pyetje rreth tij.</string>
     <string name="sample_badge">Shembull, fiktiv</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Regjistrimi u ruajt në këtë telefon</string>
+    <string name="guest_saved_line">Regjistrohu për të marrë përmbledhjen. Asgjë nuk ngarkohet derisa ta bësh.</string>
+    <string name="guest_get_summary">Merr përmbledhjen</string>
+    <string name="guest_record_another">Regjistro një tjetër</string>
 </resources>

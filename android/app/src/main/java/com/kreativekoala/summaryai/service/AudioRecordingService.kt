@@ -304,7 +304,10 @@ class AudioRecordingService : Service() {
 
             busyFiles.recording = outputFile
             // Recorded now, so that a recording cut off before its first upload is still known to be this account's.
-            tokenManager.userId?.let { PendingUploadMeta(owner = it).writeFor(outputFile) }
+            // No account yet (record-first): marked as a guest recording, so nothing ever uploads it until sign-up.
+            val owner = tokenManager.userId
+            if (owner != null) PendingUploadMeta(owner = owner).writeFor(outputFile)
+            else PendingUploadMeta(guest = true).writeFor(outputFile)
             peakLevel = 0
             levelSamples = 0
             zeroReads = 0
@@ -428,6 +431,17 @@ class AudioRecordingService : Service() {
         // be killed by Android due to type-mismatch (microphone declared but no
         // mic active). Callers must follow up.
         return outputFile
+    }
+
+    /**
+     * Record-first, no account: the stopped recording stays on the phone (title and length in its guest sidecar) and the
+     * service stops. Nothing is uploaded; [GuestRecordings.claim] hands it to the account after sign-up.
+     */
+    fun keepOnPhone(file: File, title: String, durationSeconds: Int) {
+        PendingUploadMeta(title = title, durationSeconds = durationSeconds, guest = true).writeFor(file)
+        busyFiles.finishedUploading(file)
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
     }
 
     /** Drops the in-progress recording entirely and stops the service. */
