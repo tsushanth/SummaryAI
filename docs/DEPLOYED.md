@@ -2,6 +2,18 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~17:25 UTC Android 1.7.48 (101): record first, sign up at "Get summary", Play production 100% (main cf30b753, #314)
+
+- Production committed `completed` (100%), edit 13461740619963712475; read back: production holds only 1.7.48 (101). Release notes "Improvements and fixes.". (A first attempt's edit expired mid-upload; nothing was committed by it.)
+- Why: 18 of 59 new users left at the sign-up screen before recording anything (owner priority 25 Dec). Owner approved the wording 27 Dec (status item mm-recordfirst-wording).
+- What: a fresh install opens on Record (existing first-run line and "Already have an account? Sign In"). A recording made with no account stays on the phone (guest sidecar, never uploaded). After Stop: "Recording saved on this phone" / "Sign up to get your summary. Nothing is uploaded until you do." / "Get summary" (opens the existing sign-up; after sign-up or sign-in the newest recording uploads and its summary opens) / "Record another". All 76 locales.
+- Survives the app dying: claimed guest recordings are due for the automatic upload at once, and the signed-in recordings list claims any guest recording left behind, so an upload that never started is still sent; the file is deleted only after the server confirms the upload.
+- Events: Firebase `act_record_before_signup`, `act_get_summary_tapped`, `act_signup_after_recording`, `act_first_summary_after_signup`; server activation steps get_summary, signup_done (from=summary, guest=true), first_summary_guest, guest_claimed / guest_claimed_later. No backend change.
+- Data: before sign-up the audio, title and length stay on the phone only; after sign-up the recording is uploaded exactly as any signed-in recording.
+- AAB built from main cf30b753 (android tree bb063052 = built tree), R8 on, upload key, after RatingKit be20d12 (carries the "Enjoying?" 3-day wait); `testDebugUnitTest` passed (GuestRecordingsTest incl. the automatic-upload claim, GuestFlowTrackerTest, FirstRunTest, locale parity). AAB sha256 `eaaac2ca07897cc73b9539ecf2b1589144a2c83d4ca581b7899e863f0f46f410`.
+- Phone test (Pixel 9, .prtest, release build, TTS clips played from the Mac): fresh install opened on Record; two guest recordings with Record another; Get summary -> new email account -> newest (0:17) uploaded at once, the older (1:36) was sent by the automatic upload when the recordings list opened and got its summary and 3 action items (the 0:17 clip has a transcript but no summary, by the existing MIN_SUMMARY_SECONDS rule); after clearing app data, a guest recording + app force-stopped 0.3 s after tapping Sign In stayed on the phone as a guest recording; Sign In with the existing account then uploaded it. Test account deleted in the app (DELETE /api/users/account 200); package uninstalled.
+- Rollback: ship a build from main before #314 (0fb8f012) with the next versionCode. An older build does not know the guest mark: it treats a guest recording as one with no recorded owner and offers it (Upload button) to whoever signs in on that phone.
+
 ## 2026-12-27 ~08:30 UTC Android 1.7.47 (100): Action Items button shows View once the automatic to-dos exist + pop-up reword, Play production 100% (main 1ff1c413)
 
 - Production committed `completed` (100%), edit 14783814370811905413; read back: production holds only 1.7.47 (100).
