@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 19:43 UTC Android 1.7.49 (102) production 100% + backend v117 (main 63296f6b, #339)
+
+- Android: AAB built from a clean detached checkout of main 63296f6b (android tree = main), Play production edit 05585101544400382362, status completed, read back = 102 only, notes "Improvements and fixes.". Tests 595/595 (testDebugUnitTest). S22 release-config .prtest test twice (second on the from-main build): guest summary end to end with a TTS clip, second try on the same phone goes to sign-up, under-30 s "Too short for a summary" + "Keep going" hint under the timer, sign-up moves the recording to the account (guest_uploads claimed, recordings.user_id and storage path moved), both test accounts deleted in-app (users/recordings/storage objects 0), test device rows removed.
+- What: first summary before sign-up for record-first users (notice, upload, summary, "Create an account to keep it"), one per phone (server), 24 h deletion, claim on sign-up. Wording act-meetingmind-wording owner-approved, 76 languages. Firebase events act_guest_notice_shown / act_guest_upload_ok / act_guest_summary_shown / act_guest_keep_tapped; activation steps guest_claim, guest_claimed.
+- Backend v117: `flyctl deploy --remote-only` from the same main checkout (backend tree 59b0b7e6 = main's; no Recall bot active), image `registry.fly.io/summary-ai-backend:deployment-01MAWFJHMMX6JSHKFD7K0Q8V30`. Change: an invalid guest token answers 404, not 401 (the app's auth interceptor treats 401 as signed out). Live: /health 200, bad token 404, eligibility 200.
+- Privacy: kreativekoala.llc/privacy section 25 updated before the upload (kreative-koala-legal #374, byte-equal live).
+- Rollback: Android fix-forward (halt not needed; kill switch `GUEST_SUMMARY_ENABLED=false` makes the app send guests to sign-up). Backend `flyctl releases rollback v116 -a summary-ai-backend`.
+
 ## 2026-12-27 18:13 UTC backend v116: guest first summary API (main a9ee4b97, #337)
 
 - `flyctl deploy --remote-only` from a clean detached checkout of main a9ee4b97 (deployed `backend/` tree 79143552 = main's), after list_bots showed no Recall bot ready/joining/in call. v115 -> v116, image `registry.fly.io/summary-ai-backend:deployment-01MAWB8S1F34NRQDP0406KWVNB`. No secret changes. /health 200; live `GET /api/guest/eligibility` 200, bad-token GET 404.
