@@ -48,4 +48,15 @@ class GuestRecordingsTest {
         val f = audio("c.m4a", PendingUploadMeta(title = "t", durationSeconds = 40, guest = true, retryAutomatically = true), 1_000)
         assertEquals(null, AutomaticUploadRetry.claim(listOf(f), "u1", nowMs = 10 * 60_000L + 5_000))
     }
+
+    @Test
+    fun aRecordingTooShortForASummaryStaysOnThePhoneAfterSignUp() {
+        val short = audio("s.m4a", PendingUploadMeta(title = "t", durationSeconds = 21, guest = true), 1_000)
+        val ok = audio("o.m4a", PendingUploadMeta(title = "t", durationSeconds = 30, guest = true), 2_000)
+        val unknown = audio("u.m4a", PendingUploadMeta(title = "t", durationSeconds = 0, guest = true), 3_000)
+        assertEquals(listOf(ok, unknown), GuestRecordings.claimAll(listOf(short, ok, unknown), "u1"))
+        val m = PendingUploadMeta.read(short)
+        assertTrue(m.guest); assertEquals(null, m.owner); assertFalse(m.mayBeSentBy("u1"))
+        assertEquals(null, AutomaticUploadRetry.claim(listOf(short), "u1", nowMs = System.currentTimeMillis()))
+    }
 }

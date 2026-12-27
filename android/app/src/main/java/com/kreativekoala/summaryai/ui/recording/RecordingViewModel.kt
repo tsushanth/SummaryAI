@@ -385,6 +385,8 @@ class RecordingViewModel @Inject constructor(
         if (!isBound || recordingService == null) { claimWhenBound = true; return }
         claimWhenBound = false
         refreshGuest()
+        // Under 30 s the server makes no summary: those stay on the phone instead of failing in the list.
+        GuestRecordings.keptLocal(context).takeIf { it > 0 }?.let { RecordSteps.step("guest_short_kept_local", "count" to it) }
         val claimed = GuestRecordings.claim(context, userId)
         // The one with a guest summary goes first: its upload is the claim, so the summary is in the account at once.
         val now = System.currentTimeMillis()
