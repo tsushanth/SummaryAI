@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 19:58 UTC Android 1.7.50 (103) production 100% (main f057de28, #341)
+
+- AAB built from the act/mm-103 tree, identical to main f057de28 (android tree 68fbf6ef both). Play production edit 16578924160889144388, status completed, read back = 103 only, notes "Improvements and fixes.". Tests 596/596.
+- What: guest buttons ("Create an account to keep it", "Sign up instead", Get summary when no guest summary is offered) open the login screen in Create Account mode (existing labels, no new text); pre-sign-up recordings under 30 s stay on the phone instead of being moved to the account and showing "didn't upload". Events record_clicked step=auth_create_mode and step=guest_short_kept_local (props.count; can repeat per install, count distinct anon_id).
+- S22 release-config .prtest: 15 s -> Too short -> 60 s TTS clip -> guest summary -> Create Account mode -> sign-up claims at once; list has no failure banner; both events in activation_events; test account deleted in-app, test device row removed.
+- No backend change (v117 stays). Rollback: fix forward.
+
 ## 2026-12-27 19:43 UTC Android 1.7.49 (102) production 100% + backend v117 (main 63296f6b, #339)
 
 - Android: AAB built from a clean detached checkout of main 63296f6b (android tree = main), Play production edit 05585101544400382362, status completed, read back = 102 only, notes "Improvements and fixes.". Tests 595/595 (testDebugUnitTest). S22 release-config .prtest test twice (second on the from-main build): guest summary end to end with a TTS clip, second try on the same phone goes to sign-up, under-30 s "Too short for a summary" + "Keep going" hint under the timer, sign-up moves the recording to the account (guest_uploads claimed, recordings.user_id and storage path moved), both test accounts deleted in-app (users/recordings/storage objects 0), test device rows removed.
