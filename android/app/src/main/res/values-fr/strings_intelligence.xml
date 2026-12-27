@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">Ajout…</string>
     <string name="action_items_to_todos_added">%1$d ajoutée(s) aux Tâches à Faire</string>
     <string name="action_items_to_todos_added_skipped">%1$d ajoutée(s) aux Tâches à Faire (%2$d déjà présente(s))</string>
-    <string name="action_items_to_todos_none_new">Toutes les tâches sont déjà dans les Tâches à Faire</string>
-    <string name="action_items_to_todos_failed">Impossible d\'ajouter les tâches aux Tâches à Faire</string>
+    <string name="action_items_to_todos_none_new">Ces éléments sont déjà dans les Tâches à Faire</string>
+    <string name="action_items_to_todos_failed">Impossible d\'ajouter aux Tâches à Faire. Veuillez réessayer.</string>
     <string name="action_items_view_todos">Voir dans les Tâches à Faire</string>
     <string name="chat_all_meetings">Poser une question sur toutes les réunions</string>
     <string name="chat_all_meetings_title">Interrogez vos réunions</string>

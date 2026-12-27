@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Qo\'shilmoqda…</string>
     <string name="action_items_to_todos_added">Vazifalarga %1$d ta qo\'shildi</string>
     <string name="action_items_to_todos_added_skipped">Vazifalarga %1$d ta qo\'shildi (%2$d tasi allaqachon bor)</string>
-    <string name="action_items_to_todos_none_new">Barcha vazifalar allaqachon Vazifalarda bor</string>
-    <string name="action_items_to_todos_failed">Vazifalarni Vazifalarga qo\'shib bo\'lmadi</string>
+    <string name="action_items_to_todos_none_new">Bular allaqachon Vazifalarda bor</string>
+    <string name="action_items_to_todos_failed">Vazifalarga qo\'shib bo\'lmadi. Qayta urinib ko\'ring.</string>
     <string name="action_items_view_todos">Vazifalarda ko\'rish</string>
     <string name="chat_all_meetings">Barcha uchrashuvlar bo\'yicha so\'rash</string>
     <string name="chat_all_meetings_title">Uchrashuvlaringizdan so\'rang</string>

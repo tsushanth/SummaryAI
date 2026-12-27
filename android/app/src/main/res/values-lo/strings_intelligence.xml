@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">ກຳລັງເພີ່ມ…</string>
     <string name="action_items_to_todos_added">ເພີ່ມ %1$d ລາຍການໃສ່ລາຍການທີ່ຕ້ອງເຮັດແລ້ວ</string>
     <string name="action_items_to_todos_added_skipped">ເພີ່ມ %1$d ລາຍການໃສ່ລາຍການທີ່ຕ້ອງເຮັດແລ້ວ (ມີຢູ່ແລ້ວ %2$d)</string>
-    <string name="action_items_to_todos_none_new">ລາຍການດຳເນີນການທັງໝົດຢູ່ໃນລາຍການທີ່ຕ້ອງເຮັດແລ້ວ</string>
-    <string name="action_items_to_todos_failed">ບໍ່ສາມາດເພີ່ມລາຍການດຳເນີນການໃສ່ລາຍການທີ່ຕ້ອງເຮັດໄດ້</string>
+    <string name="action_items_to_todos_none_new">ລາຍການເຫຼົ່ານີ້ຢູ່ໃນລາຍການທີ່ຕ້ອງເຮັດແລ້ວ</string>
+    <string name="action_items_to_todos_failed">ບໍ່ສາມາດເພີ່ມໃສ່ລາຍການທີ່ຕ້ອງເຮັດໄດ້. ກະລຸນາລອງໃໝ່.</string>
     <string name="action_items_view_todos">ເບິ່ງໃນລາຍການທີ່ຕ້ອງເຮັດ</string>
     <string name="chat_all_meetings">ຖາມຂ້າມທຸກການປະຊຸມ</string>
     <string name="chat_all_meetings_title">ຖາມການປະຊຸມຂອງທ່ານ</string>

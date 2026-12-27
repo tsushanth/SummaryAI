@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Lägger till…</string>
     <string name="action_items_to_todos_added">%1$d lades till i Åtgärdspunkter</string>
     <string name="action_items_to_todos_added_skipped">%1$d lades till i Åtgärdspunkter (%2$d fanns redan)</string>
-    <string name="action_items_to_todos_none_new">Alla åtgärdspunkter finns redan i Åtgärdspunkter</string>
-    <string name="action_items_to_todos_failed">Det gick inte att lägga till åtgärdspunkterna i Åtgärdspunkter</string>
+    <string name="action_items_to_todos_none_new">Dessa finns redan i Åtgärdspunkter</string>
+    <string name="action_items_to_todos_failed">Det gick inte att lägga till i Åtgärdspunkter. Försök igen.</string>
     <string name="action_items_view_todos">Visa i Åtgärdspunkter</string>
     <string name="chat_all_meetings">Fråga bland alla möten</string>
     <string name="chat_all_meetings_title">Fråga dina möten</string>

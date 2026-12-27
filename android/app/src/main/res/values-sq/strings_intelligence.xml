@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Po shtohet…</string>
     <string name="action_items_to_todos_added">U shtuan %1$d te Detyrat</string>
     <string name="action_items_to_todos_added_skipped">U shtuan %1$d te Detyrat (%2$d ishin tashmë aty)</string>
-    <string name="action_items_to_todos_none_new">Të gjitha veprimet janë tashmë te Detyrat</string>
-    <string name="action_items_to_todos_failed">Veprimet nuk u shtuan dot te Detyrat</string>
+    <string name="action_items_to_todos_none_new">Këto janë tashmë te Detyrat</string>
+    <string name="action_items_to_todos_failed">Nuk u shtua dot te Detyrat. Provo përsëri.</string>
     <string name="action_items_view_todos">Shiko te Detyrat</string>
     <string name="chat_all_meetings">Pyet nëpër të gjitha takimet</string>
     <string name="chat_all_meetings_title">Pyetni takimet tuaja</string>

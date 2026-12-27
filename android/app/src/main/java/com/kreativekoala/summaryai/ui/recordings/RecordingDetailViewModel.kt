@@ -330,8 +330,12 @@ class RecordingDetailViewModel @Inject constructor(
                     // Start polling if still processing
                     if (detail.recording.isProcessing) {
                         startPolling()
-                    } else if (detail.transcript != null) {
-                        loadAnalytics()
+                    } else {
+                        if (detail.transcript != null) loadAnalytics()
+                        val r = detail.recording
+                        if (ActionItemTodosRecheck.isRecent(r.createdAt, r.durationSeconds, System.currentTimeMillis())) {
+                            recheckActionItemTodos(detail)
+                        }
                     }
                 },
                 onFailure = { error ->
@@ -377,8 +381,33 @@ class RecordingDetailViewModel @Inject constructor(
                     if (!detail.recording.isProcessing) {
                         pollingActive = false
                         if (detail.transcript != null) loadAnalytics()
+                        recheckActionItemTodos(detail)
                     }
                 }
+            }
+        }
+    }
+
+    private var todosRecheckActive = false
+
+    /**
+     * The backend stamps `action_item_todos_at` just after it marks the recording completed (ActionItemTodosRecheck), so
+     * a fresh recording's first completed fetch has no stamp yet. Check again until it comes, then switch the button.
+     */
+    private fun recheckActionItemTodos(detail: RecordingDetail) {
+        if (todosRecheckActive || !ActionItemTodosRecheck.needed(detail, SampleMeeting.isSample(recordingId))) return
+        todosRecheckActive = true
+        viewModelScope.launch {
+            try {
+                val stamp = ActionItemTodosRecheck.awaitStamp(fetch = {
+                    recordingsRepository.getRecording(id = recordingId).getOrNull()?.recording?.actionItemTodosAt
+                })
+                val current = _uiState.value.recordingDetail
+                if (stamp != null && current != null && current.recording.actionItemTodosAt.isNullOrBlank()) {
+                    _uiState.value = _uiState.value.copy(recordingDetail = ActionItemTodosRecheck.withStamp(current, stamp))
+                }
+            } finally {
+                todosRecheckActive = false
             }
         }
     }

@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Кошулууда…</string>
     <string name="action_items_to_todos_added">Иштерге %1$d кошулду</string>
     <string name="action_items_to_todos_added_skipped">Иштерге %1$d кошулду (%2$d буга чейин бар)</string>
-    <string name="action_items_to_todos_none_new">Бардык аракет пункттары Иштерде бар</string>
-    <string name="action_items_to_todos_failed">Аракет пункттарын Иштерге кошуу мүмкүн болгон жок</string>
+    <string name="action_items_to_todos_none_new">Булар Иштерде бар</string>
+    <string name="action_items_to_todos_failed">Иштерге кошуу мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
     <string name="action_items_view_todos">Иштерден көрүү</string>
     <string name="chat_all_meetings">Бардык жолугушуулар боюнча суроо</string>
     <string name="chat_all_meetings_title">Жолугушууларыңыздан сураңыз</string>

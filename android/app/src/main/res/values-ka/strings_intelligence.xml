@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">ემატება…</string>
     <string name="action_items_to_todos_added">გასაკეთებელ საქმეებში დაემატა: %1$d</string>
     <string name="action_items_to_todos_added_skipped">გასაკეთებელ საქმეებში დაემატა: %1$d (უკვე არსებობს: %2$d)</string>
-    <string name="action_items_to_todos_none_new">ყველა სამოქმედო საკითხი უკვე გასაკეთებელ საქმეებშია</string>
-    <string name="action_items_to_todos_failed">სამოქმედო საკითხების გასაკეთებელ საქმეებში დამატება ვერ მოხერხდა</string>
+    <string name="action_items_to_todos_none_new">ეს უკვე გასაკეთებელ საქმეებშია</string>
+    <string name="action_items_to_todos_failed">გასაკეთებელ საქმეებში დამატება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
     <string name="action_items_view_todos">გასაკეთებელ საქმეებში ნახვა</string>
     <string name="chat_all_meetings">კითხვა ყველა შეხვედრაზე</string>
     <string name="chat_all_meetings_title">ჰკითხეთ თქვენს შეხვედრებს</string>

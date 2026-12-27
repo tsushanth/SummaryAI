@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">Adicionando…</string>
     <string name="action_items_to_todos_added">%1$d adicionado(s) a Itens de Ação</string>
     <string name="action_items_to_todos_added_skipped">%1$d adicionado(s) a Itens de Ação (%2$d já estava(m) lá)</string>
-    <string name="action_items_to_todos_none_new">Todos os itens de ação já estão em Itens de Ação</string>
-    <string name="action_items_to_todos_failed">Não foi possível adicionar os itens de ação a Itens de Ação</string>
+    <string name="action_items_to_todos_none_new">Estes já estão em Itens de Ação</string>
+    <string name="action_items_to_todos_failed">Não foi possível adicionar a Itens de Ação. Tente novamente.</string>
     <string name="action_items_view_todos">Ver em Itens de Ação</string>
     <string name="chat_all_meetings">Pergunte sobre todas as reuniões</string>
     <string name="chat_all_meetings_title">Pergunte às suas reuniões</string>

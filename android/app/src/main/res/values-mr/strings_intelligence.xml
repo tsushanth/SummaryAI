@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">जोडत आहे…</string>
     <string name="action_items_to_todos_added">कृती आयटममध्ये %1$d जोडले</string>
     <string name="action_items_to_todos_added_skipped">कृती आयटममध्ये %1$d जोडले (%2$d आधीपासून आहेत)</string>
-    <string name="action_items_to_todos_none_new">सर्व कृती आयटम आधीच कृती आयटममध्ये आहेत</string>
-    <string name="action_items_to_todos_failed">कृती आयटम कृती आयटममध्ये जोडता आले नाहीत</string>
+    <string name="action_items_to_todos_none_new">हे आधीच कृती आयटममध्ये आहेत</string>
+    <string name="action_items_to_todos_failed">कृती आयटममध्ये जोडता आले नाही. कृपया पुन्हा प्रयत्न करा.</string>
     <string name="action_items_view_todos">कृती आयटममध्ये पहा</string>
     <string name="chat_all_meetings">सर्व मीटिंगमध्ये विचारा</string>
     <string name="chat_all_meetings_title">तुमच्या मीटिंगबद्दल विचारा</string>

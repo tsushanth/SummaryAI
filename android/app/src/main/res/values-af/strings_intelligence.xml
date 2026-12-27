@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Voeg tans by…</string>
     <string name="action_items_to_todos_added">%1$d by Aksiepunte gevoeg</string>
     <string name="action_items_to_todos_added_skipped">%1$d by Aksiepunte gevoeg (%2$d reeds daar)</string>
-    <string name="action_items_to_todos_none_new">Alle aksiepunte is reeds in Aksiepunte</string>
-    <string name="action_items_to_todos_failed">Kon nie aksiepunte by Aksiepunte voeg nie</string>
+    <string name="action_items_to_todos_none_new">Hierdie is reeds in Aksiepunte</string>
+    <string name="action_items_to_todos_failed">Kon nie by Aksiepunte voeg nie. Probeer asseblief weer.</string>
     <string name="action_items_view_todos">Bekyk in Aksiepunte</string>
     <string name="chat_all_meetings">Vra oor al die vergaderings</string>
     <string name="chat_all_meetings_title">Vra jou vergaderings</string>

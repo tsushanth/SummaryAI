@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Қосылуда…</string>
     <string name="action_items_to_todos_added">Әрекеттерге %1$d қосылды</string>
     <string name="action_items_to_todos_added_skipped">Әрекеттерге %1$d қосылды (%2$d бұрыннан бар)</string>
-    <string name="action_items_to_todos_none_new">Барлық әрекет тармақтары Әрекеттерде бар</string>
-    <string name="action_items_to_todos_failed">Әрекет тармақтарын Әрекеттерге қосу мүмкін болмады</string>
+    <string name="action_items_to_todos_none_new">Бұлар Әрекеттерде бар</string>
+    <string name="action_items_to_todos_failed">Әрекеттерге қосу мүмкін болмады. Қайталап көріңіз.</string>
     <string name="action_items_view_todos">Әрекеттерден көру</string>
     <string name="chat_all_meetings">Барлық кездесулер бойынша сұрау</string>
     <string name="chat_all_meetings_title">Кездесулеріңізден сұраңыз</string>

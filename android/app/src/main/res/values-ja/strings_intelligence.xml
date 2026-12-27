@@ -32,8 +32,8 @@
     <string name="action_items_to_todos_adding">追加中…</string>
     <string name="action_items_to_todos_added">%1$d 件をアクションアイテムに追加しました</string>
     <string name="action_items_to_todos_added_skipped">%1$d 件をアクションアイテムに追加しました（%2$d 件は追加済み）</string>
-    <string name="action_items_to_todos_none_new">すべてのアクションアイテムがすでにアクションアイテムに入っています</string>
-    <string name="action_items_to_todos_failed">アクションアイテムをアクションアイテムに追加できませんでした</string>
+    <string name="action_items_to_todos_none_new">これらはすでにアクションアイテムにあります</string>
+    <string name="action_items_to_todos_failed">アクションアイテムに追加できませんでした。もう一度お試しください。</string>
     <string name="action_items_view_todos">アクションアイテムで見る</string>
     <string name="chat_all_meetings">すべての会議に質問</string>
     <string name="chat_all_meetings_title">会議に質問</string>

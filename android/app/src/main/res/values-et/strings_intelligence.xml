@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">Lisan…</string>
     <string name="action_items_to_todos_added">Tegevustesse lisati %1$d</string>
     <string name="action_items_to_todos_added_skipped">Tegevustesse lisati %1$d (%2$d oli juba olemas)</string>
-    <string name="action_items_to_todos_none_new">Kõik tegevusülesanded on juba Tegevustes</string>
-    <string name="action_items_to_todos_failed">Tegevusülesannete lisamine Tegevustesse ebaõnnestus</string>
+    <string name="action_items_to_todos_none_new">Need on juba Tegevustes</string>
+    <string name="action_items_to_todos_failed">Tegevustesse lisamine ebaõnnestus. Proovi uuesti.</string>
     <string name="action_items_view_todos">Vaata Tegevustes</string>
     <string name="chat_all_meetings">Küsi kõigi koosolekute kohta</string>
     <string name="chat_all_meetings_title">Küsi oma koosolekute kohta</string>

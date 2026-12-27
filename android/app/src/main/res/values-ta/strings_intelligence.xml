@@ -33,8 +33,8 @@
     <string name="action_items_to_todos_adding">சேர்க்கிறது…</string>
     <string name="action_items_to_todos_added">%1$d உருப்படிகள் செயல் உருப்படிகளில் சேர்க்கப்பட்டன</string>
     <string name="action_items_to_todos_added_skipped">%1$d உருப்படிகள் செயல் உருப்படிகளில் சேர்க்கப்பட்டன (%2$d ஏற்கெனவே உள்ளன)</string>
-    <string name="action_items_to_todos_none_new">அனைத்து செயல் உருப்படிகளும் ஏற்கெனவே செயல் உருப்படிகளில் உள்ளன</string>
-    <string name="action_items_to_todos_failed">செயல் உருப்படிகளை செயல் உருப்படிகளில் சேர்க்க முடியவில்லை</string>
+    <string name="action_items_to_todos_none_new">இவை ஏற்கெனவே செயல் உருப்படிகளில் உள்ளன</string>
+    <string name="action_items_to_todos_failed">செயல் உருப்படிகளில் சேர்க்க முடியவில்லை. மீண்டும் முயலவும்.</string>
     <string name="action_items_view_todos">செயல் உருப்படிகளில் பார்</string>
     <string name="chat_all_meetings">அனைத்து கூட்டங்களிலும் கேளுங்கள்</string>
     <string name="chat_all_meetings_title">உங்கள் கூட்டங்களிடம் கேளுங்கள்</string>
