@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~06:13 UTC Backend v114: moving a meeting's start time moves its queued bot (#327, main 0f6e0567)
+
+- Cause (owner 12-26): editing an existing meeting's start time left the bot on the old timer; only auto-record off/on moved it. `PATCH /api/meetings/:id` dropped `scheduled_start` (not in the zod schema) and returned 200.
+- Backend: PATCH accepts `scheduled_start` / `scheduled_end`; a new start or join offset on a queued meeting (auto_join, bot_queued) runs `rescheduleBotJoin`: cancel old timer + job, schedule again with the #325 rule (past or <=5 min away -> bot now, else start minus offset). No end sent keeps the duration; end <= start is a 400; a failed reschedule turns auto-record off with a warning. Auto-record turned on in the same edit uses the new start. A meeting with a bot already sent to Recall (bot_runs pending/joining/in_call/recording) is left alone (`hasBotBeenSent`); calendar sync's move path got the same guard. `scheduleBotJoin`'s send-now path clears a stale timer. The website and apps have no start-time edit yet; this fixes the server for any client and for calendar moves.
+- `flyctl deploy --remote-only` from a clean detached checkout of main 0f6e0567 (deployed `backend/` tree 7cdb1678 = main's), after list_bots showed no Recall bot ready/joining/in call. v113 -> v114, image `registry.fly.io/summary-ai-backend:deployment-01MAV21QXCFNCWN6G3JK39H459`. No secret changes, no migration. /health 200, boot logs clean. vitest 2044/2044 (new test/bot-join-reschedule.test.ts, test/meeting-start-edit-route.test.ts, 2 calendar-sync cases).
+- Rollback: `flyctl releases rollback v113 -a summary-ai-backend` or `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MAV0HE86JJSAFD0K5D1WYJ2R` (v113).
+
 ## 2026-12-27 ~05:47 UTC Backend v113 + web v68/v69: bot joins now for a meeting already started or <=5 min away; web form defaults to now (#325, main 94e785b5)
 
 - Cause (owner 12-26 21:03 PT): the web Add Meeting form defaulted to the next quarter hour, so adding the meeting he was in gave 21:15 and `scheduleBotJoin` held the bot until 21:14 (bot_scheduler_jobs row for 05:14Z; no Recall bot was ever created for it; the job was cancelled at 05:07Z). His second add with 21:00 joined in 2 s (Recall bot 62386074, POST without join_at). The backend never sends Recall `join_at`; it schedules on its own timer.
