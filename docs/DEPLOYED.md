@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 18:13 UTC backend v116: guest first summary API (main a9ee4b97, #337)
+
+- `flyctl deploy --remote-only` from a clean detached checkout of main a9ee4b97 (deployed `backend/` tree 79143552 = main's), after list_bots showed no Recall bot ready/joining/in call. v115 -> v116, image `registry.fly.io/summary-ai-backend:deployment-01MAWB8S1F34NRQDP0406KWVNB`. No secret changes. /health 200; live `GET /api/guest/eligibility` 200, bad-token GET 404.
+- Database: migration `056_guest_uploads` (guest_uploads, guest_settings; RLS on, no anon/authenticated grants) applied via the Supabase management API before the deploy and read back. The holder account `meetingmind-guest-holder@example.com` was made at boot and is in guest_settings (test_account_reason = reserved_domain, so counts and alerts leave it out).
+- What: `/api/guest` (eligibility, start upload, complete-upload, read summary, claim after sign-up), one per device / 3 per IP / 50 per day, 30 s minimum, 60 min / 60 MB maximum, 24 h deletion sweep (every 30 min), relay accepts the guest token for its own path. Inert until an app version calls it (Android PR follows, waiting for the owner's wording OK).
+- Kill switch: `GUEST_SUMMARY_ENABLED=false` (Fly env, not a secret). Rollback: `flyctl releases rollback v115 -a summary-ai-backend`; migration rollback `supabase/rollbacks/056_guest_uploads_down.sql` only after no guest recordings remain.
+- Tests: vitest 2064/2064 (new test/guest-summary.test.ts, 17).
+
 ## 2026-12-27 ~17:25 UTC Android 1.7.48 (101): record first, sign up at "Get summary", Play production 100% (main cf30b753, #314)
 
 - Production committed `completed` (100%), edit 13461740619963712475; read back: production holds only 1.7.48 (101). Release notes "Improvements and fixes.". (A first attempt's edit expired mid-upload; nothing was committed by it.)
