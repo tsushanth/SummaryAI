@@ -2,6 +2,27 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~01:50 UTC Android 1.7.43 (96): failure counts, Play production 100% (main 436496a0)
+
+- Production committed `completed` (100%), edit 14042198524940514665; read back: production holds only 1.7.43 (96), notes "Improvements and fixes.".
+- Contents: #321. activation_events through the existing RecordSteps path: `live_caption_result` once per Live caption session when it ends (stop, real recognizer failure, leaving the screen) with `got_text` true/false and `error` = fixed bucket (none, audio, client, permission, network, network_timeout, server, busy, language, unavailable, start_failed, other); `purchase_step` from BillingManager.onPurchasesUpdated, `step` ok|fail, `reason` cancelled|error|pending. No caption text, product, token or account in the props. No new strings.
+- AAB built from branch head (android tree 2af3c30e = main 436496a0 android tree), R8 on, signed with the upload key, sha256 e26416ad9f8eaabda454aba203d83ac264b8f00ccf0e3c442f9e6925f8ad6eed, copy ~/Documents/MeetingMind-releases/1.7.43-96/. `:app:testDebugUnitTest` passed (incl. LiveCaptionSessionTest, FeatureEventsTest).
+- Phone test (Pixel 9, non-debuggable .prtest, synthetic `+mmfc1226` account): silent start/stop -> live_caption_result got_text=false error=none; a session that showed captions -> got_text=true error=none; leaving the screen while listening -> one row (got_text=false). All test-marked (test_reason client). Not phone-tested: an error bucket (needs a recognizer failure) and purchase_step (no purchase made); both unit-tested.
+- Rollback: ship a build from main before #321 with the next versionCode (97).
+
+## 2026-12-27 ~01:35 UTC Web (meeting-mind-web) v67: privacy text for Android feature and failure counts (#321, #322)
+
+- Deployed by `.github/workflows/web-deploy.yml` run 52038385794 on the squash merge of #322 (main f401b18e); run succeeded. v66 -> v67 (`registry.fly.io/meeting-mind-web:deployment-01MATJ036Z8ZTB96S7C2T9XMZW`). The run on #321 (52038059654) failed at the web tests (activation allow-list test out of date since 054); #322 fixed the test, so v67 carries #321's privacy change.
+- Changed: privacy "Android app steps" now names the feature counts (screens/features used, live captions text or error kind, Play purchase result) and says signed-in users' steps are linked to their account (the server has stored `user_id` for signed-in steps; the old text said they were not linked). Last updated 2026-12-26.
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MAKFKQ8J77Y50R7VW6KJE614` (v66).
+
+## 2026-12-27 ~01:30 UTC Backend v112: live_caption_result and purchase_step accepted (#321)
+
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `436496a0` (deployed `backend/` tree 42690cab = main's). v111 -> v112, image `registry.fly.io/summary-ai-backend:deployment-01MATHSCKX8Z150DT9VMDH8E1A`. No secret changes. /health 200.
+- Database: migration `055_failure_counts` (activation_events names live_caption_result, purchase_step) applied via the Supabase management API before the deploy and read back. Rollback `supabase/rollbacks/055_failure_counts_down.sql` (names stay allowed).
+- Verified live: a probe live_caption_result was stored (test-marked) and deleted; an unknown name is 400. vitest 2023/2023, tsc clean.
+- Rollback: `flyctl releases rollback v111 -a summary-ai-backend`.
+
 ## 2026-12-26 ~22:45 UTC Backend v111: output-language names for 35 more Android languages (#319)
 
 - Backend: `flyctl deploy --remote-only` from a clean detached checkout of main `ef40669f` (deployed `backend/` tree b17b46ab = main's). v110 -> v111, image `registry.fly.io/summary-ai-backend:deployment-01MAT844JKCZ8GP236GTFSFGED`. No secret changes, no migration. /health 200.
