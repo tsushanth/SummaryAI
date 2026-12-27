@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~07:15 UTC Android 1.7.46 (99): add-to-Action-Items pop-ups say "Action Items", Play production 100% (main 45dc41ca)
+
+- Production committed `completed` (100%), edit 07097736646732113411; read back: production holds only 1.7.46 (99), notes "Improvements and fixes.".
+- Contents: #332 (owner-approved wording, relayed by the main session). Pop-ups after "Add to Action Items", all 76 locales, each with its existing Action Items term: `action_items_to_todos_added` "Added %1$d to Action Items", `_added_skipped` "Added %1$d to Action Items (%2$d already there)", `_none_new` "All action items are already in Action Items", `_failed` "Could not add action items to Action Items". Nothing else changed.
+- AAB built from branch head (android tree a0de3ddd = main 45dc41ca android tree), R8 on, upload key; intelligence unit tests passed. Bundle checked: 76 locale values per string, versionCode 99.
+- Phone test (S22, .prtest, synthetic example.com account): pop-up "All action items are already in Action Items" shown after tapping Add; View in Action Items opened the Action Items screen. The "Added %d" pop-up was not reached on the phone (the recording's items were already in Action Items when Add was tapped); its text is checked in the bundle.
+- Rollback: ship a build from main before #332 with the next versionCode.
+
 ## 2026-12-27 ~06:35 UTC Android 1.7.45 (98): "Add to Action Items" / "View in Action Items", Play production 100% (main f5082976)
 
 - Production committed `completed` (100%), edit 14934593820247535873; read back: production holds only 1.7.45 (98), notes "Improvements and fixes.".
