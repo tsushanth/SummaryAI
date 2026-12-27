@@ -30,9 +30,9 @@
     <string name="followup_email_no_app">कोई ईमेल ऐप नहीं मिला</string>
     <string name="action_items_to_todos">कार्य सूची में जोड़ें</string>
     <string name="action_items_to_todos_adding">जोड़ा जा रहा है…</string>
-    <string name="action_items_to_todos_added">%1$d आइटम आपकी कार्य सूची में जोड़े गए</string>
-    <string name="action_items_to_todos_added_skipped">%1$d आइटम आपकी कार्य सूची में जोड़े गए (%2$d पहले से मौजूद थे)</string>
-    <string name="action_items_to_todos_none_new">सभी कार्य पहले से आपकी कार्य सूची में हैं</string>
+    <string name="action_items_to_todos_added">%1$d आइटम कार्य सूची में जोड़े गए</string>
+    <string name="action_items_to_todos_added_skipped">%1$d आइटम कार्य सूची में जोड़े गए (%2$d पहले से मौजूद थे)</string>
+    <string name="action_items_to_todos_none_new">सभी कार्य पहले से कार्य सूची में हैं</string>
     <string name="action_items_to_todos_failed">कार्य, कार्य सूची में नहीं जोड़े जा सके</string>
     <string name="action_items_view_todos">कार्य सूची में देखें</string>
     <string name="chat_all_meetings">सभी मीटिंग में पूछें</string>

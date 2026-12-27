@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Электрондук почта колдонмосу табылган жок</string>
     <string name="action_items_to_todos">Иштерге кошуу</string>
     <string name="action_items_to_todos_adding">Кошулууда…</string>
-    <string name="action_items_to_todos_added">Милдеттериңизге %1$d кошулду</string>
-    <string name="action_items_to_todos_added_skipped">Милдеттериңизге %1$d кошулду (%2$d буга чейин бар)</string>
-    <string name="action_items_to_todos_none_new">Бардык аракет пункттары милдеттериңизде бар</string>
-    <string name="action_items_to_todos_failed">Аракет пункттарын милдеттерге кошуу мүмкүн болгон жок</string>
+    <string name="action_items_to_todos_added">Иштерге %1$d кошулду</string>
+    <string name="action_items_to_todos_added_skipped">Иштерге %1$d кошулду (%2$d буга чейин бар)</string>
+    <string name="action_items_to_todos_none_new">Бардык аракет пункттары Иштерде бар</string>
+    <string name="action_items_to_todos_failed">Аракет пункттарын Иштерге кошуу мүмкүн болгон жок</string>
     <string name="action_items_view_todos">Иштерден көрүү</string>
     <string name="chat_all_meetings">Бардык жолугушуулар боюнча суроо</string>
     <string name="chat_all_meetings_title">Жолугушууларыңыздан сураңыз</string>

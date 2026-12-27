@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Не е пронајдена апликација за е-пошта</string>
     <string name="action_items_to_todos">Додај во Задачи</string>
     <string name="action_items_to_todos_adding">Се додава…</string>
-    <string name="action_items_to_todos_added">Додадени се %1$d во вашите задачи</string>
-    <string name="action_items_to_todos_added_skipped">Додадени се %1$d во вашите задачи (%2$d веќе постојат)</string>
-    <string name="action_items_to_todos_none_new">Сите акциски задачи се веќе во вашите задачи</string>
-    <string name="action_items_to_todos_failed">Акциските задачи не можеа да се додадат во задачите</string>
+    <string name="action_items_to_todos_added">Додадени се %1$d во Задачи</string>
+    <string name="action_items_to_todos_added_skipped">Додадени се %1$d во Задачи (%2$d веќе постојат)</string>
+    <string name="action_items_to_todos_none_new">Сите акциски задачи се веќе во Задачи</string>
+    <string name="action_items_to_todos_failed">Акциските задачи не можеа да се додадат во Задачи</string>
     <string name="action_items_view_todos">Види во Задачи</string>
     <string name="chat_all_meetings">Прашај низ сите состаноци</string>
     <string name="chat_all_meetings_title">Прашајте ги вашите состаноци</string>

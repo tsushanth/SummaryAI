@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">メールアプリが見つかりません</string>
     <string name="action_items_to_todos">アクションアイテムに追加</string>
     <string name="action_items_to_todos_adding">追加中…</string>
-    <string name="action_items_to_todos_added">%1$d 件をToDoに追加しました</string>
-    <string name="action_items_to_todos_added_skipped">%1$d 件をToDoに追加しました（%2$d 件は追加済み）</string>
-    <string name="action_items_to_todos_none_new">すべてのアクションアイテムがすでにToDoに入っています</string>
-    <string name="action_items_to_todos_failed">アクションアイテムをToDoに追加できませんでした</string>
+    <string name="action_items_to_todos_added">%1$d 件をアクションアイテムに追加しました</string>
+    <string name="action_items_to_todos_added_skipped">%1$d 件をアクションアイテムに追加しました（%2$d 件は追加済み）</string>
+    <string name="action_items_to_todos_none_new">すべてのアクションアイテムがすでにアクションアイテムに入っています</string>
+    <string name="action_items_to_todos_failed">アクションアイテムをアクションアイテムに追加できませんでした</string>
     <string name="action_items_view_todos">アクションアイテムで見る</string>
     <string name="chat_all_meetings">すべての会議に質問</string>
     <string name="chat_all_meetings_title">会議に質問</string>

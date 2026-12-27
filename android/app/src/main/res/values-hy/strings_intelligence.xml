@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Էլ. փոստի հավելված չի գտնվել</string>
     <string name="action_items_to_todos">Ավելացնել Առաջադրանքներին</string>
     <string name="action_items_to_todos_adding">Ավելացվում է…</string>
-    <string name="action_items_to_todos_added">%1$d ավելացվեց ձեր առաջադրանքներին</string>
-    <string name="action_items_to_todos_added_skipped">%1$d ավելացվեց ձեր առաջադրանքներին (%2$d արդեն կար)</string>
-    <string name="action_items_to_todos_none_new">Բոլոր անելիքներն արդեն ձեր առաջադրանքներում են</string>
-    <string name="action_items_to_todos_failed">Չհաջողվեց անելիքները ավելացնել առաջադրանքներին</string>
+    <string name="action_items_to_todos_added">%1$d ավելացվեց Առաջադրանքներին</string>
+    <string name="action_items_to_todos_added_skipped">%1$d ավելացվեց Առաջադրանքներին (%2$d արդեն կար)</string>
+    <string name="action_items_to_todos_none_new">Բոլոր անելիքներն արդեն Առաջադրանքներում են</string>
+    <string name="action_items_to_todos_failed">Չհաջողվեց անելիքները ավելացնել Առաջադրանքներին</string>
     <string name="action_items_view_todos">Դիտել Առաջադրանքներում</string>
     <string name="chat_all_meetings">Հարցնել բոլոր հանդիպումների մասին</string>
     <string name="chat_all_meetings_title">Հարցրեք ձեր հանդիպումների մասին</string>

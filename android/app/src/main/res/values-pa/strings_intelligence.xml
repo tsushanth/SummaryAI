@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">ਕੋਈ ਈਮੇਲ ਐਪ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="action_items_to_todos">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ ਜੋੜੋ</string>
     <string name="action_items_to_todos_adding">ਜੋੜਿਆ ਜਾ ਰਿਹਾ ਹੈ…</string>
-    <string name="action_items_to_todos_added">ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ</string>
-    <string name="action_items_to_todos_added_skipped">ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ (%2$d ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ)</string>
-    <string name="action_items_to_todos_none_new">ਸਾਰੀਆਂ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਪਹਿਲਾਂ ਹੀ ਤੁਹਾਡੇ ਕੰਮਾਂ ਵਿੱਚ ਹਨ</string>
-    <string name="action_items_to_todos_failed">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਕੰਮਾਂ ਵਿੱਚ ਨਹੀਂ ਜੋੜੀਆਂ ਜਾ ਸਕੀਆਂ</string>
+    <string name="action_items_to_todos_added">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ</string>
+    <string name="action_items_to_todos_added_skipped">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ %1$d ਜੋੜੇ ਗਏ (%2$d ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ)</string>
+    <string name="action_items_to_todos_none_new">ਸਾਰੀਆਂ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਪਹਿਲਾਂ ਹੀ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ ਹਨ</string>
+    <string name="action_items_to_todos_failed">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ ਨਹੀਂ ਜੋੜੀਆਂ ਜਾ ਸਕੀਆਂ</string>
     <string name="action_items_view_todos">ਕਾਰਵਾਈ ਆਈਟਮਾਂ ਵਿੱਚ ਵੇਖੋ</string>
     <string name="chat_all_meetings">ਸਾਰੀਆਂ ਮੀਟਿੰਗਾਂ ਵਿੱਚੋਂ ਪੁੱਛੋ</string>
     <string name="chat_all_meetings_title">ਆਪਣੀਆਂ ਮੀਟਿੰਗਾਂ ਬਾਰੇ ਪੁੱਛੋ</string>

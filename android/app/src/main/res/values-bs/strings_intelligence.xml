@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Aplikacija za e-poštu nije pronađena</string>
     <string name="action_items_to_todos">Dodaj u Zadatke</string>
     <string name="action_items_to_todos_adding">Dodavanje…</string>
-    <string name="action_items_to_todos_added">Dodano u vaše zadatke: %1$d</string>
-    <string name="action_items_to_todos_added_skipped">Dodano u vaše zadatke: %1$d (već postoji: %2$d)</string>
-    <string name="action_items_to_todos_none_new">Sve stavke za akciju već su u vašim zadacima</string>
-    <string name="action_items_to_todos_failed">Dodavanje stavki za akciju u zadatke nije uspjelo</string>
+    <string name="action_items_to_todos_added">Dodano u Zadatke: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Dodano u Zadatke: %1$d (već postoji: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Sve stavke za akciju već su u Zadacima</string>
+    <string name="action_items_to_todos_failed">Dodavanje stavki za akciju u Zadatke nije uspjelo</string>
     <string name="action_items_view_todos">Pogledaj u Zadacima</string>
     <string name="chat_all_meetings">Pitaj u svim sastancima</string>
     <string name="chat_all_meetings_title">Pitajte svoje sastanke</string>

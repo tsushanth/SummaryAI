@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">El. pašto programėlės nerasta</string>
     <string name="action_items_to_todos">Pridėti prie Veiksmų punktų</string>
     <string name="action_items_to_todos_adding">Pridedama…</string>
-    <string name="action_items_to_todos_added">Pridėta užduočių: %1$d</string>
-    <string name="action_items_to_todos_added_skipped">Pridėta užduočių: %1$d (jau buvo: %2$d)</string>
-    <string name="action_items_to_todos_none_new">Visi veiksmų elementai jau yra jūsų užduotyse</string>
-    <string name="action_items_to_todos_failed">Nepavyko pridėti veiksmų elementų prie užduočių</string>
+    <string name="action_items_to_todos_added">Pridėta prie Veiksmų punktų: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Pridėta prie Veiksmų punktų: %1$d (jau buvo: %2$d)</string>
+    <string name="action_items_to_todos_none_new">Visi veiksmų elementai jau yra Veiksmų punktuose</string>
+    <string name="action_items_to_todos_failed">Nepavyko pridėti veiksmų elementų prie Veiksmų punktų</string>
     <string name="action_items_view_todos">Peržiūrėti Veiksmų punktuose</string>
     <string name="chat_all_meetings">Klauskite apie visus susitikimus</string>
     <string name="chat_all_meetings_title">Klauskite apie susitikimus</string>

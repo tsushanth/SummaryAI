@@ -31,9 +31,9 @@
     <string name="followup_email_no_app">ఇమెయిల్ యాప్ కనుగొనబడలేదు</string>
     <string name="action_items_to_todos">చేయవలసిన పనులకు జోడించు</string>
     <string name="action_items_to_todos_adding">జోడిస్తోంది…</string>
-    <string name="action_items_to_todos_added">మీ చేయవలసిన పనులకు %1$d జోడించబడ్డాయి</string>
-    <string name="action_items_to_todos_added_skipped">మీ చేయవలసిన పనులకు %1$d జోడించబడ్డాయి (%2$d ఇప్పటికే ఉన్నాయి)</string>
-    <string name="action_items_to_todos_none_new">అన్ని చర్యా అంశాలు ఇప్పటికే మీ చేయవలసిన పనులలో ఉన్నాయి</string>
+    <string name="action_items_to_todos_added">చేయవలసిన పనులకు %1$d జోడించబడ్డాయి</string>
+    <string name="action_items_to_todos_added_skipped">చేయవలసిన పనులకు %1$d జోడించబడ్డాయి (%2$d ఇప్పటికే ఉన్నాయి)</string>
+    <string name="action_items_to_todos_none_new">అన్ని చర్యా అంశాలు ఇప్పటికే చేయవలసిన పనులలో ఉన్నాయి</string>
     <string name="action_items_to_todos_failed">చర్యా అంశాలను చేయవలసిన పనులకు జోడించలేకపోయాం</string>
     <string name="action_items_view_todos">చేయవలసిన పనులలో చూడండి</string>
     <string name="chat_all_meetings">అన్ని మీటింగ్‌లలో అడగండి</string>

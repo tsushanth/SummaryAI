@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">Nessuna app e-mail trovata</string>
     <string name="action_items_to_todos">Aggiungi ad Attività</string>
     <string name="action_items_to_todos_adding">Aggiunta in corso…</string>
-    <string name="action_items_to_todos_added">%1$d aggiunte alle tue attività</string>
-    <string name="action_items_to_todos_added_skipped">%1$d aggiunte alle tue attività (%2$d già presenti)</string>
-    <string name="action_items_to_todos_none_new">Tutte le attività sono già nella tua lista</string>
-    <string name="action_items_to_todos_failed">Impossibile aggiungere le attività alla tua lista</string>
+    <string name="action_items_to_todos_added">%1$d aggiunte ad Attività</string>
+    <string name="action_items_to_todos_added_skipped">%1$d aggiunte ad Attività (%2$d già presenti)</string>
+    <string name="action_items_to_todos_none_new">Tutte le attività sono già in Attività</string>
+    <string name="action_items_to_todos_failed">Impossibile aggiungere le attività ad Attività</string>
     <string name="action_items_view_todos">Visualizza in Attività</string>
     <string name="chat_all_meetings">Chiedi su tutte le riunioni</string>
     <string name="chat_all_meetings_title">Interroga le tue riunioni</string>

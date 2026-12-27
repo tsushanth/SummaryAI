@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">برنامه ایمیلی پیدا نشد</string>
     <string name="action_items_to_todos">افزودن به اقدامات</string>
     <string name="action_items_to_todos_adding">در حال افزودن…</string>
-    <string name="action_items_to_todos_added">%1$d مورد به کارهای شما اضافه شد</string>
-    <string name="action_items_to_todos_added_skipped">%1$d مورد به کارهای شما اضافه شد (%2$d مورد از قبل موجود بود)</string>
-    <string name="action_items_to_todos_none_new">همه اقدام‌ها از قبل در کارهای شما هستند</string>
-    <string name="action_items_to_todos_failed">افزودن اقدام‌ها به کارها ممکن نشد</string>
+    <string name="action_items_to_todos_added">%1$d مورد به اقدامات اضافه شد</string>
+    <string name="action_items_to_todos_added_skipped">%1$d مورد به اقدامات اضافه شد (%2$d مورد از قبل موجود بود)</string>
+    <string name="action_items_to_todos_none_new">همه اقدام‌ها از قبل در اقدامات هستند</string>
+    <string name="action_items_to_todos_failed">افزودن اقدام‌ها به اقدامات ممکن نشد</string>
     <string name="action_items_view_todos">مشاهده در اقدامات</string>
     <string name="chat_all_meetings">پرسش از همه جلسه‌ها</string>
     <string name="chat_all_meetings_title">از جلسه‌هایتان بپرسید</string>

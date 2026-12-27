@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Ingen mailapp fundet</string>
     <string name="action_items_to_todos">Føj til Handlingspunkter</string>
     <string name="action_items_to_todos_adding">Tilføjer…</string>
-    <string name="action_items_to_todos_added">%1$d føjet til dine opgaver</string>
-    <string name="action_items_to_todos_added_skipped">%1$d føjet til dine opgaver (%2$d fandtes allerede)</string>
-    <string name="action_items_to_todos_none_new">Alle handlingspunkter findes allerede i dine opgaver</string>
-    <string name="action_items_to_todos_failed">Handlingspunkterne kunne ikke føjes til opgaverne</string>
+    <string name="action_items_to_todos_added">%1$d føjet til Handlingspunkter</string>
+    <string name="action_items_to_todos_added_skipped">%1$d føjet til Handlingspunkter (%2$d fandtes allerede)</string>
+    <string name="action_items_to_todos_none_new">Alle handlingspunkter findes allerede i Handlingspunkter</string>
+    <string name="action_items_to_todos_failed">Handlingspunkterne kunne ikke føjes til Handlingspunkter</string>
     <string name="action_items_view_todos">Se i Handlingspunkter</string>
     <string name="chat_all_meetings">Spørg på tværs af alle møder</string>
     <string name="chat_all_meetings_title">Spørg dine møder</string>

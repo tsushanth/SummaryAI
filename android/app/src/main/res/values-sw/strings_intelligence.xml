@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Hakuna programu ya barua pepe iliyopatikana</string>
     <string name="action_items_to_todos">Ongeza kwenye Vitendo vya Kufanya</string>
     <string name="action_items_to_todos_adding">Inaongeza…</string>
-    <string name="action_items_to_todos_added">Imeongeza %1$d kwenye majukumu yako</string>
-    <string name="action_items_to_todos_added_skipped">Imeongeza %1$d kwenye majukumu yako (%2$d tayari zipo)</string>
-    <string name="action_items_to_todos_none_new">Vipengee vyote vya hatua tayari viko kwenye majukumu yako</string>
-    <string name="action_items_to_todos_failed">Imeshindwa kuongeza vipengee vya hatua kwenye majukumu</string>
+    <string name="action_items_to_todos_added">Imeongeza %1$d kwenye Vitendo vya Kufanya</string>
+    <string name="action_items_to_todos_added_skipped">Imeongeza %1$d kwenye Vitendo vya Kufanya (%2$d tayari zipo)</string>
+    <string name="action_items_to_todos_none_new">Vipengee vyote vya hatua tayari viko kwenye Vitendo vya Kufanya</string>
+    <string name="action_items_to_todos_failed">Imeshindwa kuongeza vipengee vya hatua kwenye Vitendo vya Kufanya</string>
     <string name="action_items_view_todos">Tazama kwenye Vitendo vya Kufanya</string>
     <string name="chat_all_meetings">Uliza kwenye mikutano yote</string>
     <string name="chat_all_meetings_title">Uliza mikutano yako</string>
