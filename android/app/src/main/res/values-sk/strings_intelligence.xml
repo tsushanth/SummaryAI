@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Nenašla sa žiadna e-mailová aplikácia</string>
     <string name="action_items_to_todos">Pridať do Úloh</string>
     <string name="action_items_to_todos_adding">Pridáva sa…</string>
-    <string name="action_items_to_todos_added">Pridané do vašich úloh: %1$d</string>
-    <string name="action_items_to_todos_added_skipped">Pridané do vašich úloh: %1$d (%2$d už tam je)</string>
-    <string name="action_items_to_todos_none_new">Všetky úlohy sú už vo vašich úlohách</string>
-    <string name="action_items_to_todos_failed">Úlohy sa nepodarilo pridať do vašich úloh</string>
+    <string name="action_items_to_todos_added">Pridané do Úloh: %1$d</string>
+    <string name="action_items_to_todos_added_skipped">Pridané do Úloh: %1$d (%2$d už tam je)</string>
+    <string name="action_items_to_todos_none_new">Všetky úlohy sú už v Úlohách</string>
+    <string name="action_items_to_todos_failed">Úlohy sa nepodarilo pridať do Úloh</string>
     <string name="action_items_view_todos">Zobraziť v Úlohách</string>
     <string name="chat_all_meetings">Pýtať sa naprieč všetkými schôdzami</string>
     <string name="chat_all_meetings_title">Opýtajte sa na svoje schôdze</string>

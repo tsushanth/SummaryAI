@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">ಯಾವುದೇ ಇಮೇಲ್ ಆ್ಯಪ್ ಕಂಡುಬಂದಿಲ್ಲ</string>
     <string name="action_items_to_todos">ಕ್ರಿಯಾ ಅಂಶಗಳಿಗೆ ಸೇರಿಸಿ</string>
     <string name="action_items_to_todos_adding">ಸೇರಿಸಲಾಗುತ್ತಿದೆ…</string>
-    <string name="action_items_to_todos_added">ನಿಮ್ಮ ಟುಡೂಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ</string>
-    <string name="action_items_to_todos_added_skipped">ನಿಮ್ಮ ಟುಡೂಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ (%2$d ಈಗಾಗಲೇ ಇವೆ)</string>
-    <string name="action_items_to_todos_none_new">ಎಲ್ಲಾ ಕ್ರಿಯಾ ಐಟಂಗಳು ಈಗಾಗಲೇ ನಿಮ್ಮ ಟುಡೂಗಳಲ್ಲಿವೆ</string>
-    <string name="action_items_to_todos_failed">ಕ್ರಿಯಾ ಐಟಂಗಳನ್ನು ಟುಡೂಗಳಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="action_items_to_todos_added">ಕ್ರಿಯಾ ಅಂಶಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="action_items_to_todos_added_skipped">ಕ್ರಿಯಾ ಅಂಶಗಳಿಗೆ %1$d ಸೇರಿಸಲಾಗಿದೆ (%2$d ಈಗಾಗಲೇ ಇವೆ)</string>
+    <string name="action_items_to_todos_none_new">ಎಲ್ಲಾ ಕ್ರಿಯಾ ಐಟಂಗಳು ಈಗಾಗಲೇ ಕ್ರಿಯಾ ಅಂಶಗಳಲ್ಲಿವೆ</string>
+    <string name="action_items_to_todos_failed">ಕ್ರಿಯಾ ಐಟಂಗಳನ್ನು ಕ್ರಿಯಾ ಅಂಶಗಳಿಗೆ ಸೇರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
     <string name="action_items_view_todos">ಕ್ರಿಯಾ ಅಂಶಗಳಲ್ಲಿ ನೋಡಿ</string>
     <string name="chat_all_meetings">ಎಲ್ಲಾ ಮೀಟಿಂಗ್‌ಗಳಲ್ಲಿ ಕೇಳಿ</string>
     <string name="chat_all_meetings_title">ನಿಮ್ಮ ಮೀಟಿಂಗ್‌ಗಳನ್ನು ಕೇಳಿ</string>

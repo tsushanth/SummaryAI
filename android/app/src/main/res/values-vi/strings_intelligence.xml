@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">Không tìm thấy ứng dụng email</string>
     <string name="action_items_to_todos">Thêm vào Công việc</string>
     <string name="action_items_to_todos_adding">Đang thêm…</string>
-    <string name="action_items_to_todos_added">Đã thêm %1$d vào công việc của bạn</string>
-    <string name="action_items_to_todos_added_skipped">Đã thêm %1$d vào công việc của bạn (%2$d đã có sẵn)</string>
-    <string name="action_items_to_todos_none_new">Tất cả công việc đã có trong danh sách của bạn</string>
-    <string name="action_items_to_todos_failed">Không thể thêm công việc vào danh sách</string>
+    <string name="action_items_to_todos_added">Đã thêm %1$d vào Công việc</string>
+    <string name="action_items_to_todos_added_skipped">Đã thêm %1$d vào Công việc (%2$d đã có sẵn)</string>
+    <string name="action_items_to_todos_none_new">Tất cả công việc đã có trong Công việc</string>
+    <string name="action_items_to_todos_failed">Không thể thêm công việc vào Công việc</string>
     <string name="action_items_view_todos">Xem trong Công việc</string>
     <string name="chat_all_meetings">Hỏi trong tất cả cuộc họp</string>
     <string name="chat_all_meetings_title">Hỏi các cuộc họp của bạn</string>

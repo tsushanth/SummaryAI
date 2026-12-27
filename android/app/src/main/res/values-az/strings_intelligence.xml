@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">E-poçt tətbiqi tapılmadı</string>
     <string name="action_items_to_todos">Tapşırıqlara əlavə et</string>
     <string name="action_items_to_todos_adding">Əlavə edilir…</string>
-    <string name="action_items_to_todos_added">%1$d tapşırığınıza əlavə edildi</string>
-    <string name="action_items_to_todos_added_skipped">%1$d tapşırığınıza əlavə edildi (%2$d artıq var)</string>
-    <string name="action_items_to_todos_none_new">Bütün tapşırıqlar artıq siyahınızdadır</string>
-    <string name="action_items_to_todos_failed">Tapşırıqları siyahıya əlavə etmək mümkün olmadı</string>
+    <string name="action_items_to_todos_added">%1$d Tapşırıqlara əlavə edildi</string>
+    <string name="action_items_to_todos_added_skipped">%1$d Tapşırıqlara əlavə edildi (%2$d artıq var)</string>
+    <string name="action_items_to_todos_none_new">Bütün tapşırıqlar artıq Tapşırıqlardadır</string>
+    <string name="action_items_to_todos_failed">Tapşırıqları Tapşırıqlara əlavə etmək mümkün olmadı</string>
     <string name="action_items_view_todos">Tapşırıqlarda bax</string>
     <string name="chat_all_meetings">Bütün görüşlər üzrə soruşun</string>
     <string name="chat_all_meetings_title">Görüşlərinizdən soruşun</string>

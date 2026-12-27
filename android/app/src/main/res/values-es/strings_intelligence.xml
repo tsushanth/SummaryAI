@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">No se encontró ninguna app de correo</string>
     <string name="action_items_to_todos">Añadir a Tareas Pendientes</string>
     <string name="action_items_to_todos_adding">Añadiendo…</string>
-    <string name="action_items_to_todos_added">Se añadieron %1$d a tus tareas</string>
-    <string name="action_items_to_todos_added_skipped">Se añadieron %1$d a tus tareas (%2$d ya estaban)</string>
-    <string name="action_items_to_todos_none_new">Todas las tareas pendientes ya están en tus tareas</string>
-    <string name="action_items_to_todos_failed">No se pudieron añadir las tareas pendientes</string>
+    <string name="action_items_to_todos_added">Se añadieron %1$d a Tareas Pendientes</string>
+    <string name="action_items_to_todos_added_skipped">Se añadieron %1$d a Tareas Pendientes (%2$d ya estaban)</string>
+    <string name="action_items_to_todos_none_new">Todas las tareas pendientes ya están en Tareas Pendientes</string>
+    <string name="action_items_to_todos_failed">No se pudieron añadir las tareas pendientes a Tareas Pendientes</string>
     <string name="action_items_view_todos">Ver en Tareas Pendientes</string>
     <string name="chat_all_meetings">Pregunta sobre todas las reuniones</string>
     <string name="chat_all_meetings_title">Pregunta a tus reuniones</string>

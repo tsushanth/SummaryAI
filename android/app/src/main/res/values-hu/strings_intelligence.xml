@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">Nem található e-mail-alkalmazás</string>
     <string name="action_items_to_todos">Hozzáadás a Teendőkhöz</string>
     <string name="action_items_to_todos_adding">Hozzáadás…</string>
-    <string name="action_items_to_todos_added">%1$d hozzáadva a teendőidhez</string>
-    <string name="action_items_to_todos_added_skipped">%1$d hozzáadva a teendőidhez (%2$d már szerepelt)</string>
-    <string name="action_items_to_todos_none_new">Minden teendő már szerepel a teendőid között</string>
-    <string name="action_items_to_todos_failed">A teendőket nem sikerült hozzáadni</string>
+    <string name="action_items_to_todos_added">%1$d hozzáadva a Teendőkhöz</string>
+    <string name="action_items_to_todos_added_skipped">%1$d hozzáadva a Teendőkhöz (%2$d már szerepelt)</string>
+    <string name="action_items_to_todos_none_new">Minden teendő már szerepel a Teendők között</string>
+    <string name="action_items_to_todos_failed">A teendőket nem sikerült hozzáadni a Teendőkhöz</string>
     <string name="action_items_view_todos">Megtekintés a Teendőkben</string>
     <string name="chat_all_meetings">Kérdezés az összes megbeszélésről</string>
     <string name="chat_all_meetings_title">Kérdezz a megbeszéléseidről</string>

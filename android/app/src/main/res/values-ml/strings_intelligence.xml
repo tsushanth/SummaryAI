@@ -31,10 +31,10 @@
     <string name="followup_email_no_app">ഇമെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല</string>
     <string name="action_items_to_todos">പ്രവർത്തന ഇനങ്ങളിലേക്ക് ചേർക്കുക</string>
     <string name="action_items_to_todos_adding">ചേർക്കുന്നു…</string>
-    <string name="action_items_to_todos_added">%1$d എണ്ണം നിങ്ങളുടെ ടൂഡൂകളിൽ ചേർത്തു</string>
-    <string name="action_items_to_todos_added_skipped">%1$d എണ്ണം നിങ്ങളുടെ ടൂഡൂകളിൽ ചേർത്തു (%2$d എണ്ണം നേരത്തേ ഉണ്ട്)</string>
-    <string name="action_items_to_todos_none_new">എല്ലാ ആക്ഷൻ ഐറ്റങ്ങളും നിങ്ങളുടെ ടൂഡൂകളിൽ ഇതിനകം ഉണ്ട്</string>
-    <string name="action_items_to_todos_failed">ആക്ഷൻ ഐറ്റങ്ങൾ ടൂഡൂകളിലേക്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
+    <string name="action_items_to_todos_added">%1$d എണ്ണം പ്രവർത്തന ഇനങ്ങളിൽ ചേർത്തു</string>
+    <string name="action_items_to_todos_added_skipped">%1$d എണ്ണം പ്രവർത്തന ഇനങ്ങളിൽ ചേർത്തു (%2$d എണ്ണം നേരത്തേ ഉണ്ട്)</string>
+    <string name="action_items_to_todos_none_new">എല്ലാ ആക്ഷൻ ഐറ്റങ്ങളും പ്രവർത്തന ഇനങ്ങളിൽ ഇതിനകം ഉണ്ട്</string>
+    <string name="action_items_to_todos_failed">ആക്ഷൻ ഐറ്റങ്ങൾ പ്രവർത്തന ഇനങ്ങളിലേക്ക് ചേർക്കാൻ കഴിഞ്ഞില്ല</string>
     <string name="action_items_view_todos">പ്രവർത്തന ഇനങ്ങളിൽ കാണുക</string>
     <string name="chat_all_meetings">എല്ലാ മീറ്റിംഗുകളിലുമായി ചോദിക്കുക</string>
     <string name="chat_all_meetings_title">നിങ്ങളുടെ മീറ്റിംഗുകളോട് ചോദിക്കുക</string>

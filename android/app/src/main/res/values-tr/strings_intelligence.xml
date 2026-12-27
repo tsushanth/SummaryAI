@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">E-posta uygulaması bulunamadı</string>
     <string name="action_items_to_todos">Görevlere ekle</string>
     <string name="action_items_to_todos_adding">Ekleniyor…</string>
-    <string name="action_items_to_todos_added">%1$d görev görevlerinize eklendi</string>
-    <string name="action_items_to_todos_added_skipped">%1$d görev görevlerinize eklendi (%2$d zaten vardı)</string>
-    <string name="action_items_to_todos_none_new">Tüm görevler zaten görev listenizde</string>
-    <string name="action_items_to_todos_failed">Görevler listeye eklenemedi</string>
+    <string name="action_items_to_todos_added">%1$d görev Görevlere eklendi</string>
+    <string name="action_items_to_todos_added_skipped">%1$d görev Görevlere eklendi (%2$d zaten vardı)</string>
+    <string name="action_items_to_todos_none_new">Tüm görevler zaten Görevlerde</string>
+    <string name="action_items_to_todos_failed">Görevler Görevlere eklenemedi</string>
     <string name="action_items_view_todos">Görevlerde görüntüle</string>
     <string name="chat_all_meetings">Tüm toplantılarda sor</string>
     <string name="chat_all_meetings_title">Toplantılarınıza sorun</string>

@@ -30,10 +30,10 @@
     <string name="followup_email_no_app">Walang nakitang email app</string>
     <string name="action_items_to_todos">Idagdag sa Mga Gawain</string>
     <string name="action_items_to_todos_adding">Idinadagdag…</string>
-    <string name="action_items_to_todos_added">Nadagdag ang %1$d sa iyong mga gawain</string>
-    <string name="action_items_to_todos_added_skipped">Nadagdag ang %1$d sa iyong mga gawain (%2$d ang naroon na)</string>
-    <string name="action_items_to_todos_none_new">Nasa iyong mga gawain na ang lahat ng action item</string>
-    <string name="action_items_to_todos_failed">Hindi maidagdag ang mga action item sa iyong mga gawain</string>
+    <string name="action_items_to_todos_added">Nadagdag ang %1$d sa Mga Gawain</string>
+    <string name="action_items_to_todos_added_skipped">Nadagdag ang %1$d sa Mga Gawain (%2$d ang naroon na)</string>
+    <string name="action_items_to_todos_none_new">Nasa Mga Gawain na ang lahat ng action item</string>
+    <string name="action_items_to_todos_failed">Hindi maidagdag ang mga action item sa Mga Gawain</string>
     <string name="action_items_view_todos">Tingnan sa Mga Gawain</string>
     <string name="chat_all_meetings">Magtanong sa lahat ng pulong</string>
     <string name="chat_all_meetings_title">Tanungin ang iyong mga pulong</string>
