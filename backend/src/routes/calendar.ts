@@ -55,7 +55,7 @@ import {
   CalendarSyncResponse,
   MeetingPlatform,
 } from '../types/meetings.js';
-import { cancelScheduledBot } from '../services/botSchedulerService.js';
+import { cancelScheduledBot, hasBotBeenSent } from '../services/botSchedulerService.js';
 import {
   botCanStillJoin,
   meetingInfoFor,
@@ -1223,10 +1223,11 @@ async function importEvents(connection: CalendarConnection, events: ImportedEven
 
     if (existing) {
       if (existing.calendar_event_etag === ev.etag) continue;
+      const moved = new Date(existing.scheduled_start).getTime() !== new Date(ev.start).getTime();
       await supabaseAdmin.from('meetings').update(fields).eq('id', existing.id);
       counts.updated++;
-      const moved = new Date(existing.scheduled_start).getTime() !== new Date(ev.start).getTime();
-      if (moved && existing.auto_join && existing.status === 'bot_queued') {
+      // A bot already sent to Recall (status still bot_queued for the ~2 s before the worker records it) is never sent twice.
+      if (moved && existing.auto_join && existing.status === 'bot_queued' && !(await hasBotBeenSent(existing.id))) {
         await cancelScheduledBot(existing.id);
         if (botCanStillJoin(ev.start, ev.end)) {
           if (await queueCalendarBot(existing.id, connection.user_id, ev.start, existing.join_offset_minutes, 'moved')) counts.scheduled++;

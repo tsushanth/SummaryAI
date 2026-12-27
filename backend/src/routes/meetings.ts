@@ -27,6 +27,7 @@ import { config } from '../config/index.js';
 import { AUTO_LANGUAGE, TRANSCRIPTION_LANGUAGES, normalizeTranscriptionLanguage } from '../lib/transcriptionLanguage.js';
 import {
   scheduleBotJoin,
+  rescheduleBotJoin,
   cancelScheduledBot,
   markJobExecuted,
   markJobFailed,
@@ -551,7 +552,25 @@ router.patch(
       throw Errors.notFound('Meeting');
     }
 
-    const updates: Partial<Meeting> = { ...parsed.data };
+    const updates: Partial<Meeting> = { ...parsed.data } as Partial<Meeting>;
+
+    // A new start: keep the meeting's duration when no end was sent, and refuse an end at or before the start.
+    const newStart = updates.scheduled_start;
+    const startMoved =
+      newStart !== undefined && new Date(newStart).getTime() !== new Date(current.scheduled_start).getTime();
+    if (startMoved && updates.scheduled_end === undefined && current.scheduled_end) {
+      const shift = new Date(newStart!).getTime() - new Date(current.scheduled_start).getTime();
+      updates.scheduled_end = new Date(new Date(current.scheduled_end).getTime() + shift).toISOString();
+    }
+    const endToCheck = updates.scheduled_end;
+    if (endToCheck && new Date(endToCheck).getTime() <= new Date(newStart ?? current.scheduled_start).getTime()) {
+      throw Errors.badRequest('scheduled_end must be after scheduled_start');
+    }
+    const effectiveStart = newStart ?? current.scheduled_start;
+    const effectiveOffset = updates.join_offset_minutes ?? current.join_offset_minutes;
+    const offsetChanged =
+      updates.join_offset_minutes !== undefined && updates.join_offset_minutes !== current.join_offset_minutes;
+    let rescheduleQueuedBot = false;
 
     // Handle auto_join toggle
     if (
@@ -573,12 +592,7 @@ router.patch(
         } else {
           // Enable: schedule bot
           try {
-            await scheduleBotJoin(
-              meetingId,
-              userId,
-              current.scheduled_start,
-              updates.join_offset_minutes || current.join_offset_minutes
-            );
+            await scheduleBotJoin(meetingId, userId, effectiveStart, effectiveOffset);
             updates.status = 'bot_queued';
           } catch (scheduleError) {
             console.error('[Meetings] Failed to schedule bot:', scheduleError);
@@ -590,6 +604,9 @@ router.patch(
         await cancelScheduledBot(meetingId);
         updates.status = 'scheduled';
       }
+    } else if ((startMoved || offsetChanged) && current.auto_join && current.status === 'bot_queued') {
+      // Start (or offset) moved on a meeting already queued for the bot: move the bot after the row is saved.
+      rescheduleQueuedBot = true;
     }
 
     let languageDropped = false;
@@ -606,7 +623,28 @@ router.patch(
       throw updateError;
     }
 
-    res.json({ meeting: updated, ...(languageDropped ? { warning: LANGUAGE_NOT_SAVED_WARNING } : {}) });
+    let scheduleWarning: string | undefined;
+    if (rescheduleQueuedBot) {
+      try {
+        await rescheduleBotJoin(meetingId, userId, effectiveStart, effectiveOffset);
+      } catch (scheduleError) {
+        // The old job was cancelled, so nothing will join: say so and show the meeting as not recorded.
+        console.error('[Meetings] Failed to reschedule bot:', scheduleError);
+        const { data: reverted } = await supabaseAdmin
+          .from('meetings')
+          .update({ status: 'scheduled', auto_join: false })
+          .eq('id', meetingId)
+          .eq('user_id', userId)
+          .select()
+          .single();
+        if (reverted) updated = reverted;
+        scheduleWarning =
+          'Could not move auto-recording to the new time. Auto-record has been turned off — please turn it on again.';
+      }
+    }
+
+    const warning = scheduleWarning ?? (languageDropped ? LANGUAGE_NOT_SAVED_WARNING : undefined);
+    res.json({ meeting: updated, ...(warning ? { warning } : {}) });
   })
 );
 

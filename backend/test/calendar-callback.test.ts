@@ -76,7 +76,7 @@ vi.mock('../src/services/microsoftCalendarService.js', () => ({
   extractMicrosoftMeetingUrl: () => null,
   detectMicrosoftPlatformFromUrl: () => 'teams',
 }));
-const scheduler = { scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn() };
+const scheduler = { scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn(), hasBotBeenSent: vi.fn(async () => false) };
 vi.mock('../src/services/botSchedulerService.js', () => scheduler);
 const steps: Array<{ name: string; step: string; props: any }> = [];
 vi.mock('../src/services/botEvents.js', () => ({ trackBotStep: async (name: string, step: string, _u: string, props: any = {}) => { steps.push({ name, step, props }); } }));

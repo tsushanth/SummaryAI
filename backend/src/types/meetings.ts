@@ -185,6 +185,9 @@ export const UpdateMeetingSchema = z.object({
   auto_join: z.boolean().optional(),
   join_offset_minutes: z.number().int().min(0).max(15).optional(),
   transcription_language: TranscriptionLanguageSchema.optional(),
+  /** A new start moves a queued bot (botSchedulerService.rescheduleBotJoin). Without scheduled_end the end keeps its duration. */
+  scheduled_start: z.string().datetime().optional(),
+  scheduled_end: z.string().datetime().nullable().optional(),
 });
 
 export const ListMeetingsSchema = z.object({
