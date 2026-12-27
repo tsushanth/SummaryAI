@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-27 ~05:47 UTC Backend v113 + web v68/v69: bot joins now for a meeting already started or <=5 min away; web form defaults to now (#325, main 94e785b5)
+
+- Cause (owner 12-26 21:03 PT): the web Add Meeting form defaulted to the next quarter hour, so adding the meeting he was in gave 21:15 and `scheduleBotJoin` held the bot until 21:14 (bot_scheduler_jobs row for 05:14Z; no Recall bot was ever created for it; the job was cancelled at 05:07Z). His second add with 21:00 joined in 2 s (Recall bot 62386074, POST without join_at). The backend never sends Recall `join_at`; it schedules on its own timer.
+- Backend: `lib/joinTiming.ts` `shouldJoinImmediately`: start already past, at most 5 minutes ahead, or join time reached -> bot sent now (manual, auto_join toggle and calendar paths, any client version). `flyctl deploy --remote-only` from a clean detached checkout of main 94e785b5 (deployed `backend/` tree 64dedc2b = main's), after the owner's live meeting ended and its summary completed. v112 -> v113, image `registry.fly.io/summary-ai-backend:deployment-01MAV0HE86JJSAFD0K5D1WYJ2R`. No secret changes, no migration. /health 200. vitest 2029/2029 (new test/join-timing.test.ts).
+- Web: `getDefaultDateTime` returns now (to the minute), no new text. v68 by web-deploy.yml run 52064145894 on the merge, v69 by a manual `flyctl deploy --remote-only` from the same main checkout (web tree 5f9208fb = main's); same code. node --test meetingLink 7/7.
+- Android: no change needed. The Android app has no scheduled-meeting form (only instant `POST /api/meetings/join`).
+- Rollback: `flyctl releases rollback v112 -a summary-ai-backend`; web `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MATJ036Z8ZTB96S7C2T9XMZW` (v67).
+
 ## 2026-12-27 ~01:50 UTC Android 1.7.43 (96): failure counts, Play production 100% (main 436496a0)
 
 - Production committed `completed` (100%), edit 14042198524940514665; read back: production holds only 1.7.43 (96), notes "Improvements and fixes.".
