@@ -44,6 +44,12 @@ export async function scheduleBotJoin(
   // Start already past or only minutes away (lib/joinTiming.ts): the user is in the meeting or about to be, so send the bot now.
   if (shouldJoinImmediately(startTime, offsetMinutes, now)) {
     console.log(`[Scheduler] Meeting starts within the immediate-join window or already started, triggering immediately`);
+    // A timer left from an earlier schedule of this meeting must not fire a second join later.
+    const staleTimer = scheduledTimers.get(meetingId);
+    if (staleTimer) {
+      clearTimeout(staleTimer);
+      scheduledTimers.delete(meetingId);
+    }
     // Trigger immediately but asynchronously
     setImmediate(() => triggerBotJoin(meetingId, userId));
     return 'immediate';
@@ -56,6 +62,43 @@ export async function scheduleBotJoin(
   );
 
   return scheduleWithTimeout(meetingId, userId, delayMs);
+}
+
+/** bot_runs statuses that mean a bot was already sent to Recall for the meeting and has not finished. */
+const SENT_BOT_STATUSES = ['pending', 'joining', 'in_call', 'recording'];
+
+/** True when a bot for this meeting has already been sent to Recall and is still pending, joining or in the call. */
+export async function hasBotBeenSent(meetingId: string): Promise<boolean> {
+  const { data } = await supabaseAdmin
+    .from('bot_runs')
+    .select('id')
+    .eq('meeting_id', meetingId)
+    .in('status', SENT_BOT_STATUSES)
+    .limit(1);
+  return !!data && data.length > 0;
+}
+
+/**
+ * Moves the queued bot of a meeting whose start time (or join offset) changed: cancels the old timer and job row, then
+ * schedules again with the same rule as a new meeting (scheduleBotJoin: send now when the start is past or at most 5 minutes
+ * away, otherwise a timer for start minus offset). A meeting whose bot was already sent to Recall is left alone, so the move
+ * never sends a second bot. Callers only call this for a meeting that is queued for the bot (auto_join, status bot_queued).
+ *
+ * Returns 'bot_already_sent', 'immediate', or the new job id.
+ */
+export async function rescheduleBotJoin(
+  meetingId: string,
+  userId: string,
+  scheduledStart: string,
+  offsetMinutes: number = 1
+): Promise<string> {
+  if (await hasBotBeenSent(meetingId)) {
+    console.log(`[Scheduler] Meeting ${meetingId} start changed but a bot was already sent, not rescheduling`);
+    return 'bot_already_sent';
+  }
+  await cancelScheduledBot(meetingId);
+  console.log(`[Scheduler] Rescheduling bot for meeting ${meetingId} to start ${scheduledStart}`);
+  return scheduleBotJoin(meetingId, userId, scheduledStart, offsetMinutes);
 }
 
 /**

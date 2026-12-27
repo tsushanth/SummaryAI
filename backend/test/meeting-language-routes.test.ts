@@ -22,7 +22,7 @@ vi.mock('../src/middleware/auth.js', () => {
   };
 });
 const scheduler = vi.hoisted(() => ({
-  scheduleBotJoin: vi.fn(async () => 'job'), cancelScheduledBot: vi.fn(async () => {}), markJobExecuted: vi.fn(async () => {}), markJobFailed: vi.fn(async () => {}),
+  scheduleBotJoin: vi.fn(async () => 'job'), rescheduleBotJoin: vi.fn(async () => 'job'), cancelScheduledBot: vi.fn(async () => {}), markJobExecuted: vi.fn(async () => {}), markJobFailed: vi.fn(async () => {}),
 }));
 vi.mock('../src/services/botSchedulerService.js', () => scheduler);
 const createBot = vi.hoisted(() => vi.fn());

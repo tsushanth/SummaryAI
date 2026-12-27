@@ -12,7 +12,7 @@ vi.mock('../src/middleware/auth.js', () => {
   const use = (req: any, _res: any, next: any) => { req.user = { id: 'u1' }; next(); };
   return { authenticate: use, optionalAuth: use };
 });
-const scheduler = vi.hoisted(() => ({ scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn() }));
+const scheduler = vi.hoisted(() => ({ scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn(), hasBotBeenSent: vi.fn(async () => false) }));
 vi.mock('../src/services/botSchedulerService.js', () => scheduler);
 vi.mock('../src/services/encryptionService.js', () => ({ encryptToken: (v: string) => v, decryptToken: (v: string) => v }));
 vi.mock('../src/config/index.js', () => ({ config: { NODE_ENV: 'test', GOOGLE_CLIENT_ID: 'i', GOOGLE_CLIENT_SECRET: 's', MICROSOFT_CLIENT_ID: 'i', MICROSOFT_CLIENT_SECRET: 's' } }));
@@ -179,6 +179,26 @@ describe('calendar auto-join (10 of 11 people who connected a calendar never got
     await fetch(`${base}/sync`, { method: 'POST' });
     expect(db.rows('meetings')[0]!.calendar_event_etag).toBe('2');
     expect(db.rows('meetings')).toMatchObject([{ auto_join: false, status: 'scheduled' }]);
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledTimes(1);
+  });
+  it('a meeting moved in the calendar moves its queued bot to the new start', async () => {
+    connect({ auto_join: true });
+    await open();
+    const newStart = ago(-3 * HOUR);
+    provider['calendar/v3'] = () => [200, { items: [{ ...event('abc'), etag: '2', start: { dateTime: newStart }, end: { dateTime: ago(-4 * HOUR) } }] }];
+    await fetch(`${base}/sync`, { method: 'POST' });
+    const m = db.rows('meetings')[0]!;
+    expect(scheduler.cancelScheduledBot).toHaveBeenCalledWith(m.id);
+    expect(scheduler.scheduleBotJoin).toHaveBeenLastCalledWith(m.id, 'u1', newStart, 1);
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledTimes(2);
+  });
+  it('a moved meeting whose bot was already sent to Recall gets no second bot', async () => {
+    connect({ auto_join: true });
+    await open();
+    scheduler.hasBotBeenSent.mockResolvedValueOnce(true);
+    provider['calendar/v3'] = () => [200, { items: [{ ...event('abc'), etag: '2', start: { dateTime: ago(-3 * HOUR) } }] }];
+    await fetch(`${base}/sync`, { method: 'POST' });
+    expect(scheduler.cancelScheduledBot).not.toHaveBeenCalled();
     expect(scheduler.scheduleBotJoin).toHaveBeenCalledTimes(1);
   });
   it('a meeting removed from the calendar loses its bot and its row', async () => {
