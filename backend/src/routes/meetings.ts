@@ -1042,6 +1042,24 @@ meetingsWorkerRouter.post(
       return;
     }
 
+    // Claim the meeting in one conditional UPDATE before sending anything to Recall. Two worker calls for the same meeting
+    // (an old timer firing as the meeting is moved, the reconciler racing a timer) can both pass the checks above; only the
+    // one whose UPDATE returns the row sends a bot. A failure below sets the meeting to 'failed', as before.
+    const { data: claimed, error: claimError } = await supabaseAdmin
+      .from('meetings')
+      .update({ status: 'bot_joining' })
+      .eq('id', meetingId)
+      .in('status', ['scheduled', 'bot_queued'])
+      .select('id')
+      .maybeSingle();
+    if (claimError) throw claimError;
+    if (!claimed) {
+      console.log(`[Bot Worker] Meeting ${meetingId} was claimed by another join, skipping`);
+      await markJobExecuted(meetingId);
+      res.json({ ok: true, skipped: true, reason: 'already_claimed' });
+      return;
+    }
+
     try {
       // Scheduled / calendar meetings: the meeting's own choice, else the owner's saved default, else auto.
       const language = await resolveBotLanguage({ meetingValue: meeting.transcription_language, userId });
