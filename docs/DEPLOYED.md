@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-28 ~14:05 UTC backend v118 + v119: no meeting-bot limits for owner accounts (main 83d85cd5, #343)
+
+- Cause: a bot left a Google Meet after 27 minutes (Recall sub_code timeout_exceeded_in_call_recording). The account's free 120-minute monthly allowance had 27 minutes left, so the backend sent in_call_recording_timeout=1620.
+- v118 (secret only, no code change): new secret `BOT_CAP_EXEMPT_USER_IDS` with the owner's 4 account ids (ac2db25a, 540ef152, 10b541bb, f8ed0af4). Exempt accounts skip the monthly check and send no in_call_recording_timeout.
+- v119: `flyctl deploy --remote-only` from a clean detached checkout of main 83d85cd5 (deployed `backend/` tree 1b9e27e0 = main's). No Recall bot was active. Image `registry.fly.io/summary-ai-backend:deployment-01MAYFF3WZ4TX1XAXEWVZ9CNDD`. New staged secret `BOT_CAP_EXEMPT_EMAILS` (1 address: Prajney, supravoice.io). It matches the confirmed Supabase auth email, so it works before that account exists. Exempt bots get bot_detection.using_participant_events 3600/1800 (Recall default 1200/600). Name matching, everyone_left and silence detection are unchanged. Other users' request is byte-identical.
+- Live check (checkBotMonthlyCap inside the container): the 4 owner ids are unlimited/exempt_allowlist, maxSession none, relaxed detection on. A normal user is still free/cap_reached at 120/120. /health 200.
+- Tests: vitest 2071/2071. Rollback: `flyctl releases rollback v118 -a summary-ai-backend` (keeps the id exemption).
+
 ## 2026-12-27 19:58 UTC Android 1.7.50 (103) production 100% (main f057de28, #341)
 
 - AAB built from the act/mm-103 tree, identical to main f057de28 (android tree 68fbf6ef both). Play production edit 16578924160889144388, status completed, read back = 103 only, notes "Improvements and fixes.". Tests 596/596.
