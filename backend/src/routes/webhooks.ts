@@ -402,6 +402,8 @@ async function handleBotCallEnded(
     .from('bot_runs')
     .update({ recall_status: 'call_ended', left_at: leftAt })
     .eq('id', botRun.id);
+  // 80% of the month's bot minutes used: one notice a month (off unless BOT_ALLOWANCE_PUSH=on). Never fails the webhook.
+  void import('../services/allowancePush.js').then((m) => m.maybeWarn80(botRun.user_id)).catch(() => undefined);
 
   if (closed) return;
 
@@ -631,6 +633,19 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
   // Log raw payload for debugging (first 500 chars)
   console.log(`[Webhook] Transcript webhook received, event: ${event}`);
 
+  // Chat and participant events (bot chat notices and the /mm stop command, services/botSessionGuard.ts).
+  if (typeof event === 'string' && event.startsWith('participant_events.')) {
+    const d = (data ?? {}) as { bot?: { id?: string }; data?: { participant?: { id?: string | number; name?: string }; data?: { text?: unknown } } };
+    try {
+      const { handleParticipantEvent } = await import('../services/botSessionGuard.js');
+      await handleParticipantEvent(event, d.bot?.id ?? '', d.data?.participant, d.data?.data?.text);
+    } catch (e) {
+      console.error('[Webhook] participant event failed:', e instanceof Error ? e.message : 'unknown');
+    }
+    res.json({ ok: true });
+    return;
+  }
+
   // Validate event type
   if (event !== 'transcript.data' && event !== 'transcript.partial_data') {
     console.log(`[Webhook] Ignoring transcript event: ${event}`);
@@ -720,6 +735,10 @@ router.post('/recall/transcript', async (req: Request, res: Response) => {
       return;
     }
     if (standbyRun) inc('live_stt_segments_stored', { provider: 'recall', hidden: 0 });
+
+    if (event === 'transcript.data' && segmentText.length > 0) {
+      void import('../services/botSessionGuard.js').then((m) => m.noteSpeech(botId, participant?.name)).catch(() => undefined);
+    }
 
     // For final (non-partial) transcripts, queue AI insight generation
     if (event === 'transcript.data' && segmentText.length > 0) {

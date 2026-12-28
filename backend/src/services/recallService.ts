@@ -21,7 +21,8 @@ import { inc, logEvent } from '../lib/liveSttMetrics.js';
 import { planVoiceAssistant } from './voiceAssistant/recallIntegration.js';
 import { BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { isMissingColumn } from './meetingLanguage.js';
-import { BOT_DETECTION, SILENCE_DETECTION } from '../lib/botCapExempt.js';
+import { BOT_DETECTION, BOT_DETECTION_WITH_NOTICES, SILENCE_DETECTION, SILENCE_DETECTION_WITH_NOTICES } from '../lib/botCapExempt.js';
+import { NOTICE, chatNoticesOn } from '../lib/botNotices.js';
 import {
   languageToStore,
   normalizeTranscriptionLanguage,
@@ -102,6 +103,10 @@ export class RecallService {
   ): Promise<RecallBotResponse> {
     // Enable real-time by default if SERVICE_URL is configured
     const enableRealtime = options?.enableRealtimeTranscript ?? !!config.SERVICE_URL;
+    // Chat notices and the in-chat stop command (lib/botNotices.ts). Off: the request is exactly as before.
+    const notices = chatNoticesOn() && !!config.SERVICE_URL;
+    const CHAT_EVENTS = ['participant_events.chat_message', 'participant_events.join', 'participant_events.leave'];
+    const eventsWebhook = `${config.SERVICE_URL}/v1/webhooks/recall/transcript`;
 
     // Per-meeting transcription language (backend/LIVE_STT.md). Unknown codes are ignored here: the routes validate and reject
     // them before this point, and a bad value must never become a bot that fails to start.
@@ -168,7 +173,7 @@ export class RecallService {
           {
             type: 'webhook',
             url: `${config.SERVICE_URL}/v1/webhooks/recall/transcript`,
-            events: ['transcript.data', 'transcript.partial_data'],
+            events: ['transcript.data', 'transcript.partial_data', ...(notices ? CHAT_EVENTS : [])],
           },
         ];
         console.log(`[Recall] Real-time transcript enabled, webhook: ${config.SERVICE_URL}/v1/webhooks/recall/transcript`);
@@ -182,6 +187,12 @@ export class RecallService {
         recordingConfig.realtime_endpoints = [...eps, wsEndpoint];
         console.log(`[Recall] Live STT ${hotStandby ? 'soniox with Recall hot standby' : 'shadow'}: audio_mixed_raw websocket endpoint added next to Recall transcript`);
       }
+    }
+
+    // Notices on but no Recall transcript webhook (Soniox-only, or real-time off): a webhook for the chat and participant events only.
+    if (notices) {
+      const eps = (recordingConfig.realtime_endpoints as Array<{ url?: string }> | undefined) ?? [];
+      if (!eps.some((e) => e.url === eventsWebhook)) recordingConfig.realtime_endpoints = [...eps, { type: 'webhook', url: eventsWebhook, events: CHAT_EVENTS }];
     }
 
     // In-meeting voice assistant (docs/VOICE_ASSISTANT.md). Null (and a bot exactly as before) unless the flags and the user's
@@ -212,8 +223,8 @@ export class RecallService {
           ? { in_call_recording_timeout: Math.floor(options.maxDurationSeconds) }
           : {}),
         // Every bot sits the whole meeting: relaxed bot detection, silence detection at Recall's default (lib/botCapExempt.ts).
-        bot_detection: BOT_DETECTION,
-        silence_detection: SILENCE_DETECTION,
+        bot_detection: notices ? BOT_DETECTION_WITH_NOTICES : BOT_DETECTION,
+        silence_detection: notices ? SILENCE_DETECTION_WITH_NOTICES : SILENCE_DETECTION,
       },
       // Recall keeps the media 30 days (owner, 2026-12-23), then deletes it. Safe: every recording is copied to Supabase storage
       // when it finishes and the app only reads that copy; the reconcilers that poll Recall run within hours.
@@ -229,7 +240,9 @@ export class RecallService {
 
     // Join announcement via Recall's automatic chat message (create-bot field `chat.on_bot_join`).
     // Platforms Recall cannot chat on (Webex, GoTo) ignore it.
-    if (config.MEETING_BOT_ANNOUNCE) {
+    if (notices) {
+      payload.chat = { on_bot_join: { send_to: 'everyone', message: NOTICE.join } };
+    } else if (config.MEETING_BOT_ANNOUNCE) {
       payload.chat = {
         on_bot_join: {
           send_to: 'everyone',
@@ -295,6 +308,18 @@ export class RecallService {
    * Account purge and recording/meeting deletion: best-effort stop. Cancels a bot that has not joined yet and asks a live bot to leave, so a deleted
    * account's bot does not keep recording. Never throws: a bot that already finished answers 4xx.
    */
+  /** Posts one message to everyone in the meeting chat. Throws on a Recall error (callers log it). */
+  static async sendChat(botId: string, message: string): Promise<void> {
+    if (!/^[A-Za-z0-9_-]+$/.test(botId)) throw new Error('bad bot id');
+    await this.request(`/bot/${botId}/send_chat_message/`, { method: 'POST', body: JSON.stringify({ to: 'everyone', message }) });
+  }
+
+  /** Removes the bot from the call; the recording up to now is processed as usual. Throws on a Recall error. */
+  static async leaveCall(botId: string): Promise<void> {
+    if (!/^[A-Za-z0-9_-]+$/.test(botId)) throw new Error('bad bot id');
+    await this.request(`/bot/${botId}/leave_call/`, { method: 'POST' });
+  }
+
   static async stopBot(botId: string): Promise<void> {
     if (!/^[A-Za-z0-9_-]+$/.test(botId)) return;
     const headers = { Authorization: `Token ${this.apiKey}`, 'Content-Type': 'application/json' };

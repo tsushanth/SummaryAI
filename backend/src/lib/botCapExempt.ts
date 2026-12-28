@@ -57,3 +57,14 @@ export const BOT_DETECTION = {
   using_participant_names: { matches: ['notetaker', 'recorder', 'assistant'], activate_after: 120, timeout: 600 },
 } as const;
 export const SILENCE_DETECTION = { timeout: 3600, activate_after: 1200 } as const;
+
+/**
+ * With chat notices on (lib/botNotices.ts) our own guard (services/botSessionGuard.ts) posts a notice and then leaves for
+ * silence (60 min) and notetakers-only (10 min). Recall's own rules stay only as a backstop, later than ours, for a guard that
+ * missed (a restart loses the participant list): silence at 65 min, notetakers-only after 20 min.
+ */
+export const BOT_DETECTION_WITH_NOTICES = {
+  using_participant_events: { activate_after: 14400, timeout: 600 },
+  using_participant_names: { matches: ['notetaker', 'recorder', 'assistant'], activate_after: 120, timeout: 1200 },
+} as const;
+export const SILENCE_DETECTION_WITH_NOTICES = { timeout: 3900, activate_after: 1200 } as const;

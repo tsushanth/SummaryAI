@@ -54,6 +54,25 @@ describe('every bot: relaxed bot detection; the session ceiling only when the ca
   });
 });
 
+describe('BOT_CHAT_NOTICES=on: join message, chat events, later Recall backstops', () => {
+  afterEach(() => { delete process.env.BOT_CHAT_NOTICES; delete process.env.SERVICE_URL; });
+  it('adds the join notice, subscribes to chat and participant events, and moves Recall\'s own rules later', async () => {
+    const { RecallService } = await load();
+    vi.resetModules();
+    process.env.BOT_CHAT_NOTICES = 'on';
+    process.env.SERVICE_URL = 'https://svc.example';
+    const { RecallService: R } = await import('../src/services/recallService.js');
+    const { NOTICE } = await import('../src/lib/botNotices.js');
+    void RecallService;
+    await R.createBot({ meeting_url: 'https://meet.google.com/abc', user_id: OTHER } as any, { maxDurationSeconds: 14400 });
+    const b = sent[0];
+    expect(b.chat.on_bot_join).toEqual({ send_to: 'everyone', message: NOTICE.join });
+    expect(b.recording_config.realtime_endpoints[0].events).toEqual(expect.arrayContaining(['participant_events.chat_message', 'participant_events.join', 'participant_events.leave']));
+    expect(b.automatic_leave.silence_detection).toEqual({ timeout: 3900, activate_after: 1200 });
+    expect(b.automatic_leave.bot_detection.using_participant_names.timeout).toBe(1200);
+  });
+});
+
 describe('checkBotMonthlyCap for an exempt account', () => {
   it('is unlimited with no session limit, without reading the database', async () => {
     vi.resetModules();
