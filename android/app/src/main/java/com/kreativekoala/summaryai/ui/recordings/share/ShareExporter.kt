@@ -365,7 +365,7 @@ object ShareExporter {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, context.getString(R.string.share)), context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun shareFile(context: Context, file: File, mime: String) {
@@ -376,7 +376,7 @@ object ShareExporter {
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, context.getString(R.string.share)), context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
     private fun sharedFile(context: Context, name: String): File {

@@ -48,6 +48,7 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var pushTokenRegistrar: com.kreativekoala.summaryai.push.PushTokenRegistrar
     @Inject lateinit var botPlanOfferRequests: com.kreativekoala.summaryai.push.BotPlanOfferRequests
     @Inject lateinit var botEvents: com.kreativekoala.summaryai.data.repository.BotAllowanceSource
+    @Inject lateinit var sharedMeetingLinkStore: com.kreativekoala.summaryai.ui.meetings.SharedMeetingLinkStore
 
     private var startRecordingRequested by mutableStateOf(false)
     /** Set by a tap on a meeting-bot notification: the recording to open, consumed once. */
@@ -59,6 +60,16 @@ class MainActivity : AppCompatActivity() {
     companion object {
         /** Sent by the quick-settings tile and the home-screen widget. */
         const val ACTION_START_RECORDING = "com.kreativekoala.summaryai.action.START_RECORDING"
+        /** Sent by [ShareMeetingLinkActivity]: open Join Meeting with the shared link filled in. */
+        const val ACTION_JOIN_SHARED_LINK = "com.kreativekoala.summaryai.action.JOIN_SHARED_LINK"
+        const val EXTRA_SHARED_TEXT = "com.kreativekoala.summaryai.extra.SHARED_TEXT"
+    }
+
+    /** A meeting link shared into the app: Join Meeting opens with it filled in (never joins on its own). */
+    private fun offerSharedLink(intent: android.content.Intent?) {
+        if (intent?.action == ACTION_JOIN_SHARED_LINK) {
+            sharedMeetingLinkStore.offer(intent.getStringExtra(EXTRA_SHARED_TEXT))
+        }
     }
 
     override fun onNewIntent(intent: android.content.Intent) {
@@ -69,6 +80,7 @@ class MainActivity : AppCompatActivity() {
         // The browser coming back from a calendar sign-in, connected or not.
         calendarReturnStore.offer(intent.dataString)
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
+        offerSharedLink(intent)
         intent.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
         com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
         handleBotPlanIntent(intent)
@@ -107,6 +119,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) calendarReturnStore.offer(intent?.dataString)
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         if (savedInstanceState == null) {
+            offerSharedLink(intent)
             intent?.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
             com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
             handleBotPlanIntent(intent)
@@ -156,9 +169,11 @@ class MainActivity : AppCompatActivity() {
                         LaunchedEffect(account) { if (account != null) pushTokenRegistrar.register() }
 
                         val calendarReturn by calendarReturnStore.pending.collectAsState()
+                        val sharedLink by sharedMeetingLinkStore.pending.collectAsState()
 
                         MeetingMindNavGraph(
                             calendarReturnPending = calendarReturn != null,
+                            sharedLinkPending = sharedLink != null,
                             phoneEnabled = phoneEnabled,
                             isAuthenticated = authState.isAuthenticated,
                             hasCompletedOnboarding = authState.hasCompletedOnboarding,

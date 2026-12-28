@@ -64,6 +64,7 @@ class JoinMeetingViewModel @Inject constructor(
     private val preferencesManager: PreferencesManager,
     private val languagesRepository: TranscriptionLanguagesRepository,
     private val funnel: BotAllowanceSource,
+    private val sharedLinks: SharedMeetingLinkStore,
 ) : ViewModel() {
 
     /** A link was entered on this visit (link_pasted is counted once per visit). */
@@ -76,6 +77,14 @@ class JoinMeetingViewModel @Inject constructor(
 
     init {
         funnel.track(JoinFunnel.EVENT, "screen_opened")
+        // A link shared into the app from Meet, Zoom, Teams, a browser...: fill it in. Joining stays a tap on Join.
+        viewModelScope.launch {
+            sharedLinks.pending.collect { shared ->
+                if (shared == null) return@collect
+                if (shared.isNotEmpty()) applySharedLink(shared)
+                sharedLinks.consume(shared)
+            }
+        }
         viewModelScope.launch {
             // Local copy first (instant), then the backend's list and saved default.
             val saved = preferencesManager.meetingLanguage.first()
@@ -120,6 +129,13 @@ class JoinMeetingViewModel @Inject constructor(
             linkCounted = true
             funnel.track(JoinFunnel.EVENT, "link_pasted", mapOf("platform" to JoinFunnel.platform(url)))
         }
+    }
+
+    private fun applySharedLink(link: String) {
+        _uiState.value = _uiState.value.copy(meetingUrl = link)
+        // Same step as a paste (the server only takes known step names); `via` tells the two apart.
+        linkCounted = true
+        funnel.track(JoinFunnel.EVENT, "link_pasted", mapOf("platform" to JoinFunnel.platform(link), "via" to "share"))
     }
 
     fun updateBotName(name: String) {

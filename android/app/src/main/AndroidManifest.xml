@@ -131,6 +131,24 @@
             </intent-filter>
         </activity>
 
+        <!-- Share target: "Share" a meeting link from Meet, Zoom, Teams, a browser or a chat into MeetingMind opens
+             Join Meeting with the link filled in (the person still taps Join). No UI of its own; it hands off to
+             MainActivity in the app's own task. -->
+        <activity
+            android:name=".ShareMeetingLinkActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
         <!-- Audio Recording Foreground Service. Uses microphone during recording
              and switches to dataSync for the upload phase so the service can
              stay alive even after the mic is released. -->
