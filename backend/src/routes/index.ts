@@ -27,6 +27,7 @@ import coachingRoutes from './coaching.js';
 import { foldersRouter, tagsRouter } from './folders.js';
 import { recordingSharesRouter, publicSharesRouter } from './shares.js';
 import { summaryEmailRouter } from './summaryEmail.js';
+import { attendeeRecapUserRouter, recapUnsubscribeRouter } from './attendeeRecap.js';
 import searchRoutes from './search.js';
 import integrationsRoutes from './integrations.js';
 import statsRoutes from './stats.js';
@@ -86,6 +87,8 @@ router.use('/internal/worker', meetingsWorkerRouter);
 
 // Public share links (no auth - unguessable token, rate limited)
 router.use('/api/public/shares', publicSharesRouter);
+// Attendee recap opt-out (no auth; signed token). Pending owner approval, see services/attendeeRecap.ts.
+router.use('/api/public/recap-unsubscribe', recapUnsubscribeRouter);
 
 // API routes (require auth)
 // Audio passed on to Supabase Storage for phones whose network stalls direct uploads (see uploadRelay.ts).
@@ -93,6 +96,7 @@ router.use('/api/uploads/relay', uploadRelayRouter);
 router.use('/api', intelligenceRoutes);
 router.use('/api/recordings/:id/shares', recordingSharesRouter);
 router.use('/api/recordings/:id/email-summary', summaryEmailRouter);
+router.use('/api/attendee-recap', attendeeRecapUserRouter);
 router.use('/api/folders', foldersRouter);
 router.use('/api/tags', tagsRouter);
 router.use('/api/search', searchRoutes);

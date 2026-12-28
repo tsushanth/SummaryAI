@@ -65,6 +65,8 @@ export interface SendEmailOptions {
   text?: string
   /** Override the reply-to address (defaults to app@mail.kreativekoala.llc) */
   replyTo?: string
+  /** Extra headers, e.g. List-Unsubscribe for the attendee recap */
+  headers?: Record<string, string>
 }
 
 export async function sendEmail(opts: SendEmailOptions): Promise<void> {
@@ -81,6 +83,7 @@ export async function sendEmail(opts: SendEmailOptions): Promise<void> {
     html: opts.html,
     ...(opts.text ? { text: opts.text } : {}),
     ...(opts.replyTo ? { replyTo: opts.replyTo } : {}),
+    ...(opts.headers ? { headers: opts.headers } : {}),
   })
   if (error) throw new Error(`Resend send failed: ${error.name}: ${error.message}`)
 }

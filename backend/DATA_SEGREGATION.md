@@ -129,3 +129,12 @@ Meeting Mind complies with Google OAuth verification requirements by:
 5. **Processing** only user-generated content (meeting recordings) through AI services
 
 The AI summarization feature processes content that users create during their meetings, not content obtained from Google APIs.
+
+## Proposed change, NOT live (2026-12-28, pending owner approval)
+
+The attendee recap (`services/attendeeRecap.ts`, off by default behind `ATTENDEE_RECAP_ENABLED` and a per-account
+setting) would read a calendar event's attendee emails from Google/Microsoft at send time to email each invitee the
+meeting recap. The list is held in memory only; the database keeps a SHA-256 of each address (idempotency, caps,
+opt-out), never the address. The attendee list is still never sent to an AI service. Before it is switched on, the
+table above ("Attendee List: not used"), the privacy policy, and the Google OAuth consent-screen data-use statement
+must be updated to say attendee emails are used to send the recap the user turned on.

@@ -5,6 +5,7 @@
 
 import { autoCreateTodosFromActionItems } from './actionItemTodos.js';
 import { notifySummaryReady } from './pushNotifications.js';
+import { sendAttendeeRecapIfEnabled } from './attendeeRecapAdapters.js';
 import { noteRecordingCompleted } from './outreachActivation.js';
 import { isTestAccount } from './testTraffic.js';
 import { isGuestHolder } from './guestSummary.js';
@@ -357,6 +358,10 @@ async function processRecordingAsync(
 
     // "Your meeting summary is ready" push (owner 2026-12-25). Not awaited; never throws.
     void notifySummaryReady(recordingId, recording.user_id ?? userId);
+
+    // Attendee recap emails: PENDING OWNER APPROVAL, off unless ATTENDEE_RECAP_ENABLED/TESTER_IDS and the account's own
+    // setting are on (services/attendeeRecap.ts). Not awaited; never throws; at most once per recording.
+    void sendAttendeeRecapIfEnabled(recordingId, recording.user_id ?? userId);
 
   } catch (error) {
     console.error(`[Processing] ${jobId}: Error:`, error);
