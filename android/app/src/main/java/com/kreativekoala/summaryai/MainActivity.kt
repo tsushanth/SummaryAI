@@ -46,11 +46,15 @@ class MainActivity : AppCompatActivity() {
     @Inject lateinit var phoneAvailability: com.kreativekoala.summaryai.service.PhoneAvailability
     @Inject lateinit var calendarReturnStore: CalendarReturnStore
     @Inject lateinit var pushTokenRegistrar: com.kreativekoala.summaryai.push.PushTokenRegistrar
+    @Inject lateinit var botPlanOfferRequests: com.kreativekoala.summaryai.push.BotPlanOfferRequests
+    @Inject lateinit var botEvents: com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 
     private var startRecordingRequested by mutableStateOf(false)
     /** Set by a tap on a meeting-bot notification: the recording to open, consumed once. */
     private var openRecordingId by mutableStateOf<String?>(null)
     private var resumes by mutableStateOf(0)
+    /** Set by a tap on a bot-allowance notification: open the Join Meeting screen with the bot plan offer, consumed once. */
+    private var openBotPlanRequested by mutableStateOf(false)
 
     companion object {
         /** Sent by the quick-settings tile and the home-screen widget. */
@@ -67,6 +71,20 @@ class MainActivity : AppCompatActivity() {
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
         intent.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
         com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
+        handleBotPlanIntent(intent)
+    }
+
+    /** A tap on a bot-allowance notification (its body or its Upgrade button): count it and ask for the bot plan offer. */
+    private fun handleBotPlanIntent(intent: android.content.Intent?) {
+        val push = com.kreativekoala.summaryai.push.BotPushNotifications
+        val kind = intent?.getStringExtra(push.EXTRA_OPEN_BOT_PLAN) ?: return
+        intent.removeExtra(push.EXTRA_OPEN_BOT_PLAN)
+        val via = intent.getStringExtra(push.EXTRA_BOT_PLAN_VIA) ?: push.VIA_BODY
+        val id = intent.getIntExtra(push.EXTRA_NOTIFICATION_ID, 0)
+        if (id != 0) androidx.core.app.NotificationManagerCompat.from(this).cancel(id)
+        botEvents.track("bot_plan_step", "push_tapped", mapOf("kind" to kind, "via" to via))
+        botPlanOfferRequests.request(kind)
+        openBotPlanRequested = true
     }
 
     override fun onResume() {
@@ -91,6 +109,7 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             intent?.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
             com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
+            handleBotPlanIntent(intent)
         }
         enableEdgeToEdge()
 
@@ -158,7 +177,9 @@ class MainActivity : AppCompatActivity() {
                             startRecordingRequested = startRecordingRequested,
                             onStartRecordingHandled = { startRecordingRequested = false },
                             openRecordingId = openRecordingId,
-                            onOpenRecordingHandled = { openRecordingId = null }
+                            onOpenRecordingHandled = { openRecordingId = null },
+                            openBotPlanRequested = openBotPlanRequested,
+                            onOpenBotPlanHandled = { openBotPlanRequested = false }
                         )
                     }
                 }

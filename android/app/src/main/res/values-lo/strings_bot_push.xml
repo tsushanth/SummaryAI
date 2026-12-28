@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">ບອດ Meeting Mind ຂອງທ່ານກຳລັງລໍຖ້າໃຫ້ຮັບເຂົ້າ %1$s.</string>
     <string name="bot_push_waiting_body_generic">ບອດ Meeting Mind ຂອງທ່ານກຳລັງລໍຖ້າໃຫ້ຮັບເຂົ້າກອງປະຊຸມຂອງທ່ານ.</string>
     <string name="zoom_no_passcode_warning">ລິ້ງ Zoom ນີ້ບໍ່ມີລະຫັດຜ່ານ. ຖ້າກອງປະຊຸມຕ້ອງການ, ບອດຈະເຂົ້າຮ່ວມບໍ່ໄດ້. ສຳເນົາລິ້ງເຊີນທີ່ມີລະຫັດຜ່ານ.</string>
+    <string name="bot_allowance_refused_body">ທ່ານໄດ້ໃຊ້ນາທີບອດປະຊຸມຂອງເດືອນນີ້ໝົດແລ້ວ, ສະນັ້ນບອດຈຶ່ງບໍ່ໄດ້ເຂົ້າຮ່ວມ %1$s. ອັບເກຣດເພື່ອຮັບເວລາບອດເພີ່ມ.</string>
+    <string name="bot_allowance_warn80_body">ທ່ານໄດ້ໃຊ້ 80%% ຂອງນາທີບອດປະຊຸມເດືອນນີ້ແລ້ວ (%1$d / %2$d). ອັບເກຣດເພື່ອຮັບເວລາບອດເພີ່ມ.</string>
+    <string name="bot_allowance_upgrade">ອັບເກຣດ</string>
 </resources>

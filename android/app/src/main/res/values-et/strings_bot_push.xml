@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Teie Meeting Mindi bot ootab, et ta lastaks sisse: %1$s.</string>
     <string name="bot_push_waiting_body_generic">Teie Meeting Mindi bot ootab, et ta lastaks teie koosolekule.</string>
     <string name="zoom_no_passcode_warning">Sellel Zoomi lingil pole pääsukoodi. Kui koosolek seda nõuab, ei saa bot liituda. Kopeerige kutse link, milles on pääsukood.</string>
+    <string name="bot_allowance_refused_body">Olete selle kuu koosolekuboti minutid ära kasutanud, seega bot ei liitunud: %1$s. Uuendage paketti, et saada rohkem boti aega.</string>
+    <string name="bot_allowance_warn80_body">Olete kasutanud 80%% selle kuu koosolekuboti minutitest (%1$d / %2$d). Uuendage paketti, et saada rohkem boti aega.</string>
+    <string name="bot_allowance_upgrade">Uuenda</string>
 </resources>

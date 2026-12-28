@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Jūsu Meeting Mind robots gaida, kad to ielaistu %1$s.</string>
     <string name="bot_push_waiting_body_generic">Jūsu Meeting Mind robots gaida, kad to ielaistu jūsu sapulcē.</string>
     <string name="zoom_no_passcode_warning">Šajā Zoom saitē nav piekļuves koda. Ja sapulcei tas ir vajadzīgs, robots nevarēs pievienoties. Nokopējiet ielūguma saiti, kurā ir piekļuves kods.</string>
+    <string name="bot_allowance_refused_body">Jūs esat izmantojis šī mēneša sapulču robota minūtes, tāpēc robots nepievienojās %1$s. Jauniniet plānu, lai iegūtu vairāk robota laika.</string>
+    <string name="bot_allowance_warn80_body">Jūs esat izmantojis 80%% no šī mēneša sapulču robota minūtēm (%1$d no %2$d). Jauniniet plānu, lai iegūtu vairāk robota laika.</string>
+    <string name="bot_allowance_upgrade">Jaunināt</string>
 </resources>

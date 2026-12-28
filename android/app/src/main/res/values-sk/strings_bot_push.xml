@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Váš bot Meeting Mind čaká na vpustenie do %1$s.</string>
     <string name="bot_push_waiting_body_generic">Váš bot Meeting Mind čaká na vpustenie do vašej schôdze.</string>
     <string name="zoom_no_passcode_warning">Tento odkaz na Zoom nemá prístupový kód. Ak ho schôdza vyžaduje, bot sa nepripojí. Skopírujte odkaz pozvánky, ktorý kód obsahuje.</string>
+    <string name="bot_allowance_refused_body">Vyčerpali ste minúty bota na schôdze na tento mesiac, preto sa bot nepripojil k %1$s. Prejdite na vyšší plán a získajte viac času bota.</string>
+    <string name="bot_allowance_warn80_body">Využili ste 80 %% minút bota na schôdze na tento mesiac (%1$d z %2$d). Prejdite na vyšší plán a získajte viac času bota.</string>
+    <string name="bot_allowance_upgrade">Inovovať</string>
 </resources>

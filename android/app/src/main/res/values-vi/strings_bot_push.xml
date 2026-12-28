@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Bot Meeting Mind của bạn đang chờ được cho vào %1$s.</string>
     <string name="bot_push_waiting_body_generic">Bot Meeting Mind của bạn đang chờ được cho vào cuộc họp của bạn.</string>
     <string name="zoom_no_passcode_warning">Liên kết Zoom này không có mật mã. Nếu cuộc họp cần mật mã, bot sẽ không thể tham gia. Hãy sao chép liên kết mời có kèm mật mã.</string>
+    <string name="bot_allowance_refused_body">Bạn đã dùng hết số phút bot cuộc họp của tháng này, nên bot không tham gia %1$s. Nâng cấp để có thêm thời gian bot.</string>
+    <string name="bot_allowance_warn80_body">Bạn đã dùng 80%% số phút bot cuộc họp của tháng này (%1$d/%2$d). Nâng cấp để có thêm thời gian bot.</string>
+    <string name="bot_allowance_upgrade">Nâng cấp</string>
 </resources>

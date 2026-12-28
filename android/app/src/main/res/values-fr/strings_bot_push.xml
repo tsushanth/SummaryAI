@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Votre bot Meeting Mind attend d’être admis dans %1$s.</string>
     <string name="bot_push_waiting_body_generic">Votre bot Meeting Mind attend d’être admis dans votre réunion.</string>
     <string name="zoom_no_passcode_warning">Ce lien Zoom n’a pas de code secret. Si la réunion en demande un, le bot ne pourra pas la rejoindre. Copiez le lien d’invitation qui contient le code.</string>
+    <string name="bot_allowance_refused_body">Vous avez utilisé les minutes du bot de réunion de ce mois-ci, le bot n’a donc pas rejoint %1$s. Passez à l’offre supérieure pour plus de temps de bot.</string>
+    <string name="bot_allowance_warn80_body">Vous avez utilisé 80 %% des minutes du bot de réunion de ce mois-ci (%1$d sur %2$d). Passez à l’offre supérieure pour plus de temps de bot.</string>
+    <string name="bot_allowance_upgrade">Mettre à niveau</string>
 </resources>

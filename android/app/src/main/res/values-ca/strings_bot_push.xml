@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">El teu bot de Meeting Mind espera que l’admetin a %1$s.</string>
     <string name="bot_push_waiting_body_generic">El teu bot de Meeting Mind espera que l’admetin a la reunió.</string>
     <string name="zoom_no_passcode_warning">Aquest enllaç de Zoom no té codi d’accés. Si la reunió en necessita un, el bot no hi podrà entrar. Copia l’enllaç d’invitació que inclou el codi.</string>
+    <string name="bot_allowance_refused_body">Has esgotat els minuts del bot de reunions d’aquest mes, així que el bot no s’ha unit a %1$s. Millora el pla per tenir més temps de bot.</string>
+    <string name="bot_allowance_warn80_body">Has fet servir el 80%% dels minuts del bot de reunions d’aquest mes (%1$d de %2$d). Millora el pla per tenir més temps de bot.</string>
+    <string name="bot_allowance_upgrade">Millora</string>
 </resources>

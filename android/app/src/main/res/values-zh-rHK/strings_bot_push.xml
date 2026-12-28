@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">您的 Meeting Mind 機械人正在等待獲准進入「%1$s」。</string>
     <string name="bot_push_waiting_body_generic">您的 Meeting Mind 機械人正在等待獲准進入您的會議。</string>
     <string name="zoom_no_passcode_warning">此 Zoom 連結沒有密碼。如果會議需要密碼，機械人將無法加入。請複製包含密碼的邀請連結。</string>
+    <string name="bot_allowance_refused_body">您本月的會議機械人分鐘數已用完，因此機械人沒有加入「%1$s」。升級即可獲得更多機械人時間。</string>
+    <string name="bot_allowance_warn80_body">您已使用本月會議機械人分鐘數的 80%%（%1$d/%2$d）。升級即可獲得更多機械人時間。</string>
+    <string name="bot_allowance_upgrade">升級</string>
 </resources>

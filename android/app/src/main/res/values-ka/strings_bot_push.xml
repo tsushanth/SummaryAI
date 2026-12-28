@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">თქვენი Meeting Mind ბოტი ელოდება, რომ შეუშვან %1$s-ში.</string>
     <string name="bot_push_waiting_body_generic">თქვენი Meeting Mind ბოტი ელოდება, რომ შეუშვან თქვენს შეხვედრაში.</string>
     <string name="zoom_no_passcode_warning">ამ Zoom ბმულს პაროლი არ აქვს. თუ შეხვედრას სჭირდება, ბოტი ვერ შეუერთდება. დააკოპირეთ მოწვევის ბმული, რომელიც პაროლს შეიცავს.</string>
+    <string name="bot_allowance_refused_body">თქვენ ამოწურეთ ამ თვის შეხვედრის ბოტის წუთები, ამიტომ ბოტი არ შეუერთდა %1$s-ს. გააუმჯობესეთ გეგმა ბოტის მეტი დროისთვის.</string>
+    <string name="bot_allowance_warn80_body">თქვენ გამოიყენეთ ამ თვის შეხვედრის ბოტის წუთების 80%% (%1$d / %2$d). გააუმჯობესეთ გეგმა ბოტის მეტი დროისთვის.</string>
+    <string name="bot_allowance_upgrade">გაუმჯობესება</string>
 </resources>

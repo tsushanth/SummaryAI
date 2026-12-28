@@ -2,6 +2,7 @@ package com.kreativekoala.summaryai.push
 
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
+import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.service.AuthService
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +16,7 @@ import javax.inject.Inject
 class MeetingMindMessagingService : FirebaseMessagingService() {
     @Inject lateinit var registrar: PushTokenRegistrar
     @Inject lateinit var authService: AuthService
+    @Inject lateinit var botEvents: BotAllowanceSource
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -26,6 +28,9 @@ class MeetingMindMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(message: RemoteMessage) {
         when (message.data["type"]) {
             BotPushNotifications.TYPE_WAITING_ROOM -> BotPushNotifications.showWaitingRoom(applicationContext, message.data)
+            BotPushNotifications.TYPE_ALLOWANCE -> BotPushNotifications.showAllowance(applicationContext, message.data)?.let { kind ->
+                botEvents.track("bot_plan_step", "push_shown", mapOf("kind" to kind))
+            }
             SummaryPushNotifications.TYPE -> SummaryPushNotifications.show(applicationContext, message.data)
         }
     }

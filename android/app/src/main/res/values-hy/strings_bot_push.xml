@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Ձեր Meeting Mind բոտը սպասում է, որ իրեն թույլ տան մտնել %1$s։</string>
     <string name="bot_push_waiting_body_generic">Ձեր Meeting Mind բոտը սպասում է, որ իրեն թույլ տան մտնել ձեր հանդիպմանը։</string>
     <string name="zoom_no_passcode_warning">Այս Zoom հղումը գաղտնաբառ չունի։ Եթե հանդիպումը պահանջում է, բոտը չի կարող միանալ։ Պատճենեք գաղտնաբառով հրավերի հղումը։</string>
+    <string name="bot_allowance_refused_body">Դուք սպառել եք այս ամսվա հանդիպման բոտի րոպեները, ուստի բոտը չմիացավ %1$s-ին։ Թարմացրեք փաթեթը՝ բոտի ավելի շատ ժամանակի համար։</string>
+    <string name="bot_allowance_warn80_body">Դուք օգտագործել եք այս ամսվա հանդիպման բոտի րոպեների 80%%-ը (%1$d / %2$d)։ Թարմացրեք փաթեթը՝ բոտի ավելի շատ ժամանակի համար։</string>
+    <string name="bot_allowance_upgrade">Թարմացնել</string>
 </resources>

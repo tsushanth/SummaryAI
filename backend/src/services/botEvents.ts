@@ -9,7 +9,9 @@ import { sanitizeProps } from './activationEvents.js';
 
 /** What the app may report. `limit_refused` and `bought` are written by the server only. */
 export const CLIENT_BOT_STEPS = {
-  bot_plan_step: ['limit_seen', 'offer_shown', 'buy_tapped', 'store_cancelled', 'store_error', 'store_pending', 'store_unavailable', 'confirm_failed'],
+  bot_plan_step: ['limit_seen', 'offer_shown', 'buy_tapped', 'store_cancelled', 'store_error', 'store_pending', 'store_unavailable', 'confirm_failed',
+    // The bot-allowance notifications (kind refused | warn80): shown on the phone, and tapped (via upgrade | body).
+    'push_shown', 'push_tapped'],
   next_meeting_step: ['shown', 'accepted', 'dismissed', 'scheduled', 'schedule_failed'],
   // The Join Meeting screen funnel (migration 052). The server adds bot_scheduled / bot_failed itself.
   join_meeting_step: ['screen_opened', 'link_pasted', 'link_invalid', 'submitted', 'bot_scheduled', 'bot_failed'],

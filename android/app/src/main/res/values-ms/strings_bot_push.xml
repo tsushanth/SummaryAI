@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Bot Meeting Mind anda sedang menunggu untuk dibenarkan masuk ke %1$s.</string>
     <string name="bot_push_waiting_body_generic">Bot Meeting Mind anda sedang menunggu untuk dibenarkan masuk ke mesyuarat anda.</string>
     <string name="zoom_no_passcode_warning">Pautan Zoom ini tiada kod laluan. Jika mesyuarat memerlukannya, bot tidak boleh menyertai. Salin pautan jemputan yang mengandungi kod laluan.</string>
+    <string name="bot_allowance_refused_body">Anda telah menggunakan minit bot mesyuarat bulan ini, jadi bot tidak menyertai %1$s. Naik taraf untuk mendapatkan lebih banyak masa bot.</string>
+    <string name="bot_allowance_warn80_body">Anda telah menggunakan 80%% minit bot mesyuarat bulan ini (%1$d daripada %2$d). Naik taraf untuk mendapatkan lebih banyak masa bot.</string>
+    <string name="bot_allowance_upgrade">Naik taraf</string>
 </resources>
