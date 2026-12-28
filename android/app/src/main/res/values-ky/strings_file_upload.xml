@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Аудио же видео файл жүктөө</string>
+    <string name="upload_file_too_big">Бул файл өтө узун же өтө чоң. Файлдар %1$d саатка жана 2 ГБга чейин боло алат.</string>
+    <string name="upload_file_unreadable">Бул файлда окула турган үн жок. Башка файл тандаңыз.</string>
+    <string name="upload_file_no_space">Бул файлды даярдоо үчүн телефондо бош орун жетишсиз.</string>
+</resources>

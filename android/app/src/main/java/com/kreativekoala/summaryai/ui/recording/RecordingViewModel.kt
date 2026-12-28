@@ -19,6 +19,9 @@ import com.kreativekoala.summaryai.service.UploadState
 import com.kreativekoala.summaryai.service.activation.Activation
 import com.kreativekoala.summaryai.service.activation.GuestFlow
 import com.kreativekoala.summaryai.service.GuestRecordings
+import com.kreativekoala.summaryai.service.FileImporter
+import com.kreativekoala.summaryai.service.FileImportRules
+import com.kreativekoala.summaryai.service.ImportState
 import com.kreativekoala.summaryai.service.PendingUploadMeta
 import com.kreativekoala.summaryai.service.activation.RecordStepNames
 import com.kreativekoala.summaryai.service.activation.RecordSteps
@@ -52,6 +55,8 @@ data class RecordingUiState(
     val guest: Boolean = false,
     /** A guest recording is waiting on the phone and the "Get summary" screen is showing. */
     val guestSaved: Boolean = false,
+    /** A picked or shared file is being copied (or its audio taken out of a video) before its upload starts. */
+    val preparingFile: Boolean = false,
 )
 
 data class HeldRecording(
@@ -69,7 +74,8 @@ class RecordingViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val tokenManager: TokenManager,
     private val liveSpeech: LiveSpeechRecognizer,
-    private val firstRunState: FirstRunState
+    private val firstRunState: FirstRunState,
+    private val fileImporter: FileImporter,
 ) : ViewModel() {
 
     private val isDemoMode: Boolean
@@ -95,6 +101,8 @@ class RecordingViewModel @Inject constructor(
     private var flagsFor: java.io.File? = null
     private var silenceWarningReported = false
     private var silencedReported = false
+    /** Import attempts this screen has acted on; those that finished before it existed are not its own. */
+    private var handledImport = fileImporter.lastAttempt()
     private var recordingObserverJob: Job? = null
     private var uploadObserverJob: Job? = null
 
@@ -172,6 +180,52 @@ class RecordingViewModel @Inject constructor(
         viewModelScope.launch {
             liveSpeech.errorMessage.collect { err ->
                 _uiState.value = _uiState.value.copy(liveTranscribeError = err)
+            }
+        }
+        viewModelScope.launch { fileImporter.state.collect { applyImportState(it) } }
+    }
+
+    /**
+     * "Upload an audio or video file", or a file shared to the app ([source] picker | share). The file is prepared away
+     * from this screen's scope ([FileImporter]) and then uploaded by the service like a recording, so the progress, the
+     * jump to the recording and the summary are the same.
+     */
+    fun importFile(uri: android.net.Uri, source: String) {
+        if (isDemoMode) {
+            _uiState.value = _uiState.value.copy(error = context.getString(R.string.demo_mode_message))
+            return
+        }
+        if (_uiState.value.recordingState.isRecording || _uiState.value.isUploading) return
+        fileImporter.import(uri, _uiState.value.title, source)
+    }
+
+    private fun applyImportState(state: ImportState) {
+        when (state) {
+            ImportState.Idle -> Unit
+            is ImportState.Preparing -> if (state.attempt > handledImport) {
+                _uiState.value = _uiState.value.copy(preparingFile = true)
+            }
+            is ImportState.Refused -> {
+                if (state.attempt <= handledImport) return
+                handledImport = state.attempt
+                val message = when (state.reason) {
+                    FileImportRules.Refusal.TOO_BIG -> context.getString(R.string.upload_file_too_big, FileImportRules.MAX_HOURS)
+                    FileImportRules.Refusal.UNREADABLE -> context.getString(R.string.upload_file_unreadable)
+                    FileImportRules.Refusal.NO_SPACE -> context.getString(R.string.upload_file_no_space)
+                }
+                _uiState.value = _uiState.value.copy(preparingFile = false, error = message)
+            }
+            is ImportState.Ready -> {
+                if (state.attempt <= handledImport) return
+                handledImport = state.attempt
+                _uiState.value = _uiState.value.copy(preparingFile = false)
+                // A first file counts like a first recording: the Record screen's first-run prompt is done.
+                firstRunState.finish()
+                if (state.guest) {
+                    // No account yet: kept on the phone like a guest recording; "Get summary" sends it after sign-up.
+                    guestSavedHidden = false
+                    refreshGuest()
+                }
             }
         }
     }

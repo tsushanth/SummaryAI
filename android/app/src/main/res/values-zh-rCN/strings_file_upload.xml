@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">上传音频或视频文件</string>
+    <string name="upload_file_too_big">此文件太长或太大。文件最长 %1$d 小时、最大 2 GB。</string>
+    <string name="upload_file_unreadable">此文件中没有可读取的音频。请选择其他文件。</string>
+    <string name="upload_file_no_space">此手机的可用空间不足，无法准备此文件。</string>
+</resources>

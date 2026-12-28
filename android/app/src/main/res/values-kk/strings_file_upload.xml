@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Аудио не бейне файлын жүктеу</string>
+    <string name="upload_file_too_big">Бұл файл тым ұзын немесе тым үлкен. Файлдар %1$d сағатқа және 2 ГБ-қа дейін бола алады.</string>
+    <string name="upload_file_unreadable">Бұл файлда оқуға болатын дыбыс жоқ. Басқа файл таңдаңыз.</string>
+    <string name="upload_file_no_space">Бұл файлды дайындау үшін телефонда бос орын жеткіліксіз.</string>
+</resources>

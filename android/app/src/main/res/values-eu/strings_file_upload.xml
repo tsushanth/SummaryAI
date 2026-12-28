@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Igo audio- edo bideo-fitxategi bat</string>
+    <string name="upload_file_too_big">Fitxategi hau luzeegia edo handiegia da. Fitxategiek %1$d ordu eta 2 GB izan ditzakete gehienez.</string>
+    <string name="upload_file_unreadable">Fitxategi honek ez du irakur daitekeen audiorik. Aukeratu beste fitxategi bat.</string>
+    <string name="upload_file_no_space">Telefono honetan ez dago leku libre nahikorik fitxategi hau prestatzeko.</string>
+</resources>

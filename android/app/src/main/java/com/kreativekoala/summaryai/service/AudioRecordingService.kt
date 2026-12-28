@@ -513,6 +513,8 @@ class AudioRecordingService : Service() {
             guestRecordingId = previous.guestRecordingId,
             guestToken = previous.guestToken,
             guestExpiresMs = previous.guestExpiresMs,
+            contentType = previous.contentType,
+            imported = previous.imported,
         )
         meta.writeFor(file)
 
@@ -552,6 +554,7 @@ class AudioRecordingService : Service() {
                     durationSeconds = durationSeconds,
                     clientRecordingId = meta.clientRecordingId,
                     onRetryableFailure = { retryLater = true },
+                    contentType = meta.contentType ?: "audio/mp4",
                     onProgress = { progress ->
                         val pct = (progress * 100).toInt().coerceIn(0, 100)
                         if (pct != lastPct) {
@@ -569,6 +572,7 @@ class AudioRecordingService : Service() {
                 "ok" to result.isSuccess,
                 "seconds" to durationSeconds,
                 "auto" to automatic,
+                "file" to meta.imported,
             )
 
             result.fold(

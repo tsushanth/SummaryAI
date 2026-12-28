@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">ऑडियो या वीडियो फ़ाइल अपलोड करें</string>
+    <string name="upload_file_too_big">यह फ़ाइल बहुत लंबी या बहुत बड़ी है। फ़ाइलें %1$d घंटे और 2 GB तक की हो सकती हैं।</string>
+    <string name="upload_file_unreadable">इस फ़ाइल में पढ़ने योग्य ऑडियो नहीं है। कृपया दूसरी फ़ाइल चुनें।</string>
+    <string name="upload_file_no_space">यह फ़ाइल तैयार करने के लिए इस फ़ोन में पर्याप्त खाली जगह नहीं है।</string>
+</resources>
