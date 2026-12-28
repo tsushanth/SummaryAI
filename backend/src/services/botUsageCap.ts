@@ -19,7 +19,7 @@
  * (waiting room timeout, failed to start) count as zero. Everything else comes from existing columns.
  *
  * Who gets what (see accountTier):
- *   unlimited  ids in BOT_CAP_EXEMPT_USER_IDS, and paid profiles (subscription_status active/trialing, not expired) from before the
+ *   unlimited  ids in BOT_CAP_EXEMPT_USER_IDS or confirmed emails in BOT_CAP_EXEMPT_EMAILS (lib/botCapExempt.ts), and paid profiles (subscription_status active/trialing, not expired) from before the
  *              plan had a limit. While the plan is not offered, every paid profile, as before.
  *   plan       a Google Play purchase this server verified (services/botPlan.ts), or a paid profile since PLAN_LIMIT_FROM:
  *              BOT_PLAN_MONTHLY_CAP_MINUTES (480) per month, the free minutes included.
@@ -34,7 +34,7 @@
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
 import { reportAlert } from '../lib/alerts.js';
-import { parseSecretList } from '../lib/liveStt.js';
+import { isBotCapExemptAccount } from '../lib/botCapExempt.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { hasBotPlanOffer } from '../config/featureFlags.js';
 import { hasVerifiedPlan } from './botPlan.js';
@@ -74,10 +74,7 @@ export function botMaxSessionMinutes(): number {
   return parsePositiveMinutes(config.BOT_MAX_SESSION_MINUTES, DEFAULT_BOT_MAX_SESSION_MINUTES);
 }
 
-export function isBotCapExempt(userId: string): boolean {
-  const id = userId.trim().toLowerCase();
-  return !!id && parseSecretList(config.BOT_CAP_EXEMPT_USER_IDS).some((a) => a.toLowerCase() === id);
-}
+export { isBotCapExempt, isBotCapExemptAccount } from '../lib/botCapExempt.js';
 
 /** [start of this UTC month, start of next UTC month). The second value is also the date the allowance resets. */
 export function utcMonthWindow(now: Date): { start: Date; next: Date } {
@@ -237,7 +234,7 @@ export async function checkBotMonthlyCap(userId: string, now: Date = new Date())
   const resetsAt = utcMonthWindow(now).next.toISOString();
   const free = { tier: 'free' as BotTier, capMinutes: botMonthlyCapMinutes(), resetsAt };
 
-  if (isBotCapExempt(userId)) {
+  if (await isBotCapExemptAccount(userId)) {
     return { ...free, tier: 'unlimited', allowed: true, reason: 'exempt_allowlist', usedMinutes: null, remainingMinutes: null };
   }
 

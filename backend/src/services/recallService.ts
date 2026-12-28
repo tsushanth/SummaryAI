@@ -21,6 +21,7 @@ import { inc, logEvent } from '../lib/liveSttMetrics.js';
 import { planVoiceAssistant } from './voiceAssistant/recallIntegration.js';
 import { BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { isMissingColumn } from './meetingLanguage.js';
+import { EXEMPT_BOT_DETECTION, isBotCapExemptAccount } from '../lib/botCapExempt.js';
 import {
   languageToStore,
   normalizeTranscriptionLanguage,
@@ -197,6 +198,7 @@ export class RecallService {
       console.log('[Recall] Voice assistant endpoint added');
     }
 
+    const ownerAccount = await isBotCapExemptAccount(params.user_id);
     const payload: Record<string, unknown> = {
       meeting_url: params.meeting_url,
       bot_name: params.bot_name || 'Meeting Mind',
@@ -210,6 +212,8 @@ export class RecallService {
         ...(options?.maxDurationSeconds && options.maxDurationSeconds > 0
           ? { in_call_recording_timeout: Math.floor(options.maxDurationSeconds) }
           : {}),
+        // Owner accounts (BOT_CAP_EXEMPT_USER_IDS): relaxed bot detection, see lib/botCapExempt.ts. Others: Recall's default.
+        ...(ownerAccount ? { bot_detection: EXEMPT_BOT_DETECTION } : {}),
       },
       // Recall keeps the media 30 days (owner, 2026-12-23), then deletes it. Safe: every recording is copied to Supabase storage
       // when it finishes and the app only reads that copy; the reconcilers that poll Recall run within hours.

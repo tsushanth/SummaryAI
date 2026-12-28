@@ -47,6 +47,8 @@ const envSchema = z.object({
   BOT_PLAN_MONTHLY_CAP_MINUTES: z.string().optional(),
   // Comma separated user UUIDs that are never capped (owner and test accounts).
   BOT_CAP_EXEMPT_USER_IDS: z.string().optional(),
+  // Comma separated emails; an account whose CONFIRMED email is listed is never capped either (lib/botCapExempt.ts).
+  BOT_CAP_EXEMPT_EMAILS: z.string().optional(),
   // Longest single bot session in minutes (ceiling for the per-session limit). Invalid/unset = default.
   BOT_MAX_SESSION_MINUTES: z.string().optional(),
   // 'off' stops the per-session limit being sent to Recall (kill switch); the monthly cap check is unaffected.
