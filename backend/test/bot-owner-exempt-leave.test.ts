@@ -33,23 +33,24 @@ beforeEach(() => {
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); delete process.env.BOT_CAP_EXEMPT_USER_IDS; });
 
-describe('owner accounts (BOT_CAP_EXEMPT_USER_IDS) get no session limit and relaxed bot detection', () => {
-  it('owner: no in_call_recording_timeout, relaxed participant-events detection, everyone_left kept', async () => {
+describe('every bot: relaxed bot detection; the session ceiling only when the caller passes one', () => {
+  it('no ceiling passed (exempt account): no in_call_recording_timeout, everyone_left kept, detection relaxed', async () => {
     const { RecallService } = await load();
     await RecallService.createBot({ meeting_url: 'https://meet.google.com/abc', user_id: OWNER } as any);
     const leave = sent[0].automatic_leave;
     expect(leave.in_call_recording_timeout).toBeUndefined();
     expect(leave.everyone_left_timeout).toBe(30);
-    expect(leave.bot_detection.using_participant_events).toEqual({ activate_after: 3600, timeout: 1800 });
+    expect(leave.bot_detection.using_participant_events).toEqual({ activate_after: 14400, timeout: 600 });
     expect(leave.bot_detection.using_participant_names.timeout).toBe(600);
+    expect(leave.silence_detection).toEqual({ timeout: 3600, activate_after: 1200 });
   });
 
-  it('other users: request unchanged (no bot_detection, session limit still sent)', async () => {
+  it('other users: the same detection, and the 4 h ceiling the caller passes', async () => {
     const { RecallService } = await load();
-    await RecallService.createBot({ meeting_url: 'https://meet.google.com/abc', user_id: OTHER } as any, { maxDurationSeconds: 1620 });
+    await RecallService.createBot({ meeting_url: 'https://meet.google.com/abc', user_id: OTHER } as any, { maxDurationSeconds: 14400 });
     const leave = sent[0].automatic_leave;
-    expect(leave.bot_detection).toBeUndefined();
-    expect(leave.in_call_recording_timeout).toBe(1620);
+    expect(leave.bot_detection.using_participant_events.activate_after).toBe(14400);
+    expect(leave.in_call_recording_timeout).toBe(14400);
   });
 });
 

@@ -1,8 +1,7 @@
 /**
  * Owner accounts: ids in BOT_CAP_EXEMPT_USER_IDS, or an account whose CONFIRMED email is in BOT_CAP_EXEMPT_EMAILS (so a person
- * can be exempt before they first sign up). Server-only: the lists live in Fly secrets, never in the app. They have no monthly bot allowance (services/botUsageCap.ts), no
- * per-session limit, and their bots get relaxed bot detection (services/recallService.ts) so a long or quiet meeting with
- * other notetakers in it is not left early. Kept in lib/ so recallService can read it without an import cycle.
+ * can be exempt before they first sign up). Server-only: the lists live in Fly secrets, never in the app. They have no monthly bot allowance and no session ceiling
+ * (services/botUsageCap.ts). Kept in lib/ so recallService can read it without an import cycle.
  */
 import { config } from '../config/index.js';
 import { parseSecretList } from './liveStt.js';
@@ -13,13 +12,6 @@ export function isBotCapExempt(userId: string | undefined | null): boolean {
   return !!id && parseSecretList(config.BOT_CAP_EXEMPT_USER_IDS).some((a) => a.toLowerCase() === id);
 }
 
-/**
- * Recall automatic_leave additions for exempt accounts. Recall's default participant-events detection leaves 10 minutes after
- * minute 20 when nobody in the call has spoken or shared a screen, which can fire in a quiet meeting where a human only
- * listens and other notetakers are present. For these accounts it starts after 1 hour and waits 30 minutes. Name matching
- * stays at Recall's default, so a call with only notetakers left (e.g. "Fireflies.ai Notetaker") is still left after 10 minutes.
- * everyone_left_timeout and silence detection are unchanged.
- */
 const EMAIL_CACHE_MS = 10 * 60_000;
 const emailCache = new Map<string, { email: string | null; at: number }>();
 
@@ -53,7 +45,15 @@ export async function isBotCapExemptAccount(userId: string | undefined | null, n
 /** Tests only. */
 export function clearExemptEmailCache(): void { emailCache.clear(); }
 
-export const EXEMPT_BOT_DETECTION = {
-  using_participant_events: { activate_after: 3600, timeout: 1800 },
+/**
+ * Recall automatic_leave additions for EVERY bot (owner, 2026-12-28: the bot sits the whole meeting). Recall's default
+ * participant-events detection leaves 10 minutes after minute 20 when nobody has spoken or shared a screen, which fires in a quiet
+ * meeting with other notetakers present; it now starts only at 4 h (the session ceiling). Name matching stays at Recall's
+ * default, so a call with only notetakers left (e.g. "Fireflies.ai Notetaker") is still left after 10 minutes. Silence detection
+ * is sent explicitly at Recall's default (60 min of silence, checked after 20 min). everyone_left_timeout is set by the caller.
+ */
+export const BOT_DETECTION = {
+  using_participant_events: { activate_after: 14400, timeout: 600 },
   using_participant_names: { matches: ['notetaker', 'recorder', 'assistant'], activate_after: 120, timeout: 600 },
 } as const;
+export const SILENCE_DETECTION = { timeout: 3600, activate_after: 1200 } as const;

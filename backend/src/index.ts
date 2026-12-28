@@ -200,6 +200,9 @@ async function startServer(): Promise<void> {
     // Deletes the Recall.ai copy of deleted recordings and meetings, retrying until Recall confirms.
     import('./services/recallMediaDeletion.js').then(m => m.startRecallMediaDeletionLoop())
       .catch(e => { console.error('[RecallMediaDeletion] init failed:', e); reportLoopInitFailure('RecallMediaDeletion'); });
+    // Meeting-bot ceiling chat notice (off until BOT_CEILING_CHAT=on) and the daily bot-hours spend alert.
+    import('./services/botSessionGuard.js').then(m => m.startBotSessionGuardLoop())
+      .catch(e => { console.error('[BotGuard] init failed:', e); reportLoopInitFailure('BotSessionGuard'); });
     // Backstop for scheduleBotJoin's in-memory setTimeout getting dropped by
     // a Fly.io machine restart between scheduling and join time.
     import('./services/botSchedulerService.js').then(m => m.startBotJoinReconcilerLoop())

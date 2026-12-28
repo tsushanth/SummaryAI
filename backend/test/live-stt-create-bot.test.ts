@@ -48,7 +48,11 @@ afterEach(() => {
 
 const SOL = { LIVE_STT_WS_URL: 'wss://mm-live-stt.example.dev', LIVE_STT_INGEST_SECRET: 'ingest-secret-for-tests' };
 const WEBHOOK_EVENTS = '["transcript.data","transcript.partial_data"]';
-const LEAVE = '{"waiting_room_timeout":600,"noone_joined_timeout":300,"everyone_left_timeout":30}';
+// Every bot sits the whole meeting (2026-12-28): relaxed participant-events detection, Recall-default name matching and silence.
+const LEAVE = '{"waiting_room_timeout":600,"noone_joined_timeout":300,"everyone_left_timeout":30,' +
+  '"bot_detection":{"using_participant_events":{"activate_after":14400,"timeout":600},' +
+  '"using_participant_names":{"matches":["notetaker","recorder","assistant"],"activate_after":120,"timeout":600}},' +
+  '"silence_detection":{"timeout":3600,"activate_after":1200}}';
 // Every bot is tagged so the shared-workspace webhook can tell it from ScribeAI's (routes/webhooks.ts isOwnBot).
 const METADATA = '"metadata":{"app":"meetingmind"}';
 
@@ -106,7 +110,7 @@ describe('createBot with LIVE_STT_PROVIDER=soniox', () => {
     expect(liveSttBotRunColumns(bot)).toEqual({ live_stt_ref: ref, live_stt_provider: 'soniox' });
     // rest of the payload unchanged
     expect(sent[0]).toMatchObject({ meeting_url: 'https://zoom.us/j/1', bot_name: 'Meeting Mind' });
-    expect(sent[0].automatic_leave).toEqual({ waiting_room_timeout: 600, noone_joined_timeout: 300, everyone_left_timeout: 30 });
+    expect(sent[0].automatic_leave).toEqual(JSON.parse(LEAVE));
   });
   it('mints a fresh ref per bot and never puts the secret in the request', async () => {
     const { RecallService } = await load({ LIVE_STT_PROVIDER: 'soniox', ...SOL });
