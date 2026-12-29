@@ -12,6 +12,7 @@ import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
 import com.kreativekoala.summaryai.data.local.PreferencesManager
 import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.data.repository.BotCapReachedException
+import com.kreativekoala.summaryai.feedback.Trail
 import com.kreativekoala.summaryai.data.repository.CoachingRepository
 import com.kreativekoala.summaryai.data.repository.MeetingsRepository
 import com.kreativekoala.summaryai.data.repository.buildBotCapMessage
@@ -180,11 +181,18 @@ class JoinMeetingViewModel @Inject constructor(
 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isJoining = true, error = null)
+            val joinStartMs = android.os.SystemClock.elapsedRealtime()
 
             val result = meetingsRepository.joinMeeting(
                 joinUrl = normalizedUrl,
                 botName = state.botName.ifBlank { null },
                 transcriptionLanguage = joinLanguageValue(state)
+            )
+            // feedback/Trail.kt: outcome and a short code only (never the link or bot name).
+            val joinError = result.exceptionOrNull()
+            Trail.end(
+                Trail.BOT_JOIN, android.os.SystemClock.elapsedRealtime() - joinStartMs, joinError,
+                if (joinError is BotCapReachedException) "bot_cap" else null,
             )
 
             result.fold(

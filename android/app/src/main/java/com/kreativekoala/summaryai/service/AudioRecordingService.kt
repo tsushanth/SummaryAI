@@ -14,11 +14,14 @@ import android.media.MediaRecorder
 import android.os.Binder
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.kreativekoala.summaryai.MainActivity
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.enjoy.SessionTrail
+import com.kreativekoala.summaryai.feedback.Trail
 import com.kreativekoala.summaryai.data.local.TokenManager
 import com.kreativekoala.summaryai.data.repository.RecordingsRepository
 import com.kreativekoala.summaryai.service.activation.RecordStepNames
@@ -320,6 +323,7 @@ class AudioRecordingService : Service() {
                 error = getString(R.string.recording_error_start, e.message)
             )
             RecordSteps.step("start_failed")
+            Trail.end(Trail.RECORD, 0L, e, Trail.code("start", e))
             com.kreativekoala.summaryai.FailureReporter.failure(
                 flow = "recording_start",
                 t = e,
@@ -338,6 +342,9 @@ class AudioRecordingService : Service() {
         amplitudeJob?.cancel()
         unwatchSilencing()
         val old = _recordingState.value.outputFile
+        if (mediaRecorder != null) {
+            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, 0L)
+        }
         mediaRecorder?.apply {
             runCatching { stop() }
             release()
@@ -412,15 +419,19 @@ class AudioRecordingService : Service() {
         unwatchSilencing()
 
         val outputFile = _recordingState.value.outputFile
+        // Duration 0 for record: the recording length is not a wait (it would swamp slowest_wait_s_session).
+        val wasRecording = mediaRecorder != null
 
         try {
             mediaRecorder?.apply {
                 stop()
                 release()
             }
+            if (wasRecording) SessionTrail.record(Trail.RECORD, SessionTrail.OK, 0L)
         } catch (e: Exception) {
             // Recording might have been too short
             Log.w(TAG, "Error stopping MediaRecorder", e)
+            if (wasRecording) Trail.end(Trail.RECORD, 0L, e, Trail.code("stop", e))
         }
 
         mediaRecorder = null
@@ -448,6 +459,10 @@ class AudioRecordingService : Service() {
     fun discardRecording() {
         unwatchSilencing()
         val file = _recordingState.value.outputFile
+        // Only an in-progress recording: after stopRecording (already recorded) mediaRecorder is null.
+        if (mediaRecorder != null) {
+            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, 0L)
+        }
         try {
             mediaRecorder?.apply {
                 runCatching { stop() }
@@ -523,9 +538,11 @@ class AudioRecordingService : Service() {
 
         uploadJob?.cancel()
         busyFiles.uploading = file
+        val uploadStartMs = SystemClock.elapsedRealtime()
         uploadJob = scope.launch(Dispatchers.IO) {
             var lastPct = -1
             var retryLater = false
+            var failedStage: String? = null
             // Guest first summary: the server already has this recording (uploaded before sign-up). Move it to the
             // account instead of sending it again; only when the server no longer has it (24 h) is the copy uploaded.
             val claimed: Result<com.kreativekoala.summaryai.domain.model.Recording>? =
@@ -542,6 +559,7 @@ class AudioRecordingService : Service() {
                         }
                         is com.kreativekoala.summaryai.data.repository.GuestClaim.Failed -> {
                             RecordSteps.step("guest_claim", "ok" to false, "reason" to "error")
+                            failedStage = "guest_claim"
                             retryLater = true
                             Result.failure(c.error)
                         }
@@ -554,6 +572,7 @@ class AudioRecordingService : Service() {
                     durationSeconds = durationSeconds,
                     clientRecordingId = meta.clientRecordingId,
                     onRetryableFailure = { retryLater = true },
+                    onFailureStage = { failedStage = it },
                     contentType = meta.contentType ?: "audio/mp4",
                     onProgress = { progress ->
                         val pct = (progress * 100).toInt().coerceIn(0, 100)
@@ -574,6 +593,15 @@ class AudioRecordingService : Service() {
                 "auto" to automatic,
                 "file" to meta.imported,
             )
+
+            // A cancelled job (a newer upload replaced it) records "cancelled"; a failure its stage and code, never the message.
+            Trail.end(
+                if (automatic) Trail.UPLOAD_AUTO else Trail.UPLOAD,
+                SystemClock.elapsedRealtime() - uploadStartMs,
+                result.exceptionOrNull(),
+                result.exceptionOrNull()?.let { Trail.code(failedStage, it) },
+            )
+            result.getOrNull()?.let { Trail.uploadFinished(it.id) }
 
             result.fold(
                 onSuccess = { recording ->

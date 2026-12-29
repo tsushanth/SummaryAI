@@ -41,6 +41,8 @@ object ReviewAsk {
     fun onSummaryOnScreen(activity: Activity?, recordingId: String) {
         // Each recording counts once. A reopened one only picks up an ask that was lost when its screen closed.
         if (seen?.firstTime(recordingId) == true) {
+            // Before the Enjoy question below, so its answer carries last_action=summary (feedback/Trail.kt).
+            com.kreativekoala.summaryai.feedback.Trail.summaryShown(recordingId)
             // The same success moment makes "Enjoying Meeting Mind?" eligible for this session (library rule: any finished action).
             activity?.let { Enjoy.recordSuccess(it, "summary_ready") }
             RatingKit.trackAction(activity)

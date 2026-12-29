@@ -64,6 +64,10 @@ class MeetingMindApplication : Application() {
             this,
             com.kreativekoala.enjoy.Enjoy.Config(appName = getString(R.string.app_name), sink = com.kreativekoala.enjoy.HttpSink())
         )
+        // What the person just did (feedback/Trail.kt: action ids, outcomes, codes, timings; never content) rides on
+        // enjoy_prompt_shown / enjoy_yes / enjoy_no and the /api/feedback answer, with install_hash (owner 2026-12-29).
+        com.kreativekoala.enjoy.SessionTrail.init(this)
+        com.kreativekoala.enjoy.Enjoy.setContextProvider { com.kreativekoala.enjoy.SessionTrail.snapshot() }
         // The ONE Enjoy listener (a second setEventListener call would replace it): Firebase Analytics plus the id-free
         // daily counters (feedback/RatingCounters.kt, app_lifecycle.prompt_counters).
         com.kreativekoala.summaryai.feedback.RatingCounters.init(this)
