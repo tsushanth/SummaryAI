@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-29 19:39 UTC web v71: recording summary no longer blank on phones (main 5ba45b63, #359)
+
+- Cause: on phones the recording page root was `h-full` inside the scrolling `<main>`. The tall header (title, meta, buttons, speaker timeline) used all the height, so the tab content box (`flex-1 overflow-auto`) got 0 px and the summary looked blank (seen on the S22 on 2026-12-29). Fix: root `flex min-h-full flex-col md:h-full`; desktop unchanged. Layout only, no text change.
+- Web deploy (Fly) workflow run 52597817652 on main 5ba45b63 (= origin/main at deploy), meeting-mind-web v71, image `deployment-01MB1MT6W0FJADMCQTNK25F5CY`. Live CSS serves `.min-h-full` and `md:h-full`. Backend not redeployed (the unsubscribe page already sends `width=device-width`; no change needed).
+- Unsubscribe page (reported as tiny on phones): the live page already has `<meta name="viewport" content="width=device-width,initial-scale=1">`; mobile Chrome emulation renders it 384 px wide with 16 px text. The tiny view on Dec 29 was the Gmail in-app Chrome tab using a desktop-width layout, not the page. S22 recheck of both pages is still owed (the S22 was offline over adb at 13:46-13:58 PT).
+- Tests: `node --test scripts/recordingLayout.test.mjs` 1/1, `next build` OK. Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MB1CTYT01VRG7HV9MBSGR8BM` (v70).
+
 ## 2026-12-29 17:18 UTC backend v123 + web v70: attendee recap emails, locked off, owner account only (main b868216a, #347)
 
 - Owner-approved 2026-12-29 17:13Z (decision card mm-recap-demo, option A): on for the owner's account only, to film Google's demo video. `ATTENDEE_RECAP_ENABLED` stays UNSET.
