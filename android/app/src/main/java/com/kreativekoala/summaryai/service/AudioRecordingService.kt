@@ -343,7 +343,7 @@ class AudioRecordingService : Service() {
         unwatchSilencing()
         val old = _recordingState.value.outputFile
         if (mediaRecorder != null) {
-            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, _recordingState.value.durationSeconds * 1000L)
+            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, 0L)
         }
         mediaRecorder?.apply {
             runCatching { stop() }
@@ -419,7 +419,7 @@ class AudioRecordingService : Service() {
         unwatchSilencing()
 
         val outputFile = _recordingState.value.outputFile
-        val recordedMs = _recordingState.value.durationSeconds * 1000L
+        // Duration 0 for record: the recording length is not a wait (it would swamp slowest_wait_s_session).
         val wasRecording = mediaRecorder != null
 
         try {
@@ -427,11 +427,11 @@ class AudioRecordingService : Service() {
                 stop()
                 release()
             }
-            if (wasRecording) SessionTrail.record(Trail.RECORD, SessionTrail.OK, recordedMs)
+            if (wasRecording) SessionTrail.record(Trail.RECORD, SessionTrail.OK, 0L)
         } catch (e: Exception) {
             // Recording might have been too short
             Log.w(TAG, "Error stopping MediaRecorder", e)
-            if (wasRecording) Trail.end(Trail.RECORD, recordedMs, e, Trail.code("stop", e))
+            if (wasRecording) Trail.end(Trail.RECORD, 0L, e, Trail.code("stop", e))
         }
 
         mediaRecorder = null
@@ -461,7 +461,7 @@ class AudioRecordingService : Service() {
         val file = _recordingState.value.outputFile
         // Only an in-progress recording: after stopRecording (already recorded) mediaRecorder is null.
         if (mediaRecorder != null) {
-            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, _recordingState.value.durationSeconds * 1000L)
+            SessionTrail.record(Trail.RECORD, SessionTrail.CANCELLED, 0L)
         }
         try {
             mediaRecorder?.apply {

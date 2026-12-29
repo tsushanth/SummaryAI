@@ -15,7 +15,7 @@ import javax.net.ssl.SSLException
  * "Enjoying Meeting Mind?" Yes / No. Action ids, outcomes, short codes and timings only: never a title, transcript or summary
  * text, typed text, an email or a name, and never an exception message (messages can be localized text or carry content).
  *
- * Actions: `record`, `upload` (the person's own upload), `upload_auto` (a background retry), `summary` (first time a summary is
+ * Actions: `record` (duration always 0: a recording's length is not a wait), `upload` (the person's own upload), `upload_auto` (a background retry), `summary` (first time a summary is
  * on screen; duration = upload end to summary shown when this process saw the upload), `bot_join`, `export`.
  * Memory only, like [SessionTrail.record]: no disk, no network.
  */
