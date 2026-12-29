@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Bu telefonda bu bağlantıyı açabilecek bir uygulama yok.</string>
+    <string name="tap_help_unavailable">Yardım sayfaları henüz hazır değil. Bize her şeyi sormak için Geri bildirim gönder\'e dokunun.</string>
+    <string name="tap_feedback_unavailable">Geri bildirim formu şu anda açılamıyor. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="tap_subscription_page_unavailable">Google Play açılamadı. Aboneliğinizi yönetmek için Play Store uygulamasını açın.</string>
+    <string name="tap_mic_blocked">Meeting Mind için mikrofon erişimi kapalı. Kayıt yapmak için Ayarlar\'dan izin verin.</string>
+    <string name="tap_no_file_picker">Bu telefonda dosya seçebilecek bir uygulama yok.</string>
+    <string name="tap_playback_failed">Ses oynatılamadı. Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="tap_recordings_load_failed">Kayıtlarınız yüklenemedi</string>
+    <string name="tap_todos_load_failed">Eylem öğeleriniz yüklenemedi</string>
+    <string name="tap_search_failed">Şu anda arama yapılamıyor</string>
+    <string name="tap_load_failed_hint">Bağlantınızı kontrol edip tekrar deneyin.</string>
+    <string name="tap_finish_recording_first">Önce mevcut kaydı bitirin, sonra yüklemeyi tekrar deneyin.</string>
+    <string name="tap_favorite_failed">Favoriler güncellenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
+</resources>

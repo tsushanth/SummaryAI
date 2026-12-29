@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a tap says when it could not do its job (owner rule 2026-12-29: no tap may silently do nothing). -->
+<resources>
+    <string name="tap_no_app_for_link">No app on this phone can open this link.</string>
+    <string name="tap_help_unavailable">Help pages are not ready yet. Tap Send feedback to ask us anything.</string>
+    <string name="tap_feedback_unavailable">The feedback form can\'t open right now. Please try again later.</string>
+    <string name="tap_subscription_page_unavailable">Couldn\'t open Google Play. Open the Play Store app to manage your subscription.</string>
+    <string name="tap_mic_blocked">Microphone access is off for Meeting Mind. Allow it in Settings to record.</string>
+    <string name="tap_no_file_picker">No app on this phone can pick a file.</string>
+    <string name="tap_playback_failed">Couldn\'t play the audio. Check your connection and try again.</string>
+    <string name="tap_recordings_load_failed">Couldn\'t load your recordings</string>
+    <string name="tap_todos_load_failed">Couldn\'t load your action items</string>
+    <string name="tap_search_failed">Couldn\'t search right now</string>
+    <string name="tap_load_failed_hint">Check your connection and try again.</string>
+    <string name="tap_finish_recording_first">Finish the current recording first, then try the upload again.</string>
+    <string name="tap_favorite_failed">Couldn\'t update favorites. Check your connection and try again.</string>
+</resources>

@@ -20,8 +20,17 @@ data class SearchUiState(
     val results: List<Recording> = emptyList(),
     val allRecordings: List<Recording> = emptyList(),
     val isLoading: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    /** Neither the recordings list nor the server search answered: "No results" would be untrue. */
+    val searchFailed: Boolean = false
 )
+
+/**
+ * True when an empty result is a failure, not an answer: the local list never loaded and the server search failed or
+ * was not run (queries under 2 characters are only matched locally).
+ */
+internal fun searchCouldNotRun(resultsEmpty: Boolean, localLoadFailed: Boolean, serverSearched: Boolean, serverFailed: Boolean): Boolean =
+    resultsEmpty && localLoadFailed && (!serverSearched || serverFailed)
 
 @HiltViewModel
 class SearchViewModel @Inject constructor(
@@ -41,6 +50,9 @@ class SearchViewModel @Inject constructor(
 
     /** One search_used row per Search screen visit. */
     private var searchReported = false
+
+    /** The last attempt to load the recordings list failed and nothing is loaded. */
+    private var localLoadFailed = false
 
     init {
         loadAllRecordings()
@@ -64,6 +76,7 @@ class SearchViewModel @Inject constructor(
                 if (batch.size < PAGE_SIZE) break
             }
 
+            localLoadFailed = failure != null && all.isEmpty()
             _uiState.value = if (failure == null || all.isNotEmpty()) {
                 _uiState.value.copy(allRecordings = all, isLoading = false)
             } else {
@@ -90,24 +103,30 @@ class SearchViewModel @Inject constructor(
 
     private suspend fun performSearch(query: String) {
         if (query.isBlank()) {
-            _uiState.value = _uiState.value.copy(results = emptyList())
+            _uiState.value = _uiState.value.copy(results = emptyList(), searchFailed = false)
             return
         }
 
         val all = _uiState.value.allRecordings
         // Server-side search also matches summary and transcript text (needs >= 2 chars) and covers
         // recordings beyond the pages loaded locally.
-        val hits = if (query.trim().length >= 2) {
-            organizeRepository.search(query.trim()).getOrNull().orEmpty()
-        } else emptyList()
+        val serverSearched = query.trim().length >= 2
+        val server = if (serverSearched) organizeRepository.search(query.trim()) else null
+        val hits = server?.getOrNull().orEmpty()
         val results = mergeSearchResults(query, all, hits)
         if (!searchReported) {
             searchReported = true
             FeatureEvents.track(FeatureEvents.SEARCH_USED, "results" to results.size)
         }
 
-        _uiState.value = _uiState.value.copy(results = results)
+        _uiState.value = _uiState.value.copy(
+            results = results,
+            searchFailed = searchCouldNotRun(results.isEmpty(), localLoadFailed, serverSearched, server?.isFailure == true)
+        )
     }
+
+    /** "Try again" on the failed-search screen: loads the list again and repeats the search. */
+    fun retry() = updateQuery(_uiState.value.query)
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)

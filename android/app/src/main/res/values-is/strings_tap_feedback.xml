@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Ekkert forrit í þessum síma getur opnað þennan tengil.</string>
+    <string name="tap_help_unavailable">Hjálparsíðurnar eru ekki tilbúnar enn. Ýttu á Senda ábendingu til að spyrja okkur að hverju sem er.</string>
+    <string name="tap_feedback_unavailable">Ekki er hægt að opna ábendingaformið núna. Reyndu aftur síðar.</string>
+    <string name="tap_subscription_page_unavailable">Ekki tókst að opna Google Play. Opnaðu Play Store forritið til að stjórna áskriftinni þinni.</string>
+    <string name="tap_mic_blocked">Slökkt er á aðgangi að hljóðnema fyrir Meeting Mind. Leyfðu hann í Stillingum til að taka upp.</string>
+    <string name="tap_no_file_picker">Ekkert forrit í þessum síma getur valið skrá.</string>
+    <string name="tap_playback_failed">Ekki tókst að spila hljóðið. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="tap_recordings_load_failed">Ekki tókst að hlaða upptökunum þínum</string>
+    <string name="tap_todos_load_failed">Ekki tókst að hlaða verkefnunum þínum</string>
+    <string name="tap_search_failed">Ekki er hægt að leita núna</string>
+    <string name="tap_load_failed_hint">Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="tap_finish_recording_first">Ljúktu fyrst við núverandi upptöku og reyndu svo að hlaða upp aftur.</string>
+    <string name="tap_favorite_failed">Ekki tókst að uppfæra eftirlæti. Athugaðu tenginguna og reyndu aftur.</string>
+</resources>

@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.*
@@ -102,6 +103,16 @@ fun SearchScreen(
                 SkeletonCardList(count = 4, loadingDescription = stringResource(R.string.ui_loading))
             } else if (uiState.query.isEmpty()) {
                 EmptySearchContent()
+            } else if (uiState.results.isEmpty() && uiState.searchFailed) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    MmEmptyState(
+                        icon = Icons.Default.CloudOff,
+                        title = stringResource(R.string.tap_search_failed),
+                        message = stringResource(R.string.tap_load_failed_hint),
+                        actionLabel = stringResource(R.string.retry),
+                        onAction = viewModel::retry
+                    )
+                }
             } else if (uiState.results.isEmpty()) {
                 NoResultsContent(query = uiState.query)
             } else {

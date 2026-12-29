@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">આ ફોનની કોઈ એપ આ લિંક ખોલી શકતી નથી.</string>
+    <string name="tap_help_unavailable">સહાય પેજ હજી તૈયાર નથી. અમને કંઈ પણ પૂછવા માટે પ્રતિસાદ મોકલો પર ટૅપ કરો.</string>
+    <string name="tap_feedback_unavailable">પ્રતિસાદ ફોર્મ હમણાં ખૂલી શકતું નથી. કૃપા કરીને પછી ફરી પ્રયાસ કરો.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ખોલી શક્યા નહીં. તમારું સબ્સ્ક્રિપ્શન મેનેજ કરવા માટે Play Store એપ ખોલો.</string>
+    <string name="tap_mic_blocked">Meeting Mind માટે માઇક્રોફોન ઍક્સેસ બંધ છે. રેકોર્ડ કરવા માટે સેટિંગ્સમાં તેને મંજૂરી આપો.</string>
+    <string name="tap_no_file_picker">આ ફોનની કોઈ એપ ફાઇલ પસંદ કરી શકતી નથી.</string>
+    <string name="tap_playback_failed">ઑડિયો ચલાવી શક્યા નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="tap_recordings_load_failed">તમારા રેકોર્ડિંગ લોડ કરી શક્યા નહીં</string>
+    <string name="tap_todos_load_failed">તમારી કાર્ય આઇટમ લોડ કરી શક્યા નહીં</string>
+    <string name="tap_search_failed">હમણાં શોધી શક્યા નહીં</string>
+    <string name="tap_load_failed_hint">તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="tap_finish_recording_first">પહેલા હાલનું રેકોર્ડિંગ પૂરું કરો, પછી ફરી અપલોડ કરવાનો પ્રયાસ કરો.</string>
+    <string name="tap_favorite_failed">મનપસંદ અપડેટ કરી શક્યા નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+</resources>

@@ -132,7 +132,8 @@ class SettingsViewModel @Inject constructor(
                     _uiState.value = _uiState.value.copy(
                         isDeleting = false,
                         // The server says why and what to do (for example cancel the web subscription first).
-                        error = ApiErrors.parse(error).message ?: error.message
+                        error = ApiErrors.parse(error).message ?: ApiErrors.userMessage(context, error)
+                            ?: context.getString(com.kreativekoala.summaryai.R.string.something_went_wrong)
                     )
                 }
             )

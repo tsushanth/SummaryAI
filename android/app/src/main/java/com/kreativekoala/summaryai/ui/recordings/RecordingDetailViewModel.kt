@@ -116,6 +116,21 @@ class RecordingDetailViewModel @Inject constructor(
                     }
                 }
 
+                // An expired audio link or no network: Play used to do nothing at all. Say so, and drop the player so
+                // the next tap starts over (after a refresh the recording carries a fresh link).
+                override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
+                    com.kreativekoala.summaryai.FailureReporter.failure(
+                        flow = "audio_playback",
+                        t = error,
+                        message = "Playback failed: ${error.errorCodeName}", // i18n-ok: failure report, never shown
+                    )
+                    releasePlayer()
+                    _uiState.value = _uiState.value.copy(
+                        audioPlayerState = _uiState.value.audioPlayerState.copy(isPlaying = false),
+                        error = context.getString(R.string.tap_playback_failed)
+                    )
+                }
+
                 override fun onIsPlayingChanged(isPlaying: Boolean) {
                     _uiState.value = _uiState.value.copy(
                         audioPlayerState = _uiState.value.audioPlayerState.copy(
@@ -432,11 +447,15 @@ class RecordingDetailViewModel @Inject constructor(
         _uiState.value = _uiState.value.copy(error = null)
     }
 
-    override fun onCleared() {
-        super.onCleared()
-        pollingActive = false
+    private fun releasePlayer() {
         positionUpdateActive = false
         exoPlayer?.release()
         exoPlayer = null
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        pollingActive = false
+        releasePlayer()
     }
 }

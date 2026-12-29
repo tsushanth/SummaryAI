@@ -97,7 +97,7 @@ class MeetingsViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        error = error.message
+                        error = reason(error)
                     )
                 }
             )
@@ -131,7 +131,7 @@ class MeetingsViewModel @Inject constructor(
                     }
                     _uiState.value = _uiState.value.copy(
                         upcomingMeetings = revertedMeetings,
-                        error = context.getString(R.string.meetings_error_update, error.message)
+                        error = context.getString(R.string.meetings_error_update, reason(error))
                     )
                 }
             )
@@ -162,12 +162,16 @@ class MeetingsViewModel @Inject constructor(
                 onFailure = {
                     _uiState.value = _uiState.value.copy(
                         upcomingMeetings = _uiState.value.upcomingMeetings.map { if (it.id == meeting.id) meeting else it },
-                        error = context.getString(R.string.meetings_error_update, it.message)
+                        error = context.getString(R.string.meetings_error_update, reason(it))
                     )
                 }
             )
         }
     }
+
+    /** Text for a failure in the app's language; never null, so the snackbar always shows. */
+    private fun reason(t: Throwable): String =
+        com.kreativekoala.summaryai.util.ApiErrors.userMessage(context, t) ?: context.getString(R.string.something_went_wrong)
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)

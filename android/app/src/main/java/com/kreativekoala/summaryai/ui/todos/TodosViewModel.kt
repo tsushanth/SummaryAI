@@ -28,6 +28,10 @@ data class TodosUiState(
     val isLoading: Boolean = false,
     val filter: TodoFilter = TodoFilter.PENDING,
     val error: String? = null,
+    /** The last load failed: an empty list then means "couldn't load", not "no action items". */
+    val loadFailed: Boolean = false,
+    /** A create/edit is on its way: a second Save tap would make a duplicate. */
+    val isSaving: Boolean = false,
     val showAddDialog: Boolean = false,
     val newTodoTitle: String = "",
     val newTodoNotes: String = "",
@@ -134,7 +138,8 @@ class TodosViewModel @Inject constructor(
 
     fun createTodo() {
         val state = _uiState.value
-        if (state.newTodoTitle.isBlank()) return
+        if (state.newTodoTitle.isBlank() || state.isSaving) return
+        _uiState.value = state.copy(isSaving = true)
 
         viewModelScope.launch {
             val editingId = state.editingTodoId
@@ -160,11 +165,11 @@ class TodosViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = {
-                    _uiState.value = _uiState.value.copy(showAddDialog = false)
+                    _uiState.value = _uiState.value.copy(showAddDialog = false, isSaving = false)
                     loadTodos()
                 },
                 onFailure = { error ->
-                    _uiState.value = _uiState.value.copy(error = ApiErrors.userMessage(context, error))
+                    _uiState.value = _uiState.value.copy(isSaving = false, error = ApiErrors.userMessage(context, error))
                 }
             )
         }
@@ -227,12 +232,14 @@ class TodosViewModel @Inject constructor(
                     _uiState.value = _uiState.value.copy(
                         todos = todos,
                         isLoading = false,
+                        loadFailed = false,
                         error = null
                     )
                 },
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
+                        loadFailed = true,
                         error = ApiErrors.userMessage(context, error)
                     )
                 }

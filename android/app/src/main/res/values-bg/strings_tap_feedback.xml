@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Никое приложение на този телефон не може да отвори тази връзка.</string>
+    <string name="tap_help_unavailable">Помощните страници още не са готови. Докоснете Изпращане на отзив, за да ни попитате каквото искате.</string>
+    <string name="tap_feedback_unavailable">Формулярът за отзиви не може да се отвори в момента. Опитайте отново по-късно.</string>
+    <string name="tap_subscription_page_unavailable">Google Play не можа да се отвори. Отворете приложението Play Store, за да управлявате абонамента си.</string>
+    <string name="tap_mic_blocked">Достъпът до микрофона е изключен за Meeting Mind. Разрешете го в Настройки, за да записвате.</string>
+    <string name="tap_no_file_picker">Никое приложение на този телефон не може да избере файл.</string>
+    <string name="tap_playback_failed">Аудиото не можа да се възпроизведе. Проверете връзката си и опитайте отново.</string>
+    <string name="tap_recordings_load_failed">Записите ви не можаха да се заредят</string>
+    <string name="tap_todos_load_failed">Задачите ви не можаха да се заредят</string>
+    <string name="tap_search_failed">В момента не може да се търси</string>
+    <string name="tap_load_failed_hint">Проверете връзката си и опитайте отново.</string>
+    <string name="tap_finish_recording_first">Първо завършете текущия запис, после опитайте качването отново.</string>
+    <string name="tap_favorite_failed">Любимите не можаха да се обновят. Проверете връзката си и опитайте отново.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">මෙම දුරකථනයේ මෙම සබැඳිය විවෘත කළ හැකි යෙදුමක් නැත.</string>
+    <string name="tap_help_unavailable">උදවු පිටු තවම සූදානම් නැත. අපෙන් ඕනෑම දෙයක් අසන්න ප්‍රතිපෝෂණ යවන්න තට්ටු කරන්න.</string>
+    <string name="tap_feedback_unavailable">ප්‍රතිපෝෂණ පෝරමය දැන් විවෘත කළ නොහැක. කරුණාකර පසුව නැවත උත්සාහ කරන්න.</string>
+    <string name="tap_subscription_page_unavailable">Google Play විවෘත කළ නොහැකි විය. ඔබේ දායකත්වය කළමනාකරණය කිරීමට Play Store යෙදුම විවෘත කරන්න.</string>
+    <string name="tap_mic_blocked">Meeting Mind සඳහා මයික්‍රොෆෝන ප්‍රවේශය අක්‍රියයි. පටිගත කිරීමට සැකසීම් තුළ ඉඩ දෙන්න.</string>
+    <string name="tap_no_file_picker">මෙම දුරකථනයේ ගොනුවක් තෝරා ගත හැකි යෙදුමක් නැත.</string>
+    <string name="tap_playback_failed">ශ්‍රව්‍යය ධාවනය කළ නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="tap_recordings_load_failed">ඔබේ පටිගත කිරීම් පූරණය කළ නොහැකි විය</string>
+    <string name="tap_todos_load_failed">ඔබේ ක්‍රියාකාරී අයිතම පූරණය කළ නොහැකි විය</string>
+    <string name="tap_search_failed">දැන් සෙවිය නොහැක</string>
+    <string name="tap_load_failed_hint">ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="tap_finish_recording_first">මුලින්ම වත්මන් පටිගත කිරීම අවසන් කර, ඉන්පසු නැවත උඩුගත කිරීමට උත්සාහ කරන්න.</string>
+    <string name="tap_favorite_failed">ප්‍රියතම යාවත්කාලීන කළ නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+</resources>

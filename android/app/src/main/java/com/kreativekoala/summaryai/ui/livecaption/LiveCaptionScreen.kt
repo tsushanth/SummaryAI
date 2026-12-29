@@ -95,7 +95,12 @@ fun LiveCaptionScreen(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
         hasMicPermission = granted
-        if (granted) viewModel.toggle()
+        if (granted) {
+            viewModel.toggle()
+        } else if (com.kreativekoala.summaryai.ui.components.TapFeedback.permissionRefusedForGood(context, Manifest.permission.RECORD_AUDIO, granted)) {
+            // Android no longer shows the dialog, so the mic button seemed dead: say where to turn it back on.
+            com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_mic_blocked)
+        }
     }
 
     // Auto-scroll to the bottom whenever the transcript grows. Short
