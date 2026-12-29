@@ -107,6 +107,9 @@ fun RecordingsListScreen(
         }
     }
 
+    // Leaving home cancels this visit's pending WhatsNew card / Play prompt, so neither lands on the next screen.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { com.kreativekoala.update.InAppUpdate.onHomeLeft() } }
+
     // Auto-refresh when tab becomes visible (ON_RESUME)
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
