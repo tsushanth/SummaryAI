@@ -137,7 +137,7 @@
         <activity
             android:name=".ShareMeetingLinkActivity"
             android:exported="true"
-            android:label="@string/app_name"
+            android:label="@string/share_link_record_with_meetingmind"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
