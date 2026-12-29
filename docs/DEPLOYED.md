@@ -2,6 +2,17 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-29 15:48 UTC backend v120: the bot stays to the end of the meeting, and chat notices before every leave (main a4e82734, #345)
+
+- Deployed with `flyctl deploy --remote-only` from a clean detached checkout of main a4e82734. The deployed `backend/` tree d9d5bfba is the same as main's. No Recall bot was active. Image `registry.fly.io/summary-ai-backend:deployment-01MB17QSDS5MGMHNAG09FZ16FV`. New staged secret `BOT_CHAT_NOTICES=on`.
+- Owner-approved 2026-12-29:
+  - The allowance is checked only when a bot is about to join. Every bot gets a fixed 4 h ceiling, except exempt accounts, which have none.
+  - Participant-events bot detection starts at 4 h.
+  - Five English chat notices: on join (with "/mm stop", usable by anyone), the stop acknowledgement, 5 min before the ceiling, 5 min before leaving after 60 min of silence, and 5 min before leaving when only notetakers are left.
+  - A daily bot-spend alert above $5.
+- Live test in a real Google Meet (Recall bot e60a1c59): the join notice posted with the exact text; "/mm stop" posted the acknowledgement and the bot left (log "[BotGuard] bot left: stop_command", sub_code bot_received_leave_call). Screenshots: ~/Documents/reports/mm-notice-test-1229/.
+- Rollback: `flyctl secrets unset BOT_CHAT_NOTICES -a summary-ai-backend` (no notices; Recall's own leave rules apply as before), or `flyctl releases rollback v119 -a summary-ai-backend`.
+
 ## 2026-12-29 ~16:55 UTC Android 1.7.51 (104) production 100% + backend v121/v122, allowance pushes on (main 0bd5a4c9; #346, #348, #349, #350)
 
 - Android: AAB built from a clean detached checkout of main 0bd5a4c9 (android tree 65f0edfb = main's), AAB sha256 56b24dfb2051. Play production edit 07668179159620337591, status completed (100%, sent for review), read back = 104 only, notes "Improvements and fixes.". `:app:testDebugUnitTest` 631/631.
