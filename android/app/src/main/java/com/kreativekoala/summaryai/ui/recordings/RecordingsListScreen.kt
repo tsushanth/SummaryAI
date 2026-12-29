@@ -91,12 +91,13 @@ fun RecordingsListScreen(
         Log.i(TAG, "=== RecordingsListScreen composed ===")
     }
 
-    // "Update available / What's new" card (RatingKit-Android :whatsnew): on the main list, about 1.5 s after it shows.
+    // Home (RatingKit-Android :update): after a new summary was seen, Play's update dialog may open here (behind the remote
+    // flag); otherwise the "Update available / What's new" card, about 1.5 s after the list shows (the module waits itself).
     val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     LaunchedEffect(Unit) {
+        (whatsNewActivity as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
         kotlinx.coroutines.delay(1_500)
         whatsNewActivity?.let {
-            com.kreativekoala.whatsnew.WhatsNew.maybeShow(it)
             // "Enjoying Meeting Mind?": stays away when the WhatsNew card or the review ask showed this session.
             com.kreativekoala.summaryai.service.review.EnjoyPrompt.maybeShow(
                 it, com.kreativekoala.summaryai.service.review.EnjoyPrompt.PLACEMENT_HOME

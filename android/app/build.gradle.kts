@@ -223,6 +223,7 @@ dependencies {
     // RatingKit (Play In-App Review wrapper)
     implementation(project(":ratingkit"))
     implementation(project(":whatsnew"))
+    implementation(project(":update"))
     implementation(project(":enjoy"))
 }
 
