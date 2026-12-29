@@ -189,7 +189,10 @@ export default function RecordingDetailPage() {
   const botFailureReason = recordingBotFailureReason(recording);
 
   return (
-    <div className="flex h-full flex-col">
+    // Phones: the page grows and <main> scrolls it. A fixed h-full here let the tall
+    // header take all the height and squeezed the tab content (summary) to 0 px.
+    // md+: fixed height, so the header stays put and only the content scrolls.
+    <div className="flex min-h-full flex-col md:h-full">
       {/* Header: the heading of the minutes */}
       <div className="border-b border-border bg-card px-4 pb-4 pt-3 sm:px-8">
         <Link
