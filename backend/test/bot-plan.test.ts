@@ -87,10 +87,10 @@ describe('the plan limit', () => {
     expect(e.message).toContain('480');
     expect(e.message).not.toContain('free');
   });
-  it('near the limit the session is cut to what is left', async () => {
+  it('near the limit the session still gets the full ceiling (the bot stays to the end)', async () => {
     db.seed('bot_plan_purchases', planRow());
     used(450);
-    expect((await cap.checkBotMonthlyCap(U)).maxSessionSeconds).toBe(30 * 60);
+    expect((await cap.checkBotMonthlyCap(U)).maxSessionSeconds).toBe(240 * 60);
   });
   it('a bad BOT_PLAN_MONTHLY_CAP_MINUTES falls back to 480, never to no limit', () => {
     for (const bad of ['', '0', '-1', 'x']) { (config as any).BOT_PLAN_MONTHLY_CAP_MINUTES = bad; expect(cap.botPlanCapMinutes()).toBe(480); }
@@ -111,7 +111,7 @@ describe('paid profiles from before', () => {
     used(900);
     const d = await cap.checkBotMonthlyCap(U);
     expect(d).toMatchObject({ allowed: true, tier: 'unlimited' });
-    expect(d.maxSessionSeconds).toBeUndefined();
+    expect(d.maxSessionSeconds).toBe(240 * 60);
   });
   it('a subscription since the plan has a limit gets 480 once the plan is on, and no limit while it is off', async () => {
     profile('2026-12-20T00:00:00Z');

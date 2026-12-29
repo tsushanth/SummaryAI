@@ -55,6 +55,7 @@ import {
 } from '../types/meetings.js';
 import { getLiveInsights } from '../services/liveInsightsService.js';
 import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE, keepBotUsage } from '../services/botUsageCap.js';
+import { notifyRefused } from '../services/allowancePush.js';
 import { upcomingMeetingsFilter } from '../lib/meetingListFilter.js';
 import { botRunsOfMeeting, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
 import { deriveBotState } from '../services/meetingBotState.js';
@@ -1038,6 +1039,8 @@ meetingsWorkerRouter.post(
         .from('meetings')
         .update({ status: 'failed', error_message: capError.message })
         .eq('id', meetingId);
+      // The person is not in the app: tell them, with the way to more bot time (off unless BOT_ALLOWANCE_PUSH=on).
+      await notifyRefused(meeting.user_id ?? userId, meeting);
       res.json({ ok: true, skipped: true, reason: BOT_CAP_ERROR_CODE });
       return;
     }

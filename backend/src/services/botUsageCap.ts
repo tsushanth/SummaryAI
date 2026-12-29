@@ -2,8 +2,10 @@
  * Monthly meeting-bot allowance.
  *
  * Bot time is a metered resource, so a user may only have the bot in meetings for BOT_FREE_MONTHLY_CAP_MINUTES per calendar month
- * (UTC). The check runs BEFORE a bot is created (see the three RecallService.createBot call sites in routes/meetings.ts) and, when
- * the user is under the cap, also yields a per-session time limit so one long meeting cannot run far past what is left.
+ * (UTC). The check runs ONLY when a bot is about to join (see the RecallService.createBot call sites in routes/meetings.ts). A
+ * meeting the bot joins runs to its end (owner, 2026-12-28: no dropping off mid-meeting): the session limit is the same fixed
+ * ceiling for everyone (BOT_MAX_SESSION_MINUTES, default 240 = 4 h), never what is left of the allowance. Time past the
+ * allowance still counts, so the next meeting is refused. Exempt accounts (lib/botCapExempt.ts) have no ceiling.
  *
  * What counts as used: bot_runs rows of the user whose bot actually JOINED the call (joined_at set) during the current UTC month.
  * Minutes are joined_at -> left_at (the time in the call). bot_runs.duration_seconds is NOT used when both timestamps exist: for
@@ -49,8 +51,6 @@ export const DEFAULT_BOT_PLAN_CAP_MINUTES = 480;
 export const PLAN_LIMIT_FROM = '2026-12-15T00:00:00Z';
 /** Longest single bot session, in minutes, unless BOT_MAX_SESSION_MINUTES says otherwise. */
 export const DEFAULT_BOT_MAX_SESSION_MINUTES = 240;
-/** A session limit is never shorter than this, so a user with a minute left still gets a usable recording. */
-export const MIN_BOT_SESSION_MINUTES = 5;
 /** PostgREST returns at most this many rows per request. Hitting it is treated as "cap reached". */
 export const USAGE_ROW_LIMIT = 1000;
 
@@ -143,7 +143,7 @@ export interface BotCapDecision {
   remainingMinutes: number | null;
   /** ISO timestamp (start of next UTC month) when the allowance resets. */
   resetsAt: string;
-  /** Longest this session may run, in seconds. Undefined = no limit to send (exempt, paid, lookup failed, or limit switched off). */
+  /** Longest this session may run, in seconds: the fixed ceiling. Undefined = no limit to send (exempt, refused, or BOT_SESSION_LIMIT=off). */
   maxSessionSeconds?: number;
 }
 
@@ -244,22 +244,25 @@ export async function checkBotMonthlyCap(userId: string, now: Date = new Date())
     const base = { tier, capMinutes, resetsAt };
     const { seconds, truncated } = await usedSecondsThisMonth(userId, now, ceilingMinutes);
     const usedMinutes = truncated ? Math.max(capMinutes, Math.floor(seconds / 60)) : Math.floor(seconds / 60);
-    if (tier === 'unlimited') return { ...base, allowed: true, reason: 'paid', usedMinutes, remainingMinutes: null };
+    const ceiling = sessionCeiling(ceilingMinutes);
+    if (tier === 'unlimited') return { ...base, allowed: true, reason: 'paid', usedMinutes, remainingMinutes: null, ...ceiling };
 
     const remainingMinutes = Math.max(0, capMinutes - usedMinutes);
     if (usedMinutes >= capMinutes) return { ...base, allowed: false, reason: 'cap_reached', usedMinutes, remainingMinutes: 0 };
-    if ((config.BOT_SESSION_LIMIT ?? '').trim().toLowerCase() === 'off') {
-      return { ...base, allowed: true, reason: 'under_cap', usedMinutes, remainingMinutes };
-    }
-    // The session may run for what is left (never shorter than the floor, never longer than the ceiling).
-    const sessionMinutes = Math.min(ceilingMinutes, Math.max(remainingMinutes, MIN_BOT_SESSION_MINUTES));
-    return { ...base, allowed: true, reason: 'under_cap', usedMinutes, remainingMinutes, maxSessionSeconds: sessionMinutes * 60 };
+    // Under the allowance: the bot stays to the end of the meeting (up to the fixed ceiling), whatever is left.
+    return { ...base, allowed: true, reason: 'under_cap', usedMinutes, remainingMinutes, ...ceiling };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     console.error(`[BotCap] FAIL OPEN: usage lookup failed for user ${userId}, allowing the bot: ${message}`);
     reportAlert('bot_cap', 'BOT_CAP_LOOKUP_FAILED', { message }, 60 * 60_000);
-    return { ...free, allowed: true, reason: 'lookup_failed', usedMinutes: null, remainingMinutes: null };
+    return { ...free, allowed: true, reason: 'lookup_failed', usedMinutes: null, remainingMinutes: null, ...sessionCeiling(ceilingMinutes) };
   }
+}
+
+/** The fixed per-session ceiling (a runaway-bot backstop, not the allowance). BOT_SESSION_LIMIT=off sends none. */
+function sessionCeiling(ceilingMinutes: number): { maxSessionSeconds?: number } {
+  if ((config.BOT_SESSION_LIMIT ?? '').trim().toLowerCase() === 'off') return {};
+  return { maxSessionSeconds: ceilingMinutes * 60 };
 }
 
 export function botCapError(d: BotCapDecision): AppError {
