@@ -33,6 +33,13 @@ export interface AttendeeRecapEmailInput {
 export const RECAP_MAX_KEY_POINTS = 6;
 export const RECAP_MAX_ACTION_ITEMS = 10;
 
+/**
+ * Sender postal address for the footer (US CAN-SPAM). This is the business address already published on
+ * kreativekoala.llc (contact.html and the About page) and used by backend/scripts/lib/unsubscribe.mjs. Do not change it
+ * here without changing the published one.
+ */
+export const RECAP_POSTAL_ADDRESS = 'KreativeKoalaSolutions LLC, 5900 Balcones Drive STE 100, Austin, TX 78731, United States';
+
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
@@ -106,7 +113,8 @@ ${input.notesUrl ? `<tr><td style="padding:24px 0 0 0;"><a href="${esc(input.not
 <div style="border-top:1px solid #e5e7eb;padding-top:16px;font-size:12px;line-height:1.6;color:#6b7280;">
 ${esc(why)}<br>
 ${esc(optOut)} <a href="${esc(input.unsubscribeUrl)}" style="color:#4f46e5;text-decoration:underline;">${esc(optOutLink)}</a><br>
-<a href="${esc(base)}" style="color:#4f46e5;text-decoration:underline;">MeetingMind</a> &middot; ${esc(base.replace(/^https?:\/\//, ''))}
+<a href="${esc(base)}" style="color:#4f46e5;text-decoration:underline;">MeetingMind</a> &middot; ${esc(base.replace(/^https?:\/\//, ''))}<br>
+${esc(RECAP_POSTAL_ADDRESS)}
 </div></td></tr>
 </table></td></tr></table>
 </body></html>`;
@@ -126,6 +134,7 @@ ${esc(optOut)} <a href="${esc(input.unsubscribeUrl)}" style="color:#4f46e5;text-
     why,
     `${optOut} ${optOutLink}: ${input.unsubscribeUrl}`,
     `MeetingMind, ${base}`,
+    RECAP_POSTAL_ADDRESS,
   ];
   return { html, text: lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n' };
 }

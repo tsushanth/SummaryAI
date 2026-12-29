@@ -107,6 +107,9 @@ fun SettingsScreen(
             // In-meeting voice assistant on/off
             VoiceAssistantSection()
 
+            // Attendee recap email on/off: draws nothing unless the server switch is on for this account
+            AttendeeRecapSection()
+
             // Appearance Section
             SettingsSection(title = stringResource(R.string.appearance)) {
                 ThemeSelector(

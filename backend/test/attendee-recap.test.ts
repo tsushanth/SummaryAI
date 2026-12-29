@@ -29,7 +29,7 @@ import {
   type RecapContext,
   type RecapEmail,
 } from '../src/services/attendeeRecap.js';
-import { renderAttendeeRecapEmail, attendeeRecapSubject } from '../src/lib/attendeeRecapEmail.js';
+import { renderAttendeeRecapEmail, attendeeRecapSubject, RECAP_POSTAL_ADDRESS } from '../src/lib/attendeeRecapEmail.js';
 import { googleAttendees, graphAttendees } from '../src/services/attendeeRecapAdapters.js';
 import { hasAttendeeRecap } from '../src/config/featureFlags.js';
 
@@ -287,6 +287,9 @@ describe('template', () => {
     expect(text).toContain("Don't want meeting recaps from MeetingMind? Unsubscribe: https://api.test/u/1");
     expect(html).toContain('href="https://api.test/u/1"');
     expect(text).toContain('View the full notes: https://meetingmind.org/share/T');
+    // CAN-SPAM: the published business postal address is in both parts
+    expect(text.trim().split('\n').pop()).toBe(RECAP_POSTAL_ADDRESS);
+    expect(html).toContain('5900 Balcones Drive STE 100, Austin, TX 78731');
   });
   it('no notes link when none was made; refuses without an unsubscribe link', () => {
     expect(renderAttendeeRecapEmail({ ...base, notesUrl: null }).text).not.toContain('View the full notes');
