@@ -143,5 +143,5 @@ private fun shareUrl(context: Context, url: String) {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, url)
     }
-    context.startActivity(Intent.createChooser(intent, "Share link").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    context.startActivity(com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, "Share link"), context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 }

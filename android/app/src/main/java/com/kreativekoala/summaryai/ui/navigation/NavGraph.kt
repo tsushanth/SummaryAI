@@ -166,6 +166,8 @@ fun MeetingMindNavGraph(
     phoneEnabled: Boolean = false,
     // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
     calendarReturnPending: Boolean = false,
+    // A meeting link was shared into the app; Join Meeting opens and fills it in.
+    sharedLinkPending: Boolean = false,
     navController: NavHostController = rememberNavController()
 ) {
     // Only compute startDestination once on initial composition.
@@ -240,6 +242,12 @@ fun MeetingMindNavGraph(
     LaunchedEffect(calendarReturnPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
         if (calendarReturnPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
             navController.navigate(Screen.CalendarIntegration.route) { launchSingleTop = true }
+        }
+    }
+
+    LaunchedEffect(sharedLinkPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (sharedLinkPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.JoinMeeting.route) { launchSingleTop = true }
         }
     }
 
