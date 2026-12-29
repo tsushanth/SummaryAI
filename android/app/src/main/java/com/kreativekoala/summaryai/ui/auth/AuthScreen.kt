@@ -158,7 +158,7 @@ fun AuthScreen(
                     if (com.kreativekoala.summaryai.service.PlayServicesCheck.beforeGoogleSignIn(activity) { status, resolvable ->
                             com.kreativekoala.summaryai.FailureReporter.failure(
                                 flow = "google_sign_in",
-                                message = "Google Play services unavailable: status $status",
+                                message = "Google Play services unavailable: status $status", // i18n-ok (failure report)
                                 context = mapOf("gms_status" to status.toString(), "resolvable" to resolvable.toString())
                             )
                         }
