@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Вашият бот Meeting Mind чака да бъде допуснат в %1$s.</string>
     <string name="bot_push_waiting_body_generic">Вашият бот Meeting Mind чака да бъде допуснат във вашата среща.</string>
     <string name="zoom_no_passcode_warning">Тази връзка за Zoom няма парола. Ако срещата изисква такава, ботът не може да се присъедини. Копирайте връзката за покана, която съдържа паролата.</string>
+    <string name="bot_allowance_refused_body">Използвахте минутите на бота за срещи за този месец, затова ботът не се присъедини към %1$s. Надградете за повече време на бота.</string>
+    <string name="bot_allowance_warn80_body">Използвахте 80%% от минутите на бота за срещи за този месец (%1$d от %2$d). Надградете за повече време на бота.</string>
+    <string name="bot_allowance_upgrade">Надграждане</string>
 </resources>

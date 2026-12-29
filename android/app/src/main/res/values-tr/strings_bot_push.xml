@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Meeting Mind botunuz %1$s toplantısına kabul edilmeyi bekliyor.</string>
     <string name="bot_push_waiting_body_generic">Meeting Mind botunuz toplantınıza kabul edilmeyi bekliyor.</string>
     <string name="zoom_no_passcode_warning">Bu Zoom bağlantısında parola yok. Toplantı parola istiyorsa bot katılamaz. Parolayı içeren davet bağlantısını kopyalayın.</string>
+    <string name="bot_allowance_refused_body">Bu ayın toplantı botu dakikalarını kullandınız, bu nedenle bot %1$s toplantısına katılmadı. Daha fazla bot süresi için yükseltin.</string>
+    <string name="bot_allowance_warn80_body">Bu ayın toplantı botu dakikalarının %%80\'ini kullandınız (%1$d / %2$d). Daha fazla bot süresi için yükseltin.</string>
+    <string name="bot_allowance_upgrade">Yükselt</string>
 </resources>

@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">روبوت Meeting Mind ينتظر السماح له بالدخول إلى %1$s.</string>
     <string name="bot_push_waiting_body_generic">روبوت Meeting Mind ينتظر السماح له بالدخول إلى اجتماعك.</string>
     <string name="zoom_no_passcode_warning">رابط Zoom هذا لا يحتوي على رمز مرور. إذا كان الاجتماع يتطلب رمزًا، فلن يتمكن الروبوت من الانضمام. انسخ رابط الدعوة الذي يتضمن رمز المرور.</string>
+    <string name="bot_allowance_refused_body">لقد استهلكت دقائق روبوت الاجتماعات لهذا الشهر، لذا لم ينضم الروبوت إلى %1$s. قم بالترقية للحصول على وقت إضافي للروبوت.</string>
+    <string name="bot_allowance_warn80_body">لقد استخدمت 80%% من دقائق روبوت الاجتماعات لهذا الشهر (%1$d من %2$d). قم بالترقية للحصول على وقت إضافي للروبوت.</string>
+    <string name="bot_allowance_upgrade">ترقية</string>
 </resources>

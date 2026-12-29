@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Jūsų Meeting Mind robotas laukia, kol bus įleistas į %1$s.</string>
     <string name="bot_push_waiting_body_generic">Jūsų Meeting Mind robotas laukia, kol bus įleistas į jūsų susitikimą.</string>
     <string name="zoom_no_passcode_warning">Šioje Zoom nuorodoje nėra slaptažodžio. Jei susitikimui jo reikia, robotas negalės prisijungti. Nukopijuokite kvietimo nuorodą su slaptažodžiu.</string>
+    <string name="bot_allowance_refused_body">Išnaudojote šio mėnesio susitikimų roboto minutes, todėl robotas neprisijungė prie %1$s. Atnaujinkite planą, kad gautumėte daugiau roboto laiko.</string>
+    <string name="bot_allowance_warn80_body">Išnaudojote 80 %% šio mėnesio susitikimų roboto minučių (%1$d iš %2$d). Atnaujinkite planą, kad gautumėte daugiau roboto laiko.</string>
+    <string name="bot_allowance_upgrade">Atnaujinti</string>
 </resources>

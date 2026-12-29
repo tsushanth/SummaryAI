@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Boti juaj Meeting Mind po pret të pranohet në %1$s.</string>
     <string name="bot_push_waiting_body_generic">Boti juaj Meeting Mind po pret të pranohet në takimin tuaj.</string>
     <string name="zoom_no_passcode_warning">Kjo lidhje Zoom nuk ka kod kalimi. Nëse takimi kërkon një, boti nuk mund të bashkohet. Kopjoni lidhjen e ftesës që përmban kodin.</string>
+    <string name="bot_allowance_refused_body">Keni përdorur minutat e botit të takimeve për këtë muaj, prandaj boti nuk iu bashkua %1$s. Përmirësoni planin për më shumë kohë boti.</string>
+    <string name="bot_allowance_warn80_body">Keni përdorur 80%% të minutave të botit të takimeve për këtë muaj (%1$d nga %2$d). Përmirësoni planin për më shumë kohë boti.</string>
+    <string name="bot_allowance_upgrade">Përmirëso</string>
 </resources>

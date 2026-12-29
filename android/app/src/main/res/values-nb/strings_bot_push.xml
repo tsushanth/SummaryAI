@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Meeting Mind-boten din venter på å bli sluppet inn i %1$s.</string>
     <string name="bot_push_waiting_body_generic">Meeting Mind-boten din venter på å bli sluppet inn i møtet ditt.</string>
     <string name="zoom_no_passcode_warning">Denne Zoom-lenken har ingen passkode. Hvis møtet krever en, kan ikke boten bli med. Kopier invitasjonslenken som inneholder passkoden.</string>
+    <string name="bot_allowance_refused_body">Du har brukt opp denne månedens møtebotminutter, så boten ble ikke med i %1$s. Oppgrader for mer bottid.</string>
+    <string name="bot_allowance_warn80_body">Du har brukt 80 %% av denne månedens møtebotminutter (%1$d av %2$d). Oppgrader for mer bottid.</string>
+    <string name="bot_allowance_upgrade">Oppgrader</string>
 </resources>

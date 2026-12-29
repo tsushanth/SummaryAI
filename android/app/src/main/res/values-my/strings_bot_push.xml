@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">သင့် Meeting Mind ဘော့သည် %1$s သို့ ဝင်ခွင့်ကို စောင့်နေသည်။</string>
     <string name="bot_push_waiting_body_generic">သင့် Meeting Mind ဘော့သည် သင့်အစည်းအဝေးသို့ ဝင်ခွင့်ကို စောင့်နေသည်။</string>
     <string name="zoom_no_passcode_warning">ဤ Zoom လင့်ခ်တွင် လျှို့ဝှက်ကုဒ် မပါပါ။ အစည်းအဝေးက လိုအပ်ပါက ဘော့ ဝင်ရောက်နိုင်မည် မဟုတ်ပါ။ လျှို့ဝှက်ကုဒ်ပါသော ဖိတ်ကြားလင့်ခ်ကို ကူးယူပါ။</string>
+    <string name="bot_allowance_refused_body">ဤလအတွက် အစည်းအဝေးဘော့ မိနစ်များကို သုံးပြီးသွားသောကြောင့် ဘော့သည် %1$s သို့ မဝင်ရောက်ခဲ့ပါ။ ဘော့အချိန် ပိုရရန် အဆင့်မြှင့်ပါ။</string>
+    <string name="bot_allowance_warn80_body">ဤလအတွက် အစည်းအဝေးဘော့ မိနစ်များ၏ 80%% ကို သုံးပြီးပါပြီ (%1$d / %2$d)။ ဘော့အချိန် ပိုရရန် အဆင့်မြှင့်ပါ။</string>
+    <string name="bot_allowance_upgrade">အဆင့်မြှင့်ရန်</string>
 </resources>

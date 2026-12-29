@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">הבוט של Meeting Mind מחכה לאישור כניסה אל %1$s.</string>
     <string name="bot_push_waiting_body_generic">הבוט של Meeting Mind מחכה לאישור כניסה לפגישה שלכם.</string>
     <string name="zoom_no_passcode_warning">בקישור Zoom הזה אין קוד גישה. אם הפגישה דורשת קוד, הבוט לא יוכל להצטרף. העתיקו את קישור ההזמנה שכולל את הקוד.</string>
+    <string name="bot_allowance_refused_body">ניצלת את דקות בוט הפגישות של החודש, ולכן הבוט לא הצטרף אל %1$s. אפשר לשדרג כדי לקבל עוד זמן בוט.</string>
+    <string name="bot_allowance_warn80_body">ניצלת 80%% מדקות בוט הפגישות של החודש (%1$d מתוך %2$d). אפשר לשדרג כדי לקבל עוד זמן בוט.</string>
+    <string name="bot_allowance_upgrade">שדרוג</string>
 </resources>

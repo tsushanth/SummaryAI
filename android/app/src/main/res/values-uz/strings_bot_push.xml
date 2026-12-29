@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Meeting Mind botingiz %1$s uchrashuviga kiritilishini kutmoqda.</string>
     <string name="bot_push_waiting_body_generic">Meeting Mind botingiz uchrashuvingizga kiritilishini kutmoqda.</string>
     <string name="zoom_no_passcode_warning">Bu Zoom havolasida parol yo’q. Agar uchrashuvga parol kerak bo’lsa, bot qo’shila olmaydi. Parol bor taklif havolasidan nusxa oling.</string>
+    <string name="bot_allowance_refused_body">Bu oylik uchrashuv boti daqiqalarini ishlatib bo‘ldingiz, shuning uchun bot %1$s uchrashuviga qo‘shilmadi. Ko‘proq bot vaqti uchun tarifni yangilang.</string>
+    <string name="bot_allowance_warn80_body">Bu oylik uchrashuv boti daqiqalarining 80%% qismini ishlatdingiz (%1$d / %2$d). Ko‘proq bot vaqti uchun tarifni yangilang.</string>
+    <string name="bot_allowance_upgrade">Yangilash</string>
 </resources>

@@ -40,6 +40,7 @@ fun BotPlanSection(viewModel: BotPlanViewModel) {
             BotPlanOfferDialog(
                 allowance = allowance,
                 price = price,
+                usedUp = allowance.usedUp,
                 trial = state.trial,
                 busy = state.busy,
                 onBuy = { activity?.let(viewModel::buy) },
@@ -96,6 +97,8 @@ internal fun BotPlanOfferDialog(
     onBuy: () -> Unit,
     onDismiss: () -> Unit,
     trial: WinbackOffer.Terms? = null,
+    /** False when opened from the 80% notification, before the limit: the used-up line is left out. */
+    usedUp: Boolean = true,
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -107,7 +110,7 @@ internal fun BotPlanOfferDialog(
                 modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text(usedUpText(allowance))
+                if (usedUp) Text(usedUpText(allowance))
                 Text(stringResource(R.string.bot_plan_includes, allowance.planMinutes, allowance.freeMinutes))
                 Text(stringResource(R.string.bot_plan_still_free))
                 // The win-back terms: the free days, the price after them, that the card is charged unless cancelled, how to cancel.

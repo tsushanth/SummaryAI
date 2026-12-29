@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Meeting Mind ботыңыз %1$s кездесуіне кіргізуді күтуде.</string>
     <string name="bot_push_waiting_body_generic">Meeting Mind ботыңыз кездесуіңізге кіргізуді күтуде.</string>
     <string name="zoom_no_passcode_warning">Бұл Zoom сілтемесінде құпия код жоқ. Кездесуге ол қажет болса, бот қосыла алмайды. Құпия коды бар шақыру сілтемесін көшіріңіз.</string>
+    <string name="bot_allowance_refused_body">Осы айдағы кездесу боты минуттарын пайдаланып қойдыңыз, сондықтан бот %1$s кездесуіне қосылмады. Көбірек бот уақыты үшін жоспарды жаңартыңыз.</string>
+    <string name="bot_allowance_warn80_body">Осы айдағы кездесу боты минуттарының 80%%-ын пайдаландыңыз (%1$d / %2$d). Көбірек бот уақыты үшін жоспарды жаңартыңыз.</string>
+    <string name="bot_allowance_upgrade">Жаңарту</string>
 </resources>

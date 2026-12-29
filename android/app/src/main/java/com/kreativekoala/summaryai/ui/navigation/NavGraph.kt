@@ -160,6 +160,9 @@ fun MeetingMindNavGraph(
     // A tap on a meeting-bot notification: open that recording once signed in; consumed once.
     openRecordingId: String? = null,
     onOpenRecordingHandled: () -> Unit = {},
+    // A tap on a bot-allowance notification: open Join Meeting, whose bot plan section opens the offer; consumed once.
+    openBotPlanRequested: Boolean = false,
+    onOpenBotPlanHandled: () -> Unit = {},
     phoneEnabled: Boolean = false,
     // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
     calendarReturnPending: Boolean = false,
@@ -245,6 +248,13 @@ fun MeetingMindNavGraph(
         if (graphReady && isAuthenticated && hasCompletedOnboarding) {
             navController.navigate(Screen.RecordingDetail.createRoute(id)) { launchSingleTop = true }
             onOpenRecordingHandled()
+        }
+    }
+
+    LaunchedEffect(openBotPlanRequested, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (openBotPlanRequested && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.JoinMeeting.route) { launchSingleTop = true }
+            onOpenBotPlanHandled()
         }
     }
 

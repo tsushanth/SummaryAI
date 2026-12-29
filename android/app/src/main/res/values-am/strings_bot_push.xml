@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">የእርስዎ Meeting Mind ቦት ወደ %1$s ለመግባት እየጠበቀ ነው።</string>
     <string name="bot_push_waiting_body_generic">የእርስዎ Meeting Mind ቦት ወደ ስብሰባዎ ለመግባት እየጠበቀ ነው።</string>
     <string name="zoom_no_passcode_warning">ይህ የZoom አገናኝ የይለፍ ኮድ የለውም። ስብሰባው የሚያስፈልገው ከሆነ ቦቱ መቀላቀል አይችልም። የይለፍ ኮዱን የያዘውን የግብዣ አገናኝ ይቅዱ።</string>
+    <string name="bot_allowance_refused_body">የዚህን ወር የስብሰባ ቦት ደቂቃዎች ጨርሰዋል፣ ስለዚህ ቦቱ %1$s ላይ አልተቀላቀለም። ለተጨማሪ የቦት ጊዜ ያሻሽሉ።</string>
+    <string name="bot_allowance_warn80_body">የዚህን ወር የስብሰባ ቦት ደቂቃዎች 80%% ተጠቅመዋል (%1$d / %2$d)። ለተጨማሪ የቦት ጊዜ ያሻሽሉ።</string>
+    <string name="bot_allowance_upgrade">አሻሽል</string>
 </resources>

@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">Zure Meeting Mind bota %1$s bileran onartzeko zain dago.</string>
     <string name="bot_push_waiting_body_generic">Zure Meeting Mind bota zure bileran onartzeko zain dago.</string>
     <string name="zoom_no_passcode_warning">Zoom esteka honek ez du pasakoderik. Bilerak behar badu, botak ezin izango du sartu. Kopiatu pasakodea duen gonbidapen-esteka.</string>
+    <string name="bot_allowance_refused_body">Hilabete honetako bilera-botaren minutuak erabili dituzu; beraz, bota ez da %1$s bilerara sartu. Hobetu plana bot-denbora gehiago izateko.</string>
+    <string name="bot_allowance_warn80_body">Hilabete honetako bilera-botaren minutuen %%80 erabili duzu (%1$d / %2$d). Hobetu plana bot-denbora gehiago izateko.</string>
+    <string name="bot_allowance_upgrade">Hobetu</string>
 </resources>

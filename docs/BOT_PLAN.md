@@ -35,6 +35,10 @@ bot time. Paid profiles from before 2026-12-15 keep bot time without a limit; la
 
 `activation_events`, names `bot_plan_step` and `next_meeting_step`, the step in `props.step`, one person = one `user_id`.
 
+The bot-allowance notifications (Android, FCM type `bot_allowance`) add two `bot_plan_step` steps: `push_shown` (props `kind` =
+`refused` | `warn80`) when the phone shows one, and `push_tapped` (props `kind`, `via` = `upgrade` | `body`) when it opens the
+app. The offer they open counts as `offer_shown` with `source` = `push_refused` | `push_warn80`.
+
 ```sql
 -- Plan: people per step, last 30 days. Share who buy = bought / offer_shown.
 select props->>'step' as step, count(distinct user_id) as people, count(*) as times

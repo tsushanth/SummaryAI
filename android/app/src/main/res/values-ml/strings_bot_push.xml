@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">നിങ്ങളുടെ Meeting Mind ബോട്ട് %1$s ലേക്ക് പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു.</string>
     <string name="bot_push_waiting_body_generic">നിങ്ങളുടെ Meeting Mind ബോട്ട് നിങ്ങളുടെ മീറ്റിംഗിലേക്ക് പ്രവേശനത്തിനായി കാത്തിരിക്കുന്നു.</string>
     <string name="zoom_no_passcode_warning">ഈ Zoom ലിങ്കിൽ പാസ്‌കോഡ് ഇല്ല. മീറ്റിംഗിന് അത് ആവശ്യമെങ്കിൽ ബോട്ടിന് ചേരാനാവില്ല. പാസ്‌കോഡ് ഉൾപ്പെടുന്ന ക്ഷണ ലിങ്ക് പകർത്തുക.</string>
+    <string name="bot_allowance_refused_body">ഈ മാസത്തെ മീറ്റിംഗ് ബോട്ട് മിനിറ്റുകൾ നിങ്ങൾ ഉപയോഗിച്ചുതീർത്തു, അതിനാൽ ബോട്ട് %1$s ൽ ചേർന്നില്ല. കൂടുതൽ ബോട്ട് സമയത്തിനായി അപ്‌ഗ്രേഡ് ചെയ്യുക.</string>
+    <string name="bot_allowance_warn80_body">ഈ മാസത്തെ മീറ്റിംഗ് ബോട്ട് മിനിറ്റുകളുടെ 80%% നിങ്ങൾ ഉപയോഗിച്ചു (%1$d / %2$d). കൂടുതൽ ബോട്ട് സമയത്തിനായി അപ്‌ഗ്രേഡ് ചെയ്യുക.</string>
+    <string name="bot_allowance_upgrade">അപ്‌ഗ്രേഡ്</string>
 </resources>

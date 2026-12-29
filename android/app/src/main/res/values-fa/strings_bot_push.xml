@@ -5,4 +5,7 @@
     <string name="bot_push_waiting_body">ربات Meeting Mind شما منتظر است تا به %1$s راه داده شود.</string>
     <string name="bot_push_waiting_body_generic">ربات Meeting Mind شما منتظر است تا به جلسه‌تان راه داده شود.</string>
     <string name="zoom_no_passcode_warning">این پیوند Zoom رمز عبور ندارد. اگر جلسه رمز بخواهد، ربات نمی‌تواند وارد شود. پیوند دعوتی را که رمز عبور دارد کپی کنید.</string>
+    <string name="bot_allowance_refused_body">دقیقه‌های ربات جلسه این ماه را مصرف کرده‌اید، بنابراین ربات به %1$s نپیوست. برای زمان بیشتر ربات، ارتقا دهید.</string>
+    <string name="bot_allowance_warn80_body">۸۰٪ از دقیقه‌های ربات جلسه این ماه را مصرف کرده‌اید (%1$d از %2$d). برای زمان بیشتر ربات، ارتقا دهید.</string>
+    <string name="bot_allowance_upgrade">ارتقا</string>
 </resources>

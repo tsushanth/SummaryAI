@@ -6,6 +6,8 @@ import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.data.api.BotAllowance
 import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.data.repository.PlanConfirmation
+import com.kreativekoala.summaryai.push.BotPlanOfferRequests
+import com.kreativekoala.summaryai.push.BotPushNotifications
 import com.kreativekoala.summaryai.service.BotPlanPurchases
 import com.kreativekoala.summaryai.service.StoreAnswer
 import com.kreativekoala.summaryai.service.WinbackOffer
@@ -13,6 +15,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -43,6 +46,7 @@ data class BotPlanUiState(
 class BotPlanViewModel @Inject constructor(
     private val source: BotAllowanceSource,
     private val purchases: BotPlanPurchases,
+    private val requests: BotPlanOfferRequests = BotPlanOfferRequests(),
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(BotPlanUiState())
     val uiState: StateFlow<BotPlanUiState> = _uiState.asStateFlow()
@@ -53,6 +57,26 @@ class BotPlanViewModel @Inject constructor(
 
     init {
         viewModelScope.launch { purchases.answers.collect(::onStoreAnswer) }
+        // A tap on a bot-allowance notification, before this screen opened or while it is open.
+        viewModelScope.launch {
+            requests.pending.filterNotNull().collect {
+                val kind = requests.take() ?: return@collect
+                launch { offerFromPush(kind) }
+            }
+        }
+    }
+
+    /**
+     * Opened from a bot-allowance notification. At the limit this is the same offer as after a refused join; where the plan
+     * cannot be bought the screen stays as it is today (the used-up line, no offer). The 80% warning also offers the plan
+     * before the limit, to free accounts only, without the used-up line.
+     */
+    private suspend fun offerFromPush(kind: String) {
+        load(priceWithMinutesLeft = kind == BotPushNotifications.KIND_WARN80)
+        val state = _uiState.value
+        val allowance = state.allowance ?: return
+        val early = kind == BotPushNotifications.KIND_WARN80 && allowance.enabled && allowance.isFree && !allowance.usedUp && state.price != null
+        if (state.canOffer || early) showOffer("push_$kind")
     }
 
     /** The Join Meeting screen came up. */
@@ -100,7 +124,7 @@ class BotPlanViewModel @Inject constructor(
         }
     }
 
-    private suspend fun load() {
+    private suspend fun load(priceWithMinutesLeft: Boolean = false) {
         val allowance = source.allowance()
         _uiState.update { it.copy(allowance = allowance) }
         if (allowance?.enabled != true || !allowance.isFree) return limitSeen(allowance)
@@ -114,6 +138,9 @@ class BotPlanViewModel @Inject constructor(
                 _uiState.update { it.copy(allowance = confirmed.allowance) }
                 return limitSeen(confirmed.allowance)
             }
+        }
+        if (!allowance.usedUp && priceWithMinutesLeft) {
+            _uiState.update { it.copy(price = allowance.productId?.let { id -> purchases.price(id) }) }
         }
         if (allowance.usedUp) {
             val productId = allowance.productId
