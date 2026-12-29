@@ -48,12 +48,15 @@ class MeetingMindApplication : Application() {
         // Play In-App Review (RatingKit): when it asks is decided in ReviewAsk
         ReviewAsk.init(this)
 
-        // "Update available / What's new" card from the per-app changelog feed (RatingKit-Android :whatsnew).
-        com.kreativekoala.whatsnew.WhatsNew.init(
-            this,
-            com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_launcher_foreground)
-        )
-        com.kreativekoala.whatsnew.WhatsNew.setEventListener { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) }
+        // In-app updates (RatingKit-Android :update): Play's update dialog at a calm moment (a new summary seen, then back on the
+        // recordings list), behind the remote flag kreativekoala.llc/app-flags/<pkg>.json (missing = off), and the "Update
+        // available / What's new" card from the per-app changelog feed (:whatsnew, started here). InAppUpdate owns WhatsNew's
+        // listener; whatsnew_* and update_prompt_shown, ... (version codes and surface only) go to Firebase Analytics.
+        com.kreativekoala.update.InAppUpdate.init(this, com.kreativekoala.update.InAppUpdate.Config(
+            whatsNewConfig = com.kreativekoala.whatsnew.WhatsNew.Config(notificationSmallIcon = R.drawable.ic_launcher_foreground),
+            whatsNewListener = { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) },
+            analytics = { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) },
+        ))
 
         // "Enjoying Meeting Mind?" (RatingKit-Android :enjoy): feedback only, never decides whether Play's review card shows.
         // Answers go to kreativekoala.llc/api/feedback (HttpSink: package, version, locale, answer, optional text, placement).

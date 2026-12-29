@@ -44,6 +44,8 @@ object ReviewAsk {
             // The same success moment makes "Enjoying Meeting Mind?" eligible for this session (library rule: any finished action).
             activity?.let { Enjoy.recordSuccess(it, "summary_ready") }
             RatingKit.trackAction(activity)
+            // Calm moment for Play's update dialog: only marks it; the next return to the recordings list may use it.
+            com.kreativekoala.update.InAppUpdate.noteCalmMoment()
         } else {
             RatingKit.askIfPending(activity)
         }
