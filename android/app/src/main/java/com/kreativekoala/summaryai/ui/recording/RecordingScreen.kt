@@ -94,12 +94,19 @@ fun RecordingScreen(
     }
 
     var micDenied by rememberSaveable { mutableStateOf(false) }
+    val micContext = androidx.compose.ui.platform.LocalContext.current
+    // Android stops showing the microphone dialog after "Don't ask again" (or a second refusal on Android 11+); asking
+    // again then answers "denied" at once, so "Grant permission" looked dead. Say where to turn it back on.
+    var micBlockedNotice by remember { mutableStateOf(0) }
 
     // Permission handling. A grant that answers a record tap starts the recording (the view model remembers the tap);
     // the separate "Grant permission" button only allows the microphone.
     val microphonePermission = rememberPermissionState(Manifest.permission.RECORD_AUDIO) { granted ->
         viewModel.onMicPermission(granted)
         micDenied = !granted
+        if (com.kreativekoala.summaryai.ui.components.TapFeedback.permissionRefusedForGood(micContext, Manifest.permission.RECORD_AUDIO, granted)) {
+            micBlockedNotice++
+        }
     }
 
     // Android 13+: the "summary is ready" push needs this permission. Asked once, at the first Stop (not at launch).
@@ -132,7 +139,13 @@ fun RecordingScreen(
             fileNotifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
-    val openPicker: () -> Unit = { runCatching { pickFile.launch(arrayOf("audio/*", "video/*")) } }
+    val openPicker: () -> Unit = {
+        runCatching { pickFile.launch(arrayOf("audio/*", "video/*")) }.onFailure { e ->
+            // No document picker on this phone (some managed or stripped-down devices): say so instead of doing nothing.
+            com.kreativekoala.summaryai.ui.components.TapFeedback.show(notifContext, R.string.tap_no_file_picker)
+            com.kreativekoala.summaryai.FailureReporter.failure("file_picker", e, message = "File picker did not open") // i18n-ok: failure report
+        }
+    }
 
     // A file shared to the app from another one (MainActivity, ACTION_SEND): taken once nothing else is running.
     val sharedUri by com.kreativekoala.summaryai.service.SharedFileInbox.uri.collectAsState()
@@ -166,6 +179,15 @@ fun RecordingScreen(
             ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
+        }
+    }
+
+    val micBlockedText = stringResource(R.string.tap_mic_blocked)
+    val settingsLabel = stringResource(R.string.settings)
+    LaunchedEffect(micBlockedNotice) {
+        if (micBlockedNotice > 0) {
+            val result = snackbarHostState.showSnackbar(micBlockedText, actionLabel = settingsLabel, duration = SnackbarDuration.Long)
+            if (result == SnackbarResult.ActionPerformed) com.kreativekoala.summaryai.ui.components.TapFeedback.openAppSettings(micContext)
         }
     }
 

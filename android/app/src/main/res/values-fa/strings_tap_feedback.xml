@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">هیچ برنامه‌ای در این گوشی نمی‌تواند این پیوند را باز کند.</string>
+    <string name="tap_help_unavailable">صفحه‌های راهنما هنوز آماده نیستند. برای پرسیدن هر سؤالی، روی «ارسال بازخورد» بزنید.</string>
+    <string name="tap_feedback_unavailable">فرم بازخورد اکنون باز نمی‌شود. لطفاً بعداً دوباره امتحان کنید.</string>
+    <string name="tap_subscription_page_unavailable">Google Play باز نشد. برای مدیریت اشتراک، برنامه Play Store را باز کنید.</string>
+    <string name="tap_mic_blocked">دسترسی به میکروفون برای Meeting Mind خاموش است. برای ضبط، آن را در تنظیمات مجاز کنید.</string>
+    <string name="tap_no_file_picker">هیچ برنامه‌ای در این گوشی نمی‌تواند فایل انتخاب کند.</string>
+    <string name="tap_playback_failed">پخش صدا ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="tap_recordings_load_failed">بارگیری ضبط‌های شما ممکن نشد</string>
+    <string name="tap_todos_load_failed">بارگیری کارهای شما ممکن نشد</string>
+    <string name="tap_search_failed">اکنون جستجو ممکن نیست</string>
+    <string name="tap_load_failed_hint">اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
+    <string name="tap_finish_recording_first">ابتدا ضبط فعلی را تمام کنید، سپس دوباره بارگذاری را امتحان کنید.</string>
+    <string name="tap_favorite_failed">به‌روزرسانی علاقه‌مندی‌ها ممکن نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
+</resources>

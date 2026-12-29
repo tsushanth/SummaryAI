@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">這支手機上沒有可以開啟這個連結的應用程式。</string>
+    <string name="tap_help_unavailable">說明頁面尚未準備好。點選「傳送意見回饋」，有任何問題都可以問我們。</string>
+    <string name="tap_feedback_unavailable">目前無法開啟意見回饋表單，請稍後再試。</string>
+    <string name="tap_subscription_page_unavailable">無法開啟 Google Play。請開啟 Play Store 應用程式來管理你的訂閱。</string>
+    <string name="tap_mic_blocked">Meeting Mind 的麥克風權限已關閉。請在「設定」中允許，才能錄音。</string>
+    <string name="tap_no_file_picker">這支手機上沒有可以選取檔案的應用程式。</string>
+    <string name="tap_playback_failed">無法播放音訊。請檢查網路連線後再試一次。</string>
+    <string name="tap_recordings_load_failed">無法載入你的錄音</string>
+    <string name="tap_todos_load_failed">無法載入你的待辦事項</string>
+    <string name="tap_search_failed">目前無法搜尋</string>
+    <string name="tap_load_failed_hint">請檢查網路連線後再試一次。</string>
+    <string name="tap_finish_recording_first">請先結束目前的錄音，再重新上傳。</string>
+    <string name="tap_favorite_failed">無法更新我的最愛。請檢查網路連線後再試一次。</string>
+</resources>

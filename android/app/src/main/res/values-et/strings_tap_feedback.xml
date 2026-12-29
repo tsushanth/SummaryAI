@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Sellel telefonil pole rakendust, mis saaks selle lingi avada.</string>
+    <string name="tap_help_unavailable">Spikrilehed pole veel valmis. Puuduta Saada tagasisidet, et meilt midagi küsida.</string>
+    <string name="tap_feedback_unavailable">Tagasisidevormi ei saa praegu avada. Proovi hiljem uuesti.</string>
+    <string name="tap_subscription_page_unavailable">Google Playd ei saanud avada. Tellimuse haldamiseks ava rakendus Play Store.</string>
+    <string name="tap_mic_blocked">Meeting Mindil on mikrofoni juurdepääs välja lülitatud. Salvestamiseks luba see seadetes.</string>
+    <string name="tap_no_file_picker">Sellel telefonil pole rakendust, mis saaks faili valida.</string>
+    <string name="tap_playback_failed">Heli esitamine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="tap_recordings_load_failed">Salvestisi ei saanud laadida</string>
+    <string name="tap_todos_load_failed">Tegevusi ei saanud laadida</string>
+    <string name="tap_search_failed">Praegu ei saa otsida</string>
+    <string name="tap_load_failed_hint">Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="tap_finish_recording_first">Lõpeta kõigepealt praegune salvestus ja proovi siis uuesti üles laadida.</string>
+    <string name="tap_favorite_failed">Lemmikuid ei saanud värskendada. Kontrolli ühendust ja proovi uuesti.</string>
+</resources>

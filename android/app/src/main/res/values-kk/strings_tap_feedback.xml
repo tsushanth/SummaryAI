@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Бұл телефондағы ешбір қолданба бұл сілтемені аша алмайды.</string>
+    <string name="tap_help_unavailable">Анықтама беттері әлі дайын емес. Бізден бірдеңе сұрау үшін Пікір жіберу түймесін түртіңіз.</string>
+    <string name="tap_feedback_unavailable">Пікір пішіні қазір ашылмайды. Кейінірек қайталап көріңіз.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ашылмады. Жазылымды басқару үшін Play Store қолданбасын ашыңыз.</string>
+    <string name="tap_mic_blocked">Meeting Mind үшін микрофонға қолжетімділік өшірулі. Жазу үшін оны Параметрлерде рұқсат етіңіз.</string>
+    <string name="tap_no_file_picker">Бұл телефондағы ешбір қолданба файл таңдай алмайды.</string>
+    <string name="tap_playback_failed">Аудионы ойнату мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="tap_recordings_load_failed">Жазбаларыңыз жүктелмеді</string>
+    <string name="tap_todos_load_failed">Әрекет тармақтарыңыз жүктелмеді</string>
+    <string name="tap_search_failed">Қазір іздеу мүмкін емес</string>
+    <string name="tap_load_failed_hint">Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="tap_finish_recording_first">Алдымен ағымдағы жазбаны аяқтаңыз, содан кейін жүктеп салуды қайталаңыз.</string>
+    <string name="tap_favorite_failed">Таңдаулыларды жаңарту мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+</resources>

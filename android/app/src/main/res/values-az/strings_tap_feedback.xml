@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Bu telefonda bu linki aça bilən tətbiq yoxdur.</string>
+    <string name="tap_help_unavailable">Kömək səhifələri hələ hazır deyil. Bizdən nəyisə soruşmaq üçün Rəy göndər düyməsinə toxunun.</string>
+    <string name="tap_feedback_unavailable">Rəy forması hazırda açılmır. Bir az sonra yenidən cəhd edin.</string>
+    <string name="tap_subscription_page_unavailable">Google Play açılmadı. Abunəliyi idarə etmək üçün Play Store tətbiqini açın.</string>
+    <string name="tap_mic_blocked">Meeting Mind üçün mikrofon girişi söndürülüb. Yazmaq üçün Parametrlərdə icazə verin.</string>
+    <string name="tap_no_file_picker">Bu telefonda fayl seçə bilən tətbiq yoxdur.</string>
+    <string name="tap_playback_failed">Audio oxudula bilmədi. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="tap_recordings_load_failed">Yazılarınız yüklənmədi</string>
+    <string name="tap_todos_load_failed">Tapşırıqlarınız yüklənmədi</string>
+    <string name="tap_search_failed">Hazırda axtarış mümkün olmadı</string>
+    <string name="tap_load_failed_hint">Bağlantını yoxlayıb yenidən cəhd edin.</string>
+    <string name="tap_finish_recording_first">Əvvəlcə cari yazını bitirin, sonra yükləməni yenidən cəhd edin.</string>
+    <string name="tap_favorite_failed">Sevimlilər yenilənmədi. Bağlantını yoxlayıb yenidən cəhd edin.</string>
+</resources>

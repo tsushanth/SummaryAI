@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Tidak ada aplikasi di ponsel ini yang dapat membuka tautan ini.</string>
+    <string name="tap_help_unavailable">Halaman bantuan belum siap. Ketuk Kirim masukan untuk bertanya apa saja kepada kami.</string>
+    <string name="tap_feedback_unavailable">Formulir masukan tidak dapat dibuka saat ini. Coba lagi nanti.</string>
+    <string name="tap_subscription_page_unavailable">Tidak dapat membuka Google Play. Buka aplikasi Play Store untuk mengelola langganan Anda.</string>
+    <string name="tap_mic_blocked">Akses mikrofon dimatikan untuk Meeting Mind. Izinkan di Setelan untuk merekam.</string>
+    <string name="tap_no_file_picker">Tidak ada aplikasi di ponsel ini yang dapat memilih file.</string>
+    <string name="tap_playback_failed">Tidak dapat memutar audio. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="tap_recordings_load_failed">Tidak dapat memuat rekaman Anda</string>
+    <string name="tap_todos_load_failed">Tidak dapat memuat item tindakan Anda</string>
+    <string name="tap_search_failed">Tidak dapat mencari saat ini</string>
+    <string name="tap_load_failed_hint">Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="tap_finish_recording_first">Selesaikan rekaman saat ini dulu, lalu coba unggah lagi.</string>
+    <string name="tap_favorite_failed">Tidak dapat memperbarui favorit. Periksa koneksi Anda lalu coba lagi.</string>
+</resources>

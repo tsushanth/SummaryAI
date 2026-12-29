@@ -98,7 +98,13 @@ fun SettingsScreen(
                         icon = Icons.Default.CreditCard,
                         title = "Manage subscription",
                         subtitle = "Google Play",
-                        onClick = { com.kreativekoala.summaryai.feedback.SubscriptionPage.open(context) },
+                        onClick = {
+                            if (!com.kreativekoala.summaryai.feedback.SubscriptionPage.open(context)) {
+                                com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_subscription_page_unavailable)
+                                // i18n-ok: failure report, never shown
+                                com.kreativekoala.summaryai.FailureReporter.failure("subscription_page", message = "Play subscription page did not open")
+                            }
+                        },
                         trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
@@ -171,8 +177,9 @@ fun SettingsScreen(
                     icon = Icons.Default.PrivacyTip,
                     title = stringResource(R.string.privacy_policy),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/privacy"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/privacy", R.string.tap_no_app_for_link, "privacy_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
@@ -181,8 +188,9 @@ fun SettingsScreen(
                     icon = Icons.Default.Description,
                     title = stringResource(R.string.terms_of_service),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/terms"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/terms", R.string.tap_no_app_for_link, "terms_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
@@ -206,7 +214,8 @@ fun SettingsScreen(
                     icon = Icons.AutoMirrored.Filled.HelpOutline,
                     title = stringResource(R.string.help_faq),
                     onClick = {
-                        // TODO: Open FAQ screen
+                        // No FAQ screen yet: say so and point at Send feedback instead of doing nothing.
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_help_unavailable)
                     }
                 )
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
@@ -214,15 +223,20 @@ fun SettingsScreen(
                     icon = Icons.Default.Feedback,
                     title = "Send feedback",
                     subtitle = "What is not working for you?",
-                    onClick = { com.kreativekoala.summaryai.feedback.ExitFeedback.onSettingsFeedback(context) }
+                    onClick = {
+                        if (!com.kreativekoala.summaryai.feedback.ExitFeedback.onSettingsFeedback(context)) {
+                            com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_feedback_unavailable)
+                        }
+                    }
                 )
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
                 SettingsItem(
                     icon = Icons.Default.Email,
                     title = stringResource(R.string.contact_us),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/contact"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/contact", R.string.tap_no_app_for_link, "contact_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )

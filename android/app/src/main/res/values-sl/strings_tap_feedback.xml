@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Nobena aplikacija v tem telefonu ne more odpreti te povezave.</string>
+    <string name="tap_help_unavailable">Strani s pomočjo še niso pripravljene. Tapnite Pošlji povratne informacije, če nas želite karkoli vprašati.</string>
+    <string name="tap_feedback_unavailable">Obrazca za povratne informacije trenutno ni mogoče odpreti. Poskusite znova pozneje.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ni bilo mogoče odpreti. Odprite aplikacijo Play Store za upravljanje naročnine.</string>
+    <string name="tap_mic_blocked">Dostop do mikrofona je za Meeting Mind izklopljen. Za snemanje ga dovolite v Nastavitvah.</string>
+    <string name="tap_no_file_picker">Nobena aplikacija v tem telefonu ne more izbrati datoteke.</string>
+    <string name="tap_playback_failed">Zvoka ni bilo mogoče predvajati. Preverite povezavo in poskusite znova.</string>
+    <string name="tap_recordings_load_failed">Posnetkov ni bilo mogoče naložiti</string>
+    <string name="tap_todos_load_failed">Opravil ni bilo mogoče naložiti</string>
+    <string name="tap_search_failed">Iskanje trenutno ni mogoče</string>
+    <string name="tap_load_failed_hint">Preverite povezavo in poskusite znova.</string>
+    <string name="tap_finish_recording_first">Najprej končajte trenutno snemanje, nato znova poskusite z nalaganjem.</string>
+    <string name="tap_favorite_failed">Priljubljenih ni bilo mogoče posodobiti. Preverite povezavo in poskusite znova.</string>
+</resources>

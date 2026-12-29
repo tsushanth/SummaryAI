@@ -214,10 +214,18 @@ object ExitFeedback {
         request(TRIGGER_DELETE, FormFamily.EXIT, Origin.USER_ACTION)
     }
 
-    /** The user tapped "Send feedback" in Settings. */
-    fun onSettingsFeedback(context: Context) {
-        engine(context)
-        request(TRIGGER_SETTINGS, FormFamily.EXIT, Origin.USER_REQUESTED)
+    /**
+     * The user tapped "Send feedback" in Settings. Returns whether the form opened; when it did not (another question is
+     * showing, a recording is running, or the engine could not start) the caller tells the user instead of doing nothing.
+     */
+    fun onSettingsFeedback(context: Context): Boolean {
+        val e = engine(context)
+        val r = request(TRIGGER_SETTINGS, FormFamily.EXIT, Origin.USER_REQUESTED)
+        if (e == null) {
+            // i18n-ok: failure report, never shown
+            com.kreativekoala.summaryai.FailureReporter.failure("settings_feedback", message = "Feedback engine unavailable")
+        }
+        return r is PromptResult.Granted
     }
 
     fun finished(handle: PromptHandle) {

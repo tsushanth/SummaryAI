@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">இந்த ஃபோனில் உள்ள எந்த ஆப்ஸாலும் இந்த இணைப்பைத் திறக்க முடியாது.</string>
+    <string name="tap_help_unavailable">உதவிப் பக்கங்கள் இன்னும் தயாராகவில்லை. எதுவாக இருந்தாலும் எங்களிடம் கேட்க கருத்தை அனுப்பு என்பதைத் தட்டவும்.</string>
+    <string name="tap_feedback_unavailable">கருத்துப் படிவத்தை இப்போது திறக்க முடியவில்லை. பிறகு மீண்டும் முயலவும்.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ஐத் திறக்க முடியவில்லை. உங்கள் சந்தாவை நிர்வகிக்க Play Store ஆப்ஸைத் திறக்கவும்.</string>
+    <string name="tap_mic_blocked">Meeting Mind க்கு மைக்ரோஃபோன் அணுகல் முடக்கப்பட்டுள்ளது. பதிவு செய்ய அமைப்புகளில் அனுமதிக்கவும்.</string>
+    <string name="tap_no_file_picker">இந்த ஃபோனில் உள்ள எந்த ஆப்ஸாலும் கோப்பைத் தேர்ந்தெடுக்க முடியாது.</string>
+    <string name="tap_playback_failed">ஆடியோவை இயக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="tap_recordings_load_failed">உங்கள் பதிவுகளை ஏற்ற முடியவில்லை</string>
+    <string name="tap_todos_load_failed">உங்கள் செயல் உருப்படிகளை ஏற்ற முடியவில்லை</string>
+    <string name="tap_search_failed">இப்போது தேட முடியவில்லை</string>
+    <string name="tap_load_failed_hint">இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="tap_finish_recording_first">முதலில் தற்போதைய பதிவை முடிக்கவும், பிறகு பதிவேற்றத்தை மீண்டும் முயலவும்.</string>
+    <string name="tap_favorite_failed">பிடித்தவற்றைப் புதுப்பிக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+</resources>

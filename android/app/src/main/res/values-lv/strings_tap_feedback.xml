@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Šajā tālrunī nav lietotnes, kas varētu atvērt šo saiti.</string>
+    <string name="tap_help_unavailable">Palīdzības lapas vēl nav gatavas. Pieskarieties Sūtīt atsauksmi, lai mums kaut ko pajautātu.</string>
+    <string name="tap_feedback_unavailable">Atsauksmes veidlapu pašlaik nevar atvērt. Lūdzu, mēģiniet vēlreiz vēlāk.</string>
+    <string name="tap_subscription_page_unavailable">Neizdevās atvērt Google Play. Atveriet lietotni Play Store, lai pārvaldītu abonementu.</string>
+    <string name="tap_mic_blocked">Meeting Mind mikrofona piekļuve ir izslēgta. Lai ierakstītu, atļaujiet to iestatījumos.</string>
+    <string name="tap_no_file_picker">Šajā tālrunī nav lietotnes, kas varētu izvēlēties failu.</string>
+    <string name="tap_playback_failed">Neizdevās atskaņot audio. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="tap_recordings_load_failed">Neizdevās ielādēt jūsu ierakstus</string>
+    <string name="tap_todos_load_failed">Neizdevās ielādēt jūsu uzdevumus</string>
+    <string name="tap_search_failed">Pašlaik nevar meklēt</string>
+    <string name="tap_load_failed_hint">Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="tap_finish_recording_first">Vispirms pabeidziet pašreizējo ierakstu, tad mēģiniet augšupielādi vēlreiz.</string>
+    <string name="tap_favorite_failed">Neizdevās atjaunināt izlasi. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+</resources>

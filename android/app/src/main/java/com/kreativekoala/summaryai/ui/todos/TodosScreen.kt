@@ -48,10 +48,17 @@ fun TodosScreen(
 
     // Error handling
     val snackbarHostState = remember { SnackbarHostState() }
+    val errorContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
-            viewModel.clearError()
+            // A failed Save keeps the dialog open, which covers the snackbar: show the reason above it.
+            if (uiState.showAddDialog) {
+                viewModel.clearError()
+                com.kreativekoala.summaryai.ui.components.TapFeedback.show(errorContext, it)
+            } else {
+                snackbarHostState.showSnackbar(it)
+                viewModel.clearError()
+            }
         }
     }
 
@@ -113,6 +120,17 @@ fun TodosScreen(
             // Content
             if (uiState.isLoading) {
                 SkeletonCardList(count = 5, loadingDescription = stringResource(R.string.ui_loading))
+            } else if (uiState.todos.isEmpty() && uiState.loadFailed) {
+                // "Couldn't load" is not "no action items": say so and offer the retry.
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    MmEmptyState(
+                        icon = Icons.Default.CloudOff,
+                        title = stringResource(R.string.tap_todos_load_failed),
+                        message = stringResource(R.string.tap_load_failed_hint),
+                        actionLabel = stringResource(R.string.retry),
+                        onAction = viewModel::refresh
+                    )
+                }
             } else if (uiState.todos.isEmpty()) {
                 EmptyTodosContent(filter = uiState.filter)
             } else {
