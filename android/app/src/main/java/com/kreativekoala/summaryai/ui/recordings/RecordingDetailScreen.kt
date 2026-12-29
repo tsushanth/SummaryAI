@@ -106,7 +106,12 @@ fun RecordingDetailScreen(
         }
     }
     val processingFailed = detail?.recording?.status == RecordingStatus.FAILED
-    LaunchedEffect(processingFailed) { if (processingFailed) ReviewAsk.onVisibleError() }
+    LaunchedEffect(processingFailed) {
+        if (processingFailed) {
+            ReviewAsk.onVisibleError()
+            if (!isSample) com.kreativekoala.summaryai.feedback.Trail.summaryFailed(recordingId)
+        }
+    }
 
     // Handle deletion
     LaunchedEffect(uiState.deleted) {

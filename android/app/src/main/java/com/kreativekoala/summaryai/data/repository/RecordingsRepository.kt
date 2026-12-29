@@ -127,12 +127,15 @@ class RecordingsRepository @Inject constructor(
         durationSeconds: Int,
         clientRecordingId: String? = null,
         onRetryableFailure: () -> Unit = {},
+        /** Called before a failed result with the stage that failed (create, storage_put, complete): an id, never content. */
+        onFailureStage: (String) -> Unit = {},
         /** The file's media type; a picked or shared file may be mp3, wav, webm and so on (the server sniffs the audio). */
         contentType: String = "audio/mp4",
         onProgress: (Float) -> Unit = {}
     ): Result<Recording> = withContext(Dispatchers.IO) {
         var stage = "create"
         var putDiagnostics: UploadDiagnostics? = null
+        var putStatus: Int? = null
         val fileSize = audioFile.length()
         try {
             Log.d(TAG, "Creating recording - title: $title, duration: $durationSeconds, size: $fileSize")
@@ -188,6 +191,7 @@ class RecordingsRepository @Inject constructor(
                 }
                 uploadResponse.use { uploadResponse ->
                     if (!uploadResponse.isSuccessful) {
+                        putStatus = uploadResponse.code
                         throw Exception("Upload failed: ${uploadResponse.code}")
                     }
                 }
@@ -205,6 +209,7 @@ class RecordingsRepository @Inject constructor(
             Result.success(completeResponse.recording.toDomain())
         } catch (e: Exception) {
             if (AutomaticUploadRetry.worthRetrying(stage, e, putDiagnostics?.status)) onRetryableFailure()
+            onFailureStage(putStatus?.let { "${stage}_http_$it" } ?: stage)
             // Stable message per stage + exception class (no titles, ids or URLs) so the reporter dedupes it.
             if (e !is kotlinx.coroutines.CancellationException) {
                 com.kreativekoala.summaryai.FailureReporter.failure(

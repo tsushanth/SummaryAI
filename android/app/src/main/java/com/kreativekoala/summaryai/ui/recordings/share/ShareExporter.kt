@@ -47,6 +47,27 @@ object ShareExporter {
         summary: Summary?,
         transcript: Transcript?,
         liveTranscript: com.kreativekoala.summaryai.data.api.models.StitchedLiveTranscriptResponse? = null,
+    ): Result<Unit> {
+        val startMs = android.os.SystemClock.elapsedRealtime()
+        val result = shareNow(context, type, recording, summary, transcript, liveTranscript)
+        // feedback/Trail.kt: the export kind and a code, never the message (localized) or any of the content.
+        val error = result.exceptionOrNull()
+        com.kreativekoala.summaryai.feedback.Trail.end(
+            com.kreativekoala.summaryai.feedback.Trail.EXPORT,
+            android.os.SystemClock.elapsedRealtime() - startMs,
+            error,
+            error?.let { if (it is IllegalStateException) "${type.name.lowercase()}:not_ready" else com.kreativekoala.summaryai.feedback.Trail.code(type.name.lowercase(), it) },
+        )
+        return result
+    }
+
+    private suspend fun shareNow(
+        context: Context,
+        type: ExportType,
+        recording: Recording,
+        summary: Summary?,
+        transcript: Transcript?,
+        liveTranscript: com.kreativekoala.summaryai.data.api.models.StitchedLiveTranscriptResponse?,
     ): Result<Unit> = runCatching {
         // Text building and PDF layout run off the main thread (withContext below);
         // shareText / shareFile (startActivity) stay on the caller's (main) thread.
