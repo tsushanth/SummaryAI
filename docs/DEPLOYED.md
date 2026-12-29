@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-29 17:18 UTC backend v123 + web v70: attendee recap emails, locked off, owner account only (main b868216a, #347)
+
+- Owner-approved 2026-12-29 17:13Z (decision card mm-recap-demo, option A): on for the owner's account only, to film Google's demo video. `ATTENDEE_RECAP_ENABLED` stays UNSET.
+- Database: migration `057_attendee_recap` (attendee_recap_runs / _sends / _optouts; RLS on; only an owner-read policy on runs; no anon/authenticated access to sends/optouts) applied via the Supabase management API before the deploy and read back. Rollback `supabase/rollbacks/057_attendee_recap_down.sql`.
+- New staged secrets (none existed before): `ATTENDEE_RECAP_TESTER_IDS` = owner account 540ef152 (the account with the Google calendar connection), `ATTENDEE_RECAP_UNSUBSCRIBE_SECRET` (random). SERVICE_URL confirmed = https://summary-ai-backend.fly.dev.
+- Backend: `flyctl deploy --remote-only` from a clean detached checkout of main b868216a; deployed `backend/` tree abf1b4db = main's. No Recall bot was active. Image `registry.fly.io/summary-ai-backend:deployment-01MB1CVPQ0XQDASDRMSP8VARAV`. Rollback: `flyctl releases rollback v122 -a summary-ai-backend` (and unset the two secrets).
+- Web: Web deploy (Fly) workflow run 52572635080 on b868216a, meeting-mind-web v70, image `deployment-01MB1CTYT01VRG7HV9MBSGR8BM`. The settings card shows only when GET /api/attendee-recap says available.
+- Non-owner check (in the backend container, throwaway account created and deleted): GET /api/attendee-recap = 200 `{"available":false,"enabled":false}`, PUT = 404 NOT_FOUND, preference not written.
+
 ## 2026-12-29 15:48 UTC backend v120: the bot stays to the end of the meeting, and chat notices before every leave (main a4e82734, #345)
 
 - Deployed with `flyctl deploy --remote-only` from a clean detached checkout of main a4e82734. The deployed `backend/` tree d9d5bfba is the same as main's. No Recall bot was active. Image `registry.fly.io/summary-ai-backend:deployment-01MB17QSDS5MGMHNAG09FZ16FV`. New staged secret `BOT_CHAT_NOTICES=on`.
