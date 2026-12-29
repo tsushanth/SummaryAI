@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">อัปโหลดไฟล์เสียงหรือวิดีโอ</string>
+    <string name="upload_file_too_big">ไฟล์นี้ยาวหรือใหญ่เกินไป ไฟล์ยาวได้สูงสุด %1$d ชั่วโมงและขนาด 2 GB</string>
+    <string name="upload_file_unreadable">ไฟล์นี้ไม่มีเสียงที่อ่านได้ โปรดเลือกไฟล์อื่น</string>
+    <string name="upload_file_no_space">โทรศัพท์เครื่องนี้มีพื้นที่ว่างไม่พอสำหรับเตรียมไฟล์นี้</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Muat naik fail audio atau video</string>
+    <string name="upload_file_too_big">Fail ini terlalu panjang atau terlalu besar. Fail boleh mencapai %1$d jam dan 2 GB.</string>
+    <string name="upload_file_unreadable">Fail ini tiada audio yang boleh dibaca. Sila pilih fail lain.</string>
+    <string name="upload_file_no_space">Ruang kosong pada telefon ini tidak mencukupi untuk menyediakan fail ini.</string>
+</resources>

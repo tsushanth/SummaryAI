@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.UploadFile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -112,6 +113,32 @@ fun RecordingScreen(
         if (isAuthenticated && com.kreativekoala.summaryai.push.SummaryPushNotifications.shouldAskAfterSubmit(notifContext)) {
             com.kreativekoala.summaryai.push.SummaryPushNotifications.markAsked(notifContext)
             notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    // "Upload an audio or video file": the system picker, so no storage permission is needed (owner rule: no READ_MEDIA_*).
+    val pickFile = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.OpenDocument()
+    ) { uri -> if (uri != null) viewModel.importFile(uri, "picker") }
+    // Like the first Stop: a picked or shared file is a submit, so the summary-ready push permission is asked once here.
+    val fileNotifPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted -> com.kreativekoala.summaryai.push.SummaryPushNotifications.permissionResult(notifContext, granted, "first_file") }
+    LaunchedEffect(uiState.preparingFile) {
+        if (uiState.preparingFile && isAuthenticated &&
+            com.kreativekoala.summaryai.push.SummaryPushNotifications.shouldAskAfterSubmit(notifContext)
+        ) {
+            com.kreativekoala.summaryai.push.SummaryPushNotifications.markAsked(notifContext)
+            fileNotifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    val openPicker: () -> Unit = { runCatching { pickFile.launch(arrayOf("audio/*", "video/*")) } }
+
+    // A file shared to the app from another one (MainActivity, ACTION_SEND): taken once nothing else is running.
+    val sharedUri by com.kreativekoala.summaryai.service.SharedFileInbox.uri.collectAsState()
+    LaunchedEffect(sharedUri, recordingState.isRecording, uiState.isUploading, uiState.preparingFile) {
+        if (sharedUri != null && !recordingState.isRecording && !uiState.isUploading && !uiState.preparingFile) {
+            com.kreativekoala.summaryai.service.SharedFileInbox.take()?.let { viewModel.importFile(it, "share") }
         }
     }
 
@@ -228,11 +255,13 @@ fun RecordingScreen(
                 // Permission not granted
                 PermissionRequest(
                     shouldShowRationale = microphonePermission.status.shouldShowRationale,
-                    onRequestPermission = { microphonePermission.launchPermissionRequest() }
+                    onRequestPermission = { microphonePermission.launchPermissionRequest() },
+                    // Owner (2026-12-29): no upload button on the first-run Record screen.
+                    onUploadFile = openPicker.takeUnless { uiState.firstRun }
                 )
-            } else if (uiState.isUploading) {
-                // Uploading
-                UploadingContent(progress = uiState.uploadProgress)
+            } else if (uiState.isUploading || uiState.preparingFile) {
+                // Uploading (or a picked file being made ready for its upload)
+                UploadingContent(progress = uiState.uploadProgress, preparing = uiState.preparingFile && !uiState.isUploading)
             } else if (!recordingState.isRecording) {
                 // Ready to record - iOS style
                 ReadyToRecordContentIOS(
@@ -244,7 +273,9 @@ fun RecordingScreen(
                     },
                     firstRun = uiState.firstRun,
                     onOpenSample = onOpenSample,
-                    onSignIn = signIn
+                    onSignIn = signIn,
+                    // Owner (2026-12-29): no upload button on the first-run Record screen; it shows after the first recording.
+                    onUploadFile = openPicker.takeUnless { uiState.firstRun }
                 )
             } else {
                 // Recording in progress
@@ -444,7 +475,8 @@ private fun GuestSavedContent(onGetSummary: () -> Unit, onRecordAnother: () -> U
 @Composable
 private fun PermissionRequest(
     shouldShowRationale: Boolean,
-    onRequestPermission: () -> Unit
+    onRequestPermission: () -> Unit,
+    onUploadFile: (() -> Unit)? = null
 ) {
     Box(
         modifier = Modifier.fillMaxSize(),
@@ -461,6 +493,19 @@ private fun PermissionRequest(
             actionLabel = stringResource(R.string.grant_permission),
             onAction = onRequestPermission
         )
+        // A file needs no microphone: it can be uploaded without the permission.
+        onUploadFile?.let {
+            UploadFileButton(it, Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp))
+        }
+    }
+}
+
+@Composable
+private fun UploadFileButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(onClick = onClick, modifier = modifier.heightIn(min = 48.dp)) {
+        Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(stringResource(R.string.upload_file_button))
     }
 }
 
@@ -507,7 +552,8 @@ private fun ReadyToRecordContentIOS(
     onStartRecording: () -> Unit,
     firstRun: Boolean = false,
     onOpenSample: () -> Unit = {},
-    onSignIn: (() -> Unit)? = null
+    onSignIn: (() -> Unit)? = null,
+    onUploadFile: (() -> Unit)? = null
 ) {
     // While the title is being typed only the field and the record button need the room.
     val typing = WindowInsets.isImeVisible
@@ -613,6 +659,10 @@ private fun ReadyToRecordContentIOS(
             TextButton(onClick = onOpenSample, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.first_run_see_sample))
             }
+        }
+        if (!typing) onUploadFile?.let { upload ->
+            Spacer(modifier = Modifier.height(16.dp))
+            UploadFileButton(upload)
         }
         if (!typing) onSignIn?.let { SignInLink(it) }
 
@@ -853,7 +903,7 @@ private fun RecordingContent(
 }
 
 @Composable
-private fun UploadingContent(progress: Float) {
+private fun UploadingContent(progress: Float, preparing: Boolean = false) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -868,20 +918,29 @@ private fun UploadingContent(progress: Float) {
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        LinearProgressIndicator(
-            progress = { progress },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(8.dp)
-        )
+        if (preparing) {
+            // Copying the file, or taking the audio out of a video: no percentage to show yet.
+            LinearProgressIndicator(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+            )
+        } else {
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+            )
 
-        Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-        Text(
-            text = "${(progress * 100).toInt()}%",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+            Text(
+                text = "${(progress * 100).toInt()}%",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 

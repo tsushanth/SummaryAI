@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Layisha ifayela lomsindo noma levidiyo</string>
+    <string name="upload_file_too_big">Leli fayela lide kakhulu noma likhulu kakhulu. Amafayela angaba ngamahora angu-%1$d kanye no-2 GB.</string>
+    <string name="upload_file_unreadable">Leli fayela alinawo umsindo ongafundeka. Sicela ukhethe elinye ifayela.</string>
+    <string name="upload_file_no_space">Asikho isikhala esanele kule foni sokulungisa leli fayela.</string>
+</resources>

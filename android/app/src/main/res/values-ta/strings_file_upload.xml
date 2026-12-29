@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">ஆடியோ அல்லது வீடியோ கோப்பைப் பதிவேற்றவும்</string>
+    <string name="upload_file_too_big">இந்தக் கோப்பு மிக நீளமானது அல்லது மிகப் பெரியது. கோப்புகள் %1$d மணிநேரம் மற்றும் 2 GB வரை இருக்கலாம்.</string>
+    <string name="upload_file_unreadable">இந்தக் கோப்பில் படிக்கக்கூடிய ஆடியோ இல்லை. வேறொரு கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="upload_file_no_space">இந்தக் கோப்பைத் தயார் செய்ய இந்த ஃபோனில் போதுமான காலி இடம் இல்லை.</string>
+</resources>

@@ -119,6 +119,15 @@
                     android:path="/error" />
             </intent-filter>
 
+            <!-- "Share" an audio or video file to the app: it is uploaded like a recording (service/FileImport.kt).
+                 The share grants read access to that one file; no storage permission is used. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+
             <!-- Supabase auth callback -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

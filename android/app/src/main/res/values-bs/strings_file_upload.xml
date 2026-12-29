@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Otpremi audio ili video fajl</string>
+    <string name="upload_file_too_big">Ovaj fajl je predug ili prevelik. Fajlovi mogu imati do %1$d sata i 2 GB.</string>
+    <string name="upload_file_unreadable">Ovaj fajl nema zvuk koji se može pročitati. Odaberite drugi fajl.</string>
+    <string name="upload_file_no_space">Na ovom telefonu nema dovoljno slobodnog prostora za pripremu ovog fajla.</string>
+</resources>

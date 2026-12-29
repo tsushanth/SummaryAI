@@ -127,6 +127,8 @@ class RecordingsRepository @Inject constructor(
         durationSeconds: Int,
         clientRecordingId: String? = null,
         onRetryableFailure: () -> Unit = {},
+        /** The file's media type; a picked or shared file may be mp3, wav, webm and so on (the server sniffs the audio). */
+        contentType: String = "audio/mp4",
         onProgress: (Float) -> Unit = {}
     ): Result<Recording> = withContext(Dispatchers.IO) {
         var stage = "create"
@@ -141,6 +143,7 @@ class RecordingsRepository @Inject constructor(
                     title = title,
                     durationSeconds = durationSeconds,
                     fileSizeBytes = fileSize,
+                    contentType = contentType,
                     outputLanguage = outputLanguage.current(),
                     clientRecordingId = clientRecordingId
                 )
@@ -154,7 +157,7 @@ class RecordingsRepository @Inject constructor(
                 stage = "storage_put"
                 val uploadInfo = createResponse.upload
                 val body = ProgressRequestBody(
-                    delegate = audioFile.asRequestBody("audio/mp4".toMediaType()),
+                    delegate = audioFile.asRequestBody(contentType.toMediaType()),
                     onProgress = onProgress
                 )
                 val request = Request.Builder()
@@ -179,7 +182,7 @@ class RecordingsRepository @Inject constructor(
                     direct.execute(request, fileSize)
                 } catch (e: java.io.IOException) {
                     if (!StorageRelay.worthRelaying(e)) throw e
-                    val relayRequest = StorageRelay.request(apiBaseUrl, uploadInfo.url, "audio/mp4", body)
+                    val relayRequest = StorageRelay.request(apiBaseUrl, uploadInfo.url, contentType, body)
                     RetryingUploader(relayClient, stage = "relay_put", onAttemptFailed = onAttemptFailed)
                         .execute(relayRequest, fileSize)
                 }

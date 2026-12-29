@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Tải lên tệp âm thanh hoặc video</string>
+    <string name="upload_file_too_big">Tệp này quá dài hoặc quá lớn. Tệp có thể dài tối đa %1$d giờ và 2 GB.</string>
+    <string name="upload_file_unreadable">Tệp này không có âm thanh đọc được. Vui lòng chọn tệp khác.</string>
+    <string name="upload_file_no_space">Điện thoại này không đủ dung lượng trống để chuẩn bị tệp này.</string>
+</resources>

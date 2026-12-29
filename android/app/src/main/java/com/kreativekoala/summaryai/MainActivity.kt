@@ -81,6 +81,8 @@ class MainActivity : AppCompatActivity() {
         calendarReturnStore.offer(intent.dataString)
         if (intent.action == ACTION_START_RECORDING) startRecordingRequested = true
         offerSharedLink(intent)
+        // An audio or video file shared from another app: the Record screen uploads it (service/FileImport.kt).
+        if (com.kreativekoala.summaryai.service.SharedFileInbox.offer(intent)) startRecordingRequested = true
         intent.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
         com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
         handleBotPlanIntent(intent)
@@ -120,6 +122,7 @@ class MainActivity : AppCompatActivity() {
         if (intent?.action == ACTION_START_RECORDING) startRecordingRequested = true
         if (savedInstanceState == null) {
             offerSharedLink(intent)
+            if (com.kreativekoala.summaryai.service.SharedFileInbox.offer(intent)) startRecordingRequested = true
             intent?.getStringExtra(com.kreativekoala.summaryai.push.BotPushNotifications.EXTRA_OPEN_RECORDING)?.let { openRecordingId = it }
             com.kreativekoala.summaryai.push.SummaryPushNotifications.onLaunchIntent(this, intent)
             handleBotPlanIntent(intent)

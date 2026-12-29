@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Prenesi audio ili videodatoteku</string>
+    <string name="upload_file_too_big">Ova je datoteka predugačka ili prevelika. Datoteke mogu imati do %1$d sata i 2 GB.</string>
+    <string name="upload_file_unreadable">Ova datoteka nema zvuk koji se može pročitati. Odaberite drugu datoteku.</string>
+    <string name="upload_file_no_space">Na ovom telefonu nema dovoljno slobodnog prostora za pripremu ove datoteke.</string>
+</resources>

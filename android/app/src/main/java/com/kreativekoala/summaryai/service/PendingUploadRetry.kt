@@ -36,6 +36,10 @@ internal data class PendingUploadMeta(
     val guestRecordingId: String? = null,
     val guestToken: String? = null,
     val guestExpiresMs: Long = 0,
+    /** The file's media type as sent to the server; null = the app's own recording (audio/mp4). */
+    val contentType: String? = null,
+    /** Picked or shared from another app (Upload a file), not recorded in the app. Counted in the upload events. */
+    val imported: Boolean = false,
 ) {
     /** A guest upload the server still keeps for this phone (claim it rather than upload again). */
     fun claimableGuestUpload(nowMs: Long): Boolean = guestRecordingId != null && guestToken != null && nowMs < guestExpiresMs
@@ -59,6 +63,8 @@ internal data class PendingUploadMeta(
         guestRecordingId?.let { append("guest_recording=").append(it).append('\n') }
         guestToken?.let { append("guest_token=").append(it).append('\n') }
         if (guestExpiresMs > 0) append("guest_expires=").append(guestExpiresMs).append('\n')
+        contentType?.let { append("content_type=").append(it.replace('\n', ' ').replace('\r', ' ')).append('\n') }
+        if (imported) append("imported=true\n")
     }
 
     companion object {
@@ -80,6 +86,8 @@ internal data class PendingUploadMeta(
                 guestRecordingId = values["guest_recording"],
                 guestToken = values["guest_token"],
                 guestExpiresMs = values["guest_expires"]?.toLongOrNull() ?: 0,
+                contentType = values["content_type"]?.takeIf { it.isNotBlank() },
+                imported = values["imported"] == "true",
             )
         }
     }
