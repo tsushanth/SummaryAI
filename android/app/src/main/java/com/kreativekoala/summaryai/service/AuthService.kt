@@ -215,7 +215,7 @@ class AuthService @Inject constructor(
         } catch (e: ApiException) {
             Log.e(TAG, "Google sign-in API exception: ${e.statusCode}", e)
             if (SignInFailure.isGoogleCancel(e.statusCode)) return Result.failure(Exception())
-            report(e, "Google sign-in failed: status ${e.statusCode}", mapOf("status" to e.statusCode.toString()))
+            report(e, "Google sign-in failed: status ${e.statusCode}", mapOf("status" to e.statusCode.toString(), "gms_status" to PlayServicesCheck.status(context).toString()))
             return signInFailed(
                 if (e.statusCode == SignInFailure.GOOGLE_NETWORK_ERROR) text(R.string.api_error_network)
                 else text(R.string.auth_error_google_failed, e.statusCode),
