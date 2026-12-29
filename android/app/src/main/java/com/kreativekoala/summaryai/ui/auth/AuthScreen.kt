@@ -75,6 +75,7 @@ fun AuthScreen(
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     // Google Sign-In launcher
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -153,8 +154,18 @@ fun AuthScreen(
             // Google Sign-In Button
             OutlinedButton(
                 onClick = {
-                    val intent = viewModel.getGoogleSignInIntent()
-                    googleSignInLauncher.launch(intent)
+                    val activity = context as? android.app.Activity
+                    if (com.kreativekoala.summaryai.service.PlayServicesCheck.beforeGoogleSignIn(activity) { status, resolvable ->
+                            com.kreativekoala.summaryai.FailureReporter.failure(
+                                flow = "google_sign_in",
+                                message = "Google Play services unavailable: status $status",
+                                context = mapOf("gms_status" to status.toString(), "resolvable" to resolvable.toString())
+                            )
+                        }
+                    ) {
+                        val intent = viewModel.getGoogleSignInIntent()
+                        googleSignInLauncher.launch(intent)
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
