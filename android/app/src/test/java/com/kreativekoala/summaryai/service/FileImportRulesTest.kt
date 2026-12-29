@@ -75,6 +75,34 @@ class FileImportRulesTest {
         assertEquals(255, FileImportRules.titleFrom("a".repeat(400) + ".mp3")!!.length)
     }
 
+    @Test fun `the file is opened before its details, and lost access to the details still sends it`() {
+        var granted = true
+        val calls = mutableListOf<String>()
+        val source = FileImportRules.openSource(
+            open = { calls += "open"; if (!granted) throw SecurityException("revoked"); "audio".byteInputStream() },
+            // The share's screen closed meanwhile: the grant has ended when the name and size are asked for.
+            details = { calls += "details"; granted = false; throw SecurityException("revoked") },
+        )
+        assertEquals(listOf("open", "details"), calls)
+        assertTrue(source is FileImportRules.Source.Open)
+        source as FileImportRules.Source.Open
+        assertEquals("audio", source.input.readBytes().decodeToString())
+        assertEquals(FileImportRules.Details(), source.details)
+    }
+
+    @Test fun `no access to the file is a refusal, not a crash`() {
+        assertEquals(
+            FileImportRules.Source.NoAccess,
+            FileImportRules.openSource(open = { throw SecurityException("no grant") }, details = { FileImportRules.Details("a.m4a", 1) }),
+        )
+        assertEquals(
+            FileImportRules.Source.Unopenable,
+            FileImportRules.openSource(open = { null }, details = { FileImportRules.Details() }),
+        )
+        val ok = FileImportRules.openSource(open = { "x".byteInputStream() }, details = { FileImportRules.Details("a.m4a", 1) })
+        assertEquals(FileImportRules.Details("a.m4a", 1), (ok as FileImportRules.Source.Open).details)
+    }
+
     @Test fun `length buckets never carry the exact length`() {
         assertEquals("unknown", FileImportRules.lengthBucket(null))
         assertEquals("under_30s", FileImportRules.lengthBucket(29))

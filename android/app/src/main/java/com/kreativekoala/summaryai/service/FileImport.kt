@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.InputStream
 import java.nio.ByteBuffer
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -102,6 +103,36 @@ object FileImportRules {
     const val EVENT = "upload_chosen"
 
     fun event(step: String, vararg props: Pair<String, Any>) = RecordSteps.track(EVENT, "step" to step, *props)
+
+    /** The file's name and size as its app reports them; either may be unknown. */
+    data class Details(val displayName: String? = null, val size: Long? = null)
+
+    sealed class Source {
+        /** The app that has the file does not let this app read it (no grant, or the grant already ended). */
+        object NoAccess : Source()
+        object Unopenable : Source()
+        class Open(val input: InputStream, val details: Details) : Source()
+    }
+
+    /**
+     * Opens the file before anything else reads it. A share's read access ends when the screen it was shared to
+     * closes (Back to the sharing app while the file is prepared), and a stream opened before that keeps reading, so
+     * the copy no longer fails with a SecurityException. The name and size are extras: when they cannot be read
+     * (SecurityException or anything else) the file is still sent, named by the app and checked by the server.
+     */
+    fun openSource(open: () -> InputStream?, details: () -> Details): Source {
+        val input = try {
+            open()
+        } catch (e: SecurityException) {
+            return Source.NoAccess
+        } ?: return Source.Unopenable
+        val d = try {
+            details()
+        } catch (e: Exception) {
+            Details()
+        }
+        return Source.Open(input, d)
+    }
 
     /** Length bucket for the counts (never the exact length of someone's file). */
     fun lengthBucket(seconds: Int?): String = when {
@@ -189,17 +220,44 @@ class FileImporter @Inject constructor(
         }
     }
 
-    private fun prepare(uri: Uri, typedTitle: String, source: String, attempt: Long): ImportState {
-        val resolver = context.contentResolver
+    private fun queryDetails(uri: Uri): FileImportRules.Details {
         var displayName: String? = null
         var size: Long? = null
-        resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
+        context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE), null, null, null)?.use { c ->
             if (c.moveToFirst()) {
                 c.getColumnIndex(OpenableColumns.DISPLAY_NAME).takeIf { it >= 0 && !c.isNull(it) }?.let { displayName = c.getString(it) }
                 c.getColumnIndex(OpenableColumns.SIZE).takeIf { it >= 0 && !c.isNull(it) }?.let { size = c.getLong(it) }
             }
         }
-        val mime = resolver.getType(uri)
+        return FileImportRules.Details(displayName, size)
+    }
+
+    private fun prepare(uri: Uri, typedTitle: String, source: String, attempt: Long): ImportState {
+        val resolver = context.contentResolver
+        return when (val opened = FileImportRules.openSource({ resolver.openInputStream(uri) }, { queryDetails(uri) })) {
+            FileImportRules.Source.NoAccess, FileImportRules.Source.Unopenable -> {
+                val why = if (opened === FileImportRules.Source.NoAccess) "no_access" else "open"
+                FileImportRules.event("file_unreadable", "source" to source, "why" to why)
+                ImportState.Refused(attempt, FileImportRules.Refusal.UNREADABLE)
+            }
+            is FileImportRules.Source.Open -> opened.input.use { input ->
+                prepareOpen(uri, input, opened.details, typedTitle, source, attempt)
+            }
+        }
+    }
+
+    private fun prepareOpen(
+        uri: Uri,
+        input: InputStream,
+        details: FileImportRules.Details,
+        typedTitle: String,
+        source: String,
+        attempt: Long,
+    ): ImportState {
+        val resolver = context.contentResolver
+        val displayName = details.displayName
+        val size = details.size
+        val mime = runCatching { resolver.getType(uri) }.getOrNull()
         val video = FileImportRules.isVideo(mime)
         val kind = if (video) "video" else "audio"
         val seconds = FileImportRules.seconds(readDurationMs(uri))
@@ -239,15 +297,17 @@ class FileImporter @Inject constructor(
                 FileImportRules.event("file_refused", "source" to source, "kind" to kind, "why" to it.code, "length" to bucket)
                 return ImportState.Refused(attempt, it)
             }
-            if (size != null && dir.usableSpace - size!! < FileImportRules.SPACE_MARGIN_BYTES) {
+            if (size != null && dir.usableSpace - size < FileImportRules.SPACE_MARGIN_BYTES) {
                 FileImportRules.event("file_refused", "source" to source, "kind" to kind, "why" to "no_space")
                 return ImportState.Refused(attempt, FileImportRules.Refusal.NO_SPACE)
             }
-            val input = resolver.openInputStream(uri) ?: run {
-                FileImportRules.event("file_unreadable", "source" to source, "kind" to kind, "why" to "open")
-                return ImportState.Refused(attempt, FileImportRules.Refusal.UNREADABLE)
+            // The stream opened first (openSource): it still reads if the share's access ended meanwhile.
+            try {
+                part.outputStream().use { input.copyTo(it, 256 * 1024) }
+            } catch (e: Exception) {
+                part.delete()
+                throw e
             }
-            input.use { ins -> part.outputStream().use { ins.copyTo(it, 256 * 1024) } }
         }
         if (part.length() <= 0L) {
             part.delete()
