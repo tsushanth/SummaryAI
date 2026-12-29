@@ -44,3 +44,11 @@ export const hasBotPlanOffer = (userId: string, env: Record<string, string | und
 /** The offer to record the next meeting after a summary: NEXT_MEETING_PROMPT_ENABLED, NEXT_MEETING_PROMPT_TESTER_IDS. */
 export const hasNextMeetingPrompt = (userId: string, env: Record<string, string | undefined> = process.env): boolean =>
   onFor(userId, env.NEXT_MEETING_PROMPT_ENABLED, env.NEXT_MEETING_PROMPT_TESTER_IDS);
+
+/**
+ * Attendee recap emails (services/attendeeRecap.ts): ATTENDEE_RECAP_ENABLED for everyone, ATTENDEE_RECAP_TESTER_IDS for
+ * listed accounts. PENDING OWNER APPROVAL (2026-12-28): leave both unset. Off: nothing is sent and the setting is hidden.
+ * Even when on, each account must also turn the setting on itself (profiles.preferences.attendee_recap, default off).
+ */
+export const hasAttendeeRecap = (userId: string, env: Record<string, string | undefined> = process.env): boolean =>
+  onFor(userId, env.ATTENDEE_RECAP_ENABLED, env.ATTENDEE_RECAP_TESTER_IDS);

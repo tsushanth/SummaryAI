@@ -297,6 +297,16 @@ interface SummaryAIApi {
         @Body request: VoiceAssistantRequest
     ): VoiceAssistantResponse
 
+    // MARK: - Attendee recap email (backend routes/attendeeRecap.ts; pending Google approval, server switch off)
+
+    @GET("api/attendee-recap")
+    suspend fun getAttendeeRecap(): AttendeeRecapResponse
+
+    @PUT("api/attendee-recap")
+    suspend fun setAttendeeRecap(
+        @Body request: AttendeeRecapRequest
+    ): AttendeeRecapResponse
+
     // MARK: - Integrations
 
     @GET("api/integrations")

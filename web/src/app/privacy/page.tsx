@@ -34,6 +34,7 @@ export default function PrivacyPage() {
             <li><strong>Account Information:</strong> Email address and password (stored securely via Supabase authentication). If you sign in with Google, your Google account email and name.</li>
             <li><strong>Content:</strong> Audio you record or upload, audio of phone calls you place through the app, the recording of a meeting our bot joins at your request (audio, and video where the meeting platform provides it), and the transcripts, summaries, action items, and questions and answers generated from them.</li>
             <li><strong>Calendar information, if you connect a calendar:</strong> the meeting link, start and end time, time zone, and an event identifier.</li>
+            <li><strong>Meeting invitees, only if you turn on the attendee recap email:</strong> when the summary of a meeting from your connected calendar is ready, we read that event&apos;s invite list and use the attendees&apos; email addresses only to send each of them the recap. We do not store the addresses; we keep only a one-way hash of each one, so a recap is not sent twice, sending limits apply and unsubscribes are honored. Every recap email has an unsubscribe link.</li>
             <li><strong>Phone numbers, if you use the phone feature:</strong> your verified number and the number you call, with call times and duration.</li>
             <li><strong>Sharing and email:</strong> the settings of any share link you create and the recipient addresses you enter when you email a summary.</li>
           </ul>
