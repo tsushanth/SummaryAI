@@ -256,7 +256,8 @@ fun RecordingScreen(
                 PermissionRequest(
                     shouldShowRationale = microphonePermission.status.shouldShowRationale,
                     onRequestPermission = { microphonePermission.launchPermissionRequest() },
-                    onUploadFile = openPicker
+                    // Owner (2026-12-29): no upload button on the first-run Record screen.
+                    onUploadFile = openPicker.takeUnless { uiState.firstRun }
                 )
             } else if (uiState.isUploading || uiState.preparingFile) {
                 // Uploading (or a picked file being made ready for its upload)
@@ -273,7 +274,8 @@ fun RecordingScreen(
                     firstRun = uiState.firstRun,
                     onOpenSample = onOpenSample,
                     onSignIn = signIn,
-                    onUploadFile = openPicker
+                    // Owner (2026-12-29): no upload button on the first-run Record screen; it shows after the first recording.
+                    onUploadFile = openPicker.takeUnless { uiState.firstRun }
                 )
             } else {
                 // Recording in progress
