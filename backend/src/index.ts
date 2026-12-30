@@ -12,6 +12,7 @@ import morgan from 'morgan';
 
 import { config, logConfig } from './config/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { unlessBodiless } from './middleware/bodyParsing.js';
 import { reportFailure, reportCrash } from './lib/failureReporter.js';
 import { personalFailures } from './lib/personalFailures.js';
 import { serverErrorReporter } from './middleware/serverErrorReporter.js';
@@ -72,15 +73,16 @@ app.use('/webhooks/stripe', express.raw({ type: 'application/json' }));
 app.use(['/internal/live-segments', `/${config.API_VERSION}/internal/live-segments`], liveSegmentsBodyParser);
 
 // Recall and Calldesk webhooks are signed over the exact bytes sent, so keep them next to the parsed body (req.rawBody) for those routes only.
-app.use(express.json({
+// Routes that read no body (DELETE /api/users/account) skip both parsers: middleware/bodyParsing.ts.
+app.use(unlessBodiless(express.json({
   limit: '10mb',
   verify: (req, _res, buf) => {
     const path = (req as Request).originalUrl.split('?')[0] ?? '';
     if (path.includes('/webhooks/recall') || path.endsWith('/webhooks/calldesk')) (req as Request & { rawBody?: Buffer }).rawBody = buf;
   },
-}));
+})));
 // Twilio webhooks send application/x-www-form-urlencoded data
-app.use(express.urlencoded({ extended: true }));
+app.use(unlessBodiless(express.urlencoded({ extended: true })));
 
 // Trust proxy (for Cloud Run)
 app.set('trust proxy', true);

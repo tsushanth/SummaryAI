@@ -13,6 +13,7 @@
  */
 
 import Anthropic from '@anthropic-ai/sdk';
+import { parseModelJsonArray } from '../lib/modelJson.js';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
 import { config } from '../config/index.js';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -479,16 +480,7 @@ async function runTick(sessionId: string, persona: CoachingPersona): Promise<voi
   }));
 
   const text = (resp.content[0] as any)?.text ?? '';
-  let parsed: { insights: Array<{ type: string; text: string; urgency: string }> } | null = null;
-  try {
-    const jsonStart = text.indexOf('{');
-    const jsonEnd = text.lastIndexOf('}');
-    if (jsonStart >= 0 && jsonEnd > jsonStart) {
-      parsed = JSON.parse(text.substring(jsonStart, jsonEnd + 1));
-    }
-  } catch {
-    console.log('[Coaching] JSON parse failed');
-  }
+  const parsed = parseCoachingReply(text);
 
   // The session may have ended (and been refunded) while the model was answering.
   const { data: still } = await supabaseAdmin.from('coaching_sessions').select('ended_at').eq('id', sessionId).maybeSingle();
@@ -603,3 +595,28 @@ setInterval(async () => {
     await endSession(s.id, 'expired').catch(e => console.error(`[Coaching] ${(e as Error).message}`));
   }
 }, 5 * 60 * 1000).unref();
+
+type CoachingInsightReply = { insights: Array<{ type: string; text: string; urgency: string }> };
+
+/**
+ * Reads the model's `{"insights": [...]}` reply. When the whole object does not parse (a reply cut off at max_tokens,
+ * or a sentence with a brace after the JSON), the insights array is read with the shared tolerant reader
+ * (lib/modelJson.ts), which keeps every complete element. Returns null when no insights array can be read.
+ */
+export function parseCoachingReply(text: string): CoachingInsightReply | null {
+  try {
+    const jsonStart = text.indexOf('{');
+    const jsonEnd = text.lastIndexOf('}');
+    if (jsonStart >= 0 && jsonEnd > jsonStart) {
+      const whole = JSON.parse(text.substring(jsonStart, jsonEnd + 1));
+      if (whole && Array.isArray(whole.insights)) return whole as CoachingInsightReply;
+    }
+  } catch {
+    console.log('[Coaching] JSON parse failed, reading the insights array on its own');
+  }
+  const scanned = parseModelJsonArray(text);
+  if (!scanned.ok) return null;
+  const insights = scanned.items.filter((i): i is CoachingInsightReply['insights'][number] => typeof i === 'object' && i !== null && !Array.isArray(i));
+  return { insights };
+}
+
