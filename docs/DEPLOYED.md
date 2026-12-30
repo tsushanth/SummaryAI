@@ -2,6 +2,19 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-30 05:16 UTC backend v124: attendee recap switched on for all users (secret only, same image as v123, main b868216a backend tree)
+
+- Owner tapped "Switch on" on decision card mm-attendee-recap-on at 2026-12-30T05:12:28Z. The main session then added the new secret `ATTENDEE_RECAP_ENABLED=true` on summary-ai-backend at 05:16Z (it did not exist before; no other secret changed). That made release v124, machine 2860100a0571e8 healthy at 05:16:24Z.
+- Image unchanged: `registry.fly.io/summary-ai-backend:deployment-01MB1CVPQ0XQDASDRMSP8VARAV` (same as v123). The `backend/` tree on origin/main has not changed since b868216a (`git diff b868216a origin/main -- backend/` is empty), so parity holds.
+- What users get: every account now sees the setting "Email the recap to attendees". It is off by default, so nothing is sent until an account turns it on (profiles.preferences.attendee_recap). Web card checked on meetingmind.org with a normal throwaway account at phone size: it shows, switched off. Android 1.7.52 (105) ships the same switch (SettingsScreen -> AttendeeRecapSection, drawn only when the server says it is available).
+- Non-owner check, 2026-12-30 ~06:30Z, inside the backend container with a throwaway account that was created and then deleted:
+  - GET /api/attendee-recap = 200 `{"available":true,"enabled":false}`
+  - PUT on = 200 `enabled:true`, and a second GET read back `enabled:true`
+  - PUT off = 200 `enabled:false`, and a third GET read back `enabled:false`
+  - admin delete OK, after which GET user = 404. No temp files were left in the container.
+- A 24 h watch runs until 2026-12-31 05:15Z: launchd `com.mmrecap.watch` every 15 min plus `com.mmrecap.logtail`, logging to ~/Documents/reports/mm-recap-google-1229/watch/. It unsets the switch on its own on any of these: a duplicate send, a recipient who is not an invitee or the owner, 5 or more send failures in 15 min, or a 5xx loop on the recap routes.
+- Rollback: `flyctl secrets unset ATTENDEE_RECAP_ENABLED -a summary-ai-backend`. The setting then disappears and sends stop within about a minute. The owner tester id still keeps it for the owner's account.
+
 ## 2026-12-29 19:39 UTC web v71: recording summary no longer blank on phones (main 5ba45b63, #359)
 
 - Cause: on phones the recording page root was `h-full` inside the scrolling `<main>`. The tall header (title, meta, buttons, speaker timeline) used all the height, so the tab content box (`flex-1 overflow-auto`) got 0 px and the summary looked blank (seen on the S22 on 2026-12-29). Fix: root `flex min-h-full flex-col md:h-full`; desktop unchanged. Layout only, no text change.
