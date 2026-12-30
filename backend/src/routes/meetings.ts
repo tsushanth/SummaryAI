@@ -155,32 +155,37 @@ router.get(
 
     const { limit, offset, status, days_ahead, include_recent } = parsed.data;
 
-    let query = supabaseAdmin
-      .from('meetings')
-      .select(
-        'id, title, platform, source, scheduled_start, scheduled_end, auto_join, status, recording_id, join_url, error_message',
-        { count: 'exact' }
-      )
-      .eq('user_id', userId);
-
     const now = new Date().toISOString();
 
-    if (status === 'upcoming') {
-      // Future and ongoing meetings; with include_recent also active and recently failed ones (lib/meetingListFilter.ts).
-      query = query
-        .or(upcomingMeetingsFilter(Date.now(), days_ahead, include_recent === 'true'))
-        .order('scheduled_start', { ascending: true });
-    } else if (status === 'past') {
-      query = query
-        .lt('scheduled_start', now)
-        .order('scheduled_start', { ascending: false });
-    } else {
-      query = query.order('scheduled_start', { ascending: false });
+    // The same filters for the page and, when the page is past the end, for the count.
+    const filtered = <C extends string>(columns: C, options: { count: 'exact'; head?: boolean }) => {
+      let q = supabaseAdmin.from('meetings').select(columns, options).eq('user_id', userId);
+      if (status === 'upcoming') {
+        // Future and ongoing meetings; with include_recent also active and recently failed ones (lib/meetingListFilter.ts).
+        q = q.or(upcomingMeetingsFilter(Date.now(), days_ahead, include_recent === 'true'));
+      } else if (status === 'past') {
+        q = q.lt('scheduled_start', now);
+      }
+      return q;
+    };
+
+    const query = filtered(
+      'id, title, platform, source, scheduled_start, scheduled_end, auto_join, status, recording_id, join_url, error_message',
+      { count: 'exact' }
+    )
+      .order('scheduled_start', { ascending: status === 'upcoming' })
+      .range(offset, offset + limit - 1);
+
+    let { data, error, count } = await query;
+
+    // PGRST103: the offset is past the last row (a load-more after the last page). That is an empty page, not a 500.
+    if (error?.code === 'PGRST103') {
+      const counted = await filtered('id', { count: 'exact', head: true });
+      if (counted.error) throw counted.error;
+      data = [];
+      count = counted.count;
+      error = null;
     }
-
-    query = query.range(offset, offset + limit - 1);
-
-    const { data, error, count } = await query;
 
     if (error) {
       throw error;

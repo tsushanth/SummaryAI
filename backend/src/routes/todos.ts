@@ -160,29 +160,33 @@ router.get(
     const userId = req.user.id;
     const query = listQuerySchema.parse(req.query);
 
-    // Build query
-    let dbQuery = supabaseAdmin
-      .from('todos')
-      .select('*', { count: 'exact' })
-      .eq('user_id', userId);
-
     // Filter by completion status. `completed` wins when both are sent. The web app sends neither
     // (its `status` parameter is not read here; it filters on its own side), so it still gets every to-do.
     const completed = query.completed ?? query.is_completed ?? 'all';
-    if (completed === 'true') {
-      dbQuery = dbQuery.eq('is_completed', true);
-    } else if (completed === 'false') {
-      dbQuery = dbQuery.eq('is_completed', false);
-    }
+    // The same filters for the page and, when the page is past the end, for the count.
+    const filtered = <C extends string>(columns: C, options: { count: 'exact'; head?: boolean }) => {
+      let q = supabaseAdmin.from('todos').select(columns, options).eq('user_id', userId);
+      if (completed === 'true') {
+        q = q.eq('is_completed', true);
+      } else if (completed === 'false') {
+        q = q.eq('is_completed', false);
+      }
+      return q;
+    };
 
-    // Sorting
-    dbQuery = dbQuery.order(query.sort, { ascending: query.order === 'asc' });
-
-    // Pagination
+    // Sorting and pagination
     const offset = (query.page - 1) * query.per_page;
-    dbQuery = dbQuery.range(offset, offset + query.per_page - 1);
+    let { data: todos, error, count } = await filtered('*', { count: 'exact' })
+      .order(query.sort, { ascending: query.order === 'asc' })
+      .range(offset, offset + query.per_page - 1);
 
-    const { data: todos, error, count } = await dbQuery;
+    // PGRST103: the page is past the last row. That is an empty page, not a 500.
+    if (error?.code === 'PGRST103') {
+      const counted = await filtered('id', { count: 'exact', head: true });
+      todos = [];
+      count = counted.count;
+      error = counted.error;
+    }
 
     if (error) {
       console.error('Failed to list todos:', error);
