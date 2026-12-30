@@ -225,6 +225,7 @@ dependencies {
     implementation(project(":whatsnew"))
     implementation(project(":update"))
     implementation(project(":enjoy"))
+    implementation(project(":notices")) // fix notices: "we're fixing a problem you ran into" card (off until the Worker serves notices)
 }
 
 // A release bundle without the exit-feedback key would ship the questions switched off: refuse to build it.

@@ -98,6 +98,8 @@ fun RecordingsListScreen(
     val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     LaunchedEffect(Unit) {
         (whatsNewActivity as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
+        // Fix notice card, after the other prompts; never in a session where one of them showed (the kit enforces it).
+        whatsNewActivity?.let { com.kreativekoala.notices.Notices.maybeShow(it) }
         kotlinx.coroutines.delay(1_500)
         whatsNewActivity?.let {
             // "Enjoying Meeting Mind?": stays away when the WhatsNew card or the review ask showed this session.

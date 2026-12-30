@@ -75,6 +75,14 @@ class MeetingMindApplication : Application() {
             FirebaseAnalyticsHelper.logCustom(name, EnjoyPrompt.analyticsParams(params))
             com.kreativekoala.summaryai.feedback.RatingCounters.onEnjoy(name, params)
         }
+        // Fix notices (RatingKit-Android :notices): "we're fixing a problem you ran into" / "it's fixed", from the fix harness via the
+        // failure-reporter Worker. Inert until the Worker serves notices. Ids are hashed on the phone: the account ref the
+        // FailureReporter gets as user_ref (TokenManager user_id).
+        com.kreativekoala.notices.Notices.init(this, com.kreativekoala.notices.Notices.Config(
+            appId = "meetingmind",
+            ids = { listOf(com.kreativekoala.summaryai.data.local.SecurePrefs.get(this).getString(com.kreativekoala.summaryai.data.local.TokenManager.KEY_USER_ID, null)) },
+            analytics = { name, params -> FirebaseAnalyticsHelper.logCustom(name, params) },
+        ))
 
         // The channel the meeting-bot pushes arrive on (push/BotPushNotifications.kt).
         com.kreativekoala.summaryai.push.BotPushNotifications.ensureChannel(this)
