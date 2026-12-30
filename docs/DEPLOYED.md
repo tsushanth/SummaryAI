@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-30 19:14 UTC backend v126: pages past the end are empty, bot-join callback retries, account delete skips body parsing, tolerant coaching parse (main d02bd24f, #372)
+
+- Deployed with `flyctl deploy --remote-only` from a clean detached checkout of origin/main d02bd24f (only #372 changed `backend/` since v125). Image `registry.fly.io/summary-ai-backend:deployment-01MB45XJTSZMTD53955JQTM7SQ`, machine 2860100a0571e8 healthy. No secret changed. Before the deploy: no active bot_runs, no meetings in bot_joining/bot_queued, no open coaching sessions.
+- Parity: `npm run build` of main's `backend/` gives 713 files under `dist/`, sha256 list identical to `/app/dist` on the machine.
+- Changes: `GET /api/meetings`, `/api/todos`, `/api/recordings/:id/questions` and the phone calls list answer an empty page with the real total on PGRST103 (was 500). The scheduler's call to `/internal/worker/bot-join` has a 30 s per-attempt timeout and up to 3 tries on network error / timeout / 502/503/504 (the worker's conditional claim makes a repeat a no-op). `DELETE /api/users/account` skips the body parsers. Coaching replies fall back to `lib/modelJson.ts` for the insights array.
+- Checked live: /health 200; DELETE /api/users/account with a body cut short answers 401 in 0.16 s (no wait in the parser); throwaway account (created and deleted, auth user 404 after): `/api/meetings?offset=1000` 200 `{"items":[],"total":0}`, `/api/todos?page=50` 200 empty page. The PGRST103 path itself is covered by unit tests (the throwaway account has no rows).
+- Tests: backend `vitest run` 2161 pass / 0 fail; the 25 new tests: 17 fail on the old code.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MB3WCF8WBE8R55GRXY25GC56` (v125).
+
 ## 2026-12-30 16:27 UTC backend v125: Soniox retry for short no-word recordings, aborted bodies not 500 (main 5dd50510, #367)
 
 - Deployed with `fly deploy --remote-only` from a clean detached checkout of origin/main 5dd50510 (backend tree = main). Image `registry.fly.io/summary-ai-backend:deployment-01MB3WCF8WBE8R55GRXY25GC56`, machine 2860100a0571e8 healthy. No secret changed.
