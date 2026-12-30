@@ -78,6 +78,7 @@
     <string name="overview">सिंहावलोकन</string>
     <string name="summary_not_available">सारांश अहिलेसम्म उपलब्ध छैन</string>
     <string name="summary_no_speech">यो रेकर्डिङमा कुनै बोली फेला परेन, त्यसैले सारांश बनाउन केही छैन।</string>
+    <string name="summary_no_speech_next">माइक्रोफोन छोपिएको छैन वा अर्को एपले प्रयोग गरिरहेको छैन भन्ने सुनिश्चित गर्नुहोस्, त्यसपछि फेरि रेकर्ड गर्नुहोस् वा अडियो फाइल अपलोड गर्नुहोस्।</string>
     <string name="chat_welcome_message">नमस्ते! तपाईंको रेकर्डिङबारे म के जवाफ दिन सक्छु?</string>
     <string name="suggested_question_key_points">बैठकका मुख्य बुँदाहरू</string>
     <string name="suggested_question_key_points_full">यस बैठकमा छलफल गरिएका मुख्य बुँदाहरू के के हुन्?</string>

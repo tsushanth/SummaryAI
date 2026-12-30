@@ -78,6 +78,7 @@
     <string name="overview">მიმოხილვა</string>
     <string name="summary_not_available">რეზიუმე ჯერ არ არის ხელმისაწვდომი</string>
     <string name="summary_no_speech">ამ ჩანაწერში მეტყველება არ აღმოჩნდა, ამიტომ შესაჯამებელი არაფერია.</string>
+    <string name="summary_no_speech_next">დარწმუნდით, რომ მიკროფონი არ არის დაფარული და მას სხვა აპი არ იყენებს, შემდეგ ხელახლა ჩაწერეთ ან ატვირთეთ აუდიოფაილი.</string>
     <string name="chat_welcome_message">გამარჯობა! რაზე გიპასუხოთ თქვენი ჩანაწერის შესახებ?</string>
     <string name="suggested_question_key_points">შეხვედრის მთავარი საკითხები</string>
     <string name="suggested_question_key_points_full">რა მთავარი საკითხები განიხილეს ამ შეხვედრაზე?</string>

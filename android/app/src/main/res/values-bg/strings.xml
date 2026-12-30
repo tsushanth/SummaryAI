@@ -78,6 +78,7 @@
     <string name="overview">Преглед</string>
     <string name="summary_not_available">Резюмето още не е налично</string>
     <string name="summary_no_speech">В този запис не е открита реч, така че няма какво да се обобщи.</string>
+    <string name="summary_no_speech_next">Уверете се, че микрофонът не е покрит и не се използва от друго приложение, след това запишете отново или качете аудиофайл.</string>
     <string name="chat_welcome_message">Здравейте! Какво мога да отговоря относно вашия запис?</string>
     <string name="suggested_question_key_points">Основни points в срещата</string>
     <string name="suggested_question_key_points_full">Кои са основните точки, обсъдени в тази среща?</string>

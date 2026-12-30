@@ -78,6 +78,7 @@
     <string name="overview">Overblik</string>
     <string name="summary_not_available">Resumé endnu ikke tilgængeligt</string>
     <string name="summary_no_speech">Der blev ikke registreret tale i denne optagelse, så der er intet at opsummere.</string>
+    <string name="summary_no_speech_next">Sørg for, at mikrofonen ikke er tildækket eller bruges af en anden app, og optag så igen, eller upload en lydfil.</string>
     <string name="chat_welcome_message">Hej! Hvad kan jeg svare på om din optagelse?</string>
     <string name="suggested_question_key_points">Hovedpunkter i mødet</string>
     <string name="suggested_question_key_points_full">Hvad er hovedpunkterne, der blev diskuteret på dette møde?</string>

@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">Rien dans ce filtre</string>
     <string name="no_recordings_in_filter_subtitle">Aucun enregistrement ne correspond pour l\'instant. Sélectionnez Tout pour tout afficher.</string>
     <string name="summary_no_speech">Aucune voix n\'a été détectée dans cet enregistrement, il n\'y a donc rien à résumer.</string>
+    <string name="summary_no_speech_next">Vérifiez que le micro n\'est pas couvert ni utilisé par une autre app, puis enregistrez à nouveau ou importez un fichier audio.</string>
     <string name="error_load_recording_failed">Impossible de charger cet enregistrement. Vérifiez votre connexion et réessayez.</string>
 
     <!-- wave2: machine-translated, needs native review -->

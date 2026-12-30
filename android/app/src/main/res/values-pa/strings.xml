@@ -78,6 +78,7 @@
     <string name="overview">ਸੰਖੇਪ ਜਾਣਕਾਰੀ</string>
     <string name="summary_not_available">ਸਾਰਾਂਸ਼ ਹਾਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ</string>
     <string name="summary_no_speech">ਇਸ ਰਿਕਾਰਡਿੰਗ ਵਿੱਚ ਕੋਈ ਬੋਲੀ ਨਹੀਂ ਮਿਲੀ, ਇਸ ਲਈ ਸਾਰਾਂਸ਼ ਬਣਾਉਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ।</string>
+    <string name="summary_no_speech_next">ਯਕੀਨੀ ਬਣਾਓ ਕਿ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਢੱਕਿਆ ਨਹੀਂ ਹੈ ਜਾਂ ਕੋਈ ਹੋਰ ਐਪ ਇਸਨੂੰ ਨਹੀਂ ਵਰਤ ਰਹੀ, ਫਿਰ ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ ਜਾਂ ਆਡੀਓ ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਕਰੋ।</string>
     <string name="chat_welcome_message">ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਬਾਰੇ ਮੈਂ ਕੀ ਜਵਾਬ ਦੇ ਸਕਦਾ ਹਾਂ?</string>
     <string name="suggested_question_key_points">ਮੀਟਿੰਗ ਦੇ ਮੁੱਖ ਨੁਕਤੇ</string>
     <string name="suggested_question_key_points_full">ਇਸ ਮੀਟਿੰਗ ਵਿੱਚ ਕਿਹੜੇ ਮੁੱਖ ਨੁਕਤਿਆਂ ਬਾਰੇ ਚਰਚਾ ਹੋਈ?</string>

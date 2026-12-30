@@ -78,6 +78,7 @@
     <string name="overview">Umumiy ko\'rinish</string>
     <string name="summary_not_available">Xulosa hali mavjud emas</string>
     <string name="summary_no_speech">Bu yozuvda nutq aniqlanmadi, shuning uchun xulosa qilishga hech narsa yo\'q.</string>
+    <string name="summary_no_speech_next">Mikrofon yopilmaganiga va uni boshqa ilova ishlatmayotganiga ishonch hosil qiling, soʻng qayta yozib oling yoki audio fayl yuklang.</string>
     <string name="chat_welcome_message">Salom! Yozuvingiz haqida nimaga javob berishim mumkin?</string>
     <string name="suggested_question_key_points">Uchrashuvdagi asosiy fikrlar</string>
     <string name="suggested_question_key_points_full">Bu uchrashuvda muhokama qilingan asosiy fikrlar qaysilar?</string>

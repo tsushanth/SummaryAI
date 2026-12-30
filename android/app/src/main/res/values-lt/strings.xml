@@ -78,6 +78,7 @@
     <string name="overview">Apžvalga</string>
     <string name="summary_not_available">Santraukos dar nėra</string>
     <string name="summary_no_speech">Šiame įraše kalbos neaptikta, todėl nėra ką apibendrinti.</string>
+    <string name="summary_no_speech_next">Įsitikinkite, kad mikrofonas neuždengtas ir jo nenaudoja kita programa, tada įrašykite dar kartą arba įkelkite garso failą.</string>
     <string name="chat_welcome_message">Sveiki! Kuo galiu atsakyti apie jūsų įrašą?</string>
     <string name="suggested_question_key_points">Pagrindiniai susitikimo punktai</string>
     <string name="suggested_question_key_points_full">Kokie pagrindiniai šiame susitikime aptarti punktai?</string>

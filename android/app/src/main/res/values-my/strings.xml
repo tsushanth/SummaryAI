@@ -78,6 +78,7 @@
     <string name="overview">အနှစ်ချုပ်ကြည့်ရန်</string>
     <string name="summary_not_available">အနှစ်ချုပ် မရရှိသေးပါ</string>
     <string name="summary_no_speech">ဤအသံသွင်းချက်တွင် စကားသံ မတွေ့ရသဖြင့် အနှစ်ချုပ်ရန် ဘာမျှမရှိပါ။</string>
+    <string name="summary_no_speech_next">မိုက်ခရိုဖုန်းကို ဖုံးမထားကြောင်း သို့မဟုတ် အခြားအက်ပ်က အသုံးမပြုကြောင်း စစ်ဆေးပြီး ထပ်မံအသံသွင်းပါ သို့မဟုတ် အသံဖိုင်တစ်ခု တင်ပါ။</string>
     <string name="chat_welcome_message">မင်္ဂလာပါ! သင့်အသံသွင်းချက်အကြောင်း ဘာကို ဖြေပေးရမလဲ။</string>
     <string name="suggested_question_key_points">အစည်းအဝေး အဓိကအချက်များ</string>
     <string name="suggested_question_key_points_full">ဤအစည်းအဝေးတွင် ဆွေးနွေးခဲ့သော အဓိကအချက်များ ဘာတွေလဲ။</string>

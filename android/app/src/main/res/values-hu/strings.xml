@@ -80,6 +80,7 @@
     <string name="overview">Áttekintés</string>
     <string name="summary_not_available">Az összefoglaló még nem érhető el</string>
     <string name="summary_no_speech">Ebben a felvételben nem észleltünk beszédet, ezért nincs mit összefoglalni.</string>
+    <string name="summary_no_speech_next">Ellenőrizze, hogy a mikrofon nincs letakarva, és nem használja másik alkalmazás, majd vegyen fel újra, vagy töltsön fel egy hangfájlt.</string>
     <string name="chat_welcome_message">Szia! Mit válaszolhatok a felvételeddel kapcsolatban?</string>
     <string name="suggested_question_key_points">A megbeszélés fő pontjai</string>
     <string name="suggested_question_key_points_full">Melyek a megbeszélésen szóba került fő pontok?</string>

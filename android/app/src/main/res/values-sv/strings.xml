@@ -80,6 +80,7 @@
     <string name="overview">Översikt</string>
     <string name="summary_not_available">Sammanfattningen är inte tillgänglig än</string>
     <string name="summary_no_speech">Inget tal upptäcktes i den här inspelningen, så det finns inget att sammanfatta.</string>
+    <string name="summary_no_speech_next">Kontrollera att mikrofonen inte är täckt eller används av en annan app och spela sedan in igen eller ladda upp en ljudfil.</string>
     <string name="chat_welcome_message">Hej! Vad kan jag svara på om din inspelning?</string>
     <string name="suggested_question_key_points">Huvudpunkter i mötet</string>
     <string name="suggested_question_key_points_full">Vilka är huvudpunkterna som diskuterades i det här mötet?</string>

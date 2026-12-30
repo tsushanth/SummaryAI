@@ -78,6 +78,7 @@
     <string name="overview">Oversikt</string>
     <string name="summary_not_available">Sammendrag er ikke tilgjengelig ennå</string>
     <string name="summary_no_speech">Det ble ikke registrert tale i dette opptaket, så det er ingenting å oppsummere.</string>
+    <string name="summary_no_speech_next">Sjekk at mikrofonen ikke er tildekket eller brukes av en annen app, og ta opp på nytt eller last opp en lydfil.</string>
     <string name="chat_welcome_message">Hei! Hva kan jeg svare på om opptaket ditt?</string>
     <string name="suggested_question_key_points">Hovedpunkter i møtet</string>
     <string name="suggested_question_key_points_full">Hva er hovedpunktene som ble diskutert i dette møtet?</string>

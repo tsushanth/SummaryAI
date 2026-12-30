@@ -78,6 +78,7 @@
     <string name="overview">Сереп</string>
     <string name="summary_not_available">Жыйынтык азырынча жок</string>
     <string name="summary_no_speech">Бул жазууда сөз аныкталган жок, андыктан жыйынтыктоого эч нерсе жок.</string>
+    <string name="summary_no_speech_next">Микрофон жабылбаганын жана аны башка колдонмо колдонбой жатканын текшерип, кайра жазыңыз же аудио файл жүктөңүз.</string>
     <string name="chat_welcome_message">Саламатсызбы! Жазууңуз боюнча эмнеге жооп бере алам?</string>
     <string name="suggested_question_key_points">Жыйындагы негизги пункттар</string>
     <string name="suggested_question_key_points_full">Бул жыйында кандай негизги маселелер талкууланды?</string>

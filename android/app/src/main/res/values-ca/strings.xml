@@ -78,6 +78,7 @@
     <string name="overview">Visió general</string>
     <string name="summary_not_available">El resum encara no està disponible</string>
     <string name="summary_no_speech">No s\'ha detectat cap veu en aquesta gravació, així que no hi ha res per resumir.</string>
+    <string name="summary_no_speech_next">Comprova que el micròfon no estigui tapat ni el faci servir una altra app i torna a gravar o puja un fitxer d\'àudio.</string>
     <string name="chat_welcome_message">Hola! Què et puc respondre sobre la teva gravació?</string>
     <string name="suggested_question_key_points">Punts clau de la reunió</string>
     <string name="suggested_question_key_points_full">Quins són els punts clau tractats en aquesta reunió?</string>

@@ -78,6 +78,7 @@
     <string name="overview">දළ විශ්ලේෂණය</string>
     <string name="summary_not_available">සාරාංශය තවම නොමැත</string>
     <string name="summary_no_speech">මෙම පටිගත කිරීමේ කථනයක් අනාවරණය නොවූ බැවින් සාරාංශ කිරීමට කිසිවක් නැත.</string>
+    <string name="summary_no_speech_next">මයික්‍රෆෝනය වසා නැති බවත් වෙනත් යෙදුමක් එය භාවිත නොකරන බවත් තහවුරු කර, නැවත පටිගත කරන්න හෝ ශ්‍රව්‍ය ගොනුවක් උඩුගත කරන්න.</string>
     <string name="chat_welcome_message">ආයුබෝවන්! ඔබේ පටිගත කිරීම ගැන මට පිළිතුරු දිය හැක්කේ කුමක්ද?</string>
     <string name="suggested_question_key_points">රැස්වීමේ ප්‍රධාන කරුණු</string>
     <string name="suggested_question_key_points_full">මෙම රැස්වීමේදී සාකච්ඡා කළ ප්‍රධාන කරුණු මොනවාද?</string>

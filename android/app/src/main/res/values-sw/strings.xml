@@ -78,6 +78,7 @@
     <string name="overview">Muhtasari wa jumla</string>
     <string name="summary_not_available">Muhtasari haupatikani bado</string>
     <string name="summary_no_speech">Hakuna hotuba iliyogunduliwa katika rekodi hii, kwa hivyo hakuna cha kufupisha.</string>
+    <string name="summary_no_speech_next">Hakikisha maikrofoni haijafunikwa wala haitumiwi na programu nyingine, kisha rekodi tena au pakia faili la sauti.</string>
     <string name="chat_welcome_message">Habari! Naweza kujibu nini kuhusu rekodi yako?</string>
     <string name="suggested_question_key_points">Hoja kuu za mkutano</string>
     <string name="suggested_question_key_points_full">Ni hoja gani kuu zilizojadiliwa katika mkutano huu?</string>

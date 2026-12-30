@@ -80,6 +80,7 @@
     <string name="overview">Prezentare generală</string>
     <string name="summary_not_available">Rezumatul nu este încă disponibil</string>
     <string name="summary_no_speech">Nu a fost detectată nicio vorbire în această înregistrare, așa că nu există nimic de rezumat.</string>
+    <string name="summary_no_speech_next">Asigură-te că microfonul nu este acoperit sau folosit de altă aplicație, apoi înregistrează din nou sau încarcă un fișier audio.</string>
     <string name="chat_welcome_message">Salut! Ce te pot lămuri despre înregistrarea ta?</string>
     <string name="suggested_question_key_points">Punctele cheie ale întâlnirii</string>
     <string name="suggested_question_key_points_full">Care sunt punctele cheie discutate în această întâlnire?</string>

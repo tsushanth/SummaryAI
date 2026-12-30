@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">此篩選條件下沒有內容</string>
     <string name="no_recordings_in_filter_subtitle">暫無符合條件的錄音。選擇“全部”可檢視所有錄音。</string>
     <string name="summary_no_speech">此錄音中未檢測到語音，因此沒有可摘要的內容。</string>
+    <string name="summary_no_speech_next">請確認麥克風沒有被遮住，也沒有被其他應用程式使用，然後重新錄音或上傳音訊檔案。</string>
     <string name="error_load_recording_failed">無法載入此錄音。請檢查網路連線後重試。</string>
 
     <!-- wave2: machine-translated, needs native review -->

@@ -48,7 +48,9 @@ internal fun SummaryTab(
         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             MmEmptyState(
                 icon = Icons.Default.AutoAwesome,
-                title = stringResource(if (hasNoSpeech) R.string.summary_no_speech else R.string.summary_not_available)
+                title = stringResource(if (hasNoSpeech) R.string.summary_no_speech else R.string.summary_not_available),
+                // No speech heard: say what to do next, never leave a dead end (2026-12-30, four first recordings ended here).
+                message = if (hasNoSpeech) stringResource(R.string.summary_no_speech_next) else null
             )
         }
         return

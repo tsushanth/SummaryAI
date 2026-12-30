@@ -124,6 +124,20 @@ export function errorHandler(
     return;
   }
 
+  // body-parser / raw-body errors carry their own 4xx status: the client stopped sending (request.aborted), the body is too
+  // large (entity.too.large), a bad encoding... Those are the request's fault, not a server failure: answer the 4xx, never
+  // report them as 5xx. An aborted request has nobody left to read the answer.
+  const bodyErr = err as Error & { status?: unknown; type?: unknown; expose?: unknown };
+  if (typeof bodyErr.type === 'string' && typeof bodyErr.status === 'number' && bodyErr.status >= 400 && bodyErr.status < 500) {
+    const known: Record<string, { code: string; message: string }> = {
+      'request.aborted': { code: 'REQUEST_ABORTED', message: 'The request was not received completely.' },
+      'entity.too.large': { code: 'PAYLOAD_TOO_LARGE', message: 'The request body is too large.' },
+    };
+    const body = known[bodyErr.type] ?? { code: 'BAD_REQUEST', message: 'The request body could not be read.' };
+    if (!res.headersSent) res.status(bodyErr.status).json({ error: body });
+    return;
+  }
+
   // Log unexpected errors
   console.error('Unexpected error:', err);
   (res.locals as Record<symbol, unknown>)[REPORTED] = true;

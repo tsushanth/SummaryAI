@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">No hay nada en este filtro</string>
     <string name="no_recordings_in_filter_subtitle">Todavía no hay grabaciones que coincidan. Selecciona Todas para verlo todo.</string>
     <string name="summary_no_speech">No se detectó voz en esta grabación, así que no hay nada que resumir.</string>
+    <string name="summary_no_speech_next">Asegúrate de que el micrófono no esté tapado ni lo use otra app y vuelve a grabar o sube un archivo de audio.</string>
     <string name="error_load_recording_failed">No se pudo cargar esta grabación. Comprueba tu conexión e inténtalo de nuevo.</string>
 
     <!-- wave2: machine-translated, needs native review -->

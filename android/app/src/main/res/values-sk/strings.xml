@@ -78,6 +78,7 @@
     <string name="overview">Prehľad</string>
     <string name="summary_not_available">Zhrnutie zatiaľ nie je k dispozícii</string>
     <string name="summary_no_speech">V tejto nahrávke sa nezistila žiadna reč, takže nie je čo zhrnúť.</string>
+    <string name="summary_no_speech_next">Skontrolujte, či mikrofón nie je zakrytý ani ho nepoužíva iná aplikácia, a potom nahrajte znova alebo nahrajte zvukový súbor.</string>
     <string name="chat_welcome_message">Dobrý deň! Na čo sa môžem odpovedať k vašej nahrávke?</string>
     <string name="suggested_question_key_points">Kľúčové body stretnutia</string>
     <string name="suggested_question_key_points_full">Aké kľúčové body sa na tomto stretnutí prebrali?</string>

@@ -78,6 +78,7 @@
     <string name="overview">ওভারভিউ</string>
     <string name="summary_not_available">সারসংক্ষেপ এখনও উপলব্ধ নেই</string>
     <string name="summary_no_speech">এই রেকর্ডিংয়ে কোনো কথা শনাক্ত হয়নি, তাই সারসংক্ষেপ করার মতো কিছু নেই।</string>
+    <string name="summary_no_speech_next">মাইক্রোফোন ঢাকা নেই বা অন্য কোনো অ্যাপ ব্যবহার করছে না তা নিশ্চিত করুন, তারপর আবার রেকর্ড করুন বা একটি অডিও ফাইল আপলোড করুন।</string>
     <string name="chat_welcome_message">হ্যালো! আপনার রেকর্ডিং সম্পর্কে আমি কী উত্তর দিতে পারি?</string>
     <string name="suggested_question_key_points">মিটিংয়ের মূল পয়েন্ট</string>
     <string name="suggested_question_key_points_full">এই মিটিংয়ে আলোচিত মূল পয়েন্টগুলো কী কী?</string>

@@ -78,6 +78,7 @@
     <string name="overview">Ընդհանուր տեսք</string>
     <string name="summary_not_available">Ամփոփումը դեռ հասանելի չէ</string>
     <string name="summary_no_speech">Այս ձայնագրության մեջ խոսք չի հայտնաբերվել, ուստի ամփոփելու բան չկա։</string>
+    <string name="summary_no_speech_next">Համոզվեք, որ խոսափողը ծածկված չէ և այլ հավելված այն չի օգտագործում, ապա նորից ձայնագրեք կամ վերբեռնեք աուդիո ֆայլ։</string>
     <string name="chat_welcome_message">Բարև։ Ի՞նչ կարող եմ պատասխանել ձեր ձայնագրության վերաբերյալ։</string>
     <string name="suggested_question_key_points">Հանդիպման հիմնական կետերը</string>
     <string name="suggested_question_key_points_full">Որո՞նք են այս հանդիպման ընթացքում քննարկված հիմնական կետերը։</string>

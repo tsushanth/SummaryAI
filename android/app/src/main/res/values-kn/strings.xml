@@ -78,6 +78,7 @@
     <string name="overview">ಅವಲೋಕನ</string>
     <string name="summary_not_available">ಸಾರಾಂಶ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ</string>
     <string name="summary_no_speech">ಈ ರೆಕಾರ್ಡಿಂಗ್‌ನಲ್ಲಿ ಯಾವುದೇ ಮಾತು ಪತ್ತೆಯಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಾರಾಂಶ ಮಾಡಲು ಏನೂ ಇಲ್ಲ.</string>
+    <string name="summary_no_speech_next">ಮೈಕ್ರೊಫೋನ್ ಮುಚ್ಚಿಲ್ಲ ಅಥವಾ ಬೇರೆ ಆ್ಯಪ್ ಬಳಸುತ್ತಿಲ್ಲ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ, ನಂತರ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ ಅಥವಾ ಆಡಿಯೊ ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.</string>
     <string name="chat_welcome_message">ನಮಸ್ಕಾರ! ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಬಗ್ಗೆ ನಾನು ಏನನ್ನು ಉತ್ತರಿಸಬಹುದು?</string>
     <string name="suggested_question_key_points">ಸಭೆಯ ಪ್ರಮುಖ ಅಂಶಗಳು</string>
     <string name="suggested_question_key_points_full">ಈ ಸಭೆಯಲ್ಲಿ ಚರ್ಚಿಸಿದ ಪ್ರಮುಖ ಅಂಶಗಳು ಯಾವುವು?</string>

@@ -78,6 +78,7 @@
     <string name="overview">Преглед</string>
     <string name="summary_not_available">Сажетак још није доступан</string>
     <string name="summary_no_speech">У овом снимку није откривен govor, па нема шта да се сажме.</string>
+    <string name="summary_no_speech_next">Проверите да микрофон није прекривен и да га не користи друга апликација, па снимите поново или отпремите аудио-датотеку.</string>
     <string name="chat_welcome_message">Здраво! Шта могу да вам одговорим о вашем снимку?</string>
     <string name="suggested_question_key_points">Кључне тачке састанка</string>
     <string name="suggested_question_key_points_full">Које су кључне тачке о којима се разговарало на овом састанку?</string>

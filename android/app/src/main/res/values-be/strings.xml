@@ -78,6 +78,7 @@
     <string name="overview">Агляд</string>
     <string name="summary_not_available">Рэзюмэ пакуль недаступнае</string>
     <string name="summary_no_speech">У гэтым запісе не выяўлена маўлення, таму няма чаго падсумоўваць.</string>
+    <string name="summary_no_speech_next">Пераканайцеся, што мікрафон не закрыты і не выкарыстоўваецца іншай праграмай, а потым запішыце зноў або загрузіце аўдыяфайл.</string>
     <string name="chat_welcome_message">Вітаю! Што вас цікавіць пра ваш запіс?</string>
     <string name="suggested_question_key_points">Ключавыя моманты сустрэчы</string>
     <string name="suggested_question_key_points_full">Якія ключавыя моманты абмяркоўваліся на гэтай сустрэчы?</string>

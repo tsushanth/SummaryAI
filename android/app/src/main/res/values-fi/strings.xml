@@ -80,6 +80,7 @@
     <string name="overview">Yleiskatsaus</string>
     <string name="summary_not_available">Yhteenveto ei ole vielä saatavilla</string>
     <string name="summary_no_speech">Tästä tallenteesta ei havaittu puhetta, joten tiivistettävää ei ole.</string>
+    <string name="summary_no_speech_next">Varmista, ettei mikrofoni ole peitossa eikä toinen sovellus käytä sitä, ja tallenna sitten uudelleen tai lataa äänitiedosto.</string>
     <string name="chat_welcome_message">Hei! Mitä haluat tietää tallenteestasi?</string>
     <string name="suggested_question_key_points">Kokouksen pääkohdat</string>
     <string name="suggested_question_key_points_full">Mitkä olivat tässä kokouksessa käsitellyt pääkohdat?</string>
