@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Attendee recap switch (ui/settings/AttendeeRecapSetting.kt). PROPOSED TEXT, PENDING OWNER APPROVAL (2026-12-29).
+<!-- Attendee recap switch (ui/settings/AttendeeRecapSetting.kt). Owner-approved 2026-12-30 (card mm-attendee-recap-on). Translated in every values-* folder.
      Shown only while the server switch ATTENDEE_RECAP_ENABLED / ATTENDEE_RECAP_TESTER_IDS is on for the account.
      Same wording as web/src/components/settings/AttendeeRecapCard.tsx. -->
 <resources>

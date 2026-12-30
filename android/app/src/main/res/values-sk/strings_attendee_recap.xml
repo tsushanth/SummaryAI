@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Poslať zhrnutie účastníkom e-mailom</string>
+    <string name="attendee_recap_hint">Keď je zapnuté, po zhrnutí schôdze z vášho kalendára Meeting Mind odošle zhrnutie a úlohy pozvaným osobám e-mailom (najviac 15). Odpovede prídu vám a ktokoľvek sa môže odhlásiť z odberu.</string>
+    <string name="attendee_recap_save_error">Vašu zmenu sa nepodarilo uložiť. Skontrolujte pripojenie a skúste to znova.</string>
+</resources>

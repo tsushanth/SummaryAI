@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">ಭಾಗವಹಿಸುವವರಿಗೆ ಸಾರಾಂಶವನ್ನು ಇಮೇಲ್ ಮಾಡಿ</string>
+    <string name="attendee_recap_hint">ಆನ್ ಇದ್ದಾಗ, ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್‌ನ ಸಭೆಯ ಸಾರಾಂಶ ಸಿದ್ಧವಾದ ನಂತರ, Meeting Mind ಆಹ್ವಾನಿಸಲಾದ ಜನರಿಗೆ (15 ವರೆಗೆ) ಸಾರಾಂಶ ಮತ್ತು ಕ್ರಿಯಾ ಅಂಶಗಳನ್ನು ಇಮೇಲ್ ಮಾಡುತ್ತದೆ. ಪ್ರತಿಕ್ರಿಯೆಗಳು ನಿಮಗೆ ಬರುತ್ತವೆ, ಮತ್ತು ಯಾರಾದರೂ ಚಂದಾದಾರಿಕೆಯಿಂದ ಹೊರಗುಳಿಯಬಹುದು.</string>
+    <string name="attendee_recap_save_error">ನಿಮ್ಮ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+</resources>

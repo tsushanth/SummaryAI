@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">အစည်းအဝေးအကျဉ်းချုပ်ကို တက်ရောက်သူများထံ အီးမေးလ်ပို့ပါ</string>
+    <string name="attendee_recap_hint">ဖွင့်ထားလျှင်၊ သင့်ပြက္ခဒိန်ထဲမှ အစည်းအဝေးတစ်ခုကို အကျဉ်းချုပ်ပြုလုပ်ပြီးနောက် Meeting Mind သည် ဖိတ်ကြားထားသူများ (အများဆုံး 15 ဦး) ထံသို့ အကျဉ်းချုပ်နှင့် လုပ်ဆောင်ရန်အချက်များကို အီးမေးလ်ဖြင့် ပို့ပါမည်။ တုံ့ပြန်ချက်များ သင့်ထံ ရောက်ရှိမည်ဖြစ်ပြီး မည်သူမဆို စာရင်းမှ ထွက်နိုင်ပါသည်။</string>
+    <string name="attendee_recap_save_error">သင့်ပြောင်းလဲမှုကို သိမ်းဆည်း၍ မရပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်ကြိုးစားကြည့်ပါ။</string>
+</resources>
