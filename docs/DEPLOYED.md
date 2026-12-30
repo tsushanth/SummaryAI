@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-30 ~16:02 UTC Android 1.7.52 (105) production 100% (main f5408246)
+
+- Android: AAB built from a clean detached checkout of main f5408246 (main has since moved 2 commits: attendee recap strings in all locales, not in this build), AAB sha256 starts 165ff016b1ad. Play production edit 02996128150938348281, status completed (100%, sent for review). Previous production 1.7.51 (104). Notes = fastlane changelogs/105.txt.
+- Contents: RatingKit in-app update module (flexible Play update; remote flag kreativekoala.llc/app-flags/com.kreativekoala.meetingmind.json does not exist, so the update prompt is OFF until the owner says so) and the What's new card (feed kreativekoala.llc/changelog/com.kreativekoala.meetingmind.json, not flag-gated), plus the merged unresponsive-tap/Retry fixes, share-menu label and the attendee recap switch.
+- S22 (Android 16), release APK from the same build, installed over a sideloaded copy: cold start 280 ms, What's new card "1.7.52" with the 3 changelog bullets, a meeting opened with summary and action items. No crash or ANR. Audio playback not confirmed.
+- Rollback: build 1.7.51 from 0bd5a4c9 with versionCode 106+ and commit it as completed.
+
 ## 2026-12-30 05:16 UTC backend v124: attendee recap switched on for all users (secret only, same image as v123, main b868216a backend tree)
 
 - Owner tapped "Switch on" on decision card mm-attendee-recap-on at 2026-12-30T05:12:28Z. The main session then added the new secret `ATTENDEE_RECAP_ENABLED=true` on summary-ai-backend at 05:16Z (it did not exist before; no other secret changed). That made release v124, machine 2860100a0571e8 healthy at 05:16:24Z.
