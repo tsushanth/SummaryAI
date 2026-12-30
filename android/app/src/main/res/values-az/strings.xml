@@ -78,6 +78,7 @@
     <string name="overview">icmal</string>
     <string name="summary_not_available">Xülasə hələ mövcud deyil</string>
     <string name="summary_no_speech">Bu yazıda nitq aşkarlanmadı, ona görə ümumiləşdirmək üçün heç nə yoxdur.</string>
+    <string name="summary_no_speech_next">Mikrofonun örtülmədiyinə və başqa tətbiq tərəfindən istifadə olunmadığına əmin olun, sonra yenidən yazın və ya audio fayl yükləyin.</string>
     <string name="chat_welcome_message">Salam! Yazınızla bağlı nəyi cavablandıra bilərəm?</string>
     <string name="suggested_question_key_points">Görüşün əsas məqamları</string>
     <string name="suggested_question_key_points_full">Bu görüşdə müzakirə olunan əsas məqamlar hansılardır?</string>

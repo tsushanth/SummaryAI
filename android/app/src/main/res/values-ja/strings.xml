@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">このフィルターには何もありません</string>
     <string name="no_recordings_in_filter_subtitle">一致する録音はまだありません。「すべて」を選択すると全件が表示されます。</string>
     <string name="summary_no_speech">この録音から音声が検出されなかったため、要約する内容がありません。</string>
+    <string name="summary_no_speech_next">マイクがふさがれていないか、他のアプリが使用していないかを確認してから、もう一度録音するか音声ファイルをアップロードしてください。</string>
     <string name="error_load_recording_failed">この録音を読み込めませんでした。接続を確認して、もう一度お試しください。</string>
 
     <!-- wave2: machine-translated, needs native review -->

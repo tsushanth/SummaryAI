@@ -78,6 +78,7 @@
     <string name="overview">Ülevaade</string>
     <string name="summary_not_available">Kokkuvõte pole veel saadaval</string>
     <string name="summary_no_speech">Selles salvestises ei tuvastatud kõnet, seega pole midagi kokku võtta.</string>
+    <string name="summary_no_speech_next">Veendu, et mikrofon pole kaetud ega kasuta seda mõni teine rakendus, seejärel salvesta uuesti või laadi üles helifail.</string>
     <string name="chat_welcome_message">Tere! Mida saan sinu salvestise kohta vastata?</string>
     <string name="suggested_question_key_points">Koosoleku põhipunktid</string>
     <string name="suggested_question_key_points_full">Millised olid sellel koosolekul arutatud põhipunktid?</string>

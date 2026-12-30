@@ -273,6 +273,7 @@
     <string name="no_recordings_in_filter">Bu filtrede hiçbir şey yok</string>
     <string name="no_recordings_in_filter_subtitle">Henüz eşleşen kayıt yok. Her şeyi görmek için Tümü\'nü seçin.</string>
     <string name="summary_no_speech">Bu kayıtta konuşma algılanmadı, bu nedenle özetlenecek bir şey yok.</string>
+    <string name="summary_no_speech_next">Mikrofonun kapalı olmadığından veya başka bir uygulama tarafından kullanılmadığından emin olun, ardından yeniden kaydedin ya da bir ses dosyası yükleyin.</string>
     <string name="error_load_recording_failed">Bu kayıt yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
 
     <!-- wave2: machine-translated, needs native review -->

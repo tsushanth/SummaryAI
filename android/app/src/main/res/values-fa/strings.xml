@@ -78,6 +78,7 @@
     <string name="overview">نمای کلی</string>
     <string name="summary_not_available">خلاصه هنوز در دسترس نیست</string>
     <string name="summary_no_speech">در این ضبط گفتاری شناسایی نشد، بنابراین چیزی برای خلاصه کردن وجود ندارد.</string>
+    <string name="summary_no_speech_next">مطمئن شوید میکروفون پوشیده نیست و برنامه دیگری از آن استفاده نمی‌کند، سپس دوباره ضبط کنید یا یک فایل صوتی بارگذاری کنید.</string>
     <string name="chat_welcome_message">سلام! درباره ضبط شما چه چیزی می‌توانم پاسخ بدهم؟</string>
     <string name="suggested_question_key_points">نکات کلیدی جلسه</string>
     <string name="suggested_question_key_points_full">نکات کلیدی مطرح‌شده در این جلسه چیست؟</string>

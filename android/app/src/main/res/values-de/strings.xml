@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">Nichts in diesem Filter</string>
     <string name="no_recordings_in_filter_subtitle">Dazu gibt es noch keine Aufnahmen. Wählen Sie „Alle“, um alles zu sehen.</string>
     <string name="summary_no_speech">In dieser Aufnahme wurde keine Sprache erkannt, daher gibt es nichts zusammenzufassen.</string>
+    <string name="summary_no_speech_next">Achte darauf, dass das Mikrofon nicht verdeckt ist und keine andere App es nutzt. Nimm dann erneut auf oder lade eine Audiodatei hoch.</string>
     <string name="error_load_recording_failed">Diese Aufnahme konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
 
     <!-- wave2: machine-translated, needs native review -->

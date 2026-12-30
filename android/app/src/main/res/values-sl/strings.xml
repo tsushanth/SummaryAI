@@ -78,6 +78,7 @@
     <string name="overview">Pregled</string>
     <string name="summary_not_available">Povzetek še ni na voljo</string>
     <string name="summary_no_speech">V tem posnetku ni bilo zaznanega govora, zato ni ničesar za povzeti.</string>
+    <string name="summary_no_speech_next">Preverite, da mikrofon ni pokrit in ga ne uporablja druga aplikacija, nato znova snemajte ali naložite zvočno datoteko.</string>
     <string name="chat_welcome_message">Pozdravljeni! Na kaj lahko odgovorim v zvezi z vašim posnetkom?</string>
     <string name="suggested_question_key_points">Ključne točke sestanka</string>
     <string name="suggested_question_key_points_full">Katere so ključne točke, obravnavane na tem sestanku?</string>

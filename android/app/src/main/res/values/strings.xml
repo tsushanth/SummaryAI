@@ -89,6 +89,7 @@
     <string name="overview">Overview</string>
     <string name="summary_not_available">Summary not available yet</string>
     <string name="summary_no_speech">No speech was detected in this recording, so there is nothing to summarize.</string>
+    <string name="summary_no_speech_next">Make sure the microphone is not covered or used by another app, then record again or upload an audio file.</string>
     <string name="chat_welcome_message">Hello there! What can I answer about your recording?</string>
     <string name="suggested_question_key_points">Key points in the meeting</string>
     <string name="suggested_question_key_points_full">What are the key points discussed in this meeting?</string>

@@ -78,6 +78,7 @@
     <string name="overview">അവലോകനം</string>
     <string name="summary_not_available">സംഗ്രഹം ഇതുവരെ ലഭ്യമല്ല</string>
     <string name="summary_no_speech">ഈ റെക്കോർഡിംഗിൽ സംഭാഷണമൊന്നും കണ്ടെത്തിയില്ല, അതിനാൽ സംഗ്രഹിക്കാൻ ഒന്നുമില്ല.</string>
+    <string name="summary_no_speech_next">മൈക്രോഫോൺ മൂടിയിട്ടില്ലെന്നും മറ്റൊരു ആപ്പ് ഉപയോഗിക്കുന്നില്ലെന്നും ഉറപ്പാക്കുക, തുടർന്ന് വീണ്ടും റെക്കോർഡ് ചെയ്യുക അല്ലെങ്കിൽ ഒരു ഓഡിയോ ഫയൽ അപ്‌ലോഡ് ചെയ്യുക.</string>
     <string name="chat_welcome_message">നമസ്കാരം! നിങ്ങളുടെ റെക്കോർഡിംഗിനെക്കുറിച്ച് എനിക്ക് എന്താണ് ഉത്തരം നൽകാൻ കഴിയുക?</string>
     <string name="suggested_question_key_points">മീറ്റിംഗിലെ പ്രധാന പോയിന്റുകൾ</string>
     <string name="suggested_question_key_points_full">ഈ മീറ്റിംഗിൽ ചർച്ച ചെയ്ത പ്രധാന പോയിന്റുകൾ എന്തൊക്കെയാണ്?</string>

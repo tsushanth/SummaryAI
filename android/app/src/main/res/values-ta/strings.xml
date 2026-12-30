@@ -78,6 +78,7 @@
     <string name="overview">மேலோட்டம்</string>
     <string name="summary_not_available">சுருக்கம் இன்னும் கிடைக்கவில்லை</string>
     <string name="summary_no_speech">இந்தப் பதிவில் பேச்சு கண்டறியப்படவில்லை, எனவே சுருக்க எதுவும் இல்லை.</string>
+    <string name="summary_no_speech_next">மைக்ரோஃபோன் மூடப்படவில்லை, வேறு ஆப்ஸ் அதைப் பயன்படுத்தவில்லை என்பதை உறுதிசெய்து, மீண்டும் பதிவுசெய்யவும் அல்லது ஆடியோ கோப்பைப் பதிவேற்றவும்.</string>
     <string name="chat_welcome_message">வணக்கம்! உங்கள் பதிவைப் பற்றி நான் என்ன பதிலளிக்கலாம்?</string>
     <string name="suggested_question_key_points">கூட்டத்தின் முக்கிய அம்சங்கள்</string>
     <string name="suggested_question_key_points_full">இந்தக் கூட்டத்தில் விவாதிக்கப்பட்ட முக்கிய அம்சங்கள் என்ன?</string>

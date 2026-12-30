@@ -78,6 +78,7 @@
     <string name="overview">आढावा</string>
     <string name="summary_not_available">सारांश अद्याप उपलब्ध नाही</string>
     <string name="summary_no_speech">या रेकॉर्डिंगमध्ये कोणतेही बोलणे आढळले नाही, त्यामुळे सारांश काढण्यासाठी काही नाही.</string>
+    <string name="summary_no_speech_next">मायक्रोफोन झाकलेला नाही किंवा दुसरे अ‍ॅप तो वापरत नाही याची खात्री करा, मग पुन्हा रेकॉर्ड करा किंवा ऑडिओ फाइल अपलोड करा.</string>
     <string name="chat_welcome_message">नमस्कार! तुमच्या रेकॉर्डिंगबद्दल मी काय सांगू?</string>
     <string name="suggested_question_key_points">मीटिंगमधील मुख्य मुद्दे</string>
     <string name="suggested_question_key_points_full">या मीटिंगमध्ये चर्चा केलेले मुख्य मुद्दे कोणते आहेत?</string>

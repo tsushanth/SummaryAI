@@ -78,6 +78,7 @@
     <string name="overview">ພາບລວມ</string>
     <string name="summary_not_available">ຍັງບໍ່ມີບົດສະຫຼຸບ</string>
     <string name="summary_no_speech">ບໍ່ພົບສຽງເວົ້າໃນການບັນທຶກນີ້, ຈຶ່ງບໍ່ມີຫຍັງໃຫ້ສະຫຼຸບ.</string>
+    <string name="summary_no_speech_next">ກວດໃຫ້ແນ່ໃຈວ່າໄມໂຄຣໂຟນບໍ່ຖືກປິດບັງ ຫຼື ບໍ່ຖືກໃຊ້ໂດຍແອັບອື່ນ, ຈາກນັ້ນບັນທຶກໃໝ່ ຫຼື ອັບໂຫຼດໄຟລ໌ສຽງ.</string>
     <string name="chat_welcome_message">ສະບາຍດີ! ຢາກຖາມຫຍັງກ່ຽວກັບການບັນທຶກຂອງທ່ານ?</string>
     <string name="suggested_question_key_points">ຈຸດສຳຄັນຂອງກອງປະຊຸມ</string>
     <string name="suggested_question_key_points_full">ຈຸດສຳຄັນທີ່ສົນທະນາໃນກອງປະຊຸມນີ້ມີຫຍັງແດ່?</string>

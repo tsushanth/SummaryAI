@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">此筛选条件下没有内容</string>
     <string name="no_recordings_in_filter_subtitle">暂无符合条件的录音。选择“全部”可查看所有录音。</string>
     <string name="summary_no_speech">此录音中未检测到语音，因此没有可摘要的内容。</string>
+    <string name="summary_no_speech_next">请确认麦克风没有被遮挡，也没有被其他应用占用，然后重新录音或上传音频文件。</string>
     <string name="error_load_recording_failed">无法加载此录音。请检查网络连接后重试。</string>
 
     <!-- wave2: machine-translated, needs native review -->

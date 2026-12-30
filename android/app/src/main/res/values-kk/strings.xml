@@ -78,6 +78,7 @@
     <string name="overview">Шолу</string>
     <string name="summary_not_available">Түйіндеме әлі қолжетімді емес</string>
     <string name="summary_no_speech">Бұл жазбада сөйлеу анықталмады, сондықтан түйіндейтін ештеңе жоқ.</string>
+    <string name="summary_no_speech_next">Микрофон жабылмағанына және оны басқа қолданба пайдаланбайтынына көз жеткізіп, қайта жазыңыз немесе аудиофайл жүктеңіз.</string>
     <string name="chat_welcome_message">Сәлем! Жазбаңыз туралы нені жауап бере аламын?</string>
     <string name="suggested_question_key_points">Кездесудің негізгі тұстары</string>
     <string name="suggested_question_key_points_full">Бұл кездесуде талқыланған негізгі тұстар қандай?</string>

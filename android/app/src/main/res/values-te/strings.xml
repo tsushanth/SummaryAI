@@ -78,6 +78,7 @@
     <string name="overview">అవలోకనం</string>
     <string name="summary_not_available">సారాంశం ఇంకా అందుబాటులో లేదు</string>
     <string name="summary_no_speech">ఈ రికార్డింగ్‌లో ఎలాంటి మాటలు గుర్తించబడలేదు, కాబట్టి సారాంశం చేయడానికి ఏమీ లేదు.</string>
+    <string name="summary_no_speech_next">మైక్రోఫోన్ కప్పబడలేదని, వేరే యాప్ దాన్ని ఉపయోగించడం లేదని నిర్ధారించుకుని, మళ్లీ రికార్డ్ చేయండి లేదా ఆడియో ఫైల్‌ను అప్‌లోడ్ చేయండి.</string>
     <string name="chat_welcome_message">నమస్కారం! మీ రికార్డింగ్ గురించి నేను దేనికి సమాధానం ఇవ్వగలను?</string>
     <string name="suggested_question_key_points">సమావేశంలో ముఖ్యాంశాలు</string>
     <string name="suggested_question_key_points_full">ఈ సమావేశంలో చర్చించిన ముఖ్యాంశాలు ఏమిటి?</string>

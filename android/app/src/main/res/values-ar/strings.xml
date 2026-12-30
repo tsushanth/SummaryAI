@@ -273,6 +273,7 @@
     <string name="no_recordings_in_filter">لا يوجد شيء في هذا الفلتر</string>
     <string name="no_recordings_in_filter_subtitle">لا توجد تسجيلات مطابقة بعد. اختر «الكل» لعرض كل شيء.</string>
     <string name="summary_no_speech">لم يتم اكتشاف أي كلام في هذا التسجيل، لذا لا يوجد ما يمكن تلخيصه.</string>
+    <string name="summary_no_speech_next">تأكد من أن الميكروفون غير مغطى ولا يستخدمه تطبيق آخر، ثم سجّل مرة أخرى أو ارفع ملفًا صوتيًا.</string>
     <string name="error_load_recording_failed">تعذّر تحميل هذا التسجيل. تحقق من اتصالك وحاول مرة أخرى.</string>
 
     <!-- wave2: machine-translated, needs native review -->

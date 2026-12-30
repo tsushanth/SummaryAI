@@ -78,6 +78,7 @@
     <string name="overview">አጠቃላይ እይታ</string>
     <string name="summary_not_available">ማጠቃለያ እስካሁን አልተዘጋጀም</string>
     <string name="summary_no_speech">በዚህ ቀረጻ ውስጥ ምንም ንግግር አልተገኘም፣ ስለዚህ የሚጠቃለል ነገር የለም።</string>
+    <string name="summary_no_speech_next">ማይክሮፎኑ እንዳልተሸፈነ ወይም በሌላ መተግበሪያ እንዳልተያዘ ያረጋግጡ፣ ከዚያ እንደገና ይቅዱ ወይም የድምፅ ፋይል ይስቀሉ።</string>
     <string name="chat_welcome_message">ሰላም! ስለ ቀረጻዎ ምን ልመልስልዎ?</string>
     <string name="suggested_question_key_points">የስብሰባው ዋና ዋና ነጥቦች</string>
     <string name="suggested_question_key_points_full">በዚህ ስብሰባ ውስጥ የተወያዩባቸው ዋና ዋና ነጥቦች ምንድን ናቸው?</string>

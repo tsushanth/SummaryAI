@@ -78,6 +78,7 @@
     <string name="overview">Преглед</string>
     <string name="summary_not_available">Резимето сè уште не е достапно</string>
     <string name="summary_no_speech">Во оваа снимка не е откриен говор, па нема што да се сумира.</string>
+    <string name="summary_no_speech_next">Проверете дали микрофонот не е покриен и дали не го користи друга апликација, потоа снимете повторно или прикачете аудиодатотека.</string>
     <string name="chat_welcome_message">Здраво! Што можам да одговорам за вашата снимка?</string>
     <string name="suggested_question_key_points">Клучни points на состанокот</string>
     <string name="suggested_question_key_points_full">Кои се клучните точки што се дискутирани на овој состанок?</string>

@@ -78,6 +78,7 @@
     <string name="overview">סקירה כללית</string>
     <string name="summary_not_available">הסיכום עדיין לא זמין</string>
     <string name="summary_no_speech">לא זוהה דיבור בהקלטה הזו, ולכן אין מה לסכם.</string>
+    <string name="summary_no_speech_next">ודאו שהמיקרופון לא מכוסה ושאף אפליקציה אחרת לא משתמשת בו, ואז הקליטו שוב או העלו קובץ אודיו.</string>
     <string name="chat_welcome_message">שלום! במה אפשר לענות לגבי ההקלטה שלך?</string>
     <string name="suggested_question_key_points">נקודות עיקריות בפגישה</string>
     <string name="suggested_question_key_points_full">מהן הנקודות העיקריות שנדונו בפגישה הזו?</string>

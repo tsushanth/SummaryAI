@@ -78,6 +78,7 @@
     <string name="overview">Yfirlit</string>
     <string name="summary_not_available">Samantekt er ekki tiltæk ennþá</string>
     <string name="summary_no_speech">Ekkert tal greindist í þessari upptöku og því er engu að draga saman.</string>
+    <string name="summary_no_speech_next">Gakktu úr skugga um að hljóðneminn sé ekki hulinn eða í notkun í öðru forriti og taktu svo upp aftur eða hladdu upp hljóðskrá.</string>
     <string name="chat_welcome_message">Sæl! Hverju get ég svarað um upptökuna þína?</string>
     <string name="suggested_question_key_points">Helstu atriði fundarins</string>
     <string name="suggested_question_key_points_full">Hver eru helstu atriðin sem rædd voru á þessum fundi?</string>

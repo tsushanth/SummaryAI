@@ -23,7 +23,7 @@
  * candidate rather than fail the recording).
  *
  * NO_SPEECH_SONIOX_RETRY=true (default off; only 'true' or '1' turn it on) applies to the default Deepgram mode only: when Deepgram returns an
- * EMPTY transcript for audio of NO_SPEECH_RETRY_MIN_SECONDS (120 s) or more, ONE Soniox call is made. Words from Soniox are used (the stored
+ * EMPTY transcript for audio of NO_SPEECH_RETRY_MIN_SECONDS (10 s) or more, ONE Soniox call is made. Words from Soniox are used (the stored
  * provider is then soniox); if Soniox is also empty, errors, or is not configured, the original empty Deepgram result is returned unchanged
  * (the caller then writes NO_SPEECH exactly as before). Never retried when STT_PROVIDER is soniox / readaloud / shadow (soniox and readaloud
  * already fall back to Deepgram on an empty result; shadow would send the audio to Soniox a second time). No loop: at most one retry.
@@ -145,8 +145,13 @@ export async function transcribeAudio(
   return transcribeDeepgramWithEmptyRetry(d, fileData, filePath, opts, durationHintSeconds);
 }
 
-/** Audio at least this long that Deepgram returns no words for gets one Soniox retry (when NO_SPEECH_SONIOX_RETRY is on). */
-export const NO_SPEECH_RETRY_MIN_SECONDS = 120;
+/**
+ * Audio at least this long that Deepgram returns no words for gets one Soniox retry (when NO_SPEECH_SONIOX_RETRY is on).
+ * Was 120 s. 2026-12-16..23: four people's first recordings of 10-52 s with audible speech (a French clip auto-detected as
+ * Portuguese) got 0 words from Deepgram and ended as NO_SPEECH. Shorter than 10 s is an empty tap (pipelineInvariants
+ * EMPTY_TAP_SECONDS), not worth a second call.
+ */
+export const NO_SPEECH_RETRY_MIN_SECONDS = 10;
 
 /** NO_SPEECH_SONIOX_RETRY: default OFF; only 'true' or '1' (any case) turn it on. */
 export function isNoSpeechSonioxRetryEnabled(env: NodeJS.ProcessEnv = process.env): boolean {

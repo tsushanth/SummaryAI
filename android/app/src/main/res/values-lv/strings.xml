@@ -78,6 +78,7 @@
     <string name="overview">Pārskats</string>
     <string name="summary_not_available">Kopsavilkums vēl nav pieejams</string>
     <string name="summary_no_speech">Šajā ierakstā netika konstatēta runa, tāpēc nav ko apkopot.</string>
+    <string name="summary_no_speech_next">Pārliecinieties, ka mikrofons nav aizsegts un to neizmanto cita lietotne, pēc tam ierakstiet vēlreiz vai augšupielādējiet audio failu.</string>
     <string name="chat_welcome_message">Sveiki! Ko varu atbildēt par jūsu ierakstu?</string>
     <string name="suggested_question_key_points">Sapulces galvenie punkti</string>
     <string name="suggested_question_key_points_full">Kādi ir galvenie šajā sapulcē apspriestie punkti?</string>

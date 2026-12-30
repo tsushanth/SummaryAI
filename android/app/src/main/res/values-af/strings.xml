@@ -78,6 +78,7 @@
     <string name="overview">Oorsig</string>
     <string name="summary_not_available">Opsomming nog nie beskikbaar nie</string>
     <string name="summary_no_speech">Geen spraak is in hierdie opname bespeur nie, dus is daar niks om op te som nie.</string>
+    <string name="summary_no_speech_next">Maak seker die mikrofoon is nie bedek of deur \'n ander app in gebruik nie, en neem dan weer op of laai \'n oudiolêer op.</string>
     <string name="chat_welcome_message">Hallo daar! Wat kan ek oor jou opname beantwoord?</string>
     <string name="suggested_question_key_points">Kernpunte van die vergadering</string>
     <string name="suggested_question_key_points_full">Wat is die kernpunte wat in hierdie vergadering bespreek is?</string>

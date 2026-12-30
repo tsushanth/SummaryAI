@@ -1,4 +1,4 @@
-// NO_SPEECH_SONIOX_RETRY: one Soniox retry when Deepgram returns an empty transcript for audio of 2 minutes or more. Fake providers only.
+// NO_SPEECH_SONIOX_RETRY: one Soniox retry when Deepgram returns an empty transcript for audio of 10 s or more. Fake providers only.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../src/lib/alerts.js', async (orig) => ({ ...(await orig<any>()), reportAlert: vi.fn(), reportProviderFailure: vi.fn(), reportProviderHttpFailure: vi.fn() }));
@@ -74,18 +74,27 @@ describe('NO_SPEECH_SONIOX_RETRY', () => {
     expect(r.provider).toBe('soniox');
   });
 
-  it('exactly 120 s retries; 119 s does not', async () => {
-    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 120 }));
+  it('exactly 10 s retries; 9.9 s (a tap) does not', async () => {
+    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 10 }));
     expect((await stt.transcribeAudio(blob, 'a.m4a', {}, deps())).provider).toBe('soniox');
     sx.transcribe.mockClear();
-    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 119.9 }));
+    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 9.9 }));
     expect((await stt.transcribeAudio(blob, 'a.m4a', {}, deps())).provider).toBe('deepgram');
     expect(sx.transcribe).not.toHaveBeenCalled();
   });
 
-  it('short audio: no retry', async () => {
-    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 45 }));
-    const r = await stt.transcribeAudio(blob, 'a.m4a', { durationHintSeconds: 45 }, deps());
+  // 2026-12-16..23: four people's FIRST recordings (10-52 s, speech audible, one French clip auto-detected as Portuguese) came back
+  // with 0 words and ended as NO_SPEECH; none of them recorded again. The retry used to start at 120 s only.
+  it.each([[10], [16], [43], [52]])('a short first recording (%i s) with no words from Deepgram gets the Soniox retry', async (s) => {
+    dg.transcribe.mockResolvedValue(empty({ durationSeconds: s }));
+    const r = await stt.transcribeAudio(blob, 'a.m4a', { durationHintSeconds: s }, deps());
+    expect(r.provider).toBe('soniox');
+    expect(sx.transcribe).toHaveBeenCalledTimes(1);
+  });
+
+  it('an empty tap under 10 s: no retry', async () => {
+    dg.transcribe.mockResolvedValue(empty({ durationSeconds: 4 }));
+    const r = await stt.transcribeAudio(blob, 'a.m4a', { durationHintSeconds: 4 }, deps());
     expect(r.provider).toBe('deepgram');
     expect(sx.transcribe).not.toHaveBeenCalled();
   });

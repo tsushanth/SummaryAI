@@ -80,6 +80,7 @@
     <string name="overview">Огляд</string>
     <string name="summary_not_available">Підсумок ще недоступний</string>
     <string name="summary_no_speech">У цьому записі не виявлено мовлення, тому підсумовувати нічого.</string>
+    <string name="summary_no_speech_next">Переконайтеся, що мікрофон не закритий і не використовується іншим застосунком, а потім запишіть знову або завантажте аудіофайл.</string>
     <string name="chat_welcome_message">Привіт! Що б ви хотіли дізнатися про свій запис?</string>
     <string name="suggested_question_key_points">Ключові моменти зустрічі</string>
     <string name="suggested_question_key_points_full">Які ключові моменти обговорювали на цій зустрічі?</string>

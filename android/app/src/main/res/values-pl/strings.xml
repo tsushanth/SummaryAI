@@ -273,6 +273,7 @@
     <string name="no_recordings_in_filter">Brak wyników w tym filtrze</string>
     <string name="no_recordings_in_filter_subtitle">Żadne nagranie jeszcze nie pasuje. Wybierz Wszystkie, aby zobaczyć wszystko.</string>
     <string name="summary_no_speech">W tym nagraniu nie wykryto mowy, więc nie ma czego podsumować.</string>
+    <string name="summary_no_speech_next">Upewnij się, że mikrofon nie jest zasłonięty ani używany przez inną aplikację, a następnie nagraj ponownie lub prześlij plik audio.</string>
     <string name="error_load_recording_failed">Nie udało się wczytać tego nagrania. Sprawdź połączenie i spróbuj ponownie.</string>
 
     <!-- wave2: machine-translated, needs native review -->

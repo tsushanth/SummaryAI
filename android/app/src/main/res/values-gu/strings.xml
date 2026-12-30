@@ -78,6 +78,7 @@
     <string name="overview">ઝાંખી</string>
     <string name="summary_not_available">સારાંશ હજી ઉપલબ્ધ નથી</string>
     <string name="summary_no_speech">આ રેકોર્ડિંગમાં કોઈ વાણી મળી નથી, તેથી સારાંશ બનાવવા માટે કંઈ નથી.</string>
+    <string name="summary_no_speech_next">ખાતરી કરો કે માઇક્રોફોન ઢંકાયેલો નથી અથવા બીજી ઍપ તેનો ઉપયોગ કરતી નથી, પછી ફરીથી રેકોર્ડ કરો અથવા ઑડિયો ફાઇલ અપલોડ કરો.</string>
     <string name="chat_welcome_message">નમસ્તે! તમારા રેકોર્ડિંગ વિશે હું શું જવાબ આપી શકું?</string>
     <string name="suggested_question_key_points">મીટિંગના મુખ્ય મુદ્દા</string>
     <string name="suggested_question_key_points_full">આ મીટિંગમાં કયા મુખ્ય મુદ્દાઓ પર ચર્ચા થઈ?</string>

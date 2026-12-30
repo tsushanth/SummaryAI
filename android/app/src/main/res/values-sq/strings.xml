@@ -78,6 +78,7 @@
     <string name="overview">Pasqyra</string>
     <string name="summary_not_available">Përmbledhja nuk është gati ende</string>
     <string name="summary_no_speech">Në këtë regjistrim nuk u zbulua të folur, ndaj nuk ka çfarë të përmblidhet.</string>
+    <string name="summary_no_speech_next">Sigurohu që mikrofoni nuk është i mbuluar ose në përdorim nga një aplikacion tjetër, pastaj regjistro përsëri ose ngarko një skedar audio.</string>
     <string name="chat_welcome_message">Përshëndetje! Çfarë mund t\'ju përgjigjem rreth regjistrimit tuaj?</string>
     <string name="suggested_question_key_points">Pikat kryesore të takimit</string>
     <string name="suggested_question_key_points_full">Cilat janë pikat kryesore të diskutuara në këtë takim?</string>

@@ -78,6 +78,7 @@
     <string name="overview">ទិដ្ឋភាពទូទៅ</string>
     <string name="summary_not_available">មិនទាន់មានសេចក្តីសង្ខេបនៅឡើយ</string>
     <string name="summary_no_speech">មិនបានរកឃើញសំឡេងនិយាយក្នុងការថតនេះទេ ដូច្នេះមិនមានអ្វីត្រូវសង្ខេបឡើយ។</string>
+    <string name="summary_no_speech_next">សូមប្រាកដថាមីក្រូហ្វូនមិនត្រូវបានគ្រប ឬកំពុងប្រើដោយកម្មវិធីផ្សេង រួចថតម្តងទៀត ឬផ្ទុកឯកសារសំឡេងឡើង។</string>
     <string name="chat_welcome_message">សួស្តី! តើខ្ញុំអាចឆ្លើយអ្វីអំពីការថតរបស់អ្នក?</string>
     <string name="suggested_question_key_points">ចំណុចសំខាន់ៗក្នុងការប្រជុំ</string>
     <string name="suggested_question_key_points_full">តើចំណុចសំខាន់ៗដែលបានពិភាក្សាក្នុងការប្រជុំនេះមានអ្វីខ្លះ?</string>

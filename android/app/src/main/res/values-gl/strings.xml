@@ -78,6 +78,7 @@
     <string name="overview">Visión xeral</string>
     <string name="summary_not_available">O resumo aínda non está dispoñible</string>
     <string name="summary_no_speech">Non se detectou fala nesta gravación, polo que non hai nada que resumir.</string>
+    <string name="summary_no_speech_next">Comproba que o micrófono non estea tapado nin o use outra app e volve gravar ou sube un ficheiro de audio.</string>
     <string name="chat_welcome_message">Ola! Que che podo responder sobre a túa gravación?</string>
     <string name="suggested_question_key_points">Puntos clave da reunión</string>
     <string name="suggested_question_key_points_full">Cales son os puntos clave tratados nesta reunión?</string>

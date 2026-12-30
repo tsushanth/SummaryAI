@@ -78,6 +78,7 @@
     <string name="overview">Ikuspegi orokorra</string>
     <string name="summary_not_available">Laburpena ez dago erabilgarri oraindik</string>
     <string name="summary_no_speech">Ez da hizketarik antzeman grabaketa honetan, beraz ez dago ezer laburbiltzeko.</string>
+    <string name="summary_no_speech_next">Ziurtatu mikrofonoa ez dagoela estalita eta beste aplikazio batek ez duela erabiltzen; ondoren, grabatu berriro edo igo audio-fitxategi bat.</string>
     <string name="chat_welcome_message">Kaixo! Zer erantzun dezaket zure grabaketari buruz?</string>
     <string name="suggested_question_key_points">Bileraren puntu nagusiak</string>
     <string name="suggested_question_key_points_full">Zein dira bilera honetan landutako puntu nagusiak?</string>

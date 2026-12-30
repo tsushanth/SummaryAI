@@ -78,6 +78,7 @@
     <string name="overview">جائزہ</string>
     <string name="summary_not_available">خلاصہ ابھی دستیاب نہیں</string>
     <string name="summary_no_speech">اس ریکارڈنگ میں کوئی گفتگو نہیں ملی، اس لیے خلاصہ کرنے کے لیے کچھ نہیں ہے۔</string>
+    <string name="summary_no_speech_next">یقینی بنائیں کہ مائیکروفون ڈھکا ہوا نہیں ہے اور کوئی دوسری ایپ اسے استعمال نہیں کر رہی، پھر دوبارہ ریکارڈ کریں یا آڈیو فائل اپ لوڈ کریں۔</string>
     <string name="chat_welcome_message">السلام علیکم! میں آپ کی ریکارڈنگ کے بارے میں کیا جواب دے سکتا ہوں؟</string>
     <string name="suggested_question_key_points">میٹنگ کے اہم نکات</string>
     <string name="suggested_question_key_points_full">اس میٹنگ میں زیر بحث آنے والے اہم نکات کیا ہیں؟</string>

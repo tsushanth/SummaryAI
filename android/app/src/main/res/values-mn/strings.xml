@@ -78,6 +78,7 @@
     <string name="overview">Тойм</string>
     <string name="summary_not_available">Хураангуй хараахан бэлэн болоогүй</string>
     <string name="summary_no_speech">Энэ бичлэгт яриа илрээгүй тул хураангуйлах зүйл алга.</string>
+    <string name="summary_no_speech_next">Микрофон таглагдаагүй, өөр апп ашиглаагүй эсэхийг шалгаад дахин бичих эсвэл аудио файл байршуулна уу.</string>
     <string name="chat_welcome_message">Сайн байна уу! Таны бичлэгийн талаар юуг хариулж өгөх вэ?</string>
     <string name="suggested_question_key_points">Уулзалтын гол санаанууд</string>
     <string name="suggested_question_key_points_full">Энэ уулзалтад ямар гол санаанууд хэлэлцэгдсэн бэ?</string>
