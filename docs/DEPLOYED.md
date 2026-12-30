@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-30 16:27 UTC backend v125: Soniox retry for short no-word recordings, aborted bodies not 500 (main 5dd50510, #367)
+
+- Deployed with `fly deploy --remote-only` from a clean detached checkout of origin/main 5dd50510 (backend tree = main). Image `registry.fly.io/summary-ai-backend:deployment-01MB3WCF8WBE8R55GRXY25GC56`, machine 2860100a0571e8 healthy. No secret changed.
+- `NO_SPEECH_RETRY_MIN_SECONDS` 120 -> 10: an empty Deepgram transcript for 10 s or more of audio gets the one Soniox retry (`NO_SPEECH_SONIOX_RETRY` already set since v90). Cause: 4 real first recordings (10-52 s, audible) ended NO_SPEECH, 2026-12-16..23.
+- body-parser 4xx errors (`request.aborted`, `entity.too.large`) answer their 4xx and are no longer reported as 500s (DELETE /api/push-tokens "request aborted" x3).
+- Checked live: /health 200; DELETE /api/push-tokens without auth 401; a partial body closed early logs `[RequestAborted]` with no "Unexpected error" and no 500.
+- Android part of #367 (no-speech next step, all locales) is merged to main only; ships with the next Android release after a phone check.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MB1CVPQ0XQDASDRMSP8VARAV` (v124).
+
 ## 2026-12-30 ~16:02 UTC Android 1.7.52 (105) production 100% (main f5408246)
 
 - Android: AAB built from a clean detached checkout of main f5408246 (main has since moved 2 commits: attendee recap strings in all locales, not in this build), AAB sha256 starts 165ff016b1ad. Play production edit 02996128150938348281, status completed (100%, sent for review). Previous production 1.7.51 (104). Notes = fastlane changelogs/105.txt.
