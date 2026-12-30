@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Αποστολή της σύνοψης στους συμμετέχοντες με email</string>
+    <string name="attendee_recap_hint">Όταν είναι ενεργοποιημένο, μετά τη σύνοψη μιας σύσκεψης από το ημερολόγιό σου, το Meeting Mind στέλνει με email τη σύνοψη και τις εργασίες στα άτομα που έχουν προσκληθεί (έως 15). Οι απαντήσεις έρχονται σε εσένα, και όποιος θέλει μπορεί να καταργήσει την εγγραφή του.</string>
+    <string name="attendee_recap_save_error">Δεν ήταν δυνατή η αποθήκευση της αλλαγής σου. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+</resources>

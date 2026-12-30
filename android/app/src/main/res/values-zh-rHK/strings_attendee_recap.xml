@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">以電郵將摘要發送給與會者</string>
+    <string name="attendee_recap_hint">開啟後，日曆中的會議完成摘要後，Meeting Mind 會將摘要和待辦事項電郵給受邀人士（最多 15 人）。回覆會發送給您，而且任何人都可以取消訂閱。</string>
+    <string name="attendee_recap_save_error">無法儲存您的變更。請檢查網絡連線後再試一次。</string>
+</resources>

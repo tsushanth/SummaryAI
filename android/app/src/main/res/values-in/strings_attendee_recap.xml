@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Kirim rangkuman ke peserta lewat email</string>
+    <string name="attendee_recap_hint">Saat aktif, setelah rapat dari kalender Anda diringkas, Meeting Mind mengirim email berisi ringkasan dan tindak lanjut kepada orang yang diundang (maks. 15). Balasan akan diterima Anda, dan siapa pun dapat berhenti berlangganan.</string>
+    <string name="attendee_recap_save_error">Perubahan Anda tidak dapat disimpan. Periksa koneksi Anda lalu coba lagi.</string>
+</resources>

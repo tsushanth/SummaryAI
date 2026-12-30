@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">சுருக்கத்தை பங்கேற்பாளர்களுக்கு மின்னஞ்சலில் அனுப்பு</string>
+    <string name="attendee_recap_hint">இயக்கத்தில் இருக்கும்போது, உங்கள் காலெண்டரில் உள்ள சந்திப்பு சுருக்கப்பட்ட பிறகு, Meeting Mind சுருக்கத்தையும் செயல் உருப்படிகளையும் அழைக்கப்பட்டவர்களுக்கு (15 வரை) மின்னஞ்சலில் அனுப்பும். பதில்கள் உங்களுக்கு வரும், எவரும் சந்தாவிலிருந்து விலகலாம்.</string>
+    <string name="attendee_recap_save_error">உங்கள் மாற்றத்தைச் சேமிக்க முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+</resources>

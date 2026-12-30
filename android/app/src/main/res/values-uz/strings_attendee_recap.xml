@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Xulosani ishtirokchilarga elektron pochta orqali yuboring</string>
+    <string name="attendee_recap_hint">Yoqilganda, kalendaringizdagi yig\\\'ilish xulosasi tayyorlangach, Meeting Mind xulosa va amaliy vazifalar ro\\\'yxatini taklif qilingan shaxslarga (15 tagacha) elektron pochta orqali yuboradi. Javoblar sizga yetib boradi va istalgan kishi obunani bekor qilishi mumkin.</string>
+    <string name="attendee_recap_save_error">O\\\'zgarishni saqlab bo\\\'lmadi. Ulanishni tekshirib, qayta urinib ko\\\'ring.</string>
+</resources>

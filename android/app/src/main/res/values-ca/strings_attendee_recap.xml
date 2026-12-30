@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Envia el resum per correu electrònic als assistents</string>
+    <string name="attendee_recap_hint">Quan està activat, després que es resumeixi una reunió del calendari, Meeting Mind envia per correu electrònic el resum i les tasques pendents a les persones convidades (fins a 15). Les respostes t\'arriben a tu, i qualsevol persona es pot donar de baixa.</string>
+    <string name="attendee_recap_save_error">No s\\\'ha pogut desar el canvi. Comprova la connexió i torna-ho a provar.</string>
+</resources>
