@@ -2,6 +2,15 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2026-12-31 20:17 UTC backend v127: one central place reports every 5xx with the route template (main 4f62f0f9, #376)
+
+- Deployed with `flyctl deploy --remote-only` from a clean detached checkout of origin/main 4f62f0f9 (only #376 changed `backend/` since v126). Image `registry.fly.io/summary-ai-backend:deployment-01MB6VWWYP2S2MC30SMHMFYX9B`, machine 2860100a0571e8 healthy. No secret changed (reporter key unchanged: FAILURE_REPORTER_KEY / built-in app key).
+- Parity: `npm run build` of main's `backend/` gives 713 files under `dist/`, sha256 list identical to `/app/dist` on the machine.
+- Changes: `middleware/serverErrorReporter.ts` is the first middleware and the only reporter of server errors: every response >= 500 once (finish/close), kind backend_error, flow `<METHOD> <route template>` (captured at Express route dispatch), message `HTTP <status>: <ErrorClass>: <first line>`, context `{status}`. errorHandler no longer reports itself (leaves the error in res.locals for the hook). unhandledRejection is now backend_error (was failure); uncaughtException stays crash + exit.
+- Checked live: /health 200, /, /v1/health 200, unknown route 404; boot logs clean (one health-check fail before listen, then passing).
+- Tests: backend `vitest run` 2166 pass / 0 fail.
+- Rollback: `flyctl deploy -a summary-ai-backend --image registry.fly.io/summary-ai-backend:deployment-01MB45XJTSZMTD53955JQTM7SQ` (v126).
+
 ## 2026-12-30 19:14 UTC backend v126: pages past the end are empty, bot-join callback retries, account delete skips body parsing, tolerant coaching parse (main d02bd24f, #372)
 
 - Deployed with `flyctl deploy --remote-only` from a clean detached checkout of origin/main d02bd24f (only #372 changed `backend/` since v125). Image `registry.fly.io/summary-ai-backend:deployment-01MB45XJTSZMTD53955JQTM7SQ`, machine 2860100a0571e8 healthy. No secret changed. Before the deploy: no active bot_runs, no meetings in bot_joining/bot_queued, no open coaching sessions.
