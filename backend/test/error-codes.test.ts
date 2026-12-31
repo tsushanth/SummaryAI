@@ -58,14 +58,17 @@ describe('errorHandler: errors raised while reading the request body', () => {
     expect(reportBackendError).not.toHaveBeenCalled();
   });
 
-  it('an unexpected error is still a reported 500', async () => {
+  it('an unexpected error is a 500, left for the central reporter (serverErrorReporter) to report once', async () => {
     const { reportBackendError } = await import('../src/lib/failureReporter.js');
+    const { ROUTE_ERROR } = await import('../src/middleware/serverErrorReporter.js');
     (reportBackendError as any).mockClear();
     const json = vi.fn();
     const res: any = { locals: {}, status: vi.fn(() => ({ json })) };
     vi.spyOn(console, 'error').mockImplementation(() => {});
-    errorHandler(new Error('boom'), { method: 'GET', path: '/api/x' } as any, res, vi.fn());
+    const err = new Error('boom');
+    errorHandler(err, { method: 'GET', path: '/api/x' } as any, res, vi.fn());
     expect(res.status).toHaveBeenCalledWith(500);
-    expect(reportBackendError).toHaveBeenCalledTimes(1);
+    expect(res.locals[ROUTE_ERROR]).toBe(err);
+    expect(reportBackendError).not.toHaveBeenCalled();
   });
 });
