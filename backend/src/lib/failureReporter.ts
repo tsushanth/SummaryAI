@@ -36,6 +36,11 @@ export function reportBackendError(req: { method: string; path?: string; user?: 
   void post('backend_error', `${req.method} ${(req.path ?? '').replace(/(\/api\/public\/shares\/)[^/?#\s]+/g, '$1[redacted]')}`, err, { status: String(statusCode) }, 5000, req.user?.id);
 }
 
+/** An error outside any request (unhandledRejection): kind backend_error, so the fix harness sees it with the server errors. */
+export function reportProcessError(flow: string, err: unknown): void {
+  void post('backend_error', flow, err, { source: 'process' }, 5000);
+}
+
 /** A background job or flow failed (worker, queue, cron). userRef is the affected user's opaque account id, never an email. */
 export function reportFailure(flow: string, err: unknown, context: Record<string, string> = {}, userRef?: string): void {
   void post('failure', flow, err, context, 5000, userRef);

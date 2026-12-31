@@ -13,9 +13,9 @@ import morgan from 'morgan';
 import { config, logConfig } from './config/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { unlessBodiless } from './middleware/bodyParsing.js';
-import { reportFailure, reportCrash } from './lib/failureReporter.js';
+import { reportProcessError, reportCrash } from './lib/failureReporter.js';
 import { personalFailures } from './lib/personalFailures.js';
-import { serverErrorReporter } from './middleware/serverErrorReporter.js';
+import { serverErrorReporter, installRouteTemplateCapture } from './middleware/serverErrorReporter.js';
 import { checkStartupConfig } from './lib/startupConfig.js';
 import { startLoopWatchdog, reportLoopInitFailure } from './lib/loopMonitor.js';
 import { startPipelineInvariantLoop } from './services/pipelineInvariants.js';
@@ -29,6 +29,11 @@ import { liveSegmentsBodyParser } from './routes/liveSegments.js';
 
 // Create Express app
 const app = express();
+// Server errors are reported with the route template ("GET /v1/recordings/:id"), captured when a route is dispatched.
+installRouteTemplateCapture();
+// The one place that reports server errors: every 5xx, sent directly by a handler or answered by errorHandler for a thrown
+// error (also from the body parsers below). First, so no response can finish before its hook is attached.
+app.use(serverErrorReporter);
 
 // ============================================================================
 // Middleware
@@ -91,9 +96,7 @@ app.set('trust proxy', true);
 // Routes
 // ============================================================================
 
-// Report every 5xx, including ones handlers send directly (they never reach errorHandler).
-app.use(serverErrorReporter);
-// And every refusal (4xx) of a signed-in person's action, with the success after it.
+// Every refusal (4xx) of a signed-in person's action, with the success after it.
 app.use(personalFailures.express());
 
 // API version prefix
@@ -219,7 +222,7 @@ async function startServer(): Promise<void> {
 // Handle uncaught errors
 process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  reportFailure('unhandledRejection', reason);
+  reportProcessError('process unhandledRejection', reason);
 });
 
 process.on('uncaughtException', (error) => {
