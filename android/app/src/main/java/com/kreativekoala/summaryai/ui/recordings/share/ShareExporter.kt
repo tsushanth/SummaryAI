@@ -381,12 +381,23 @@ object ShareExporter {
 
     // ----- Share sheet plumbing -----
 
+    /** The system share sheet. A phone where it cannot open gets the plain "Couldn't share." (never the raw system text). */
+    private fun startShareSheet(context: Context, intent: Intent) {
+        val chooser = com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, context.getString(R.string.share)), context)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            context.startActivity(chooser)
+        } catch (e: android.content.ActivityNotFoundException) {
+            throw IllegalStateException(context.getString(R.string.share_error_default), e)
+        }
+    }
+
     private fun shareText(context: Context, text: String) {
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, text)
         }
-        context.startActivity(com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, context.getString(R.string.share)), context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        startShareSheet(context, intent)
     }
 
     private fun shareFile(context: Context, file: File, mime: String) {
@@ -397,7 +408,7 @@ object ShareExporter {
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, context.getString(R.string.share)), context).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        startShareSheet(context, intent)
     }
 
     private fun sharedFile(context: Context, name: String): File {

@@ -41,7 +41,11 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
     onCalendarClick: () -> Unit,
     onIntegrationsClick: () -> Unit = {},
-    onSignOut: () -> Unit
+    onSignOut: () -> Unit,
+    // The sections with their own view models. Screen tests pass ones built on fakes (hiltViewModel needs a Hilt activity).
+    voiceAssistantSection: @Composable () -> Unit = { VoiceAssistantSection() },
+    attendeeRecapSection: @Composable () -> Unit = { AttendeeRecapSection() },
+    defaultTemplateSection: @Composable () -> Unit = { com.kreativekoala.summaryai.ui.intelligence.DefaultSummaryTemplateSection() },
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -111,10 +115,10 @@ fun SettingsScreen(
             }
 
             // In-meeting voice assistant on/off
-            VoiceAssistantSection()
+            voiceAssistantSection()
 
             // Attendee recap email on/off: draws nothing unless the server switch is on for this account
-            AttendeeRecapSection()
+            attendeeRecapSection()
 
             // Appearance Section
             SettingsSection(title = stringResource(R.string.appearance)) {
@@ -142,7 +146,7 @@ fun SettingsScreen(
             }
 
             // Default summary template
-            com.kreativekoala.summaryai.ui.intelligence.DefaultSummaryTemplateSection()
+            defaultTemplateSection()
 
             // Language Section
             SettingsSection(title = stringResource(R.string.language)) {
