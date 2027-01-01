@@ -57,7 +57,9 @@ class PlaybackServiceForegroundTest {
         assertEquals(PlaybackService.MEDIA_NOTIFICATION_ID, shadow.lastForegroundNotificationId)
         settle()
         assertTrue(shadow.isForegroundStopped)
-        assertNotNull("a paused player's notification stays", shadowOf(notifications).getNotification(PlaybackService.MEDIA_NOTIFICATION_ID))
+        // Detached, not removed: the media notification is Media3's to update or take down (here Media3 itself cancels it,
+        // because this test session has no media items).
+        assertFalse(shadow.isLastForegroundNotificationAttached)
     }
 
     @Test fun placeholderGoesAwayWhenNothingPlays() {
