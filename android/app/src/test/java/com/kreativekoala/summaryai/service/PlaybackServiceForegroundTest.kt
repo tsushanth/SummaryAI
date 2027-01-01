@@ -1,6 +1,8 @@
 package com.kreativekoala.summaryai.service
 
 import android.app.Application
+import android.app.NotificationManager
+import android.app.Service
 import android.content.Intent
 import android.os.Looper
 import android.view.KeyEvent
@@ -26,6 +28,7 @@ class PlaybackServiceForegroundTest {
     private val controller = Robolectric.buildService(PlaybackService::class.java).create()
     private val service = controller.get()
     private val shadow = shadowOf(service)
+    private val notifications = service.getSystemService(NotificationManager::class.java)
 
     private val playButton = Intent(Intent.ACTION_MEDIA_BUTTON)
         .putExtra(Intent.EXTRA_KEY_EVENT, KeyEvent(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_MEDIA_PLAY))
@@ -47,6 +50,29 @@ class PlaybackServiceForegroundTest {
         assertTrue(shadow.isForegroundStopped)
         assertTrue(shadow.isStoppedBySelf)
         assertEquals(1, shadow.stopSelfId)
+    }
+
+    @Test fun detachedPlaceholderIsCancelledWhenNothingPlays() {
+        service.onStartCommand(playButton, 0, 1)
+        detachPlaceholder()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PlaybackService.PLACEHOLDER_MS))
+
+        assertNull(shadowOf(notifications).getNotification(PlaybackService.PLACEHOLDER_ID))
+    }
+
+    @Test fun detachedPlaceholderIsCancelledOnDestroy() {
+        service.onStartCommand(playButton, 0, 1)
+        detachPlaceholder()
+        service.onDestroy()
+
+        assertNull(shadowOf(notifications).getNotification(PlaybackService.PLACEHOLDER_ID))
+    }
+
+    /** What Media3 does when it posts its own notification without playing: the placeholder stays in the shade. */
+    private fun detachPlaceholder() {
+        val placeholder = shadow.lastForegroundNotification
+        service.stopForeground(Service.STOP_FOREGROUND_DETACH)
+        notifications.notify(PlaybackService.PLACEHOLDER_ID, placeholder)
     }
 
     @Test fun swipingTheAppAwayStopsOnlyDeliveredStarts() {

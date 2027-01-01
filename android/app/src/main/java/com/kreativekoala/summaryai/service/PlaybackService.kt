@@ -34,9 +34,10 @@ class PlaybackService : MediaSessionService() {
     private val handler = Handler(Looper.getMainLooper())
     private var lastStartId = 0
     private val dropPlaceholder = Runnable {
-        if (isPlaybackOngoing) return@Runnable // Media3's own notification has replaced the placeholder
-        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-        if (player?.mediaItemCount == 0) stopSelf(lastStartId)
+        val playing = isPlaybackOngoing // Media3's own notification then holds the foreground
+        if (!playing) ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        cancelPlaceholder()
+        if (!playing &&player?.mediaItemCount == 0) stopSelf(lastStartId)
     }
 
     override fun onCreate() {
@@ -87,6 +88,11 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
+    /** Media3 can detach the placeholder from the service; stopForeground then no longer removes it. */
+    private fun cancelPlaceholder() {
+        getSystemService(NotificationManager::class.java).cancel(PLACEHOLDER_ID)
+    }
+
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? {
         return mediaSession
     }
@@ -101,6 +107,7 @@ class PlaybackService : MediaSessionService() {
 
     override fun onDestroy() {
         handler.removeCallbacks(dropPlaceholder)
+        cancelPlaceholder()
         mediaSession?.run {
             player.release()
             release()
