@@ -21,8 +21,9 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL('https://meetingmind.org'),
   title: 'Meeting Mind: AI meeting notes, summaries and action items',
+  // <= 155 characters (search snippets cut the rest).
   description:
-    'Free AI meeting notes for Android and the web. Record or join a call, get a transcript, a summary and who owes what, and ask questions across your meetings.',
+    'Free AI meeting notes for Zoom, Google Meet, Teams and in-person meetings. Get a transcript, a summary and action items. Android and web.',
   openGraph: {
     title: 'Meeting Mind: AI meeting notes, summaries and action items',
     description:
@@ -31,7 +32,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
   },
-  twitter: { card: 'summary' },
+  // The image comes from app/opengraph-image.tsx and app/twitter-image.tsx (1200x630).
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',

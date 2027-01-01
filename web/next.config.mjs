@@ -1,4 +1,4 @@
-// Paths kept out of search results (X-Robots-Tag: noindex). Public pages with a canonical: /, /privacy, /terms, /delete-account.
+// Paths kept out of search results (X-Robots-Tag: noindex). Public pages with a canonical: /, /use-cases/*, /privacy, /terms, /delete-account.
 const NOINDEX_PATHS = [
   '/auth', '/auth/:path*', '/subscription', '/subscription/:path*', '/admin', '/admin/:path*',
   '/recordings', '/recordings/:path*', '/meetings', '/meetings/:path*', '/chat', '/phone', '/phone/:path*',
@@ -38,7 +38,7 @@ const nextConfig = {
         ],
       },
       // Sign-in, checkout, admin and the signed-in app answer 200 (or 307 to /auth) but are not search results.
-      // /auth?next=... variants were duplicates with no canonical. The sitemap lists only /, /privacy, /terms, /delete-account.
+      // /auth?next=... variants were duplicates with no canonical. The sitemap lists only the public pages (app/sitemap.ts).
       ...NOINDEX_PATHS.map((source) => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })),
       {
         // Landing-page screenshots: replaced by publishing new files, so a day of caching is plenty.
