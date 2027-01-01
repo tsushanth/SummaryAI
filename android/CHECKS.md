@@ -45,4 +45,6 @@ Filled in by the release agent from the PRs since the last Play release (`git lo
 
 | id | PR | Change | Steps | Pass |
 |---|---|---|---|---|
-| X1 | # | | | |
+| X1 | #381 | Share export sheet shows a plain share error, never raw system text; closing it shows nothing | Recording detail > Share/export > pick a format, then close the chooser | share sheet opens; closing it shows no "Job was cancelled" or exception text |
+| X2 | #381 | Settings links with no app to open them show a message | Settings > Privacy / Terms / Contact (browser available: each opens; see F5 for the no-app case) | each tap visibly opens something or shows a message |
+| X3 | #381 | Leaving Recordings mid-load and signing out no longer log false failures | open Recordings and switch tab at once; sign out | no error toast; no crash |
