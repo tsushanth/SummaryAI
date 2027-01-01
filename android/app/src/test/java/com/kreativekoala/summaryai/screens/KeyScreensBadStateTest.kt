@@ -214,7 +214,10 @@ class SettingsBadStateTest {
 
             override fun trigger() {
                 RobolectricBadStates.noHandlerApps()
+                // Scrolling animates: let the clock run for the scroll and the tap, then hand it back to the subject.
+                rule.mainClock.autoAdvance = true
                 rule.onNode(hasText(label)).performScrollTo().performClick()
+                rule.mainClock.autoAdvance = false
             }
         }
     }.assertAll(BadState.NO_HANDLER_APP)
