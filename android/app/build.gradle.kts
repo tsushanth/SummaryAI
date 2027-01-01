@@ -91,6 +91,8 @@ android {
     testOptions {
         // JVM unit tests call code that logs with android.util.Log
         unitTests.isReturnDefaultValues = true
+        // Robolectric screen tests (screen geometry, bad states) read the app's real resources and themes.
+        unitTests.isIncludeAndroidResources = true
     }
 
     buildFeatures {
@@ -103,6 +105,9 @@ android {
         disable += listOf("MissingClass", "Instantiatable")
         // Don't abort on warnings
         warningsAsErrors = false
+        // RatingKit-Android :lint-checks: "HTTP 500" / "HTTP $code" text in the UI is an error here, not a warning, and
+        // :app:checkNoRawHttpText (part of `check`) fails the build when lint reports one.
+        error += "RawHttpTextInUi"
     }
 
     packaging {
@@ -150,8 +155,21 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     debugImplementation(libs.androidx.ui.tooling)
 
+    // RatingKit-Android bad-state kit: lint rules (UnguardedStartActivity, RawHttpTextInUi, ExceptionMessageInUi,
+    // SilentCatchInTapHandler) and the BadStateMatrix test helpers.
+    lintChecks(project(":lint-checks"))
+    testImplementation(project(":badstate-testing"))
+
     // Unit tests
     testImplementation("junit:junit:4.13.2")
+    // JVM Compose screen tests under Robolectric: screen geometry (system bars, dark, German, 1.3x font) and bad states.
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    // Screen geometry kit (RatingKit-Android/screengeometry): fails on a tappable or text under a system bar, or clipped text.
+    testImplementation(project(":screengeometry"))
+    // createComposeRule needs ComponentActivity in the debug manifest.
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("com.squareup.okhttp3:mockwebserver:5.0.0-alpha.14")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
 
@@ -235,3 +253,20 @@ tasks.matching { it.name == "bundleRelease" }.configureEach {
         if (exitFeedbackKeyForRelease.isBlank()) throw GradleException("exitFeedbackKey is not set (Keychain LIFECYCLE_KEY_MEETINGMIND, account app-lifecycle)")
     }
 }
+
+// Fails when lintDebug reports RawHttpTextInUi (raw "HTTP <code>" text shown to the user). Lint's other findings stay
+// warnings, so this rule is enforced on its own. Run: ./gradlew :app:checkNoRawHttpText
+val checkNoRawHttpText by tasks.registering {
+    group = "verification"
+    description = "Fails if lint found raw HTTP status text in the UI (RawHttpTextInUi)."
+    dependsOn("lintDebug")
+    val report = layout.buildDirectory.file("reports/lint-results-debug.xml")
+    doLast {
+        val file = report.get().asFile
+        if (!file.exists()) throw GradleException("lint report missing: ${file.path}")
+        val hits = Regex("id=\"RawHttpTextInUi\"").findAll(file.readText()).count()
+        if (hits > 0) throw GradleException("RawHttpTextInUi: $hits place(s) show raw HTTP text to users. See ${file.path}")
+        logger.lifecycle("RawHttpTextInUi: 0 findings")
+    }
+}
+tasks.named("check") { dependsOn(checkNoRawHttpText) }

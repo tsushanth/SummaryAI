@@ -86,6 +86,8 @@ class RecordingsRepository @Inject constructor(
                     createdAt = sampleStore.createdAt()
                 )
             )
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e // the list screen was left mid-load: not a failed fetch
         } catch (e: Exception) {
             Log.e(TAG, "Failed to fetch recordings", e)
             Result.failure(e)
