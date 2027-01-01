@@ -27,6 +27,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import com.kreativekoala.screengeometry.Geometry
 
 /*
  * Item 7 of the bug-prevention plan: the key screens driven through the bad states (RatingKit-Android badstate-testing).
@@ -35,11 +36,12 @@ import org.robolectric.annotation.Config
  * failed load does not look like "nothing here", and that leaving a screen mid-load is not treated as a failure.
  */
 
+// Robolectric's default screen is 320 x 470 dp, where buttons overlap; every test here runs on the S22's 360 x 780 dp.
 private fun str(res: Int) = RuntimeEnvironment.getApplication().getString(res)
 
 /** Home / recordings list: the first load is the act (the fake holds it until then). */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class, qualifiers = Geometry.THREE_BUTTON)
 class HomeBadStateTest {
     @get:Rule val rule = createComposeRule()
 
@@ -115,7 +117,7 @@ class HomeBadStateTest {
 
 /** Recorder: "Grant Permission" after the microphone was refused for good must point to Settings. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class, qualifiers = Geometry.THREE_BUTTON)
 class RecorderBadStateTest {
     @get:Rule val rule = createComposeRule()
 
@@ -150,7 +152,7 @@ class RecorderBadStateTest {
 
 /** Meeting detail: opening a meeting that cannot load says so (not a blank screen), and never shows raw error text. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class, qualifiers = Geometry.THREE_BUTTON)
 class MeetingDetailBadStateTest {
     @get:Rule val rule = createComposeRule()
 
@@ -187,7 +189,7 @@ class MeetingDetailBadStateTest {
 
 /** Settings: links with no app to open them (no browser) say so instead of doing nothing. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class, qualifiers = Geometry.THREE_BUTTON)
 class SettingsBadStateTest {
     @get:Rule val rule = createComposeRule()
 

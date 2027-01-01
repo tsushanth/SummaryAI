@@ -6,6 +6,7 @@ import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.result.ActivityResultRegistry
 import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -128,10 +129,14 @@ class RefusingPermissionRegistry : ActivityResultRegistryOwner {
     var requests = 0
     override val activityResultRegistry: ActivityResultRegistry = object : ActivityResultRegistry() {
         override fun <I, O> onLaunch(requestCode: Int, contract: ActivityResultContract<I, O>, input: I, options: ActivityOptionsCompat?) {
-            requests++
-            @Suppress("UNCHECKED_CAST")
-            val answer: Any = if (input is Array<*>) input.associate { it as String to false } else false
-            dispatchResult(requestCode, answer)
+            when (contract) {
+                is ActivityResultContracts.RequestPermission -> { requests++; dispatchResult(requestCode, false) }
+                is ActivityResultContracts.RequestMultiplePermissions -> {
+                    requests++
+                    dispatchResult(requestCode, (input as Array<*>).associate { it as String to false })
+                }
+                else -> dispatchResult(requestCode, null) // any other screen (a picker) was closed without a choice
+            }
         }
     }
 
