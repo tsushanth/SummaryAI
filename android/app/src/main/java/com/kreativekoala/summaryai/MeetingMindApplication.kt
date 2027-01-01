@@ -35,6 +35,8 @@ class MeetingMindApplication : Application() {
         preserveFrameworkAppLocales(this)
         startup.mark("failure_reporter")
         FailureReporter.init(this, "meetingmind", "afr_a60112f598c3f7206a8ecb8866dc22c3", BuildConfig.VERSION_NAME)
+        // Report the previous run's native crash (abort message, thread), which the Java crash handler cannot see. Background thread.
+        NativeExitReporter.reportPrevious(this)
 
         // Initialize PaywallKit experiment manager
         startup.mark("experiments")
