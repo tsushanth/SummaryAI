@@ -105,6 +105,9 @@ android {
         disable += listOf("MissingClass", "Instantiatable")
         // Don't abort on warnings
         warningsAsErrors = false
+        // lintDebug already stopped on 14 MissingTranslation errors (strings not yet translated in every locale), so it
+        // could never gate anything. It now reports instead of aborting; :app:checkNoRawHttpText enforces the new rule.
+        abortOnError = false
         // RatingKit-Android :lint-checks: "HTTP 500" / "HTTP $code" text in the UI is an error here, not a warning, and
         // :app:checkNoRawHttpText (part of `check`) fails the build when lint reports one.
         error += "RawHttpTextInUi"

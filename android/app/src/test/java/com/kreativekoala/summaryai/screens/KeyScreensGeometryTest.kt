@@ -124,7 +124,7 @@ class SettingsGeometryTest : ScreenGeometryTest() {
                         "getCalendarConnections" -> """{"connections":[]}"""
                         "getVoiceAssistant" -> """{"enabled":true,"preference":true,"mode":"coach"}"""
                         "getAttendeeRecap" -> """{"available":true,"enabled":false}"""
-                        "getSummaryTemplates" -> """{"templates":[{"id":"general","name":"General"},{"id":"sales","name":"Sales call"}],"default_template":"general"}"""
+                        "getSummaryTemplates" -> """{"templates":[{"id":"general","name":"General","description":"Key points, decisions and action items"},{"id":"sales","name":"Sales call","description":"Needs, objections and next steps"}],"default_template":"general"}"""
                         else -> throw FakeApi.offline()
                     }
                 })
