@@ -103,6 +103,9 @@ android {
     lint {
         // Disable lint checks that have issues with Twilio SDK
         disable += listOf("MissingClass", "Instantiatable")
+        // lifecycle 2.9 (pulled in by navigation-compose 2.9.8) ships a NullSafeMutableLiveData detector that crashes AGP 8.7's
+        // lint (IncompatibleClassChangeError on KaCallableMemberCall). The app has no MutableLiveData, so the check finds nothing.
+        disable += "NullSafeMutableLiveData"
         // Don't abort on warnings
         warningsAsErrors = false
         // lintDebug already stopped on 14 MissingTranslation errors (strings not yet translated in every locale), so it
