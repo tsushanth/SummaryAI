@@ -31,8 +31,15 @@ object Trail {
     private val CODE_CHARS = Regex("[^A-Za-z0-9_.:-]")
     private const val MAX_TRACKED = 50
 
-    /** recordingId -> when its upload finished (elapsed ms), so the summary can say how long it took to arrive. */
-    private val uploadedAt = ConcurrentHashMap<String, Long>()
+    /** Context key: length in whole seconds of the recording the last upload / summary wait was for. */
+    const val AUDIO_SECONDS_KEY = "last_audio_s"
+
+    private class Uploaded(val atMs: Long, val audioSeconds: Int)
+
+    /** recordingId -> when its upload finished (elapsed ms) and its length, so the summary can say how long it took to arrive. */
+    private val uploadedAt = ConcurrentHashMap<String, Uploaded>()
+    /** The last action recorded here and the length of its recording in seconds (0 = unknown, or not about a recording). */
+    @Volatile private var lastAudio: Pair<String, Int>? = null
     /** Failed recordings already recorded this process (opening one again is not a new failure). */
     private val failedSeen = ConcurrentHashMap.newKeySet<String>()
 
@@ -63,7 +70,8 @@ object Trail {
     fun isCancellation(t: Throwable?): Boolean = t is kotlinx.coroutines.CancellationException
 
     /** Records a finished action from a [Result]-style ending: ok, cancelled (coroutine cancelled) or failed with [code]. */
-    fun end(action: String, durationMs: Long, error: Throwable?, code: String? = null) {
+    fun end(action: String, durationMs: Long, error: Throwable?, code: String? = null, audioSeconds: Int = 0) {
+        lastAudio = action to audioSeconds
         when {
             error == null -> SessionTrail.record(action, SessionTrail.OK, durationMs)
             isCancellation(error) -> SessionTrail.record(action, SessionTrail.CANCELLED, durationMs)
@@ -71,14 +79,26 @@ object Trail {
         }
     }
 
-    /** The person's upload of [recordingId] finished; the summary clock starts. */
-    fun uploadFinished(recordingId: String, nowMs: Long = android.os.SystemClock.elapsedRealtime()) {
+    /**
+     * What rides on an Enjoy answer: [SessionTrail.snapshot] plus, when the last action was an upload or a summary, the
+     * recording's length. Those waits grow with the recording, so the wait alone cannot be judged slow or normal.
+     */
+    fun context(): Map<String, String> {
+        val trail = SessionTrail.snapshot()
+        // Some actions are recorded straight on SessionTrail; a length from an earlier action must not ride on them.
+        val seconds = lastAudio?.takeIf { it.first == trail["last_action"] }?.second ?: 0
+        return if (seconds > 0) trail + (AUDIO_SECONDS_KEY to seconds.toString()) else trail
+    }
+
+    /** The person's upload of [recordingId] ([audioSeconds] long) finished; the summary clock starts. */
+    fun uploadFinished(recordingId: String, audioSeconds: Int, nowMs: Long = android.os.SystemClock.elapsedRealtime()) {
         if (uploadedAt.size >= MAX_TRACKED) uploadedAt.clear()
-        uploadedAt[recordingId] = nowMs
+        uploadedAt[recordingId] = Uploaded(nowMs, audioSeconds)
     }
 
     /** The finished summary of [recordingId] is on screen for the first time. */
     fun summaryShown(recordingId: String, nowMs: Long = android.os.SystemClock.elapsedRealtime()) {
+        lastAudio = SUMMARY to audioSeconds(recordingId)
         SessionTrail.record(SUMMARY, SessionTrail.OK, summaryWaitMs(recordingId, nowMs))
     }
 
@@ -86,12 +106,16 @@ object Trail {
     fun summaryFailed(recordingId: String, nowMs: Long = android.os.SystemClock.elapsedRealtime()) {
         if (!failedSeen.add(recordingId)) return
         if (failedSeen.size > MAX_TRACKED) failedSeen.clear()
+        lastAudio = SUMMARY to audioSeconds(recordingId)
         SessionTrail.record(SUMMARY, SessionTrail.FAILED, summaryWaitMs(recordingId, nowMs), "processing_failed")
     }
 
     /** Upload end to now, or 0 when this process did not see the upload (opened later, or after a restart). */
     internal fun summaryWaitMs(recordingId: String, nowMs: Long): Long =
-        uploadedAt.remove(recordingId)?.let { (nowMs - it).coerceAtLeast(0L) } ?: 0L
+        uploadedAt.remove(recordingId)?.let { (nowMs - it.atMs).coerceAtLeast(0L) } ?: 0L
 
-    internal fun resetForTest() { uploadedAt.clear(); failedSeen.clear() }
+    /** Read before [summaryWaitMs], which forgets the upload. 0 when there is no wait to judge. */
+    private fun audioSeconds(recordingId: String): Int = uploadedAt[recordingId]?.audioSeconds ?: 0
+
+    internal fun resetForTest() { uploadedAt.clear(); failedSeen.clear(); lastAudio = null }
 }

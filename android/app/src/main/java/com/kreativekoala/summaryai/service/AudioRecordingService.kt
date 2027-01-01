@@ -600,8 +600,9 @@ class AudioRecordingService : Service() {
                 SystemClock.elapsedRealtime() - uploadStartMs,
                 result.exceptionOrNull(),
                 result.exceptionOrNull()?.let { Trail.code(failedStage, it) },
+                audioSeconds = durationSeconds,
             )
-            result.getOrNull()?.let { Trail.uploadFinished(it.id) }
+            result.getOrNull()?.let { Trail.uploadFinished(it.id, durationSeconds) }
 
             result.fold(
                 onSuccess = { recording ->
