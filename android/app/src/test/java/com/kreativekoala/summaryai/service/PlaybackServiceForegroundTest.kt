@@ -6,6 +6,7 @@ import android.app.Service
 import android.content.Intent
 import android.os.Looper
 import android.view.KeyEvent
+import androidx.media3.common.Player
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -20,7 +21,10 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
 
-/** A start with a foreground promise must reach startForeground even when no audio ever plays. */
+/**
+ * ReadAloud h-e3e87c38d9 pattern: Media3's notification Play button starts the service with a foreground promise, and
+ * Media3 keeps it only if audio plays. A media-button start must reach startForeground even when nothing plays.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
 class PlaybackServiceForegroundTest {
@@ -35,6 +39,8 @@ class PlaybackServiceForegroundTest {
 
     @After fun tearDown() { controller.destroy() }
 
+    private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PlaybackService.PRESS_SETTLE_MS))
+
     @Test fun playWithNothingLoadedEntersTheForegroundAtOnce() {
         service.onStartCommand(playButton, 0, 1)
 
@@ -43,9 +49,22 @@ class PlaybackServiceForegroundTest {
         assertFalse(shadow.isStoppedBySelf)
     }
 
+    @Test fun pressReusesTheMediaNotificationAlreadyShown() {
+        val shown = androidx.core.app.NotificationCompat.Builder(service, "x").setSmallIcon(android.R.drawable.ic_media_play).build()
+        notifications.notify(PlaybackService.MEDIA_NOTIFICATION_ID, shown)
+        service.onStartCommand(playButton, 0, 1)
+
+        assertEquals(PlaybackService.MEDIA_NOTIFICATION_ID, shadow.lastForegroundNotificationId)
+        settle()
+        assertTrue(shadow.isForegroundStopped)
+        // Detached, not removed: the media notification is Media3's to update or take down (here Media3 itself cancels it,
+        // because this test session has no media items).
+        assertFalse(shadow.isLastForegroundNotificationAttached)
+    }
+
     @Test fun placeholderGoesAwayWhenNothingPlays() {
         service.onStartCommand(playButton, 0, 1)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PlaybackService.PLACEHOLDER_MS))
+        settle()
 
         assertTrue(shadow.isForegroundStopped)
         assertTrue(shadow.isStoppedBySelf)
@@ -55,7 +74,7 @@ class PlaybackServiceForegroundTest {
     @Test fun detachedPlaceholderIsCancelledWhenNothingPlays() {
         service.onStartCommand(playButton, 0, 1)
         detachPlaceholder()
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(PlaybackService.PLACEHOLDER_MS))
+        settle()
 
         assertNull(shadowOf(notifications).getNotification(PlaybackService.PLACEHOLDER_ID))
     }
@@ -82,9 +101,21 @@ class PlaybackServiceForegroundTest {
         assertEquals(7, shadow.stopSelfId)
     }
 
-    @Test fun systemRestartDoesNotEnterTheForeground() {
+    @Test fun startsWithoutAMediaButtonDoNotEnterTheForeground() {
         service.onStartCommand(null, 0, 1)
+        service.onStartCommand(Intent("androidx.media3.session.MediaSessionService"), 0, 2)
 
         assertNull(shadow.lastForegroundNotification)
+    }
+
+    @Test fun rules() {
+        assertTrue(PlaybackForeground.startMayRequireForeground(26, Intent.ACTION_MEDIA_BUTTON))
+        assertFalse(PlaybackForeground.startMayRequireForeground(25, Intent.ACTION_MEDIA_BUTTON))
+        assertFalse(PlaybackForeground.startMayRequireForeground(35, null))
+        assertTrue(PlaybackForeground.staysForegroundAfterPress(true, Player.STATE_READY))
+        assertTrue(PlaybackForeground.staysForegroundAfterPress(true, Player.STATE_BUFFERING))
+        assertFalse(PlaybackForeground.staysForegroundAfterPress(true, Player.STATE_IDLE))
+        assertFalse(PlaybackForeground.staysForegroundAfterPress(true, Player.STATE_ENDED))
+        assertFalse(PlaybackForeground.staysForegroundAfterPress(false, Player.STATE_READY))
     }
 }
