@@ -2,6 +2,14 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2027-01-01 10:00 UTC Android 1.7.53 (106) to Play production at 100% (main 229214c5)
+
+- AAB built on the Mac mini from main 229214c5 (sha256 79ba0d7f10d2f6e3580fda23233af5d6d6dacf8cb22641f884653de75653a258), shared upload key. Play edit 17239901714100161526, production track read back: 1.7.53 [106] completed, sent for review.
+- Full CHECKS.md on the S22 (3-button), release-config .prtest build: F1-F4, F6-F10, C1-C4, X1 pass; F5 skipped (browsers are not disabled on the owner's phone). Record: release-checks/com.kreativekoala.meetingmind/106.json. The throwaway test account was deleted with the in-app Delete Account.
+- Changes since 105: fix notice card for users whose problem was fixed (#375); Organize and public-link sheets say "Something went wrong" instead of exception text (#374). Also carries the Android part of #367 (no-speech next step).
+- Release notes / feed: kreative-koala-legal #448.
+- Rollback: halt the 106 rollout in Play Console, or ship 107 from 105's code (Play does not allow a lower versionCode).
+
 ## 2026-12-31 20:17 UTC backend v127: one central place reports every 5xx with the route template (main 4f62f0f9, #376)
 
 - Deployed with `flyctl deploy --remote-only` from a clean detached checkout of origin/main 4f62f0f9 (only #376 changed `backend/` since v126). Image `registry.fly.io/summary-ai-backend:deployment-01MB6VWWYP2S2MC30SMHMFYX9B`, machine 2860100a0571e8 healthy. No secret changed (reporter key unchanged: FAILURE_REPORTER_KEY / built-in app key).
