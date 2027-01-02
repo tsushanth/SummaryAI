@@ -99,6 +99,10 @@ class FileImportRulesTest {
             FileImportRules.Source.Unopenable,
             FileImportRules.openSource(open = { null }, details = { FileImportRules.Details() }),
         )
+        assertEquals(
+            FileImportRules.Source.Unopenable,
+            FileImportRules.openSource(open = { throw java.io.FileNotFoundException("gone") }, details = { FileImportRules.Details() }),
+        )
         val ok = FileImportRules.openSource(open = { "x".byteInputStream() }, details = { FileImportRules.Details("a.m4a", 1) })
         assertEquals(FileImportRules.Details("a.m4a", 1), (ok as FileImportRules.Source.Open).details)
     }

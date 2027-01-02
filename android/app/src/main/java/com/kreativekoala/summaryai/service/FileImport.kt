@@ -125,6 +125,9 @@ object FileImportRules {
             open()
         } catch (e: SecurityException) {
             return Source.NoAccess
+        } catch (e: java.io.FileNotFoundException) {
+            // openInputStream reports a file it cannot open by throwing this, not by returning null.
+            return Source.Unopenable
         } ?: return Source.Unopenable
         val d = try {
             details()
