@@ -39,9 +39,26 @@ object RatingCounters {
         is com.kreativekoala.ratingkit.RatingEvent.Eligible -> null
     }
 
+    /**
+     * The split of rating_blocked_recent_error by cause (2027-01-01): "rating_err.<code>", sent with that total (same event) so the
+     * split adds up to it. [errorCode] is RatingKit's `error_code` param on the block (RatingKit ErrorCause, the code given to
+     * RatingKit.reportError or noted just before/after it); "unknown" without one. Null for other reasons. Read from analyticsParams
+     * so this builds against any RatingKit checkout. 11 + 18 chars plus the robot tag fits the server's 48.
+     */
+    fun causeTrigger(reason: com.kreativekoala.ratingkit.RatingEvent.BlockReason, errorCode: String?): String? =
+        if (reason != com.kreativekoala.ratingkit.RatingEvent.BlockReason.RECENT_ERROR) null
+        else "rating_err." + (errorCode?.takeIf { Regex("^[a-z0-9_]{1,18}$").matches(it) } ?: "unknown")
+
+    /** Every counter one RatingKit event adds: [forRating], plus [causeTrigger] (same event) for a recent-error block. */
+    fun countersFor(event: com.kreativekoala.ratingkit.RatingEvent): List<Pair<String, LifecycleEvent>> {
+        val main = forRating(event) ?: return emptyList()
+        val cause = (event as? com.kreativekoala.ratingkit.RatingEvent.Blocked)?.let { causeTrigger(it.reason, it.analyticsParams["error_code"]) }
+        return if (cause == null) listOf(main) else listOf(main, cause to main.second)
+    }
+
     /** Counts one RatingKit event (no-op when disabled or not counted). Never throws. Called from the app's RatingKit listener. */
     fun onRating(event: com.kreativekoala.ratingkit.RatingEvent) {
-        try { forRating(event)?.let { send(it) } } catch (_: Throwable) {}
+        try { countersFor(event).forEach { send(it) } } catch (_: Throwable) {}
     }
 
     /** (trigger, event) for a RatingKit-Android :enjoy event, or null when it is not counted. [params] carries `step` for enjoy_abandoned. */

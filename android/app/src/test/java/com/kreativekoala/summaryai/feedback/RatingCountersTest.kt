@@ -68,4 +68,19 @@ class RatingCountersTest {
             org.junit.Assert.assertTrue(t, Regex("^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$").matches(t))
         }
     }
+
+    @Test fun aRecentErrorBlockAlsoCountsItsCause() {
+        // 2027-01-01: rating_blocked_recent_error had no error attached, so no block could be tied to a failure. The total stays;
+        // rating_err.<code> goes out with it (same event), so the split adds up to the total.
+        val err = com.kreativekoala.ratingkit.RatingEvent.Blocked(com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_ACTION, com.kreativekoala.ratingkit.RatingEvent.BlockReason.RECENT_ERROR)
+        val total = RatingCounters.forRating(err)!!
+        org.junit.Assert.assertEquals(listOf(total, "rating_err.unknown" to total.second), RatingCounters.countersFor(err))
+        org.junit.Assert.assertEquals("rating_err.build_failed", RatingCounters.causeTrigger(com.kreativekoala.ratingkit.RatingEvent.BlockReason.RECENT_ERROR, "build_failed"))
+        org.junit.Assert.assertEquals("rating_err.unknown", RatingCounters.causeTrigger(com.kreativekoala.ratingkit.RatingEvent.BlockReason.RECENT_ERROR, "Bad code!"))
+        org.junit.Assert.assertNull(RatingCounters.causeTrigger(com.kreativekoala.ratingkit.RatingEvent.BlockReason.COOLDOWN, "build_failed"))
+        val cool = com.kreativekoala.ratingkit.RatingEvent.Blocked(com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_ACTION, com.kreativekoala.ratingkit.RatingEvent.BlockReason.COOLDOWN)
+        org.junit.Assert.assertEquals(listOfNotNull(RatingCounters.forRating(cool)), RatingCounters.countersFor(cool))
+        val ask = com.kreativekoala.ratingkit.RatingEvent.AskAttempted(com.kreativekoala.ratingkit.RatingEvent.Source.TRACK_ACTION, 1)
+        org.junit.Assert.assertEquals(listOfNotNull(RatingCounters.forRating(ask)), RatingCounters.countersFor(ask))
+    }
 }
