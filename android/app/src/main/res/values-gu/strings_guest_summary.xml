@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">હમણાં તમારો સારાંશ મેળવવો છે?</string>
+    <string name="guest_notice_body">તમારો સારાંશ બનાવવા માટે, અમે આ રેકોર્ડિંગ અમારા સર્વર પર અપલોડ કરીએ છીએ. જો તમે 24 કલાકમાં એકાઉન્ટ નહીં બનાવો, તો અમે રેકોર્ડિંગ અને તેનો સારાંશ ડિલીટ કરીશું. ફોન દીઠ એક મફત સારાંશ.</string>
+    <string name="guest_notice_accept">અપલોડ કરો અને સારાંશ બનાવો</string>
+    <string name="guest_sign_up_instead">તેના બદલે સાઇન અપ કરો</string>
+    <string name="guest_making_summary">તમારો સારાંશ બની રહ્યો છે…</string>
+    <string name="guest_summary_title">તમારો સારાંશ</string>
+    <string name="guest_keep_button">તેને રાખવા માટે એકાઉન્ટ બનાવો</string>
+    <string name="guest_keep_line">એકાઉન્ટ વિના, આ રેકોર્ડિંગ અને સારાંશ 24 કલાકમાં ડિલીટ થઈ જશે.</string>
+    <string name="guest_too_short_title">સારાંશ માટે ખૂબ ટૂંકું</string>
+    <string name="guest_too_short_line">સારાંશ માટે ઓછામાં ઓછું %1$d સેકન્ડનું રેકોર્ડિંગ જોઈએ. ફરી રેકોર્ડ કરો અને થોડું વધુ બોલો.</string>
+    <string name="guest_failed_line">અમે તમારો સારાંશ બનાવી શક્યા નહીં. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="guest_try_again">ફરી પ્રયાસ કરો</string>
+    <string name="guest_keep_going_hint">ચાલુ રાખો: સારાંશ માટે ઓછામાં ઓછી %1$d સેકન્ડ જોઈએ.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s ဖြင့် အစည်းအဝေးလား။ သုံးရန် နှိပ်ပါ။</string>
+    <string name="meeting_language_suggest_note">ဘာသာစကား ရွေးလျှင် နောက်ဆုံးစာသားမှတ်တမ်းကို ထိုဘာသာစကားဖြင့် ပုံသေသတ်မှတ်မည်ဖြစ်ပြီး တိုက်ရိုက်စာတန်းများ မိနစ်များစွာ နောက်ကျနိုင်သည်။ ဘာသာစကားရောနှောသော အစည်းအဝေးများအတွက် အလိုအလျောက်ရှာဖွေခြင်းကို ဆက်သုံးပါ။</string>
+</resources>

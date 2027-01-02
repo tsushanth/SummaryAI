@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Send sammendrag andre steder</string>
+    <string name="integrations_desc">Etter at hvert møte er behandlet, kan MeetingMind sende sammendraget og oppgavene til en Webhook, Slack eller Notion. Hemmeligheter lagres kryptert og vises aldri igjen.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook-URL (https)</string>
+    <string name="integration_webhook_secret">Signeringshemmelighet (valgfritt)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack-URL for innkommende webhook</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion-integrasjonstoken</string>
+    <string name="integration_notion_database">Notion-database-ID</string>
+    <string name="integration_connected">Tilkoblet</string>
+    <string name="integration_last_delivery">Siste levering: %1$s</string>
+    <string name="integration_leave_to_keep">Skriv inn en ny verdi for å erstatte</string>
+    <string name="integration_save">Lagre</string>
+    <string name="integration_test">Send test</string>
+    <string name="integration_remove">Fjern</string>
+    <string name="integrations_saved">Lagret.</string>
+    <string name="integrations_removed">Fjernet.</string>
+    <string name="integrations_test_delivered">Testen ble levert.</string>
+    <string name="integrations_test_failed">Testen mislyktes.</string>
+    <string name="integrations_load_failed">Kunne ikke laste integrasjoner.</string>
+    <string name="integrations_save_failed">Kunne ikke lagre.</string>
+    <string name="integrations_remove_failed">Kunne ikke fjerne.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Ta opp møte</string>
+    <string name="widget_record_label">Ta opp</string>
+    <string name="widget_description">Start et opptak fra startskjermen</string>
+    <string name="analytics_title">Taletid</string>
+    <string name="analytics_questions">Spørsmål: %1$d</string>
+    <string name="analytics_words">Ord: %1$d</string>
+    <string name="analytics_longest_monologue">Lengste monolog: %1$s (%2$s)</string>
+</resources>

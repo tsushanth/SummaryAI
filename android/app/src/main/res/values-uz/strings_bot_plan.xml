@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Ko\'proq bot vaqti</string>
+    <string name="bot_plan_includes">Bot tarifi sizga oyiga %1$d daqiqa yig\'ilish boti vaqtini beradi, shu jumladan %2$d daqiqa bepul. Ishlatilmagan daqiqalar keyingi oyga o\'tmaydi.</string>
+    <string name="bot_plan_still_free">Yig\'ilishlarni o\'zingiz yozib olish, matnlar va xulosalar bu tarifsiz ham bepul qoladi.</string>
+    <string name="bot_plan_terms">Oyiga %1$s. Google Play orqali bekor qilmaguningizcha har oy yangilanadi.</string>
+    <string name="bot_plan_buy">Oyiga %1$s evaziga obuna bo\'lish</string>
+    <string name="bot_plan_not_now">Hozir emas</string>
+    <string name="bot_plan_active">Bot tarifingiz yoqilgan. Shu oyda qolgan bot daqiqalari: %1$d.</string>
+    <string name="bot_plan_pending">Google Play to\'lovingizni hali qayta ishlayapti. To\'lov o\'tgach, bot daqiqalarini olasiz.</string>
+    <string name="bot_plan_store_error">Google Play xaridni yakunlay olmadi. Keyinroq qayta urinib ko\'ring.</string>
+    <string name="bot_plan_not_confirmed">Google Play xaridingizni qabul qildi, lekin biz uni hali tasdiqlay olmadik. Bir necha daqiqadan keyin bu ekranni qayta oching.</string>
+    <string name="bot_plan_other_account">Bu Google Play obunasi boshqa MeetingMind hisobiga tegishli.</string>
+</resources>

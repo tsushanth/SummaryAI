@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.intelligence
 
+import androidx.compose.material.icons.automirrored.filled.Send
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -183,14 +184,26 @@ fun SummaryIntelligenceCard(
 }
 
 /**
- * "Add to my todos" button shown under the summary's action items. Result messages are shown by
- * [SummaryIntelligenceCard], which must be on screen alongside it (it owns the event collector).
+ * "Add to Action Items" button shown under the summary's action items. Once the recording has to-dos ([actionItemTodosAt]
+ * set by the backend, or a press in this session found some) it reads "View in Action Items" and calls [onViewTodos].
+ * Result messages are shown by [SummaryIntelligenceCard], which must be on screen alongside it (it owns the event
+ * collector).
  */
 @Composable
 fun ActionItemsToTodosButton(
+    actionItemTodosAt: String?,
+    onViewTodos: () -> Unit,
     viewModel: RecordingIntelligenceViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
+    if (actionItemsButtonOpensTodos(actionItemTodosAt, state.todosMadeThisSession)) {
+        OutlinedButton(onClick = onViewTodos, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Default.Checklist, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.size(8.dp))
+            Text(stringResource(R.string.action_items_view_todos))
+        }
+        return
+    }
     OutlinedButton(
         onClick = viewModel::addActionItemsToTodos,
         enabled = !state.isAddingTodos,
@@ -294,7 +307,7 @@ private fun FollowUpEmailSheet(
                             onMessage(context.getString(R.string.followup_email_no_app))
                         }
                     }) {
-                        Icon(Icons.Default.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.size(8.dp))
                         Text(stringResource(R.string.followup_email_send))
                     }

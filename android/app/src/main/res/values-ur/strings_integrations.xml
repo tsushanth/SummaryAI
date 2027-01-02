@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">خلاصے کہیں اور بھیجیں</string>
+    <string name="integrations_desc">ہر میٹنگ کی پروسیسنگ کے بعد، MeetingMind خلاصہ اور ایکشن آئٹمز کو Webhook، Slack یا Notion پر بھیج سکتا ہے۔ خفیہ کوڈز انکرپٹ کر کے محفوظ کیے جاتے ہیں اور دوبارہ کبھی نہیں دکھائے جاتے۔</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook کا URL (https)</string>
+    <string name="integration_webhook_secret">سائننگ سیکرٹ (اختیاری)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack انکمنگ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion انٹیگریشن ٹوکن</string>
+    <string name="integration_notion_database">Notion ڈیٹا بیس ID</string>
+    <string name="integration_connected">منسلک</string>
+    <string name="integration_last_delivery">آخری ترسیل: %1$s</string>
+    <string name="integration_leave_to_keep">تبدیل کرنے کے لیے نئی قدر درج کریں</string>
+    <string name="integration_save">محفوظ کریں</string>
+    <string name="integration_test">ٹیسٹ بھیجیں</string>
+    <string name="integration_remove">ہٹائیں</string>
+    <string name="integrations_saved">محفوظ ہو گیا۔</string>
+    <string name="integrations_removed">ہٹا دیا گیا۔</string>
+    <string name="integrations_test_delivered">ٹیسٹ پہنچ گیا۔</string>
+    <string name="integrations_test_failed">ٹیسٹ ناکام رہا۔</string>
+    <string name="integrations_load_failed">انٹیگریشنز لوڈ نہیں ہو سکیں۔</string>
+    <string name="integrations_save_failed">محفوظ نہیں ہو سکا۔</string>
+    <string name="integrations_remove_failed">ہٹایا نہیں جا سکا۔</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">میٹنگ ریکارڈ کریں</string>
+    <string name="widget_record_label">ریکارڈ کریں</string>
+    <string name="widget_description">اپنی ہوم اسکرین سے ریکارڈنگ شروع کریں</string>
+    <string name="analytics_title">بولنے کا وقت</string>
+    <string name="analytics_questions">سوالات: %1$d</string>
+    <string name="analytics_words">الفاظ: %1$d</string>
+    <string name="analytics_longest_monologue">سب سے طویل خطاب: %1$s (%2$s)</string>
+</resources>

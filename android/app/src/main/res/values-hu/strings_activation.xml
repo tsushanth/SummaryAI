@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Vegyél fel 30 másodpercet bármiről, akár csak magadról, és nézd, ahogy megjelenik az összefoglalód.</string>
+    <string name="first_run_mic_note">A mikrofont csak akkor használjuk, amikor felveszel.</string>
+    <string name="first_run_record">Koppints a felvételhez</string>
+    <string name="first_run_see_sample">Vagy nézz meg előbb egy mintamegbeszélést</string>
+    <string name="sample_cta_title">Most próbáld ki a sajátodat</string>
+    <string name="sample_cta_button">Saját felvétel</string>
+    <string name="sample_chat_locked">Rögzítsd a saját megbeszélésedet, hogy kérdezhess róla.</string>
+    <string name="sample_badge">Minta, kitalált</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Felvétel mentve erre a telefonra</string>
+    <string name="guest_saved_line">Kérd most az összefoglalót. Semmi sem töltődik fel, amíg nem koppintasz az „Összefoglaló kérése” gombra.</string>
+    <string name="guest_get_summary">Összefoglaló kérése</string>
+    <string name="guest_record_another">Újabb felvétel</string>
+</resources>

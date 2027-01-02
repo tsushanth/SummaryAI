@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Pulong sa %1$s? I-tap para gamitin.</string>
+    <string name="meeting_language_suggest_note">Kapag pumili ng wika, mapipirmi ang pinal na transcript sa wikang iyon, at maaaring ilang minutong maantala ang mga live caption. Panatilihin ang Auto-detect para sa mga pulong na may halo-halong wika.</string>
+</resources>

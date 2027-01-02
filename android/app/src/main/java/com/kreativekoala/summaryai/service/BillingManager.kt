@@ -1,6 +1,7 @@
 package com.kreativekoala.summaryai.service
 
 import android.app.Activity
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import com.kreativekoala.paywallkit.manager.PromoCodeManager
 import android.content.Context
 import android.util.Log
@@ -11,7 +12,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -40,6 +43,11 @@ class BillingManager @Inject constructor(
     companion object {
         private const val TAG = "BillingManager"
         const val COACHING_SUB_PRODUCT_ID = "mm_coach_unlimited_monthly"
+        /**
+         * Subscriptions for an own phone number start with this. They are confirmed (and acknowledged) by the server and
+         * never unlock MM Pro. The server names the product; one without this prefix is not offered by the app.
+         */
+        const val PHONE_PRODUCT_PREFIX = "mm_phone_"
         // MM Pro subscription IDs only. Coaching is queried separately so a
         // misconfigured coaching IAP can never break the main paywall.
         private val PRODUCT_IDS = listOf(
@@ -60,6 +68,15 @@ class BillingManager @Inject constructor(
     var onCoachingSubscriptionPurchased: ((productId: String, purchaseToken: String) -> Unit)? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    private val _phonePurchases = MutableSharedFlow<Pair<String, String>>(extraBufferCapacity = 4)
+    /** (product, purchase token) of own-number subscriptions bought in the purchase screen. */
+    val phonePurchases: SharedFlow<Pair<String, String>> = _phonePurchases
+
+    private val _botPlanAnswers = MutableSharedFlow<StoreAnswer>(extraBufferCapacity = 4)
+    /** How a purchase of the bot plan ended. The server, not this, decides whether the account has the plan. */
+    val botPlanAnswers: SharedFlow<StoreAnswer> = _botPlanAnswers
+    @Volatile private var botPlanScreenOpen = false
 
     private val _isSubscribed = MutableStateFlow(false)
     val isSubscribed: StateFlow<Boolean> = _isSubscribed
@@ -158,17 +175,7 @@ class BillingManager @Inject constructor(
      */
     private fun selectOffer(details: ProductDetails): SelectedOffer? {
         val offers = details.subscriptionOfferDetails ?: return null
-        return OfferSelector.select(
-            offers.map { o ->
-                OfferCandidate(
-                    offerToken = o.offerToken,
-                    offerId = o.offerId,
-                    phases = o.pricingPhases.pricingPhaseList.map {
-                        OfferPhase(it.priceAmountMicros, it.billingPeriod, it.formattedPrice, it.priceCurrencyCode)
-                    },
-                )
-            }
-        )
+        return OfferSelector.select(offers.map(::offerCandidate))
     }
 
     /** Isolated coaching subscription query. Errors here must not affect _products. */
@@ -217,7 +224,7 @@ class BillingManager @Inject constructor(
         // Coaching subscription is separate from MM Pro — don't let it flip the Pro gate.
         val hasActive = result.purchasesList.any { purchase ->
             purchase.purchaseState == Purchase.PurchaseState.PURCHASED &&
-                purchase.products.none { it == COACHING_SUB_PRODUCT_ID }
+                purchase.products.none { it == COACHING_SUB_PRODUCT_ID || isPhoneProduct(it) }
         }
         _isSubscribed.value = hasActive
         subscriptionStatus.setActive(hasActive)
@@ -225,7 +232,9 @@ class BillingManager @Inject constructor(
 
         // Acknowledge any unacknowledged purchases
         result.purchasesList.forEach { purchase ->
-            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED && !purchase.isAcknowledged) {
+            if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED && !purchase.isAcknowledged &&
+                purchase.products.none { isPhoneProduct(it) }
+            ) {
                 acknowledgePurchase(purchase)
             }
         }
@@ -247,6 +256,160 @@ class BillingManager @Inject constructor(
         launchBillingFlow(activity, product)
         return true
     }
+
+    private fun isPhoneProduct(productId: String) = productId.startsWith(PHONE_PRODUCT_PREFIX)
+
+    /** The own-number subscription as Google Play offers it here, or null. Asked only when the server offers it. */
+    suspend fun phoneProduct(productId: String): BillingProduct? {
+        if (!isPhoneProduct(productId) || !billingClient.isReady) return null
+        val params = QueryProductDetailsParams.newBuilder()
+            .setProductList(
+                listOf(
+                    QueryProductDetailsParams.Product.newBuilder()
+                        .setProductId(productId)
+                        .setProductType(BillingClient.ProductType.SUBS)
+                        .build()
+                )
+            )
+            .build()
+        val result = billingClient.queryProductDetails(params)
+        if (result.billingResult.responseCode != BillingClient.BillingResponseCode.OK) return null
+        val details = result.productDetailsList?.firstOrNull() ?: return null
+        val selected = selectOffer(details) ?: return null
+        val paid = selected.paidPhase
+        return BillingProduct(
+            productId = details.productId,
+            title = details.title,
+            localizedPrice = paid.formattedPrice,
+            price = paid.priceAmountMicros / 1_000_000.0,
+            currencyCode = paid.priceCurrencyCode,
+            period = BillingProduct.Period.MONTHLY,
+            productDetails = details,
+            offerToken = selected.offer.offerToken,
+        )
+    }
+
+    /** Opens the purchase screen; [accountHash] ties the purchase to the signed-in account. */
+    fun launchPhonePurchase(activity: Activity, product: BillingProduct, accountHash: String): Boolean {
+        val params = BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(
+                listOf(
+                    BillingFlowParams.ProductDetailsParams.newBuilder()
+                        .setProductDetails(product.productDetails)
+                        .setOfferToken(product.offerToken)
+                        .build()
+                )
+            )
+            .setObfuscatedAccountId(accountHash)
+            .build()
+        return billingClient.launchBillingFlow(activity, params).responseCode == BillingClient.BillingResponseCode.OK
+    }
+
+    /** The token of an own-number subscription this Google account already holds. */
+    suspend fun phonePurchaseToken(productId: String): String? {
+        if (!isPhoneProduct(productId) || !billingClient.isReady) return null
+        val result = billingClient.queryPurchasesAsync(
+            QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+        )
+        return result.purchasesList.firstOrNull {
+            it.purchaseState == Purchase.PurchaseState.PURCHASED && productId in it.products
+        }?.purchaseToken
+    }
+
+    private suspend fun botPlanDetails(productId: String): ProductDetails? {
+        if (productId !in BotPlanProducts.ALL || !billingClient.isReady) return null
+        val params = QueryProductDetailsParams.newBuilder()
+            .setProductList(
+                listOf(
+                    QueryProductDetailsParams.Product.newBuilder()
+                        .setProductId(productId)
+                        .setProductType(BillingClient.ProductType.SUBS)
+                        .build()
+                )
+            )
+            .build()
+        val result = billingClient.queryProductDetails(params)
+        if (result.billingResult.responseCode != BillingClient.BillingResponseCode.OK) return null
+        return result.productDetailsList?.firstOrNull()
+    }
+
+    /** The bot plan at its plain monthly price, or null when Google Play does not offer it here. */
+    suspend fun botPlanProduct(productId: String): BillingProduct? {
+        val details = botPlanDetails(productId) ?: return null
+        val selected = monthlyBasePlan(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate)) ?: return null
+        return BillingProduct(
+            productId = details.productId,
+            title = details.title,
+            localizedPrice = selected.paidPhase.formattedPrice,
+            price = selected.paidPhase.priceAmountMicros / 1_000_000.0,
+            currencyCode = selected.paidPhase.priceCurrencyCode,
+            period = BillingProduct.Period.MONTHLY,
+            productDetails = details,
+            offerToken = selected.offer.offerToken,
+        )
+    }
+
+    /** The bot plan's win-back offer (found by its tag), or null when Google Play does not return it here. */
+    suspend fun winbackTerms(productId: String): WinbackOffer.Terms? {
+        val details = botPlanDetails(productId) ?: return null
+        return WinbackOffer.pick(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate))
+    }
+
+    /**
+     * Opens Google Play's purchase screen for the win-back offer. The offer is chosen for this account by our server, so it is
+     * marked personalized (EU consumer law: Google Play then says the price was personalized).
+     */
+    suspend fun launchWinbackPurchase(activity: Activity, productId: String, accountHash: String): Boolean {
+        val details = botPlanDetails(productId) ?: return false
+        val terms = WinbackOffer.pick(details.subscriptionOfferDetails.orEmpty().map(::offerCandidate)) ?: return false
+        return kotlinx.coroutines.withContext(Dispatchers.Main) {
+            botPlanScreenOpen = true
+            val params = BillingFlowParams.newBuilder()
+                .setProductDetailsParamsList(
+                    listOf(
+                        BillingFlowParams.ProductDetailsParams.newBuilder()
+                            .setProductDetails(details)
+                            .setOfferToken(terms.offerToken)
+                            .build()
+                    )
+                )
+                .setObfuscatedAccountId(accountHash)
+                .setIsOfferPersonalized(true)
+                .build()
+            val opened = billingClient.launchBillingFlow(activity, params).responseCode == BillingClient.BillingResponseCode.OK
+            if (!opened) botPlanScreenOpen = false
+            opened
+        }
+    }
+
+    /** Opens the purchase screen; [accountHash] ties the purchase to the signed-in account. */
+    suspend fun launchBotPlanPurchase(activity: Activity, product: BillingProduct, accountHash: String): Boolean =
+        kotlinx.coroutines.withContext(Dispatchers.Main) {
+            botPlanScreenOpen = true
+            launchPhonePurchase(activity, product, accountHash).also { opened -> if (!opened) botPlanScreenOpen = false }
+        }
+
+    /** A bot plan subscription this Google account already holds. */
+    suspend fun ownedBotPlan(): StoreAnswer.Bought? {
+        if (!billingClient.isReady) return null
+        val result = billingClient.queryPurchasesAsync(
+            QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.SUBS).build()
+        )
+        return result.purchasesList.firstNotNullOfOrNull {
+            storeAnswerOf(BillingClient.BillingResponseCode.OK, listOf(it.toStorePurchase()), false) as? StoreAnswer.Bought
+        }
+    }
+
+    private fun Purchase.toStorePurchase() = StorePurchase(products, purchaseState, purchaseToken)
+
+    private fun offerCandidate(o: ProductDetails.SubscriptionOfferDetails) = OfferCandidate(
+        offerToken = o.offerToken,
+        offerId = o.offerId,
+        phases = o.pricingPhases.pricingPhaseList.map {
+            OfferPhase(it.priceAmountMicros, it.billingPeriod, it.formattedPrice, it.priceCurrencyCode)
+        },
+        tags = o.offerTags,
+    )
 
     fun launchBillingFlow(activity: Activity, product: BillingProduct) {
         val flowParams = BillingFlowParams.newBuilder()
@@ -333,11 +496,29 @@ class BillingManager @Inject constructor(
 
     override fun onPurchasesUpdated(result: BillingResult, purchases: List<Purchase>?) {
         _isLoading.value = false
+        storeAnswerOf(result.responseCode, purchases.orEmpty().map { it.toStorePurchase() }, botPlanScreenOpen)
+            ?.let { _botPlanAnswers.tryEmit(it) }
+        botPlanScreenOpen = false
+        // purchase_step counts (no product, token or account): ok per purchase, fail with a fixed reason.
+        if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+            purchases.orEmpty().forEach { p ->
+                FeatureEvents.track(FeatureEvents.PURCHASE_STEP,
+                    *FeatureEvents.purchaseProps(true, false, p.purchaseState == Purchase.PurchaseState.PENDING))
+            }
+        } else {
+            FeatureEvents.track(FeatureEvents.PURCHASE_STEP,
+                *FeatureEvents.purchaseProps(false, result.responseCode == BillingClient.BillingResponseCode.USER_CANCELED, false))
+        }
         when (result.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
                 purchases?.forEach { purchase ->
                     if (purchase.purchaseState == Purchase.PurchaseState.PURCHASED) {
                         val productId = purchase.products.firstOrNull() ?: ""
+                        // An own number: the server checks it with Google and acknowledges it. Not MM Pro.
+                        if (isPhoneProduct(productId)) {
+                            _phonePurchases.tryEmit(productId to purchase.purchaseToken)
+                            return@forEach
+                        }
                         // Coaching subscription has its own credit pipeline — do NOT mark
                         // the user as MM Pro. Fire callback to the owner so the token gets
                         // shipped to the backend for verification + credit grant.

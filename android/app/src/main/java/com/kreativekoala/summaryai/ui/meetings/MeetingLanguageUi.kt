@@ -138,3 +138,26 @@ fun MeetingLanguageDialog(
         },
     )
 }
+
+/**
+ * "Meeting in <language>? Tap to use it." plus one honest line about what a language does. Shown under the picker hint
+ * while the picker is on Auto; tapping it is an ordinary pick, nothing happens before that.
+ */
+@Composable
+fun MeetingLanguageSuggestion(
+    languageName: String,
+    onApply: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    Column(modifier = modifier.fillMaxWidth().padding(top = 8.dp)) {
+        TextButton(onClick = onApply, enabled = enabled) {
+            Text(stringResource(R.string.meeting_language_suggest_action, languageName))
+        }
+        Text(
+            text = stringResource(R.string.meeting_language_suggest_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}

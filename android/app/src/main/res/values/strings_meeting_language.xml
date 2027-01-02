@@ -11,7 +11,7 @@
     <string name="meeting_language_switch_unavailable">This meeting cannot switch language while live</string>
     <string name="meeting_language_switch_failed">Couldn\'t change the language. Please try again.</string>
     <string name="meeting_language_hint_auto_english_live">Auto-detect finds the language for the final transcript. Live captions stay in English unless you pick a language.</string>
-    <string name="meeting_language_hint_delayed">Live captions in this language can arrive %1$s minutes late. The final transcript is not affected.</string>
+    <string name="meeting_language_hint_delayed">Live captions in this language can arrive %1$s minutes late. The final transcript uses this language too, so keep Auto-detect for mixed-language meetings.</string>
     <string name="meeting_language_reason_fixed">The live language was set when the bot joined and can\'t be changed during this meeting.</string>
     <string name="meeting_language_reason_not_live">The language can only be changed while the bot is in the meeting.</string>
     <string name="meeting_language_switch_not_live">The bot isn\'t in the meeting right now, so the language can\'t be changed.</string>

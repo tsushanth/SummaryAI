@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Innskráning var ekki samþykkt (%1$s). Reyndu aftur.</string>
+    <string name="calendar_return_connected">%1$s tengt.</string>
+    <string name="calendar_return_cancelled">Dagatal er ekki tengt: aðgangur var ekki veittur.</string>
+    <string name="calendar_return_expired">Dagatal er ekki tengt: innskráningin tók of langan tíma eða hafði þegar verið notuð. Tengdu aftur.</string>
+    <string name="calendar_return_admin_approval">Vinnu- eða skólareikningurinn þinn þarf að fá samþykki kerfisstjóra fyrir Meeting Mind. Hafðu samband við upplýsingatæknideildina eða tengdu persónulegan reikning.</string>
+    <string name="calendar_return_failed">Dagatal er ekki tengt. Reyndu aftur eftir nokkrar mínútur.</string>
+    <string name="calendar_no_browser">Enginn vafri fannst til að opna innskráningarsíðuna.</string>
+</resources>

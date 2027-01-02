@@ -27,12 +27,14 @@ import { config } from '../config/index.js';
 import { AUTO_LANGUAGE, TRANSCRIPTION_LANGUAGES, normalizeTranscriptionLanguage } from '../lib/transcriptionLanguage.js';
 import {
   scheduleBotJoin,
+  rescheduleBotJoin,
   cancelScheduledBot,
   markJobExecuted,
   markJobFailed,
 } from '../services/botSchedulerService.js';
 import { authenticate, optionalAuth, internalAuth } from '../middleware/auth.js';
 import { AppError, asyncHandler, Errors } from '../middleware/errorHandler.js';
+import { trackBotStep } from '../services/botEvents.js';
 import {
   CreateManualMeetingSchema,
   UpdateMeetingSchema,
@@ -52,7 +54,11 @@ import {
   LiveInsightType,
 } from '../types/meetings.js';
 import { getLiveInsights } from '../services/liveInsightsService.js';
-import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE } from '../services/botUsageCap.js';
+import { enforceBotMonthlyCap, BOT_CAP_ERROR_CODE, keepBotUsage } from '../services/botUsageCap.js';
+import { notifyRefused } from '../services/allowancePush.js';
+import { upcomingMeetingsFilter } from '../lib/meetingListFilter.js';
+import { botRunsOfMeeting, queueMediaDeletion, startMediaDeletion } from '../services/recallMediaDeletion.js';
+import { deriveBotState } from '../services/meetingBotState.js';
 
 const router = Router();
 
@@ -147,41 +153,39 @@ router.get(
       throw Errors.badRequest('Invalid request parameters');
     }
 
-    const { limit, offset, status, days_ahead } = parsed.data;
-
-    let query = supabaseAdmin
-      .from('meetings')
-      .select(
-        'id, title, platform, source, scheduled_start, scheduled_end, auto_join, status, recording_id, join_url',
-        { count: 'exact' }
-      )
-      .eq('user_id', userId);
+    const { limit, offset, status, days_ahead, include_recent } = parsed.data;
 
     const now = new Date().toISOString();
-    const futureDate = new Date(
-      Date.now() + days_ahead * 24 * 60 * 60 * 1000
-    ).toISOString();
 
-    if (status === 'upcoming') {
-      // Include meetings that:
-      // 1. Start time is in the future (upcoming), OR
-      // 2. Start time is in the past but end time is in the future (ongoing)
-      // Since Supabase doesn't support OR conditions easily, we use a raw filter
-      // We filter: (scheduled_start >= now AND scheduled_start <= futureDate) OR (scheduled_start < now AND scheduled_end > now)
-      query = query
-        .or(`and(scheduled_start.gte.${now},scheduled_start.lte.${futureDate}),and(scheduled_start.lt.${now},scheduled_end.gt.${now})`)
-        .order('scheduled_start', { ascending: true });
-    } else if (status === 'past') {
-      query = query
-        .lt('scheduled_start', now)
-        .order('scheduled_start', { ascending: false });
-    } else {
-      query = query.order('scheduled_start', { ascending: false });
+    // The same filters for the page and, when the page is past the end, for the count.
+    const filtered = <C extends string>(columns: C, options: { count: 'exact'; head?: boolean }) => {
+      let q = supabaseAdmin.from('meetings').select(columns, options).eq('user_id', userId);
+      if (status === 'upcoming') {
+        // Future and ongoing meetings; with include_recent also active and recently failed ones (lib/meetingListFilter.ts).
+        q = q.or(upcomingMeetingsFilter(Date.now(), days_ahead, include_recent === 'true'));
+      } else if (status === 'past') {
+        q = q.lt('scheduled_start', now);
+      }
+      return q;
+    };
+
+    const query = filtered(
+      'id, title, platform, source, scheduled_start, scheduled_end, auto_join, status, recording_id, join_url, error_message',
+      { count: 'exact' }
+    )
+      .order('scheduled_start', { ascending: status === 'upcoming' })
+      .range(offset, offset + limit - 1);
+
+    let { data, error, count } = await query;
+
+    // PGRST103: the offset is past the last row (a load-more after the last page). That is an empty page, not a 500.
+    if (error?.code === 'PGRST103') {
+      const counted = await filtered('id', { count: 'exact', head: true });
+      if (counted.error) throw counted.error;
+      data = [];
+      count = counted.count;
+      error = null;
     }
-
-    query = query.range(offset, offset + limit - 1);
-
-    const { data, error, count } = await query;
 
     if (error) {
       throw error;
@@ -295,6 +299,7 @@ router.post(
     const platform = detectPlatform(join_url);
 
     if (platform === 'unknown') {
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, { reason: 'unsupported_platform' });
       throw Errors.badRequest('Unsupported meeting platform. Please use Zoom, Teams, Google Meet, or other supported platforms.');
     }
 
@@ -327,7 +332,13 @@ router.post(
     }
 
     // Monthly bot allowance. Checked before anything is created so a refused request leaves no meeting row behind.
-    const botLimits = await enforceBotMonthlyCap(userId);
+    const botLimits = await enforceBotMonthlyCap(userId).catch((capError: unknown) => {
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, {
+        platform,
+        reason: capError instanceof AppError ? capError.code : 'cap_check_failed',
+      });
+      throw capError;
+    });
 
     // Generate a title if not provided
     const meetingTitle = title || `${platform.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Meeting`;
@@ -396,6 +407,7 @@ router.post(
       }, 'transcription_language');
 
       console.log(`[Meetings] Instant join: created meeting ${meeting.id} with bot ${bot.id}, pending recording ${pendingRecording?.id}`);
+      void trackBotStep('join_meeting_step', 'bot_scheduled', userId, { platform });
 
       res.status(201).json({
         meeting: {
@@ -411,6 +423,10 @@ router.post(
       });
     } catch (botError) {
       console.error('[Meetings] Failed to create bot:', botError);
+      void trackBotStep('join_meeting_step', 'bot_failed', userId, {
+        platform,
+        reason: botError instanceof AppError ? botError.code : 'bot_create_failed',
+      });
 
       // Update meeting status to failed
       await supabaseAdmin
@@ -453,7 +469,7 @@ router.get(
     // Get latest bot run if exists
     const { data: botRun } = await supabaseAdmin
       .from('bot_runs')
-      .select('id, status, joined_at, left_at, duration_seconds, error_message')
+      .select('id, status, joined_at, left_at, duration_seconds, error_message, recall_status, error_code')
       .eq('meeting_id', meetingId)
       .order('created_at', { ascending: false })
       .limit(1)
@@ -502,6 +518,7 @@ router.get(
       status: meeting.status,
       recording_id: meeting.recording_id,
       bot_run: botRunResponse,
+      bot_state: botRun ? deriveBotState(botRun) : null,
       error_message: meeting.error_message,
       created_at: meeting.created_at,
       transcription_language: language,
@@ -541,7 +558,25 @@ router.patch(
       throw Errors.notFound('Meeting');
     }
 
-    const updates: Partial<Meeting> = { ...parsed.data };
+    const updates: Partial<Meeting> = { ...parsed.data } as Partial<Meeting>;
+
+    // A new start: keep the meeting's duration when no end was sent, and refuse an end at or before the start.
+    const newStart = updates.scheduled_start;
+    const startMoved =
+      newStart !== undefined && new Date(newStart).getTime() !== new Date(current.scheduled_start).getTime();
+    if (startMoved && updates.scheduled_end === undefined && current.scheduled_end) {
+      const shift = new Date(newStart!).getTime() - new Date(current.scheduled_start).getTime();
+      updates.scheduled_end = new Date(new Date(current.scheduled_end).getTime() + shift).toISOString();
+    }
+    const endToCheck = updates.scheduled_end;
+    if (endToCheck && new Date(endToCheck).getTime() <= new Date(newStart ?? current.scheduled_start).getTime()) {
+      throw Errors.badRequest('scheduled_end must be after scheduled_start');
+    }
+    const effectiveStart = newStart ?? current.scheduled_start;
+    const effectiveOffset = updates.join_offset_minutes ?? current.join_offset_minutes;
+    const offsetChanged =
+      updates.join_offset_minutes !== undefined && updates.join_offset_minutes !== current.join_offset_minutes;
+    let rescheduleQueuedBot = false;
 
     // Handle auto_join toggle
     if (
@@ -563,12 +598,7 @@ router.patch(
         } else {
           // Enable: schedule bot
           try {
-            await scheduleBotJoin(
-              meetingId,
-              userId,
-              current.scheduled_start,
-              updates.join_offset_minutes || current.join_offset_minutes
-            );
+            await scheduleBotJoin(meetingId, userId, effectiveStart, effectiveOffset);
             updates.status = 'bot_queued';
           } catch (scheduleError) {
             console.error('[Meetings] Failed to schedule bot:', scheduleError);
@@ -580,6 +610,9 @@ router.patch(
         await cancelScheduledBot(meetingId);
         updates.status = 'scheduled';
       }
+    } else if ((startMoved || offsetChanged) && current.auto_join && current.status === 'bot_queued') {
+      // Start (or offset) moved on a meeting already queued for the bot: move the bot after the row is saved.
+      rescheduleQueuedBot = true;
     }
 
     let languageDropped = false;
@@ -596,7 +629,28 @@ router.patch(
       throw updateError;
     }
 
-    res.json({ meeting: updated, ...(languageDropped ? { warning: LANGUAGE_NOT_SAVED_WARNING } : {}) });
+    let scheduleWarning: string | undefined;
+    if (rescheduleQueuedBot) {
+      try {
+        await rescheduleBotJoin(meetingId, userId, effectiveStart, effectiveOffset);
+      } catch (scheduleError) {
+        // The old job was cancelled, so nothing will join: say so and show the meeting as not recorded.
+        console.error('[Meetings] Failed to reschedule bot:', scheduleError);
+        const { data: reverted } = await supabaseAdmin
+          .from('meetings')
+          .update({ status: 'scheduled', auto_join: false })
+          .eq('id', meetingId)
+          .eq('user_id', userId)
+          .select()
+          .single();
+        if (reverted) updated = reverted;
+        scheduleWarning =
+          'Could not move auto-recording to the new time. Auto-record has been turned off — please turn it on again.';
+      }
+    }
+
+    const warning = scheduleWarning ?? (languageDropped ? LANGUAGE_NOT_SAVED_WARNING : undefined);
+    res.json({ meeting: updated, ...(warning ? { warning } : {}) });
   })
 );
 
@@ -887,29 +941,18 @@ router.delete(
       throw Errors.notFound('Meeting');
     }
 
-    // Cancel any scheduled or active bot
+    // Deleting the meeting also deletes its bot_runs, the only link to the media at Recall.ai: queue that deletion first.
+    // Bots still in the call are asked to leave as part of it.
+    const botRuns = await botRunsOfMeeting(userId, meetingId);
+    await queueMediaDeletion(botRuns, 'meeting_deleted');
     if (['bot_queued', 'bot_joining', 'bot_in_meeting'].includes(meeting.status)) {
       await cancelScheduledBot(meetingId);
-
-      // Get active bot run and cancel via Recall.ai
-      const { data: botRun } = await supabaseAdmin
-        .from('bot_runs')
-        .select('recall_bot_id')
-        .eq('meeting_id', meetingId)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .single();
-
-      if (botRun?.recall_bot_id) {
-        try {
-          await RecallService.cancelBot(botRun.recall_bot_id);
-        } catch (cancelError) {
-          console.warn('[Meetings] Failed to cancel bot:', cancelError);
-        }
-      }
     }
 
-    // Delete meeting (cascades to bot_runs and scheduler_jobs)
+    // The bot minutes already used still count this month.
+    await keepBotUsage(userId, meetingId);
+
+    // Delete meeting (cascades to bot_runs, scheduler_jobs, live_transcripts and live_insights)
     const { error: deleteError } = await supabaseAdmin
       .from('meetings')
       .delete()
@@ -920,6 +963,7 @@ router.delete(
       throw deleteError;
     }
 
+    startMediaDeletion(botRuns);
     console.log(`[Meetings] Deleted meeting ${meetingId}`);
 
     res.json({ ok: true });
@@ -1000,7 +1044,27 @@ meetingsWorkerRouter.post(
         .from('meetings')
         .update({ status: 'failed', error_message: capError.message })
         .eq('id', meetingId);
+      // The person is not in the app: tell them, with the way to more bot time (off unless BOT_ALLOWANCE_PUSH=on).
+      await notifyRefused(meeting.user_id ?? userId, meeting);
       res.json({ ok: true, skipped: true, reason: BOT_CAP_ERROR_CODE });
+      return;
+    }
+
+    // Claim the meeting in one conditional UPDATE before sending anything to Recall. Two worker calls for the same meeting
+    // (an old timer firing as the meeting is moved, the reconciler racing a timer) can both pass the checks above; only the
+    // one whose UPDATE returns the row sends a bot. A failure below sets the meeting to 'failed', as before.
+    const { data: claimed, error: claimError } = await supabaseAdmin
+      .from('meetings')
+      .update({ status: 'bot_joining' })
+      .eq('id', meetingId)
+      .in('status', ['scheduled', 'bot_queued'])
+      .select('id')
+      .maybeSingle();
+    if (claimError) throw claimError;
+    if (!claimed) {
+      console.log(`[Bot Worker] Meeting ${meetingId} was claimed by another join, skipping`);
+      await markJobExecuted(meetingId);
+      res.json({ ok: true, skipped: true, reason: 'already_claimed' });
       return;
     }
 

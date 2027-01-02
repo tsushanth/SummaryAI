@@ -1,14 +1,13 @@
 # Meeting Mind
 
-> Meeting Mind is a free AI meeting-notes app for Android and the web. It records and transcribes meetings, phone calls and in-person conversations, writes summaries and action items, and lets you ask questions about your recordings.
+> Meeting Mind is a free AI meeting-notes app for Android and the web. It records and transcribes meetings and in-person conversations, writes summaries and action items, and lets you ask questions about your recordings.
 
 ## What it does
 
-- Record with your device microphone (in person, lectures, speakerphone) or upload existing audio
-- Speech-to-text transcription with speaker identification and timestamps, language detected automatically (36+ languages)
+- Record with your device microphone (in person, lectures) or upload existing audio
+- Speech-to-text transcription with speaker identification and timestamps, language detected automatically (30 languages)
 - AI-generated summaries: key points, decisions, and action items
 - Q&A over your own recordings, with citations
-- Phone call recording and transcription (the other party hears a recording notice)
 - Meeting bot for Zoom, Microsoft Teams, and Google Meet: connect a Google or Outlook calendar (or paste a meeting link) and the bot joins as a visible participant named "Meeting Mind". The live transcript during a bot meeting is English only.
 
 ## Who it's for
@@ -18,13 +17,18 @@ People who attend recurring meetings, calls, or lectures and want an automatic r
 ## Key pages
 
 - https://meetingmind.org/ - product overview
+- https://meetingmind.org/use-cases/zoom-meeting-notes - AI meeting notes for Zoom
+- https://meetingmind.org/use-cases/google-meet-notes - notes and summaries for Google Meet
+- https://meetingmind.org/use-cases/teams-meeting-notes - notes for Microsoft Teams meetings
+- https://meetingmind.org/use-cases/meeting-summary-action-items - meeting summaries and action items
+- https://meetingmind.org/#pricing - pricing (free)
 - https://meetingmind.org/auth - sign in / sign up
 - https://meetingmind.org/privacy - privacy policy
 - https://meetingmind.org/terms - terms of service
 
 ## Platforms
 
-- Android (Android 10+): https://play.google.com/store/apps/details?id=com.kreativekoala.meetingmind
+- Android (Android 10+): https://play.google.com/store/apps/details?id=com.kreativekoala.meetingmind&referrer=utm_source%3Dmeetingmind_web%26utm_medium%3Dweb%26utm_campaign%3Dllms
 - Web app: https://meetingmind.org/auth
 
 ## Pricing
@@ -37,4 +41,13 @@ You are responsible for telling people you record and for following the recordin
 
 ## Company
 
-Meeting Mind is made by KreativeKoalaSolutions LLC.
+Meeting Mind is made by KreativeKoalaSolutions LLC (https://kreativekoala.llc).
+
+## Contact
+
+- Privacy questions: privacy@kreativekoala.llc
+- Legal: legal@kreativekoala.llc
+
+## Related
+
+- Scribe AI (https://scribeai.online) - the same company's study-notes app: lectures, YouTube videos and PDFs into notes, flashcards and quizzes.

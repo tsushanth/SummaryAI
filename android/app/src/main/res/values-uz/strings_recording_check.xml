@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Bu juda qisqa ekan</string>
+    <string name="recording_check_short_message">%1$d soniyadan qisqa yozuvlar yuklanmaydi. Bunga qo\'shish uchun davom eting yoki almashtirish uchun qaytadan yozing.</string>
+    <string name="recording_check_silent_title">Hech narsa eshitilmadi</string>
+    <string name="recording_check_silent_message">Mikrofon hech narsa bilan yopilmaganini va o\'chirilmaganini tekshiring. Bunga qo\'shish uchun davom eting yoki almashtirish uchun qaytadan yozing.</string>
+    <string name="recording_check_keep_going">Davom etish</string>
+    <string name="recording_check_record_again">Qaytadan yozish</string>
+    <string name="recording_check_upload_anyway">Baribir yuklash</string>
+    <string name="delete_audio_title">Bu audio o\'chirilsinmi?</string>
+    <string name="delete_audio_message">Bu yozuv yuklanmagan. O\'chirilgach, uni qayta tiklab bo\'lmaydi.</string>
+</resources>

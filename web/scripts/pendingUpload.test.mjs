@@ -175,3 +175,20 @@ test('discarding an entry also removes the half-created recording row, and toler
   assert.equal(await discardPendingAndStale(store, { id: 'c', recordingId: 'gone' }, async () => { throw new Error('404'); }), false);
   assert.equal((await listPending(store)).length, 0);
 });
+
+test('every attempt sends the same id, and audio the server already has is completed without sending it again', async () => {
+  const store = createMemoryStore();
+  const ids = [];
+  const calls = [];
+  const answer = (alreadyUploaded) => async (req) => {
+    ids.push(req.client_recording_id);
+    return { recordingId: 'rec-9', uploadInfo: { url: 'u', method: 'PUT', headers: {} }, alreadyUploaded };
+  };
+  await assert.rejects(uploadWithPersistence(store, entry(), okDeps(calls, { create: answer(false), complete: async () => { throw new Error('offline'); } })));
+  const [saved] = await listPending(store);
+  await uploadWithPersistence(store, saved, okDeps(calls, { create: answer(true) }));
+  assert.deepEqual(ids, ['p1', 'p1']);
+  // One upload, one complete, and the reused row is not discarded as a stale one.
+  assert.deepEqual(calls, [['upload'], ['complete', 'rec-9']]);
+  assert.equal((await listPending(store)).length, 0);
+});

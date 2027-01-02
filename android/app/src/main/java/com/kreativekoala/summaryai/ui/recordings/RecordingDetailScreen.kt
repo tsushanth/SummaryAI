@@ -2,6 +2,11 @@ package com.kreativekoala.summaryai.ui.recordings
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,7 +24,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import android.app.Activity
+import kotlinx.coroutines.delay
+import com.kreativekoala.summaryai.domain.model.RecordingStatus
+import com.kreativekoala.summaryai.service.review.ReviewAsk
+import com.kreativekoala.summaryai.service.review.isOwnSummaryShown
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.util.serverTitle
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
 import com.kreativekoala.summaryai.ui.components.SkeletonBox
 import com.kreativekoala.summaryai.ui.intelligence.ActionItemsToTodosButton
@@ -29,20 +44,28 @@ import com.kreativekoala.summaryai.ui.recordings.share.ShareExportSheet
 import kotlinx.coroutines.launch
 import com.kreativekoala.summaryai.data.sample.SampleMeeting
 import com.kreativekoala.summaryai.service.activation.Activation
+import com.kreativekoala.summaryai.service.activation.SummaryViews
+import com.kreativekoala.summaryai.ui.coaching.CoachingLivePanel
+import com.kreativekoala.summaryai.ui.coaching.CoachingPhase
+import com.kreativekoala.summaryai.ui.meetings.BotStatusCard
+import com.kreativekoala.summaryai.ui.meetings.botIsInMeeting
+import com.kreativekoala.summaryai.ui.meetings.botNotice
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.unit.dp
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun RecordingDetailScreen(
     recordingId: String,
     viewModel: RecordingDetailViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
-    onRecordYours: () -> Unit = {}
+    onRecordYours: () -> Unit = {},
+    onViewTodos: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val detail = uiState.recordingDetail
+    val coachingState by viewModel.coachingState.collectAsState()
     // The bundled sample is local-only and read-only: no star, no template regeneration, no to-do sync, no audio.
     val isSample = SampleMeeting.isSample(recordingId)
 
@@ -51,12 +74,44 @@ fun RecordingDetailScreen(
         uiState.selectedTab == DetailTab.SUMMARY
     LaunchedEffect(summaryShown, isSample) {
         if (summaryShown) Activation.track { summaryViewed(sample = isSample) }
+        if (summaryShown && !isSample) com.kreativekoala.summaryai.service.activation.GuestFlow.track { summaryViewed() }
+    }
+    // Server-side funnel (activation_events): summary_viewed / sample_viewed, once per recording per process.
+    val onSummaryTab = detail != null && uiState.selectedTab == DetailTab.SUMMARY
+    val hasSummary = detail?.summary != null
+    val hasNoSpeech = detail?.transcript?.hasNoSpeech == true
+    LaunchedEffect(recordingId, onSummaryTab, hasSummary, hasNoSpeech) {
+        SummaryViews.report(recordingId, onSummaryTab, hasSummary, hasNoSpeech, isSample)
     }
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showMoreMenu by remember { mutableStateOf(false) }
     var showShareSheet by remember { mutableStateOf(false) }
     var showSpeakerEditor by remember { mutableStateOf(false) }
+
+    // Play review: once the user's own summary has stayed on screen, with nothing open over it, no audio playing and no
+    // live coach. Only while this screen is in front, so a summary that arrives in the background waits for the return.
+    val activity = LocalContext.current as? Activity
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val coachBusy = coachingState.phase == CoachingPhase.STARTING || coachingState.phase == CoachingPhase.LIVE ||
+        coachingState.phase == CoachingPhase.RECONNECTING
+    val summaryAtRest = isOwnSummaryShown(detail, isSample, uiState.selectedTab == DetailTab.SUMMARY) &&
+        !showDeleteDialog && !showMoreMenu && !showShareSheet && !showSpeakerEditor &&
+        !uiState.isDeleting && !uiState.audioPlayerState.isPlaying && !coachBusy
+    LaunchedEffect(summaryAtRest, recordingId, lifecycleOwner) {
+        if (!summaryAtRest) return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(ReviewAsk.SETTLE_MILLIS)
+            ReviewAsk.onSummaryOnScreen(activity, recordingId)
+        }
+    }
+    val processingFailed = detail?.recording?.status == RecordingStatus.FAILED
+    LaunchedEffect(processingFailed) {
+        if (processingFailed) {
+            ReviewAsk.onVisibleError()
+            if (!isSample) com.kreativekoala.summaryai.feedback.Trail.summaryFailed(recordingId)
+        }
+    }
 
     // Handle deletion
     LaunchedEffect(uiState.deleted) {
@@ -70,6 +125,7 @@ fun RecordingDetailScreen(
     val scope = rememberCoroutineScope()
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
+            ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }
@@ -79,7 +135,7 @@ fun RecordingDetailScreen(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                title = { Text(detail?.recording?.title ?: stringResource(R.string.recording_fallback)) },
+                title = { Text(detail?.recording?.title?.let { serverTitle(it) } ?: stringResource(R.string.recording_fallback)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
@@ -113,7 +169,7 @@ fun RecordingDetailScreen(
                         }
                         if (!isSample) {
                             DropdownMenuItem(
-                                text = { Text("Rename Speakers") },
+                                text = { Text(stringResource(R.string.ui_rename_speakers)) },
                                 onClick = {
                                     showMoreMenu = false
                                     showSpeakerEditor = true
@@ -172,10 +228,14 @@ fun RecordingDetailScreen(
                 )
             }
         } else {
+            // The chat question is typed at the bottom: keep it above the keyboard, and give it the player's room.
+            val typing = WindowInsets.isImeVisible
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues)
+                    .consumeWindowInsets(paddingValues)
+                    .imePadding()
             ) {
                 if (isSample) {
                     Text(
@@ -184,7 +244,7 @@ fun RecordingDetailScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                     )
-                } else {
+                } else if (!(typing && uiState.selectedTab == DetailTab.CHAT)) {
                     // Audio player area
                     AudioPlayerCard(
                         audioPlayerState = uiState.audioPlayerState,
@@ -196,9 +256,28 @@ fun RecordingDetailScreen(
                     )
                 }
 
-                // Processing indicator
-                if (detail.recording.isProcessing) {
-                    ProcessingIndicator(status = detail.recording.status.displayName)
+                // Meeting bot: waiting to be let in, or why it failed and what to do.
+                val botNotice = botNotice(uiState.botState)
+                if (botNotice != null) {
+                    BotStatusCard(botNotice, modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+                }
+
+                // Processing indicator (the bot card replaces it while it has something more exact to say)
+                if (detail.recording.isProcessing && botNotice == null) {
+                    ProcessingIndicator(status = stringResource(detail.recording.status.labelRes))
+                }
+
+                // After the meeting: the coach's tips, or why there are none. While live they sit above the transcript.
+                if (!detail.recording.isLiveMeeting && coachingState.meetingId != null &&
+                    coachingState.meetingId == detail.recording.meetingId &&
+                    (coachingState.phase == CoachingPhase.ENDED || coachingState.phase == CoachingPhase.NOT_STARTED)
+                ) {
+                    CoachingLivePanel(
+                        state = coachingState,
+                        onStop = viewModel::stopCoaching,
+                        onRetry = viewModel::retryCoaching,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
                 }
 
                 // Styled tab picker with icons
@@ -227,7 +306,9 @@ fun RecordingDetailScreen(
                                 )
                             }
                         },
-                        actionItemsFooter = if (isSample) null else { { ActionItemsToTodosButton() } }
+                        actionItemsFooter = if (isSample) null else {
+                            { ActionItemsToTodosButton(detail.recording.actionItemTodosAt, onViewTodos) }
+                        }
                     )
                     DetailTab.TRANSCRIPT -> TranscriptTab(
                         transcript = detail.transcript,
@@ -237,7 +318,8 @@ fun RecordingDetailScreen(
                         onToggleLive = { viewModel.toggleLiveTranscript(it) },
                         currentPositionMs = uiState.audioPlayerState.currentPositionMs,
                         canSeek = detail.recording.audioUrl != null,
-                        onSeekTo = viewModel::seekTo
+                        onSeekTo = viewModel::seekTo,
+                        botInMeeting = botIsInMeeting(uiState.botState)
                     )
                     DetailTab.CHAT -> if (isSample) {
                         Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

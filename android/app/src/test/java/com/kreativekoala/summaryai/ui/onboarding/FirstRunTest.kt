@@ -13,9 +13,16 @@ class FirstRunTest {
 
     // ---- routing -----------------------------------------------------------------------------
 
+    @Test fun aFreshInstallWithNoAccountOpensOnRecord() {
+        // Record-first (2026-12-25): sign-up is asked at "Get summary", not before the first recording.
+        assertEquals(Screen.Recording.route, FirstRunRouting.target(isAuthenticated = false, hasCompletedOnboarding = false, emailMissing = false))
+        assertTrue(FirstRunRouting.isGuest(false, false))
+    }
+
     @Test fun signedOutUsersGoToAuth() {
-        assertEquals(Screen.Auth.route, FirstRunRouting.target(isAuthenticated = false, hasCompletedOnboarding = false, emailMissing = false))
         assertEquals(Screen.Auth.route, FirstRunRouting.target(false, true, false))
+        assertFalse(FirstRunRouting.isGuest(false, true))
+        assertFalse(FirstRunRouting.isGuest(true, false))
     }
 
     @Test fun aNewSignedInUserLandsOnRecordWithNoSlidesAndNoEmailScreen() {
@@ -69,6 +76,15 @@ class FirstRunTest {
         assertTrue(nav.contains("FirstRunRouting.target"))
         // OnboardingScreen is the email-only screen now
         assertTrue(File(sources, "ui/onboarding/OnboardingScreen.kt").readText().contains("EmailCaptureScreen"))
+    }
+
+    @Test fun answeringTheMicrophonePermissionNeverStartsARecording() {
+        val screen = File(sources, "ui/recording/RecordingScreen.kt").readText()
+        val answer = screen.substringAfter("rememberPermissionState(Manifest.permission.RECORD_AUDIO)")
+            .substringBefore("// Funnel")
+        assertTrue(answer.contains("onMicPermission"))
+        assertFalse(answer.contains("startRecording"))
+        assertFalse(screen.contains("startAfterGrant"))
     }
 
     @Test fun noBillingOrPaywallCodeWasReintroduced() {

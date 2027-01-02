@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">વધુ બોટ સમય</string>
+    <string name="bot_plan_includes">બોટ પ્લાન તમને દર મહિને %1$d મીટિંગ બોટ મિનિટ આપે છે, જેમાં %2$d મફત મિનિટનો સમાવેશ થાય છે. વપરાયા વગરની મિનિટ આગળ લઈ જવાતી નથી.</string>
+    <string name="bot_plan_still_free">જાતે મીટિંગ રેકોર્ડ કરવી, ટ્રાન્સક્રિપ્ટ અને સારાંશ તેના વગર પણ મફત રહે છે.</string>
+    <string name="bot_plan_terms">દર મહિને %1$s. તમે Google Play માં રદ ન કરો ત્યાં સુધી દર મહિને રિન્યૂ થાય છે.</string>
+    <string name="bot_plan_buy">દર મહિને %1$s માં સબ્સ્ક્રાઇબ કરો</string>
+    <string name="bot_plan_not_now">હમણાં નહીં</string>
+    <string name="bot_plan_active">તમારો બોટ પ્લાન ચાલુ છે. આ મહિને બાકી બોટ મિનિટ: %1$d.</string>
+    <string name="bot_plan_pending">Google Play હજી તમારી ચુકવણી પ્રોસેસ કરી રહ્યું છે. તે પૂર્ણ થતાં જ તમને બોટ મિનિટ મળશે.</string>
+    <string name="bot_plan_store_error">Google Play ખરીદી પૂર્ણ કરી શક્યું નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
+    <string name="bot_plan_not_confirmed">Google Play પાસે તમારી ખરીદી છે, પરંતુ અમે હજી તેની પુષ્ટિ કરી શક્યા નથી. થોડી મિનિટ પછી આ સ્ક્રીન ફરી ખોલો.</string>
+    <string name="bot_plan_other_account">આ Google Play સબ્સ્ક્રિપ્શન બીજા MeetingMind ખાતાનું છે.</string>
+</resources>

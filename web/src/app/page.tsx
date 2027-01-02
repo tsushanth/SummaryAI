@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { RibbonMark } from '@/components/ui/ribbon-mark';
 import { ActivationBeacon } from '@/components/ActivationBeacon';
+import { playUrl } from '@/lib/playLinks';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
+import { SiteFooter } from '@/components/marketing/SiteFooter';
+import { USE_CASES, useCasePath } from '@/lib/useCases';
+import { APP_LD, ORGANIZATION_LD, SITE_URL, graph, jsonLd } from '@/lib/structuredData';
 import {
   ArrowUpRight,
   Sparkles,
@@ -11,7 +16,7 @@ import {
   MessageSquareText,
   AudioLines,
   CalendarCheck,
-  PhoneCall,
+  Mic,
   Plug,
   Languages,
   type LucideIcon,
@@ -44,9 +49,9 @@ const FEATURES: { title: string; body: string; icon: LucideIcon }[] = [
     icon: CalendarCheck,
   },
   {
-    title: 'Phone calls and in person',
-    body: 'Place a call from the app, or record a conversation in the room with your device microphone. You get the same transcript and summary afterwards.',
-    icon: PhoneCall,
+    title: 'In-person recording',
+    body: 'Record a conversation in the room with your device microphone. You get the same transcript and summary afterwards.',
+    icon: Mic,
   },
   {
     title: 'Integrations',
@@ -54,7 +59,7 @@ const FEATURES: { title: string; body: string; icon: LucideIcon }[] = [
     icon: Plug,
   },
   {
-    title: '36+ languages',
+    title: '30 languages',
     body: 'Detected automatically as people talk, with speaker renaming built in.',
     icon: Languages,
   },
@@ -64,7 +69,7 @@ const PLATFORMS = [
   {
     name: 'Android',
     caption: 'Android 10+, on Google Play',
-    href: 'https://play.google.com/store/apps/details?id=com.kreativekoala.meetingmind',
+    href: playUrl('download'),
     icon: Play,
   },
   {
@@ -100,9 +105,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
+// Organization, WebSite and WebApplication for search engines (lib/structuredData.ts: true facts only).
+const HOME_LD = graph(ORGANIZATION_LD, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'MeetingMind', url: `${SITE_URL}/`, publisher: { '@id': ORGANIZATION_LD['@id'] } }, APP_LD);
+
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOME_LD) }} />
       <ActivationBeacon page="landing" />
       {/* Navigation */}
       <nav aria-label="Primary" className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm">
@@ -229,6 +238,23 @@ export default function LandingPage() {
               </li>
             ))}
           </ul>
+
+          <div className="mt-12 border-t border-border pt-8">
+            <h3 className="text-base font-semibold">Works with the meetings you already have</h3>
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {USE_CASES.map((u) => (
+                <li key={u.slug}>
+                  <Link
+                    href={useCasePath(u.slug)}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-border bg-background px-4 text-[15px] font-medium hover:border-primary hover:text-primary"
+                  >
+                    {u.label}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -274,7 +300,7 @@ export default function LandingPage() {
           </h2>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
             Every feature is included at no charge: recording, transcripts, summaries, questions about your
-            meetings, the meeting bot and phone call recording. Fair use applies, along with the per-file size
+            meetings and the meeting bot. Fair use applies, along with the per-file size
             and length limits in our <Link href="/terms" className="underline underline-offset-4 hover:text-foreground">Terms</Link>.
           </p>
           <p className="mt-4 max-w-xl text-sm text-muted-foreground">
@@ -283,7 +309,7 @@ export default function LandingPage() {
             where your audio and text go.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
-            Supports 36+ languages, including Spanish, French, German, Japanese, Korean,
+            Supports 30 languages, including Spanish, French, German, Japanese, Korean,
             Mandarin, and Hindi, detected automatically.
           </p>
         </div>
@@ -304,23 +330,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border text-muted-foreground">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-10 text-sm sm:flex-row sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2 text-foreground">
-            <RibbonMark className="h-5 w-5" />
-            <span className="font-semibold">MeetingMind</span>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <a href="#features" className="rounded-sm hover:text-foreground">Features</a>
-            <a href="#pricing" className="rounded-sm hover:text-foreground">Free</a>
-            <Link href="/privacy" className="rounded-sm hover:text-foreground">Privacy</Link>
-            <Link href="/terms" className="rounded-sm hover:text-foreground">Terms</Link>
-            <Link href="/delete-account" className="rounded-sm hover:text-foreground">Delete account</Link>
-          </div>
-          <p>&copy; {new Date().getFullYear()} MeetingMind</p>
-        </div>
-      </footer>
+      <SiteFooter />
+      <CloudflareBeacon />
     </div>
   );
 }

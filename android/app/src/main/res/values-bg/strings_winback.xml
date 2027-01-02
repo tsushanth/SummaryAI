@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Опитайте повече време за бота безплатно за %1$d дни</string>
+    <string name="winback_terms">Безплатно за %1$d дни, след това %2$s на месец. Google Play таксува метода ви на плащане, когато безплатните дни свършат, освен ако не откажете преди това. Откажете по всяко време в Google Play.</string>
+    <string name="winback_start">Започнете %1$d дни безплатно</string>
+</resources>

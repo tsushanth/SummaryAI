@@ -77,8 +77,11 @@ import { SpeakerTimeline } from '@/components/recordings/VoiceRibbon';
 import { useRecordingAnalytics } from '@/hooks/useRecordingAnalytics';
 import { NoSummaryNotice } from '@/components/recordings/NoSummaryNotice';
 import { getSummaryView } from '@/lib/summaryState';
+import { recordingBotFailureReason } from '@/lib/meetingFailure';
 import { summaryViewedState } from '@/lib/activation';
 import { track } from '@/lib/activationClient';
+import { CoachPanel } from '@/components/coaching/CoachPanel';
+import { useCoaching } from '@/hooks/useCoaching';
 
 type Tab = 'summary' | 'transcript' | 'qa';
 
@@ -98,6 +101,8 @@ export default function RecordingDetailPage() {
   const [seekRequest, setSeekRequest] = useState<SeekRequest | null>(null);
   const [isUpdatingSpeakers, setIsUpdatingSpeakers] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // AI Coach belongs to meeting-bot recordings: live tips during the call, kept here afterwards.
+  const coach = useCoaching(recording?.meeting_id, recording?.meeting_id ? recording.id : null);
 
   // Activation funnel: the user saw a result (a summary, or the "too short / no speech" notice). Once per recording per tab session.
   useEffect(() => {
@@ -181,9 +186,13 @@ export default function RecordingDetailPage() {
   const isProcessing = ['pending', 'uploading', 'uploaded', 'transcribing', 'summarizing'].includes(
     recording.status
   );
+  const botFailureReason = recordingBotFailureReason(recording);
 
   return (
-    <div className="flex h-full flex-col">
+    // Phones: the page grows and <main> scrolls it. A fixed h-full here let the tall
+    // header take all the height and squeezed the tab content (summary) to 0 px.
+    // md+: fixed height, so the header stays put and only the content scrolls.
+    <div className="flex min-h-full flex-col md:h-full">
       {/* Header: the heading of the minutes */}
       <div className="border-b border-border bg-card px-4 pb-4 pt-3 sm:px-8">
         <Link
@@ -269,6 +278,12 @@ export default function RecordingDetailPage() {
           />
         )}
 
+        {botFailureReason && (
+          <div role="alert" className="mt-4 rounded-md bg-destructive/10 p-3 text-sm text-foreground">
+            {botFailureReason}
+          </div>
+        )}
+
         {/* Processing banner */}
         {isProcessing && (
           <div role="status" className="mt-4 flex items-center gap-3 rounded-md bg-mark p-3 text-mark-foreground">
@@ -281,7 +296,9 @@ export default function RecordingDetailPage() {
               {isLive
                 ? 'Recording in progress. The transcript and summary appear after the meeting ends.'
                 : recording.status === 'pending'
-                ? 'Waiting for meeting to start...'
+                ? recording.meeting_id
+                  ? 'The meeting bot is joining. If your meeting has a waiting room, admit "Meeting Mind".'
+                  : 'Waiting for meeting to start...'
                 : recording.status === 'transcribing'
                   ? 'Transcribing audio...'
                   : recording.status === 'summarizing'
@@ -316,6 +333,10 @@ export default function RecordingDetailPage() {
 
       {/* Content */}
       <div className="flex-1 overflow-auto px-4 py-6 sm:px-8">
+        {coach.state && (
+          <CoachPanel state={coach.state} onStop={coach.stop} onRetry={coach.retry} className="mb-6 max-w-3xl" />
+        )}
+
         {activeTab === 'transcript' && (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
             <div className="min-w-0 max-w-3xl space-y-4">
@@ -354,7 +375,12 @@ export default function RecordingDetailPage() {
                 <SummaryCard
                   summary={summary}
                   speakerNames={transcript?.speaker_names}
-                  actionItemsFooter={<ActionItemsToTodosButton recordingId={recording.id} />}
+                  actionItemsFooter={
+                    <ActionItemsToTodosButton
+                      recordingId={recording.id}
+                      actionItemTodosAt={recording.action_item_todos_at}
+                    />
+                  }
                 />
                 {/* Style controls come after the content people came to read */}
                 <div className="mt-10">
@@ -397,6 +423,7 @@ export default function RecordingDetailPage() {
               src={audioUrl}
               onTimeUpdate={setCurrentTime}
               seekRequest={seekRequest}
+              knownDuration={recording.duration_seconds}
             />
           </div>
         </div>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಶನ್ ಭಾಷೆ</string>
+    <string name="meeting_language_auto">ಸ್ವಯಂ-ಪತ್ತೆ</string>
+    <string name="meeting_language_hint">ಸ್ವಯಂ-ಪತ್ತೆ ಹೆಚ್ಚಿನ ಮೀಟಿಂಗ್‌ಗಳಿಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ. ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ತಪ್ಪಾಗಿ ಬಂದರೆ ಭಾಷೆಯನ್ನು ಆರಿಸಿ. ನಿಮ್ಮ ಆಯ್ಕೆಯನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳಲಾಗುತ್ತದೆ.</string>
+    <string name="meeting_language_dialog_title">ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಶನ್ ಭಾಷೆ</string>
+    <string name="meeting_language_change">ಭಾಷೆ ಬದಲಿಸಿ</string>
+    <string name="meeting_language_active">ಭಾಷೆ: %1$s</string>
+    <string name="meeting_language_changed">ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಶನ್ ಭಾಷೆಯನ್ನು %1$s ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ</string>
+    <string name="meeting_language_change_note">ಇನ್ನು ಮುಂದಿನ ಮಾತಿಗೆ ಅನ್ವಯಿಸುತ್ತದೆ.</string>
+    <string name="meeting_language_switch_unavailable">ಈ ಮೀಟಿಂಗ್ ಲೈವ್ ಇರುವಾಗ ಭಾಷೆ ಬದಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
+    <string name="meeting_language_switch_failed">ಭಾಷೆಯನ್ನು ಬದಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="meeting_language_hint_auto_english_live">ಸ್ವಯಂ-ಪತ್ತೆ ಅಂತಿಮ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್‌ಗೆ ಭಾಷೆಯನ್ನು ಕಂಡುಹಿಡಿಯುತ್ತದೆ. ನೀವು ಭಾಷೆ ಆರಿಸದ ಹೊರತು ಲೈವ್ ಕ್ಯಾಪ್ಷನ್‌ಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.</string>
+    <string name="meeting_language_hint_delayed">ಈ ಭಾಷೆಯಲ್ಲಿ ಲೈವ್ ಕ್ಯಾಪ್ಷನ್‌ಗಳು %1$s ನಿಮಿಷ ತಡವಾಗಿ ಬರಬಹುದು. ಅಂತಿಮ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಕೂಡ ಈ ಭಾಷೆಯನ್ನೇ ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಮಿಶ್ರ ಭಾಷೆಯ ಮೀಟಿಂಗ್‌ಗಳಿಗೆ ಸ್ವಯಂ-ಪತ್ತೆಯನ್ನೇ ಇರಿಸಿ.</string>
+    <string name="meeting_language_reason_fixed">ಲೈವ್ ಭಾಷೆಯನ್ನು ಬಾಟ್ ಸೇರಿದಾಗ ಹೊಂದಿಸಲಾಗಿದೆ ಮತ್ತು ಈ ಮೀಟಿಂಗ್ ಸಮಯದಲ್ಲಿ ಬದಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="meeting_language_reason_not_live">ಬಾಟ್ ಮೀಟಿಂಗ್‌ನಲ್ಲಿರುವಾಗ ಮಾತ್ರ ಭಾಷೆಯನ್ನು ಬದಲಿಸಬಹುದು.</string>
+    <string name="meeting_language_switch_not_live">ಬಾಟ್ ಈಗ ಮೀಟಿಂಗ್‌ನಲ್ಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಭಾಷೆಯನ್ನು ಬದಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="meeting_language_saved_not_live">ಅಂತಿಮ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್‌ಗಾಗಿ %1$s ಉಳಿಸಲಾಗಿದೆ, ಆದರೆ ಲೈವ್ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಈಗ ಬದಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+</resources>

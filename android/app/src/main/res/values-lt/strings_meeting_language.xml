@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripcijos kalba</string>
+    <string name="meeting_language_auto">Aptikti automatiškai</string>
+    <string name="meeting_language_hint">Automatinis aptikimas tinka daugumai susitikimų. Pasirinkite kalbą, jei transkripcija netiksli. Jūsų pasirinkimas įsimenamas.</string>
+    <string name="meeting_language_dialog_title">Transkripcijos kalba</string>
+    <string name="meeting_language_change">Keisti kalbą</string>
+    <string name="meeting_language_active">Kalba: %1$s</string>
+    <string name="meeting_language_changed">Transkripcijos kalba nustatyta: %1$s</string>
+    <string name="meeting_language_change_note">Taikoma kalbai nuo šiol.</string>
+    <string name="meeting_language_switch_unavailable">Šio susitikimo kalbos tiesiogiai pakeisti negalima</string>
+    <string name="meeting_language_switch_failed">Nepavyko pakeisti kalbos. Bandykite dar kartą.</string>
+    <string name="meeting_language_hint_auto_english_live">Automatinis aptikimas nustato galutinės transkripcijos kalbą. Tiesioginiai subtitrai lieka anglų kalba, nebent pasirinksite kalbą.</string>
+    <string name="meeting_language_hint_delayed">Tiesioginiai subtitrai šia kalba gali vėluoti %1$s min. Galutinė transkripcija taip pat naudoja šią kalbą, todėl mišrių kalbų susitikimams palikite automatinį aptikimą.</string>
+    <string name="meeting_language_reason_fixed">Tiesioginė kalba buvo nustatyta, kai botas prisijungė, ir šio susitikimo metu jos pakeisti negalima.</string>
+    <string name="meeting_language_reason_not_live">Kalbą galima pakeisti tik kol botas yra susitikime.</string>
+    <string name="meeting_language_switch_not_live">Botas šiuo metu nėra susitikime, todėl kalbos pakeisti negalima.</string>
+    <string name="meeting_language_saved_not_live">Kalba %1$s išsaugota galutinei transkripcijai, bet tiesioginės transkripcijos dabar perjungti nepavyko.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Seda salvestist ei leitud.</string>
+    <string name="api_error_recording_not_transcribed">Seda salvestist transkribeeritakse veel. Proovige hetke pärast uuesti.</string>
+    <string name="api_error_transcript_unavailable">Sellel salvestisel pole veel transkriptsiooni.</string>
+    <string name="api_error_todo_not_found">Seda ülesannet ei leitud.</string>
+    <string name="api_error_calendar_provider_unavailable">See kalendriteenuse pakkuja pole veel saadaval.</string>
+    <string name="api_error_not_found">Me ei leidnud seda, mida otsisite.</string>
+    <string name="api_error_rate_limited">Liiga palju päringuid. Oodake hetk ja proovige uuesti.</string>
+    <string name="api_error_unauthorized">Jätkamiseks logige uuesti sisse.</string>
+    <string name="api_error_forbidden">Teil puudub sellele juurdepääs.</string>
+    <string name="api_error_invalid_request">See päring ei kehtinud. Kontrollige seda ja proovige uuesti.</string>
+    <string name="api_error_server">Meie poolel läks midagi valesti. Proovige uuesti.</string>
+    <string name="api_error_network">Serveriga ei õnnestunud ühendust luua. Kontrollige ühendust ja proovige uuesti.</string>
+    <string name="calendar_demo_mode_message">Kalendriintegratsioon nõuab Google\'iga sisselogimist. Selle funktsiooni kasutamiseks logige välja ja siis oma Google\'i kontoga uuesti sisse.</string>
+    <string name="server_title_call_with">Kõne: %1$s</string>
+    <string name="server_title_call_to">Kõne numbrile %1$s</string>
+    <string name="server_speaker_numbered">Kõneleja %1$d</string>
+</resources>

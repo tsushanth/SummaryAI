@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">免费试用更多机器人时长 %1$d 天</string>
+    <string name="winback_terms">免费 %1$d 天，之后每月 %2$s。除非你在免费期结束前取消，否则 Google Play 会在免费期结束时从你的付款方式扣费。可随时在 Google Play 中取消。</string>
+    <string name="winback_start">开始 %1$d 天免费试用</string>
+</resources>

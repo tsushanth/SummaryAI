@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Vergadering in het %1$s? Tik om het te gebruiken.</string>
+    <string name="meeting_language_suggest_note">Als je een taal kiest, wordt het definitieve transcript op die taal vastgezet en kunnen live ondertitels enkele minuten later binnenkomen. Houd automatische detectie aan voor vergaderingen met meerdere talen.</string>
+</resources>

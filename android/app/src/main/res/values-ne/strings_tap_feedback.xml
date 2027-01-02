@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">यो फोनमा यो लिङ्क खोल्न सक्ने कुनै एप छैन।</string>
+    <string name="tap_help_unavailable">सहायता पृष्ठहरू अझै तयार छैनन्। हामीलाई केही सोध्न प्रतिक्रिया पठाउनुहोस् मा ट्याप गर्नुहोस्।</string>
+    <string name="tap_feedback_unavailable">प्रतिक्रिया फारम अहिले खोल्न सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="tap_subscription_page_unavailable">Google Play खोल्न सकिएन। आफ्नो सदस्यता व्यवस्थापन गर्न Play Store एप खोल्नुहोस्।</string>
+    <string name="tap_mic_blocked">Meeting Mind का लागि माइक्रोफोन पहुँच बन्द छ। रेकर्ड गर्न सेटिङमा अनुमति दिनुहोस्।</string>
+    <string name="tap_no_file_picker">यो फोनमा फाइल छान्न सक्ने कुनै एप छैन।</string>
+    <string name="tap_playback_failed">अडियो प्ले गर्न सकिएन। आफ्नो कनेक्सन जाँच गरी फेरि प्रयास गर्नुहोस्।</string>
+    <string name="tap_recordings_load_failed">तपाईंका रेकर्डिङहरू लोड गर्न सकिएन</string>
+    <string name="tap_todos_load_failed">तपाईंका कार्य वस्तुहरू लोड गर्न सकिएन</string>
+    <string name="tap_search_failed">अहिले खोज्न सकिएन</string>
+    <string name="tap_load_failed_hint">आफ्नो कनेक्सन जाँच गरी फेरि प्रयास गर्नुहोस्।</string>
+    <string name="tap_finish_recording_first">पहिले हालको रेकर्डिङ सक्नुहोस्, त्यसपछि फेरि अपलोड गर्ने प्रयास गर्नुहोस्।</string>
+    <string name="tap_favorite_failed">मनपर्ने सूची अपडेट गर्न सकिएन। आफ्नो कनेक्सन जाँच गरी फेरि प्रयास गर्नुहोस्।</string>
+</resources>

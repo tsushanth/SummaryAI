@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">خلاصه‌ات را همین حالا می‌خواهی؟</string>
+    <string name="guest_notice_body">برای ساختن خلاصه، این ضبط را در سرور ما بارگذاری می‌کنیم. اگر ظرف 24 ساعت حساب ایجاد نکنی، ضبط و خلاصه‌اش را حذف می‌کنیم. یک خلاصهٔ رایگان برای هر گوشی.</string>
+    <string name="guest_notice_accept">بارگذاری و خلاصه‌سازی</string>
+    <string name="guest_sign_up_instead">به‌جایش ثبت‌نام کن</string>
+    <string name="guest_making_summary">در حال ساختن خلاصه…</string>
+    <string name="guest_summary_title">خلاصهٔ تو</string>
+    <string name="guest_keep_button">برای نگه‌داشتنش حساب ایجاد کن</string>
+    <string name="guest_keep_line">بدون حساب، این ضبط و خلاصه پس از 24 ساعت حذف می‌شوند.</string>
+    <string name="guest_too_short_title">برای خلاصه خیلی کوتاه است</string>
+    <string name="guest_too_short_line">خلاصه دست‌کم به %1$d ثانیه ضبط نیاز دارد. دوباره ضبط کن و کمی بیشتر صحبت کن.</string>
+    <string name="guest_failed_line">نتوانستیم خلاصه‌ات را بسازیم. اتصالت را بررسی کن و دوباره امتحان کن.</string>
+    <string name="guest_try_again">دوباره امتحان کن</string>
+    <string name="guest_keep_going_hint">ادامه بده: خلاصه دست‌کم به %1$d ثانیه نیاز دارد.</string>
+</resources>

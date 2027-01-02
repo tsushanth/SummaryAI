@@ -172,8 +172,8 @@
     <string name="export_pdf">Exporter en PDF</string>
     <string name="export_text">Exporter en Texte</string>
     <string name="export_markdown">Exporter en Markdown</string>
-    <string name="service_description_recording">Enregistre l\'audio pendant les réunions et les appels téléphoniques pour la transcription</string>
-    <string name="service_description_playback">Lit les réunions et appels téléphoniques enregistrés en arrière-plan</string>
+    <string name="service_description_recording">Enregistre l\'audio pendant les réunions pour la transcription</string>
+    <string name="service_description_playback">Lit les réunions enregistrées en arrière-plan</string>
     <string name="error">Erreur</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
@@ -202,7 +202,6 @@
     <string name="onboarding_recording_title">Enregistrez N\'importe Quoi</string>
     <string name="onboarding_recording_desc">Capturez des réunions, des cours, des entretiens ou toute conversation avec un audio cristallin</string>
     <string name="onboarding_transcribe_title">Transcription par IA</string>
-    <string name="onboarding_transcribe_desc">Obtenez des transcriptions précises avec identification des locuteurs dans plus de 120 langues</string>
     <string name="onboarding_summary_title">Résumés Intelligents</string>
     <string name="onboarding_summary_desc">L\'IA génère des résumés concis avec les points clés et les tâches à faire</string>
     <string name="onboarding_qa_title">Posez des Questions</string>
@@ -238,5 +237,21 @@
     <string name="no_recordings_in_filter">Rien dans ce filtre</string>
     <string name="no_recordings_in_filter_subtitle">Aucun enregistrement ne correspond pour l\'instant. Sélectionnez Tout pour tout afficher.</string>
     <string name="summary_no_speech">Aucune voix n\'a été détectée dans cet enregistrement, il n\'y a donc rien à résumer.</string>
+    <string name="summary_no_speech_next">Vérifiez que le micro n\'est pas couvert ni utilisé par une autre app, puis enregistrez à nouveau ou importez un fichier audio.</string>
     <string name="error_load_recording_failed">Impossible de charger cet enregistrement. Vérifiez votre connexion et réessayez.</string>
+
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="voice_assistant_section">Bot de réunion</string>
+    <string name="voice_assistant_title">Assistant vocal en réunion</string>
+    <string name="voice_assistant_hint">Lorsque cette option est activée, le bot de réunion répond à voix haute quand quelqu’un dit « Meeting Mind, … ». Désactive-la pour que le bot reste silencieux.</string>
+    <string name="voice_assistant_load_error">Impossible de charger ce réglage. Vérifie ta connexion.</string>
+    <string name="voice_assistant_save_error">Impossible d’enregistrer ta modification. Vérifie ta connexion et réessaie.</string>
+    <string name="onboarding_transcribe_desc">Obtiens des transcriptions précises avec identification des intervenants dans plus de 30 langues</string>
+    <string name="mic_warning_title">Aucun son détecté</string>
+    <string name="mic_warning_other_app">Une autre app ou un appel utilise le micro, donc cet enregistrement n\'a pas de son. Pour enregistrer une réunion en ligne, envoyez plutôt l\'assistant de prise de notes Meeting Mind.</string>
+    <string name="mic_warning_zero">Le micro ne capte rien. Vérifiez qu\'il n\'est pas couvert et qu\'il n\'est pas désactivé dans les paramètres de confidentialité de votre téléphone.</string>
+    <string name="calendar_auto_join_label">Enregistrer toutes les réunions de cet agenda</string>
+    <string name="calendar_next_meeting_recorded">Votre prochaine réunion (%1$s) sera enregistrée. L\'assistant de prise de notes Meeting Mind la rejoint une minute en avance.</string>
+    <string name="calendar_no_upcoming_meetings">Aucune réunion en ligne dans les 14 prochains jours. Les nouvelles seront enregistrées automatiquement.</string>
+    <string name="calendar_auto_join_failed">Impossible de modifier l\'enregistrement automatique. Vérifiez votre connexion et réessayez.</string>
 </resources>

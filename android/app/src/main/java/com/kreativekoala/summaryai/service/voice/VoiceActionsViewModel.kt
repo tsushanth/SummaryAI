@@ -3,6 +3,9 @@ package com.kreativekoala.summaryai.service.voice
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.annotation.StringRes
+import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.util.appLocaleContext
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Job
@@ -44,6 +47,9 @@ class VoiceActionsViewModel @Inject constructor(
     private val funnel = VoiceFunnel()
     private val consent = VoiceConsentStore(context.getSharedPreferences(VoiceConsentStore.PREFS_NAME, Context.MODE_PRIVATE))
     private val session = VoiceSession(client, todos, funnel, loudspeaker = { AudioRoute.isLoudspeaker(context) })
+
+    /** A message in the app's language (the per-app language also on Android 12 and older). */
+    private fun text(@StringRes id: Int): String = appLocaleContext(context).getString(id)
 
     private val _ui = MutableStateFlow(VoiceUiState())
     val ui: StateFlow<VoiceUiState> = _ui.asStateFlow()
@@ -103,7 +109,7 @@ class VoiceActionsViewModel @Inject constructor(
         _ui.update { it.copy(needsMicPermission = false) }
         if (!granted) {
             funnel.log(VoiceEvents.MIC_DENIED)
-            _ui.update { it.copy(message = "Microphone permission is needed to listen.") }
+            _ui.update { it.copy(message = text(R.string.voice_mic_permission_needed)) }
             pendingStart = null
             return
         }
@@ -174,23 +180,23 @@ class VoiceActionsViewModel @Inject constructor(
                     ListenResult.Silence -> {
                         reply = session.onSilence()
                         if (reply.speech.isBlank()) {
-                            _ui.update { it.copy(phase = VoicePhase.IDLE, message = "I did not hear anything.") }
+                            _ui.update { it.copy(phase = VoicePhase.IDLE, message = text(R.string.voice_heard_nothing)) }
                             return@launch
                         }
                     }
                     ListenResult.PermissionDenied -> {
                         funnel.log(VoiceEvents.MIC_DENIED)
-                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = "Microphone permission is needed to listen.") }
+                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = text(R.string.voice_mic_permission_needed)) }
                         return@launch
                     }
                     ListenResult.Unavailable -> {
                         funnel.notUnderstood("recognizer_missing")
-                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = "Speech recognition is not available on this phone.") }
+                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = text(R.string.voice_recognition_unavailable)) }
                         return@launch
                     }
                     is ListenResult.Failed -> {
                         funnel.notUnderstood("recognizer_error")
-                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = "Listening failed. Try again.") }
+                        _ui.update { it.copy(phase = VoicePhase.IDLE, message = text(R.string.voice_listening_failed)) }
                         return@launch
                     }
                 }

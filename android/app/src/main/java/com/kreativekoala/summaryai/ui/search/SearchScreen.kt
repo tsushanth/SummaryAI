@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SearchOff
 import androidx.compose.material3.*
@@ -26,6 +27,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.util.serverTitle
 import com.kreativekoala.summaryai.domain.model.Recording
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
@@ -101,6 +103,16 @@ fun SearchScreen(
                 SkeletonCardList(count = 4, loadingDescription = stringResource(R.string.ui_loading))
             } else if (uiState.query.isEmpty()) {
                 EmptySearchContent()
+            } else if (uiState.results.isEmpty() && uiState.searchFailed) {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    MmEmptyState(
+                        icon = Icons.Default.CloudOff,
+                        title = stringResource(R.string.tap_search_failed),
+                        message = stringResource(R.string.tap_load_failed_hint),
+                        actionLabel = stringResource(R.string.retry),
+                        onAction = viewModel::retry
+                    )
+                }
             } else if (uiState.results.isEmpty()) {
                 NoResultsContent(query = uiState.query)
             } else {
@@ -159,7 +171,7 @@ private fun SearchResultItem(
         ) {
             // Highlight matching text in title
             Text(
-                text = highlightText(recording.title, query),
+                text = highlightText(serverTitle(recording.title), query),
                 style = MaterialTheme.typography.titleMedium,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -183,7 +195,7 @@ private fun SearchResultItem(
                 )
 
                 Text(
-                    text = recording.status.displayName,
+                    text = stringResource(recording.status.labelRes),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

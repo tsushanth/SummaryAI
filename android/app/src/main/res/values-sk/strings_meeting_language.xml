@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Jazyk prepisu</string>
+    <string name="meeting_language_auto">Automatické rozpoznanie</string>
+    <string name="meeting_language_hint">Automatické rozpoznanie funguje pri väčšine schôdzí. Ak je prepis nesprávny, vyberte jazyk. Váš výber sa zapamätá.</string>
+    <string name="meeting_language_dialog_title">Jazyk prepisu</string>
+    <string name="meeting_language_change">Zmeniť jazyk</string>
+    <string name="meeting_language_active">Jazyk: %1$s</string>
+    <string name="meeting_language_changed">Jazyk prepisu bol nastavený na %1$s</string>
+    <string name="meeting_language_change_note">Platí pre reč od tejto chvíle.</string>
+    <string name="meeting_language_switch_unavailable">Počas živého prenosu tejto schôdze nemožno zmeniť jazyk</string>
+    <string name="meeting_language_switch_failed">Jazyk sa nepodarilo zmeniť. Skúste to prosím znova.</string>
+    <string name="meeting_language_hint_auto_english_live">Automatické rozpoznanie určí jazyk pre konečný prepis. Živé titulky zostanú v angličtine, kým nevyberiete jazyk.</string>
+    <string name="meeting_language_hint_delayed">Živé titulky v tomto jazyku môžu prísť o %1$s min neskôr. Konečný prepis tiež použije tento jazyk, preto pri schôdzach vo viacerých jazykoch ponechajte automatické rozpoznanie.</string>
+    <string name="meeting_language_reason_fixed">Jazyk živého prepisu bol nastavený pri pripojení bota a počas tejto schôdze sa nedá zmeniť.</string>
+    <string name="meeting_language_reason_not_live">Jazyk možno zmeniť, iba keď je bot na schôdzi.</string>
+    <string name="meeting_language_switch_not_live">Bot momentálne nie je na schôdzi, preto sa jazyk nedá zmeniť.</string>
+    <string name="meeting_language_saved_not_live">Jazyk %1$s bol uložený pre konečný prepis, ale živý prepis sa teraz nepodarilo prepnúť.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ეს ძალიან ხანმოკლე იყო</string>
+    <string name="recording_check_short_message">%1$d წამზე მოკლე ჩანაწერები არ იტვირთება. გააგრძელეთ, რომ ამ ჩანაწერს დაემატოს, ან ჩაიწერეთ ხელახლა, რომ ჩანაცვლდეს.</string>
+    <string name="recording_check_silent_title">ვერაფერი გავიგონეთ</string>
+    <string name="recording_check_silent_message">შეამოწმეთ, რომ მიკროფონს არაფერი ფარავს და ის გამორთული არ არის. გააგრძელეთ, რომ ამ ჩანაწერს დაემატოს, ან ჩაიწერეთ ხელახლა, რომ ჩანაცვლდეს.</string>
+    <string name="recording_check_keep_going">გაგრძელება</string>
+    <string name="recording_check_record_again">ხელახლა ჩაწერა</string>
+    <string name="recording_check_upload_anyway">მაინც ატვირთვა</string>
+    <string name="delete_audio_title">ამ აუდიოს წაშლა?</string>
+    <string name="delete_audio_message">ეს ჩანაწერი ატვირთული არ არის. წაშლის შემდეგ მისი აღდგენა შეუძლებელია.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Запишіть 30 секунд будь-чого, навіть просто власну мову, і подивіться, як з’явиться ваш підсумок.</string>
+    <string name="first_run_mic_note">Ми використовуємо мікрофон лише під час запису.</string>
+    <string name="first_run_record">Торкніться, щоб записати</string>
+    <string name="first_run_see_sample">Або спершу перегляньте приклад зустрічі</string>
+    <string name="sample_cta_title">Тепер спробуйте свою</string>
+    <string name="sample_cta_button">Записати свою зустріч</string>
+    <string name="sample_chat_locked">Запишіть власну зустріч, щоб ставити запитання про неї.</string>
+    <string name="sample_badge">Приклад, вигаданий</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Запис збережено на цьому телефоні</string>
+    <string name="guest_saved_line">Отримай підсумок зараз. Нічого не завантажується, доки ти не натиснеш «Отримати підсумок».</string>
+    <string name="guest_get_summary">Отримати підсумок</string>
+    <string name="guest_record_another">Записати ще</string>
+</resources>

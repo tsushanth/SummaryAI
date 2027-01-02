@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">వినడానికి మైక్రోఫోన్ అనుమతి అవసరం.</string>
+    <string name="voice_heard_nothing">నాకు ఏమీ వినిపించలేదు.</string>
+    <string name="voice_recognition_unavailable">ఈ ఫోన్‌లో స్పీచ్ రికగ్నిషన్ అందుబాటులో లేదు.</string>
+    <string name="voice_listening_failed">వినడం విఫలమైంది. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="speech_error_unavailable">ఈ పరికరంలో స్పీచ్ రికగ్నిషన్ అందుబాటులో లేదు</string>
+    <string name="coach_unlock_credits_failed">క్రెడిట్‌లను అన్‌లాక్ చేయలేకపోయాం: %1$s</string>
+    <string name="coach_subscription_unavailable">సబ్‌స్క్రిప్షన్ ఇంకా అందుబాటులో లేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+</resources>

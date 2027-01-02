@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Želiš sažetak odmah?</string>
+    <string name="guest_notice_body">Da bismo izradili sažetak, prenosimo ovu snimku na naš poslužitelj. Ako ne izradiš račun u roku od 24 sata, brišemo snimku i njezin sažetak. Jedan besplatan sažetak po telefonu.</string>
+    <string name="guest_notice_accept">Prenesi i sažmi</string>
+    <string name="guest_sign_up_instead">Radije se registriraj</string>
+    <string name="guest_making_summary">Izrađujemo tvoj sažetak…</string>
+    <string name="guest_summary_title">Tvoj sažetak</string>
+    <string name="guest_keep_button">Izradi račun da ga zadržiš</string>
+    <string name="guest_keep_line">Bez računa ova se snimka i sažetak brišu za 24 sata.</string>
+    <string name="guest_too_short_title">Prekratko za sažetak</string>
+    <string name="guest_too_short_line">Za sažetak je potrebno najmanje %1$d sekundi snimke. Snimi ponovno i govori malo dulje.</string>
+    <string name="guest_failed_line">Nismo uspjeli izraditi sažetak. Provjeri vezu i pokušaj ponovno.</string>
+    <string name="guest_try_again">Pokušaj ponovno</string>
+    <string name="guest_keep_going_hint">Nastavi: za sažetak je potrebno najmanje %1$d sekundi.</string>
+</resources>

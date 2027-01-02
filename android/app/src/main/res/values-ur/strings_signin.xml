@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">سائن اِن قبول نہیں کیا گیا (%1$s)۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="calendar_return_connected">%1$s منسلک ہو گیا۔</string>
+    <string name="calendar_return_cancelled">کیلنڈر منسلک نہیں ہوا: رسائی نہیں دی گئی۔</string>
+    <string name="calendar_return_expired">کیلنڈر منسلک نہیں ہوا: سائن اِن میں بہت وقت لگ گیا یا وہ پہلے ہی استعمال ہو چکا ہے۔ براہ کرم دوبارہ منسلک کریں۔</string>
+    <string name="calendar_return_admin_approval">آپ کے دفتر یا اسکول کے اکاؤنٹ کے لیے Meeting Mind کی منظوری کسی ایڈمنسٹریٹر کو دینی ہوگی۔ اپنی IT ٹیم سے پوچھیں، یا کوئی ذاتی اکاؤنٹ منسلک کریں۔</string>
+    <string name="calendar_return_failed">کیلنڈر منسلک نہیں ہوا۔ براہ کرم کچھ منٹ بعد دوبارہ کوشش کریں۔</string>
+    <string name="calendar_no_browser">سائن اِن پیج کھولنے کے لیے کوئی ویب براؤزر نہیں ملا۔</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Denne optagelse kunne ikke findes.</string>
+    <string name="api_error_recording_not_transcribed">Denne optagelse er stadig ved at blive transskriberet. Prøv igen om et øjeblik.</string>
+    <string name="api_error_transcript_unavailable">Der er endnu ingen transskription af denne optagelse.</string>
+    <string name="api_error_todo_not_found">Denne opgave kunne ikke findes.</string>
+    <string name="api_error_calendar_provider_unavailable">Denne kalenderudbyder er der endnu ikke adgang til.</string>
+    <string name="api_error_not_found">Vi kunne ikke finde det, du bad om.</string>
+    <string name="api_error_rate_limited">For mange anmodninger. Vent et øjeblik, og prøv igen.</string>
+    <string name="api_error_unauthorized">Log ind igen for at fortsætte.</string>
+    <string name="api_error_forbidden">Du har ikke adgang til dette.</string>
+    <string name="api_error_invalid_request">Anmodningen var ugyldig. Tjek den, og prøv igen.</string>
+    <string name="api_error_server">Noget gik galt hos os. Prøv igen.</string>
+    <string name="api_error_network">Kunne ikke få forbindelse til serveren. Tjek din forbindelse, og prøv igen.</string>
+    <string name="calendar_demo_mode_message">Kalenderintegration kræver, at du logger ind med Google. Log ud, og log ind med din Google-konto for at bruge denne funktion.</string>
+    <string name="server_title_call_with">Opkald med %1$s</string>
+    <string name="server_title_call_to">Opkald til %1$s</string>
+    <string name="server_speaker_numbered">Taler %1$d</string>
+</resources>

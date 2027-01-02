@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Özetini şimdi almak ister misin?</string>
+    <string name="guest_notice_body">Özetini hazırlamak için bu kaydı sunucumuza yüklüyoruz. 24 saat içinde hesap oluşturmazsan kaydı ve özetini sileriz. Telefon başına bir ücretsiz özet.</string>
+    <string name="guest_notice_accept">Yükle ve özetle</string>
+    <string name="guest_sign_up_instead">Bunun yerine kaydol</string>
+    <string name="guest_making_summary">Özetin hazırlanıyor…</string>
+    <string name="guest_summary_title">Özetin</string>
+    <string name="guest_keep_button">Saklamak için hesap oluştur</string>
+    <string name="guest_keep_line">Hesap olmadan bu kayıt ve özeti 24 saat içinde silinir.</string>
+    <string name="guest_too_short_title">Özet için çok kısa</string>
+    <string name="guest_too_short_line">Özet için en az %1$d saniyelik kayıt gerekir. Tekrar kaydet ve biraz daha uzun konuş.</string>
+    <string name="guest_failed_line">Özetini hazırlayamadık. Bağlantını kontrol et ve tekrar dene.</string>
+    <string name="guest_try_again">Tekrar dene</string>
+    <string name="guest_keep_going_hint">Devam et: özet için en az %1$d saniye gerekir.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Chceš zhrnutie hneď?</string>
+    <string name="guest_notice_body">Na vytvorenie zhrnutia nahráme túto nahrávku na náš server. Ak si do 24 hodín nevytvoríš účet, nahrávku aj jej zhrnutie vymažeme. Jedno bezplatné zhrnutie na telefón.</string>
+    <string name="guest_notice_accept">Nahrať a zhrnúť</string>
+    <string name="guest_sign_up_instead">Radšej sa zaregistrovať</string>
+    <string name="guest_making_summary">Vytvárame zhrnutie…</string>
+    <string name="guest_summary_title">Tvoje zhrnutie</string>
+    <string name="guest_keep_button">Vytvor si účet a ponechaj si ho</string>
+    <string name="guest_keep_line">Bez účtu sa táto nahrávka aj zhrnutie o 24 hodín vymažú.</string>
+    <string name="guest_too_short_title">Príliš krátke na zhrnutie</string>
+    <string name="guest_too_short_line">Zhrnutie potrebuje aspoň %1$d s nahrávky. Nahraj znova a hovor trochu dlhšie.</string>
+    <string name="guest_failed_line">Zhrnutie sa nepodarilo vytvoriť. Skontroluj pripojenie a skús to znova.</string>
+    <string name="guest_try_again">Skúsiť znova</string>
+    <string name="guest_keep_going_hint">Pokračuj: zhrnutie potrebuje aspoň %1$d s.</string>
+</resources>

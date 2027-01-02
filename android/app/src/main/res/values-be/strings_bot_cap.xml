@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Вы выкарыстexpected месячны час бота для сустрэч. Ён абнавіцца %1$s. Вы ўсё яшчэ можаце запісваць сустрэчы самі.</string>
+    <string name="error_bot_cap_reached_no_date">Вы выкарыстexpected месячны час бота для сустрэч. Ён абнавіцца ў пачатку наступнага месяца. Вы ўсё яшчэ можаце запісваць сустрэчы самі.</string>
+</resources>

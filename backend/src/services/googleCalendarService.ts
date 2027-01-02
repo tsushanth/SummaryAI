@@ -10,6 +10,7 @@ import {
   MeetingPlatform,
 } from '../types/meetings.js';
 import { config } from '../config/index.js';
+import { OAuthExchangeError, ReconnectNeededError } from '../lib/oauthError.js';
 
 // OAuth scopes
 const SCOPES = [
@@ -18,6 +19,10 @@ const SCOPES = [
   'https://www.googleapis.com/auth/userinfo.email',
   'https://www.googleapis.com/auth/userinfo.profile',
 ];
+
+/** False when the person left the calendar box unticked on Google's consent page: sign-in works, reading the calendar does not. */
+export const calendarWasGranted = (scope: string | undefined): boolean =>
+  !scope || scope.split(' ').some((s) => s.startsWith('https://www.googleapis.com/auth/calendar'));
 
 /**
  * Google Calendar Service
@@ -69,7 +74,7 @@ export class GoogleCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Google OAuth] Token exchange failed:', error);
-      throw new Error('Failed to exchange code for tokens');
+      throw new OAuthExchangeError('Failed to exchange code for tokens', response.status, error);
     }
 
     return response.json() as Promise<GoogleTokenResponse>;
@@ -99,7 +104,7 @@ export class GoogleCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Google OAuth] Token refresh failed:', error);
-      throw new Error('Failed to refresh token');
+      throw new OAuthExchangeError('Failed to refresh token', response.status, error);
     }
 
     return response.json() as Promise<GoogleTokenResponse>;
@@ -152,6 +157,7 @@ export class GoogleCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Google Calendar] Failed to fetch events:', error);
+      if (response.status === 401 || /insufficientPermissions|ACCESS_TOKEN_SCOPE_INSUFFICIENT/.test(error)) throw new ReconnectNeededError('Calendar access refused');
       throw new Error('Failed to fetch calendar events');
     }
 
@@ -199,10 +205,13 @@ export function extractMeetingUrl(event: GoogleCalendarEvent): string | null {
     // Zoom URLs
     /https?:\/\/[\w.-]*zoom\.us\/j\/\d+[^\s<"')\\]*/gi,
     /https?:\/\/[\w.-]*zoom\.com\/j\/\d+[^\s<"')\\]*/gi,
+    /https?:\/\/[\w.-]*zoom\.(?:us|com)\/my\/[^\s<"')\\]+/gi,
     // Google Meet URLs
     /https?:\/\/meet\.google\.com\/[\w-]+/gi,
     // Microsoft Teams URLs
     /https?:\/\/teams\.microsoft\.com\/l\/meetup-join\/[^\s<"')\\]+/gi,
+    // The short form Teams puts in newer invitations
+    /https?:\/\/teams\.microsoft\.com\/meet\/[^\s<"')\\]+/gi,
     /https?:\/\/teams\.live\.com\/meet\/[^\s<"')\\]+/gi,
     // Webex URLs
     /https?:\/\/[\w.-]*\.webex\.com\/[\w.-]+\/j\.php[^\s<"')\\]*/gi,
@@ -297,17 +306,22 @@ export function isVideoMeeting(event: GoogleCalendarEvent): boolean {
   return extractMeetingUrl(event) !== null;
 }
 
+/** Where the sign-in was started: the website (a popup) or one of the apps (a deep link back). */
+export type OAuthClient = 'web' | 'app';
+
 /**
  * Generate OAuth state token for CSRF protection
  */
 export function generateOAuthState(
   userId: string,
-  nonce?: string
+  nonce?: string,
+  client?: OAuthClient
 ): string {
   const stateData = {
     userId,
     timestamp: Date.now(),
     nonce: nonce || Math.random().toString(36).substring(2),
+    ...(client ? { client } : {}),
   };
 
   return Buffer.from(JSON.stringify(stateData)).toString('base64url');
@@ -320,6 +334,7 @@ export function parseOAuthState(state: string): {
   userId: string;
   timestamp: number;
   nonce: string;
+  client?: OAuthClient;
 } | null {
   try {
     const decoded = Buffer.from(state, 'base64url').toString('utf8');

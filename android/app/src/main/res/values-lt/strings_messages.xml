@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Klausymui reikalingas mikrofono leidimas.</string>
+    <string name="voice_heard_nothing">Nieko negirdėjau.</string>
+    <string name="voice_recognition_unavailable">Kalbos atpažinimas šiame telefone nepasiekiamas.</string>
+    <string name="voice_listening_failed">Klausymas nepavyko. Bandykite dar kartą.</string>
+    <string name="speech_error_unavailable">Kalbos atpažinimas šiame įrenginyje nepasiekiamas</string>
+    <string name="coach_unlock_credits_failed">Nepavyko atrakinti kreditų: %1$s</string>
+    <string name="coach_subscription_unavailable">Prenumerata kol kas nepasiekiama. Bandykite dar kartą po akimirkos.</string>
+</resources>

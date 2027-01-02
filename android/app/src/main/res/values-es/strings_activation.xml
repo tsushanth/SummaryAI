@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Graba 30 segundos de lo que sea, aunque solo seas tú hablando, y mira cómo aparece tu resumen.</string>
+    <string name="first_run_mic_note">Solo usamos el micrófono mientras grabas.</string>
+    <string name="first_run_record">Toca para grabar</string>
+    <string name="first_run_see_sample">O mira primero una reunión de ejemplo</string>
+    <string name="sample_cta_title">Ahora prueba con la tuya</string>
+    <string name="sample_cta_button">Graba la tuya</string>
+    <string name="sample_chat_locked">Graba tu propia reunión para hacerle preguntas.</string>
+    <string name="sample_badge">Ejemplo ficticio</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Grabación guardada en este teléfono</string>
+    <string name="guest_saved_line">Obtén tu resumen ahora. No se sube nada hasta que toques «Obtener resumen».</string>
+    <string name="guest_get_summary">Obtener resumen</string>
+    <string name="guest_record_another">Grabar otra</string>
+</resources>

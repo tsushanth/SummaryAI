@@ -1,3 +1,4 @@
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 const reportFailure = vi.fn();
@@ -21,7 +22,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => downloadError ? { data: null, error: downloadError } : { data: new Blob(['x']), error: null } }) },
+    storage: { from: () => ({ download: () => downloadOf(downloadError ? { data: null, error: downloadError } : { data: new Blob(['x']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({
@@ -71,7 +72,9 @@ describe('processing failure reporting', () => {
     expect(flow).toBe('recording_failed');
     expect(err.message).toBe('Recording failed: PROCESSING_ERROR');
     expect(ctx).toEqual({ code: 'PROCESSING_ERROR', source: 'upload', audio_minutes: '30', stage: 'transcribing' });
-    const blob = JSON.stringify(reportFailure.mock.calls[0]);
+    // The account id travels only as the report's user, never in the message or context.
+    expect(reportFailure.mock.calls[0]![3]).toBe('user-secret-id');
+    const blob = JSON.stringify(reportFailure.mock.calls[0]!.slice(0, 3));
     for (const secret of ['rec-secret-id', 'user-secret-id', 'Secret board meeting', 'title-secret', '123456']) {
       expect(blob).not.toContain(secret);
     }
@@ -93,5 +96,22 @@ describe('bot-path failure reporting', () => {
     expect(err.message).toBe('Recording failed: BOT_FATAL');
     expect(ctx).toEqual({ code: 'BOT_FATAL', source: 'meeting_bot', audio_minutes: '10', stage: 'unknown' });
     expect(JSON.stringify(reportFailure.mock.calls[0])).not.toContain('rec-secret-id');
+  });
+});
+
+describe('failed upload report', () => {
+  it('sends the reason, size and type, and no ids', async () => {
+    const { reportRecordingFailure } = await import('../src/lib/recordingFailure.js');
+    reportFailure.mockClear();
+    reportRecordingFailure('FAILED_UPLOAD', { source: 'upload', stage: 'uploading', reason: 'AUDIO_NEVER_ARRIVED', sizeBytes: 4582381, durationSeconds: 369, contentType: 'audio/mp4' });
+    expect(reportFailure.mock.calls[0]![0]).toBe('recording_failed');
+    expect(reportFailure.mock.calls[0]![2]).toEqual({
+      code: 'FAILED_UPLOAD', source: 'upload', audio_minutes: '6', stage: 'uploading', reason: 'AUDIO_NEVER_ARRIVED', size_bytes: '4582381', content_type: 'audio/mp4',
+    });
+  });
+  it('passes a client-named content type on only when it is shaped like a media type', async () => {
+    const { reportRecordingFailure } = await import('../src/lib/recordingFailure.js');
+    reportRecordingFailure('FAILED_UPLOAD', { contentType: 'see https://example.com/now' });
+    expect(reportFailure.mock.calls[0]![2].content_type).toBe('other');
   });
 });

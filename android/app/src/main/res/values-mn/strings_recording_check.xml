@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Маш богино байна</string>
+    <string name="recording_check_short_message">%1$d секундээс богино бичлэгийг байршуулдаггүй. Үүнийгээ үргэлжлүүлж нэмэх эсвэл дахин бичиж солино уу.</string>
+    <string name="recording_check_silent_title">Юу ч сонсогдсонгүй</string>
+    <string name="recording_check_silent_message">Микрофоныг юу ч хаагаагүй, мөн унтраагаагүй эсэхийг шалгана уу. Үүнийгээ үргэлжлүүлж нэмэх эсвэл дахин бичиж солино уу.</string>
+    <string name="recording_check_keep_going">Үргэлжлүүлэх</string>
+    <string name="recording_check_record_again">Дахин бичих</string>
+    <string name="recording_check_upload_anyway">Ямар ч байсан байршуулах</string>
+    <string name="delete_audio_title">Энэ аудиог устгах уу?</string>
+    <string name="delete_audio_message">Энэ бичлэгийг байршуулаагүй байна. Устгасны дараа сэргээх боломжгүй.</string>
+</resources>

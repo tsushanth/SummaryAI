@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s اب منسلک نہیں ہے، اس لیے نئی میٹنگز یہاں نظر نہیں آتیں۔ اسے دوبارہ منسلک کریں۔</string>
+    <string name="calendar_reconnect">دوبارہ منسلک کریں</string>
+    <string name="calendar_no_video_meetings">اگلے 14 دنوں میں ویڈیو لنک والی کوئی میٹنگ نہیں ہے۔ لنک کے بغیر میٹنگز نہیں دکھائی جاتیں۔</string>
+</resources>

@@ -39,5 +39,5 @@ test('the create response is read from `upload` (what the backend returns), `upl
 
 test('contract: the backend create handler answers with `upload`', () => {
   const src = fs.readFileSync(new URL('../../backend/src/routes/recordings.ts', import.meta.url), 'utf8');
-  assert.match(src, /res\.status\(201\)\.json\(\{\s*recording,\s*upload:/);
+  assert.match(src, /res\.status\(status\)\.json\(\{\s*recording,\s*upload:/);
 });

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Cal el permís del micròfon per escoltar.</string>
+    <string name="voice_heard_nothing">No he sentit res.</string>
+    <string name="voice_recognition_unavailable">El reconeixement de veu no està disponible en aquest telèfon.</string>
+    <string name="voice_listening_failed">L\'escolta ha fallat. Torneu-ho a provar.</string>
+    <string name="speech_error_unavailable">El reconeixement de veu no està disponible en aquest dispositiu</string>
+    <string name="coach_unlock_credits_failed">No s\'han pogut desbloquejar els crèdits: %1$s</string>
+    <string name="coach_subscription_unavailable">La subscripció encara no està disponible. Torneu-ho a provar d\'aquí a un moment.</string>
+</resources>

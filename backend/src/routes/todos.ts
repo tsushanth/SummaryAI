@@ -116,7 +116,11 @@ const updateTodoSchema = z.object({
 const listQuerySchema = z.object({
   page: z.coerce.number().int().positive().optional().default(1),
   per_page: z.coerce.number().int().positive().max(100).optional().default(50),
-  completed: z.enum(['true', 'false', 'all']).optional().default('all'),
+  completed: z.enum(['true', 'false', 'all']).optional(),
+  // The Android app (Retrofit `@Query("is_completed") Boolean?`) sends is_completed=true|false.
+  // Before this alias was read it was ignored, so both of the app's tabs got every to-do.
+  // A value other than true/false/all is ignored (no filter), as the whole parameter was before.
+  is_completed: z.enum(['true', 'false', 'all']).optional().catch(undefined),
   sort: z.enum(['created_at', 'updated_at', 'due_date', 'priority']).optional().default('created_at'),
   order: z.enum(['asc', 'desc']).optional().default('desc'),
 });
@@ -156,31 +160,37 @@ router.get(
     const userId = req.user.id;
     const query = listQuerySchema.parse(req.query);
 
-    // Build query
-    let dbQuery = supabaseAdmin
-      .from('todos')
-      .select('*', { count: 'exact' })
-      .eq('user_id', userId);
+    // Filter by completion status. `completed` wins when both are sent. The web app sends neither
+    // (its `status` parameter is not read here; it filters on its own side), so it still gets every to-do.
+    const completed = query.completed ?? query.is_completed ?? 'all';
+    // The same filters for the page and, when the page is past the end, for the count.
+    const filtered = <C extends string>(columns: C, options: { count: 'exact'; head?: boolean }) => {
+      let q = supabaseAdmin.from('todos').select(columns, options).eq('user_id', userId);
+      if (completed === 'true') {
+        q = q.eq('is_completed', true);
+      } else if (completed === 'false') {
+        q = q.eq('is_completed', false);
+      }
+      return q;
+    };
 
-    // Filter by completion status
-    if (query.completed === 'true') {
-      dbQuery = dbQuery.eq('is_completed', true);
-    } else if (query.completed === 'false') {
-      dbQuery = dbQuery.eq('is_completed', false);
-    }
-
-    // Sorting
-    dbQuery = dbQuery.order(query.sort, { ascending: query.order === 'asc' });
-
-    // Pagination
+    // Sorting and pagination
     const offset = (query.page - 1) * query.per_page;
-    dbQuery = dbQuery.range(offset, offset + query.per_page - 1);
+    let { data: todos, error, count } = await filtered('*', { count: 'exact' })
+      .order(query.sort, { ascending: query.order === 'asc' })
+      .range(offset, offset + query.per_page - 1);
 
-    const { data: todos, error, count } = await dbQuery;
+    // PGRST103: the page is past the last row. That is an empty page, not a 500.
+    if (error?.code === 'PGRST103') {
+      const counted = await filtered('id', { count: 'exact', head: true });
+      todos = [];
+      count = counted.count;
+      error = counted.error;
+    }
 
     if (error) {
       console.error('Failed to list todos:', error);
-      throw Errors.internal('Failed to list todos');
+      throw Errors.internal('Failed to list todos', 'TODO_LIST_FAILED');
     }
 
     const totalCount = count || 0;
@@ -227,7 +237,7 @@ router.post(
 
     if (error || !todo) {
       console.error('Failed to create todo:', error);
-      throw Errors.internal('Failed to create todo');
+      throw Errors.internal('Failed to create todo', 'TODO_CREATE_FAILED');
     }
 
     res.status(201).json({ todo: present(todo) });
@@ -293,7 +303,7 @@ router.post(
 
     if (error || !todos) {
       console.error('Failed to create todos from text:', error);
-      throw Errors.internal('Failed to create todos');
+      throw Errors.internal('Failed to create todos', 'TODO_CREATE_FAILED');
     }
 
     res.status(201).json({ todos: todos.map(present) });
@@ -319,7 +329,7 @@ router.get(
       .single();
 
     if (error || !todo) {
-      throw Errors.notFound('Todo not found');
+      throw Errors.notFound('Todo not found', 'TODO_NOT_FOUND');
     }
 
     res.json({ todo: present(todo) });
@@ -352,7 +362,7 @@ router.patch(
     }
 
     if (Object.keys(updates).length === 0) {
-      throw Errors.badRequest('No updates provided');
+      throw Errors.badRequest('No updates provided', undefined, 'TODO_NO_UPDATES');
     }
 
     const { data: todo, error } = await supabaseAdmin
@@ -364,7 +374,7 @@ router.patch(
       .single();
 
     if (error || !todo) {
-      throw Errors.notFound('Todo not found');
+      throw Errors.notFound('Todo not found', 'TODO_NOT_FOUND');
     }
 
     res.json({ todo: present(todo) });
@@ -390,7 +400,7 @@ router.delete(
 
     if (error) {
       console.error('Failed to delete todo:', error);
-      throw Errors.internal('Failed to delete todo');
+      throw Errors.internal('Failed to delete todo', 'TODO_DELETE_FAILED');
     }
 
     res.status(204).send();
@@ -417,7 +427,7 @@ router.post(
       .single();
 
     if (fetchError || !existing) {
-      throw Errors.notFound('Todo not found');
+      throw Errors.notFound('Todo not found', 'TODO_NOT_FOUND');
     }
 
     const newStatus = !existing.is_completed;
@@ -434,7 +444,7 @@ router.post(
       .single();
 
     if (error || !todo) {
-      throw Errors.internal('Failed to toggle todo');
+      throw Errors.internal('Failed to toggle todo', 'TODO_TOGGLE_FAILED');
     }
 
     res.json({ todo: present(todo) });

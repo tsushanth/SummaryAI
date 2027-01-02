@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Reunião em %1$s? Toque para usar.</string>
+    <string name="meeting_language_suggest_note">Escolher um idioma fixa a transcrição final nesse idioma, e as legendas ao vivo podem chegar com vários minutos de atraso. Mantenha a detecção automática em reuniões com vários idiomas.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Vols el resum ara?</string>
+    <string name="guest_notice_body">Per fer el resum, pugem aquest enregistrament al nostre servidor. Si no crees un compte en 24 hores, n’esborrem l’enregistrament i el resum. Un resum gratuït per telèfon.</string>
+    <string name="guest_notice_accept">Puja i resumeix</string>
+    <string name="guest_sign_up_instead">Prefereixo registrar-me</string>
+    <string name="guest_making_summary">Fent el resum…</string>
+    <string name="guest_summary_title">El teu resum</string>
+    <string name="guest_keep_button">Crea un compte per conservar-lo</string>
+    <string name="guest_keep_line">Sense compte, aquest enregistrament i el resum s’esborren en 24 hores.</string>
+    <string name="guest_too_short_title">Massa curt per a un resum</string>
+    <string name="guest_too_short_line">Els resums necessiten com a mínim %1$d segons d’enregistrament. Torna a enregistrar i parla una mica més.</string>
+    <string name="guest_failed_line">No hem pogut fer el resum. Comprova la connexió i torna-ho a provar.</string>
+    <string name="guest_try_again">Torna-ho a provar</string>
+    <string name="guest_keep_going_hint">Continua: els resums necessiten com a mínim %1$d segons.</string>
+</resources>

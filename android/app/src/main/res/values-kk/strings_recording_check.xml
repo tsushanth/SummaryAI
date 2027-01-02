@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Тым қысқа жазба</string>
+    <string name="recording_check_short_message">%1$d секундтан қысқа жазбалар жүктелмейді. Осыны жалғастыру үшін «Жалғастыру» түймесін басыңыз немесе ауыстыру үшін қайта жазыңыз.</string>
+    <string name="recording_check_silent_title">Ештеңе естілмеді</string>
+    <string name="recording_check_silent_message">Микрофонның ештеңемен жабылмағанын және өшірулі емес екенін тексеріңіз. Осыны жалғастыру үшін «Жалғастыру» түймесін басыңыз немесе ауыстыру үшін қайта жазыңыз.</string>
+    <string name="recording_check_keep_going">Жалғастыру</string>
+    <string name="recording_check_record_again">Қайта жазу</string>
+    <string name="recording_check_upload_anyway">Бәрібір жүктеу</string>
+    <string name="delete_audio_title">Бұл аудионы жою керек пе?</string>
+    <string name="delete_audio_message">Бұл жазба жүктелмеген. Жойылғаннан кейін оны қалпына келтіру мүмкін емес.</string>
+</resources>

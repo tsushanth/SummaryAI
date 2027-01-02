@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Izmēģiniet vairāk robota laika bez maksas %1$d dienas</string>
+    <string name="winback_terms">Bez maksas %1$d dienas, pēc tam %2$s mēnesī. Ja neatcelsiet pirms bezmaksas dienu beigām, Google Play iekasēs maksu no jūsu maksājuma veida. Atceliet jebkurā laikā pakalpojumā Google Play.</string>
+    <string name="winback_start">Sākt %1$d dienas bez maksas</string>
+</resources>

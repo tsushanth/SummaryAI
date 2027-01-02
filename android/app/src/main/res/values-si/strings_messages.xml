@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">සවන් දීමට මයික්‍රොෆෝන අවසරය අවශ්‍යයි.</string>
+    <string name="voice_heard_nothing">මට කිසිවක් ඇසුණේ නැහැ.</string>
+    <string name="voice_recognition_unavailable">මෙම දුරකථනයේ කථන හඳුනාගැනීම නොමැත.</string>
+    <string name="voice_listening_failed">සවන් දීම අසාර්ථක විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="speech_error_unavailable">මෙම උපාංගයේ කථන හඳුනාගැනීම නොමැත</string>
+    <string name="coach_unlock_credits_failed">ක්‍රෙඩිට් අගුළු හැරීමට නොහැකි විය: %1$s</string>
+    <string name="coach_subscription_unavailable">දායකත්වය තවමත් නොමැත. කරුණාකර මද වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+</resources>

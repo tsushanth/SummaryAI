@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ist nicht mehr verbunden, daher erscheinen neue Besprechungen hier nicht. Verbinden Sie den Kalender erneut.</string>
+    <string name="calendar_reconnect">Erneut Verbinden</string>
+    <string name="calendar_no_video_meetings">Keine Besprechung mit Videolink in den nächsten 14 Tagen. Besprechungen ohne Link werden nicht angezeigt.</string>
+</resources>

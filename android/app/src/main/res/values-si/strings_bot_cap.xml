@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">ඔබ මෙම මාසයේ රැස්වීම් බොට් කාලය භාවිත කර අවසන්. එය %1$s දින යළි සකසයි. ඔබට තවමත් රැස්වීම් ඔබම පටිගත කළ හැක.</string>
+    <string name="error_bot_cap_reached_no_date">ඔබ මෙම මාසයේ රැස්වීම් බොට් කාලය භාවිත කර අවසන්. එය ලබන මාසය ආරම්භයේදී යළි සකසයි. ඔබට තවමත් රැස්වීම් ඔබම පටිගත කළ හැක.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Получить сводку сейчас?</string>
+    <string name="guest_notice_body">Чтобы сделать сводку, мы загружаем эту запись на наш сервер. Если ты не создашь аккаунт в течение 24 часов, мы удалим запись и её сводку. Одна бесплатная сводка на телефон.</string>
+    <string name="guest_notice_accept">Загрузить и получить сводку</string>
+    <string name="guest_sign_up_instead">Лучше зарегистрироваться</string>
+    <string name="guest_making_summary">Готовим сводку…</string>
+    <string name="guest_summary_title">Твоя сводка</string>
+    <string name="guest_keep_button">Создай аккаунт, чтобы сохранить её</string>
+    <string name="guest_keep_line">Без аккаунта эта запись и сводка будут удалены через 24 часа.</string>
+    <string name="guest_too_short_title">Слишком коротко для сводки</string>
+    <string name="guest_too_short_line">Для сводки нужно не меньше %1$d с записи. Запиши ещё раз и говори чуть дольше.</string>
+    <string name="guest_failed_line">Не удалось сделать сводку. Проверь подключение и попробуй ещё раз.</string>
+    <string name="guest_try_again">Попробовать ещё раз</string>
+    <string name="guest_keep_going_hint">Продолжай: для сводки нужно не меньше %1$d с.</string>
+</resources>

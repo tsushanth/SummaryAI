@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ಸಾರಾಂಶಗಳನ್ನು ಬೇರೆಡೆ ಕಳುಹಿಸಿ</string>
+    <string name="integrations_desc">ಪ್ರತಿ ಸಭೆಯ ಪ್ರಕ್ರಿಯೆ ಮುಗಿದ ನಂತರ, MeetingMind ಸಾರಾಂಶ ಮತ್ತು ಕ್ರಿಯಾ ಅಂಶಗಳನ್ನು Webhook, Slack ಅಥವಾ Notion ಗೆ ಕಳುಹಿಸಬಹುದು. ರಹಸ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಿ ಸಂಗ್ರಹಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಮತ್ತೆ ಎಂದಿಗೂ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) ವಿಳಾಸ</string>
+    <string name="integration_webhook_secret">ಸಹಿ ರಹಸ್ಯ (ಐಚ್ಛಿಕ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ಇನ್‌ಕಮಿಂಗ್ Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ಇಂಟಿಗ್ರೇಷನ್ ಟೋಕನ್</string>
+    <string name="integration_notion_database">Notion ಡೇಟಾಬೇಸ್ ID</string>
+    <string name="integration_connected">ಸಂಪರ್ಕಗೊಂಡಿದೆ</string>
+    <string name="integration_last_delivery">ಕೊನೆಯ ಡೆಲಿವರಿ: %1$s</string>
+    <string name="integration_leave_to_keep">ಬದಲಾಯಿಸಲು ಹೊಸ ಮೌಲ್ಯವನ್ನು ನಮೂದಿಸಿ</string>
+    <string name="integration_save">ಉಳಿಸಿ</string>
+    <string name="integration_test">ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ</string>
+    <string name="integration_remove">ತೆಗೆದುಹಾಕಿ</string>
+    <string name="integrations_saved">ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="integrations_removed">ತೆಗೆದುಹಾಕಲಾಗಿದೆ.</string>
+    <string name="integrations_test_delivered">ಪರೀಕ್ಷೆ ತಲುಪಿಸಲಾಗಿದೆ.</string>
+    <string name="integrations_test_failed">ಪರೀಕ್ಷೆ ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="integrations_load_failed">ಇಂಟಿಗ್ರೇಷನ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="integrations_save_failed">ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="integrations_remove_failed">ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ಮೀಟಿಂಗ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="widget_record_label">ರೆಕಾರ್ಡ್</string>
+    <string name="widget_description">ನಿಮ್ಮ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನಿಂದ ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="analytics_title">ಮಾತನಾಡಿದ ಸಮಯ</string>
+    <string name="analytics_questions">ಪ್ರಶ್ನೆಗಳು: %1$d</string>
+    <string name="analytics_words">ಪದಗಳು: %1$d</string>
+    <string name="analytics_longest_monologue">ಅತಿ ದೀರ್ಘ ಏಕಭಾಷಣ: %1$s (%2$s)</string>
+</resources>

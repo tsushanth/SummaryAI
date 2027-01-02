@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Tallenna 30 sekuntia mitä tahansa, vaikka vain oma puheesi, ja katso yhteenvetosi ilmestyvän.</string>
+    <string name="first_run_mic_note">Käytämme mikrofonia vain, kun tallennat.</string>
+    <string name="first_run_record">Tallenna napauttamalla</string>
+    <string name="first_run_see_sample">Tai katso ensin esimerkkikokous</string>
+    <string name="sample_cta_title">Kokeile nyt omaasi</string>
+    <string name="sample_cta_button">Tallenna oma</string>
+    <string name="sample_chat_locked">Tallenna oma kokouksesi, niin voit esittää siitä kysymyksiä.</string>
+    <string name="sample_badge">Esimerkki, fiktiivinen</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Tallenne tallennettu tähän puhelimeen</string>
+    <string name="guest_saved_line">Hae yhteenveto nyt. Mitään ei ladata ennen kuin napautat ”Hae yhteenveto”.</string>
+    <string name="guest_get_summary">Hae yhteenveto</string>
+    <string name="guest_record_another">Tallenna uusi</string>
+</resources>

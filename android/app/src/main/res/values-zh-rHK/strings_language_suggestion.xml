@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">會議使用%1$s嗎？㩒一下即可使用。</string>
+    <string name="meeting_language_suggest_note">選擇語言會將最終逐字稿固定為該語言，即時字幕可能延遲數分鐘。如果會議混用多種語言，請保持自動偵測。</string>
+</resources>

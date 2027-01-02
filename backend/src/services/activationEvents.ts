@@ -17,6 +17,14 @@ export const ACTIVATION_EVENT_NAMES = [
   'summary_viewed',
   'sample_viewed',
   'upload_chosen',
+  // Feature use (migration 054): the app sends these with counts only, never the query, question or to-do text.
+  'todo_opened',
+  'search_used',
+  'ask_all_used',
+  'live_caption_started',
+  // Failure counts (migration 055): got_text + fixed error bucket per caption session; Play purchase ok/fail + fixed reason.
+  'live_caption_result',
+  'purchase_step',
 ] as const;
 export type ActivationEventName = (typeof ACTIVATION_EVENT_NAMES)[number];
 const NAME_SET = new Set<string>(ACTIVATION_EVENT_NAMES);
@@ -62,7 +70,10 @@ export function validateEvent(body: unknown, userId: string | null): ActivationE
   if (typeof b.name !== 'string' || !NAME_SET.has(b.name)) return null;
   const platform = typeof b.platform === 'string' && PLATFORMS.has(b.platform) ? b.platform : 'web';
   const app_version = typeof b.app_version === 'string' && VERSION_RE.test(b.app_version) ? b.app_version : null;
-  return { anon_id: b.anon_id, user_id: userId, name: b.name as ActivationEventName, props: sanitizeProps(b.props), platform, app_version };
+  const props = sanitizeProps(b.props);
+  // The sender's "this is a test" mark (migration 039 acts on it) must survive the key limit.
+  if ((b.props as { test?: unknown } | null | undefined)?.test === true) props.test = true;
+  return { anon_id: b.anon_id, user_id: userId, name: b.name as ActivationEventName, props, platform, app_version };
 }
 
 /** In-memory sliding-window limiter (single Fly machine scale; resets on restart). */

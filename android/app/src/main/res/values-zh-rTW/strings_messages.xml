@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">需要麥克風權限才能聆聽。</string>
+    <string name="voice_heard_nothing">我沒有聽到任何聲音。</string>
+    <string name="voice_recognition_unavailable">此手機無法使用語音辨識。</string>
+    <string name="voice_listening_failed">聆聽失敗，請再試一次。</string>
+    <string name="speech_error_unavailable">此裝置無法使用語音辨識</string>
+    <string name="coach_unlock_credits_failed">無法解鎖點數：%1$s</string>
+    <string name="coach_subscription_unavailable">訂閱尚未可用，請稍後再試。</string>
+</resources>

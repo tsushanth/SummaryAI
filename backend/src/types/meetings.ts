@@ -87,6 +87,8 @@ export interface CalendarConnection {
   sync_token: string | null;
   last_synced_at: string | null;
   sync_enabled: boolean;
+  /** The bot joins every upcoming video meeting from this calendar (migration 052). Missing before the migration. */
+  auto_join?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -183,12 +185,17 @@ export const UpdateMeetingSchema = z.object({
   auto_join: z.boolean().optional(),
   join_offset_minutes: z.number().int().min(0).max(15).optional(),
   transcription_language: TranscriptionLanguageSchema.optional(),
+  /** A new start moves a queued bot (botSchedulerService.rescheduleBotJoin). Without scheduled_end the end keeps its duration. */
+  scheduled_start: z.string().datetime().optional(),
+  scheduled_end: z.string().datetime().nullable().optional(),
 });
 
 export const ListMeetingsSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
   offset: z.coerce.number().int().min(0).default(0),
   status: z.enum(['upcoming', 'past', 'all']).default('upcoming'),
+  /** With status=upcoming: also return active and recently failed meetings that have started (lib/meetingListFilter.ts). */
+  include_recent: z.enum(['true', 'false']).optional(),
   days_ahead: z.coerce.number().int().min(1).max(30).default(14),
 });
 
@@ -233,6 +240,12 @@ export interface CalendarConnectionResponse {
   sync_enabled: boolean;
   last_synced_at: string | null;
   created_at: string;
+  /** Additive. The bot joins every upcoming video meeting from this calendar. */
+  auto_join: boolean;
+  /** Additive. The soonest meeting from this calendar the bot will join, for "your next meeting will be recorded". */
+  next_recorded_meeting: { id: string; scheduled_start: string; platform: string } | null;
+  /** Additive. Upcoming video meetings imported from this calendar (next 14 days). */
+  upcoming_meetings: number;
 }
 
 export interface MeetingListItem {
@@ -276,6 +289,8 @@ export interface MeetingDetailResponse {
   status: MeetingStatus;
   recording_id: string | null;
   bot_run: BotRunResponse | null;
+  /** What the latest bot is doing, for the app to tell the user (services/meetingBotState.ts). Null before a bot exists. */
+  bot_state: import('../services/meetingBotState.js').MeetingBotState | null;
   error_message: string | null;
   created_at: string;
   /** 'auto' or the language chosen for this meeting. */
@@ -345,9 +360,11 @@ export interface RecallBotResponse {
   meeting_url: string;
   status_changes?: Array<{
     code: string;
-    message: string;
+    sub_code?: string | null;
+    message: string | null;
     created_at: string;
   }>;
+  recordings?: unknown[];
   video_url?: string;
   audio_url?: string;
   transcript?: RecallTranscript[];
@@ -367,6 +384,9 @@ export interface RecallTranscript {
 export interface RecallWebhookPayload {
   event: string;
   data: {
+    /** Status events nest the reason here (lib/recallStatus.ts). */
+    data?: { code?: string; sub_code?: string | null; updated_at?: string };
+    bot?: { id?: string };
     bot_id: string;
     status?: string;
     code?: string;

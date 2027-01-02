@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Тыңдау үшін микрофонға рұқсат қажет.</string>
+    <string name="voice_heard_nothing">Ештеңе естімедім.</string>
+    <string name="voice_recognition_unavailable">Бұл телефонда сөйлеуді тану қолжетімді емес.</string>
+    <string name="voice_listening_failed">Тыңдау сәтсіз аяқталды. Қайталап көріңіз.</string>
+    <string name="speech_error_unavailable">Бұл құрылғыда сөйлеуді тану қолжетімді емес</string>
+    <string name="coach_unlock_credits_failed">Кредиттерді ашу мүмкін болмады: %1$s</string>
+    <string name="coach_subscription_unavailable">Жазылым әзірге қолжетімді емес. Сәлден кейін қайталап көріңіз.</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.kreativekoala.summaryai.ui.meetings
 
+import com.kreativekoala.summaryai.util.LocaleDates
+import com.kreativekoala.summaryai.util.ServerTime
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -21,16 +23,20 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.LanguageCatalog
+import com.kreativekoala.summaryai.domain.model.CalendarConnection
 import com.kreativekoala.summaryai.domain.model.Meeting
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
 import com.kreativekoala.summaryai.ui.components.MmStatusPill
 import com.kreativekoala.summaryai.ui.components.SkeletonCardList
 import com.kreativekoala.summaryai.ui.navigation.LocalTabReselection
-import java.text.SimpleDateFormat
+import java.time.ZoneId
 import java.util.*
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,6 +49,11 @@ fun MeetingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val listState = rememberLazyListState()
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.onShown() }
+    }
 
     // Handle tab re-selection - scroll to top for visual feedback
     val tabReselection = LocalTabReselection.current
@@ -90,15 +101,19 @@ fun MeetingsScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                uiState.brokenCalendar?.let { broken ->
+                    item { CalendarReconnectCard(broken, onReconnect = onConnectCalendarClick) }
+                }
+
                 // Calendar connected banner - iOS style
                 if (uiState.hasCalendarConnected) {
                     item {
                         CalendarConnectedBanner(
-                            email = uiState.calendarConnections.firstOrNull()?.providerEmail ?: "Connected",
+                            email = uiState.calendarConnections.firstOrNull { it.syncEnabled }?.providerEmail ?: "Connected",
                             onRefresh = viewModel::refresh
                         )
                     }
-                } else {
+                } else if (uiState.brokenCalendar == null) {
                     item {
                         ConnectCalendarCardIOS(onClick = onConnectCalendarClick)
                     }
@@ -198,6 +213,22 @@ private fun CalendarConnectedBanner(
     }
 }
 
+/** The person believes the calendar is connected, so this says it is not and what to do. */
+@Composable
+internal fun CalendarReconnectCard(connection: CalendarConnection, onReconnect: () -> Unit) {
+    MmCard(containerColor = MaterialTheme.colorScheme.errorContainer) {
+        Text(
+            text = stringResource(R.string.calendar_needs_reconnect, connection.providerDisplayName),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)
+        )
+        TextButton(onClick = onReconnect, modifier = Modifier.padding(horizontal = 4.dp)) {
+            Text(stringResource(R.string.calendar_reconnect), color = MaterialTheme.colorScheme.onErrorContainer)
+        }
+    }
+}
+
 @Composable
 private fun ConnectCalendarCardIOS(onClick: () -> Unit) {
     MmCard {
@@ -247,7 +278,8 @@ private fun MeetingCardIOS(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = formatMeetingTime(meeting.startTime),
+                    text = meeting.startTime?.let { meetingTimeText(it, meeting.endTime) }
+                        ?: stringResource(R.string.now),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -255,7 +287,7 @@ private fun MeetingCardIOS(
 
             if (meeting.platform != null) {
                 Spacer(modifier = Modifier.height(8.dp))
-                MmStatusPill(text = meeting.platformDisplayName)
+                MmStatusPill(text = meeting.platformDisplayName ?: stringResource(R.string.meeting_platform_unknown))
             }
 
             HorizontalDivider(
@@ -338,21 +370,16 @@ private fun EmptyMeetingsContentIOS() {
     MmEmptyState(
         icon = Icons.Default.EventAvailable,
         title = stringResource(R.string.no_upcoming_meetings),
-        message = stringResource(R.string.meetings_empty_hint)
+        message = stringResource(R.string.calendar_no_video_meetings)
     )
 }
 
-@Composable
-private fun formatMeetingTime(dateString: String?): String {
-    if (dateString == null) return stringResource(R.string.now)
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        val outputFormat = SimpleDateFormat("EEE, MMM d 'at' h:mm a", Locale.US)
-        val date = inputFormat.parse(dateString)
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
+/** Start of a meeting in the device's time zone; an all-day calendar event shows its date and no time. */
+internal fun meetingTimeText(start: String, end: String?): String {
+    ServerTime.allDayDate(start, end)?.let { day ->
+        return LocaleDates.weekdayMonthDay(Date.from(day.atStartOfDay(ZoneId.systemDefault()).toInstant()))
     }
+    return ServerTime.date(start)?.let { LocaleDates.weekdayMonthDayTime(it) } ?: start
 }
 
 @Composable

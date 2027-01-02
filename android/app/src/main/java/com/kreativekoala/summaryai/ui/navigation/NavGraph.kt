@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.kreativekoala.summaryai.R
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
@@ -75,6 +76,10 @@ class TabReselectionState {
 }
 
 // Navigation routes
+/** Set on Record's back-stack entry by the guest summary screen's "Record again": show the record button, not the saved recording. */
+private const val GUEST_RECORD_AGAIN = "guest_record_again"
+private const val AUTH_START_SIGN_UP = "auth_start_sign_up"
+
 sealed class Screen(val route: String) {
     object Auth : Screen("auth")
     object Onboarding : Screen("onboarding")
@@ -93,6 +98,8 @@ sealed class Screen(val route: String) {
     object AskAllMeetings : Screen("ask_all_meetings")
     object Phone : Screen("phone")
     object Settings : Screen("settings")
+    /** Guest first summary (no account yet): notice, upload, summary, "Create an account to keep it". */
+    object GuestSummary : Screen("guest_summary")
 }
 
 // Bottom navigation items
@@ -107,7 +114,8 @@ data class BottomNavItem(
     val icon: NavIcon
 )
 
-val bottomNavItems = listOf(
+/** The Phone tab exists only while the server says this account has phone calls (service/PhoneAvailability). */
+fun bottomNavItems(phoneEnabled: Boolean): List<BottomNavItem> = listOfNotNull(
     BottomNavItem(
         screen = Screen.Recordings,
         titleRes = R.string.recordings,
@@ -127,7 +135,7 @@ val bottomNavItems = listOf(
         screen = Screen.Phone,
         titleRes = R.string.phone,
         icon = NavIcon.Vector(Icons.Filled.Phone, Icons.Outlined.Phone)
-    ),
+    ).takeIf { phoneEnabled },
     BottomNavItem(
         screen = Screen.Settings,
         titleRes = R.string.settings,
@@ -143,9 +151,23 @@ fun MeetingMindNavGraph(
     emailMissing: Boolean = false,
     // Called once when a brand-new signed-in user lands on Record: seeds the sample, marks onboarding done.
     onFirstRunStarted: () -> Unit = {},
+    // Called when a fresh install with no account lands on Record (record-first): first-run prompt and sample, but
+    // onboarding stays not done so the next start still opens on Record.
+    onGuestStarted: () -> Unit = {},
     // Set by the quick-settings tile / home-screen widget; consumed once.
     startRecordingRequested: Boolean = false,
     onStartRecordingHandled: () -> Unit = {},
+    // A tap on a meeting-bot notification: open that recording once signed in; consumed once.
+    openRecordingId: String? = null,
+    onOpenRecordingHandled: () -> Unit = {},
+    // A tap on a bot-allowance notification: open Join Meeting, whose bot plan section opens the offer; consumed once.
+    openBotPlanRequested: Boolean = false,
+    onOpenBotPlanHandled: () -> Unit = {},
+    phoneEnabled: Boolean = false,
+    // A calendar sign-in just came back from the browser; the calendar screen shows how it went.
+    calendarReturnPending: Boolean = false,
+    // A meeting link was shared into the app; Join Meeting opens and fills it in.
+    sharedLinkPending: Boolean = false,
     navController: NavHostController = rememberNavController()
 ) {
     // Only compute startDestination once on initial composition.
@@ -160,6 +182,10 @@ fun MeetingMindNavGraph(
             onFirstRunStarted()
         }
     }
+
+    val latestEmailMissing by androidx.compose.runtime.rememberUpdatedState(emailMissing)
+    val guest = FirstRunRouting.isGuest(isAuthenticated, hasCompletedOnboarding)
+    LaunchedEffect(guest) { if (guest) onGuestStarted() }
 
     // Tile / widget shortcut: jump to the recording tab once signed in and onboarded.
     LaunchedEffect(startRecordingRequested, isAuthenticated, hasCompletedOnboarding) {
@@ -181,6 +207,8 @@ fun MeetingMindNavGraph(
         if (isAuthenticated && !hasCompletedOnboarding && currentRoute == Screen.Auth.route) {
             navController.navigate(targetRoute) {
                 popUpTo(Screen.Auth.route) { inclusive = true }
+                // Record-first: Record is already under the sign-in screen; reuse it (and its saved recording).
+                launchSingleTop = true
             }
         }
         // If authenticated and should be on recordings, navigate there from auth or onboarding
@@ -197,8 +225,8 @@ fun MeetingMindNavGraph(
                 }
             }
         }
-        // If not authenticated, navigate to auth
-        else if (!isAuthenticated && currentRoute != Screen.Auth.route && currentRoute != null) {
+        // If not authenticated, navigate to auth (not for record-first guests: they stay on Record until "Get summary")
+        else if (!isAuthenticated && hasCompletedOnboarding && currentRoute != Screen.Auth.route && currentRoute != null) {
             android.util.Log.i("NavGraph", "Navigating to auth (not authenticated)")
             navController.navigate(Screen.Auth.route) {
                 popUpTo(0) { inclusive = true }
@@ -208,6 +236,35 @@ fun MeetingMindNavGraph(
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
+
+    // The NavHost below sets its graph only once the Scaffold lays it out; a link that starts the app arrives earlier.
+    val graphReady = navBackStackEntry != null
+    LaunchedEffect(calendarReturnPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (calendarReturnPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.CalendarIntegration.route) { launchSingleTop = true }
+        }
+    }
+
+    LaunchedEffect(sharedLinkPending, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (sharedLinkPending && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.JoinMeeting.route) { launchSingleTop = true }
+        }
+    }
+
+    LaunchedEffect(openRecordingId, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        val id = openRecordingId ?: return@LaunchedEffect
+        if (graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.RecordingDetail.createRoute(id)) { launchSingleTop = true }
+            onOpenRecordingHandled()
+        }
+    }
+
+    LaunchedEffect(openBotPlanRequested, isAuthenticated, hasCompletedOnboarding, graphReady) {
+        if (openBotPlanRequested && graphReady && isAuthenticated && hasCompletedOnboarding) {
+            navController.navigate(Screen.JoinMeeting.route) { launchSingleTop = true }
+            onOpenBotPlanHandled()
+        }
+    }
 
     // Activation funnel: leaving the first-run Record screen without ever tapping record counts as a skip.
     var previousRoute by remember { mutableStateOf<String?>(null) }
@@ -244,7 +301,7 @@ fun MeetingMindNavGraph(
             bottomBar = {
                 if (showBottomNav) {
                     NavigationBar {
-                        bottomNavItems.forEach { item ->
+                        bottomNavItems(phoneEnabled).forEach { item ->
                             val selected = currentDestination?.hierarchy?.any {
                                 it.route == item.screen.route
                             } == true
@@ -301,13 +358,17 @@ fun MeetingMindNavGraph(
                 .then(if (needsStatusBarPadding) Modifier.statusBarsPadding() else Modifier)
         ) {
             // Auth
-            composable(Screen.Auth.route) {
+            composable(Screen.Auth.route) { entry ->
                 AuthScreen(
+                    startInSignUp = entry.savedStateHandle.getStateFlow(AUTH_START_SIGN_UP, false).collectAsState().value,
                     onAuthSuccess = {
                         navController.navigate(
-                            FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, emailMissing)
+                            // Read at the moment of success: a record-first guest had no account (so no email) when this
+                            // screen was composed, and a stale value would send them to the email screen.
+                            FirstRunRouting.target(isAuthenticated = true, hasCompletedOnboarding, latestEmailMissing)
                         ) {
                             popUpTo(Screen.Auth.route) { inclusive = true }
+                            launchSingleTop = true
                         }
                     }
                 )
@@ -356,6 +417,13 @@ fun MeetingMindNavGraph(
                 RecordingDetailScreen(
                     recordingId = recordingId,
                     onNavigateBack = { navController.popBackStack() },
+                    // Back to the to-dos if the person came from there; otherwise open them on top.
+                    onViewTodos = {
+                        navController.navigate(Screen.Todos.route) {
+                            popUpTo(Screen.Todos.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onRecordYours = {
                         navController.navigate(Screen.Recording.route) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -366,8 +434,11 @@ fun MeetingMindNavGraph(
             }
 
             // Recording (Active Recording) - shown as tab
-            composable(Screen.Recording.route) {
+            composable(Screen.Recording.route) { recordEntry ->
+                val guestRecordAgain by recordEntry.savedStateHandle.getStateFlow(GUEST_RECORD_AGAIN, false).collectAsState()
                 RecordingScreen(
+                    guestRecordAgain = guestRecordAgain,
+                    onGuestRecordAgainHandled = { recordEntry.savedStateHandle[GUEST_RECORD_AGAIN] = false },
                     onRecordingComplete = { recordingId ->
                         navController.navigate(Screen.RecordingDetail.createRoute(recordingId)) {
                             popUpTo(Screen.Recordings.route) { inclusive = false }
@@ -377,7 +448,33 @@ fun MeetingMindNavGraph(
                     onOpenSample = {
                         navController.navigate(Screen.RecordingDetail.createRoute(SampleMeeting.ID))
                     },
-                    showAsTab = true
+                    onJoinMeeting = { navController.navigate(Screen.JoinMeeting.route) },
+                    showAsTab = true,
+                    isAuthenticated = isAuthenticated,
+                    // Pushed on top of Record, so Back (or a failed sign-in) returns to the saved recording.
+                    onSignUp = { navController.navigate(Screen.Auth.route) { launchSingleTop = true } },
+                    onGuestSummary = { navController.navigate(Screen.GuestSummary.route) { launchSingleTop = true } }
+                )
+            }
+
+            composable(Screen.GuestSummary.route) {
+                com.kreativekoala.summaryai.ui.guest.GuestSummaryScreen(
+                    // Replaces this screen, so after sign-up the stack is Record -> (claim) -> the recording, as before.
+                    onSignUp = {
+                        navController.navigate(Screen.Auth.route) {
+                            popUpTo(Screen.GuestSummary.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                        // A guest is here to make an account: open in Create Account mode, not Sign In.
+                        navController.currentBackStackEntry?.takeIf { it.destination.route == Screen.Auth.route }
+                            ?.savedStateHandle?.set(AUTH_START_SIGN_UP, true)
+                    },
+                    onRecordAgain = {
+                        runCatching { navController.getBackStackEntry(Screen.Recording.route).savedStateHandle[GUEST_RECORD_AGAIN] = true }
+                        if (!navController.popBackStack(Screen.Recording.route, inclusive = false)) {
+                            navController.navigate(Screen.Recording.route) { launchSingleTop = true }
+                        }
+                    }
                 )
             }
 
@@ -411,10 +508,10 @@ fun MeetingMindNavGraph(
                 )
             }
 
-            // Join Meeting - shown as tab
+            // Join Meeting - pushed from the Meetings tab's "Join a Meeting" card (not a bottom tab)
             composable(Screen.JoinMeeting.route) {
                 JoinMeetingScreen(
-                    onNavigateBack = { navController.navigate(Screen.Recordings.route) },
+                    onNavigateBack = { navController.popBackStack() },
                     onMeetingJoined = { recordingId ->
                         if (recordingId != null) {
                             // Navigate to recording detail to show live transcript
@@ -425,8 +522,7 @@ fun MeetingMindNavGraph(
                             // Fallback to recordings list if no recording ID
                             navController.navigate(Screen.Recordings.route)
                         }
-                    },
-                    showAsTab = true
+                    }
                 )
             }
 
@@ -465,13 +561,23 @@ fun MeetingMindNavGraph(
                 )
             }
 
-            // Phone
+            // Phone. The route stays registered while phone calls are off, so a restored back stack or a leftover
+            // navigation to it cannot crash; it goes to the recordings list instead.
             composable(Screen.Phone.route) {
-                PhoneScreen(
-                    onRecordingClick = { recordingId ->
-                        navController.navigate(Screen.RecordingDetail.createRoute(recordingId))
+                if (phoneEnabled) {
+                    PhoneScreen(
+                        onRecordingClick = { recordingId ->
+                            navController.navigate(Screen.RecordingDetail.createRoute(recordingId))
+                        }
+                    )
+                } else {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Recordings.route) {
+                            popUpTo(Screen.Phone.route) { inclusive = true }
+                            launchSingleTop = true
+                        }
                     }
-                )
+                }
             }
 
             // Settings

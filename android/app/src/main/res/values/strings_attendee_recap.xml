@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attendee recap switch (ui/settings/AttendeeRecapSetting.kt). Owner-approved 2026-12-30 (card mm-attendee-recap-on). Translated in every values-* folder.
+     Shown only while the server switch ATTENDEE_RECAP_ENABLED / ATTENDEE_RECAP_TESTER_IDS is on for the account.
+     Same wording as web/src/components/settings/AttendeeRecapCard.tsx. -->
+<resources>
+    <string name="attendee_recap_title">Email the recap to attendees</string>
+    <string name="attendee_recap_hint">When on, after a meeting from your calendar is summarized, Meeting Mind emails the summary and action items to the people invited (up to 15). Replies come to you, and anyone can unsubscribe.</string>
+    <string name="attendee_recap_save_error">Couldn\'t save your change. Check your connection and try again.</string>
+</resources>

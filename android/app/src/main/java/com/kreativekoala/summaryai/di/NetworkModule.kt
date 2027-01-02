@@ -52,11 +52,14 @@ object NetworkModule {
     @Singleton
     fun provideOkHttpClient(
         authInterceptor: AuthInterceptor,
-        loggingInterceptor: HttpLoggingInterceptor
+        loggingInterceptor: HttpLoggingInterceptor,
+        phoneDevice: com.kreativekoala.summaryai.util.PhoneDevice
     ): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
-            .addInterceptor(loggingInterceptor)
+            .addInterceptor(com.kreativekoala.summaryai.data.api.PhoneCountryHeaders(phoneDevice))
+            .addInterceptor(com.kreativekoala.summaryai.data.api.SlowPhonePaths())
+            .addInterceptor(com.kreativekoala.summaryai.data.api.UnloggedPhonePaths(loggingInterceptor))
             .addInterceptor(com.kreativekoala.summaryai.FailureReporterInterceptor())
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
@@ -82,6 +85,14 @@ object NetworkModule {
             .callTimeout(0, TimeUnit.MILLISECONDS)
             .build()
     }
+
+    @Provides
+    @Singleton
+    @RelayUploadClient
+    fun provideRelayUploadOkHttpClient(
+        @UploadClient uploadClient: OkHttpClient,
+        authInterceptor: AuthInterceptor
+    ): OkHttpClient = uploadClient.newBuilder().apply { interceptors().add(0, authInterceptor) }.build()
 
     @Provides
     @Singleton

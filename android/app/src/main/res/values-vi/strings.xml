@@ -196,8 +196,8 @@
     <string name="export_markdown">Xuất dạng Markdown</string>
 
     <!-- Service Descriptions -->
-    <string name="service_description_recording">Ghi âm trong cuộc họp và cuộc gọi điện thoại để phiên âm</string>
-    <string name="service_description_playback">Phát lại các cuộc họp và cuộc gọi đã ghi trong nền</string>
+    <string name="service_description_recording">Ghi âm trong cuộc họp để phiên âm</string>
+    <string name="service_description_playback">Phát lại các cuộc họp đã ghi trong nền</string>
 
     <!-- Errors -->
     <string name="error">Lỗi</string>
@@ -230,7 +230,6 @@
     <string name="onboarding_recording_title">Ghi âm mọi thứ</string>
     <string name="onboarding_recording_desc">Ghi lại cuộc họp, bài giảng, phỏng vấn hoặc bất kỳ cuộc trò chuyện nào với âm thanh trong trẻo</string>
     <string name="onboarding_transcribe_title">Phiên âm bằng AI</string>
-    <string name="onboarding_transcribe_desc">Nhận bản phiên âm chính xác với nhận diện người nói bằng hơn 120 ngôn ngữ</string>
     <string name="onboarding_summary_title">Tóm tắt thông minh</string>
     <string name="onboarding_summary_desc">AI tạo bản tóm tắt ngắn gọn với các điểm chính và công việc cần làm</string>
     <string name="onboarding_qa_title">Đặt câu hỏi</string>
@@ -274,5 +273,21 @@
     <string name="no_recordings_in_filter">Không có gì trong bộ lọc này</string>
     <string name="no_recordings_in_filter_subtitle">Chưa có bản ghi nào phù hợp. Chọn Tất cả để xem mọi thứ.</string>
     <string name="summary_no_speech">Không phát hiện giọng nói trong bản ghi này nên không có gì để tóm tắt.</string>
+    <string name="summary_no_speech_next">Hãy đảm bảo micrô không bị che hoặc đang được ứng dụng khác sử dụng, rồi ghi âm lại hoặc tải lên một tệp âm thanh.</string>
     <string name="error_load_recording_failed">Không thể tải bản ghi này. Hãy kiểm tra kết nối và thử lại.</string>
+
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="voice_assistant_section">Bot cuộc họp</string>
+    <string name="voice_assistant_title">Trợ lý giọng nói trong cuộc họp</string>
+    <string name="voice_assistant_hint">Khi bật, bot cuộc họp sẽ trả lời câu hỏi thành tiếng mỗi khi có người nói “Meeting Mind, ...”. Hãy tắt để bot giữ im lặng.</string>
+    <string name="voice_assistant_load_error">Không thể tải cài đặt này. Hãy kiểm tra kết nối của bạn.</string>
+    <string name="voice_assistant_save_error">Không thể lưu thay đổi của bạn. Hãy kiểm tra kết nối rồi thử lại.</string>
+    <string name="onboarding_transcribe_desc">Nhận bản chép lời chính xác kèm nhận diện người nói bằng hơn 30 ngôn ngữ</string>
+    <string name="mic_warning_title">Không phát hiện âm thanh</string>
+    <string name="mic_warning_other_app">Một ứng dụng khác hoặc cuộc gọi đang dùng micrô, nên bản ghi này không có âm thanh. Để ghi cuộc họp trực tuyến, hãy gửi trợ lý ghi chú Meeting Mind thay thế.</string>
+    <string name="mic_warning_zero">Micrô không thu được gì. Hãy kiểm tra để chắc rằng micrô không bị che và không bị tắt trong cài đặt quyền riêng tư của điện thoại.</string>
+    <string name="calendar_auto_join_label">Ghi lại mọi cuộc họp từ lịch này</string>
+    <string name="calendar_next_meeting_recorded">Cuộc họp tiếp theo của bạn (%1$s) sẽ được ghi lại. Trợ lý ghi chú Meeting Mind sẽ tham gia sớm một phút.</string>
+    <string name="calendar_no_upcoming_meetings">Không có cuộc họp trực tuyến nào trong 14 ngày tới. Các cuộc họp mới sẽ được ghi tự động.</string>
+    <string name="calendar_auto_join_failed">Không thể thay đổi chế độ ghi tự động. Hãy kiểm tra kết nối và thử lại.</string>
 </resources>

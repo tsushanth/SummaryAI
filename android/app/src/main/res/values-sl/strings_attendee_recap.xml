@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Pošlji povzetek udeležencem po e-pošti</string>
+    <string name="attendee_recap_hint">Ko je vklopljeno, Meeting Mind po povzetku sestanka iz vašega koledarja pošlje povzetek in naloge povabljenim osebam po e-pošti (do 15). Odgovori pridejo vam, vsak pa se lahko odjavi.</string>
+    <string name="attendee_recap_save_error">Vaše spremembe ni bilo mogoče shraniti. Preverite povezavo in poskusite znova.</string>
+</resources>

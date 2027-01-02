@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">O meu número</string>
+    <string name="phone_own_title">O teu propio número cun axente telefónico</string>
+    <string name="phone_own_intro">Obtén un número dos Estados Unidos ou de Canadá. Describe o que queres coas túas palabras e un axente responde ás chamadas. Recibes un resumo e a transcrición de cada chamada.</string>
+    <string name="phone_trial_offer">Proba gratuíta: %1$d días con %2$d minutos de axente. Non é preciso pagar.</string>
+    <string name="phone_number_country">País do número</string>
+    <string name="phone_number_area_code">Prefixo de zona (opcional)</string>
+    <string name="phone_number_get">Obter o meu número</string>
+    <string name="phone_trial_confirm_title">Comezar a proba gratuíta?</string>
+    <string name="phone_trial_confirm_body">Configúrase agora un número novo para ti. A proba dura %1$d días e inclúe %2$d minutos de axente. Cando remate a proba ou se usen os minutos, o número libérase e non se pode recuperar.</string>
+    <string name="phone_trial_start">Comezar proba</string>
+    <string name="phone_trial_status">Proba gratuíta ata o %1$s. Minutos de axente restantes: %2$d</string>
+    <string name="phone_plan_status">Minutos de axente restantes: %1$d. Minutos de chamada restantes: %2$d</string>
+    <string name="phone_plan_includes">Inclúe %1$d minutos de chamada e %2$d minutos de axente en cada período de facturación.</string>
+    <string name="phone_subscribe">Subscribirse por %1$s</string>
+    <string name="phone_trial_end">Finalizar proba</string>
+    <string name="phone_trial_end_title">Finalizar a proba gratuíta?</string>
+    <string name="phone_trial_end_body">O teu número e o axente quítanse agora. O número non se pode recuperar. As túas chamadas e gravacións anteriores conservaranse.</string>
+    <string name="phone_trial_ended">A túa proba gratuíta rematou. As túas chamadas e gravacións anteriores consérvanse na aplicación.</string>
+    <string name="phone_number_removing">O teu número está a quitarse.</string>
+    <string name="phone_own_number_label">O teu número de Meeting Mind</string>
+    <string name="phone_number_answers_agent">O teu axente responde ás chamadas a este número.</string>
+    <string name="phone_number_rings_you">As chamadas a este número soan no teu teléfono.</string>
+    <string name="phone_agent_title">Axente telefónico</string>
+    <string name="phone_agent_prompt_label">Que debe facer o teu axente?</string>
+    <string name="phone_agent_prompt_hint">Por exemplo: Toma nota dunha mensaxe e pregunta o nome de quen chama e un número ao que devolver a chamada.</string>
+    <string name="phone_agent_language">Idioma que fala o axente</string>
+    <string name="phone_agent_create">Crear axente</string>
+    <string name="phone_agent_saving">Configurando o teu axente. Pode levar un minuto ou máis.</string>
+    <string name="phone_agent_delete">Eliminar axente</string>
+    <string name="phone_agent_delete_title">Eliminar este axente?</string>
+    <string name="phone_agent_delete_body">As chamadas ao teu número soarán no teu teléfono.</string>
+    <string name="phone_agent_left_out">O axente fala, fai preguntas e toma mensaxes. Outras cousas da túa descrición déixanse fóra.</string>
+    <string name="phone_agent_results_hint">As chamadas respondidas polo teu axente aparecen na pestana Chamadas coa súa transcrición.</string>
+    <string name="phone_call_answered_by_agent">Respondida polo teu axente</string>
+    <string name="phone_result_collected">Datos recollidos</string>
+    <string name="phone_result_agent">Axente</string>
+    <string name="phone_result_caller">Quen chama</string>
+    <string name="phone_error_trial_used">A proba gratuíta xa se utilizou.</string>
+    <string name="phone_error_trial_full">Non hai ningunha praza de proba gratuíta aberta agora mesmo. Volve comprobalo máis tarde.</string>
+    <string name="phone_error_no_number_found">Non hai ningún número dispoñible nesa zona. Proba con outro prefixo de zona.</string>
+    <string name="phone_error_number_pending">O teu número está a configurarse. Volve comprobalo dentro dun minuto.</string>
+    <string name="phone_error_number_failed">Non se puido configurar o número. Téntao de novo.</string>
+    <string name="phone_error_agent_failed">Non se puido configurar o axente. Téntao de novo.</string>
+    <string name="phone_error_agent_not_allowed">Non se pode usar esta descrición. Cámbiaa e téntao de novo.</string>
+    <string name="phone_error_agent_language">Escolle outro idioma para o axente.</string>
+    <string name="phone_error_agent_limit">Agora mesmo non se poden facer máis cambios no axente. Téntao de novo máis tarde.</string>
+    <string name="phone_error_purchase">Aínda non se puido confirmar a compra. Abre esta pantalla de novo dentro duns minutos.</string>
+    <string name="phone_error_purchase_in_use">Esa compra pertence a outra conta.</string>
+</resources>

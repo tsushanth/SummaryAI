@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">તમે આ મહિનાનો મીટિંગ બૉટનો સમય વાપરી લીધો છે. તે %1$s ના રોજ રીસેટ થશે. તમે હજી પણ જાતે મીટિંગ રેકોર્ડ કરી શકો છો.</string>
+    <string name="error_bot_cap_reached_no_date">તમે આ મહિનાનો મીટિંગ બૉટનો સમય વાપરી લીધો છે. તે આવતા મહિનાની શરૂઆતમાં રીસેટ થશે. તમે હજી પણ જાતે મીટિંગ રેકોર્ડ કરી શકો છો.</string>
+</resources>

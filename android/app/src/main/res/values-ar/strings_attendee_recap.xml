@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">أرسل الملخص بالبريد الإلكتروني إلى الحاضرين</string>
+    <string name="attendee_recap_hint">عند التفعيل، بعد تلخيص اجتماع من تقويمك، يرسل Meeting Mind الملخص وبنود العمل بالبريد الإلكتروني إلى الأشخاص المدعوين (حتى 15 شخصًا). تصلك الردود، ويمكن لأي شخص إلغاء الاشتراك.</string>
+    <string name="attendee_recap_save_error">تعذّر حفظ تغييرك. تحقّق من اتصالك وحاوِل مرة أخرى.</string>
+</resources>

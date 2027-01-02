@@ -16,6 +16,8 @@ import kotlin.random.Random
  */
 class UploadRetryPolicy(
     val maxAttempts: Int = 3,
+    /** Attempts allowed when the connection itself fails (no HTTP answer); at most [maxAttempts]. */
+    val maxIoAttempts: Int = maxAttempts,
     private val baseDelaysMs: List<Long> = listOf(1_000L, 3_000L),
     private val jitterFraction: Double = 0.25,
     private val random: () -> Double = { Random.nextDouble() },
@@ -101,7 +103,7 @@ class RetryingUploader(
             } catch (e: IOException) {
                 val elapsed = (nanoTime() - started) / 1_000_000
                 onAttemptFailed(UploadDiagnostics.fromException(stage, attempt, request.url, e, elapsed, bytes))
-                if (attempt < maxAttempts && policy.isRetryableFailure(e)) {
+                if (attempt < minOf(maxAttempts, policy.maxIoAttempts) && policy.isRetryableFailure(e)) {
                     sleep(policy.delayBeforeNextMs(attempt))
                     continue
                 }

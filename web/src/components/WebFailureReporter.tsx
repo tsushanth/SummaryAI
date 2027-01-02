@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { isIgnorableWebFailure } from '@/lib/failureNoise'
+import { isIgnorableWebFailure, robotRuntimeReason } from '@/lib/failureNoise'
 
 const ENDPOINT = 'https://app-failure-reporter.t-sushanth.workers.dev/v1/report'
 const KEY = 'afr_a60112f598c3f7206a8ecb8866dc22c3'
@@ -17,6 +17,11 @@ export function reportWebFailure(flow: string, err: unknown, extra: Record<strin
     const text = `${e.message}\n${e.stack ?? ''}`
     if (isIgnorableWebFailure(text, navigator.userAgent)) return
     sent++
+    // Still sent: a report from a crawler's JS runtime is tagged, not dropped, so it lands outside events_real.
+    const robot = robotRuntimeReason(text, typeof document !== 'undefined' && typeof document.getRootNode === 'function')
+    const robotContext: Record<string, string> = robot
+      ? { robot_suspect: 'true', robot_reason: robot, ua: navigator.userAgent.slice(0, 160) }
+      : {}
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Report-Key': KEY },
@@ -27,7 +32,7 @@ export function reportWebFailure(flow: string, err: unknown, extra: Record<strin
         flow,
         message: e.message || e.name,
         stack: e.stack ?? '',
-        context: { path: window.location.pathname, ...extra },
+        context: { path: window.location.pathname, ...extra, ...robotContext },
       }),
       keepalive: true,
     }).catch(() => {})

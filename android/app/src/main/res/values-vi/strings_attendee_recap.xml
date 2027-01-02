@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Gửi bản tóm tắt cho người tham dự qua email</string>
+    <string name="attendee_recap_hint">Khi bật, sau khi cuộc họp trên lịch của bạn được tóm tắt, Meeting Mind sẽ gửi email tóm tắt và các việc cần làm đến những người được mời (tối đa 15 người). Phản hồi sẽ gửi về cho bạn, và bất kỳ ai cũng có thể hủy đăng ký.</string>
+    <string name="attendee_recap_save_error">Không thể lưu thay đổi của bạn. Hãy kiểm tra kết nối và thử lại.</string>
+</resources>

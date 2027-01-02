@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">குரலில் சேர்க்கவும் அல்லது கேட்கவும்</string>
+    <string name="voice_entry_debrief">சுருக்க அறிக்கையைக் கேள்</string>
+    <string name="voice_sheet_title">கைகளின்றி</string>
+    <string name="voice_listening">கவனிக்கிறது…</string>
+    <string name="voice_working">ஒரு நிமிடம்…</string>
+    <string name="voice_speaking">பேசுகிறது…</string>
+    <string name="voice_heard_label">நான் கேட்டது</string>
+    <string name="voice_save">சேமி</string>
+    <string name="voice_edit">திருத்து</string>
+    <string name="voice_cancel">ரத்துசெய்</string>
+    <string name="voice_undo">செயல்தவிர்</string>
+    <string name="voice_close">முடிந்தது</string>
+    <string name="voice_add_to_calendar">நாட்காட்டியில் சேர்</string>
+    <string name="voice_email_this">இதை மின்னஞ்சல் செய்</string>
+    <string name="voice_outward_note">உங்கள் நாட்காட்டி அல்லது அஞ்சல் ஆப்ஸைத் திறக்கும். அங்கே நீங்கள் தட்டும் வரை எதுவும் அனுப்பப்படாது.</string>
+    <string name="voice_try_hint">இவ்வாறு முயலவும்: \"வெள்ளிக்குள் டெக்கை அனுப்ப ஒரு செயல் உருப்படியைச் சேர்\", \"என் திறந்த செயல்கள் என்ன\", அல்லது \"பட்ஜெட் உருப்படியை முடிந்தது எனக் குறி\".</string>
+    <string name="voice_no_calendar_app">நாட்காட்டி ஆப்ஸ் எதுவும் இல்லை.</string>
+    <string name="voice_no_mail_app">அஞ்சல் ஆப்ஸ் எதுவும் இல்லை.</string>
+</resources>

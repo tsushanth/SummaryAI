@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Prófaðu meiri vélmennatíma ókeypis í %1$d daga</string>
+    <string name="winback_terms">Ókeypis í %1$d daga, síðan %2$s á mánuði. Google Play rukkar greiðslumátann þinn þegar ókeypis dögunum lýkur nema þú segir upp áður. Segðu upp hvenær sem er í Google Play.</string>
+    <string name="winback_start">Byrja %1$d daga ókeypis</string>
+</resources>

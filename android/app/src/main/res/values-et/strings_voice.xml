@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Lisa või küsi häälega</string>
+    <string name="voice_entry_debrief">Kuula ülevaadet</string>
+    <string name="voice_sheet_title">Käed vabad</string>
+    <string name="voice_listening">Kuulan…</string>
+    <string name="voice_working">Üks hetk…</string>
+    <string name="voice_speaking">Räägin…</string>
+    <string name="voice_heard_label">Kuulsin</string>
+    <string name="voice_save">Salvesta</string>
+    <string name="voice_edit">Muuda</string>
+    <string name="voice_cancel">Tühista</string>
+    <string name="voice_undo">Võta tagasi</string>
+    <string name="voice_close">Valmis</string>
+    <string name="voice_add_to_calendar">Lisa kalendrisse</string>
+    <string name="voice_email_this">Saada e-kirjaga</string>
+    <string name="voice_outward_note">Avab teie kalendri- või meilirakenduse. Midagi ei saadeta enne, kui seal puudutate.</string>
+    <string name="voice_try_hint">Proovige: \"lisa tegevuspunkt saata esitlus reedeks\", \"millised on minu avatud tegevused\" või \"märgi eelarve punkt tehtuks\".</string>
+    <string name="voice_no_calendar_app">Kalendrirakendust ei leitud.</string>
+    <string name="voice_no_mail_app">Meilirakendust ei leitud.</string>
+</resources>

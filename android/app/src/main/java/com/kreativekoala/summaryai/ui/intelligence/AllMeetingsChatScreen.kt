@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.intelligence
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -85,9 +87,13 @@ class AllMeetingsChatViewModel @Inject constructor(
         viewModelScope.launch {
             repository.chat(q).fold(
                 onSuccess = { r ->
+                    FeatureEvents.track(FeatureEvents.ASK_ALL_USED, "answered" to true)
                     update(id) { it.copy(answer = r.answer.ifBlank { "…" }, citations = r.citations) }
                 },
-                onFailure = { update(id) { it.copy(failed = true) } }
+                onFailure = {
+                    FeatureEvents.track(FeatureEvents.ASK_ALL_USED, "answered" to false)
+                    update(id) { it.copy(failed = true) }
+                }
             )
         }
     }
@@ -125,6 +131,8 @@ fun AllMeetingsChatScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // Above the navigation bar, and above the keyboard when it is open (the two do not add up).
+                    .navigationBarsPadding()
                     .imePadding()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,

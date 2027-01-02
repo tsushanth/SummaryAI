@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">ನೀವು ಈ ತಿಂಗಳ ಮೀಟಿಂಗ್ ಬಾಟ್ ಸಮಯವನ್ನು ಬಳಸಿದ್ದೀರಿ. ಇದು %1$s ರಂದು ಮರುಹೊಂದುತ್ತದೆ. ನೀವು ಇನ್ನೂ ಸಭೆಗಳನ್ನು ನೀವೇ ರೆಕಾರ್ಡ್ ಮಾಡಬಹುದು.</string>
+    <string name="error_bot_cap_reached_no_date">ನೀವು ಈ ತಿಂಗಳ ಮೀಟಿಂಗ್ ಬಾಟ್ ಸಮಯವನ್ನು ಬಳಸಿದ್ದೀರಿ. ಇದು ಮುಂದಿನ ತಿಂಗಳ ಆರಂಭದಲ್ಲಿ ಮರುಹೊಂದುತ್ತದೆ. ನೀವು ಇನ್ನೂ ಸಭೆಗಳನ್ನು ನೀವೇ ರೆಕಾರ್ಡ್ ಮಾಡಬಹುದು.</string>
+</resources>

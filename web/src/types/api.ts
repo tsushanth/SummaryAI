@@ -41,6 +41,8 @@ export interface Recording {
   summary_template?: string | null;
   /** Linked meeting (live-transcript source); present on recordings made from meetings */
   meeting_id?: string | null;
+  /** Set once to-dos were made from the action items (automatically or by the button, backend v97+). */
+  action_item_todos_at?: string | null;
 }
 
 export interface TranscriptSegment {
@@ -138,10 +140,14 @@ export interface CreateRecordingRequest {
   recording_type?: RecordingType;
   /** Language code for the summary (see lib/outputLanguages.ts); omit to follow the recording's language. */
   output_language?: string;
+  /** This browser's own id for the recording: the same on every attempt, so a retry keeps one row. */
+  client_recording_id?: string;
 }
 
 export interface CreateRecordingResponse {
   recording: Recording;
+  /** The server already has the audio from an earlier attempt: skip the upload, then complete. */
+  already_uploaded: boolean;
   upload_info: {
     url: string;
     method: string;
@@ -229,6 +235,12 @@ export interface CalendarConnection {
   last_synced_at: string | null;
   created_at: string;
   updated_at: string;
+  /** The note-taker joins every upcoming video meeting from this calendar (on for a new connection). */
+  auto_join?: boolean;
+  /** The soonest meeting from this calendar the note-taker will join. */
+  next_recorded_meeting?: { id: string; scheduled_start: string; platform: string } | null;
+  /** Upcoming video meetings imported from this calendar (next 14 days). */
+  upcoming_meetings?: number;
 }
 
 export interface ListCalendarConnectionsResponse {
@@ -251,6 +263,7 @@ export type MeetingStatus =
   | 'bot_queued'
   | 'bot_joining'
   | 'bot_in_meeting'
+  | 'bot_left'
   | 'completed'
   | 'failed'
   | 'cancelled';
@@ -270,7 +283,7 @@ export interface Meeting {
   recording_id: string | null;
   source: MeetingSource;
   bot_id: string | null;
-  /** Why the meeting failed (status 'failed'). Returned by GET /api/meetings/:id. */
+  /** Why the meeting failed (status 'failed'). Returned by GET /api/meetings and /api/meetings/:id. */
   error_message?: string | null;
   created_at: string;
   updated_at: string;
@@ -278,6 +291,8 @@ export interface Meeting {
   transcription_language?: string;
   /** Returned by GET /api/meetings/:id: what the live transcript is doing and whether its language can be changed now. */
   live_language?: LiveLanguageState;
+  /** Returned by GET /api/meetings/:id: what the meeting bot is doing. */
+  bot_state?: { state: 'joining' | 'waiting_room' | 'in_call' | 'recording' | 'ended' | 'failed'; code: string | null; joined: boolean } | null;
 }
 
 export interface LiveLanguageState {
@@ -328,6 +343,21 @@ export interface CreateMeetingRequest {
 export interface CreateMeetingResponse {
   meeting: Meeting;
   warning?: string;
+}
+
+export interface JoinMeetingRequest {
+  join_url: string;
+  title?: string;
+  /** 'auto' | language code. */
+  transcription_language?: string;
+}
+
+export interface JoinMeetingResponse {
+  meeting: Pick<Meeting, 'id' | 'title' | 'platform' | 'status' | 'join_url' | 'recording_id'>;
+  bot_id?: string;
+  recording_id: string | null;
+  /** True when a bot was already active for this link; nothing new was sent. */
+  already_exists?: boolean;
 }
 
 export interface UpdateMeetingRequest {
@@ -504,8 +534,11 @@ export interface CrossMeetingChatResponse {
 }
 
 export interface ActionItemsToTodosResponse {
+  /** To-dos this call created. */
   todos: Todo[];
   skipped: number;
+  /** Every to-do of this recording after the call, existing ones included (backend v97+). */
+  recording_todos?: Todo[];
 }
 
 // Stitched live transcript (GET /api/meetings/:id/live-transcript/stitched)

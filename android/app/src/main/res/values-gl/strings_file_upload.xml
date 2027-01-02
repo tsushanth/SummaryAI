@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Subir un ficheiro de audio ou vídeo</string>
+    <string name="upload_file_too_big">Este ficheiro é demasiado longo ou demasiado grande. Os ficheiros poden ter ata %1$d horas e 2 GB.</string>
+    <string name="upload_file_unreadable">Este ficheiro non ten audio que se poida ler. Escolle outro ficheiro.</string>
+    <string name="upload_file_no_space">Non hai espazo libre abondo neste teléfono para preparar este ficheiro.</string>
+</resources>

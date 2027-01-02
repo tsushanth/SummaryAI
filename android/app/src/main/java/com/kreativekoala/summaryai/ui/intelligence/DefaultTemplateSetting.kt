@@ -110,6 +110,15 @@ fun DefaultSummaryTemplateSection(viewModel: DefaultTemplateViewModel = hiltView
                         }
                     }
                 }
+                // The choice was put back because the server did not store it: say so instead of reverting silently.
+                if (state.error) {
+                    Text(
+                        text = stringResource(R.string.voice_assistant_save_error),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    )
+                }
                 Text(
                     text = stringResource(R.string.settings_default_template_hint),
                     style = MaterialTheme.typography.bodySmall,

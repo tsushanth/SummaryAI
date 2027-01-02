@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Rekam 30 detik apa saja, bahkan hanya Anda yang berbicara, lalu lihat ringkasan Anda muncul.</string>
+    <string name="first_run_mic_note">Kami hanya menggunakan mikrofon saat Anda merekam.</string>
+    <string name="first_run_record">Ketuk untuk merekam</string>
+    <string name="first_run_see_sample">Atau lihat contoh rapat dulu</string>
+    <string name="sample_cta_title">Sekarang coba rapat Anda</string>
+    <string name="sample_cta_button">Rekam rapat Anda</string>
+    <string name="sample_chat_locked">Rekam rapat Anda sendiri untuk mengajukan pertanyaan tentangnya.</string>
+    <string name="sample_badge">Contoh, fiktif</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Rekaman disimpan di ponsel ini</string>
+    <string name="guest_saved_line">Dapatkan ringkasanmu sekarang. Tidak ada yang diunggah sampai kamu mengetuk “Dapatkan ringkasan”.</string>
+    <string name="guest_get_summary">Dapatkan ringkasan</string>
+    <string name="guest_record_another">Rekam lagi</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">¿Quieres tu resumen ahora?</string>
+    <string name="guest_notice_body">Para hacer tu resumen, subimos esta grabación a nuestro servidor. Si no creas una cuenta en 24 horas, borramos la grabación y su resumen. Un resumen gratis por teléfono.</string>
+    <string name="guest_notice_accept">Subir y resumir</string>
+    <string name="guest_sign_up_instead">Mejor regístrate</string>
+    <string name="guest_making_summary">Haciendo tu resumen…</string>
+    <string name="guest_summary_title">Tu resumen</string>
+    <string name="guest_keep_button">Crea una cuenta para conservarlo</string>
+    <string name="guest_keep_line">Sin una cuenta, esta grabación y su resumen se borran en 24 horas.</string>
+    <string name="guest_too_short_title">Demasiado corto para un resumen</string>
+    <string name="guest_too_short_line">Los resúmenes necesitan al menos %1$d segundos de grabación. Graba de nuevo y habla un poco más.</string>
+    <string name="guest_failed_line">No pudimos hacer tu resumen. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="guest_try_again">Intentar de nuevo</string>
+    <string name="guest_keep_going_hint">Sigue: los resúmenes necesitan al menos %1$d segundos.</string>
+</resources>

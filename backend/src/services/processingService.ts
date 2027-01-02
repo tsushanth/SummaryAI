@@ -3,22 +3,33 @@
  * Handles async processing of recordings (transcription + summarization)
  */
 
+import { autoCreateTodosFromActionItems } from './actionItemTodos.js';
+import { notifySummaryReady } from './pushNotifications.js';
+import { sendAttendeeRecapIfEnabled } from './attendeeRecapAdapters.js';
+import { noteRecordingCompleted } from './outreachActivation.js';
+import { isTestAccount } from './testTraffic.js';
+import { isGuestHolder } from './guestSummary.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { downloadStoredRecording } from '../lib/recordingFile.js';
 import { v4 as uuidv4 } from 'uuid';
 import Anthropic from '@anthropic-ai/sdk';
 import { dispatchRecordingCompleted } from './integrationsService.js';
 import { storeMeasuredDuration } from './recordingDuration.js';
 import { instrumentAnthropic, withFeature } from '../lib/llm.js';
-import { normalizeActionItems, type ParsedSummary } from './summaryService.js';
+import { normalizeActionItems, summaryWithStoredSpeakers, type ParsedSummary } from './summaryService.js';
 import { generateSummary, type CompleteFn } from './summaryGeneration.js';
 import { resolveSummaryTemplate } from './summaryTemplates.js';
+import { noteRecordingResult } from '../lib/personalFailures.js';
 import { reportRecordingFailure } from '../lib/recordingFailure.js';
 import { reportAlert } from '../lib/alerts.js';
 import { getRecordingLimits } from '../config/recordingLimits.js';
-import { evaluateSummaryEligibility, countSpeechUnits } from './shortRecordingGuard.js';
-import { languageHintForRecording } from './meetingLanguage.js';
-import { transcribeAudio, isSttConfigured, getSttMode, type NormalizedTranscript, type TranscriptSegment } from './stt/index.js';
+import { evaluateSummaryEligibility, countSpeechUnits, isBarelyHeard } from './shortRecordingGuard.js';
+import { getUserDefaultLanguage, languageHintForRecording } from './meetingLanguage.js';
+import { deepgramLanguageParam } from '../lib/transcriptionLanguage.js';
+import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
+import { speakersForSummary } from '../lib/speakers.js';
+import { transcribeAudio, flushShadowRuns, isSttConfigured, getSttMode, type NormalizedTranscript, type SttResult, type TranscriptSegment } from './stt/index.js';
 
 export interface ProcessingJob {
   id: string;
@@ -70,6 +81,31 @@ export async function triggerProcessing(
 }
 
 /**
+ * Auto-detect can pick the wrong language for a long recording and return (almost) no words. If the person saved a
+ * transcription language and it is not the one detected, ask once more in that language and keep whichever heard more.
+ * Costs a second provider call only for such recordings. Never throws: the first result stands.
+ */
+async function retryInSavedLanguage(
+  first: SttResult,
+  recording: { user_id?: string | null; duration_seconds?: number | null },
+  userId: string,
+  transcribe: (hint: string) => Promise<SttResult>
+): Promise<SttResult> {
+  const heard = (r: SttResult) => Math.max(r.transcript.wordCount, countSpeechUnits(r.transcript.fullText));
+  if (!isBarelyHeard(first.transcript.durationSeconds ?? recording.duration_seconds, heard(first))) return first;
+  const saved = deepgramLanguageParam(await getUserDefaultLanguage(recording.user_id ?? userId));
+  if (!saved || (heard(first) > 0 && saved === first.transcript.detectedLanguage)) return first;
+  try {
+    const second = await transcribe(saved);
+    console.log(`[Processing] almost no words with auto-detect; saved language ${saved} gave ${second.transcript.wordCount} words`);
+    return heard(second) > heard(first) ? second : first;
+  } catch (e) {
+    console.warn('[Processing] retry in the saved language failed:', e instanceof Error ? e.name : 'unknown');
+    return first;
+  }
+}
+
+/**
  * Process recording: transcribe and summarize
  */
 async function processRecordingAsync(
@@ -79,6 +115,7 @@ async function processRecordingAsync(
 ): Promise<void> {
   console.log(`[Processing] Starting job ${jobId}`);
 
+  let removeFile: (() => Promise<void>) | undefined;
   // Non-content metadata for the failure reporter, filled in as the job progresses.
   let reportMeta: { source?: string | null; durationSeconds?: number | null; stage?: string | null } = {};
 
@@ -104,14 +141,10 @@ async function processRecordingAsync(
     await updateStatus(recordingId, 'transcribing');
     console.log(`[Processing] ${jobId}: Status -> transcribing (isPdf: ${isPdf})`);
 
-    // Step 2: Download file from storage
-    const { data: fileData, error: downloadError } = await supabaseAdmin.storage
-      .from(config.STORAGE_BUCKET_AUDIO)
-      .download(recording.file_path);
-
-    if (downloadError || !fileData) {
-      throw new Error(`Failed to download file: ${downloadError?.message}`);
-    }
+    // Step 2: Download file from storage, to a temporary file
+    const file = await downloadStoredRecording(config.STORAGE_BUCKET_AUDIO, recording.file_path);
+    const fileData = file.blob;
+    removeFile = file.remove;
 
     console.log(`[Processing] ${jobId}: Downloaded file (${fileData.size} bytes)`);
 
@@ -134,12 +167,14 @@ async function processRecordingAsync(
       const languageHint = await languageHintForRecording(recording);
       // userId: the recording owner (shadow comparison is opt-in per user). durationHintSeconds: lets a candidate with a length limit decline.
       const knownSeconds = Number(recording.duration_seconds);
-      const stt = await transcribeAudio(fileData, recording.file_path, {
+      const transcribe = (hint: string | null) => transcribeAudio(fileData, recording.file_path, {
         recordingId,
         userId: recording.user_id ?? userId,
         ...(Number.isFinite(knownSeconds) && knownSeconds > 0 ? { durationHintSeconds: knownSeconds } : {}),
-        ...(languageHint ? { languageHints: [languageHint] } : {}),
+        ...(hint ? { languageHints: [hint] } : {}),
       });
+      let stt = await transcribe(languageHint);
+      if (!languageHint) stt = await retryInSavedLanguage(stt, recording, userId, transcribe);
       transcript = stt.transcript;
       sttProvider = stt.provider;
       sttModel = stt.model;
@@ -212,6 +247,8 @@ async function processRecordingAsync(
         throw new Error(`Failed to update recording status: ${shortError.message}`);
       }
       console.log(`[Processing] ${jobId}: ${eligibility.code} (${transcript.wordCount} words), summary skipped, status -> completed`);
+      noteRecordingResult(userId, eligibility.code, recording.source);
+      await reportLongSilence(transcript, recording, userId);
       // No integration dispatch: there is no summary to deliver.
       return;
     }
@@ -233,13 +270,14 @@ async function processRecordingAsync(
       summary = await generateSummaryWithAnthropic(
         transcript.fullText,
         transcript.segments,
-        recording.output_language,
+        summaryLanguageCode(recording, transcript.detectedLanguage),
         resolveSummaryTemplate({
           recordingTemplate: recording.summary_template,
           userDefault: profile?.preferences?.default_summary_template,
           recordingType: recording.recording_type,
         }),
-        recordingId
+        recordingId,
+        recording.source
       );
     } else {
       console.warn(`[Processing] ${jobId}: No Anthropic API key, using mock summary`);
@@ -295,15 +333,42 @@ async function processRecordingAsync(
 
     console.log(`[Processing] ${jobId}: Completed successfully, status updated to 'completed'`);
 
+    // A guest recording (owned by the guest holder until sign-up) gets none of the per-account steps below: no to-dos,
+    // push or activation for the holder. Claiming it runs the to-dos and activation for the new owner (routes/guest.ts).
+    // A guest who signed up while this ran has already been given the recording: the steps below go to them.
+    if (await isGuestHolder(recording.user_id ?? userId)) {
+      const { data: nowOwned } = await supabaseAdmin.from('recordings').select('user_id').eq('id', recordingId).maybeSingle();
+      const owner = (nowOwned as { user_id?: string } | null)?.user_id;
+      if (!owner || (await isGuestHolder(owner))) return;
+      recording.user_id = owner;
+      userId = owner;
+    }
+
+    noteRecordingResult(userId, null);
+
+    // Outreach attribution: first completed recording = activation. Fire and forget, off unless OUTREACH_EVENTS_URL is set.
+    noteRecordingCompleted(recording.user_id ?? userId);
+
     // Fire-and-forget: integration failures must never affect processing.
     void dispatchRecordingCompleted(recordingId);
+
+    // To-dos from the summary's action items, at most once per recording (services/actionItemTodos.ts). Runs after the
+    // recording is marked completed and is not awaited: it never throws and must not delay or fail the summary.
+    void autoCreateTodosFromActionItems(recordingId, recording.user_id ?? userId);
+
+    // "Your meeting summary is ready" push (owner 2026-12-25). Not awaited; never throws.
+    void notifySummaryReady(recordingId, recording.user_id ?? userId);
+
+    // Attendee recap emails: PENDING OWNER APPROVAL, off unless ATTENDEE_RECAP_ENABLED/TESTER_IDS and the account's own
+    // setting are on (services/attendeeRecap.ts). Not awaited; never throws; at most once per recording.
+    void sendAttendeeRecapIfEnabled(recordingId, recording.user_id ?? userId);
 
   } catch (error) {
     console.error(`[Processing] ${jobId}: Error:`, error);
 
     // Report first and independently of the database write below: if Supabase is the thing that is down, the
     // update can throw and, before, no report was ever sent (and the rejection was only logged by triggerProcessing).
-    reportRecordingFailure('PROCESSING_ERROR', reportMeta);
+    reportRecordingFailure('PROCESSING_ERROR', reportMeta, userId);
 
     // Mark as failed
     try {
@@ -319,6 +384,11 @@ async function processRecordingAsync(
     } catch (updateErr) {
       console.error(`[Processing] ${jobId}: could not mark recording failed:`, updateErr);
       reportAlert('recording_failure_cause', 'MARK_FAILED_WRITE_FAILED');
+    }
+  } finally {
+    // A background shadow transcription may still be reading the file.
+    if (removeFile) {
+      void flushShadowRuns().then(removeFile).catch((e) => console.warn(`[Processing] ${jobId}: temporary file not removed:`, e instanceof Error ? e.message : e));
     }
   }
 }
@@ -441,35 +511,6 @@ function formatTimestamp(seconds: number): string {
 }
 
 /**
- * Map a BCP-47 language code (or display name) to a human-readable language name
- * for prompting. Returns null for unrecognized / "auto" / empty values.
- */
-function languageNameForCode(code: string | null | undefined): string | null {
-  if (!code) return null;
-  const normalized = code.trim().toLowerCase();
-  if (!normalized || normalized === 'auto') return null;
-  const base = normalized.split(/[-_]/)[0];
-  const map: Record<string, string> = {
-    en: 'English',
-    es: 'Spanish',
-    fr: 'French',
-    de: 'German',
-    pt: 'Portuguese',
-    it: 'Italian',
-    ja: 'Japanese',
-    ko: 'Korean',
-    zh: 'Chinese',
-    hi: 'Hindi',
-    ar: 'Arabic',
-    ru: 'Russian',
-    nl: 'Dutch',
-    pl: 'Polish',
-    tr: 'Turkish',
-  };
-  return base ? (map[base] ?? null) : null;
-}
-
-/**
  * Generate summary using Anthropic API
  */
 export async function generateSummaryWithAnthropic(
@@ -477,16 +518,20 @@ export async function generateSummaryWithAnthropic(
   segments: TranscriptSegment[],
   outputLanguage?: string | null,
   templateId?: string | null,
-  recordingId?: string | null
+  recordingId?: string | null,
+  source?: string | null
 ): Promise<ParsedSummary> {
   const anthropic = instrumentAnthropic(new Anthropic({ apiKey: config.ANTHROPIC_API_KEY }));
 
+  // The model sees speakers counted from 1; summaryWithStoredSpeakers puts its reply back into the stored numbering.
+  const speakers = speakersForSummary(segments);
+
   // Speaker-labelled turns. Up to 100k characters this is one call; longer transcripts are summarised in
   // chunks (never truncated), see summaryGeneration.ts.
-  const turns = formatSpeakerTurns(segments);
+  const turns = formatSpeakerTurns(speakers.segments);
 
   // Get unique speakers for the prompt
-  const uniqueSpeakers = [...new Set(segments.map(s => s.speaker_label))];
+  const uniqueSpeakers = [...new Set(speakers.segments.map(s => s.speaker_label))];
 
   // One literal feature label per call site (the llm-usage source guard checks them).
   const complete: CompleteFn = async ({ kind, system, user, maxTokens }) => {
@@ -508,15 +553,17 @@ export async function generateSummaryWithAnthropic(
     };
   };
 
-  return generateSummary({
+  const parsed = await generateSummary({
     turns,
     speakers: uniqueSpeakers,
     templateId,
     languageName: languageNameForCode(outputLanguage),
     complete,
     recordingId,
+    source,
     model: config.SUMMARY_MODEL,
   });
+  return summaryWithStoredSpeakers(parsed, speakers.restore);
 }
 
 /**
@@ -595,4 +642,23 @@ async function updateStatus(recordingId: string, status: string): Promise<void> 
       updated_at: new Date().toISOString(),
     })
     .eq('id', recordingId);
+}
+
+const LONG_SILENCE_SECONDS = 120;
+
+/**
+ * The row ends 'completed', so without this nobody learns that a person recorded a whole meeting and got nothing.
+ * "Nothing" = less than one word per minute. Our own and automated accounts are left out.
+ */
+async function reportLongSilence(
+  transcript: TranscriptionResult,
+  recording: { user_id?: string | null; duration_seconds?: number | null; source?: string | null },
+  userId: string
+): Promise<void> {
+  const seconds = transcript.durationSeconds || recording.duration_seconds || 0;
+  const words = Math.max(transcript.wordCount, countSpeechUnits(transcript.fullText));
+  if (seconds < LONG_SILENCE_SECONDS || words >= seconds / 60) return;
+  const owner = recording.user_id ?? userId;
+  if (await isTestAccount(owner)) return;
+  reportRecordingFailure('LONG_NO_SPEECH', { source: recording.source, durationSeconds: seconds, stage: 'transcribing' }, owner);
 }

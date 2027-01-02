@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Schůzka v jazyce %1$s? Klepnutím jej použijete.</string>
+    <string name="meeting_language_suggest_note">Výběrem jazyka se konečný přepis zafixuje na tento jazyk a živé titulky mohou přijít o několik minut později. Pro smíšené schůzky ponechte automatické rozpoznání.</string>
+</resources>

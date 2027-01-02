@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Да получиш резюмето си сега?</string>
+    <string name="guest_notice_body">За да направим резюмето ти, качваме този запис на нашия сървър. Ако не създадеш профил до 24 часа, изтриваме записа и резюмето му. Едно безплатно резюме на телефон.</string>
+    <string name="guest_notice_accept">Качи и обобщи</string>
+    <string name="guest_sign_up_instead">Регистрирай се вместо това</string>
+    <string name="guest_making_summary">Правим резюмето ти…</string>
+    <string name="guest_summary_title">Твоето резюме</string>
+    <string name="guest_keep_button">Създай профил, за да го запазиш</string>
+    <string name="guest_keep_line">Без профил този запис и резюмето се изтриват след 24 часа.</string>
+    <string name="guest_too_short_title">Твърде кратко за резюме</string>
+    <string name="guest_too_short_line">За резюме са нужни поне %1$d секунди запис. Запиши отново и говори малко по-дълго.</string>
+    <string name="guest_failed_line">Не успяхме да направим резюмето ти. Провери връзката си и опитай отново.</string>
+    <string name="guest_try_again">Опитай отново</string>
+    <string name="guest_keep_going_hint">Продължавай: за резюме са нужни поне %1$d секунди.</string>
+</resources>

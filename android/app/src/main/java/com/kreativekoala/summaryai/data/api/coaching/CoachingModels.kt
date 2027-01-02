@@ -1,14 +1,16 @@
 package com.kreativekoala.summaryai.data.api.coaching
 
+import androidx.annotation.StringRes
 import com.google.gson.annotations.SerializedName
+import com.kreativekoala.summaryai.R
 
 /**
  * Wire types for the `/api/coaching/...` endpoints. See backend's
  * `coaching.ts` + iOS `CoachingModels.swift` for the parallel definitions.
  */
 
-enum class CoachingPersonaKey(val key: String, val displayName: String) {
-    SalesDiscovery("sales_discovery", "Sales Discovery");
+enum class CoachingPersonaKey(val key: String, @StringRes val labelRes: Int) {
+    SalesDiscovery("sales_discovery", R.string.coaching_persona_sales_discovery);
 
     companion object {
         fun fromKey(key: String?): CoachingPersonaKey =
@@ -29,14 +31,11 @@ data class CoachingClaimFreeResponse(
     @SerializedName("free_tier_credits") val freeTierCredits: Int
 )
 
-data class CoachingDebugGrantResponse(
-    val granted: Int,
-    val balance: Int
-)
-
 data class CoachingStartSessionRequest(
     @SerializedName("recording_id") val recordingId: String,
-    val persona: String
+    val persona: String,
+    /** BCP-47 language the coaching tips are written in. Null (not sent) keeps the server default. */
+    @SerializedName("output_language") val outputLanguage: String? = null
 )
 
 data class CoachingStartSessionResponse(
@@ -66,6 +65,19 @@ data class CoachingSessionMeta(
     @SerializedName("ended_at") val endedAt: String?,
     @SerializedName("insight_count") val insightCount: Int?,
     val refunded: Boolean?
+)
+
+data class CoachingLatestSessionResponse(
+    @SerializedName("session") val session: CoachingLatestSession?,
+    @SerializedName("insights") val insights: List<CoachingInsight>?
+)
+
+data class CoachingLatestSession(
+    @SerializedName("id") val id: String,
+    @SerializedName("ended_at") val endedAt: String?,
+    @SerializedName("refunded") val refunded: Boolean?,
+    /** Why the session gave nothing, when it gave nothing. */
+    @SerializedName("end_reason") val endReason: String?
 )
 
 data class CoachingEndResponse(

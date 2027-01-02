@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">I-%1$s ayisaxhunyiwe, ngakho imihlangano emisha ayivezi lapha. Yixhume futhi.</string>
+    <string name="calendar_reconnect">Xhuma futhi</string>
+    <string name="calendar_no_video_meetings">Ayikho imihlangano enesixhumanisi sevidiyoezinsukwini ezi-14 ezizayo. Imihlangano engenaso isixhumanisi ayibonisiwe.</string>
+</resources>

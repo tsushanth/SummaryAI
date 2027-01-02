@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Әрекеттер тізімі</string>
+    <string name="ui_notes">Жазбалар</string>
+    <string name="ui_loading">Жүктелуде</string>
+    <string name="ui_transcript_jump_to">%1$s өту</string>
+    <string name="ui_transcript_speaker_line">%1$s, %2$s: %3$s</string>
+    <string name="ui_speakers_label">Спикерлер</string>
+    <string name="ui_no_recordings_title">Әзірге жазбалар жоқ</string>
+    <string name="ui_no_results_title">Сәйкес жазбалар жоқ</string>
+    <string name="ui_clear_search">Іздеуді тазалау</string>
+    <string name="ui_detailed_summary">Толық түйіндеме</string>
+</resources>

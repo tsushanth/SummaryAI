@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Je samenvatting nu ophalen?</string>
+    <string name="guest_notice_body">Om je samenvatting te maken, uploaden we deze opname naar onze server. Als je binnen 24 uur geen account aanmaakt, verwijderen we de opname en de samenvatting. Eén gratis samenvatting per telefoon.</string>
+    <string name="guest_notice_accept">Uploaden en samenvatten</string>
+    <string name="guest_sign_up_instead">Liever aanmelden</string>
+    <string name="guest_making_summary">Je samenvatting wordt gemaakt…</string>
+    <string name="guest_summary_title">Je samenvatting</string>
+    <string name="guest_keep_button">Maak een account aan om hem te bewaren</string>
+    <string name="guest_keep_line">Zonder account worden deze opname en samenvatting na 24 uur verwijderd.</string>
+    <string name="guest_too_short_title">Te kort voor een samenvatting</string>
+    <string name="guest_too_short_line">Voor een samenvatting is minstens %1$d seconden opname nodig. Neem opnieuw op en praat iets langer.</string>
+    <string name="guest_failed_line">We konden je samenvatting niet maken. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="guest_try_again">Opnieuw proberen</string>
+    <string name="guest_keep_going_hint">Ga door: een samenvatting heeft minstens %1$d seconden nodig.</string>
+</resources>

@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.settings
 
+import java.util.Locale
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
@@ -29,8 +30,10 @@ import com.kreativekoala.summaryai.domain.model.User
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmSectionHeader
 import com.kreativekoala.summaryai.ui.components.MmStatusPill
+import com.kreativekoala.crosspromokit.analytics.CrossPromoEvent
 import com.kreativekoala.crosspromokit.models.AppId
 import com.kreativekoala.crosspromokit.view.CrossPromoSection
+import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +41,11 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
     onCalendarClick: () -> Unit,
     onIntegrationsClick: () -> Unit = {},
-    onSignOut: () -> Unit
+    onSignOut: () -> Unit,
+    // The sections with their own view models. Screen tests pass ones built on fakes (hiltViewModel needs a Hilt activity).
+    voiceAssistantSection: @Composable () -> Unit = { VoiceAssistantSection() },
+    attendeeRecapSection: @Composable () -> Unit = { AttendeeRecapSection() },
+    defaultTemplateSection: @Composable () -> Unit = { com.kreativekoala.summaryai.ui.intelligence.DefaultSummaryTemplateSection() },
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -47,22 +54,15 @@ fun SettingsScreen(
     var showDeleteAccountDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
 
-    val languages = remember {
-        listOf(
-            "en" to R.string.language_english,
-            "es" to R.string.language_spanish,
-            "fr" to R.string.language_french,
-            "de" to R.string.language_german,
-            "ja" to R.string.language_japanese,
-            "zh-CN" to R.string.language_chinese,
-            "ko" to R.string.language_korean,
-            "pt-BR" to R.string.language_portuguese,
-            "it" to R.string.language_italian,
-            "hi" to R.string.language_hindi
-        )
+    // Every shipped language, each shown by its own name (endonym) so a person can find theirs in any UI language.
+    // Keep in sync with xml/locales_config.xml (LocalizationParityTest covers the resource folders).
+    val languages = remember { SUPPORTED_LANGUAGE_TAGS.map { it to languageEndonym(it) } }
+    val storedTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+    val currentLocaleTag = storedTag.ifEmpty {
+        val device = Locale.getDefault()
+        matchSupportedTag(device) ?: "en"
     }
-    val currentLocaleTag = AppCompatDelegate.getApplicationLocales().toLanguageTags().ifEmpty { "en" }
-    val currentLanguageRes = languages.firstOrNull { it.first == currentLocaleTag }?.second ?: R.string.language_english
+    val currentLanguageName = languages.firstOrNull { it.first == currentLocaleTag }?.second ?: languageEndonym("en")
 
     LaunchedEffect(uiState.signedOut) {
         if (uiState.signedOut) {
@@ -96,11 +96,29 @@ fun SettingsScreen(
             uiState.user?.let { user ->
                 SettingsSection(title = stringResource(R.string.account)) {
                     AccountCard(user = user)
+                    HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                    // Google Play's own manage/cancel page; the exit question asks when the user comes back.
+                    SettingsItem(
+                        icon = Icons.Default.CreditCard,
+                        title = "Manage subscription",
+                        subtitle = "Google Play",
+                        onClick = {
+                            if (!com.kreativekoala.summaryai.feedback.SubscriptionPage.open(context)) {
+                                com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_subscription_page_unavailable)
+                                // i18n-ok: failure report, never shown
+                                com.kreativekoala.summaryai.FailureReporter.failure("subscription_page", message = "Play subscription page did not open")
+                            }
+                        },
+                        trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                    )
                 }
             }
 
             // In-meeting voice assistant on/off
-            VoiceAssistantSection()
+            voiceAssistantSection()
+
+            // Attendee recap email on/off: draws nothing unless the server switch is on for this account
+            attendeeRecapSection()
 
             // Appearance Section
             SettingsSection(title = stringResource(R.string.appearance)) {
@@ -108,17 +126,34 @@ fun SettingsScreen(
                     currentMode = uiState.themeMode,
                     onModeSelected = viewModel::setThemeMode
                 )
+                HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                // Per-user off switch for the "summary is ready" push (push/SummaryPushNotifications.kt).
+                var summaryPushOn by remember { mutableStateOf(com.kreativekoala.summaryai.push.SummaryPushNotifications.isOn(context)) }
+                SettingsItem(
+                    icon = Icons.Default.Notifications,
+                    title = stringResource(R.string.summary_push_title),
+                    onClick = {
+                        summaryPushOn = !summaryPushOn
+                        com.kreativekoala.summaryai.push.SummaryPushNotifications.setOn(context, summaryPushOn)
+                    },
+                    trailing = {
+                        Switch(checked = summaryPushOn, onCheckedChange = {
+                            summaryPushOn = it
+                            com.kreativekoala.summaryai.push.SummaryPushNotifications.setOn(context, it)
+                        })
+                    }
+                )
             }
 
             // Default summary template
-            com.kreativekoala.summaryai.ui.intelligence.DefaultSummaryTemplateSection()
+            defaultTemplateSection()
 
             // Language Section
             SettingsSection(title = stringResource(R.string.language)) {
                 SettingsItem(
                     icon = Icons.Default.Language,
                     title = stringResource(R.string.language),
-                    subtitle = stringResource(currentLanguageRes),
+                    subtitle = currentLanguageName,
                     onClick = { showLanguageDialog = true }
                 )
             }
@@ -146,8 +181,9 @@ fun SettingsScreen(
                     icon = Icons.Default.PrivacyTip,
                     title = stringResource(R.string.privacy_policy),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/privacy"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/privacy", R.string.tap_no_app_for_link, "privacy_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
@@ -156,8 +192,9 @@ fun SettingsScreen(
                     icon = Icons.Default.Description,
                     title = stringResource(R.string.terms_of_service),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/terms"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/terms", R.string.tap_no_app_for_link, "terms_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
@@ -181,7 +218,19 @@ fun SettingsScreen(
                     icon = Icons.AutoMirrored.Filled.HelpOutline,
                     title = stringResource(R.string.help_faq),
                     onClick = {
-                        // TODO: Open FAQ screen
+                        // No FAQ screen yet: say so and point at Send feedback instead of doing nothing.
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_help_unavailable)
+                    }
+                )
+                HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
+                SettingsItem(
+                    icon = Icons.Default.Feedback,
+                    title = "Send feedback",
+                    subtitle = "What is not working for you?",
+                    onClick = {
+                        if (!com.kreativekoala.summaryai.feedback.ExitFeedback.onSettingsFeedback(context)) {
+                            com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_feedback_unavailable)
+                        }
                     }
                 )
                 HorizontalDivider(modifier = Modifier.padding(start = 56.dp))
@@ -189,8 +238,9 @@ fun SettingsScreen(
                     icon = Icons.Default.Email,
                     title = stringResource(R.string.contact_us),
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://kreativekoala.llc/contact"))
-                        context.startActivity(intent)
+                        com.kreativekoala.summaryai.ui.components.TapFeedback.openLink(
+                            context, "https://kreativekoala.llc/contact", R.string.tap_no_app_for_link, "contact_link"
+                        )
                     },
                     trailing = { Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp)) }
                 )
@@ -229,7 +279,12 @@ fun SettingsScreen(
                 }
             }
 
-            CrossPromoSection(currentApp = AppId.MEETINGMIND)
+            CrossPromoSection(
+                currentApp = AppId.MEETINGMIND,
+                onPromoTapped = { app ->
+                    FirebaseAnalyticsHelper.logCrossPromoTap(CrossPromoEvent.params(AppId.MEETINGMIND, app, placement = "settings"))
+                },
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
         }
@@ -264,8 +319,8 @@ fun SettingsScreen(
                 onDismissRequest = { showLanguageDialog = false },
                 title = { Text(stringResource(R.string.language_picker_title)) },
                 text = {
-                    Column {
-                        languages.forEach { (code, nameRes) ->
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        languages.forEach { (code, languageName) ->
                             val isCurrent = currentLocaleTag == code
                             val pick = {
                                 AppCompatDelegate.setApplicationLocales(
@@ -283,7 +338,7 @@ fun SettingsScreen(
                                 RadioButton(selected = isCurrent, onClick = null)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = stringResource(nameRes),
+                                    text = languageName,
                                     style = MaterialTheme.typography.bodyLarge
                                 )
                             }
@@ -426,7 +481,7 @@ private fun AccountCard(user: User) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = stringResource(R.string.via_provider, user.provider.displayName),
+                text = stringResource(R.string.via_provider, stringResource(user.provider.labelRes)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -512,4 +567,51 @@ private fun ThemeOption(
             }
         }
     }
+}
+
+/** Languages offered in the in-app picker: the shipped resource folders. Same set as xml/locales_config.xml. */
+internal val SUPPORTED_LANGUAGE_TAGS = listOf(
+    "en", "es", "fr", "de", "ja", "zh-CN", "ko", "pt-BR", "it", "hi",
+    "ar", "id", "ms", "nl", "pl", "ru", "th", "tl", "tr", "vi",
+    "cs", "el", "fi", "hu", "ro", "sv", "uk", "pt", "zh-TW", "zh-HK",
+    "he", "da", "nb", "bg", "hr", "sk", "sl", "sr", "lt", "lv",
+    "ca", "bn", "ta", "te", "mr", "gu", "kn", "ml", "fa", "sw",
+    "af", "az", "be", "bs", "et", "eu", "gl", "hy", "is", "ka",
+    "kk", "mk", "mn", "ne", "pa", "si", "sq", "ur",
+    "zu", "my", "km", "lo", "am", "ky", "uz"
+)
+
+/**
+ * The picker entry for a device locale, or null if none fits. Chinese is split by script: Traditional (zh-Hant, or the
+ * regions TW/HK/MO) must never land on Simplified zh-CN just because the language code is "zh".
+ */
+internal fun matchSupportedTag(device: Locale): String? {
+    SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.equals(device.toLanguageTag(), ignoreCase = true) }?.let { return it }
+    if (device.language == "zh") {
+        val traditional = device.script.equals("Hant", ignoreCase = true) ||
+            (device.script.isEmpty() && device.country.uppercase() in setOf("TW", "HK", "MO"))
+        return when {
+            traditional && device.country.uppercase() in setOf("HK", "MO") -> "zh-HK" // i18n-ok: locale tag
+            traditional -> "zh-TW" // i18n-ok: locale tag
+            else -> "zh-CN" // i18n-ok: locale tag
+        }
+    }
+    // Legacy codes: Hebrew is "iw" and Norwegian "no" on older Android/Java.
+    val language = when (device.language) { "iw" -> "he"; "no" -> "nb"; else -> device.language } // i18n-ok: locale tag
+    return SUPPORTED_LANGUAGE_TAGS.firstOrNull { it == language }
+        ?: SUPPORTED_LANGUAGE_TAGS.firstOrNull { it.substringBefore('-') == language }
+}
+
+/** Chinese variants are named by script, because the system's display name ("中文 (台灣)") hides which script is used. */
+private val CHINESE_ENDONYMS = mapOf(
+    "zh-CN" to "简体中文",
+    "zh-TW" to "繁體中文（台灣）",
+    "zh-HK" to "繁體中文（香港）"
+)
+
+/** The language's own name, for example "Deutsch" or "Русский". */
+internal fun languageEndonym(tag: String): String {
+    CHINESE_ENDONYMS[tag]?.let { return it }
+    val locale = Locale.forLanguageTag(tag)
+    return locale.getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
 }

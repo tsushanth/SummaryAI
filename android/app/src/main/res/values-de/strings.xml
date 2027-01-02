@@ -172,8 +172,8 @@
     <string name="export_pdf">Als PDF exportieren</string>
     <string name="export_text">Als Text exportieren</string>
     <string name="export_markdown">Als Markdown exportieren</string>
-    <string name="service_description_recording">Nimmt Audio während Besprechungen und Telefonaten zur Transkription auf</string>
-    <string name="service_description_playback">Gibt aufgenommene Besprechungen und Telefonate im Hintergrund wieder</string>
+    <string name="service_description_recording">Nimmt Audio während Besprechungen zur Transkription auf</string>
+    <string name="service_description_playback">Gibt aufgenommene Besprechungen im Hintergrund wieder</string>
     <string name="error">Fehler</string>
     <string name="ok">OK</string>
     <string name="cancel">Abbrechen</string>
@@ -202,7 +202,6 @@
     <string name="onboarding_recording_title">Alles Aufnehmen</string>
     <string name="onboarding_recording_desc">Erfassen Sie Besprechungen, Vorlesungen, Interviews oder jedes Gespräch mit kristallklarem Audio</string>
     <string name="onboarding_transcribe_title">KI-gestützte Transkription</string>
-    <string name="onboarding_transcribe_desc">Erhalten Sie genaue Transkripte mit Sprecheridentifikation in über 120 Sprachen</string>
     <string name="onboarding_summary_title">Intelligente Zusammenfassungen</string>
     <string name="onboarding_summary_desc">KI erstellt prägnante Zusammenfassungen mit Kernpunkten und Aufgaben</string>
     <string name="onboarding_qa_title">Fragen Stellen</string>
@@ -238,5 +237,21 @@
     <string name="no_recordings_in_filter">Nichts in diesem Filter</string>
     <string name="no_recordings_in_filter_subtitle">Dazu gibt es noch keine Aufnahmen. Wählen Sie „Alle“, um alles zu sehen.</string>
     <string name="summary_no_speech">In dieser Aufnahme wurde keine Sprache erkannt, daher gibt es nichts zusammenzufassen.</string>
+    <string name="summary_no_speech_next">Achte darauf, dass das Mikrofon nicht verdeckt ist und keine andere App es nutzt. Nimm dann erneut auf oder lade eine Audiodatei hoch.</string>
     <string name="error_load_recording_failed">Diese Aufnahme konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
+
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="voice_assistant_section">Meeting-Bot</string>
+    <string name="voice_assistant_title">Sprachassistent in Meetings</string>
+    <string name="voice_assistant_hint">Wenn aktiviert, beantwortet der Meeting-Bot Fragen laut, sobald jemand „Meeting Mind, …“ sagt. Schalte ihn aus, damit der Bot still bleibt.</string>
+    <string name="voice_assistant_load_error">Diese Einstellung konnte nicht geladen werden. Prüfe deine Verbindung.</string>
+    <string name="voice_assistant_save_error">Deine Änderung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="onboarding_transcribe_desc">Erhalte präzise Transkripte mit Sprechererkennung in mehr als 30 Sprachen</string>
+    <string name="mic_warning_title">Kein Ton erkannt</string>
+    <string name="mic_warning_other_app">Eine andere App oder ein Anruf nutzt das Mikrofon, daher hat diese Aufnahme keinen Ton. Um ein Online-Meeting aufzunehmen, schicke stattdessen den Meeting Mind Notizassistenten.</string>
+    <string name="mic_warning_zero">Das Mikrofon nimmt nichts auf. Prüfe, ob es abgedeckt oder in den Datenschutzeinstellungen deines Telefons deaktiviert ist.</string>
+    <string name="calendar_auto_join_label">Jedes Meeting aus diesem Kalender aufnehmen</string>
+    <string name="calendar_next_meeting_recorded">Dein nächstes Meeting (%1$s) wird aufgenommen. Der Meeting Mind Notizassistent tritt eine Minute früher bei.</string>
+    <string name="calendar_no_upcoming_meetings">Keine Online-Meetings in den nächsten 14 Tagen. Neue werden automatisch aufgenommen.</string>
+    <string name="calendar_auto_join_failed">Automatische Aufnahme konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.</string>
 </resources>

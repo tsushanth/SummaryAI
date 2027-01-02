@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Қатысушыларға қорытындыны электрондық пошта арқылы жіберу</string>
+    <string name="attendee_recap_hint">Қосулы болса, күнтізбеңіздегі жиналыс қорытындыланғаннан кейін Meeting Mind қорытындыны және тапсырмаларды шақырылған адамдарға (15-ке дейін) электрондық пошта арқылы жібереді. Жауаптар сізге келеді, ал кез келген адам жазылудан бас тарта алады.</string>
+    <string name="attendee_recap_save_error">Өзгерісіңізді сақтау мүмкін болмады. Интернет байланысын тексеріп, қайта көріңіз.</string>
+</resources>

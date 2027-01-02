@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Nhận bản tóm tắt ngay?</string>
+    <string name="guest_notice_body">Để tạo bản tóm tắt, chúng tôi tải bản ghi âm này lên máy chủ. Nếu bạn không tạo tài khoản trong vòng 24 giờ, chúng tôi sẽ xóa bản ghi âm và bản tóm tắt của nó. Mỗi điện thoại được một bản tóm tắt miễn phí.</string>
+    <string name="guest_notice_accept">Tải lên và tóm tắt</string>
+    <string name="guest_sign_up_instead">Hoặc đăng ký</string>
+    <string name="guest_making_summary">Đang tạo bản tóm tắt…</string>
+    <string name="guest_summary_title">Bản tóm tắt của bạn</string>
+    <string name="guest_keep_button">Tạo tài khoản để giữ lại</string>
+    <string name="guest_keep_line">Nếu không có tài khoản, bản ghi âm và bản tóm tắt này sẽ bị xóa sau 24 giờ.</string>
+    <string name="guest_too_short_title">Quá ngắn để tóm tắt</string>
+    <string name="guest_too_short_line">Cần ghi âm ít nhất %1$d giây để tóm tắt. Hãy ghi âm lại và nói lâu hơn một chút.</string>
+    <string name="guest_failed_line">Chúng tôi không thể tạo bản tóm tắt. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="guest_try_again">Thử lại</string>
+    <string name="guest_keep_going_hint">Tiếp tục nói: cần ít nhất %1$d giây để tóm tắt.</string>
+</resources>

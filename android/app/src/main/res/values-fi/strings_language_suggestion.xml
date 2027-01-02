@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Kokous kielellä %1$s? Napauta ottaaksesi käyttöön.</string>
+    <string name="meeting_language_suggest_note">Kielen valinta lukitsee lopullisen litteroinnin tähän kieleen, ja reaaliaikaiset tekstitykset voivat viivästyä useita minuutteja. Käytä automaattista tunnistusta, jos kokouksessa puhutaan useita kieliä.</string>
+</resources>

@@ -16,7 +16,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.domain.model.Todo
 import com.kreativekoala.summaryai.ui.components.MmCard
@@ -36,12 +39,26 @@ fun TodosScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
+    // Load each time the screen comes to the front, not only when the view model is made: to-dos made in the
+    // background (e.g. from a recording's action items) or on another screen show up when the person comes back.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.onShown() }
+    }
+
     // Error handling
     val snackbarHostState = remember { SnackbarHostState() }
+    val errorContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
-            viewModel.clearError()
+            // A failed Save keeps the dialog open, which covers the snackbar: show the reason above it.
+            if (uiState.showAddDialog) {
+                viewModel.clearError()
+                com.kreativekoala.summaryai.ui.components.TapFeedback.show(errorContext, it)
+            } else {
+                snackbarHostState.showSnackbar(it)
+                viewModel.clearError()
+            }
         }
     }
 
@@ -103,6 +120,17 @@ fun TodosScreen(
             // Content
             if (uiState.isLoading) {
                 SkeletonCardList(count = 5, loadingDescription = stringResource(R.string.ui_loading))
+            } else if (uiState.todos.isEmpty() && uiState.loadFailed) {
+                // "Couldn't load" is not "no action items": say so and offer the retry.
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    MmEmptyState(
+                        icon = Icons.Default.CloudOff,
+                        title = stringResource(R.string.tap_todos_load_failed),
+                        message = stringResource(R.string.tap_load_failed_hint),
+                        actionLabel = stringResource(R.string.retry),
+                        onAction = viewModel::refresh
+                    )
+                }
             } else if (uiState.todos.isEmpty()) {
                 EmptyTodosContent(filter = uiState.filter)
             } else {
@@ -221,7 +249,7 @@ private fun TodoItem(
                     // Priority badge
                     if (todo.priority != TodoPriority.NONE) {
                         MmStatusPill(
-                            text = todo.priority.displayName,
+                            text = stringResource(todo.priority.labelRes),
                             container = todo.priority.color.copy(alpha = 0.2f),
                             content = todo.priority.color
                         )
@@ -343,7 +371,7 @@ private fun AddTodoDialog(
                 ) {
                     TodoPriority.values().forEach { p ->
                         MmChip(
-                            label = p.displayName,
+                            label = stringResource(p.labelRes),
                             selected = priority == p,
                             onClick = { onPriorityChange(p) }
                         )

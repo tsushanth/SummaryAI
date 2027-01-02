@@ -37,6 +37,8 @@ export type SubscriptionPurchaseV2 = {
     productId: string;
     expiryTime?: string;
     autoRenewingPlan?: { autoRenewEnabled?: boolean };
+    /** The offer the purchase was made with (none for the base plan). */
+    offerDetails?: { basePlanId?: string; offerId?: string; offerTags?: string[] };
   }>;
   startTime?: string;
   subscriptionState?:
@@ -50,6 +52,10 @@ export type SubscriptionPurchaseV2 = {
     | 'SUBSCRIPTION_STATE_EXPIRED';
   latestOrderId?: string;
   linkedPurchaseToken?: string;
+  /** Set on the purchase by the app: the hash of the account it was bought for. */
+  externalAccountIdentifiers?: { obfuscatedExternalAccountId?: string };
+  /** Present only when a Google Play licence tester bought it. */
+  testPurchase?: Record<string, never>;
   acknowledgementState?: 'ACKNOWLEDGEMENT_STATE_UNSPECIFIED' | 'ACKNOWLEDGEMENT_STATE_PENDING' | 'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED';
 };
 

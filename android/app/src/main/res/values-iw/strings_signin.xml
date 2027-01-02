@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">ההתחברות לא התקבלה (%1$s). נסו שוב.</string>
+    <string name="calendar_return_connected">%1$s מחובר.</string>
+    <string name="calendar_return_cancelled">היומן לא חובר: לא ניתנה גישה.</string>
+    <string name="calendar_return_expired">היומן לא חובר: ההתחברות לקחה יותר מדי זמן או שכבר נעשה בה שימוש. התחברו שוב.</string>
+    <string name="calendar_return_admin_approval">חשבון העבודה או הלימודים שלכם דורש אישור של מנהל מערכת עבור Meeting Mind. פנו לצוות ה-IT או התחברו עם חשבון אישי.</string>
+    <string name="calendar_return_failed">היומן לא חובר. נסו שוב בעוד כמה דקות.</string>
+    <string name="calendar_no_browser">לא נמצא דפדפן אינטרנט לפתיחת דף ההתחברות.</string>
+</resources>

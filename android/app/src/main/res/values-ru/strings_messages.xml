@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Для прослушивания нужно разрешение на использование микрофона.</string>
+    <string name="voice_heard_nothing">Я ничего не услышал.</string>
+    <string name="voice_recognition_unavailable">Распознавание речи недоступно на этом телефоне.</string>
+    <string name="voice_listening_failed">Не удалось выполнить прослушивание. Попробуйте ещё раз.</string>
+    <string name="speech_error_unavailable">Распознавание речи недоступно на этом устройстве</string>
+    <string name="coach_unlock_credits_failed">Не удалось разблокировать кредиты: %1$s</string>
+    <string name="coach_subscription_unavailable">Подписка пока недоступна. Попробуйте ещё раз через минуту.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">ផ្ញើសេចក្តីសង្ខេបទៅកន្លែងផ្សេង</string>
+    <string name="integrations_desc">បន្ទាប់ពីការប្រជុំនីមួយៗត្រូវបានដំណើរការ MeetingMind អាចផ្ញើសេចក្តីសង្ខេប និងសកម្មភាពត្រូវធ្វើទៅ Webhook, Slack ឬ Notion។ អាថ៌កំបាំងត្រូវបានរក្សាទុកដោយអ៊ិនគ្រីប ហើយនឹងមិនបង្ហាញម្តងទៀតទេ។</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_secret">អាថ៌កំបាំងសម្រាប់ចុះហត្ថលេខា (ស្រេចចិត្ត)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">URL Webhook ចូលរបស់ Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">រហស្សកូដ​ការរួមបញ្ចូល Notion</string>
+    <string name="integration_notion_database">ID មូលដ្ឋានទិន្នន័យ Notion</string>
+    <string name="integration_connected">បានភ្ជាប់</string>
+    <string name="integration_last_delivery">ការបញ្ជូនចុងក្រោយ៖ %1$s</string>
+    <string name="integration_leave_to_keep">បញ្ចូលតម្លៃថ្មីដើម្បីជំនួស</string>
+    <string name="integration_save">រក្សាទុក</string>
+    <string name="integration_test">ផ្ញើសាកល្បង</string>
+    <string name="integration_remove">លុបចេញ</string>
+    <string name="integrations_saved">បានរក្សាទុក។</string>
+    <string name="integrations_removed">បានលុបចេញ។</string>
+    <string name="integrations_test_delivered">ការសាកល្បងត្រូវបានបញ្ជូនហើយ។</string>
+    <string name="integrations_test_failed">ការសាកល្បងបរាជ័យ។</string>
+    <string name="integrations_load_failed">មិនអាចផ្ទុកការរួមបញ្ចូលបានទេ។</string>
+    <string name="integrations_save_failed">មិនអាចរក្សាទុកបានទេ។</string>
+    <string name="integrations_remove_failed">មិនអាចលុបចេញបានទេ។</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">ថតការប្រជុំ</string>
+    <string name="widget_record_label">ថត</string>
+    <string name="widget_description">ចាប់ផ្ដើមថតពីអេក្រង់ដើមរបស់អ្នក</string>
+    <string name="analytics_title">ពេលវេលានិយាយ</string>
+    <string name="analytics_questions">សំណួរ៖ %1$d</string>
+    <string name="analytics_words">ពាក្យ៖ %1$d</string>
+    <string name="analytics_longest_monologue">ការនិយាយម្នាក់ឯងវែងបំផុត៖ %1$s (%2$s)</string>
+    <string name="integration_webhook_url">URL របស់ Webhook (https)</string>
+</resources>

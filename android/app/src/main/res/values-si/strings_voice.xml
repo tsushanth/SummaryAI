@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">හඬින් එක් කරන්න හෝ අසන්න</string>
+    <string name="voice_entry_debrief">සාරාංශ විස්තරය ඇසීම</string>
+    <string name="voice_sheet_title">අත් නොගා</string>
+    <string name="voice_listening">ඇහුම්කන් දෙමින්…</string>
+    <string name="voice_working">මොහොතක්…</string>
+    <string name="voice_speaking">කථා කරමින්…</string>
+    <string name="voice_heard_label">මට ඇසුණේ</string>
+    <string name="voice_save">සුරකින්න</string>
+    <string name="voice_edit">සංස්කරණය</string>
+    <string name="voice_cancel">අවලංගු කරන්න</string>
+    <string name="voice_undo">පෙරසේ කරන්න</string>
+    <string name="voice_close">අවසන්</string>
+    <string name="voice_add_to_calendar">දින දර්ශනයට එක් කරන්න</string>
+    <string name="voice_email_this">මෙය ඊමේල් කරන්න</string>
+    <string name="voice_outward_note">ඔබේ දින දර්ශනය හෝ තැපැල් යෙදුම විවෘත කරයි. ඔබ එහි තට්ටු කරන තුරු කිසිවක් යවන්නේ නැත.</string>
+    <string name="voice_try_hint">උත්සාහ කරන්න: \"සිකුරාදා වන විට ඩෙක් එක යැවීමට ක්‍රියාමාර්ග අයිතමයක් එක් කරන්න\", \"මගේ විවෘත ක්‍රියාමාර්ග මොනවාද\", හෝ \"අයවැය අයිතමය අවසන් ලෙස සලකුණු කරන්න\".</string>
+    <string name="voice_no_calendar_app">දින දර්ශන යෙදුමක් හමු නොවීය.</string>
+    <string name="voice_no_mail_app">තැපැල් යෙදුමක් හමු නොවීය.</string>
+</resources>

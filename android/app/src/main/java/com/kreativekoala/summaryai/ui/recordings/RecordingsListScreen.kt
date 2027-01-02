@@ -1,5 +1,8 @@
 package com.kreativekoala.summaryai.ui.recordings
 
+import com.kreativekoala.summaryai.ui.components.ConfirmDeleteAudioDialog
+import com.kreativekoala.summaryai.util.LocaleDates
+import com.kreativekoala.summaryai.util.ServerTime
 import android.util.Log
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
@@ -14,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.DisposableEffect
@@ -23,6 +27,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
@@ -43,12 +48,14 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.util.serverTitle
 import com.kreativekoala.summaryai.domain.model.Recording
 import com.kreativekoala.summaryai.domain.model.RecordingStatus
 import com.kreativekoala.summaryai.ui.components.MmCard
@@ -66,7 +73,6 @@ import com.kreativekoala.summaryai.ui.theme.Green50
 import com.kreativekoala.summaryai.ui.theme.Orange50
 import com.kreativekoala.summaryai.ui.theme.RecordingRed
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
 import java.util.*
 
 private const val TAG = "RecordingsListScreen"
@@ -86,6 +92,25 @@ fun RecordingsListScreen(
     LaunchedEffect(Unit) {
         Log.i(TAG, "=== RecordingsListScreen composed ===")
     }
+
+    // Home (RatingKit-Android :update): after a new summary was seen, Play's update dialog may open here (behind the remote
+    // flag); otherwise the "Update available / What's new" card, about 1.5 s after the list shows (the module waits itself).
+    val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    LaunchedEffect(Unit) {
+        (whatsNewActivity as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
+        // Fix notice card, after the other prompts; never in a session where one of them showed (the kit enforces it).
+        whatsNewActivity?.let { com.kreativekoala.notices.Notices.maybeShow(it) }
+        kotlinx.coroutines.delay(1_500)
+        whatsNewActivity?.let {
+            // "Enjoying Meeting Mind?": stays away when the WhatsNew card or the review ask showed this session.
+            com.kreativekoala.summaryai.service.review.EnjoyPrompt.maybeShow(
+                it, com.kreativekoala.summaryai.service.review.EnjoyPrompt.PLACEMENT_HOME
+            )
+        }
+    }
+
+    // Leaving home cancels this visit's pending WhatsNew card / Play prompt, so neither lands on the next screen.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { com.kreativekoala.update.InAppUpdate.onHomeLeft() } }
 
     // Auto-refresh when tab becomes visible (ON_RESUME)
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -111,6 +136,8 @@ fun RecordingsListScreen(
     var showFolderManager by remember { mutableStateOf(false) }
     var folderManagerFocusId by remember { mutableStateOf<String?>(null) }
     var showDatePicker by remember { mutableStateOf(false) }
+    // Discard deletes audio that was never uploaded, so it asks first.
+    var discardTarget by remember { mutableStateOf<PendingUpload?>(null) }
 
     // Track if we need to scroll to top after refresh
     var shouldScrollToTop by remember { mutableStateOf(false) }
@@ -135,10 +162,17 @@ fun RecordingsListScreen(
 
     // Error handling
     val snackbarHostState = remember { SnackbarHostState() }
+    val errorContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
-            viewModel.clearError()
+            // The folder sheet covers the snackbar: a failed create/rename/delete there must still be seen.
+            if (showFolderManager) {
+                viewModel.clearError()
+                com.kreativekoala.summaryai.ui.components.TapFeedback.show(errorContext, it)
+            } else {
+                snackbarHostState.showSnackbar(it)
+                viewModel.clearError()
+            }
         }
     }
 
@@ -155,6 +189,16 @@ fun RecordingsListScreen(
         if (shouldLoadMore.value) {
             viewModel.loadMore()
         }
+    }
+
+    discardTarget?.let { target ->
+        ConfirmDeleteAudioDialog(
+            onDelete = {
+                discardTarget = null
+                viewModel.discardPendingUpload(target)
+            },
+            onKeep = { discardTarget = null }
+        )
     }
 
     organizeTarget?.let { target ->
@@ -195,10 +239,11 @@ fun RecordingsListScreen(
                 },
                 actions = {
                     // Live Caption — deaf / HoH streaming transcript entry point
+                    val liveCaptionDescription = stringResource(R.string.live_caption_entry_description)
                     IconButton(
                         onClick = onLiveCaptionClick,
                         modifier = Modifier.semantics {
-                            contentDescription = "Live Caption — turn speech around you into on-screen text"
+                            contentDescription = liveCaptionDescription
                         },
                     ) {
                         Icon(
@@ -335,7 +380,7 @@ fun RecordingsListScreen(
                 PendingUploadsBanner(
                     pending = pendingUploads,
                     onRetry = { viewModel.retryPendingUpload(it) },
-                    onDiscard = { viewModel.discardPendingUpload(it) }
+                    onDiscard = { discardTarget = it }
                 )
             }
 
@@ -348,14 +393,26 @@ fun RecordingsListScreen(
                 },
                 modifier = Modifier.weight(1f)
             ) {
-                if (uiState.isLoading && uiState.recordings.isEmpty()) {
+                val emptyKind = uiState.emptyKind
+                if (emptyKind == RecordingsEmptyKind.LOADING) {
                     SkeletonCardList(loadingDescription = stringResource(R.string.ui_loading))
-                } else if (uiState.recordings.isEmpty()) {
+                } else if (emptyKind == RecordingsEmptyKind.LOAD_FAILED) {
+                    // "Couldn't load" is not "no recordings": say so and offer the retry (pull down works too).
+                    Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+                        MmEmptyState(
+                            icon = Icons.Default.CloudOff,
+                            title = stringResource(R.string.tap_recordings_load_failed),
+                            message = stringResource(R.string.tap_load_failed_hint),
+                            actionLabel = stringResource(R.string.retry),
+                            onAction = { viewModel.refresh() }
+                        )
+                    }
+                } else if (emptyKind != RecordingsEmptyKind.NOT_EMPTY) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         EmptyRecordingsContent(
                             onStartRecording = onStartRecording,
                             // Recordings exist but the selected filter matches none
-                            isFilteredEmpty = uiState.allRecordings.isNotEmpty() || uiState.hasActiveFilter || uiState.selectedTab != RecordingsTab.ALL
+                            isFilteredEmpty = emptyKind == RecordingsEmptyKind.FILTERED_EMPTY
                         )
                     }
                 } else {
@@ -469,7 +526,7 @@ private fun RecordingCardIOS(
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = recording.title,
+                        text = serverTitle(recording.title),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -530,7 +587,7 @@ private fun RecordingCardIOS(
                         }
                     )
                     if (!isSample) DropdownMenuItem(
-                        text = { Text("Folder and tags") },
+                        text = { Text(stringResource(R.string.ui_folder_and_tags)) },
                         onClick = {
                             showMenu = false
                             onOrganize()
@@ -567,7 +624,7 @@ private fun RecordingCardIOS(
         AlertDialog(
             onDismissRequest = { showDeleteConfirmation = false },
             title = { Text(stringResource(R.string.delete_recording)) },
-            text = { Text(stringResource(R.string.delete_recording_confirm, recording.title)) },
+            text = { Text(stringResource(R.string.delete_recording_confirm, serverTitle(recording.title))) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -623,7 +680,7 @@ private fun RecordingCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = recording.title,
+                    text = serverTitle(recording.title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -662,7 +719,7 @@ private fun StatusBadge(status: RecordingStatus) {
     val (color, text) = when (status) {
         RecordingStatus.COMPLETED -> Green50 to stringResource(R.string.completed)
         RecordingStatus.FAILED -> RecordingRed to stringResource(R.string.failed)
-        else -> Orange50 to status.displayName
+        else -> Orange50 to stringResource(status.labelRes)
     }
 
     Surface(
@@ -678,27 +735,11 @@ private fun StatusBadge(status: RecordingStatus) {
     }
 }
 
-private fun formatDate(dateString: String): String {
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        val outputFormat = SimpleDateFormat("MMM d, yyyy", Locale.US)
-        val date = inputFormat.parse(dateString)
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
-    }
-}
+internal fun formatDate(dateString: String): String =
+    ServerTime.date(dateString)?.let { LocaleDates.dateMedium(it) } ?: dateString
 
-private fun formatDateIOS(dateString: String): String {
-    return try {
-        val inputFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
-        val outputFormat = SimpleDateFormat("MMM d", Locale.US)
-        val date = inputFormat.parse(dateString)
-        date?.let { outputFormat.format(it) } ?: dateString
-    } catch (e: Exception) {
-        dateString
-    }
-}
+internal fun formatDateIOS(dateString: String): String =
+    ServerTime.date(dateString)?.let { LocaleDates.monthDay(it) } ?: dateString
 
 @Composable
 private fun PendingUploadsBanner(
@@ -715,18 +756,14 @@ private fun PendingUploadsBanner(
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             Text(
-                text = if (pending.size == 1) {
-                    "1 recording didn't upload"
-                } else {
-                    "${pending.size} recordings didn't upload"
-                },
+                text = pluralStringResource(R.plurals.recordings_not_uploaded_banner, pending.size, pending.size),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onErrorContainer
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "Tap retry to upload — they're saved on your device.",
+                text = stringResource(R.string.ui_tap_retry_to_upload_they),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onErrorContainer
             )
@@ -753,10 +790,10 @@ private fun PendingUploadsBanner(
                         )
                     }
                     TextButton(onClick = { onDiscard(item) }) {
-                        Text("Discard")
+                        Text(stringResource(R.string.ui_discard))
                     }
                     TextButton(onClick = { onRetry(item) }) {
-                        Text("Retry")
+                        Text(stringResource(R.string.retry))
                     }
                 }
             }
@@ -764,10 +801,13 @@ private fun PendingUploadsBanner(
     }
 }
 
+@Composable
 private fun formatPendingDuration(seconds: Int): String {
-    if (seconds <= 0) return "—"
+    if (seconds <= 0) return "\u2014"
     val h = seconds / 3600
     val m = (seconds % 3600) / 60
     val s = seconds % 60
-    return if (h > 0) "${h}h ${m}m" else if (m > 0) "${m}m ${s}s" else "${s}s"
+    return if (h > 0) stringResource(R.string.recordings_duration_hms, h, m)
+    else if (m > 0) stringResource(R.string.recordings_duration_ms, m, s)
+    else stringResource(R.string.recordings_duration_s, s)
 }

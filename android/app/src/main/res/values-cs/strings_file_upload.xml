@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Nahrát zvukový nebo video soubor</string>
+    <string name="upload_file_too_big">Tento soubor je příliš dlouhý nebo příliš velký. Soubory mohou mít až %1$d hodiny a 2 GB.</string>
+    <string name="upload_file_unreadable">Tento soubor neobsahuje zvuk, který by šlo přečíst. Vyberte jiný soubor.</string>
+    <string name="upload_file_no_space">V tomto telefonu není dost volného místa na přípravu tohoto souboru.</string>
+</resources>

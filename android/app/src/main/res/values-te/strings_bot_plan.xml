@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">మరింత బాట్ సమయం</string>
+    <string name="bot_plan_includes">బాట్ ప్లాన్ మీకు నెలకు %1$d మీటింగ్ బాట్ నిమిషాలను ఇస్తుంది, అందులో %2$d ఉచిత నిమిషాలు కూడా ఉన్నాయి. ఉపయోగించని నిమిషాలు తర్వాతి నెలకు జోడించబడవు.</string>
+    <string name="bot_plan_still_free">మీటింగ్‌లను మీరే రికార్డ్ చేయడం, ట్రాన్స్‌క్రిప్ట్‌లు మరియు సారాంశాలు ఇది లేకపోయినా ఉచితంగానే ఉంటాయి.</string>
+    <string name="bot_plan_terms">నెలకు %1$s. మీరు Google Playలో రద్దు చేసే వరకు ప్రతి నెలా పునరుద్ధరించబడుతుంది.</string>
+    <string name="bot_plan_buy">నెలకు %1$s చొప్పున సబ్‌స్క్రైబ్ చేయండి</string>
+    <string name="bot_plan_not_now">ఇప్పుడు కాదు</string>
+    <string name="bot_plan_active">మీ బాట్ ప్లాన్ ఆన్‌లో ఉంది. ఈ నెలలో మిగిలిన బాట్ నిమిషాలు: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ఇంకా మీ చెల్లింపును ప్రాసెస్ చేస్తోంది. అది పూర్తయినప్పుడు మీకు బాట్ నిమిషాలు లభిస్తాయి.</string>
+    <string name="bot_plan_store_error">Google Play కొనుగోలును పూర్తి చేయలేకపోయింది. దయచేసి తర్వాత మళ్లీ ప్రయత్నించండి.</string>
+    <string name="bot_plan_not_confirmed">మీ కొనుగోలు Google Playలో ఉంది, కానీ మేము దానిని ఇంకా నిర్ధారించలేకపోయాము. కొన్ని నిమిషాల తర్వాత ఈ స్క్రీన్‌ను మళ్లీ తెరవండి.</string>
+    <string name="bot_plan_other_account">ఈ Google Play సబ్‌స్క్రిప్షన్ మరొక MeetingMind ఖాతాకు చెందినది.</string>
+</resources>

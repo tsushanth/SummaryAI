@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Nire zenbakia</string>
+    <string name="phone_own_title">Zure zenbaki propioa telefono-agente batekin</string>
+    <string name="phone_own_intro">Lortu zenbaki bat Estatu Batuetan edo Kanadan. Azaldu zer nahi duzun zure hitzekin, eta agente batek erantzungo ditu deiak. Dei bakoitzaren laburpena eta transkripzioa jasoko dituzu.</string>
+    <string name="phone_trial_offer">Doako proba: %1$d egun eta %2$d agente-minutu. Ez da ordainketarik behar.</string>
+    <string name="phone_number_country">Zenbakiaren herrialdea</string>
+    <string name="phone_number_area_code">Area-kodea (aukerakoa)</string>
+    <string name="phone_number_get">Lortu nire zenbakia</string>
+    <string name="phone_trial_confirm_title">Doako proba hasi?</string>
+    <string name="phone_trial_confirm_body">Zenbaki berri bat konfiguratuko da zuretzat orain. Probak %1$d egun irauten du eta %2$d agente-minutu ditu. Proba amaitzean edo minutuak agortzean, zenbakia askatu egingo da eta ezin izango da berreskuratu.</string>
+    <string name="phone_trial_start">Hasi proba</string>
+    <string name="phone_trial_status">Doako proba %1$s arte. Geratzen diren agente-minutuak: %2$d</string>
+    <string name="phone_plan_status">Geratzen diren agente-minutuak: %1$d. Geratzen diren dei-minutuak: %2$d</string>
+    <string name="phone_plan_includes">%1$d dei-minutu eta %2$d agente-minutu ditu fakturazio-aldi bakoitzean.</string>
+    <string name="phone_subscribe">Harpidetu %1$s ordainduta</string>
+    <string name="phone_trial_end">Amaitu proba</string>
+    <string name="phone_trial_end_title">Doako proba amaitu?</string>
+    <string name="phone_trial_end_body">Zure zenbakia eta agentea orain kenduko dira. Zenbakia ezin da berreskuratu. Zure aurreko deiak eta grabaketak geratuko dira.</string>
+    <string name="phone_trial_ended">Zure doako proba amaitu da. Zure aurreko deiak eta grabaketak aplikazioan geratuko dira.</string>
+    <string name="phone_number_removing">Zure zenbakia kentzen ari da.</string>
+    <string name="phone_own_number_label">Zure Meeting Mind zenbakia</string>
+    <string name="phone_number_answers_agent">Zure agenteak erantzuten ditu zenbaki honetarako deiak.</string>
+    <string name="phone_number_rings_you">Zenbaki honetarako deiak zure telefonoan jotzen du.</string>
+    <string name="phone_agent_title">Telefono-agentea</string>
+    <string name="phone_agent_prompt_label">Zer egin behar du zure agenteak?</string>
+    <string name="phone_agent_prompt_hint">Adibidez: Jaso mezu bat, eta eskatu deitzailearen izena eta atzera deitzeko zenbaki bat.</string>
+    <string name="phone_agent_language">Agenteak hitz egiten duen hizkuntza</string>
+    <string name="phone_agent_create">Sortu agentea</string>
+    <string name="phone_agent_saving">Zure agentea prestatzen. Minutu bat edo gehiago behar izan dezake.</string>
+    <string name="phone_agent_delete">Ezabatu agentea</string>
+    <string name="phone_agent_delete_title">Agente hau ezabatu?</string>
+    <string name="phone_agent_delete_body">Zure zenbakirako deiek zure telefonoan joko dute.</string>
+    <string name="phone_agent_left_out">Agenteak hitz egiten du, galderak egiten ditu eta mezuak jasotzen ditu. Zure deskribapeneko beste gauza batzuk kanpoan utzi dira.</string>
+    <string name="phone_agent_results_hint">Zure agenteak erantzundako deiak Deiak fitxan agertzen dira, transkripzioarekin.</string>
+    <string name="phone_call_answered_by_agent">Zure agenteak erantzun du</string>
+    <string name="phone_result_collected">Bildutako datuak</string>
+    <string name="phone_result_agent">Agentea</string>
+    <string name="phone_result_caller">Deitzailea</string>
+    <string name="phone_error_trial_used">Doako proba erabilita dago jada.</string>
+    <string name="phone_error_trial_full">Ez dago doako probako plazarik libre oraintxe. Begiratu berriro geroago.</string>
+    <string name="phone_error_no_number_found">Ez dago zenbakirik eskuragarri area horretan. Saiatu beste area-kode batekin.</string>
+    <string name="phone_error_number_pending">Zure zenbakia prestatzen ari da. Begiratu berriro minutu bat barru.</string>
+    <string name="phone_error_number_failed">Ezin izan da zenbakia konfiguratu. Saiatu berriro.</string>
+    <string name="phone_error_agent_failed">Ezin izan da agentea konfiguratu. Saiatu berriro.</string>
+    <string name="phone_error_agent_not_allowed">Deskribapen hau ezin da erabili. Aldatu eta saiatu berriro.</string>
+    <string name="phone_error_agent_language">Aukeratu beste hizkuntza bat agentearentzat.</string>
+    <string name="phone_error_agent_limit">Une honetan ezin da agentean aldaketa gehiago egin. Saiatu berriro geroago.</string>
+    <string name="phone_error_purchase">Oraindik ezin izan da erosketa berretsi. Ireki pantaila hau berriro minutu batzuk barru.</string>
+    <string name="phone_error_purchase_in_use">Erosketa hori beste kontu batena da.</string>
+</resources>

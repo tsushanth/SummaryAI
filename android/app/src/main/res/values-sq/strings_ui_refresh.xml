@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Veprimet</string>
+    <string name="ui_notes">Shënimet</string>
+    <string name="ui_loading">Po ngarkohet</string>
+    <string name="ui_transcript_jump_to">Kalo te %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s në %2$s: %3$s</string>
+    <string name="ui_speakers_label">Folësit</string>
+    <string name="ui_no_recordings_title">Ende pa regjistrime</string>
+    <string name="ui_no_results_title">Asnjë regjistrim që përputhet</string>
+    <string name="ui_clear_search">Pastro kërkimin</string>
+    <string name="ui_detailed_summary">Përmbledhje e detajuar</string>
+</resources>

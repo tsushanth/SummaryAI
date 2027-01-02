@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot ng pulong</string>
+    <string name="bot_push_waiting_title">Papasukin ang iyong bot</string>
+    <string name="bot_push_waiting_body">Naghihintay ang iyong Meeting Mind bot na papasukin sa %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Naghihintay ang iyong Meeting Mind bot na papasukin sa iyong pulong.</string>
+    <string name="zoom_no_passcode_warning">Walang passcode ang Zoom link na ito. Kung kailangan ito ng pulong, hindi makakasali ang bot. Kopyahin ang invite link na may passcode.</string>
+    <string name="bot_allowance_refused_body">Nagamit mo na ang mga minuto ng meeting bot ngayong buwan, kaya hindi sumali ang bot sa %1$s. Mag-upgrade para sa mas maraming oras ng bot.</string>
+    <string name="bot_allowance_warn80_body">Nagamit mo na ang 80%% ng mga minuto ng meeting bot ngayong buwan (%1$d sa %2$d). Mag-upgrade para sa mas maraming oras ng bot.</string>
+    <string name="bot_allowance_upgrade">Mag-upgrade</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">A megbeszélés nyelve %1$s? Koppintson a használatához.</string>
+    <string name="meeting_language_suggest_note">A nyelv kiválasztása a végleges átiratot erre a nyelvre rögzíti, az élő feliratok pedig több perccel késhetnek. Vegyes nyelvű megbeszéléseknél maradjon az automatikus felismerésnél.</string>
+</resources>

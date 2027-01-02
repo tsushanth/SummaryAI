@@ -42,7 +42,9 @@ data class RecordingDto(
     @SerializedName("updated_at") val updatedAt: String? = null,
     val tags: List<String>? = null,
     @SerializedName("folder_id") val folderId: String? = null,
-    @SerializedName("summary_template") val summaryTemplate: String? = null
+    @SerializedName("summary_template") val summaryTemplate: String? = null,
+    /** Set once to-dos were made from this recording's action items (automatically or by the button). */
+    @SerializedName("action_item_todos_at") val actionItemTodosAt: String? = null
 )
 
 // MARK: - Transcript
@@ -62,7 +64,10 @@ data class TranscriptSegmentDto(
     @SerializedName("start_time") val startTime: Double? = null,
     @SerializedName("end_time") val endTime: Double? = null,
     val text: String? = null,
-    val speaker: String? = null,
+    /** The server's name for the speaker: a generated "Speaker 0" (counted from 0) or a meeting participant's name. */
+    @SerializedName("speaker_label") val speakerLabel: String? = null,
+    /** 0-based; the key of `speaker_names`. */
+    @SerializedName("speaker_index") val speakerIndex: Int? = null,
     val confidence: Double? = null
 )
 
@@ -97,7 +102,11 @@ data class CreateRecordingRequest(
     val title: String,
     @SerializedName("duration_seconds") val durationSeconds: Int,
     @SerializedName("file_size_bytes") val fileSizeBytes: Long,
-    @SerializedName("content_type") val contentType: String = "audio/mp4"
+    @SerializedName("content_type") val contentType: String = "audio/mp4",
+    /** BCP-47 language the summary is written in. Null (not sent) keeps the server default. */
+    @SerializedName("output_language") val outputLanguage: String? = null,
+    /** Our own id for the recording, the same on every attempt, so that a retry keeps the row of the first attempt. */
+    @SerializedName("client_recording_id") val clientRecordingId: String? = null
 )
 
 data class CompleteUploadRequest(
@@ -106,7 +115,9 @@ data class CompleteUploadRequest(
 )
 
 data class AskQuestionRequest(
-    val question: String
+    val question: String,
+    /** BCP-47 language the answer is written in. Null (not sent) means the recording's language. */
+    @SerializedName("output_language") val outputLanguage: String? = null
 )
 
 data class UpdateSpeakerNamesRequest(
@@ -127,7 +138,9 @@ data class UpdateRecordingResponse(
 
 data class CreateRecordingResponse(
     val recording: RecordingDto,
-    val upload: UploadInfoDto
+    val upload: UploadInfoDto,
+    /** The server already has this audio: only complete-upload is left. Older servers do not send it. */
+    @SerializedName("already_uploaded") val alreadyUploaded: Boolean = false
 )
 
 data class UploadInfoDto(
@@ -173,4 +186,42 @@ data class AskQuestionResponse(
 
 data class UpdateSpeakerNamesResponse(
     val transcript: TranscriptDto
+)
+
+// MARK: - Guest first summary (2026-12-27): one recording per phone summarized before sign-up (backend routes/guest.ts)
+
+data class GuestEligibilityResponse(
+    val eligible: Boolean,
+    val reason: String? = null,
+    @SerializedName("min_seconds") val minSeconds: Int = 30
+)
+
+data class GuestCreateRequest(
+    @SerializedName("device_id") val deviceId: String,
+    val title: String,
+    @SerializedName("duration_seconds") val durationSeconds: Int,
+    @SerializedName("file_size_bytes") val fileSizeBytes: Long,
+    @SerializedName("content_type") val contentType: String = "audio/mp4",
+    @SerializedName("output_language") val outputLanguage: String? = null,
+    @SerializedName("client_recording_id") val clientRecordingId: String? = null
+)
+
+data class GuestCreateResponse(
+    @SerializedName("guest_token") val guestToken: String,
+    @SerializedName("guest_expires_at") val guestExpiresAt: String,
+    val recording: RecordingDto,
+    val upload: UploadInfoDto
+)
+
+data class GuestRecordingResponse(
+    val recording: RecordingDto,
+    val summary: SummaryDto?,
+    @SerializedName("guest_expires_at") val guestExpiresAt: String? = null,
+    /** ready | processing | too_short | no_speech | failed_upload | failed | unavailable */
+    @SerializedName("summary_status") val summaryStatus: String? = null,
+    @SerializedName("summary_min_seconds") val summaryMinSeconds: Int? = null
+)
+
+data class GuestClaimResponse(
+    val recording: RecordingDto
 )

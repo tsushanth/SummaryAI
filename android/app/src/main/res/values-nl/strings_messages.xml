@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">Er is toestemming voor de microfoon nodig om te luisteren.</string>
+    <string name="voice_heard_nothing">Ik heb niets gehoord.</string>
+    <string name="voice_recognition_unavailable">Spraakherkenning is niet beschikbaar op deze telefoon.</string>
+    <string name="voice_listening_failed">Luisteren mislukt. Probeer het opnieuw.</string>
+    <string name="speech_error_unavailable">Spraakherkenning is niet beschikbaar op dit apparaat</string>
+    <string name="coach_unlock_credits_failed">Tegoed kon niet worden ontgrendeld: %1$s</string>
+    <string name="coach_subscription_unavailable">Het abonnement is nog niet beschikbaar. Probeer het zo meteen opnieuw.</string>
+</resources>

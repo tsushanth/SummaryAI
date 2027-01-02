@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Ky regjistrim nuk u gjet.</string>
+    <string name="api_error_recording_not_transcribed">Ky regjistrim po transkriptohet ende. Ju lutem provoni përsëri pas pak.</string>
+    <string name="api_error_transcript_unavailable">Ky regjistrim nuk ka ende transkript.</string>
+    <string name="api_error_todo_not_found">Kjo detyrë nuk u gjet.</string>
+    <string name="api_error_calendar_provider_unavailable">Ky ofrues kalendari nuk është ende i disponueshëm.</string>
+    <string name="api_error_not_found">Nuk e gjetëm atë që kërkuat.</string>
+    <string name="api_error_rate_limited">Shumë kërkesa. Ju lutem prisni pak dhe provoni përsëri.</string>
+    <string name="api_error_unauthorized">Ju lutem identifikohuni përsëri për të vazhduar.</string>
+    <string name="api_error_forbidden">Nuk keni qasje në këtë.</string>
+    <string name="api_error_invalid_request">Kërkesa nuk ishte e vlefshme. Ju lutem kontrollojeni dhe provoni përsëri.</string>
+    <string name="api_error_server">Diçka shkoi keq nga ana jonë. Ju lutem provoni përsëri.</string>
+    <string name="api_error_network">Serveri nuk mund të arrihej. Kontrolloni lidhjen tuaj dhe provoni përsëri.</string>
+    <string name="calendar_demo_mode_message">Integrimi i kalendarit kërkon identifikim me Google. Ju lutem dilni dhe identifikohuni me llogarinë tuaj Google për të përdorur këtë veçori.</string>
+    <string name="server_title_call_with">Thirrje me %1$s</string>
+    <string name="server_title_call_to">Thirrje te %1$s</string>
+    <string name="server_speaker_numbered">Folësi %1$d</string>
+</resources>

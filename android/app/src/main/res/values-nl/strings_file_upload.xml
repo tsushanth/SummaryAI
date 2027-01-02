@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Een audio- of videobestand uploaden</string>
+    <string name="upload_file_too_big">Dit bestand is te lang of te groot. Bestanden mogen tot %1$d uur en 2 GB zijn.</string>
+    <string name="upload_file_unreadable">Dit bestand bevat geen geluid dat gelezen kan worden. Kies een ander bestand.</string>
+    <string name="upload_file_no_space">Er is niet genoeg vrije ruimte op deze telefoon om dit bestand voor te bereiden.</string>
+</resources>

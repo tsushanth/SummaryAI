@@ -12,10 +12,48 @@ import retrofit2.http.*
  */
 interface SummaryAIApi {
 
+    // MARK: - Push notifications (backend/src/routes/pushTokens.ts)
+
+    @POST("api/push-tokens")
+    suspend fun registerPushToken(@Body request: PushTokenRequest): Response<Unit>
+
+    @HTTP(method = "DELETE", path = "api/push-tokens", hasBody = true)
+    suspend fun deletePushToken(@Body request: PushTokenRequest): Response<Unit>
+
     // MARK: - Health
 
     @GET("health")
     suspend fun healthCheck(): Response<Unit>
+
+    // MARK: - Guest first summary (no account; X-Guest-Token proves ownership)
+
+    @GET("api/guest/eligibility")
+    suspend fun guestEligibility(@Query("device") deviceId: String): GuestEligibilityResponse
+
+    @POST("api/guest/recordings")
+    suspend fun createGuestRecording(
+        @Body request: GuestCreateRequest,
+        @Header("X-Guest-Token") token: String? = null
+    ): GuestCreateResponse
+
+    @POST("api/guest/recordings/{id}/complete-upload")
+    suspend fun completeGuestUpload(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String,
+        @Body request: CompleteUploadRequest
+    ): Response<Unit>
+
+    @GET("api/guest/recordings/{id}")
+    suspend fun getGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestRecordingResponse
+
+    @POST("api/guest/recordings/{id}/claim")
+    suspend fun claimGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestClaimResponse
 
     // MARK: - Recordings
 
@@ -242,6 +280,13 @@ interface SummaryAIApi {
     @POST("api/calendar/sync")
     suspend fun syncCalendar(): Response<Unit>
 
+    /** Switches automatic recording of this calendar's meetings on or off. */
+    @PATCH("api/calendar/connections/{provider}")
+    suspend fun setCalendarAutoJoin(
+        @Path("provider") provider: String,
+        @Body body: CalendarAutoJoinRequest
+    ): CalendarConnectionUpdateResponse
+
     // MARK: - In-meeting voice assistant (docs/VOICE_ASSISTANT.md)
 
     @GET("api/voice-assistant")
@@ -251,6 +296,16 @@ interface SummaryAIApi {
     suspend fun setVoiceAssistant(
         @Body request: VoiceAssistantRequest
     ): VoiceAssistantResponse
+
+    // MARK: - Attendee recap email (backend routes/attendeeRecap.ts; pending Google approval, server switch off)
+
+    @GET("api/attendee-recap")
+    suspend fun getAttendeeRecap(): AttendeeRecapResponse
+
+    @PUT("api/attendee-recap")
+    suspend fun setAttendeeRecap(
+        @Body request: AttendeeRecapRequest
+    ): AttendeeRecapResponse
 
     // MARK: - Integrations
 
@@ -292,37 +347,22 @@ interface SummaryAIApi {
     @DELETE("api/users/account")
     suspend fun deleteAccount(): Response<Unit>
 
-    // MARK: - Phone Verification
+    // MARK: - Phone calls
 
-    @POST("api/phone/verify/send")
-    suspend fun sendVerificationCode(
-        @Body request: SendVerificationRequest
-    ): SendVerificationResponse
+    @GET("api/phone/status")
+    suspend fun getPhoneStatus(): PhoneStatusResponse
 
-    @POST("api/phone/verify/check")
-    suspend fun checkVerificationCode(
-        @Body request: CheckVerificationRequest
-    ): CheckVerificationResponse
+    @POST("api/phone/verify/start")
+    suspend fun startPhoneVerification(@Body request: StartVerificationRequest): StartVerificationResponse
 
-    @GET("api/phone/verified")
-    suspend fun getVerifiedPhones(): VerifiedPhonesResponse
+    @GET("api/phone/verify/{id}")
+    suspend fun getPhoneVerification(@Path("id") id: String): VerificationStatusResponse
 
     @DELETE("api/phone/verified/{id}")
-    suspend fun deleteVerifiedPhone(
-        @Path("id") id: String
-    ): Response<Unit>
-
-    // MARK: - VoIP
-
-    @GET("api/phone/voip/token")
-    suspend fun getVoipToken(): VoipTokenResponse
-
-    // MARK: - Phone Calls
+    suspend fun deleteVerifiedPhone(@Path("id") id: String): Response<Unit>
 
     @POST("api/phone/calls")
-    suspend fun createCall(
-        @Body request: InitiateCallRequest
-    ): CreateCallResponse
+    suspend fun startPhoneCall(@Body request: StartCallRequest): StartCallResponse
 
     @GET("api/phone/calls")
     suspend fun getPhoneCalls(
@@ -331,24 +371,42 @@ interface SummaryAIApi {
     ): ListPhoneCallsResponse
 
     @GET("api/phone/calls/{id}")
-    suspend fun getPhoneCall(
-        @Path("id") id: String
-    ): PhoneCallResponse
-
-    @POST("api/phone/calls/{id}/record")
-    suspend fun startCallRecording(
-        @Path("id") callId: String
-    ): RecordingControlResponse
-
-    @DELETE("api/phone/calls/{id}/record")
-    suspend fun stopCallRecording(
-        @Path("id") callId: String
-    ): RecordingControlResponse
+    suspend fun getPhoneCall(@Path("id") id: String): PhoneCallResponse
 
     @POST("api/phone/calls/{id}/hangup")
-    suspend fun hangupCall(
-        @Path("id") callId: String
-    ): HangupResponse
+    suspend fun hangupCall(@Path("id") id: String): HangupResponse
+
+    @POST("api/phone/events")
+    suspend fun postPhoneEvent(@Body request: PhoneEventRequest): Response<Unit>
+
+    @POST("api/phone/profile")
+    suspend fun postPhoneProfile(@Body request: PhoneProfileRequest): Response<Unit>
+
+    // MARK: - Own number and phone agent
+
+    @GET("api/phone/plan")
+    suspend fun getPhonePlan(): PhonePlanResponse
+
+    @POST("api/phone/number")
+    suspend fun getOwnNumber(@Body request: GetNumberRequest): OwnNumberDto
+
+    @DELETE("api/phone/number")
+    suspend fun releaseOwnNumber(): ReleaseNumberResponse
+
+    @GET("api/phone/agent/languages")
+    suspend fun getAgentLanguages(): AgentLanguagesResponse
+
+    @GET("api/phone/agent")
+    suspend fun getPhoneAgent(): AgentDetailResponse
+
+    @PUT("api/phone/agent")
+    suspend fun setPhoneAgent(@Body request: SetAgentRequest): SetAgentResponse
+
+    @DELETE("api/phone/agent")
+    suspend fun deletePhoneAgent(): Response<Unit>
+
+    @POST("api/phone/subscription")
+    suspend fun confirmPhonePurchase(@Body request: PhonePurchaseRequest): PhonePurchaseResponse
 
     // MARK: - Organization (folders, tags, public share links, search)
 
@@ -395,3 +453,6 @@ interface SummaryAIApi {
     @GET("api/search")
     suspend fun searchRecordings(@Query("q") query: String, @Query("limit") limit: Int = 50): SearchResponse
 }
+
+/** A device's FCM token. Only Android sends it, so platform is fixed. */
+data class PushTokenRequest(val token: String, val platform: String = "android")

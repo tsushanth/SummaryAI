@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">Tarefas pendentes</string>
+    <string name="ui_notes">Notas</string>
+    <string name="ui_loading">Cargando</string>
+    <string name="ui_transcript_jump_to">Ir a %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s a %2$s: %3$s</string>
+    <string name="ui_speakers_label">Interlocutores</string>
+    <string name="ui_no_recordings_title">Aínda non hai gravacións</string>
+    <string name="ui_no_results_title">Non hai gravacións coincidentes</string>
+    <string name="ui_clear_search">Borrar a busca</string>
+    <string name="ui_detailed_summary">Resumo detallado</string>
+</resources>

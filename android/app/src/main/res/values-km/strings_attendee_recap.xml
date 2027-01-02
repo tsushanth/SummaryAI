@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">ផ្ញើសេចក្តីសង្ខេបទៅអ្នកចូលរួមតាមអ៊ីមែល</string>
+    <string name="attendee_recap_hint">នៅពេលបើក បន្ទាប់ពីការប្រជុំក្នុងប្រតិទិនរបស់អ្នកត្រូវបានសង្ខេប Meeting Mind នឹងផ្ញើអ៊ីមែលសេចក្តីសង្ខេប និងការងារត្រូវធ្វើទៅអ្នកដែលត្រូវបានអញ្ជើញ (រហូតដល់ 15 នាក់)។ ការឆ្លើយតបនឹងត្រូវបានផ្ញើមកអ្នក ហើយអ្នកណាក៏អាចឈប់ជាវបានដែរ។</string>
+    <string name="attendee_recap_save_error">មិនអាចរក្សាទុកការផ្លាស់ប្តូររបស់អ្នកបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Per trumpas įrašas</string>
+    <string name="recording_check_short_message">Trumpesni nei %1$d sek. įrašai neįkeliami. Tęskite, kad pridėtumėte prie šio įrašo, arba įrašykite iš naujo, kad jį pakeistumėte.</string>
+    <string name="recording_check_silent_title">Nieko negirdėjome</string>
+    <string name="recording_check_silent_message">Patikrinkite, ar niekas neuždengia mikrofono ir ar jis neišjungtas. Tęskite, kad pridėtumėte prie šio įrašo, arba įrašykite iš naujo, kad jį pakeistumėte.</string>
+    <string name="recording_check_keep_going">Tęsti</string>
+    <string name="recording_check_record_again">Įrašyti iš naujo</string>
+    <string name="recording_check_upload_anyway">Vis tiek įkelti</string>
+    <string name="delete_audio_title">Ištrinti šį garso įrašą?</string>
+    <string name="delete_audio_message">Šis įrašas neįkeltas. Ištrynus jo nebus galima atkurti.</string>
+</resources>

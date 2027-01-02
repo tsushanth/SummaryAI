@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Ηχογράφησε 30 δευτερόλεπτα οτιδήποτε, ακόμη και απλώς εσένα να μιλάς, και δες την περίληψή σου να εμφανίζεται.</string>
+    <string name="first_run_mic_note">Χρησιμοποιούμε το μικρόφωνο μόνο όταν ηχογραφείς.</string>
+    <string name="first_run_record">Πάτα για ηχογράφηση</string>
+    <string name="first_run_see_sample">Ή δες πρώτα μια σύσκεψη-δείγμα</string>
+    <string name="sample_cta_title">Τώρα δοκίμασε τη δική σου</string>
+    <string name="sample_cta_button">Ηχογράφησε τη δική σου</string>
+    <string name="sample_chat_locked">Ηχογράφησε τη δική σου σύσκεψη για να κάνεις ερωτήσεις γι\' αυτήν.</string>
+    <string name="sample_badge">Δείγμα, φανταστικό</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Η ηχογράφηση αποθηκεύτηκε σε αυτό το τηλέφωνο</string>
+    <string name="guest_saved_line">Πάρε τη σύνοψή σου τώρα. Τίποτα δεν ανεβαίνει μέχρι να πατήσεις «Λήψη σύνοψης».</string>
+    <string name="guest_get_summary">Λήψη σύνοψης</string>
+    <string name="guest_record_another">Νέα ηχογράφηση</string>
+</resources>

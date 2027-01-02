@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Ses veya video dosyası yükle</string>
+    <string name="upload_file_too_big">Bu dosya çok uzun veya çok büyük. Dosyalar en fazla %1$d saat ve 2 GB olabilir.</string>
+    <string name="upload_file_unreadable">Bu dosyada okunabilen ses yok. Lütfen başka bir dosya seç.</string>
+    <string name="upload_file_no_space">Bu dosyayı hazırlamak için bu telefonda yeterli boş alan yok.</string>
+</resources>

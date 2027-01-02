@@ -17,8 +17,11 @@ import {
   DEFAULT_SUMMARY_TEMPLATE,
   isSummaryTemplateId,
 } from '../services/summaryTemplates.js';
-import { normalizeActionItems } from '../services/summaryService.js';
+import { normalizeActionItems, summaryWithStoredSpeakers } from '../services/summaryService.js';
+import { displaySummary, speakersForSummary, type SpeakerNames } from '../lib/speakers.js';
 import { generateSummary } from '../services/summaryGeneration.js';
+import { autoCreateTodosFromActionItems, buttonTodosFromActionItems } from '../services/actionItemTodos.js';
+import { languageNameForCode, summaryLanguageCode } from '../lib/outputLanguage.js';
 import {
   completeText,
   segmentTurns,
@@ -97,12 +100,17 @@ router.put(
 async function loadOwnedRecording(recordingId: string, userId: string) {
   const { data: recording } = await supabaseAdmin
     .from('recordings')
-    .select('id, title, status, recording_type, output_language, summary_template')
+    .select('id, title, status, recording_type, output_language, summary_template, content_type, file_path, source')
     .eq('id', recordingId)
     .eq('user_id', userId)
     .single();
   if (!recording) throw Errors.notFound('Recording');
   return recording;
+}
+
+async function speakerNamesOf(recordingId: string): Promise<SpeakerNames> {
+  const { data } = await supabaseAdmin.from('transcripts').select('speaker_names').eq('recording_id', recordingId).maybeSingle();
+  return data?.speaker_names;
 }
 
 // ---------------------------------------------------------------------------
@@ -122,24 +130,27 @@ router.post(
 
     const { data: transcript } = await supabaseAdmin
       .from('transcripts')
-      .select('full_text, segments')
+      .select('full_text, segments, language')
       .eq('recording_id', recordingId)
       .maybeSingle();
     if (!transcript) throw Errors.badRequest('Recording has no transcript yet');
 
-    const segments = Array.isArray(transcript.segments) ? transcript.segments : [];
+    // Same as the first summary: the model counts speakers from 1, the stored reply from 0.
+    const shown = speakersForSummary<any>(Array.isArray(transcript.segments) ? transcript.segments : []);
+    const segments = shown.segments;
     const speakers = [...new Set(segments.map((s: any) => s.speaker_label).filter(Boolean))] as string[];
     // Same long-transcript handling as the first summary: <= 100k chars is one call, longer is map-reduce (no truncation).
     const turns: string[] = segments.length > 0 ? segmentTurns(segments) : [transcript.full_text ?? ''];
 
     let parsed;
     try {
-      parsed = await generateSummary({
+      const reply = await generateSummary({
         turns,
         speakers,
         templateId: template,
-        languageName: null,
+        languageName: languageNameForCode(summaryLanguageCode(recording, transcript.language)),
         recordingId,
+        source: recording.source,
         model: config.SUMMARY_MODEL,
         // completeText carries one 'intelligence' feature label for all calls, and does not expose stop_reason
         // (a truncated reply still fails JSON parsing and is retried once).
@@ -147,6 +158,7 @@ router.post(
           text: await completeText({ feature: 'summary', system, user, maxTokens, model: config.SUMMARY_MODEL }),
         }),
       });
+      parsed = summaryWithStoredSpeakers(reply, shown.restore);
     } catch (e) {
       console.error('regenerate-summary failed:', e);
       throw Errors.internal('Failed to generate summary');
@@ -197,6 +209,10 @@ router.post(
 
     await supabaseAdmin.from('recordings').update({ summary_template: template }).eq('id', recordingId);
 
+    // To-dos from the new action items, at most once per recording (see services/actionItemTodos.ts). Not awaited:
+    // it never throws and must not delay or fail the summary.
+    void autoCreateTodosFromActionItems(recordingId, userId);
+
     res.json({ summary: { ...stored, action_items: normalizeActionItems(stored.action_items) }, template });
   })
 );
@@ -226,11 +242,15 @@ router.post(
       .maybeSingle();
     if (!summary) throw Errors.badRequest('Recording has no summary yet');
 
-    const items = normalizeActionItems(summary.action_items);
+    const shown = displaySummary(summary, await speakerNamesOf(recordingId));
+    const items = normalizeActionItems(shown.action_items);
+    // The email follows the language the summary was written in: the chosen one, else the one transcription detected.
+    const { data: tr } = await supabaseAdmin.from('transcripts').select('language').eq('recording_id', recordingId).maybeSingle();
     const { system, user } = buildFollowUpPrompt({
+      languageCode: summaryLanguageCode(recording, tr?.language),
       title: recording.title,
-      summary: summary.summary,
-      keyPoints: Array.isArray(summary.key_points) ? summary.key_points : [],
+      summary: shown.summary,
+      keyPoints: Array.isArray(shown.key_points) ? shown.key_points : [],
       actionItems: items,
       tone: body.tone,
       recipient: body.recipient,
@@ -251,14 +271,14 @@ router.post(
 // Action items -> todos
 // ---------------------------------------------------------------------------
 
-/** Accept YYYY-MM-DD or a full ISO date; anything else (e.g. "next week") becomes null. */
-export function toIsoDueDate(value: string | null | undefined): string | null {
-  if (!value) return null;
-  if (!/^\d{4}-\d{2}-\d{2}/.test(value.trim())) return null;
-  const d = new Date(value.trim());
-  return Number.isNaN(d.getTime()) ? null : d.toISOString();
-}
+export { toIsoDueDate } from '../services/actionItemTodos.js';
 
+/**
+ * Makes to-dos from the action items unless they were already made for this recording (automatically or by an
+ * earlier press); then it returns the existing ones. Never duplicates, also after a re-summarise that reworded them: `todos` is what this call created (installed apps read its
+ * length as "added"), `skipped` the items that already were a to-do, and `recording_todos` every to-do of this
+ * recording, existing ones included. See services/actionItemTodos.ts for the rules.
+ */
 router.post(
   '/recordings/:id/action-items-to-todos',
   authenticate,
@@ -267,45 +287,18 @@ router.post(
     const recordingId = req.params.id;
     await loadOwnedRecording(recordingId, userId);
 
-    const { data: summary } = await supabaseAdmin
-      .from('summaries')
-      .select('action_items')
-      .eq('recording_id', recordingId)
-      .maybeSingle();
-    const items = normalizeActionItems(summary?.action_items);
-    if (items.length === 0) {
-      res.json({ todos: [], skipped: 0 });
-      return;
+    let result;
+    try {
+      result = await buttonTodosFromActionItems(recordingId, userId);
+    } catch (e) {
+      console.error('action-items-to-todos failed:', e);
+      throw Errors.internal('Failed to create todos');
     }
-
-    const { data: existing } = await supabaseAdmin
-      .from('todos')
-      .select('title')
-      .eq('user_id', userId)
-      .eq('recording_id', recordingId);
-    const have = new Set((existing ?? []).map((t: { title: string }) => t.title.trim().toLowerCase()));
-
-    const fresh = items.filter((i) => !have.has(i.task.toLowerCase()));
-    const rows = fresh.map((i) => ({
-      id: uuidv4(),
-      user_id: userId,
-      recording_id: recordingId,
-      title: i.task.slice(0, 500),
-      priority: i.priority,
-      assignee: i.assignee,
-      due_date: toIsoDueDate(i.due_date),
-      is_completed: false,
-    }));
-
-    if (rows.length === 0) {
-      res.json({ todos: [], skipped: items.length });
-      return;
-    }
-    const { data: todos, error } = await supabaseAdmin.from('todos').insert(rows).select();
-    if (error || !todos) throw Errors.internal('Failed to create todos');
-    res.status(201).json({
-      todos: todos.map((t: any) => ({ ...t, notes: t.description ?? null })),
-      skipped: items.length - rows.length,
+    const shape = (t: any) => ({ ...t, notes: t.description ?? null });
+    res.status(result.created.length > 0 ? 201 : 200).json({
+      todos: result.created.map(shape),
+      skipped: result.skipped,
+      recording_todos: result.all.map(shape),
     });
   })
 );
@@ -348,13 +341,15 @@ router.post(
     // 2. Retrieve, constrained to those ids (and re-checked against the owned set).
     const [{ data: summaries }, { data: transcripts }] = await Promise.all([
       supabaseAdmin.from('summaries').select('recording_id, summary, key_points').in('recording_id', ids),
-      supabaseAdmin.from('transcripts').select('recording_id, full_text').in('recording_id', ids),
+      supabaseAdmin.from('transcripts').select('recording_id, full_text, speaker_names').in('recording_id', ids),
     ]);
 
+    const names = new Map((transcripts ?? []).map((t) => [t.recording_id, t.speaker_names as SpeakerNames]));
     const chunks: Chunk[] = [];
-    for (const s of summaries ?? []) {
-      const title = titles.get(s.recording_id);
+    for (const row of summaries ?? []) {
+      const title = titles.get(row.recording_id);
       if (title === undefined) continue;
+      const s = displaySummary(row, names.get(row.recording_id));
       const kp = Array.isArray(s.key_points) ? s.key_points.join('. ') : '';
       for (const text of chunkText(`${s.summary} ${kp}`)) chunks.push({ recording_id: s.recording_id, title, text });
     }

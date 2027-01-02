@@ -7,7 +7,9 @@ import {
   connectCalendar,
   disconnectCalendar,
   syncCalendars,
+  setCalendarAutoJoin,
 } from '@/lib/api/calendar';
+import { openCalendarSignIn } from '@/lib/calendarConnect';
 import type { CalendarProvider } from '@/types/api';
 
 // Global message handler for OAuth callbacks
@@ -50,18 +52,15 @@ export function useConnectCalendar() {
     async (provider: CalendarProvider) => {
       setIsConnecting(true);
       try {
-        const { auth_url } = await connectCalendar(provider);
-
         // Open OAuth popup
         const width = 500;
         const height = 600;
         const left = window.screenX + (window.outerWidth - width) / 2;
         const top = window.screenY + (window.outerHeight - height) / 2;
 
-        const popup = window.open(
-          auth_url,
-          'calendar-oauth',
-          `width=${width},height=${height},left=${left},top=${top},popup=yes`
+        const popup = await openCalendarSignIn(
+          () => window.open('', 'calendar-oauth', `width=${width},height=${height},left=${left},top=${top},popup=yes`),
+          async () => (await connectCalendar(provider)).auth_url
         );
 
         // Cleanup function
@@ -79,13 +78,14 @@ export function useConnectCalendar() {
             cleanup();
             refresh();
 
-            // Try to close popup if still open (may fail due to COOP)
+            // Close the window only on success: on a failure it shows the reason, which the person has to read.
+            if (event.data.type !== 'calendar-connected') return;
             try {
               if (popup && !popup.closed) {
                 popup.close();
               }
             } catch {
-              // Ignore COOP errors
+              // May fail due to COOP
             }
           }
         };
@@ -199,4 +199,23 @@ export function useSyncCalendars() {
     sync,
     isSyncing,
   };
+}
+
+/** The per-calendar auto-join switch. The server answers with the updated list, which replaces the cached one. */
+export function useCalendarAutoJoin() {
+  const [isToggling, setIsToggling] = useState(false);
+  const { refresh } = useCalendarConnections();
+  const toggle = useCallback(
+    async (provider: CalendarProvider, on: boolean) => {
+      setIsToggling(true);
+      try {
+        const updated = await setCalendarAutoJoin(provider, on);
+        await refresh(updated, { revalidate: false });
+      } finally {
+        setIsToggling(false);
+      }
+    },
+    [refresh]
+  );
+  return { toggle, isToggling };
 }

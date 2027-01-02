@@ -43,8 +43,22 @@ data class CalendarConnectionDto(
     @SerializedName("provider_email") val providerEmail: String?,
     @SerializedName("sync_enabled") val syncEnabled: Boolean,
     @SerializedName("last_synced_at") val lastSyncedAt: String?,
-    @SerializedName("created_at") val createdAt: String
+    @SerializedName("created_at") val createdAt: String,
+    /** The meeting bot joins this calendar's online meetings by itself. Absent (false) on older servers. */
+    @SerializedName("auto_join") val autoJoin: Boolean? = null,
+    @SerializedName("next_recorded_meeting") val nextRecordedMeeting: NextRecordedMeetingDto? = null,
+    @SerializedName("upcoming_meetings") val upcomingMeetings: Int? = null
 )
+
+data class NextRecordedMeetingDto(
+    val id: String,
+    @SerializedName("scheduled_start") val scheduledStart: String,
+    val platform: String? = null
+)
+
+data class CalendarAutoJoinRequest(@SerializedName("auto_join") val autoJoin: Boolean)
+
+data class CalendarConnectionUpdateResponse(val connection: CalendarConnectionDto)
 
 // MARK: - API Requests
 
@@ -105,7 +119,17 @@ data class LiveCapabilitiesDto(
 data class MeetingDetailDto(
     val id: String? = null,
     @SerializedName("transcription_language") val transcriptionLanguage: String? = null,
-    @SerializedName("live_language") val liveLanguage: LiveLanguageDto? = null
+    @SerializedName("live_language") val liveLanguage: LiveLanguageDto? = null,
+    @SerializedName("bot_state") val botState: BotStateDto? = null
+)
+
+/**
+ * What the meeting bot is doing: joining, waiting_room, in_call, recording, ended or failed (with a reason [code]).
+ */
+data class BotStateDto(
+    @SerializedName("state") val state: String? = null,
+    @SerializedName("code") val code: String? = null,
+    @SerializedName("joined") val joined: Boolean? = null
 )
 
 /**

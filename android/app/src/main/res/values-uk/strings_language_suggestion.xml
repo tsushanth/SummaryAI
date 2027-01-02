@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Зустріч мовою: %1$s? Натисніть, щоб вибрати.</string>
+    <string name="meeting_language_suggest_note">Вибір мови фіксує остаточну розшифровку цією мовою, а живі субтитри можуть надходити із запізненням на кілька хвилин. Для зустрічей кількома мовами залиште автовизначення.</string>
+</resources>

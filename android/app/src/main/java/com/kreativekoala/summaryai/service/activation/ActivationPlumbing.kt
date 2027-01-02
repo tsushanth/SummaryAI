@@ -6,7 +6,18 @@ import android.os.Looper
 import android.util.Log
 import com.android.installreferrer.api.InstallReferrerClient
 import com.android.installreferrer.api.InstallReferrerStateListener
+import com.kreativekoala.summaryai.BuildConfig
+import com.kreativekoala.summaryai.data.local.TokenManager
 import com.kreativekoala.summaryai.service.FirebaseAnalyticsHelper
+import com.kreativekoala.summaryai.util.TestInstall
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import java.io.IOException
 
 private const val TAG = "Activation"
 
@@ -65,11 +76,53 @@ object ActivationBootstrap {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences(ActivationTracker.PREFS_NAME, Context.MODE_PRIVATE)
         val tracker = ActivationTracker(prefs, FirebaseActivationSink)
+        appContext = app
         Activation.install(tracker)
+        GuestFlow.init(app)
         val kind = try {
             val info = app.packageManager.getPackageInfo(app.packageName, 0)
             installKind(info.firstInstallTime, info.lastUpdateTime)
         } catch (_: Exception) { "fresh" }
         tracker.onAppStart(kind, PlayReferrerFetcher(app))
+        RecordSteps.install(
+            RecordStepReporter(prefs, BuildConfig.VERSION_NAME, TestInstall.isTest(app), ::postStep)
+        )
+    }
+
+    @Volatile private var appContext: Context? = null
+    // Built on first send (an OkHttp thread), not in Application.onCreate: the encrypted store is slow to open.
+    private val tokens: TokenManager? by lazy { appContext?.let { try { TokenManager(it) } catch (_: Exception) { null } } }
+
+    /** Signed-in users' events carry their access token so the server fills `user_id`; runs on OkHttp's thread. */
+    private val stepClient by lazy {
+        OkHttpClient.Builder().addInterceptor { chain ->
+            val header = try {
+                val t = tokens ?: return@addInterceptor chain.proceed(chain.request())
+                stepAuthHeader(t.accessToken, t.tokenExpiry, System.currentTimeMillis())
+            } catch (_: Exception) { null }
+            chain.proceed(
+                if (header == null) chain.request()
+                else chain.request().newBuilder().header("Authorization", header).build()
+            )
+        }.build()
+    }
+
+    /** Robot filtering (owner 2026-12-25): RatingKit DeviceTags as top-level keys (the route ignores keys it does not store). */
+    private fun withDeviceTags(json: String): String = try {
+        val c = appContext ?: return json
+        val o = org.json.JSONObject(json)
+        for ((k, v) in com.kreativekoala.ratingkit.DeviceTags.fields(c)) if (!o.has(k)) o.put(k, v ?: org.json.JSONObject.NULL)
+        o.toString()
+    } catch (_: Throwable) { json }
+
+    private fun postStep(json: String) {
+        val request = Request.Builder()
+            .url(BuildConfig.API_BASE_URL + "/api/activation/events")
+            .post(withDeviceTags(json).toRequestBody("application/json".toMediaType()))
+            .build()
+        stepClient.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = Unit
+            override fun onResponse(call: Call, response: Response) = response.close()
+        })
     }
 }

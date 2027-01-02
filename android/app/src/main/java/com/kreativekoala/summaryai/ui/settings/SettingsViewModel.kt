@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.settings
 
+import com.kreativekoala.summaryai.util.ApiErrors
 import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Build
@@ -120,6 +121,8 @@ class SettingsViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = {
+                    // "Why are you leaving?" (once, dismissible); the dialog sits at the app root, so the sign-out does not close it.
+                    com.kreativekoala.summaryai.feedback.ExitFeedback.onAccountDeleted(context)
                     _uiState.value = _uiState.value.copy(
                         isDeleting = false,
                         signedOut = true
@@ -128,7 +131,9 @@ class SettingsViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isDeleting = false,
-                        error = error.message
+                        // The server says why and what to do (for example cancel the web subscription first).
+                        error = ApiErrors.parse(error).message ?: ApiErrors.userMessage(context, error)
+                            ?: context.getString(com.kreativekoala.summaryai.R.string.something_went_wrong)
                     )
                 }
             )

@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.meetings
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.data.LanguageCatalog
@@ -9,7 +10,10 @@ import com.kreativekoala.summaryai.data.repository.MeetingsRepository
 import com.kreativekoala.summaryai.data.repository.TranscriptionLanguagesRepository
 import com.kreativekoala.summaryai.domain.model.CalendarConnection
 import com.kreativekoala.summaryai.domain.model.Meeting
+import com.kreativekoala.summaryai.R
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,11 +27,14 @@ data class MeetingsUiState(
     val isLoading: Boolean = false,
     val error: String? = null,
     val hasCalendarConnected: Boolean = false,
+    /** A calendar the server can no longer read until the person connects it again. */
+    val brokenCalendar: CalendarConnection? = null,
     val languageCatalog: LanguageCatalog = LanguageCatalog.FALLBACK
 )
 
 @HiltViewModel
 class MeetingsViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val meetingsRepository: MeetingsRepository,
     private val calendarRepository: CalendarRepository,
     private val languagesRepository: TranscriptionLanguagesRepository
@@ -37,19 +44,27 @@ class MeetingsViewModel @Inject constructor(
     val uiState: StateFlow<MeetingsUiState> = _uiState.asStateFlow()
 
     init {
-        loadData()
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(languageCatalog = languagesRepository.refresh())
+            val catalog = languagesRepository.refresh() // before reading the state: it changes while this waits
+            _uiState.value = _uiState.value.copy(languageCatalog = catalog)
         }
     }
+
+    /** The screen came to the front: also after connecting a calendar elsewhere, which this screen used to miss. */
+    fun onShown() = loadData(quiet = true)
 
     fun refresh() {
         loadData(triggerSync = true)
     }
 
-    private fun loadData(triggerSync: Boolean = false) {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+    private var loadedOnce = false
+    private var loading: Job? = null
+
+    /** [quiet]: what is on screen stays there while it loads, after the first time. */
+    private fun loadData(triggerSync: Boolean = false, quiet: Boolean = false) {
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = !quiet || !loadedOnce)
 
             // Load calendar connections first
             var hasCalendar = false
@@ -58,7 +73,8 @@ class MeetingsViewModel @Inject constructor(
                 hasCalendar = connections.any { it.syncEnabled }
                 _uiState.value = _uiState.value.copy(
                     calendarConnections = connections,
-                    hasCalendarConnected = hasCalendar
+                    hasCalendarConnected = hasCalendar,
+                    brokenCalendar = connections.firstOrNull { !it.syncEnabled }
                 )
             }
 
@@ -81,10 +97,11 @@ class MeetingsViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        error = error.message
+                        error = reason(error)
                     )
                 }
             )
+            loadedOnce = true
         }
     }
 
@@ -114,7 +131,7 @@ class MeetingsViewModel @Inject constructor(
                     }
                     _uiState.value = _uiState.value.copy(
                         upcomingMeetings = revertedMeetings,
-                        error = "Failed to update: ${error.message}"
+                        error = context.getString(R.string.meetings_error_update, reason(error))
                     )
                 }
             )
@@ -145,12 +162,16 @@ class MeetingsViewModel @Inject constructor(
                 onFailure = {
                     _uiState.value = _uiState.value.copy(
                         upcomingMeetings = _uiState.value.upcomingMeetings.map { if (it.id == meeting.id) meeting else it },
-                        error = "Failed to update: ${it.message}"
+                        error = context.getString(R.string.meetings_error_update, reason(it))
                     )
                 }
             )
         }
     }
+
+    /** Text for a failure in the app's language; never null, so the snackbar always shows. */
+    private fun reason(t: Throwable): String =
+        com.kreativekoala.summaryai.util.ApiErrors.userMessage(context, t) ?: context.getString(R.string.something_went_wrong)
 
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)

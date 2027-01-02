@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Fá samantektina núna?</string>
+    <string name="guest_notice_body">Til að búa til samantektina hlöðum við þessari upptöku upp á netþjóninn okkar. Ef þú stofnar ekki aðgang innan 24 klukkustunda eyðum við upptökunni og samantekt hennar. Ein ókeypis samantekt á hvern síma.</string>
+    <string name="guest_notice_accept">Hlaða upp og draga saman</string>
+    <string name="guest_sign_up_instead">Skrá mig í staðinn</string>
+    <string name="guest_making_summary">Samantektin er í vinnslu…</string>
+    <string name="guest_summary_title">Samantektin þín</string>
+    <string name="guest_keep_button">Stofnaðu aðgang til að halda henni</string>
+    <string name="guest_keep_line">Án aðgangs er þessari upptöku og samantekt eytt eftir 24 klukkustundir.</string>
+    <string name="guest_too_short_title">Of stutt fyrir samantekt</string>
+    <string name="guest_too_short_line">Samantekt þarf að minnsta kosti %1$d sekúndna upptöku. Taktu aftur upp og talaðu aðeins lengur.</string>
+    <string name="guest_failed_line">Ekki tókst að búa til samantektina. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="guest_try_again">Reyna aftur</string>
+    <string name="guest_keep_going_hint">Haltu áfram: samantekt þarf að minnsta kosti %1$d sekúndur.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Messages that were hard-coded English (live caption, voice actions, credits, subscription). -->
+<resources>
+    <string name="voice_mic_permission_needed">Microphone permission is needed to listen.</string>
+    <string name="voice_heard_nothing">I did not hear anything.</string>
+    <string name="voice_recognition_unavailable">Speech recognition is not available on this phone.</string>
+    <string name="voice_listening_failed">Listening failed. Try again.</string>
+    <string name="speech_error_unavailable">Speech recognition is not available on this device</string>
+    <string name="coach_unlock_credits_failed">Couldn\'t unlock credits: %1$s</string>
+    <string name="coach_subscription_unavailable">Subscription not available yet. Please try again in a moment.</string>
+</resources>

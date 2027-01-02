@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Last opp en lyd- eller videofil</string>
+    <string name="upload_file_too_big">Denne filen er for lang eller for stor. Filer kan være opptil %1$d timer og 2 GB.</string>
+    <string name="upload_file_unreadable">Denne filen har ingen lyd som kan leses. Velg en annen fil.</string>
+    <string name="upload_file_no_space">Det er ikke nok ledig plass på denne telefonen til å klargjøre filen.</string>
+</resources>

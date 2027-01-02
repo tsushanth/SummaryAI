@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A non-binding "meeting in your language?" suggestion on the Join Meeting screen. -->
+<resources>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">会議は%1$sですか？タップして使用します。</string>
+    <string name="meeting_language_suggest_note">言語を選ぶと最終的な文字起こしがその言語に固定され、ライブ字幕は数分遅れることがあります。複数の言語が混ざる会議では自動検出のままにしてください。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Қорытындыны қазір аласың ба?</string>
+    <string name="guest_notice_body">Қорытынды жасау үшін бұл жазбаны серверімізге жүктейміз. 24 сағат ішінде аккаунт жасамасаң, жазба мен оның қорытындысын жоямыз. Бір телефонға бір тегін қорытынды.</string>
+    <string name="guest_notice_accept">Жүктеу және қорытындылау</string>
+    <string name="guest_sign_up_instead">Оның орнына тіркелу</string>
+    <string name="guest_making_summary">Қорытынды жасалып жатыр…</string>
+    <string name="guest_summary_title">Сенің қорытындың</string>
+    <string name="guest_keep_button">Сақтау үшін аккаунт жаса</string>
+    <string name="guest_keep_line">Аккаунтсыз бұл жазба мен қорытынды 24 сағаттан кейін жойылады.</string>
+    <string name="guest_too_short_title">Қорытынды үшін тым қысқа</string>
+    <string name="guest_too_short_line">Қорытынды үшін кемінде %1$d секунд жазба қажет. Қайта жазып, сәл ұзағырақ сөйле.</string>
+    <string name="guest_failed_line">Қорытынды жасалмады. Байланысты тексеріп, қайталап көр.</string>
+    <string name="guest_try_again">Қайталау</string>
+    <string name="guest_keep_going_hint">Жалғастыр: қорытынды үшін кемінде %1$d секунд қажет.</string>
+</resources>

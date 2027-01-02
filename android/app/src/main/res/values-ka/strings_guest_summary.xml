@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">მიიღებ შეჯამებას ახლავე?</string>
+    <string name="guest_notice_body">შეჯამების შესაქმნელად ამ ჩანაწერს ჩვენს სერვერზე ავტვირთავთ. თუ 24 საათში ანგარიშს არ შექმნი, ჩანაწერს და მის შეჯამებას წავშლით. ერთი უფასო შეჯამება თითო ტელეფონზე.</string>
+    <string name="guest_notice_accept">ატვირთვა და შეჯამება</string>
+    <string name="guest_sign_up_instead">სანაცვლოდ რეგისტრაცია</string>
+    <string name="guest_making_summary">შეჯამება მზადდება…</string>
+    <string name="guest_summary_title">შენი შეჯამება</string>
+    <string name="guest_keep_button">შექმენი ანგარიში მის შესანახად</string>
+    <string name="guest_keep_line">ანგარიშის გარეშე ეს ჩანაწერი და შეჯამება 24 საათში წაიშლება.</string>
+    <string name="guest_too_short_title">შეჯამებისთვის ძალიან მოკლეა</string>
+    <string name="guest_too_short_line">შეჯამებას სჭირდება მინიმუმ %1$d წამიანი ჩანაწერი. ჩაიწერე ხელახლა და ცოტა უფრო დიდხანს ილაპარაკე.</string>
+    <string name="guest_failed_line">შეჯამების შექმნა ვერ მოხერხდა. შეამოწმე კავშირი და სცადე ხელახლა.</string>
+    <string name="guest_try_again">ხელახლა ცდა</string>
+    <string name="guest_keep_going_hint">განაგრძე: შეჯამებას სჭირდება მინიმუმ %1$d წამი.</string>
+</resources>

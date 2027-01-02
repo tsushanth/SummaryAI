@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Прикачи аудио или видео датотека</string>
+    <string name="upload_file_too_big">Оваа датотека е предолга или преголема. Датотеките може да бидат до %1$d часа и 2 GB.</string>
+    <string name="upload_file_unreadable">Оваа датотека нема звук што може да се прочита. Изберете друга датотека.</string>
+    <string name="upload_file_no_space">Нема доволно слободен простор на овој телефон за да се подготви датотеката.</string>
+</resources>

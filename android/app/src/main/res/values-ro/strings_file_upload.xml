@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Încarcă un fișier audio sau video</string>
+    <string name="upload_file_too_big">Acest fișier este prea lung sau prea mare. Fișierele pot avea până la %1$d ore și 2 GB.</string>
+    <string name="upload_file_unreadable">Acest fișier nu are sunet care poate fi citit. Alege alt fișier.</string>
+    <string name="upload_file_no_space">Nu există suficient spațiu liber pe acest telefon pentru a pregăti fișierul.</string>
+</resources>

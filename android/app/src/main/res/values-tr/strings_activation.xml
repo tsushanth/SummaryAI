@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- wave2: machine-translated, needs native review -->
+    <string name="first_run_prompt">Herhangi bir şeyi 30 saniye kaydet, sadece konuşman bile olur, ve özetinin belirmesini izle.</string>
+    <string name="first_run_mic_note">Mikrofonu yalnızca kayıt yaparken kullanırız.</string>
+    <string name="first_run_record">Kaydetmek için dokun</string>
+    <string name="first_run_see_sample">Ya da önce örnek bir toplantıya bak</string>
+    <string name="sample_cta_title">Şimdi sıra sende</string>
+    <string name="sample_cta_button">Kendi kaydını yap</string>
+    <string name="sample_chat_locked">Toplantı hakkında soru sormak için kendi toplantını kaydet.</string>
+    <string name="sample_badge">Örnek, kurgusal</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Kayıt bu telefona kaydedildi</string>
+    <string name="guest_saved_line">Özetini şimdi al. “Özeti al” düğmesine dokunana kadar hiçbir şey yüklenmez.</string>
+    <string name="guest_get_summary">Özeti al</string>
+    <string name="guest_record_another">Yeni kayıt yap</string>
+</resources>

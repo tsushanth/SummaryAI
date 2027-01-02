@@ -11,7 +11,8 @@
     <string name="meeting_language_switch_unavailable">Esta reunión no puede cambiar de idioma mientras está en vivo</string>
     <string name="meeting_language_switch_failed">No se pudo cambiar el idioma. Inténtalo de nuevo.</string>
     <string name="meeting_language_hint_auto_english_live">La detección automática encuentra el idioma para la transcripción final. Los subtítulos en vivo siguen en inglés salvo que elijas un idioma.</string>
-    <string name="meeting_language_hint_delayed">Los subtítulos en vivo en este idioma pueden llegar con %1$s minutos de retraso. La transcripción final no se ve afectada.</string>
+    <!-- wave3: machine-translated, needs native review -->
+    <string name="meeting_language_hint_delayed">Los subtítulos en vivo en este idioma pueden llegar con %1$s minutos de retraso. La transcripción final también usa este idioma, así que mantén la detección automática en reuniones con varios idiomas.</string>
     <string name="meeting_language_reason_fixed">El idioma en vivo se fijó cuando el bot se unió y no se puede cambiar durante esta reunión.</string>
     <string name="meeting_language_reason_not_live">El idioma solo se puede cambiar mientras el bot está en la reunión.</string>
     <string name="meeting_language_switch_not_live">El bot no está en la reunión ahora, así que no se puede cambiar el idioma.</string>

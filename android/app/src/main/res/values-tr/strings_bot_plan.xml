@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Daha fazla bot süresi</string>
+    <string name="bot_plan_includes">Bot planı sana ayda %1$d dakika toplantı botu süresi verir, buna %2$d ücretsiz dakika da dahildir. Kullanılmayan dakikalar sonraki aya devretmez.</string>
+    <string name="bot_plan_still_free">Toplantıları kendin kaydetmek, transkriptler ve özetler plansız da ücretsiz kalır.</string>
+    <string name="bot_plan_terms">Ayda %1$s. Google Play üzerinden iptal edene kadar her ay yenilenir.</string>
+    <string name="bot_plan_buy">Ayda %1$s karşılığında abone ol</string>
+    <string name="bot_plan_not_now">Şimdi değil</string>
+    <string name="bot_plan_active">Bot planın açık. Bu ay kalan bot dakikası: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ödemeni hâlâ işliyor. Ödeme tamamlanınca bot dakikaların eklenir.</string>
+    <string name="bot_plan_store_error">Google Play satın alma işlemini tamamlayamadı. Daha sonra tekrar dene.</string>
+    <string name="bot_plan_not_confirmed">Satın alma işlemin Google Play tarafında var ama henüz doğrulayamadık. Birkaç dakika sonra bu ekranı tekrar aç.</string>
+    <string name="bot_plan_other_account">Bu Google Play aboneliği başka bir MeetingMind hesabına ait.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เปิดลิงก์นี้ได้</string>
+    <string name="tap_help_unavailable">หน้าความช่วยเหลือยังไม่พร้อมใช้งาน แตะส่งความคิดเห็นเพื่อถามอะไรก็ได้กับเรา</string>
+    <string name="tap_feedback_unavailable">ตอนนี้ไม่สามารถเปิดแบบฟอร์มความคิดเห็นได้ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="tap_subscription_page_unavailable">เปิด Google Play ไม่ได้ เปิดแอป Play Store เพื่อจัดการการสมัครสมาชิกของคุณ</string>
+    <string name="tap_mic_blocked">การเข้าถึงไมโครโฟนของ Meeting Mind ปิดอยู่ อนุญาตในการตั้งค่าเพื่อบันทึกเสียง</string>
+    <string name="tap_no_file_picker">ไม่มีแอปในโทรศัพท์เครื่องนี้ที่เลือกไฟล์ได้</string>
+    <string name="tap_playback_failed">เล่นเสียงไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="tap_recordings_load_failed">โหลดการบันทึกของคุณไม่ได้</string>
+    <string name="tap_todos_load_failed">โหลดรายการที่ต้องทำของคุณไม่ได้</string>
+    <string name="tap_search_failed">ตอนนี้ค้นหาไม่ได้</string>
+    <string name="tap_load_failed_hint">ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="tap_finish_recording_first">โปรดบันทึกเสียงปัจจุบันให้เสร็จก่อน แล้วลองอัปโหลดอีกครั้ง</string>
+    <string name="tap_favorite_failed">อัปเดตรายการโปรดไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+</resources>

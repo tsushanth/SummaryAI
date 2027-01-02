@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Ամփոփումն ուղարկել մասնակիցներին էլ․ փոստով</string>
+    <string name="attendee_recap_hint">Երբ միացված է, օրացույցից հանդիպման ամփոփումից հետո Meeting Mind-ը ամփոփումը և առաջադրանքները էլ. փոստով ուղարկում է հրավիրված անձանց (մինչև 15)։ Պատասխանները գալիս են ձեզ, և յուրաքանչյուրը կարող է հրաժարվել բաժանորդագրությունից։</string>
+    <string name="attendee_recap_save_error">Չհաջողվեց պահել փոփոխությունը։ Ստուգեք կապը և նորից փորձեք։</string>
+</resources>

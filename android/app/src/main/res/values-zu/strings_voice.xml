@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Engeza noma buza ngezwi</string>
+    <string name="voice_entry_debrief">Lalela ukubuyekeza</string>
+    <string name="voice_sheet_title">Ngaphandle kwezandla</string>
+    <string name="voice_listening">Iyalalela…</string>
+    <string name="voice_working">Linda kancane…</string>
+    <string name="voice_speaking">Iyakhuluma…</string>
+    <string name="voice_heard_label">Ngizwe ukuthi</string>
+    <string name="voice_save">Gcina</string>
+    <string name="voice_edit">Hlela</string>
+    <string name="voice_cancel">Khansela</string>
+    <string name="voice_undo">Hlehlisa</string>
+    <string name="voice_close">Kwenziwe</string>
+    <string name="voice_add_to_calendar">Engeza kukhalenda</string>
+    <string name="voice_email_this">Thumela lokhu nge-imeyili</string>
+    <string name="voice_outward_note">Kuvula ikhalenda lakho noma i-app yeposi. Akukho okuthunyelwayo kuze kube uthinta lapho.</string>
+    <string name="voice_try_hint">Zama: \"engeza into yokwenziwa yokuthumela i-deck ngoLwesihlanu\", \"yiziphi izinto engizivulile\", noma \"maka into yebhajethi njengenziwe\".</string>
+    <string name="voice_no_calendar_app">Ayikho i-app yekhalenda etholakele.</string>
+    <string name="voice_no_mail_app">Ayikho i-app yeposi etholakele.</string>
+</resources>

@@ -1,5 +1,7 @@
 package com.kreativekoala.summaryai.ui.recordings.share
 
+import com.kreativekoala.summaryai.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -46,11 +48,7 @@ fun EditSpeakerNamesSheet(
         val initial = mutableStateMapOf<String, String>()
         transcript.speakerNames?.forEach { (k, v) -> initial[k] = v }
         transcript.segments.forEach { seg ->
-            seg.speaker?.let { label ->
-                Regex("""\d+""").find(label)?.value?.let { key ->
-                    if (key !in initial) initial[key] = ""
-                }
-            }
+            speakerKey(seg)?.let { key -> if (key !in initial) initial[key] = "" }
         }
         if (initial.isEmpty()) {
             for (i in 0 until 2) initial[i.toString()] = "" // default 2 slots
@@ -75,11 +73,11 @@ fun EditSpeakerNamesSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Rename Speakers",
+                    text = stringResource(R.string.ui_rename_speakers),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Row {
-                    TextButton(onClick = onDismiss, enabled = !isSaving) { Text("Cancel") }
+                    TextButton(onClick = onDismiss, enabled = !isSaving) { Text(stringResource(R.string.cancel)) }
                     TextButton(
                         onClick = {
                             isSaving = true
@@ -92,7 +90,7 @@ fun EditSpeakerNamesSheet(
                             onSave(filtered)
                         },
                         enabled = !isSaving
-                    ) { Text(if (isSaving) "Saving…" else "Save") }
+                    ) { Text(stringResource(if (isSaving) R.string.speaker_edit_saving else R.string.save)) }
                 }
             }
             HorizontalDivider()
@@ -102,12 +100,15 @@ fun EditSpeakerNamesSheet(
                     .verticalScroll(rememberScrollState())
             ) {
                 sortedKeys.forEach { key ->
+                    val participant = participantName(transcript.segments, key)
                     Row(
                         Modifier.fillMaxWidth().padding(vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Speaker $key",
+                            // A meeting participant is known by name; everyone else by a number counted from 1.
+                            text = participant
+                                ?: stringResource(R.string.speaker_edit_row_label, speakerNumber(key)),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.width(96.dp)
@@ -116,7 +117,7 @@ fun EditSpeakerNamesSheet(
                         OutlinedTextField(
                             value = draft[key].orEmpty(),
                             onValueChange = { draft[key] = it },
-                            placeholder = { Text("Name (optional)") },
+                            placeholder = { Text(stringResource(R.string.ui_name_optional)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 capitalization = KeyboardCapitalization.Words,
@@ -128,7 +129,7 @@ fun EditSpeakerNamesSheet(
                 }
                 Spacer(Modifier.padding(top = 8.dp))
                 Text(
-                    text = "Names replace “Speaker 0”, “Speaker 1”, etc. in the transcript, summary, and shared exports. Leave blank to keep the default.",
+                    text = stringResource(R.string.ui_names_replace_speaker_0_speaker),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

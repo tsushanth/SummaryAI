@@ -1,11 +1,13 @@
 import { Suspense } from 'react';
 import { GoogleSignIn } from '@/components/auth/GoogleSignIn';
 import { EmailAuthSection } from '@/components/auth/EmailAuthSection';
+import { AuthErrorNotice } from '@/components/auth/AuthErrorNotice';
 import { ActivationBeacon } from '@/components/ActivationBeacon';
 import { ActivationAuthWatch } from '@/components/auth/ActivationAuthWatch';
 import { RibbonMark } from '@/components/ui/ribbon-mark';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 
 export default function AuthPage() {
   return (
@@ -25,6 +27,7 @@ export default function AuthPage() {
               </div>
             }
           >
+            <AuthErrorNotice />
             <ActivationAuthWatch>
             <GoogleSignIn />
             <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-muted-foreground" aria-hidden="true">
@@ -51,6 +54,7 @@ export default function AuthPage() {
       <Link href="/" className="flex min-h-[44px] items-center rounded-sm text-sm text-muted-foreground hover:text-foreground">
         Back to home
       </Link>
+      <CloudflareBeacon />
     </main>
   );
 }

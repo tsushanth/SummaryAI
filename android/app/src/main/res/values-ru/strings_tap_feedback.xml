@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">На этом телефоне нет приложения, которое может открыть эту ссылку.</string>
+    <string name="tap_help_unavailable">Страницы справки ещё не готовы. Нажмите «Отправить отзыв», чтобы задать нам любой вопрос.</string>
+    <string name="tap_feedback_unavailable">Сейчас не удаётся открыть форму отзыва. Повторите попытку позже.</string>
+    <string name="tap_subscription_page_unavailable">Не удалось открыть Google Play. Откройте приложение Play Store, чтобы управлять подпиской.</string>
+    <string name="tap_mic_blocked">Доступ к микрофону для Meeting Mind отключён. Разрешите его в настройках, чтобы вести запись.</string>
+    <string name="tap_no_file_picker">На этом телефоне нет приложения, которое может выбрать файл.</string>
+    <string name="tap_playback_failed">Не удалось воспроизвести аудио. Проверьте подключение и повторите попытку.</string>
+    <string name="tap_recordings_load_failed">Не удалось загрузить записи</string>
+    <string name="tap_todos_load_failed">Не удалось загрузить задачи</string>
+    <string name="tap_search_failed">Сейчас не удаётся выполнить поиск</string>
+    <string name="tap_load_failed_hint">Проверьте подключение и повторите попытку.</string>
+    <string name="tap_finish_recording_first">Сначала завершите текущую запись, затем повторите загрузку.</string>
+    <string name="tap_favorite_failed">Не удалось обновить избранное. Проверьте подключение и повторите попытку.</string>
+</resources>

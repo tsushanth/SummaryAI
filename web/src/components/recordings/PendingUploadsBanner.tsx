@@ -50,8 +50,8 @@ export function PendingUploadsBanner() {
     try {
       await uploadWithPersistence(createIndexedDbStore(), item, {
         create: async (req) => {
-          const { recording, upload_info } = await createRecording(req);
-          return { recordingId: recording.id, uploadInfo: upload_info };
+          const { recording, upload_info, already_uploaded } = await createRecording(req);
+          return { recordingId: recording.id, uploadInfo: upload_info, alreadyUploaded: already_uploaded };
         },
         upload: (info, blob, onProgress) =>
           uploadAudio(info, new File([blob], item.fileName, { type: item.contentType }), onProgress),

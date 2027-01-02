@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Takim në %1$s? Prekni për ta përdorur.</string>
+    <string name="meeting_language_suggest_note">Zgjedhja e një gjuhe e fikson transkriptin përfundimtar në atë gjuhë, dhe titrat live mund të vonojnë disa minuta. Mbajeni Zbulimin automatik për takimet me gjuhë të përziera.</string>
+</resources>
