@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">لا يوجد تطبيق على هذا الهاتف يمكنه فتح هذا الرابط.</string>
+    <string name="tap_help_unavailable">صفحات المساعدة غير جاهزة بعد. اضغط على إرسال ملاحظات لتسألنا عن أي شيء.</string>
+    <string name="tap_feedback_unavailable">لا يمكن فتح نموذج الملاحظات الآن. يرجى المحاولة مرة أخرى لاحقًا.</string>
+    <string name="tap_subscription_page_unavailable">تعذّر فتح Google Play. افتح تطبيق Play Store لإدارة اشتراكك.</string>
+    <string name="tap_mic_blocked">الوصول إلى الميكروفون متوقف لتطبيق Meeting Mind. اسمح به من الإعدادات لتتمكن من التسجيل.</string>
+    <string name="tap_no_file_picker">لا يوجد تطبيق على هذا الهاتف يمكنه اختيار ملف.</string>
+    <string name="tap_playback_failed">تعذّر تشغيل الصوت. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="tap_recordings_load_failed">تعذّر تحميل تسجيلاتك</string>
+    <string name="tap_todos_load_failed">تعذّر تحميل عناصر المهام الخاصة بك</string>
+    <string name="tap_search_failed">تعذّر البحث الآن</string>
+    <string name="tap_load_failed_hint">تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="tap_finish_recording_first">أنهِ التسجيل الحالي أولًا، ثم حاول الرفع مرة أخرى.</string>
+    <string name="tap_favorite_failed">تعذّر تحديث المفضلة. تحقق من اتصالك وحاول مرة أخرى.</string>
+</resources>

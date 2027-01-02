@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Isikhathi esiningi sebhothi</string>
+    <string name="bot_plan_includes">Uhlelo lwebhothi lukunika amaminithi ebhothi yomhlangano ngenyanga: %1$d, kufaka phakathi amahhala: %2$d. Amaminithi angasetshenzisiwe awadluliselwa.</string>
+    <string name="bot_plan_still_free">Ukurekhoda imihlangano ngokwakho, imibhalo yemihlangano nezifinyezo kuhlala kumahhala ngaphandle kwalo.</string>
+    <string name="bot_plan_terms">%1$s ngenyanga. Livuselelwa njalo ngenyanga kuze kube uyalikhansela ku-Google Play.</string>
+    <string name="bot_plan_buy">Bhalisela ngo-%1$s ngenyanga</string>
+    <string name="bot_plan_not_now">Hhayi manje</string>
+    <string name="bot_plan_active">Uhlelo lwakho lwebhothi luvuliwe. Amaminithi ebhothi asele kule nyanga: %1$d.</string>
+    <string name="bot_plan_pending">I-Google Play isacubungula inkokhelo yakho. Uzothola amaminithi ebhothi lapho idlula.</string>
+    <string name="bot_plan_store_error">I-Google Play ayikwazanga ukuqedela ukuthenga. Zama futhi kamuva.</string>
+    <string name="bot_plan_not_confirmed">I-Google Play inakho ukuthenga kwakho, kodwa asikakwazi ukukuqinisekisa. Vula lesi sikrini futhi emva kwemizuzu embalwa.</string>
+    <string name="bot_plan_other_account">Lokhu kubhalisela kwe-Google Play kungokwe-akhawunti ye-MeetingMind ehlukile.</string>
+</resources>

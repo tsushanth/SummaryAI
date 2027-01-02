@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">%1$s භාෂාවෙන් රැස්වීමක්ද? භාවිතා කිරීමට තට්ටු කරන්න.</string>
+    <string name="meeting_language_suggest_note">භාෂාවක් තේරීමෙන් අවසන් පිටපත ඒ භාෂාවට සවි වන අතර, සජීවී සිරස්තල මිනිත්තු කිහිපයක් ප්‍රමාද විය හැක. මිශ්‍ර භාෂා රැස්වීම් සඳහා ස්වයං හඳුනාගැනීම තබා ගන්න.</string>
+</resources>

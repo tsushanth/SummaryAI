@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">My nommer</string>
+    <string name="phone_own_title">Jou eie nommer met \'n foonagent</string>
+    <string name="phone_own_intro">Kry \'n nommer in die Verenigde State of Kanada. Beskryf in jou eie woorde wat jy wil hê, en \'n agent beantwoord die oproepe. Jy kry \'n opsomming en transkripsie van elke oproep.</string>
+    <string name="phone_trial_offer">Gratis proeftydperk: %1$d dae met %2$d agentminute. Geen betaling nodig nie.</string>
+    <string name="phone_number_country">Land van die nommer</string>
+    <string name="phone_number_area_code">Areakode (opsioneel)</string>
+    <string name="phone_number_get">Kry my nommer</string>
+    <string name="phone_trial_confirm_title">Begin jou gratis proeftydperk?</string>
+    <string name="phone_trial_confirm_body">\'n Nuwe nommer word nou vir jou opgestel. Die proeftydperk duur %1$d dae en sluit %2$d agentminute in. Wanneer die proeftydperk eindig of die minute opgebruik is, word die nommer vrygestel en kan dit nie herwin word nie.</string>
+    <string name="phone_trial_start">Begin proeftydperk</string>
+    <string name="phone_trial_status">Gratis proeftydperk tot %1$s. Agentminute oor: %2$d</string>
+    <string name="phone_plan_status">Agentminute oor: %1$d. Oproepminute oor: %2$d</string>
+    <string name="phone_plan_includes">Sluit %1$d oproepminute en %2$d agentminute in elke faktureringstydperk in.</string>
+    <string name="phone_subscribe">Teken in vir %1$s</string>
+    <string name="phone_trial_end">Beëindig proeftydperk</string>
+    <string name="phone_trial_end_title">Beëindig die gratis proeftydperk?</string>
+    <string name="phone_trial_end_body">Jou nommer en agent word nou verwyder. Die nommer kan nie herwin word nie. Jou vorige oproepe en opnames bly behoue.</string>
+    <string name="phone_trial_ended">Jou gratis proeftydperk het geëindig. Jou vorige oproepe en opnames bly in die app.</string>
+    <string name="phone_number_removing">Jou nommer word verwyder.</string>
+    <string name="phone_own_number_label">Jou Meeting Mind-nommer</string>
+    <string name="phone_number_answers_agent">Jou agent beantwoord oproepe na hierdie nommer.</string>
+    <string name="phone_number_rings_you">Oproepe na hierdie nommer lui op jou foon.</string>
+    <string name="phone_agent_title">Foonagent</string>
+    <string name="phone_agent_prompt_label">Wat moet jou agent doen?</string>
+    <string name="phone_agent_prompt_hint">Byvoorbeeld: Neem \'n boodskap, en vra die bellers se naam en \'n nommer om terug te bel.</string>
+    <string name="phone_agent_language">Taal wat die agent praat</string>
+    <string name="phone_agent_create">Skep agent</string>
+    <string name="phone_agent_saving">Jou agent word opgestel. Dit kan \'n minuut of langer neem.</string>
+    <string name="phone_agent_delete">Vee agent uit</string>
+    <string name="phone_agent_delete_title">Vee hierdie agent uit?</string>
+    <string name="phone_agent_delete_body">Oproepe na jou nommer sal eerder op jou foon lui.</string>
+    <string name="phone_agent_left_out">Die agent praat, vra vrae en neem boodskappe. Ander dinge in jou beskrywing is uitgelaat.</string>
+    <string name="phone_agent_results_hint">Oproepe wat deur jou agent beantwoord is, verskyn met hul transkripsie in die Oproepe-oortjie.</string>
+    <string name="phone_call_answered_by_agent">Beantwoord deur jou agent</string>
+    <string name="phone_result_collected">Ingesamelde besonderhede</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Bellers</string>
+    <string name="phone_error_trial_used">Die gratis proeftydperk is reeds gebruik.</string>
+    <string name="phone_error_trial_full">Geen gratis proefplek is tans oop nie. Kyk asseblief later weer.</string>
+    <string name="phone_error_no_number_found">Geen nommer is in daardie area beskikbaar nie. Probeer \'n ander areakode.</string>
+    <string name="phone_error_number_pending">Jou nommer word opgestel. Kyk oor \'n minuut weer.</string>
+    <string name="phone_error_number_failed">Die nommer kon nie opgestel word nie. Probeer weer.</string>
+    <string name="phone_error_agent_failed">Die agent kon nie opgestel word nie. Probeer weer.</string>
+    <string name="phone_error_agent_not_allowed">Hierdie beskrywing kan nie gebruik word nie. Verander dit en probeer weer.</string>
+    <string name="phone_error_agent_language">Kies \'n ander taal vir die agent.</string>
+    <string name="phone_error_agent_limit">Geen verdere agentwysigings is op die oomblik moontlik nie. Probeer later weer.</string>
+    <string name="phone_error_purchase">Die aankoop kon nog nie bevestig word nie. Maak hierdie skerm oor \'n paar minute weer oop.</string>
+    <string name="phone_error_purchase_in_use">Daardie aankoop behoort aan \'n ander rekening.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">เพิ่มเวลาบอท</string>
+    <string name="bot_plan_includes">แพ็กเกจบอทให้เวลาบอทประชุม %1$d นาทีต่อเดือน รวมถึง %2$d นาทีที่ใช้ฟรี นาทีที่ไม่ได้ใช้จะไม่ถูกสะสมไปเดือนถัดไป</string>
+    <string name="bot_plan_still_free">การบันทึกการประชุมด้วยตัวเอง การถอดเสียง และสรุปยังใช้ได้ฟรีโดยไม่ต้องมีแพ็กเกจนี้</string>
+    <string name="bot_plan_terms">%1$s ต่อเดือน ต่ออายุทุกเดือนจนกว่าคุณจะยกเลิกใน Google Play</string>
+    <string name="bot_plan_buy">สมัครในราคา %1$s ต่อเดือน</string>
+    <string name="bot_plan_not_now">ไว้ภายหลัง</string>
+    <string name="bot_plan_active">แพ็กเกจบอทของคุณเปิดใช้งานอยู่ เวลาบอทที่เหลือในเดือนนี้: %1$d นาที</string>
+    <string name="bot_plan_pending">Google Play ยังประมวลผลการชำระเงินของคุณอยู่ คุณจะได้รับเวลาบอทเมื่อการชำระเงินสำเร็จ</string>
+    <string name="bot_plan_store_error">Google Play ทำรายการซื้อไม่สำเร็จ โปรดลองอีกครั้งในภายหลัง</string>
+    <string name="bot_plan_not_confirmed">Google Play ได้รับรายการซื้อของคุณแล้ว แต่เรายังยืนยันไม่ได้ โปรดเปิดหน้าจอนี้อีกครั้งในอีกสักครู่</string>
+    <string name="bot_plan_other_account">การสมัครสมาชิก Google Play นี้เป็นของบัญชี MeetingMind อื่น</string>
+</resources>

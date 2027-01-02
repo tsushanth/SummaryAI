@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Nosūtīt kopsavilkumu dalībniekiem pa e-pastu</string>
+    <string name="attendee_recap_hint">Kad ieslēgts, pēc tam, kad kalendāra sapulce ir apkopota, Meeting Mind nosūta kopsavilkumu un uzdevumus uzaicinātajām personām (līdz 15) pa e-pastu. Atbildes nonāk pie jums, un ikviens var atteikties no abonēšanas.</string>
+    <string name="attendee_recap_save_error">Nevarēja saglabāt izmaiņas. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+</resources>

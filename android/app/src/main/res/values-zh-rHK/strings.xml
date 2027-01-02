@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">此篩選條件下沒有內容</string>
     <string name="no_recordings_in_filter_subtitle">暫無符合條件的錄音。選擇“全部”可查看所有錄音。</string>
     <string name="summary_no_speech">此錄音中未檢測到語音，因此沒有可摘要的內容。</string>
+    <string name="summary_no_speech_next">請確保麥克風沒有被遮住，亦沒有被其他應用程式使用，然後重新錄音或上載音訊檔案。</string>
     <string name="error_load_recording_failed">無法加載此錄音。請檢查網絡連接後重試。</string>
 
     <!-- wave2: machine-translated, needs native review -->
@@ -246,4 +247,11 @@
     <string name="voice_assistant_load_error">無法加載此設置。請檢查網絡連接。</string>
     <string name="voice_assistant_save_error">無法保存您的更改。請檢查網絡連接後重試。</string>
     <string name="onboarding_transcribe_desc">支持 30 多種語言，獲得帶説話人識別的準確轉寫文本</string>
+    <string name="mic_warning_title">偵測不到聲音</string>
+    <string name="mic_warning_other_app">其他應用程式或通話正在使用咪高峰，因此這段錄音沒有聲音。如要錄製網上會議，請改為派出 Meeting Mind 筆記助理。</string>
+    <string name="mic_warning_zero">咪高峰收不到任何聲音。請檢查咪高峰有否被遮蓋，或有否在手機的私隱設定中關閉。</string>
+    <string name="calendar_auto_join_label">錄製此日曆中的所有會議</string>
+    <string name="calendar_next_meeting_recorded">你的下一個會議（%1$s）將會錄製。Meeting Mind 筆記助理會提早一分鐘加入。</string>
+    <string name="calendar_no_upcoming_meetings">未來 14 日內沒有網上會議。新會議將會自動錄製。</string>
+    <string name="calendar_auto_join_failed">無法更改自動錄製設定。請檢查網絡連線，然後再試一次。</string>
 </resources>

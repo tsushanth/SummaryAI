@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Afegeix o pregunta per veu</string>
+    <string name="voice_entry_debrief">Escolta el resum</string>
+    <string name="voice_sheet_title">Mans lliures</string>
+    <string name="voice_listening">Escoltant…</string>
+    <string name="voice_working">Un moment…</string>
+    <string name="voice_speaking">Parlant…</string>
+    <string name="voice_heard_label">He entès</string>
+    <string name="voice_save">Desa</string>
+    <string name="voice_edit">Edita</string>
+    <string name="voice_cancel">Cancel·la</string>
+    <string name="voice_undo">Desfés</string>
+    <string name="voice_close">Fet</string>
+    <string name="voice_add_to_calendar">Afegeix al calendari</string>
+    <string name="voice_email_this">Envia per correu</string>
+    <string name="voice_outward_note">S\'obre l\'aplicació de calendari o de correu. No s\'envia res fins que tu ho toquis allà.</string>
+    <string name="voice_try_hint">Prova: \"afegeix una tasca per enviar la presentació abans de divendres\", \"quines són les meves tasques obertes\" o \"marca la tasca del pressupost com a feta\".</string>
+    <string name="voice_no_calendar_app">No s\'ha trobat cap aplicació de calendari.</string>
+    <string name="voice_no_mail_app">No s\'ha trobat cap aplicació de correu.</string>
+</resources>

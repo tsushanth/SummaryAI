@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">ລອງໃຊ້ເວລາບອດເພີ່ມເຕີມຟຣີ %1$d ມື້</string>
+    <string name="winback_terms">ຟຣີ %1$d ມື້, ຈາກນັ້ນ %2$s ຕໍ່ເດືອນ. Google Play ຈະເກັບເງິນຈາກວິທີຊຳລະເງິນຂອງທ່ານເມື່ອມື້ຟຣີສິ້ນສຸດ ເວັ້ນເສຍແຕ່ທ່ານຍົກເລີກກ່ອນ. ຍົກເລີກໄດ້ທຸກເວລາໃນ Google Play.</string>
+    <string name="winback_start">ເລີ່ມ %1$d ມື້ຟຣີ</string>
+</resources>

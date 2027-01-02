@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s už nie je pripojený, preto sa tu nové schôdze nezobrazujú. Pripojte ho znova.</string>
+    <string name="calendar_reconnect">Pripojiť znova</string>
+    <string name="calendar_no_video_meetings">Žiadna schôdza s odkazom na videohovor v nasledujúcich 14 dňoch. Schôdze bez odkazu sa nezobrazujú.</string>
+</resources>

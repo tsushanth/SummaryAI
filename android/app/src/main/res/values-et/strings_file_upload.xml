@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Laadi üles heli- või videofail</string>
+    <string name="upload_file_too_big">See fail on liiga pikk või liiga suur. Failid võivad olla kuni %1$d tundi ja 2 GB.</string>
+    <string name="upload_file_unreadable">Selles failis pole loetavat heli. Vali mõni muu fail.</string>
+    <string name="upload_file_no_space">Selles telefonis pole selle faili ettevalmistamiseks piisavalt vaba ruumi.</string>
+</resources>

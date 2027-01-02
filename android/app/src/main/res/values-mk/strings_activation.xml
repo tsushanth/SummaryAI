@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Снимајте 30 секунди од било што, дури и само вие како зборувате, и гледајте како се појавува вашето резиме.</string>
+    <string name="first_run_mic_note">Микрофонот го користиме само додека снимате.</string>
+    <string name="first_run_record">Допрете за снимање</string>
+    <string name="first_run_see_sample">Или прво погледнете примерок од состанок</string>
+    <string name="sample_cta_title">Сега пробајте со вашиот</string>
+    <string name="sample_cta_button">Снимете свој</string>
+    <string name="sample_chat_locked">Снимете свој состанок за да поставувате прашања за него.</string>
+    <string name="sample_badge">Примерок, измислен</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Снимката е зачувана на овој телефон</string>
+    <string name="guest_saved_line">Добиј го резимето сега. Ништо не се прикачува додека не допреш „Добиј резиме“.</string>
+    <string name="guest_get_summary">Добиј резиме</string>
+    <string name="guest_record_another">Сними уште една</string>
+</resources>

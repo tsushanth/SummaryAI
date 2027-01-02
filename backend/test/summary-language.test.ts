@@ -1,4 +1,5 @@
 // Which language a stored summary is asked for in, through the real processing job: chosen, else spoken, else (documents) the text's.
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -23,7 +24,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => ({ data: new Blob(['audio-bytes']), error: null }) }) },
+    storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['audio-bytes']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({

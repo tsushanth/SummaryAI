@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d दिनसम्म थप बोट समय निःशुल्क प्रयोग गर्नुहोस्</string>
+    <string name="winback_terms">%1$d दिन निःशुल्क, त्यसपछि महिनाको %2$s। निःशुल्क दिन सकिनुअघि रद्द नगरेमा Google Play ले तपाईंको भुक्तानी विधिबाट शुल्क लिन्छ। Google Play मा जुनसुकै बेला रद्द गर्नुहोस्।</string>
+    <string name="winback_start">%1$d दिन निःशुल्क सुरु गर्नुहोस्</string>
+</resources>

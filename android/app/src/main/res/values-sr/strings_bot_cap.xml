@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Искористили сте време бота за састанке за овај месец. Ресетује се %1$s. И даље можете сами снимати састанке.</string>
+    <string name="error_bot_cap_reached_no_date">Искористили сте време бота за састанке за овај месец. Ресетује се почетком следећег месеца. И даље можете сами снимати састанке.</string>
+</resources>

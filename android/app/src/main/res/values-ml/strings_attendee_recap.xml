@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">സംഗ്രഹം പങ്കെടുക്കുന്നവർക്ക് ഇമെയിൽ ചെയ്യുക</string>
+    <string name="attendee_recap_hint">ഓണാക്കിയിരിക്കുമ്പോൾ, നിങ്ങളുടെ കലണ്ടറിലെ ഒരു മീറ്റിംഗ് സംഗ്രഹിച്ച ശേഷം, Meeting Mind സംഗ്രഹവും പ്രവർത്തന ഇനങ്ങളും ക്ഷണിക്കപ്പെട്ടവർക്ക് (15 വരെ) ഇമെയിൽ ചെയ്യും. മറുപടികൾ നിങ്ങളിലേക്ക് എത്തും, ആർക്കും സബ്സ്ക്രിപ്ഷൻ റദ്ദാക്കാം.</string>
+    <string name="attendee_recap_save_error">നിങ്ങളുടെ മാറ്റം സംരക്ഷിക്കാനായില്ല. കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.</string>
+</resources>

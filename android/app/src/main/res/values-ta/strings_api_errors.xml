@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">இந்தப் பதிவைக் கண்டறிய முடியவில்லை.</string>
+    <string name="api_error_recording_not_transcribed">இந்தப் பதிவு இன்னும் எழுத்துப்படியாக மாற்றப்படுகிறது. சிறிது நேரம் கழித்து மீண்டும் முயலவும்.</string>
+    <string name="api_error_transcript_unavailable">இந்தப் பதிவுக்கு இன்னும் எழுத்துப்படி இல்லை.</string>
+    <string name="api_error_todo_not_found">இந்தப் பணியைக் கண்டறிய முடியவில்லை.</string>
+    <string name="api_error_calendar_provider_unavailable">இந்த நாட்காட்டி வழங்குநர் இன்னும் கிடைக்கவில்லை.</string>
+    <string name="api_error_not_found">நீங்கள் கேட்டதை எங்களால் கண்டறிய முடியவில்லை.</string>
+    <string name="api_error_rate_limited">மிக அதிகமான கோரிக்கைகள். சிறிது நேரம் காத்திருந்து மீண்டும் முயலவும்.</string>
+    <string name="api_error_unauthorized">தொடர மீண்டும் உள்நுழையவும்.</string>
+    <string name="api_error_forbidden">இதை அணுக உங்களுக்கு அனுமதி இல்லை.</string>
+    <string name="api_error_invalid_request">அந்தக் கோரிக்கை செல்லாதது. சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="api_error_server">எங்கள் பக்கத்தில் ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயலவும்.</string>
+    <string name="api_error_network">சேவையகத்தை அடைய முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="calendar_demo_mode_message">நாட்காட்டி ஒருங்கிணைப்புக்கு Google மூலம் உள்நுழைய வேண்டும். இந்த அம்சத்தைப் பயன்படுத்த வெளியேறி, உங்கள் Google கணக்கில் மீண்டும் உள்நுழையவும்.</string>
+    <string name="server_title_call_with">%1$s உடன் அழைப்பு</string>
+    <string name="server_title_call_to">%1$s க்கு அழைப்பு</string>
+    <string name="server_speaker_numbered">பேசுபவர் %1$d</string>
+</resources>

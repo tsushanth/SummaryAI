@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Vyskúšajte viac času bota zadarmo na %1$d dní</string>
+    <string name="winback_terms">Zadarmo na %1$d dní, potom %2$s mesačne. Ak nezrušíte pred koncom bezplatných dní, Google Play strhne platbu z vašej platobnej metódy. Zrušiť môžete kedykoľvek v Google Play.</string>
+    <string name="winback_start">Začať %1$d dní zadarmo</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Bu çox qısa oldu</string>
+    <string name="recording_check_short_message">%1$d saniyədən qısa yazılar yüklənmir. Buna əlavə etmək üçün davam edin və ya əvəz etmək üçün yenidən yazın.</string>
+    <string name="recording_check_silent_title">Heç nə eşidə bilmədik</string>
+    <string name="recording_check_silent_message">Mikrofonun üstünün örtülmədiyini və söndürülmədiyini yoxlayın. Buna əlavə etmək üçün davam edin və ya əvəz etmək üçün yenidən yazın.</string>
+    <string name="recording_check_keep_going">Davam et</string>
+    <string name="recording_check_record_again">Yenidən yaz</string>
+    <string name="recording_check_upload_anyway">Yenə də yüklə</string>
+    <string name="delete_audio_title">Bu audio silinsin?</string>
+    <string name="delete_audio_message">Bu yazı yüklənməyib. Silindikdən sonra bərpa etmək mümkün olmayacaq.</string>
+</resources>

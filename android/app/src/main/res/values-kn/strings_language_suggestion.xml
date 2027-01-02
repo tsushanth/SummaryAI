@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">ಮೀಟಿಂಗ್ %1$s ಭಾಷೆಯಲ್ಲಿದೆಯೇ? ಬಳಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="meeting_language_suggest_note">ಭಾಷೆಯನ್ನು ಆರಿಸಿದರೆ ಅಂತಿಮ ಟ್ರಾನ್ಸ್‌ಕ್ರಿಪ್ಟ್ ಆ ಭಾಷೆಗೆ ಸೀಮಿತವಾಗುತ್ತದೆ ಮತ್ತು ಲೈವ್ ಕ್ಯಾಪ್ಷನ್‌ಗಳು ಹಲವು ನಿಮಿಷ ತಡವಾಗಿ ಬರಬಹುದು. ಮಿಶ್ರ ಭಾಷೆಯ ಮೀಟಿಂಗ್‌ಗಳಿಗೆ ಸ್ವಯಂ-ಪತ್ತೆಯನ್ನೇ ಇರಿಸಿ.</string>
+</resources>

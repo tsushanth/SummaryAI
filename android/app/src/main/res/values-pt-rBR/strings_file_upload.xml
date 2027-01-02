@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Enviar um arquivo de áudio ou vídeo</string>
+    <string name="upload_file_too_big">Este arquivo é longo ou grande demais. Os arquivos podem ter até %1$d horas e 2 GB.</string>
+    <string name="upload_file_unreadable">Este arquivo não tem áudio que possa ser lido. Escolha outro arquivo.</string>
+    <string name="upload_file_no_space">Não há espaço livre suficiente neste celular para preparar este arquivo.</string>
+</resources>

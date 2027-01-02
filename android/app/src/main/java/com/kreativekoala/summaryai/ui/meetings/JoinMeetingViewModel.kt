@@ -11,7 +11,9 @@ import com.kreativekoala.summaryai.data.LanguageSuggestion
 import com.kreativekoala.summaryai.data.MeetingLanguages
 import com.kreativekoala.summaryai.data.api.coaching.CoachingPersonaKey
 import com.kreativekoala.summaryai.data.local.PreferencesManager
+import com.kreativekoala.summaryai.data.repository.BotAllowanceSource
 import com.kreativekoala.summaryai.data.repository.BotCapReachedException
+import com.kreativekoala.summaryai.feedback.Trail
 import com.kreativekoala.summaryai.data.repository.CoachingRepository
 import com.kreativekoala.summaryai.data.repository.MeetingsRepository
 import com.kreativekoala.summaryai.data.repository.buildBotCapMessage
@@ -40,6 +42,8 @@ data class JoinMeetingUiState(
     val joinedMeetingId: String? = null,
     val joinedRecordingId: String? = null,
     val error: String? = null,
+    /** [error] is about the used-up monthly bot time. */
+    val errorIsBotCap: Boolean = false,
     /** "auto" or a primary subtag; starts from the remembered default. */
     val transcriptionLanguage: String = MeetingLanguages.AUTO,
     /** Backend-owned list (short built-in list until it loads). */
@@ -63,7 +67,12 @@ class JoinMeetingViewModel @Inject constructor(
     private val billingManager: BillingManager,
     private val preferencesManager: PreferencesManager,
     private val languagesRepository: TranscriptionLanguagesRepository,
+    private val funnel: BotAllowanceSource,
+    private val sharedLinks: SharedMeetingLinkStore,
 ) : ViewModel() {
+
+    /** A link was entered on this visit (link_pasted is counted once per visit). */
+    private var linkCounted = false
 
     private var userPickedLanguage = false
 
@@ -71,6 +80,15 @@ class JoinMeetingViewModel @Inject constructor(
     val uiState: StateFlow<JoinMeetingUiState> = _uiState.asStateFlow()
 
     init {
+        funnel.track(JoinFunnel.EVENT, "screen_opened")
+        // A link shared into the app from Meet, Zoom, Teams, a browser...: fill it in. Joining stays a tap on Join.
+        viewModelScope.launch {
+            sharedLinks.pending.collect { shared ->
+                if (shared == null) return@collect
+                if (shared.isNotEmpty()) applySharedLink(shared)
+                sharedLinks.consume(shared)
+            }
+        }
         viewModelScope.launch {
             // Local copy first (instant), then the backend's list and saved default.
             val saved = preferencesManager.meetingLanguage.first()
@@ -111,6 +129,17 @@ class JoinMeetingViewModel @Inject constructor(
 
     fun updateMeetingUrl(url: String) {
         _uiState.value = _uiState.value.copy(meetingUrl = url)
+        if (!linkCounted && url.isNotBlank()) {
+            linkCounted = true
+            funnel.track(JoinFunnel.EVENT, "link_pasted", mapOf("platform" to JoinFunnel.platform(url)))
+        }
+    }
+
+    private fun applySharedLink(link: String) {
+        _uiState.value = _uiState.value.copy(meetingUrl = link)
+        // Same step as a paste (the server only takes known step names); `via` tells the two apart.
+        linkCounted = true
+        funnel.track(JoinFunnel.EVENT, "link_pasted", mapOf("platform" to JoinFunnel.platform(link), "via" to "share"))
     }
 
     fun updateBotName(name: String) {
@@ -148,14 +177,25 @@ class JoinMeetingViewModel @Inject constructor(
 
         // Normalize URL - add https:// if no protocol specified
         val normalizedUrl = normalizeUrl(state.meetingUrl)
+        // Counted, not enforced: the server is the judge of which links it can join.
+        JoinFunnel.invalidReason(normalizedUrl)?.let { funnel.track(JoinFunnel.EVENT, "link_invalid", mapOf("reason" to it)) }
+        // bot_scheduled / bot_failed are written by the server (POST /meetings/join); the app counts the tap only.
+        funnel.track(JoinFunnel.EVENT, "submitted", mapOf("platform" to JoinFunnel.platform(normalizedUrl)))
 
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isJoining = true, error = null)
+            val joinStartMs = android.os.SystemClock.elapsedRealtime()
 
             val result = meetingsRepository.joinMeeting(
                 joinUrl = normalizedUrl,
                 botName = state.botName.ifBlank { null },
                 transcriptionLanguage = joinLanguageValue(state)
+            )
+            // feedback/Trail.kt: outcome and a short code only (never the link or bot name).
+            val joinError = result.exceptionOrNull()
+            Trail.end(
+                Trail.BOT_JOIN, android.os.SystemClock.elapsedRealtime() - joinStartMs, joinError,
+                if (joinError is BotCapReachedException) "bot_cap" else null,
             )
 
             result.fold(
@@ -179,6 +219,7 @@ class JoinMeetingViewModel @Inject constructor(
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isJoining = false,
+                        errorIsBotCap = error is BotCapReachedException,
                         error = if (error is BotCapReachedException) {
                             buildBotCapMessage(
                                 resetsAt = error.resetsAt,

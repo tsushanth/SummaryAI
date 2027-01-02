@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">更多机器人时长</string>
+    <string name="bot_plan_includes">机器人套餐每月为您提供 %1$d 分钟会议机器人时长，其中包含 %2$d 分钟免费时长。未用完的时长不会结转。</string>
+    <string name="bot_plan_still_free">自己录制会议、转录和摘要无需套餐，仍然免费。</string>
+    <string name="bot_plan_terms">每月 %1$s。每月自动续订，直到您在 Google Play 中取消。</string>
+    <string name="bot_plan_buy">每月 %1$s 订阅</string>
+    <string name="bot_plan_not_now">以后再说</string>
+    <string name="bot_plan_active">您的机器人套餐已开通。本月剩余机器人时长：%1$d 分钟。</string>
+    <string name="bot_plan_pending">Google Play 仍在处理您的付款。付款成功后，您将获得机器人时长。</string>
+    <string name="bot_plan_store_error">Google Play 未能完成购买。请稍后重试。</string>
+    <string name="bot_plan_not_confirmed">Google Play 已收到您的购买，但我们暂时无法确认。请几分钟后再重新打开此页面。</string>
+    <string name="bot_plan_other_account">此 Google Play 订阅属于另一个 MeetingMind 账号。</string>
+</resources>

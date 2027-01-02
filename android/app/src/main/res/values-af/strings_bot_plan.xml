@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Meer bot-tyd</string>
+    <string name="bot_plan_includes">Die bot-plan gee jou %1$d vergaderingbot-minute per maand, insluitend die %2$d gratis minute. Ongebruikte minute word nie oorgedra nie.</string>
+    <string name="bot_plan_still_free">Om self vergaderings op te neem, transkripsies en opsommings bly gratis sonder dit.</string>
+    <string name="bot_plan_terms">%1$s per maand. Hernu elke maand totdat jy in Google Play kanselleer.</string>
+    <string name="bot_plan_buy">Teken in vir %1$s per maand</string>
+    <string name="bot_plan_not_now">Nie nou nie</string>
+    <string name="bot_plan_active">Jou bot-plan is aan. Bot-minute oor hierdie maand: %1$d.</string>
+    <string name="bot_plan_pending">Google Play verwerk steeds jou betaling. Jy kry die bot-minute wanneer dit deurgaan.</string>
+    <string name="bot_plan_store_error">Google Play kon nie die aankoop voltooi nie. Probeer later weer.</string>
+    <string name="bot_plan_not_confirmed">Google Play het jou aankoop, maar ons kon dit nog nie bevestig nie. Maak hierdie skerm oor \'n paar minute weer oop.</string>
+    <string name="bot_plan_other_account">Hierdie Google Play-intekening behoort aan \'n ander MeetingMind-rekening.</string>
+</resources>

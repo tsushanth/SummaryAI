@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">خلاصہ شرکاء کو ای میل کریں</string>
+    <string name="attendee_recap_hint">آن ہونے پر، آپ کے کیلنڈر کی کسی میٹنگ کا خلاصہ بننے کے بعد، Meeting Mind دعوت یافتہ افراد کو (15 تک) خلاصہ اور ایکشن آئٹمز کی ای میل بھیجتا ہے۔ جوابات آپ کو موصول ہوتے ہیں، اور کوئی بھی شخص ای میلز وصول کرنا بند کر سکتا ہے۔</string>
+    <string name="attendee_recap_save_error">آپ کی تبدیلی محفوظ نہیں ہو سکی۔ اپنا کنیکشن چیک کریں اور دوبارہ کوشش کریں۔</string>
+</resources>

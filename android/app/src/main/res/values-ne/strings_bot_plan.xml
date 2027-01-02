@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">थप बट समय</string>
+    <string name="bot_plan_includes">बट प्लानले तपाईंलाई महिनामा %1$d मिनेट मिटिङ बट समय दिन्छ, जसमा %2$d निःशुल्क मिनेट पनि समावेश छन्। प्रयोग नगरिएका मिनेट अर्को महिनामा सर्दैनन्।</string>
+    <string name="bot_plan_still_free">आफैँ बैठक रेकर्ड गर्न, ट्रान्सक्रिप्ट र सारांश यसबिना पनि निःशुल्क नै रहन्छन्।</string>
+    <string name="bot_plan_terms">महिनाको %1$s। तपाईंले Google Play मा रद्द नगरेसम्म हरेक महिना नवीकरण हुन्छ।</string>
+    <string name="bot_plan_buy">महिनाको %1$s मा सदस्यता लिनुहोस्</string>
+    <string name="bot_plan_not_now">अहिले होइन</string>
+    <string name="bot_plan_active">तपाईंको बट प्लान सक्रिय छ। यस महिना बाँकी बट मिनेट: %1$d।</string>
+    <string name="bot_plan_pending">Google Play ले अझै तपाईंको भुक्तानी प्रक्रिया गर्दै छ। भुक्तानी सफल भएपछि तपाईंले बट मिनेट पाउनुहुनेछ।</string>
+    <string name="bot_plan_store_error">Google Play ले खरिद पूरा गर्न सकेन। पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="bot_plan_not_confirmed">Google Play मा तपाईंको खरिद छ, तर हामीले अझै पुष्टि गर्न सकेनौं। केही मिनेटपछि यो स्क्रिन फेरि खोल्नुहोस्।</string>
+    <string name="bot_plan_other_account">यो Google Play सदस्यता अर्को MeetingMind खातासँग सम्बन्धित छ।</string>
+</resources>

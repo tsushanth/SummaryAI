@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">این ضبط خیلی کوتاه بود</string>
+    <string name="recording_check_short_message">ضبط‌های کوتاه‌تر از %1$d ثانیه آپلود نمی‌شوند. برای افزودن به این ضبط ادامه دهید یا برای جایگزینی دوباره ضبط کنید.</string>
+    <string name="recording_check_silent_title">صدایی شنیده نشد</string>
+    <string name="recording_check_silent_message">بررسی کنید چیزی روی میکروفون را نپوشانده باشد و خاموش نباشد. برای افزودن به این ضبط ادامه دهید یا برای جایگزینی دوباره ضبط کنید.</string>
+    <string name="recording_check_keep_going">ادامه دادن</string>
+    <string name="recording_check_record_again">ضبط دوباره</string>
+    <string name="recording_check_upload_anyway">به هر حال آپلود شود</string>
+    <string name="delete_audio_title">این صدا حذف شود؟</string>
+    <string name="delete_audio_message">این ضبط آپلود نشده است. پس از حذف، قابل بازیابی نیست.</string>
+</resources>

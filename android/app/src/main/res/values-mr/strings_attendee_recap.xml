@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">सहभागींना सारांश ईमेल करा</string>
+    <string name="attendee_recap_hint">सुरू असताना, तुमच्या कॅलेंडरमधील मीटिंगचा सारांश तयार झाल्यानंतर, Meeting Mind आमंत्रित व्यक्तींना (जास्तीत जास्त 15) सारांश आणि कृती-मुद्दे ईमेल करते. उत्तरे तुमच्यापर्यंत येतात, आणि कोणालाही सदस्यत्व रद्द करता येते.</string>
+    <string name="attendee_recap_save_error">तुमचा बदल सेव्ह करता आला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+</resources>

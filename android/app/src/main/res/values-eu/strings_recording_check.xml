@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Oso laburra izan da</string>
+    <string name="recording_check_short_message">%1$d segundo baino laburragoko grabazioak ez dira igotzen. Jarraitu hau luzatzeko, edo grabatu berriro ordezkatzeko.</string>
+    <string name="recording_check_silent_title">Ez dugu ezer entzun</string>
+    <string name="recording_check_silent_message">Egiaztatu ezerk ez duela mikrofonoa estaltzen eta ez dagoela itzalita. Jarraitu hau luzatzeko, edo grabatu berriro ordezkatzeko.</string>
+    <string name="recording_check_keep_going">Jarraitu</string>
+    <string name="recording_check_record_again">Grabatu berriro</string>
+    <string name="recording_check_upload_anyway">Igo hala ere</string>
+    <string name="delete_audio_title">Audio hau ezabatu?</string>
+    <string name="delete_audio_message">Grabazio hau ez da igo. Ezabatu ondoren, ezin da berreskuratu.</string>
+</resources>

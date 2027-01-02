@@ -7,6 +7,7 @@ import { Request, Response, NextFunction } from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { config } from '../config/index.js';
 import type { AuthenticatedUser, ErrorResponse } from '../types/api.js';
+import { observeUserCountry } from '../services/userCountry.js';
 
 /** Wraps fetch so a stalled request is aborted after `ms` instead of hanging until the proxy answers 504. */
 export function fetchWithTimeout(base: typeof fetch, ms: number): typeof fetch {
@@ -112,6 +113,8 @@ export async function authenticate(
     };
 
     req.user = authenticatedUser;
+    // Coarse country for measurement (off unless USER_COUNTRY_ENABLED=true). Returns at once and never throws.
+    observeUserCountry(req.headers, user.id);
     next();
   } catch (err) {
     console.error('Authentication error:', err);

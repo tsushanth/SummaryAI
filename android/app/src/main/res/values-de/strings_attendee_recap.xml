@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Zusammenfassung per E-Mail an Teilnehmende senden</string>
+    <string name="attendee_recap_hint">Wenn aktiviert, sendet Meeting Mind nach der Zusammenfassung eines Meetings aus deinem Kalender die Zusammenfassung und Aufgaben per E-Mail an die eingeladenen Personen (maximal 15). Antworten kommen bei dir an, und jede Person kann sich abmelden.</string>
+    <string name="attendee_recap_save_error">Deine Änderung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.</string>
+</resources>

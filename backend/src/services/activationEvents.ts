@@ -19,6 +19,14 @@ export const ACTIVATION_EVENT_NAMES = [
   'summary_viewed',
   'sample_viewed',
   'upload_chosen',
+  // Feature use (migration 054): the app sends these with counts only, never the query, question or to-do text.
+  'todo_opened',
+  'search_used',
+  'ask_all_used',
+  'live_caption_started',
+  // Failure counts (migration 055): got_text + fixed error bucket per caption session; Play purchase ok/fail + fixed reason.
+  'live_caption_result',
+  'purchase_step',
 ] as const;
 export type ActivationEventName = (typeof ACTIVATION_EVENT_NAMES)[number];
 const NAME_SET = new Set<string>(ACTIVATION_EVENT_NAMES);
@@ -44,7 +52,10 @@ export const INSTALL_LABELS = ['none', 'organic', 'invite', 'share', 'web', 'ads
 export const CAMPAIGN_TAGS = ['exp100_m'] as const;
 /** Base language tags of the app's own UI locales (android res/xml/locales_config.xml, region dropped). A test keeps the two in step. */
 export const UI_LANGUAGES = [
-  'ar', 'cs', 'de', 'el', 'en', 'es', 'fi', 'fr', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'ms', 'nl', 'pl', 'pt', 'ro', 'ru', 'sv', 'th', 'tl', 'tr', 'uk', 'vi', 'zh',
+  'af', 'am', 'ar', 'az', 'be', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'et', 'eu', 'fa',
+  'fi', 'fr', 'gl', 'gu', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'kk', 'km', 'kn', 'ko',
+  'ky', 'lo', 'lt', 'lv', 'mk', 'ml', 'mn', 'mr', 'ms', 'my', 'nb', 'ne', 'nl', 'pa', 'pl', 'pt', 'ro', 'ru',
+  'si', 'sk', 'sl', 'sq', 'sr', 'sv', 'sw', 'ta', 'te', 'th', 'tl', 'tr', 'uk', 'ur', 'uz', 'vi', 'zh', 'zu',
 ] as const;
 export const INSTALL_KINDS = ['fresh', 'update'] as const;
 export const REFERRER_MEDIUM = 'play_referrer';

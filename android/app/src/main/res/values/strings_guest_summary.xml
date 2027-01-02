@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Guest first summary (2026-12-27): one summary per phone before sign-up. Wording waits for the owner's OK
+     (status page item act-meetingmind-wording); other locales are added once it is approved. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="guest_notice_title">Get your summary now?</string>
+    <string name="guest_notice_body">To make your summary, we upload this recording to our server. If you don\'t create an account within 24 hours, we delete the recording and its summary. One free summary per phone.</string>
+    <string name="guest_notice_accept">Upload and summarize</string>
+    <string name="guest_sign_up_instead">Sign up instead</string>
+    <string name="guest_making_summary">Making your summary…</string>
+    <string name="guest_summary_title">Your summary</string>
+    <string name="guest_keep_button">Create an account to keep it</string>
+    <string name="guest_keep_line">Without an account, this recording and summary are deleted in 24 hours.</string>
+    <string name="guest_too_short_title">Too short for a summary</string>
+    <string name="guest_too_short_line">Summaries need at least %1$d seconds of recording. Record again and talk a little longer.</string>
+    <string name="guest_failed_line">We couldn\'t make your summary. Check your connection and try again.</string>
+    <string name="guest_try_again">Try again</string>
+    <string name="guest_keep_going_hint">Keep going: summaries need at least %1$d seconds.</string>
+</resources>

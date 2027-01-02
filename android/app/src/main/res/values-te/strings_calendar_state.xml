@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ఇకపై కనెక్ట్ అయి లేదు, కాబట్టి కొత్త మీటింగ్‌లు ఇక్కడ కనిపించవు. దీన్ని మళ్లీ కనెక్ట్ చేయండి.</string>
+    <string name="calendar_reconnect">మళ్లీ కనెక్ట్ చేయండి</string>
+    <string name="calendar_no_video_meetings">రాబోయే 14 రోజుల్లో వీడియో లింక్ ఉన్న మీటింగ్ లేదు. లింక్ లేని మీటింగ్‌లు చూపబడవు.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Meeting-bot push notifications (push/BotPushNotifications.kt) and the Zoom passcode hint on Join meeting
+     (ui/meetings/ZoomLink.kt). zoom_no_passcode_warning is the owner's wording (2026-12-18); web/src/lib/meetingLink.ts has the same. -->
+<resources>
+    <string name="bot_push_channel_name">Meeting bot</string>
+    <string name="bot_push_waiting_title">Let your bot in</string>
+    <string name="bot_push_waiting_body">Your Meeting Mind bot is waiting to be admitted to %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Your Meeting Mind bot is waiting to be admitted to your meeting.</string>
+    <string name="zoom_no_passcode_warning">This Zoom link has no passcode. If the meeting needs one, the bot can\'t join. Copy the invite link that includes the passcode.</string>
+    <!-- Bot-allowance notifications (owner-approved wording 2026-12-28): a join refused at the monthly limit, and 80% used. -->
+    <string name="bot_allowance_refused_body">You\'ve used this month\'s meeting bot minutes, so the bot did not join %1$s. Upgrade for more bot time.</string>
+    <string name="bot_allowance_warn80_body">You\'ve used 80%% of this month\'s meeting bot minutes (%1$d of %2$d). Upgrade for more bot time.</string>
+    <string name="bot_allowance_upgrade">Upgrade</string>
+</resources>

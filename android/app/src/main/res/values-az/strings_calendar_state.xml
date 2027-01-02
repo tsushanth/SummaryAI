@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s artıq qoşulu deyil, buna görə yeni görüşlər burada görünmür. Yenidən qoşun.</string>
+    <string name="calendar_reconnect">Yenidən qoş</string>
+    <string name="calendar_no_video_meetings">Növbəti 14 gündə video linki olan görüş yoxdur. Linki olmayan görüşlər göstərilmir.</string>
+</resources>

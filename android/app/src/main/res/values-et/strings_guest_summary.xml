@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Kas soovid kokkuvõtet kohe?</string>
+    <string name="guest_notice_body">Kokkuvõtte tegemiseks laadime selle salvestise meie serverisse. Kui sa 24 tunni jooksul kontot ei loo, kustutame salvestise ja selle kokkuvõtte. Üks tasuta kokkuvõte telefoni kohta.</string>
+    <string name="guest_notice_accept">Laadi üles ja tee kokkuvõte</string>
+    <string name="guest_sign_up_instead">Registreeru hoopis</string>
+    <string name="guest_making_summary">Teeme kokkuvõtet…</string>
+    <string name="guest_summary_title">Sinu kokkuvõte</string>
+    <string name="guest_keep_button">Loo konto, et see alles jätta</string>
+    <string name="guest_keep_line">Ilma kontota kustutatakse see salvestis ja kokkuvõte 24 tunni pärast.</string>
+    <string name="guest_too_short_title">Kokkuvõtte jaoks liiga lühike</string>
+    <string name="guest_too_short_line">Kokkuvõtteks on vaja vähemalt %1$d sekundit salvestist. Salvesta uuesti ja räägi veidi kauem.</string>
+    <string name="guest_failed_line">Kokkuvõtet ei õnnestunud teha. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="guest_try_again">Proovi uuesti</string>
+    <string name="guest_keep_going_hint">Jätka: kokkuvõtteks on vaja vähemalt %1$d sekundit.</string>
+</resources>

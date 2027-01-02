@@ -80,6 +80,7 @@
     <string name="overview">Επισκόπηση</string>
     <string name="summary_not_available">Η περίληψη δεν είναι ακόμη διαθέσιμη</string>
     <string name="summary_no_speech">Δεν εντοπίστηκε ομιλία σε αυτήν την ηχογράφηση, επομένως δεν υπάρχει τίποτα για περίληψη.</string>
+    <string name="summary_no_speech_next">Βεβαιωθείτε ότι το μικρόφωνο δεν είναι καλυμμένο ούτε το χρησιμοποιεί άλλη εφαρμογή και, στη συνέχεια, ηχογραφήστε ξανά ή ανεβάστε ένα αρχείο ήχου.</string>
     <string name="chat_welcome_message">Γεια σου! Τι μπορώ να απαντήσω σχετικά με την ηχογράφησή σου;</string>
     <string name="suggested_question_key_points">Βασικά σημεία της σύσκεψης</string>
     <string name="suggested_question_key_points_full">Ποια είναι τα βασικά σημεία που συζητήθηκαν σε αυτήν τη σύσκεψη;</string>
@@ -245,4 +246,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Δεν εντοπίστηκε ήχος</string>
+    <string name="mic_warning_other_app">Μια άλλη εφαρμογή ή μια κλήση χρησιμοποιεί το μικρόφωνο, γι\' αυτό αυτή η εγγραφή δεν έχει ήχο. Για να καταγράψετε μια διαδικτυακή σύσκεψη, στείλτε καλύτερα τον βοηθό σημειώσεων του Meeting Mind.</string>
+    <string name="mic_warning_zero">Το μικρόφωνο δεν πιάνει τίποτα. Ελέγξτε ότι δεν είναι καλυμμένο και ότι δεν είναι απενεργοποιημένο στις ρυθμίσεις απορρήτου του τηλεφώνου σας.</string>
+    <string name="calendar_auto_join_label">Εγγραφή κάθε σύσκεψης από αυτό το ημερολόγιο</string>
+    <string name="calendar_next_meeting_recorded">Η επόμενη σύσκεψή σας (%1$s) θα καταγραφεί. Ο βοηθός σημειώσεων του Meeting Mind συνδέεται ένα λεπτό νωρίτερα.</string>
+    <string name="calendar_no_upcoming_meetings">Δεν υπάρχουν διαδικτυακές συσκέψεις τις επόμενες 14 ημέρες. Οι νέες θα καταγράφονται αυτόματα.</string>
+    <string name="calendar_auto_join_failed">Δεν ήταν δυνατή η αλλαγή της αυτόματης εγγραφής. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
 </resources>

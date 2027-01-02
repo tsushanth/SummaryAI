@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Отправить сводку участникам по электронной почте</string>
+    <string name="attendee_recap_hint">Если включено, после того как встреча из вашего календаря будет обобщена, Meeting Mind отправляет сводку и задачи по электронной почте приглашённым людям (не более 15). Ответы поступают вам, и любой может отписаться.</string>
+    <string name="attendee_recap_save_error">Не удалось сохранить изменения. Проверьте подключение и попробуйте снова.</string>
+</resources>

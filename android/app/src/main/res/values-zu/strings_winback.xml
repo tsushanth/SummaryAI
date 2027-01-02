@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Zama isikhathi esengeziwe se-bot mahhala izinsuku ezingu-%1$d</string>
+    <string name="winback_terms">Mahhala izinsuku ezingu-%1$d, bese kuba ngu-%2$s ngenyanga. I-Google Play izokhokhisa indlela yakho yokukhokha lapho izinsuku zamahhala ziphela, ngaphandle uma ukhansela ngaphambi kwalokho. Khansela noma nini ku-Google Play.</string>
+    <string name="winback_start">Qala izinsuku ezingu-%1$d mahhala</string>
+</resources>

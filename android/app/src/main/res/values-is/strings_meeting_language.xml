@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Tungumál afritunar</string>
+    <string name="meeting_language_auto">Sjálfvirk greining</string>
+    <string name="meeting_language_hint">Sjálfvirk greining hentar fyrir flesta fundi. Veldu tungumál ef afritið er rangt. Valið er munað.</string>
+    <string name="meeting_language_dialog_title">Tungumál afritunar</string>
+    <string name="meeting_language_change">Breyta tungumáli</string>
+    <string name="meeting_language_active">Tungumál: %1$s</string>
+    <string name="meeting_language_changed">Tungumál afritunar stillt á %1$s</string>
+    <string name="meeting_language_change_note">Gildir um tal héðan í frá.</string>
+    <string name="meeting_language_switch_unavailable">Ekki er hægt að skipta um tungumál á þessum fundi á meðan hann er í beinni</string>
+    <string name="meeting_language_switch_failed">Tókst ekki að breyta tungumálinu. Reyndu aftur.</string>
+    <string name="meeting_language_hint_auto_english_live">Sjálfvirk greining finnur tungumálið fyrir lokaafritið. Textun í beinni helst á ensku nema þú veljir tungumál.</string>
+    <string name="meeting_language_hint_delayed">Textun í beinni á þessu tungumáli getur borist %1$s mínútum of seint. Lokaafritið notar þetta tungumál líka, svo haltu sjálfvirkri greiningu fyrir fundi á blönduðum tungumálum.</string>
+    <string name="meeting_language_reason_fixed">Tungumál beinnar útsendingar var stillt þegar vélmennið tengdist og er ekki hægt að breyta á þessum fundi.</string>
+    <string name="meeting_language_reason_not_live">Aðeins er hægt að breyta tungumálinu á meðan vélmennið er á fundinum.</string>
+    <string name="meeting_language_switch_not_live">Vélmennið er ekki á fundinum núna og því er ekki hægt að breyta tungumálinu.</string>
+    <string name="meeting_language_saved_not_live">%1$s vistað fyrir lokaafritið, en ekki tókst að skipta um tungumál í beinu afriti núna.</string>
+</resources>

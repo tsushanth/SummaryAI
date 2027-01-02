@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Haluatko yhteenvedon nyt?</string>
+    <string name="guest_notice_body">Yhteenvetoa varten lataamme tämän tallenteen palvelimellemme. Jos et luo tiliä 24 tunnin kuluessa, poistamme tallenteen ja sen yhteenvedon. Yksi ilmainen yhteenveto puhelinta kohden.</string>
+    <string name="guest_notice_accept">Lataa ja tee yhteenveto</string>
+    <string name="guest_sign_up_instead">Rekisteröidy mieluummin</string>
+    <string name="guest_making_summary">Teemme yhteenvetoa…</string>
+    <string name="guest_summary_title">Yhteenvetosi</string>
+    <string name="guest_keep_button">Luo tili säilyttääksesi sen</string>
+    <string name="guest_keep_line">Ilman tiliä tämä tallenne ja yhteenveto poistetaan 24 tunnin kuluttua.</string>
+    <string name="guest_too_short_title">Liian lyhyt yhteenvetoon</string>
+    <string name="guest_too_short_line">Yhteenveto vaatii vähintään %1$d sekuntia tallennetta. Tallenna uudelleen ja puhu vähän pidempään.</string>
+    <string name="guest_failed_line">Emme saaneet tehtyä yhteenvetoa. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="guest_try_again">Yritä uudelleen</string>
+    <string name="guest_keep_going_hint">Jatka: yhteenveto vaatii vähintään %1$d sekuntia.</string>
+</resources>

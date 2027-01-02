@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Μεταφόρτωση αρχείου ήχου ή βίντεο</string>
+    <string name="upload_file_too_big">Αυτό το αρχείο είναι πολύ μεγάλο σε διάρκεια ή μέγεθος. Τα αρχεία μπορούν να είναι έως %1$d ώρες και 2 GB.</string>
+    <string name="upload_file_unreadable">Αυτό το αρχείο δεν έχει ήχο που μπορεί να διαβαστεί. Επιλέξτε άλλο αρχείο.</string>
+    <string name="upload_file_no_space">Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτό το τηλέφωνο για την προετοιμασία του αρχείου.</string>
+</resources>

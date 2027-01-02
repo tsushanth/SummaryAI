@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.DisposableEffect
@@ -26,6 +27,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
@@ -91,6 +93,25 @@ fun RecordingsListScreen(
         Log.i(TAG, "=== RecordingsListScreen composed ===")
     }
 
+    // Home (RatingKit-Android :update): after a new summary was seen, Play's update dialog may open here (behind the remote
+    // flag); otherwise the "Update available / What's new" card, about 1.5 s after the list shows (the module waits itself).
+    val whatsNewActivity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    LaunchedEffect(Unit) {
+        (whatsNewActivity as? androidx.activity.ComponentActivity)?.let { com.kreativekoala.update.InAppUpdate.onHomeResumed(it) }
+        // Fix notice card, after the other prompts; never in a session where one of them showed (the kit enforces it).
+        whatsNewActivity?.let { com.kreativekoala.notices.Notices.maybeShow(it) }
+        kotlinx.coroutines.delay(1_500)
+        whatsNewActivity?.let {
+            // "Enjoying Meeting Mind?": stays away when the WhatsNew card or the review ask showed this session.
+            com.kreativekoala.summaryai.service.review.EnjoyPrompt.maybeShow(
+                it, com.kreativekoala.summaryai.service.review.EnjoyPrompt.PLACEMENT_HOME
+            )
+        }
+    }
+
+    // Leaving home cancels this visit's pending WhatsNew card / Play prompt, so neither lands on the next screen.
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { com.kreativekoala.update.InAppUpdate.onHomeLeft() } }
+
     // Auto-refresh when tab becomes visible (ON_RESUME)
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
@@ -141,10 +162,17 @@ fun RecordingsListScreen(
 
     // Error handling
     val snackbarHostState = remember { SnackbarHostState() }
+    val errorContext = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
-            viewModel.clearError()
+            // The folder sheet covers the snackbar: a failed create/rename/delete there must still be seen.
+            if (showFolderManager) {
+                viewModel.clearError()
+                com.kreativekoala.summaryai.ui.components.TapFeedback.show(errorContext, it)
+            } else {
+                snackbarHostState.showSnackbar(it)
+                viewModel.clearError()
+            }
         }
     }
 
@@ -365,14 +393,26 @@ fun RecordingsListScreen(
                 },
                 modifier = Modifier.weight(1f)
             ) {
-                if (uiState.isLoading && uiState.recordings.isEmpty()) {
+                val emptyKind = uiState.emptyKind
+                if (emptyKind == RecordingsEmptyKind.LOADING) {
                     SkeletonCardList(loadingDescription = stringResource(R.string.ui_loading))
-                } else if (uiState.recordings.isEmpty()) {
+                } else if (emptyKind == RecordingsEmptyKind.LOAD_FAILED) {
+                    // "Couldn't load" is not "no recordings": say so and offer the retry (pull down works too).
+                    Box(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+                        MmEmptyState(
+                            icon = Icons.Default.CloudOff,
+                            title = stringResource(R.string.tap_recordings_load_failed),
+                            message = stringResource(R.string.tap_load_failed_hint),
+                            actionLabel = stringResource(R.string.retry),
+                            onAction = { viewModel.refresh() }
+                        )
+                    }
+                } else if (emptyKind != RecordingsEmptyKind.NOT_EMPTY) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         EmptyRecordingsContent(
                             onStartRecording = onStartRecording,
                             // Recordings exist but the selected filter matches none
-                            isFilteredEmpty = uiState.allRecordings.isNotEmpty() || uiState.hasActiveFilter || uiState.selectedTab != RecordingsTab.ALL
+                            isFilteredEmpty = emptyKind == RecordingsEmptyKind.FILTERED_EMPTY
                         )
                     }
                 } else {

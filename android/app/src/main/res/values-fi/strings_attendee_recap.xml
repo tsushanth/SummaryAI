@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Lähetä yhteenveto osallistujille sähköpostitse</string>
+    <string name="attendee_recap_hint">Kun tämä on päällä, kun kalenterisi kokouksesta on tehty yhteenveto, Meeting Mind lähettää yhteenvedon ja toimenpidekohdat sähköpostitse kutsutuille henkilöille (enintään 15). Vastaukset tulevat sinulle, ja kuka tahansa voi lopettaa tilauksensa.</string>
+    <string name="attendee_recap_save_error">Muutosta ei voitu tallentaa. Tarkista yhteys ja yritä uudelleen.</string>
+</resources>

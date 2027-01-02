@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Siųsti santrauką dalyviams el. paštu</string>
+    <string name="attendee_recap_hint">Kai įjungta, pasibaigus kalendoriaus susitikimo apibendrinimui, Meeting Mind išsiunčia santrauką ir veiksmų punktus el. paštu pakviestiems asmenims (iki 15). Atsakymai ateina jums, o bet kas gali atsisakyti prenumeratos.</string>
+    <string name="attendee_recap_save_error">Nepavyko išsaugoti pakeitimo. Patikrinkite ryšį ir bandykite dar kartą.</string>
+</resources>

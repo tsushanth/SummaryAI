@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Ово је било веома кратко</string>
+    <string name="recording_check_short_message">Снимци краћи од %1$d секунди се не отпремају. Наставите да бисте додали на овај снимак или снимите поново да бисте га заменили.</string>
+    <string name="recording_check_silent_title">Нисмо чули ништа</string>
+    <string name="recording_check_silent_message">Проверите да ништа не прекрива микрофон и да није искључен. Наставите да бисте додали на овај снимак или снимите поново да бисте га заменили.</string>
+    <string name="recording_check_keep_going">Настави</string>
+    <string name="recording_check_record_again">Сними поново</string>
+    <string name="recording_check_upload_anyway">Ипак отпреми</string>
+    <string name="delete_audio_title">Обрисати овај звук?</string>
+    <string name="delete_audio_message">Овај снимак није отпремљен. Када се обрише, не може се повратити.</string>
+</resources>

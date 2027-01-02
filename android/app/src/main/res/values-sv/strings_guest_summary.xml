@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Vill du få din sammanfattning nu?</string>
+    <string name="guest_notice_body">För att göra din sammanfattning laddar vi upp inspelningen till vår server. Om du inte skapar ett konto inom 24 timmar raderar vi inspelningen och dess sammanfattning. En gratis sammanfattning per telefon.</string>
+    <string name="guest_notice_accept">Ladda upp och sammanfatta</string>
+    <string name="guest_sign_up_instead">Registrera dig i stället</string>
+    <string name="guest_making_summary">Gör din sammanfattning…</string>
+    <string name="guest_summary_title">Din sammanfattning</string>
+    <string name="guest_keep_button">Skapa ett konto för att behålla den</string>
+    <string name="guest_keep_line">Utan konto raderas inspelningen och sammanfattningen om 24 timmar.</string>
+    <string name="guest_too_short_title">För kort för en sammanfattning</string>
+    <string name="guest_too_short_line">Sammanfattningar kräver minst %1$d sekunders inspelning. Spela in igen och prata lite längre.</string>
+    <string name="guest_failed_line">Vi kunde inte göra din sammanfattning. Kontrollera anslutningen och försök igen.</string>
+    <string name="guest_try_again">Försök igen</string>
+    <string name="guest_keep_going_hint">Fortsätt: sammanfattningar kräver minst %1$d sekunder.</string>
+</resources>

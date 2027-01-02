@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripsiya tili</string>
+    <string name="meeting_language_auto">Avto-aniqlash</string>
+    <string name="meeting_language_hint">Avto-aniqlash ko\'pchilik uchrashuvlar uchun yaxshi ishlaydi. Transkript noto\'g\'ri chiqsa, tilni tanlang. Tanlovingiz eslab qolinadi.</string>
+    <string name="meeting_language_dialog_title">Transkripsiya tili</string>
+    <string name="meeting_language_change">Tilni o\'zgartirish</string>
+    <string name="meeting_language_active">Til: %1$s</string>
+    <string name="meeting_language_changed">Transkripsiya tili %1$s qilib belgilandi</string>
+    <string name="meeting_language_change_note">Hozirdan boshlab nutqqa qo\'llanadi.</string>
+    <string name="meeting_language_switch_unavailable">Bu uchrashuvda jonli rejimda tilni almashtirib bo\'lmaydi</string>
+    <string name="meeting_language_switch_failed">Tilni o\'zgartirib bo\'lmadi. Iltimos, qayta urinib ko\'ring.</string>
+    <string name="meeting_language_hint_auto_english_live">Avto-aniqlash yakuniy transkript tilini topadi. Til tanlamasangiz, jonli taglavhalar ingliz tilida qoladi.</string>
+    <string name="meeting_language_hint_delayed">Bu tildagi jonli taglavhalar %1$s daqiqa kechikishi mumkin. Yakuniy transkript ham shu tilda bo\'ladi, shuning uchun aralash tilli uchrashuvlar uchun Avto-aniqlashni qoldiring.</string>
+    <string name="meeting_language_reason_fixed">Jonli til bot qo\'shilganda belgilangan va bu uchrashuv davomida o\'zgartirib bo\'lmaydi.</string>
+    <string name="meeting_language_reason_not_live">Tilni faqat bot uchrashuvda bo\'lganda o\'zgartirish mumkin.</string>
+    <string name="meeting_language_switch_not_live">Bot hozir uchrashuvda emas, shuning uchun tilni o\'zgartirib bo\'lmaydi.</string>
+    <string name="meeting_language_saved_not_live">Yakuniy transkript uchun %1$s saqlandi, lekin jonli transkriptni hozir almashtirib bo\'lmadi.</string>
+</resources>

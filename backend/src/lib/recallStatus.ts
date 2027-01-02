@@ -6,6 +6,13 @@
  * GET /bot/{id} returns the same codes in status_changes[].
  */
 
+/**
+ * Put on every bot this backend creates (create-bot `metadata`, echoed in each status webhook as data.bot.metadata).
+ * The Recall workspace is shared with ScribeAI, so the webhook uses it to tell our bots from theirs.
+ */
+export const BOT_METADATA_KEY = 'app';
+export const BOT_METADATA_APP = 'meetingmind';
+
 /** Stored when a bot ended without recording and Recall gave no sub_code. */
 export const NEVER_RECORDED_CODE = 'bot_never_recorded';
 
@@ -32,6 +39,25 @@ export function recallStatusDetail(data: unknown): { subCode: string | null; mes
   return {
     subCode: text(inner.sub_code) ?? text(outer.sub_code),
     message: text(inner.message) ?? text(outer.message),
+  };
+}
+
+/**
+ * For a GET /bot/{id} body: the bot has finished (`done`, or `fatal`) after recording something. Null while it is still
+ * running, when it never recorded, or when there is no status history to judge by. joinedAt/leftAt are Recall's times
+ * (in_call_recording; call_ended, else the end), for the run's columns when the status webhooks never arrived.
+ */
+export function finishedRecordingOutcome(bot: unknown): { joinedAt: string | null; leftAt: string | null } | null {
+  const body = record(bot);
+  const changes = Array.isArray(body.status_changes) ? body.status_changes.map(record) : [];
+  const find = (code: string) => changes.find((c) => c.code === code);
+  // A bot that fails after recording ends with `fatal` and no `done`; what it recorded may still be there.
+  const end = find('done') ?? find('fatal');
+  if (!end) return null;
+  if (!find('in_call_recording') && !find('recording_done')) return null;
+  return {
+    joinedAt: text(find('in_call_recording')?.created_at),
+    leftAt: text(find('call_ended')?.created_at) ?? text(end.created_at),
   };
 }
 

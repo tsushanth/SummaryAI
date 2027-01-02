@@ -20,7 +20,7 @@ class SampleNeverTouchesTheApiTest {
     ) { _, method, _ -> throw AssertionError("the sample must not call the API: ${method.name}") } as SummaryAIApi
 
     private val store = SampleMeetingStore(FakeSharedPreferences()).also { it.seed() }
-    private val repo = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { null })
+    private val repo = RecordingsRepository(api, OkHttpClient(), store, OutputLanguageSource { null }, OkHttpClient())
 
     @Test fun openingTheSampleIsLocal() = runBlocking {
         val r = repo.getRecording(SampleMeeting.ID, includeTranscript = true, includeSummary = true)

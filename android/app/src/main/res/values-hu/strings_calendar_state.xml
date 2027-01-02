@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">A(z) %1$s már nincs csatlakoztatva, ezért az új megbeszélések nem jelennek meg itt. Csatlakoztasd újra.</string>
+    <string name="calendar_reconnect">Csatlakoztatás újra</string>
+    <string name="calendar_no_video_meetings">Nincs videólinkes megbeszélés a következő 14 napban. A link nélküli megbeszélések nem jelennek meg.</string>
+</resources>

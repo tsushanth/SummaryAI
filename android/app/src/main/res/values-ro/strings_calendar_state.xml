@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s nu mai este conectat, așa că întâlnirile noi nu apar aici. Conectează-l din nou.</string>
+    <string name="calendar_reconnect">Conectează din nou</string>
+    <string name="calendar_no_video_meetings">Nicio întâlnire cu link video în următoarele 14 zile. Întâlnirile fără link nu sunt afișate.</string>
+</resources>

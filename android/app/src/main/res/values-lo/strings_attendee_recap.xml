@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">ສົ່ງບົດສະຫຼຸບໃຫ້ຜູ້ເຂົ້າຮ່ວມທາງອີເມວ</string>
+    <string name="attendee_recap_hint">ເມື່ອເປີດ, ຫຼັງຈາກກອງປະຊຸມໃນປະຕິທິນຂອງທ່ານຖືກສະຫຼຸບແລ້ວ, Meeting Mind ຈະສົ່ງອີເມວບົດສະຫຼຸບ ແລະ ລາຍການວຽກໃຫ້ຜູ້ທີ່ຖືກເຊີນ (ສູງສຸດ 15 ຄົນ). ການຕອບກັບຈະສົ່ງມາຫາທ່ານ ແລະ ທຸກຄົນສາມາດຍົກເລີກການຮັບຂ່າວສານໄດ້.</string>
+    <string name="attendee_recap_save_error">ບໍ່ສາມາດບັນທຶກການປ່ຽນແປງຂອງທ່ານໄດ້. ກະລຸນາກວດສອບການເຊື່ອມຕໍ່ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
+</resources>

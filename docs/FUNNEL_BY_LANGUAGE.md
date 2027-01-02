@@ -44,7 +44,7 @@ That is why no migration is needed.
   `backend/test/fixtures/install-referrer-labels.json`, read by the Android test and the backend test).
 * `camp` is `none` or a tag from a closed list, today only `exp100_m` (arm M). Add a tag in `CAMPAIGN_TAGS` (backend), `InstallLabels.CAMPAIGN_TAGS`
   (Android) and the fixture together.
-* `ui_lang` is the app UI language as a base tag from the 27 base tags of `res/xml/locales_config.xml`, else `other`. A test keeps the backend list
+* `ui_lang` is the app UI language as a base tag from the 72 base tags of `res/xml/locales_config.xml`, else `other`. A test keeps the backend list
   equal to that file.
 * `rec_lang` is `auto` or one of the transcription catalog codes (`lib/transcriptionLanguage.ts`), else `other`.
 * **Transcript language "used"** is not sent by the app: it is `recordings.language`, which the server already stores for every completed

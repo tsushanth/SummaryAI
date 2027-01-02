@@ -9,6 +9,12 @@ process.env.SUPABASE_URL ??= 'https://dummy.supabase.co';
 process.env.SUPABASE_ANON_KEY ??= 'dummy';
 process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'dummy';
 process.env.RECALL_API_KEY = 'recall-test-key';
+// lib/botCapExempt.ts (every bot sits the whole meeting).
+const BOT_DETECTION = {
+  using_participant_events: { activate_after: 14400, timeout: 600 },
+  using_participant_names: { matches: ['notetaker', 'recorder', 'assistant'], activate_after: 120, timeout: 600 },
+};
+const SILENCE_DETECTION = { timeout: 3600, activate_after: 1200 };
 
 const h = vi.hoisted(() => ({ db: null as any }));
 vi.mock('../src/lib/supabase.js', () => ({ get supabaseAdmin() { return h.db; } }));
@@ -25,7 +31,7 @@ vi.mock('../src/middleware/auth.js', () => {
   };
 });
 const scheduler = vi.hoisted(() => ({
-  scheduleBotJoin: vi.fn(async () => 'job'), cancelScheduledBot: vi.fn(async () => {}), markJobExecuted: vi.fn(async () => {}), markJobFailed: vi.fn(async () => {}),
+  scheduleBotJoin: vi.fn(async () => 'job'), rescheduleBotJoin: vi.fn(async () => 'job'), cancelScheduledBot: vi.fn(async () => {}), markJobExecuted: vi.fn(async () => {}), markJobFailed: vi.fn(async () => {}),
 }));
 vi.mock('../src/services/botSchedulerService.js', () => scheduler);
 const createBot = vi.hoisted(() => vi.fn());
@@ -91,14 +97,14 @@ describe('configuration fails safe to the default, never to unlimited', () => {
 });
 
 describe('checkBotMonthlyCap', () => {
-  it('under the cap: allowed, with used / remaining and a session limit equal to what is left', async () => {
+  it('under the cap: allowed, with used / remaining and the fixed 4 h ceiling (never what is left)', async () => {
     seedRun(60); seedRun(30);
     const d = await cap.checkBotMonthlyCap(U, NOW);
-    expect(d).toMatchObject({ allowed: true, reason: 'under_cap', usedMinutes: 90, remainingMinutes: 30, capMinutes: 120, maxSessionSeconds: 30 * 60 });
+    expect(d).toMatchObject({ allowed: true, reason: 'under_cap', usedMinutes: 90, remainingMinutes: 30, capMinutes: 120, maxSessionSeconds: 240 * 60 });
   });
   it('no usage yet: full allowance', async () => {
     const d = await cap.checkBotMonthlyCap(U, NOW);
-    expect(d).toMatchObject({ allowed: true, usedMinutes: 0, remainingMinutes: 120, maxSessionSeconds: 120 * 60 });
+    expect(d).toMatchObject({ allowed: true, usedMinutes: 0, remainingMinutes: 120, maxSessionSeconds: 240 * 60 });
   });
   it('exactly at the cap: blocked with reset date = first of next UTC month', async () => {
     seedRun(120);
@@ -117,12 +123,11 @@ describe('checkBotMonthlyCap', () => {
     const d = await cap.checkBotMonthlyCap(U, NOW);
     expect(d).toMatchObject({ allowed: false, usedMinutes: 145, remainingMinutes: 0 });
   });
-  it('session limit: floor of 5 minutes when little is left, ceiling when much is left', async () => {
+  it('session limit: the ceiling whatever is left (2 minutes left still runs to the end); BOT_MAX_SESSION_MINUTES sets it', async () => {
     seedRun(118);
-    expect((await cap.checkBotMonthlyCap(U, NOW)).maxSessionSeconds).toBe(5 * 60);
-    db.tables.bot_runs = [];
-    (config as any).BOT_FREE_MONTHLY_CAP_MINUTES = '1000';
     expect((await cap.checkBotMonthlyCap(U, NOW)).maxSessionSeconds).toBe(240 * 60);
+    (config as any).BOT_MAX_SESSION_MINUTES = '180';
+    expect((await cap.checkBotMonthlyCap(U, NOW)).maxSessionSeconds).toBe(180 * 60);
   });
   it('BOT_SESSION_LIMIT=off sends no session limit but still enforces the cap', async () => {
     (config as any).BOT_SESSION_LIMIT = 'off';
@@ -178,6 +183,25 @@ describe('checkBotMonthlyCap', () => {
       db.seed('bot_runs', { user_id: U, status: 'failed', joined_at: iso('2026-11-02T10:00:00Z'), left_at: null, duration_seconds: 20 * 60 });
       expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(20);
     });
+    it.each(['recording_deleted', 'recording_gone'])('a run cancelled with %s counts the time in the call', async (error_code) => {
+      seedRun(110, undefined, U, { status: 'cancelled', error_code });
+      expect(await cap.checkBotMonthlyCap(U, NOW)).toMatchObject({ allowed: true, usedMinutes: 110, remainingMinutes: 10 });
+      seedRun(10, undefined, U, { status: 'cancelled', error_code });
+      expect((await cap.checkBotMonthlyCap(U, NOW)).allowed).toBe(false);
+    });
+    it('deleting the recording of a bot that never got into the call costs nothing', async () => {
+      db.seed('bot_runs', { user_id: U, status: 'cancelled', error_code: 'recording_deleted', joined_at: null, left_at: null });
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
+    });
+    it('a leave time stamped days later by the deletion is not time in a call; the longest real session still is', async () => {
+      const deleted = { status: 'cancelled', error_code: 'recording_deleted' };
+      seedRun(3 * 24 * 60, '2026-11-05T10:00:00.000Z', U, deleted);
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
+      seedRun(242, undefined, U, deleted);
+      expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(242);
+      const row = { ...deleted, joined_at: iso('2026-11-05T10:00:00Z'), left_at: iso('2026-11-08T10:00:00Z') };
+      expect(cap.runSeconds(row, NOW, 240, 'ceiling')).toBe(240 * 60);
+    });
     it("other users' runs are not counted", async () => {
       seedRun(500, undefined, '22222222-2222-4222-8222-222222222222');
       expect((await cap.checkBotMonthlyCap(U, NOW)).usedMinutes).toBe(0);
@@ -199,14 +223,14 @@ describe('checkBotMonthlyCap', () => {
       seedRun(120);
       expect((await cap.checkBotMonthlyCap(U, NOW)).allowed).toBe(false);
     });
-    it('paid user (profiles active/trialing) over the cap is allowed, with no session limit', async () => {
+    it('paid user (profiles active/trialing) over the cap is allowed, with only the fixed ceiling', async () => {
       for (const status of ['active', 'trialing']) {
         db.tables.profiles = [];
         db.seed('profiles', { id: U, subscription_status: status });
         seedRun(500);
         const d = await cap.checkBotMonthlyCap(U, NOW);
         expect(d).toMatchObject({ allowed: true, reason: 'paid' });
-        expect(d.maxSessionSeconds).toBeUndefined();
+        expect(d.maxSessionSeconds).toBe(240 * 60);
         db.tables.bot_runs = [];
       }
     });
@@ -215,7 +239,7 @@ describe('checkBotMonthlyCap', () => {
       seedRun(100);
       const d = await cap.checkBotMonthlyCap(U, NOW);
       expect(d).toMatchObject({ allowed: true, reason: 'paid' });
-      expect(d.maxSessionSeconds).toBeUndefined();
+      expect(d.maxSessionSeconds).toBe(240 * 60);
     });
     it.each(['canceled', 'past_due', 'free', null])('profile status %j is not paid', async (status) => {
       db.seed('profiles', { id: U, subscription_status: status });
@@ -230,11 +254,11 @@ describe('checkBotMonthlyCap', () => {
   });
 
   describe('lookup failure fails OPEN and is logged loudly', () => {
-    it('bot_runs query error -> allowed, no session limit, error logged, alert raised', async () => {
+    it('bot_runs query error -> allowed, only the fixed ceiling, error logged, alert raised', async () => {
       db.missing.add('bot_runs.joined_at');
       const d = await cap.checkBotMonthlyCap(U, NOW);
       expect(d).toMatchObject({ allowed: true, reason: 'lookup_failed', usedMinutes: null });
-      expect(d.maxSessionSeconds).toBeUndefined();
+      expect(d.maxSessionSeconds).toBe(240 * 60);
       expect(console.error).toHaveBeenCalledWith(expect.stringContaining('FAIL OPEN'));
       expect(alerts.reportAlert).toHaveBeenCalledWith('bot_cap', 'BOT_CAP_LOOKUP_FAILED', expect.anything(), expect.any(Number));
     });
@@ -298,17 +322,17 @@ describe('routes', () => {
     expect(createBot).not.toHaveBeenCalled();
     expect(db.rows('meetings')).toHaveLength(0);
   });
-  it('POST /join under the cap passes the remaining time to createBot as the session limit', async () => {
+  it('POST /join under the cap passes the fixed ceiling (not the remaining time) to createBot', async () => {
     seedNowRun(100);
     const r = await call('POST', '/api/meetings/join', JOIN);
     expect(r.status).toBe(201);
-    expect(createBot.mock.calls[0]![1]).toEqual({ maxDurationSeconds: 20 * 60 });
+    expect(createBot.mock.calls[0]![1]).toEqual({ maxDurationSeconds: 240 * 60 });
   });
   it('POST /join with a failing usage lookup still starts the bot (fail open)', async () => {
     db.missing.add('bot_runs.joined_at');
     const r = await call('POST', '/api/meetings/join', JOIN);
     expect(r.status).toBe(201);
-    expect(createBot.mock.calls[0]![1]).toEqual({});
+    expect(createBot.mock.calls[0]![1]).toEqual({ maxDurationSeconds: 240 * 60 });
   });
   it('POST /:id/join-now over the cap: 403, the scheduled bot is not cancelled, no bot', async () => {
     seedNowRun(120);
@@ -336,7 +360,7 @@ describe('routes', () => {
     const m = db.seed('meetings', { user_id: U, join_url: 'https://zoom.us/j/1', status: 'bot_queued', title: 't' });
     const r = await call('POST', '/internal/worker/bot-join', { meetingId: m.id, userId: U }, null);
     expect(r.status).toBe(200);
-    expect(createBot.mock.calls[0]![1]).toEqual({ maxDurationSeconds: 120 * 60 });
+    expect(createBot.mock.calls[0]![1]).toEqual({ maxDurationSeconds: 240 * 60 });
   });
   it('an allow-listed user can still join over the cap', async () => {
     (config as any).BOT_CAP_EXEMPT_USER_IDS = U;
@@ -358,14 +382,14 @@ describe('RecallService.createBot session limit', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it('no limit given: automatic_leave is exactly the old default', async () => {
+  it('no limit given: the safety exits, relaxed bot detection and silence detection only', async () => {
     const { RecallService } = await vi.importActual<typeof import('../src/services/recallService.js')>('../src/services/recallService.js');
     await RecallService.createBot({ meeting_url: 'https://zoom.us/j/1' });
-    expect(sent[0].automatic_leave).toEqual({ waiting_room_timeout: 600, noone_joined_timeout: 300, everyone_left_timeout: 30 });
+    expect(sent[0].automatic_leave).toEqual({ waiting_room_timeout: 600, noone_joined_timeout: 300, everyone_left_timeout: 30, bot_detection: BOT_DETECTION, silence_detection: SILENCE_DETECTION });
   });
   it('limit given: adds in_call_recording_timeout and keeps the other timeouts', async () => {
     const { RecallService } = await vi.importActual<typeof import('../src/services/recallService.js')>('../src/services/recallService.js');
     await RecallService.createBot({ meeting_url: 'https://zoom.us/j/1' }, { maxDurationSeconds: 1800 });
-    expect(sent[0].automatic_leave).toEqual({ waiting_room_timeout: 600, noone_joined_timeout: 300, everyone_left_timeout: 30, in_call_recording_timeout: 1800 });
+    expect(sent[0].automatic_leave).toEqual({ waiting_room_timeout: 600, noone_joined_timeout: 300, everyone_left_timeout: 30, bot_detection: BOT_DETECTION, silence_detection: SILENCE_DETECTION, in_call_recording_timeout: 1800 });
   });
 });

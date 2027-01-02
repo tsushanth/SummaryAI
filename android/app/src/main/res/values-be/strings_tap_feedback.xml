@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">На гэтым тэлефоне няма праграмы, якая можа адкрыць гэту спасылку.</string>
+    <string name="tap_help_unavailable">Старонкі даведкі пакуль не гатовыя. Націсніце «Даслаць водгук», каб задаць нам любое пытанне.</string>
+    <string name="tap_feedback_unavailable">Форма водгуку зараз не адкрываецца. Паспрабуйце пазней.</string>
+    <string name="tap_subscription_page_unavailable">Не ўдалося адкрыць Google Play. Адкрыйце праграму Play Store, каб кіраваць падпіскай.</string>
+    <string name="tap_mic_blocked">Доступ да мікрафона для Meeting Mind адключаны. Дазвольце яго ў Наладах, каб запісваць.</string>
+    <string name="tap_no_file_picker">На гэтым тэлефоне няма праграмы для выбару файла.</string>
+    <string name="tap_playback_failed">Не ўдалося прайграць аўдыё. Праверце злучэнне і паспрабуйце яшчэ раз.</string>
+    <string name="tap_recordings_load_failed">Не ўдалося загрузіць вашы запісы</string>
+    <string name="tap_todos_load_failed">Не ўдалося загрузіць вашы задачы</string>
+    <string name="tap_search_failed">Зараз не ўдалося выканаць пошук</string>
+    <string name="tap_load_failed_hint">Праверце злучэнне і паспрабуйце яшчэ раз.</string>
+    <string name="tap_finish_recording_first">Спачатку завяршыце бягучы запіс, потым паўтарыце загрузку.</string>
+    <string name="tap_favorite_failed">Не ўдалося абнавіць абранае. Праверце злучэнне і паспрабуйце яшчэ раз.</string>
+</resources>

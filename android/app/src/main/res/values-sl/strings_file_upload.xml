@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Naloži zvočno ali video datoteko</string>
+    <string name="upload_file_too_big">Ta datoteka je predolga ali prevelika. Datoteke so lahko dolge do %1$d ur in velike do 2 GB.</string>
+    <string name="upload_file_unreadable">Ta datoteka nima zvoka, ki bi ga bilo mogoče prebrati. Izberite drugo datoteko.</string>
+    <string name="upload_file_no_space">V tem telefonu ni dovolj prostega prostora za pripravo te datoteke.</string>
+</resources>

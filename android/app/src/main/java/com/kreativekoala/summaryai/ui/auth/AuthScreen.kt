@@ -33,12 +33,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AuthScreen(
     viewModel: AuthViewModel = hiltViewModel(),
+    startInSignUp: Boolean = false,
     onAuthSuccess: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -49,7 +52,11 @@ fun AuthScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
-    var isSignUpMode by remember { mutableStateOf(false) }
+    // Opened from a guest "Create an account" / "Sign up" button: show Create Account first (Sign In is one tap away).
+    var isSignUpMode by rememberSaveable { mutableStateOf(startInSignUp) }
+    LaunchedEffect(startInSignUp) {
+        if (startInSignUp) { isSignUpMode = true; RecordSteps.step("auth_create_mode") } // i18n-ok: event name
+    }
 
     // With the keyboard open there is little room: drop the logo block and keep the submit button on screen.
     val imeVisible = WindowInsets.isImeVisible
@@ -68,6 +75,7 @@ fun AuthScreen(
         }
     }
 
+    val context = androidx.compose.ui.platform.LocalContext.current
     // Google Sign-In launcher
     val googleSignInLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -146,8 +154,18 @@ fun AuthScreen(
             // Google Sign-In Button
             OutlinedButton(
                 onClick = {
-                    val intent = viewModel.getGoogleSignInIntent()
-                    googleSignInLauncher.launch(intent)
+                    val activity = context as? android.app.Activity
+                    if (com.kreativekoala.summaryai.service.PlayServicesCheck.beforeGoogleSignIn(activity) { status, resolvable ->
+                            com.kreativekoala.summaryai.FailureReporter.failure(
+                                flow = "google_sign_in",
+                                message = "Google Play services unavailable: status $status", // i18n-ok (failure report)
+                                context = mapOf("gms_status" to status.toString(), "resolvable" to resolvable.toString())
+                            )
+                        }
+                    ) {
+                        val intent = viewModel.getGoogleSignInIntent()
+                        googleSignInLauncher.launch(intent)
+                    }
                 },
                 modifier = Modifier
                     .fillMaxWidth()

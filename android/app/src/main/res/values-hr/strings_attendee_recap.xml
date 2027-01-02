@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Pošaljite sažetak sudionicima e-poštom</string>
+    <string name="attendee_recap_hint">Kad je uključeno, nakon što se sažme sastanak iz vašeg kalendara, Meeting Mind e-poštom šalje sažetak i zadatke pozvanim osobama (najviše 15). Odgovori dolaze vama, a svatko se može odjaviti.</string>
+    <string name="attendee_recap_save_error">Vaša promjena nije spremljena. Provjerite vezu i pokušajte ponovo.</string>
+</resources>

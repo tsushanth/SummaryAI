@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Өтө кыска болду</string>
+    <string name="recording_check_short_message">%1$d секундадан кыска жазуулар жүктөлбөйт. Бул жазууга улантуу үчүн улантыңыз же алмаштыруу үчүн кайра жазыңыз.</string>
+    <string name="recording_check_silent_title">Эч нерсе угулган жок</string>
+    <string name="recording_check_silent_message">Микрофонду эч нерсе жаппаганын жана ал өчүк эместигин текшериңиз. Бул жазууга улантуу үчүн улантыңыз же алмаштыруу үчүн кайра жазыңыз.</string>
+    <string name="recording_check_keep_going">Улантуу</string>
+    <string name="recording_check_record_again">Кайра жазуу</string>
+    <string name="recording_check_upload_anyway">Баары бир жүктөө</string>
+    <string name="delete_audio_title">Бул аудио өчүрүлсүнбү?</string>
+    <string name="delete_audio_message">Бул жазуу жүктөлгөн жок. Өчүрүлгөндөн кийин аны калыбына келтирүүгө болбойт.</string>
+</resources>

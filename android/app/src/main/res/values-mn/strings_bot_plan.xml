@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Ботын нэмэлт хугацаа</string>
+    <string name="bot_plan_includes">Ботын багц нь сард %1$d минутын уулзалтын бот ашиглах боломж олгоно, үүнд үнэгүй %2$d минут багтана. Ашиглаагүй минут дараагийн сард шилжихгүй.</string>
+    <string name="bot_plan_still_free">Уулзалтаа өөрөө бичих, бичвэр болон хураангуй нь үүнгүйгээр үнэгүй хэвээр байна.</string>
+    <string name="bot_plan_terms">Сард %1$s. Та Google Play-д цуцлах хүртэл сар бүр шинэчлэгдэнэ.</string>
+    <string name="bot_plan_buy">Сард %1$s-аар захиалах</string>
+    <string name="bot_plan_not_now">Одоо биш</string>
+    <string name="bot_plan_active">Таны ботын багц идэвхтэй байна. Энэ сард үлдсэн ботын минут: %1$d.</string>
+    <string name="bot_plan_pending">Google Play таны төлбөрийг боловсруулж байна. Төлбөр амжилттай болмогц Та ботын минутаа авна.</string>
+    <string name="bot_plan_store_error">Google Play худалдан авалтыг дуусгаж чадсангүй. Дараа дахин оролдоно уу.</string>
+    <string name="bot_plan_not_confirmed">Google Play танай худалдан авалтыг хүлээн авсан ч бид баталгаажуулж чадсангүй. Хэдэн минутын дараа энэ дэлгэцийг дахин нээнэ үү.</string>
+    <string name="bot_plan_other_account">Энэ Google Play захиалга өөр MeetingMind бүртгэлд хамаарна.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">ផ្ទុកឡើងឯកសារសំឡេង ឬវីដេអូ</string>
+    <string name="upload_file_too_big">ឯកសារនេះវែងពេក ឬធំពេក។ ឯកសារអាចមានរហូតដល់ %1$d ម៉ោង និង 2 GB។</string>
+    <string name="upload_file_unreadable">ឯកសារនេះគ្មានសំឡេងដែលអាចអានបានទេ។ សូមជ្រើសរើសឯកសារផ្សេង។</string>
+    <string name="upload_file_no_space">ទូរសព្ទនេះមិនមានទំហំទំនេរគ្រប់គ្រាន់ដើម្បីរៀបចំឯកសារនេះទេ។</string>
+</resources>

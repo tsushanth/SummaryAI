@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ማጠቃለያህን አሁን ማግኘት ትፈልጋለህ?</string>
+    <string name="guest_notice_body">ማጠቃለያህን ለመሥራት ይህን ቀረጻ ወደ አገልጋያችን እንሰቅላለን። በ24 ሰዓት ውስጥ መለያ ካልፈጠርክ ቀረጻውንና ማጠቃለያውን እንሰርዛለን። በአንድ ስልክ አንድ ነፃ ማጠቃለያ።</string>
+    <string name="guest_notice_accept">ስቀልና አጠቃልል</string>
+    <string name="guest_sign_up_instead">በምትኩ ተመዝገብ</string>
+    <string name="guest_making_summary">ማጠቃለያህ እየተዘጋጀ ነው…</string>
+    <string name="guest_summary_title">ማጠቃለያህ</string>
+    <string name="guest_keep_button">ለማስቀመጥ መለያ ፍጠር</string>
+    <string name="guest_keep_line">መለያ ከሌለህ ይህ ቀረጻና ማጠቃለያ በ24 ሰዓት ውስጥ ይሰረዛሉ።</string>
+    <string name="guest_too_short_title">ለማጠቃለያ በጣም አጭር ነው</string>
+    <string name="guest_too_short_line">ማጠቃለያዎች ቢያንስ %1$d ሰከንድ ቀረጻ ያስፈልጋቸዋል። እንደገና ቅረጽና ትንሽ ረዘም አድርገህ ተናገር።</string>
+    <string name="guest_failed_line">ማጠቃለያህን መሥራት አልቻልንም። ግንኙነትህን አረጋግጥና እንደገና ሞክር።</string>
+    <string name="guest_try_again">እንደገና ሞክር</string>
+    <string name="guest_keep_going_hint">ቀጥል፦ ማጠቃለያዎች ቢያንስ %1$d ሰከንድ ያስፈልጋቸዋል።</string>
+</resources>

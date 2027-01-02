@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Hang- vagy videofájl feltöltése</string>
+    <string name="upload_file_too_big">Ez a fájl túl hosszú vagy túl nagy. A fájlok legfeljebb %1$d órásak és 2 GB-osak lehetnek.</string>
+    <string name="upload_file_unreadable">Ebben a fájlban nincs olvasható hang. Válassz másik fájlt.</string>
+    <string name="upload_file_no_space">Nincs elég szabad hely ezen a telefonon a fájl előkészítéséhez.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Mag-upload ng audio o video file</string>
+    <string name="upload_file_too_big">Masyadong mahaba o masyadong malaki ang file na ito. Puwedeng hanggang %1$d oras at 2 GB ang mga file.</string>
+    <string name="upload_file_unreadable">Walang audio na mababasa sa file na ito. Pumili ng ibang file.</string>
+    <string name="upload_file_no_space">Kulang ang libreng espasyo sa teleponong ito para ihanda ang file na ito.</string>
+</resources>

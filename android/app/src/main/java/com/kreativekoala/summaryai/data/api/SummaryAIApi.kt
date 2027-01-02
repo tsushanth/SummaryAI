@@ -12,10 +12,48 @@ import retrofit2.http.*
  */
 interface SummaryAIApi {
 
+    // MARK: - Push notifications (backend/src/routes/pushTokens.ts)
+
+    @POST("api/push-tokens")
+    suspend fun registerPushToken(@Body request: PushTokenRequest): Response<Unit>
+
+    @HTTP(method = "DELETE", path = "api/push-tokens", hasBody = true)
+    suspend fun deletePushToken(@Body request: PushTokenRequest): Response<Unit>
+
     // MARK: - Health
 
     @GET("health")
     suspend fun healthCheck(): Response<Unit>
+
+    // MARK: - Guest first summary (no account; X-Guest-Token proves ownership)
+
+    @GET("api/guest/eligibility")
+    suspend fun guestEligibility(@Query("device") deviceId: String): GuestEligibilityResponse
+
+    @POST("api/guest/recordings")
+    suspend fun createGuestRecording(
+        @Body request: GuestCreateRequest,
+        @Header("X-Guest-Token") token: String? = null
+    ): GuestCreateResponse
+
+    @POST("api/guest/recordings/{id}/complete-upload")
+    suspend fun completeGuestUpload(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String,
+        @Body request: CompleteUploadRequest
+    ): Response<Unit>
+
+    @GET("api/guest/recordings/{id}")
+    suspend fun getGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestRecordingResponse
+
+    @POST("api/guest/recordings/{id}/claim")
+    suspend fun claimGuestRecording(
+        @Path("id") id: String,
+        @Header("X-Guest-Token") token: String
+    ): GuestClaimResponse
 
     // MARK: - Recordings
 
@@ -242,6 +280,13 @@ interface SummaryAIApi {
     @POST("api/calendar/sync")
     suspend fun syncCalendar(): Response<Unit>
 
+    /** Switches automatic recording of this calendar's meetings on or off. */
+    @PATCH("api/calendar/connections/{provider}")
+    suspend fun setCalendarAutoJoin(
+        @Path("provider") provider: String,
+        @Body body: CalendarAutoJoinRequest
+    ): CalendarConnectionUpdateResponse
+
     // MARK: - In-meeting voice assistant (docs/VOICE_ASSISTANT.md)
 
     @GET("api/voice-assistant")
@@ -251,6 +296,16 @@ interface SummaryAIApi {
     suspend fun setVoiceAssistant(
         @Body request: VoiceAssistantRequest
     ): VoiceAssistantResponse
+
+    // MARK: - Attendee recap email (backend routes/attendeeRecap.ts; pending Google approval, server switch off)
+
+    @GET("api/attendee-recap")
+    suspend fun getAttendeeRecap(): AttendeeRecapResponse
+
+    @PUT("api/attendee-recap")
+    suspend fun setAttendeeRecap(
+        @Body request: AttendeeRecapRequest
+    ): AttendeeRecapResponse
 
     // MARK: - Integrations
 
@@ -404,3 +459,6 @@ interface SummaryAIApi {
     @GET("api/search")
     suspend fun searchRecordings(@Query("q") query: String, @Query("limit") limit: Int = 50): SearchResponse
 }
+
+/** A device's FCM token. Only Android sends it, so platform is fixed. */
+data class PushTokenRequest(val token: String, val platform: String = "android")

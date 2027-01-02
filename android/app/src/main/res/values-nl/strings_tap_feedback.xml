@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Geen enkele app op deze telefoon kan deze link openen.</string>
+    <string name="tap_help_unavailable">De helppagina\'s zijn nog niet klaar. Tik op Feedback sturen om ons iets te vragen.</string>
+    <string name="tap_feedback_unavailable">Het feedbackformulier kan nu niet worden geopend. Probeer het later opnieuw.</string>
+    <string name="tap_subscription_page_unavailable">Google Play kon niet worden geopend. Open de Play Store-app om je abonnement te beheren.</string>
+    <string name="tap_mic_blocked">Microfoontoegang staat uit voor Meeting Mind. Sta dit toe in Instellingen om op te nemen.</string>
+    <string name="tap_no_file_picker">Geen enkele app op deze telefoon kan een bestand kiezen.</string>
+    <string name="tap_playback_failed">De audio kan niet worden afgespeeld. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="tap_recordings_load_failed">Je opnames konden niet worden geladen</string>
+    <string name="tap_todos_load_failed">Je actiepunten konden niet worden geladen</string>
+    <string name="tap_search_failed">Zoeken is nu niet mogelijk</string>
+    <string name="tap_load_failed_hint">Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="tap_finish_recording_first">Rond eerst de huidige opname af en probeer de upload daarna opnieuw.</string>
+    <string name="tap_favorite_failed">Favorieten konden niet worden bijgewerkt. Controleer je verbinding en probeer het opnieuw.</string>
+</resources>

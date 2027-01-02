@@ -60,7 +60,14 @@ object FailureReporter {
 
     /** A handled failure: a user-facing flow broke but the app did not crash. */
     fun failure(flow: String, t: Throwable? = null, message: String? = null, context: Map<String, String> = emptyMap()) {
+        // Short code only (the flow id), attached to an "Enjoying Meeting Mind?" No if the person sends one within 10 minutes.
+        try { com.kreativekoala.enjoy.Enjoy.noteError(flow.take(40)) } catch (_: Throwable) {}
         send("failure", flow, message ?: t?.toString() ?: "failure", t?.stackTraceToString().orEmpty(), context)
+    }
+
+    /** The previous run died in native code (NativeExitReporter); message is the system's abort text. */
+    fun nativeCrash(message: String, context: Map<String, String> = emptyMap()) {
+        send("crash", "native", message, "", context)
     }
 
     /** A backend call returned 5xx. Used by the OkHttp interceptor. */
@@ -82,7 +89,13 @@ object FailureReporter {
     }
 
     private fun build(kind: String, flow: String, message: String, stack: String, ctx: Map<String, String>): String {
-        val c = JSONObject(ctx + mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE))
+        // DeviceTags (RatingKit): device_model, sdk_int, installer, is_test_lab, app_version_code, prtest, robot_suspect, robot_reason, so robots and our test phones can be left out (owner 2026-12-25). Never an identifier.
+        val tags = try { appCtx?.let { com.kreativekoala.ratingkit.DeviceTags.stringFields(it) } ?: emptyMap() } catch (_: Throwable) { emptyMap() }
+        // install_hash (RatingKit SessionTrail, a hash of a random on-phone id; null until its init finished) joins a report to an
+        // "Enjoying Meeting Mind?" answer from the same install. First, because the Worker keeps only the first 20 context keys.
+        val install = try { com.kreativekoala.enjoy.SessionTrail.installHash() } catch (_: Throwable) { null }
+        val first = if (install != null) mapOf("install_hash" to install) else emptyMap()
+        val c = JSONObject(first + ctx + tags + mapOf("device" to "${Build.MANUFACTURER} ${Build.MODEL}", "android" to Build.VERSION.RELEASE))
         val json = JSONObject()
             .put("kind", kind).put("platform", "android").put("version", version)
             .put("flow", flow).put("message", message).put("stack", stack).put("context", c)

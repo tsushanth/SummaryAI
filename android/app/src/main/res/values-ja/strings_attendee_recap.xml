@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">参加者に要約をメールで送信</string>
+    <string name="attendee_recap_hint">オンにすると、カレンダーの会議が要約された後、Meeting Mind が招待された人（最大15人）に要約と対応事項をメールで送信します。返信はあなたに届き、誰でも配信停止できます。</string>
+    <string name="attendee_recap_save_error">変更を保存できませんでした。接続を確認して、もう一度お試しください。</string>
+</resources>

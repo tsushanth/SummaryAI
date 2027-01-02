@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">这部手机上没有可以打开此链接的应用。</string>
+    <string name="tap_help_unavailable">帮助页面尚未准备好。点按“发送反馈”即可向我们提问。</string>
+    <string name="tap_feedback_unavailable">目前无法打开反馈表单。请稍后重试。</string>
+    <string name="tap_subscription_page_unavailable">无法打开 Google Play。请打开 Play Store 应用来管理您的订阅。</string>
+    <string name="tap_mic_blocked">Meeting Mind 的麦克风权限已关闭。请在“设置”中允许后再录音。</string>
+    <string name="tap_no_file_picker">这部手机上没有可以选择文件的应用。</string>
+    <string name="tap_playback_failed">无法播放音频。请检查网络连接后重试。</string>
+    <string name="tap_recordings_load_failed">无法加载您的录音</string>
+    <string name="tap_todos_load_failed">无法加载您的待办事项</string>
+    <string name="tap_search_failed">目前无法搜索</string>
+    <string name="tap_load_failed_hint">请检查网络连接后重试。</string>
+    <string name="tap_finish_recording_first">请先结束当前录音，然后再重试上传。</string>
+    <string name="tap_favorite_failed">无法更新收藏。请检查网络连接后重试。</string>
+</resources>

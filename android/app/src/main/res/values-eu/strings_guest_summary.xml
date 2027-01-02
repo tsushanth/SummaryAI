@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Laburpena orain nahi duzu?</string>
+    <string name="guest_notice_body">Zure laburpena egiteko, grabazio hau gure zerbitzarira igotzen dugu. 24 orduko epean konturik sortzen ez baduzu, grabazioa eta haren laburpena ezabatuko ditugu. Laburpen bat doan telefono bakoitzeko.</string>
+    <string name="guest_notice_accept">Igo eta laburtu</string>
+    <string name="guest_sign_up_instead">Eman izena horren ordez</string>
+    <string name="guest_making_summary">Zure laburpena egiten…</string>
+    <string name="guest_summary_title">Zure laburpena</string>
+    <string name="guest_keep_button">Sortu kontu bat gordetzeko</string>
+    <string name="guest_keep_line">Konturik gabe, grabazio hau eta laburpena 24 orduan ezabatzen dira.</string>
+    <string name="guest_too_short_title">Laburregia laburpen baterako</string>
+    <string name="guest_too_short_line">Laburpenek gutxienez %1$d segundoko grabazioa behar dute. Grabatu berriro eta hitz egin pixka bat gehiago.</string>
+    <string name="guest_failed_line">Ezin izan dugu zure laburpena egin. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="guest_try_again">Saiatu berriro</string>
+    <string name="guest_keep_going_hint">Jarraitu: laburpenek gutxienez %1$d segundo behar dituzte.</string>
+</resources>

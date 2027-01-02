@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Thola isifinyezo sakho manje?</string>
+    <string name="guest_notice_body">Ukuze senze isifinyezo sakho, silayisha lokhu okuqoshiwe kuseva yethu. Uma ungadali i-akhawunti emahoreni angu-24, sisusa okuqoshiwe nesifinyezo sakho. Isifinyezo esisodwa samahhala ngefoni ngayinye.</string>
+    <string name="guest_notice_accept">Layisha bese ufinyeza</string>
+    <string name="guest_sign_up_instead">Bhalisa esikhundleni salokho</string>
+    <string name="guest_making_summary">Senza isifinyezo sakho…</string>
+    <string name="guest_summary_title">Isifinyezo sakho</string>
+    <string name="guest_keep_button">Dala i-akhawunti ukuze usigcine</string>
+    <string name="guest_keep_line">Ngaphandle kwe-akhawunti, lokhu okuqoshiwe nesifinyezo kuzosuswa emahoreni angu-24.</string>
+    <string name="guest_too_short_title">Kufushane kakhulu ukuthola isifinyezo</string>
+    <string name="guest_too_short_line">Izifinyezo zidinga okungenani imizuzwana engu-%1$d yokuqopha. Qopha futhi ukhulume isikhashana eside.</string>
+    <string name="guest_failed_line">Asikwazanga ukwenza isifinyezo sakho. Hlola uxhumano lwakho bese uzama futhi.</string>
+    <string name="guest_try_again">Zama futhi</string>
+    <string name="guest_keep_going_hint">Qhubeka: izifinyezo zidinga okungenani imizuzwana engu-%1$d.</string>
+</resources>

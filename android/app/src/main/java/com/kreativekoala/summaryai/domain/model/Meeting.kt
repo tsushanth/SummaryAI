@@ -93,7 +93,13 @@ data class CalendarConnection(
     val provider: String,
     val providerEmail: String?,
     val syncEnabled: Boolean,
-    val lastSyncedAt: String?
+    val lastSyncedAt: String?,
+    /** The meeting bot joins this calendar's online meetings by itself. */
+    val autoJoin: Boolean = false,
+    /** Start (ISO-8601) of the next meeting the bot will join, or null. */
+    val nextRecordedStart: String? = null,
+    /** Online meetings found in the next 14 days. */
+    val upcomingMeetings: Int = 0
 ) {
     val providerDisplayName: String
         get() = when (provider.lowercase()) {

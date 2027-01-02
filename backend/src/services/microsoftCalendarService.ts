@@ -5,7 +5,7 @@
 
 import { MeetingPlatform } from '../types/meetings.js';
 import { config } from '../config/index.js';
-import { OAuthExchangeError } from '../lib/oauthError.js';
+import { OAuthExchangeError, ReconnectNeededError } from '../lib/oauthError.js';
 
 // OAuth scopes for Microsoft Graph API
 const SCOPES = [
@@ -48,6 +48,8 @@ export interface MicrosoftUserInfo {
 export interface MicrosoftCalendarEvent {
   id: string;
   changeKey: string; // Similar to Google's etag
+  /** A cancelled meeting stays in attendees' calendars until they remove it; the bot must not join it. */
+  isCancelled?: boolean;
   subject: string;
   bodyPreview?: string;
   body?: {
@@ -185,7 +187,7 @@ export class MicrosoftCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Microsoft OAuth] Token refresh failed:', error);
-      throw new Error('Failed to refresh token');
+      throw new OAuthExchangeError('Failed to refresh token', response.status, error);
     }
 
     return response.json() as Promise<MicrosoftTokenResponse>;
@@ -226,7 +228,7 @@ export class MicrosoftCalendarService {
       $orderby: 'start/dateTime',
       $top: '100',
       $select:
-        'id,changeKey,subject,bodyPreview,body,start,end,location,isOnlineMeeting,onlineMeetingUrl,onlineMeeting,webLink,attendees',
+        'id,changeKey,isCancelled,subject,bodyPreview,body,start,end,location,isOnlineMeeting,onlineMeetingUrl,onlineMeeting,webLink,attendees',
     });
 
     const response = await fetch(
@@ -242,6 +244,7 @@ export class MicrosoftCalendarService {
     if (!response.ok) {
       const error = await response.text();
       console.error('[Microsoft Graph] Failed to fetch events:', error);
+      if (response.status === 401) throw new ReconnectNeededError('Calendar access refused');
       throw new Error('Failed to fetch calendar events');
     }
 
@@ -280,10 +283,13 @@ export function extractMicrosoftMeetingUrl(event: MicrosoftCalendarEvent): strin
   const urlPatterns = [
     // Microsoft Teams URLs
     /https?:\/\/teams\.microsoft\.com\/l\/meetup-join\/[^\s<"')\\]+/gi,
+    // The short form Teams puts in newer invitations
+    /https?:\/\/teams\.microsoft\.com\/meet\/[^\s<"')\\]+/gi,
     /https?:\/\/teams\.live\.com\/meet\/[^\s<"')\\]+/gi,
     // Zoom URLs
     /https?:\/\/[\w.-]*zoom\.us\/j\/\d+[^\s<"')\\]*/gi,
     /https?:\/\/[\w.-]*zoom\.com\/j\/\d+[^\s<"')\\]*/gi,
+    /https?:\/\/[\w.-]*zoom\.(?:us|com)\/my\/[^\s<"')\\]+/gi,
     // Google Meet URLs
     /https?:\/\/meet\.google\.com\/[\w-]+/gi,
     // Webex URLs

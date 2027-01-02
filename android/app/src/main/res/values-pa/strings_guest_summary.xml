@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ਕੀ ਆਪਣਾ ਸਾਰ ਹੁਣੇ ਲੈਣਾ ਹੈ?</string>
+    <string name="guest_notice_body">ਤੁਹਾਡਾ ਸਾਰ ਬਣਾਉਣ ਲਈ, ਅਸੀਂ ਇਹ ਰਿਕਾਰਡਿੰਗ ਆਪਣੇ ਸਰਵਰ ਉੱਤੇ ਅੱਪਲੋਡ ਕਰਦੇ ਹਾਂ। ਜੇ ਤੁਸੀਂ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਖਾਤਾ ਨਹੀਂ ਬਣਾਉਂਦੇ, ਤਾਂ ਅਸੀਂ ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਉਸਦਾ ਸਾਰ ਮਿਟਾ ਦਿੰਦੇ ਹਾਂ। ਹਰ ਫ਼ੋਨ ਲਈ ਇੱਕ ਮੁਫ਼ਤ ਸਾਰ।</string>
+    <string name="guest_notice_accept">ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਸਾਰ ਬਣਾਓ</string>
+    <string name="guest_sign_up_instead">ਇਸਦੀ ਬਜਾਏ ਸਾਈਨ ਅੱਪ ਕਰੋ</string>
+    <string name="guest_making_summary">ਤੁਹਾਡਾ ਸਾਰ ਬਣ ਰਿਹਾ ਹੈ…</string>
+    <string name="guest_summary_title">ਤੁਹਾਡਾ ਸਾਰ</string>
+    <string name="guest_keep_button">ਇਸਨੂੰ ਰੱਖਣ ਲਈ ਖਾਤਾ ਬਣਾਓ</string>
+    <string name="guest_keep_line">ਖਾਤੇ ਤੋਂ ਬਿਨਾਂ, ਇਹ ਰਿਕਾਰਡਿੰਗ ਅਤੇ ਸਾਰ 24 ਘੰਟਿਆਂ ਵਿੱਚ ਮਿਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ।</string>
+    <string name="guest_too_short_title">ਸਾਰ ਲਈ ਬਹੁਤ ਛੋਟੀ</string>
+    <string name="guest_too_short_line">ਸਾਰ ਲਈ ਘੱਟੋ-ਘੱਟ %1$d ਸਕਿੰਟ ਦੀ ਰਿਕਾਰਡਿੰਗ ਚਾਹੀਦੀ ਹੈ। ਦੁਬਾਰਾ ਰਿਕਾਰਡ ਕਰੋ ਅਤੇ ਥੋੜ੍ਹਾ ਹੋਰ ਬੋਲੋ।</string>
+    <string name="guest_failed_line">ਅਸੀਂ ਤੁਹਾਡਾ ਸਾਰ ਨਹੀਂ ਬਣਾ ਸਕੇ। ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="guest_try_again">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
+    <string name="guest_keep_going_hint">ਬੋਲਦੇ ਰਹੋ: ਸਾਰ ਲਈ ਘੱਟੋ-ਘੱਟ %1$d ਸਕਿੰਟ ਚਾਹੀਦੇ ਹਨ।</string>
+</resources>

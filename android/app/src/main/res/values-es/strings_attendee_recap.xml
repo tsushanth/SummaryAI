@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Enviar el resumen por correo electrónico a los asistentes</string>
+    <string name="attendee_recap_hint">Si está activado, después de que se resuma una reunión de tu calendario, Meeting Mind envía por correo electrónico el resumen y las tareas pendientes a las personas invitadas (hasta 15). Las respuestas llegan a ti, y cualquiera puede darse de baja.</string>
+    <string name="attendee_recap_save_error">No se pudo guardar tu cambio. Comprueba tu conexión e inténtalo de nuevo.</string>
+</resources>

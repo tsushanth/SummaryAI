@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">No s\'ha acceptat l\'inici de sessió (%1$s). Torna-ho a provar.</string>
+    <string name="calendar_return_connected">%1$s connectat.</string>
+    <string name="calendar_return_cancelled">Calendari no connectat: no s\'ha concedit l\'accés.</string>
+    <string name="calendar_return_expired">Calendari no connectat: l\'inici de sessió ha trigat massa o ja s\'havia utilitzat. Torna a connectar-lo.</string>
+    <string name="calendar_return_admin_approval">El teu compte de feina o de centre educatiu necessita que un administrador aprovi Meeting Mind. Contacta amb el teu equip de TI o connecta un compte personal.</string>
+    <string name="calendar_return_failed">Calendari no connectat. Torna-ho a provar d\'aquí a uns minuts.</string>
+    <string name="calendar_no_browser">No s\'ha trobat cap navegador web per obrir la pàgina d\'inici de sessió.</string>
+</resources>

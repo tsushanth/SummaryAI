@@ -73,9 +73,12 @@ object InstallLabels {
 object FunnelLanguages {
     /** Base tags of res/xml/locales_config.xml (region dropped). The backend keeps the same list and a test compares them. */
     val UI_LANGUAGES = setOf(
-        "ar", "cs", "de", "el", "en", "es", "fi", "fr", "hi", "hu", "id", "it", "ja", "ko", "ms", "nl", "pl", "pt", "ro", "ru", "sv", "th", "tl", "tr", "uk", "vi", "zh",
+        "af", "am", "ar", "az", "be", "bg", "bn", "bs", "ca", "cs", "da", "de", "el", "en", "es", "et", "eu", "fa",
+        "fi", "fr", "gl", "gu", "he", "hi", "hr", "hu", "hy", "id", "is", "it", "ja", "ka", "kk", "km", "kn", "ko",
+        "ky", "lo", "lt", "lv", "mk", "ml", "mn", "mr", "ms", "my", "nb", "ne", "nl", "pa", "pl", "pt", "ro", "ru",
+        "si", "sk", "sl", "sq", "sr", "sv", "sw", "ta", "te", "th", "tl", "tr", "uk", "ur", "uz", "vi", "zh", "zu",
     )
-    private val ALIASES = mapOf("in" to "id", "fil" to "tl")
+    private val ALIASES = mapOf("in" to "id", "fil" to "tl", "iw" to "he", "no" to "nb")
 
     /** The app's UI language as a base tag from [UI_LANGUAGES], else "other". */
     fun ui(tag: String?): String {

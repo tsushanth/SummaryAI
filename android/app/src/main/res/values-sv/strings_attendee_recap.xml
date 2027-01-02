@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Skicka sammanfattningen till deltagarna via e-post</string>
+    <string name="attendee_recap_hint">När den är på skickar Meeting Mind, efter att ett möte från din kalender har sammanfattats, sammanfattningen och åtgärdspunkterna via e-post till de inbjudna (upp till 15). Svar kommer till dig, och vem som helst kan avprenumerera.</string>
+    <string name="attendee_recap_save_error">Det gick inte att spara din ändring. Kontrollera anslutningen och försök igen.</string>
+</resources>

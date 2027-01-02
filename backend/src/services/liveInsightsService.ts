@@ -85,6 +85,9 @@ interface InsightRow {
  */
 async function storeInsights(meetingId: string, rows: InsightRow[]): Promise<void> {
   if (rows.length === 0) return;
+  // The text they were made from is gone when the recording was deleted while the model was answering: then these are not kept either.
+  const { data: text, error: textError } = await supabaseAdmin.from('live_transcripts').select('id').eq('meeting_id', meetingId).eq('is_partial', false).eq('shadow', false).limit(1);
+  if (!textError && text?.length === 0) return;
   const { error: batchError } = await supabaseAdmin.from('live_insights').insert(rows);
   if (!batchError) {
     console.log(`[LiveInsights] Inserted ${rows.length} insights for meeting ${meetingId}`);
@@ -184,12 +187,14 @@ export async function generateInsightsForMeeting(meetingId: string, userId: stri
   const anthropic = instrumentAnthropic(new Anthropic({ apiKey: config.ANTHROPIC_API_KEY }));
 
   const outputLanguage = await getMeetingOutputLanguage(meetingId);
+  // Chosen language, else the language of what was just said (named, so short items do not fall back to English).
+  const languageNote = languageInstruction(outputLanguage, { sample: context });
 
   // Generate insights in parallel
   const [keyPoints, questions, factChecks] = await Promise.all([
-    generateKeyPoints(anthropic, context, outputLanguage),
-    generateQuestions(anthropic, context, outputLanguage),
-    generateFactChecks(anthropic, context, outputLanguage),
+    generateKeyPoints(anthropic, context, languageNote),
+    generateQuestions(anthropic, context, languageNote),
+    generateFactChecks(anthropic, context, languageNote),
   ]);
 
   // Calculate approximate timestamp (use the last segment's end time)
@@ -241,7 +246,7 @@ export async function generateInsightsForMeeting(meetingId: string, userId: stri
   await storeInsights(meetingId, insightsToInsert);
 
   // Check for cross-meeting contradictions asynchronously
-  findCrossMeetingContradictions(meetingId, userId, context, timestampSeconds, outputLanguage).catch(err => {
+  findCrossMeetingContradictions(meetingId, userId, context, timestampSeconds, languageNote).catch(err => {
     console.error('[LiveInsights] Error checking cross-meeting contradictions:', err);
   });
 }
@@ -249,7 +254,7 @@ export async function generateInsightsForMeeting(meetingId: string, userId: stri
 /**
  * Generate key points from transcript context
  */
-async function generateKeyPoints(anthropic: Anthropic, context: string, outputLanguage: string | null = null): Promise<string[]> {
+async function generateKeyPoints(anthropic: Anthropic, context: string, languageNote: string): Promise<string[]> {
   try {
     const response = await withFeature('live_insights', () => anthropic.messages.create({
       model: 'claude-haiku-4-5-20251001',
@@ -261,7 +266,7 @@ async function generateKeyPoints(anthropic: Anthropic, context: string, outputLa
 - Key insights
 
 Return ONLY a JSON array of strings, no explanation. Example: ["Key point 1", "Key point 2"]
-If no key points, return: []` + languageInstruction(outputLanguage),
+If no key points, return: []` + languageNote,
       messages: [
         {
           role: 'user',
@@ -280,7 +285,7 @@ If no key points, return: []` + languageInstruction(outputLanguage),
 /**
  * Generate follow-up questions from transcript context
  */
-async function generateQuestions(anthropic: Anthropic, context: string, outputLanguage: string | null = null): Promise<string[]> {
+async function generateQuestions(anthropic: Anthropic, context: string, languageNote: string): Promise<string[]> {
   try {
     const response = await withFeature('live_insights', () => anthropic.messages.create({
       model: 'claude-haiku-4-5-20251001',
@@ -292,7 +297,7 @@ async function generateQuestions(anthropic: Anthropic, context: string, outputLa
 - Challenge assumptions
 
 Return ONLY a JSON array of strings, no explanation. Example: ["Question 1?", "Question 2?"]
-If no good questions, return: []` + languageInstruction(outputLanguage),
+If no good questions, return: []` + languageNote,
       messages: [
         {
           role: 'user',
@@ -318,7 +323,7 @@ interface FactCheckResult {
 /**
  * Fact-check claims in the transcript
  */
-async function generateFactChecks(anthropic: Anthropic, context: string, outputLanguage: string | null = null): Promise<FactCheckResult[]> {
+async function generateFactChecks(anthropic: Anthropic, context: string, languageNote: string): Promise<FactCheckResult[]> {
   try {
     const response = await withFeature('live_insights', () => anthropic.messages.create({
       model: 'claude-haiku-4-5-20251001',
@@ -337,7 +342,7 @@ Only flag claims about:
 
 Return ONLY a JSON array, no explanation. Example:
 [{"claim": "The claim text", "status": "verified", "confidence": 0.9}]
-If no verifiable claims, return: []` + languageInstruction(outputLanguage),
+If no verifiable claims, return: []` + languageNote,
       messages: [
         {
           role: 'user',
@@ -361,7 +366,7 @@ async function findCrossMeetingContradictions(
   userId: string,
   currentContext: string,
   timestampSeconds: number,
-  outputLanguage: string | null = null
+  languageNote: string
 ): Promise<void> {
   if (!config.ANTHROPIC_API_KEY) return;
 
@@ -410,7 +415,7 @@ async function findCrossMeetingContradictions(
 
 Return ONLY a JSON array of findings. Example:
 [{"type": "contradiction", "current": "current statement", "previous": "previous statement", "explanation": "brief explanation"}]
-If nothing notable, return: []` + languageInstruction(outputLanguage),
+If nothing notable, return: []` + languageNote,
       messages: [
         {
           role: 'user',

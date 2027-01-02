@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">บอทประชุม</string>
+    <string name="bot_push_waiting_title">ให้บอทของคุณเข้าห้อง</string>
+    <string name="bot_push_waiting_body">บอท Meeting Mind ของคุณกำลังรอให้รับเข้าสู่ %1$s</string>
+    <string name="bot_push_waiting_body_generic">บอท Meeting Mind ของคุณกำลังรอให้รับเข้าสู่การประชุมของคุณ</string>
+    <string name="zoom_no_passcode_warning">ลิงก์ Zoom นี้ไม่มีรหัสผ่าน หากการประชุมต้องใช้รหัส บอทจะเข้าร่วมไม่ได้ คัดลอกลิงก์เชิญที่มีรหัสผ่าน</string>
+    <string name="bot_allowance_refused_body">คุณใช้นาทีของบอทประชุมสำหรับเดือนนี้หมดแล้ว บอทจึงไม่ได้เข้าร่วม %1$s อัปเกรดเพื่อรับเวลาบอทเพิ่ม</string>
+    <string name="bot_allowance_warn80_body">คุณใช้นาทีของบอทประชุมสำหรับเดือนนี้ไปแล้ว 80%% (%1$d จาก %2$d) อัปเกรดเพื่อรับเวลาบอทเพิ่ม</string>
+    <string name="bot_allowance_upgrade">อัปเกรด</string>
+</resources>

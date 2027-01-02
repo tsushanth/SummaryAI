@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">ອັບໂຫຼດໄຟລ໌ສຽງ ຫຼື ວິດີໂອ</string>
+    <string name="upload_file_too_big">ໄຟລ໌ນີ້ຍາວເກີນໄປ ຫຼື ໃຫຍ່ເກີນໄປ. ໄຟລ໌ສາມາດຍາວໄດ້ເຖິງ %1$d ຊົ່ວໂມງ ແລະ 2 GB.</string>
+    <string name="upload_file_unreadable">ໄຟລ໌ນີ້ບໍ່ມີສຽງທີ່ສາມາດອ່ານໄດ້. ກະລຸນາເລືອກໄຟລ໌ອື່ນ.</string>
+    <string name="upload_file_no_space">ໂທລະສັບນີ້ມີພື້ນທີ່ຫວ່າງບໍ່ພຽງພໍເພື່ອກະກຽມໄຟລ໌ນີ້.</string>
+</resources>

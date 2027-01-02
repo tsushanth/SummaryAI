@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Voeg by of vra met stem</string>
+    <string name="voice_entry_debrief">Luister na terugvoersessie</string>
+    <string name="voice_sheet_title">Handevry</string>
+    <string name="voice_listening">Luister tans…</string>
+    <string name="voice_working">Een oomblik…</string>
+    <string name="voice_speaking">Praat tans…</string>
+    <string name="voice_heard_label">Ek het gehoor</string>
+    <string name="voice_save">Stoor</string>
+    <string name="voice_edit">Wysig</string>
+    <string name="voice_cancel">Kanselleer</string>
+    <string name="voice_undo">Ontdoen</string>
+    <string name="voice_close">Klaar</string>
+    <string name="voice_add_to_calendar">Voeg by kalender</string>
+    <string name="voice_email_this">E-pos dit</string>
+    <string name="voice_outward_note">Maak jou kalender- of e-pos-app oop. Niks word gestuur voordat jy daar tik nie.</string>
+    <string name="voice_try_hint">Probeer: \"voeg \'n aksiepunt by om die aanbieding teen Vrydag te stuur\", \"wat is my oop aksies\", of \"merk die begrotingspunt as klaar\".</string>
+    <string name="voice_no_calendar_app">Geen kalender-app gevind nie.</string>
+    <string name="voice_no_mail_app">Geen e-pos-app gevind nie.</string>
+</resources>

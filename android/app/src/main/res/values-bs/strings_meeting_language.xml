@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Jezik transkripcije</string>
+    <string name="meeting_language_auto">Automatsko prepoznavanje</string>
+    <string name="meeting_language_hint">Automatsko prepoznavanje radi za većinu sastanaka. Odaberite jezik ako je transkript pogrešan. Vaš izbor se pamti.</string>
+    <string name="meeting_language_dialog_title">Jezik transkripcije</string>
+    <string name="meeting_language_change">Promijeni jezik</string>
+    <string name="meeting_language_active">Jezik: %1$s</string>
+    <string name="meeting_language_changed">Jezik transkripcije postavljen na: %1$s</string>
+    <string name="meeting_language_change_note">Primjenjuje se na govor od sada.</string>
+    <string name="meeting_language_switch_unavailable">Ovaj sastanak ne može mijenjati jezik dok traje uživo</string>
+    <string name="meeting_language_switch_failed">Promjena jezika nije uspjela. Pokušajte ponovo.</string>
+    <string name="meeting_language_hint_auto_english_live">Automatsko prepoznavanje određuje jezik za konačni transkript. Titlovi uživo ostaju na engleskom osim ako odaberete jezik.</string>
+    <string name="meeting_language_hint_delayed">Titlovi uživo na ovom jeziku mogu kasniti %1$s min. Konačni transkript također koristi ovaj jezik, pa za sastanke na više jezika zadržite automatsko prepoznavanje.</string>
+    <string name="meeting_language_reason_fixed">Jezik uživo postavljen je kada se bot pridružio i ne može se mijenjati tokom ovog sastanka.</string>
+    <string name="meeting_language_reason_not_live">Jezik se može promijeniti samo dok je bot na sastanku.</string>
+    <string name="meeting_language_switch_not_live">Bot trenutno nije na sastanku, pa se jezik ne može promijeniti.</string>
+    <string name="meeting_language_saved_not_live">Jezik %1$s je sačuvan za konačni transkript, ali transkript uživo trenutno nije mogao biti prebačen.</string>
+</resources>
