@@ -84,6 +84,8 @@ fun durationBucket(seconds: Int): String = when {
 class ActivationTracker(
     private val prefs: SharedPreferences,
     private val sink: ActivationSink,
+    /** Non-null only when the funnel fields are on (build flag). Null = every line below that mentions it is skipped. */
+    private val funnel: FunnelHook? = null,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
     private var referrerPending = false
@@ -122,16 +124,59 @@ class ActivationTracker(
         sink.setUserProperty("install_medium", (ref.medium ?: "none").take(36))
         sink.setUserProperty("install_campaign", (ref.campaign ?: "none").take(36))
         sink.setUserProperty("install_kind", installKind)
-        sink.log(
-            ActivationEvents.FIRST_OPEN,
-            mapOf(
-                "install_kind" to installKind,
-                "utm_source" to (ref.source ?: "none"),
-                "utm_medium" to (ref.medium ?: "none"),
-                "utm_campaign" to (ref.campaign ?: "none"),
-            )
+        val params = mapOf(
+            "install_kind" to installKind,
+            "utm_source" to (ref.source ?: "none"),
+            "utm_medium" to (ref.medium ?: "none"),
+            "utm_campaign" to (ref.campaign ?: "none"),
         )
+        val extra = funnel?.let { recordFunnelFirstOpen(it, installKind, raw) }.orEmpty()
+        sink.log(ActivationEvents.FIRST_OPEN, params + extra)
     }
+
+    /**
+     * Funnel fields only. A fresh install gets one install label and one campaign tag (from the closed lists), kept on the phone for
+     * the account link and sent to the backend as the install's first-launch row ('landed'). An install that merely updated to this
+     * build gets no label (its referrer is not a new-install signal). Returns the extra parameters for the Firebase first-open event.
+     */
+    private fun recordFunnelFirstOpen(f: FunnelHook, installKind: String, raw: String?): Map<String, Any> {
+        val ui = f.uiLanguage()
+        val fresh = installKind == "fresh"
+        val fields = if (fresh) InstallLabels.parse(raw) else null
+        if (fields != null) {
+            prefs.edit().putString(K_REF_LABEL, fields.label).putString(K_REF_CAMP, fields.camp).apply()
+            sink.setUserProperty("install_label", fields.label)
+            sink.setUserProperty("install_camp", fields.camp)
+        }
+        val server = mutableMapOf<String, Any>("kind" to installKind, "ui_lang" to ui)
+        if (fields != null) { server["ref"] = fields.label; server["camp"] = fields.camp }
+        f.post(RecordStepNames.LANDED, server)
+        return buildMap {
+            put("ui_lang", ui)
+            if (fields != null) { put("install_label", fields.label); put("install_camp", fields.camp) }
+        }
+    }
+
+    /**
+     * The body for POST /api/activation/attribution that ties this install to the account that just signed in, or null when there is
+     * nothing to send (funnel off, not a fresh install, already linked). The label and the tag are all it carries besides the
+     * install's random id. Call [markLinked] once the server accepted it.
+     */
+    fun accountLinkBody(anonId: String): Map<String, Any>? {
+        if (funnel == null || flag(K_LINKED)) return null
+        val label = prefs.getString(K_REF_LABEL, null) ?: return null
+        val camp = prefs.getString(K_REF_CAMP, null) ?: InstallLabels.NO_CAMPAIGN
+        val body = mutableMapOf<String, Any>(
+            "anon_id" to anonId,
+            "platform" to "android",
+            "utm_source" to label,
+            "utm_medium" to InstallLabels.MEDIUM,
+        )
+        if (camp != InstallLabels.NO_CAMPAIGN) body["utm_campaign"] = camp
+        return body
+    }
+
+    fun markLinked() { prefs.edit().putBoolean(K_LINKED, true).apply() }
 
     fun storedReferrer() = InstallReferrer(
         prefs.getString(K_UTM_SOURCE, null),
@@ -142,7 +187,10 @@ class ActivationTracker(
     // ---- funnel ----------------------------------------------------------------------------------
 
     fun signupDone(method: String) {
-        if (once(K_SIGNUP)) sink.log(ActivationEvents.SIGNUP_DONE, mapOf("method" to method))
+        if (once(K_SIGNUP)) {
+            sink.log(ActivationEvents.SIGNUP_DONE, mapOf("method" to method))
+            funnel?.let { it.post(RecordStepNames.SIGNUP, mapOf("method" to method, "ui_lang" to it.uiLanguage())) }
+        }
     }
 
     /** The first-run Record screen (one-line prompt) became visible. */
@@ -211,6 +259,9 @@ class ActivationTracker(
         private const val K_FINISHED = "first_recording_finished"
         private const val K_SUMMARY_PREFIX = "summary_viewed_"
         private const val K_SAMPLE_DELETED = "sample_deleted"
+        private const val K_REF_LABEL = "funnel_ref_label"
+        private const val K_REF_CAMP = "funnel_ref_camp"
+        private const val K_LINKED = "funnel_account_linked"
     }
 }
 

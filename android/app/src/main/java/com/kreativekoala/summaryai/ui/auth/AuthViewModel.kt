@@ -3,9 +3,12 @@ package com.kreativekoala.summaryai.ui.auth
 import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.kreativekoala.summaryai.BuildConfig
+import com.kreativekoala.summaryai.data.api.SummaryAIApi
 import com.kreativekoala.summaryai.domain.model.AuthState
 import com.kreativekoala.summaryai.service.AuthService
 import com.kreativekoala.summaryai.service.FacebookSDKHelper
+import com.kreativekoala.summaryai.service.activation.AccountLink
 import com.kreativekoala.summaryai.service.activation.Activation
 import com.kreativekoala.summaryai.service.activation.GuestFlow
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -22,8 +25,14 @@ data class AuthUiState(
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val authService: AuthService
+    private val authService: AuthService,
+    private val api: SummaryAIApi
 ) : ViewModel() {
+
+    /** Funnel fields only (build flag): tie this install to the account that just signed in. */
+    private fun linkInstall() {
+        if (BuildConfig.FUNNEL_FIELDS_ENABLED) AccountLink.send(api)
+    }
 
     private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
@@ -47,6 +56,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("google")
                 Activation.track { signupDone("google") }
+                linkInstall()
                 GuestFlow.track { signedIn("google") }
             }
         }
@@ -68,6 +78,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("email")
                 Activation.track { signupDone("email") }
+                linkInstall()
                 GuestFlow.track { signedIn("email") }
             }
         }
@@ -84,6 +95,7 @@ class AuthViewModel @Inject constructor(
             if (result.isSuccess) {
                 FacebookSDKHelper.logSignUp("email")
                 Activation.track { signupDone("email") }
+                linkInstall()
                 GuestFlow.track { signedIn("email") }
             }
         }
