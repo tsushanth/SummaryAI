@@ -34,3 +34,18 @@ export function isIgnorableWebFailure(text: string, userAgent?: string): boolean
   const message = text.split('\n', 1)[0];
   return IGNORE.some((re) => re.test(message) || re.test(text)) || (!!userAgent && BOT_UA.test(userAgent));
 }
+
+/**
+ * Why this report looks like it came from a non-browser JS runtime (a crawler or renderer), or null for a real browser.
+ * Such reports are still sent, tagged robot_suspect, so the failure reporter stores them outside events_real (they stay queryable).
+ *
+ * 2026-12 (h-184aebe5e1): six React #446 ("resourceRoot was expected to exist") reports whose every frame was
+ * `eval_script:1:<col>`, with columns matching the live react-dom chunk exactly. A browser reports a <script src> chunk by its
+ * URL; only a runtime that fetches the chunk and evals it names it "eval_script". Its document also lacked getRootNode (every
+ * browser Next 14 supports has it), which is what makes React's hoistable-resource lookup find no root and throw #446.
+ */
+export function robotRuntimeReason(text: string, hasGetRootNode: boolean): 'eval_script' | 'no_getRootNode' | null {
+  if (/\(eval_script:\d+:\d+\)|\bat eval_script:\d+:\d+/.test(text)) return 'eval_script';
+  if (!hasGetRootNode) return 'no_getRootNode';
+  return null;
+}
