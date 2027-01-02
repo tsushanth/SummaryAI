@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s больш не падключаны, таму новыя сустрэчы тут не паказваюцца. Падключыце яшчэ раз.</string>
+    <string name="calendar_reconnect">Падключыць зноў</string>
+    <string name="calendar_no_video_meetings">Няма сустрэч са спасылкай на відэа на бліжэйшыя 14 дзён. Сустрэчы без спасылкі не паказваюцца.</string>
+</resources>

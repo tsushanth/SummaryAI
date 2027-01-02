@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Hlaða upp hljóð- eða myndskrá</string>
+    <string name="upload_file_too_big">Þessi skrá er of löng eða of stór. Skrár mega vera allt að %1$d klukkustundir og 2 GB.</string>
+    <string name="upload_file_unreadable">Þessi skrá inniheldur ekkert hljóð sem hægt er að lesa. Veldu aðra skrá.</string>
+    <string name="upload_file_no_space">Ekki nóg laust pláss í þessum síma til að undirbúa þessa skrá.</string>
+</resources>

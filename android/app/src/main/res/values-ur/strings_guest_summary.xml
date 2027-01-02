@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">اپنا خلاصہ ابھی حاصل کرو؟</string>
+    <string name="guest_notice_body">تمہارا خلاصہ بنانے کے لیے ہم یہ ریکارڈنگ اپنے سرور پر اپ لوڈ کرتے ہیں۔ اگر تم نے 24 گھنٹوں کے اندر اکاؤنٹ نہ بنایا تو ہم ریکارڈنگ اور اس کا خلاصہ حذف کر دیتے ہیں۔ ہر فون پر ایک مفت خلاصہ۔</string>
+    <string name="guest_notice_accept">اپ لوڈ کرو اور خلاصہ بناؤ</string>
+    <string name="guest_sign_up_instead">اس کے بجائے سائن اپ کرو</string>
+    <string name="guest_making_summary">تمہارا خلاصہ بن رہا ہے…</string>
+    <string name="guest_summary_title">تمہارا خلاصہ</string>
+    <string name="guest_keep_button">اسے رکھنے کے لیے اکاؤنٹ بناؤ</string>
+    <string name="guest_keep_line">اکاؤنٹ کے بغیر یہ ریکارڈنگ اور خلاصہ 24 گھنٹوں میں حذف ہو جاتے ہیں۔</string>
+    <string name="guest_too_short_title">خلاصے کے لیے بہت مختصر</string>
+    <string name="guest_too_short_line">خلاصے کے لیے کم از کم %1$d سیکنڈ کی ریکارڈنگ چاہیے۔ دوبارہ ریکارڈ کرو اور تھوڑا زیادہ بولو۔</string>
+    <string name="guest_failed_line">ہم تمہارا خلاصہ نہیں بنا سکے۔ اپنا کنکشن چیک کرو اور دوبارہ کوشش کرو۔</string>
+    <string name="guest_try_again">دوبارہ کوشش کرو</string>
+    <string name="guest_keep_going_hint">بولتے رہو: خلاصے کے لیے کم از کم %1$d سیکنڈ چاہییں۔</string>
+</resources>

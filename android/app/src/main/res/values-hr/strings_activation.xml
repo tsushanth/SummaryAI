@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Snimite 30 sekundi bilo čega, čak i samo sebe kako govorite, i gledajte kako se pojavljuje vaš sažetak.</string>
+    <string name="first_run_mic_note">Mikrofon koristimo samo dok snimate.</string>
+    <string name="first_run_record">Dodirnite za snimanje</string>
+    <string name="first_run_see_sample">Ili prvo pogledajte primjer sastanka</string>
+    <string name="sample_cta_title">Sada isprobajte svoje</string>
+    <string name="sample_cta_button">Snimite vlastiti</string>
+    <string name="sample_chat_locked">Snimite vlastiti sastanak kako biste mogli postavljati pitanja o njemu.</string>
+    <string name="sample_badge">Primjer, izmišljeno</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Snimka spremljena na ovaj telefon</string>
+    <string name="guest_saved_line">Dohvati sažetak odmah. Ništa se ne prenosi dok ne dodirneš „Dohvati sažetak“.</string>
+    <string name="guest_get_summary">Dohvati sažetak</string>
+    <string name="guest_record_another">Snimi još jednu</string>
+</resources>

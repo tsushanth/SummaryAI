@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d दिनों के लिए ज़्यादा बॉट समय मुफ़्त आज़माएँ</string>
+    <string name="winback_terms">%1$d दिन मुफ़्त, फिर %2$s प्रति माह। मुफ़्त दिन खत्म होने से पहले रद्द न करने पर Google Play आपके भुगतान के तरीके से शुल्क लेगा। Google Play में कभी भी रद्द करें।</string>
+    <string name="winback_start">%1$d दिन मुफ़्त शुरू करें</string>
+</resources>

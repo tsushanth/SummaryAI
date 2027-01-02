@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">පිටපත් කිරීමේ භාෂාව</string>
+    <string name="meeting_language_auto">ස්වයං හඳුනාගැනීම</string>
+    <string name="meeting_language_hint">ස්වයං හඳුනාගැනීම බොහෝ රැස්වීම් සඳහා ක්‍රියා කරයි. පිටපත වැරදි නම් භාෂාවක් තෝරන්න. ඔබේ තේරීම මතක තබා ගැනේ.</string>
+    <string name="meeting_language_dialog_title">පිටපත් කිරීමේ භාෂාව</string>
+    <string name="meeting_language_change">භාෂාව වෙනස් කරන්න</string>
+    <string name="meeting_language_active">භාෂාව: %1$s</string>
+    <string name="meeting_language_changed">පිටපත් කිරීමේ භාෂාව %1$s ලෙස සකසන ලදී</string>
+    <string name="meeting_language_change_note">දැන් සිට කථනයට අදාළ වේ.</string>
+    <string name="meeting_language_switch_unavailable">මෙම රැස්වීම සජීවී අතරතුර භාෂාව මාරු කළ නොහැක</string>
+    <string name="meeting_language_switch_failed">භාෂාව වෙනස් කළ නොහැකි විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="meeting_language_hint_auto_english_live">ස්වයං හඳුනාගැනීම අවසන් පිටපත සඳහා භාෂාව සොයා ගනී. ඔබ භාෂාවක් තෝරන තුරු සජීවී සිරස්තල ඉංග්‍රීසියෙන් පවතී.</string>
+    <string name="meeting_language_hint_delayed">මෙම භාෂාවෙන් සජීවී සිරස්තල මිනිත්තු %1$s ක් ප්‍රමාද විය හැක. අවසන් පිටපතද මෙම භාෂාව භාවිතා කරයි, එබැවින් මිශ්‍ර භාෂා රැස්වීම් සඳහා ස්වයං හඳුනාගැනීම තබා ගන්න.</string>
+    <string name="meeting_language_reason_fixed">සජීවී භාෂාව බොට් එක එක් වූ විට සකසන ලද අතර මෙම රැස්වීම අතරතුර වෙනස් කළ නොහැක.</string>
+    <string name="meeting_language_reason_not_live">භාෂාව වෙනස් කළ හැක්කේ බොට් රැස්වීමේ සිටින විට පමණි.</string>
+    <string name="meeting_language_switch_not_live">බොට් දැනට රැස්වීමේ නැති බැවින් භාෂාව වෙනස් කළ නොහැක.</string>
+    <string name="meeting_language_saved_not_live">අවසන් පිටපත සඳහා %1$s සුරකින ලදී, නමුත් සජීවී පිටපත දැන් මාරු කළ නොහැකි විය.</string>
+</resources>

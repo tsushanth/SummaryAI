@@ -6,8 +6,7 @@ import { Request, Response, NextFunction } from 'express';
 import { ZodError } from 'zod';
 import type { ErrorResponse } from '../types/api.js';
 import { config } from '../config/index.js';
-import { reportBackendError } from '../lib/failureReporter.js';
-import { REPORTED } from './serverErrorReporter.js';
+import { ROUTE_ERROR, reportRequestError } from './serverErrorReporter.js';
 
 /**
  * Custom application error class
@@ -87,10 +86,20 @@ export function errorHandler(
     console.error('Error:', err);
   }
 
+  // Reporting is central (serverErrorReporter): a 5xx answered here is reported once when the response finishes, with this
+  // error's class, message and stack. Leave the error where that hook reads it.
+  if (res.locals) (res.locals as Record<symbol, unknown>)[ROUTE_ERROR] = err;
+
+  // The response was already partly sent (a stream): it cannot become a 5xx any more, so report now and let Express close it.
+  if (res.headersSent) {
+    const s = (err as { statusCode?: unknown }).statusCode;
+    reportRequestError(req, res, err, typeof s === 'number' && s >= 500 ? s : 500);
+    _next(err);
+    return;
+  }
+
   // Handle AppError
   if (err instanceof AppError) {
-    if (err.statusCode >= 500) (res.locals as Record<symbol, unknown>)[REPORTED] = true;
-    reportBackendError(req, err, err.statusCode);
     res.status(err.statusCode).json({
       error: {
         code: err.code,
@@ -124,10 +133,22 @@ export function errorHandler(
     return;
   }
 
+  // body-parser / raw-body errors carry their own 4xx status: the client stopped sending (request.aborted), the body is too
+  // large (entity.too.large), a bad encoding... Those are the request's fault, not a server failure: answer the 4xx, never
+  // report them as 5xx. An aborted request has nobody left to read the answer.
+  const bodyErr = err as Error & { status?: unknown; type?: unknown; expose?: unknown };
+  if (typeof bodyErr.type === 'string' && typeof bodyErr.status === 'number' && bodyErr.status >= 400 && bodyErr.status < 500) {
+    const known: Record<string, { code: string; message: string }> = {
+      'request.aborted': { code: 'REQUEST_ABORTED', message: 'The request was not received completely.' },
+      'entity.too.large': { code: 'PAYLOAD_TOO_LARGE', message: 'The request body is too large.' },
+    };
+    const body = known[bodyErr.type] ?? { code: 'BAD_REQUEST', message: 'The request body could not be read.' };
+    if (!res.headersSent) res.status(bodyErr.status).json({ error: body });
+    return;
+  }
+
   // Log unexpected errors
   console.error('Unexpected error:', err);
-  (res.locals as Record<symbol, unknown>)[REPORTED] = true;
-  reportBackendError(req, err, 500);
 
   // Generic error response
   res.status(500).json({

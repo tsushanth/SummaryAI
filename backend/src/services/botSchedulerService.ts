@@ -21,6 +21,7 @@ import { registerLoop, runLoopPass, reportLoopScanError } from '../lib/loopMonit
 import { reportAlert } from '../lib/alerts.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { shouldJoinImmediately } from '../lib/joinTiming.js';
 
 // Track in-memory timers so we can cancel/replace them; the DB row is what
 // actually survives a restart.
@@ -40,9 +41,15 @@ export async function scheduleBotJoin(
   const joinTime = new Date(startTime.getTime() - offsetMinutes * 60 * 1000);
   const now = new Date();
 
-  // Don't schedule if join time is in the past (join immediately instead)
-  if (joinTime <= now) {
-    console.log(`[Scheduler] Join time is in the past, triggering immediately`);
+  // Start already past or only minutes away (lib/joinTiming.ts): the user is in the meeting or about to be, so send the bot now.
+  if (shouldJoinImmediately(startTime, offsetMinutes, now)) {
+    console.log(`[Scheduler] Meeting starts within the immediate-join window or already started, triggering immediately`);
+    // A timer left from an earlier schedule of this meeting must not fire a second join later.
+    const staleTimer = scheduledTimers.get(meetingId);
+    if (staleTimer) {
+      clearTimeout(staleTimer);
+      scheduledTimers.delete(meetingId);
+    }
     // Trigger immediately but asynchronously
     setImmediate(() => triggerBotJoin(meetingId, userId));
     return 'immediate';
@@ -55,6 +62,43 @@ export async function scheduleBotJoin(
   );
 
   return scheduleWithTimeout(meetingId, userId, delayMs);
+}
+
+/** bot_runs statuses that mean a bot was already sent to Recall for the meeting and has not finished. */
+const SENT_BOT_STATUSES = ['pending', 'joining', 'in_call', 'recording'];
+
+/** True when a bot for this meeting has already been sent to Recall and is still pending, joining or in the call. */
+export async function hasBotBeenSent(meetingId: string): Promise<boolean> {
+  const { data } = await supabaseAdmin
+    .from('bot_runs')
+    .select('id')
+    .eq('meeting_id', meetingId)
+    .in('status', SENT_BOT_STATUSES)
+    .limit(1);
+  return !!data && data.length > 0;
+}
+
+/**
+ * Moves the queued bot of a meeting whose start time (or join offset) changed: cancels the old timer and job row, then
+ * schedules again with the same rule as a new meeting (scheduleBotJoin: send now when the start is past or at most 5 minutes
+ * away, otherwise a timer for start minus offset). A meeting whose bot was already sent to Recall is left alone, so the move
+ * never sends a second bot. Callers only call this for a meeting that is queued for the bot (auto_join, status bot_queued).
+ *
+ * Returns 'bot_already_sent', 'immediate', or the new job id.
+ */
+export async function rescheduleBotJoin(
+  meetingId: string,
+  userId: string,
+  scheduledStart: string,
+  offsetMinutes: number = 1
+): Promise<string> {
+  if (await hasBotBeenSent(meetingId)) {
+    console.log(`[Scheduler] Meeting ${meetingId} start changed but a bot was already sent, not rescheduling`);
+    return 'bot_already_sent';
+  }
+  await cancelScheduledBot(meetingId);
+  console.log(`[Scheduler] Rescheduling bot for meeting ${meetingId} to start ${scheduledStart}`);
+  return scheduleBotJoin(meetingId, userId, scheduledStart, offsetMinutes);
 }
 
 /**
@@ -125,31 +169,86 @@ export async function cancelScheduledBot(meetingId: string): Promise<void> {
   }
 }
 
+/** Answers from our own worker endpoint that mean "try again": the Fly proxy or the machine was briefly unavailable. */
+const RETRYABLE_STATUS = new Set([502, 503, 504]);
+export const BOT_JOIN_ATTEMPTS = 3;
+export const BOT_JOIN_ATTEMPT_TIMEOUT_MS = 30_000;
+export const BOT_JOIN_BACKOFF_MS = [1_000, 3_000];
+
+export interface BotJoinCallDeps {
+  fetch: typeof fetch;
+  sleep: (ms: number) => Promise<void>;
+}
+const realDeps: BotJoinCallDeps = { fetch: (...a) => fetch(...a), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
+
+/**
+ * POST to our own /internal/worker/bot-join, with a per-attempt timeout and up to BOT_JOIN_ATTEMPTS tries on a network
+ * error, a timeout or 502/503/504 (1 s, then 3 s apart). A 4xx or other 5xx is final.
+ *
+ * Retrying cannot send two bots: the worker claims the meeting with a conditional UPDATE (scheduled|bot_queued ->
+ * bot_joining) before it calls Recall, and skips a meeting that is no longer scheduled or already has an active bot run.
+ * So a retry after an attempt that did reach the worker (e.g. our side timed out while Recall was answering) is answered
+ * 200 skipped, never a second bot.
+ *
+ * Returns the last answer, or the last error when no attempt got an answer.
+ */
+export async function postBotJoin(
+  url: string,
+  init: { headers: Record<string, string>; body: string },
+  deps: BotJoinCallDeps = realDeps
+): Promise<{ response: Response; attempts: number } | { error: unknown; attempts: number }> {
+  let lastError: unknown = null;
+  for (let attempt = 1; attempt <= BOT_JOIN_ATTEMPTS; attempt++) {
+    try {
+      const response = await deps.fetch(url, {
+        method: 'POST',
+        headers: init.headers,
+        body: init.body,
+        signal: AbortSignal.timeout(BOT_JOIN_ATTEMPT_TIMEOUT_MS),
+      });
+      if (!RETRYABLE_STATUS.has(response.status) || attempt === BOT_JOIN_ATTEMPTS) return { response, attempts: attempt };
+      console.warn(`[Scheduler] Bot join attempt ${attempt} answered ${response.status}, retrying`);
+      lastError = null;
+    } catch (error) {
+      lastError = error;
+      if (attempt === BOT_JOIN_ATTEMPTS) break;
+      console.warn(`[Scheduler] Bot join attempt ${attempt} failed (${(error as Error)?.name ?? 'error'}), retrying`);
+    }
+    await deps.sleep(BOT_JOIN_BACKOFF_MS[attempt - 1] ?? BOT_JOIN_BACKOFF_MS[BOT_JOIN_BACKOFF_MS.length - 1]!);
+  }
+  return { error: lastError, attempts: BOT_JOIN_ATTEMPTS };
+}
+
 /**
  * Trigger bot join for a meeting
  * Called by scheduled task or immediately
  */
-async function triggerBotJoin(meetingId: string, userId: string): Promise<void> {
+export async function triggerBotJoin(meetingId: string, userId: string, deps: BotJoinCallDeps = realDeps): Promise<void> {
   console.log(`[Scheduler] Triggering bot join for meeting ${meetingId}`);
 
   try {
     const serviceUrl = config.SERVICE_URL || `http://localhost:${config.PORT}`;
 
     // Call internal worker endpoint
-    const response = await fetch(`${serviceUrl}/internal/worker/bot-join`, {
-      method: 'POST',
+    const result = await postBotJoin(`${serviceUrl}/internal/worker/bot-join`, {
       headers: {
         'Content-Type': 'application/json',
         ...(config.INTERNAL_SECRET ? { 'X-Internal-Secret': config.INTERNAL_SECRET } : {}),
       },
       body: JSON.stringify({ meetingId, userId }),
-    });
+    }, deps);
 
+    if ('error' in result) {
+      console.error(`[Scheduler] Failed to trigger bot join after ${result.attempts} attempts:`, result.error);
+      reportAlert('bot_join_failed', 'TRIGGER_UNREACHABLE', { attempts: result.attempts });
+      return;
+    }
+    const { response } = result;
     if (!response.ok) {
       const error = await response.text();
       console.error(`[Scheduler] Bot join failed: ${error}`);
-      // The job is already claimed ('executed'), so nothing retries this: the bot never joins and the user gets no recording.
-      reportAlert('bot_join_failed', 'WORKER_HTTP_ERROR', { status: response.status });
+      // The job is already claimed ('executed'), so nothing retries this after the attempts above: the bot never joins.
+      reportAlert('bot_join_failed', 'WORKER_HTTP_ERROR', { status: response.status, attempts: result.attempts });
     }
   } catch (error) {
     console.error(`[Scheduler] Failed to trigger bot join:`, error);

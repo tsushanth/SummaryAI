@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkribeerimise keel</string>
+    <string name="meeting_language_auto">Automaatne tuvastus</string>
+    <string name="meeting_language_hint">Automaatne tuvastus sobib enamikule koosolekutest. Vali keel, kui transkriptsioon on vale. Sinu valik jäetakse meelde.</string>
+    <string name="meeting_language_dialog_title">Transkribeerimise keel</string>
+    <string name="meeting_language_change">Muuda keelt</string>
+    <string name="meeting_language_active">Keel: %1$s</string>
+    <string name="meeting_language_changed">Transkribeerimise keeleks määrati %1$s</string>
+    <string name="meeting_language_change_note">Kehtib edaspidisele kõnele.</string>
+    <string name="meeting_language_switch_unavailable">Selle koosoleku keelt ei saa reaalajas vahetada</string>
+    <string name="meeting_language_switch_failed">Keele muutmine ebaõnnestus. Proovi uuesti.</string>
+    <string name="meeting_language_hint_auto_english_live">Automaatne tuvastus leiab lõpliku transkriptsiooni keele. Reaalajas subtiitrid jäävad inglise keelde, kui sa keelt ei vali.</string>
+    <string name="meeting_language_hint_delayed">Reaalajas subtiitrid selles keeles võivad hilineda %1$s minutit. Lõplik transkriptsioon kasutab samuti seda keelt, seega mitmekeelsete koosolekute jaoks jäta automaatne tuvastus.</string>
+    <string name="meeting_language_reason_fixed">Reaalajas keel määrati bot-osalejale liitumisel ja seda ei saa selle koosoleku ajal muuta.</string>
+    <string name="meeting_language_reason_not_live">Keelt saab muuta ainult siis, kui bot on koosolekul.</string>
+    <string name="meeting_language_switch_not_live">Bot ei ole praegu koosolekul, seega keelt ei saa muuta.</string>
+    <string name="meeting_language_saved_not_live">Keel %1$s salvestati lõpliku transkriptsiooni jaoks, kuid reaalajas transkriptsiooni keelt ei õnnestunud praegu vahetada.</string>
+</resources>

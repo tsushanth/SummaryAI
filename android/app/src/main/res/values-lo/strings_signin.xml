@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">ການເຂົ້າສູ່ລະບົບບໍ່ໄດ້ຮັບການຍອມຮັບ (%1$s). ກະລຸນາລອງໃໝ່.</string>
+    <string name="calendar_return_connected">ເຊື່ອມຕໍ່ %1$s ແລ້ວ.</string>
+    <string name="calendar_return_cancelled">ບໍ່ໄດ້ເຊື່ອມຕໍ່ປະຕິທິນ: ບໍ່ໄດ້ໃຫ້ສິດເຂົ້າເຖິງ.</string>
+    <string name="calendar_return_expired">ບໍ່ໄດ້ເຊື່ອມຕໍ່ປະຕິທິນ: ການເຂົ້າສູ່ລະບົບໃຊ້ເວລານານເກີນໄປ ຫຼື ຖືກໃຊ້ແລ້ວ. ກະລຸນາເຊື່ອມຕໍ່ອີກຄັ້ງ.</string>
+    <string name="calendar_return_admin_approval">ບັນຊີບ່ອນເຮັດວຽກ ຫຼື ໂຮງຮຽນຂອງທ່ານຕ້ອງໃຫ້ຜູ້ດູແລລະບົບອະນຸມັດ Meeting Mind. ກະລຸນາຖາມທີມ IT ຂອງທ່ານ, ຫຼື ເຊື່ອມຕໍ່ດ້ວຍບັນຊີສ່ວນຕົວ.</string>
+    <string name="calendar_return_failed">ບໍ່ໄດ້ເຊື່ອມຕໍ່ປະຕິທິນ. ກະລຸນາລອງໃໝ່ໃນອີກສອງສາມນາທີ.</string>
+    <string name="calendar_no_browser">ບໍ່ພົບເວັບບຣາວເຊີເພື່ອເປີດໜ້າເຂົ້າສູ່ລະບົບ.</string>
+</resources>

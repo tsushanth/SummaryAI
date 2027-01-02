@@ -1,7 +1,7 @@
 // Starting a calendar sign-in. Run: node --test scripts/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { openCalendarSignIn, calendarConnectMessage, PopupBlockedError } from '../src/lib/calendarConnect.ts';
+import { openCalendarSignIn, calendarConnectMessage, calendarNeedsReconnectText, PopupBlockedError } from '../src/lib/calendarConnect.ts';
 
 const fakeWindow = () => ({ location: { href: '' }, closed: false, close() { this.closed = true; } });
 
@@ -34,4 +34,9 @@ test('the message says what the person can do', () => {
   assert.equal(calendarConnectMessage({ name: 'ApiError', status: 422, message: 'Outlook calendar is not available yet.' }), 'Outlook calendar is not available yet.');
   assert.match(calendarConnectMessage({ name: 'ApiError', status: 502, message: 'Request failed with status 502' }), /try again/);
   assert.match(calendarConnectMessage(new TypeError('Failed to fetch')), /try again/);
+});
+
+test('a lost connection names the calendar and what to do', () => {
+  assert.match(calendarNeedsReconnectText('google'), /^Google Calendar is no longer connected.*Connect it again\.$/);
+  assert.match(calendarNeedsReconnectText('microsoft'), /^Microsoft Outlook is no longer connected/);
 });

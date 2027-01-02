@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">지금 요약을 받을까요?</string>
+    <string name="guest_notice_body">요약을 만들기 위해 이 녹음을 저희 서버에 업로드해요. 24시간 안에 계정을 만들지 않으면 녹음과 요약을 삭제해요. 무료 요약은 휴대폰 한 대당 1회예요.</string>
+    <string name="guest_notice_accept">업로드하고 요약하기</string>
+    <string name="guest_sign_up_instead">대신 회원가입하기</string>
+    <string name="guest_making_summary">요약을 만드는 중…</string>
+    <string name="guest_summary_title">내 요약</string>
+    <string name="guest_keep_button">계정을 만들어 보관하기</string>
+    <string name="guest_keep_line">계정이 없으면 이 녹음과 요약은 24시간 후 삭제돼요.</string>
+    <string name="guest_too_short_title">요약하기에 너무 짧아요</string>
+    <string name="guest_too_short_line">요약하려면 최소 %1$d초 이상 녹음해야 해요. 다시 녹음하고 조금 더 길게 말해 보세요.</string>
+    <string name="guest_failed_line">요약을 만들지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.</string>
+    <string name="guest_try_again">다시 시도</string>
+    <string name="guest_keep_going_hint">계속 말해 보세요. 요약하려면 최소 %1$d초가 필요해요.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Sisselogimist ei aktsepteeritud (%1$s). Proovige uuesti.</string>
+    <string name="calendar_return_connected">%1$s on ühendatud.</string>
+    <string name="calendar_return_cancelled">Kalendrit ei ühendatud: juurdepääsu ei antud.</string>
+    <string name="calendar_return_expired">Kalendrit ei ühendatud: sisselogimine kestis liiga kaua või oli juba kasutatud. Ühendage uuesti.</string>
+    <string name="calendar_return_admin_approval">Teie töö- või koolikonto jaoks peab administraator Meeting Mindi heaks kiitma. Pöörduge oma IT-meeskonna poole või ühendage isiklik konto.</string>
+    <string name="calendar_return_failed">Kalendrit ei ühendatud. Proovige mõne minuti pärast uuesti.</string>
+    <string name="calendar_no_browser">Sisselogimislehe avamiseks ei leitud veebibrauserit.</string>
+</resources>

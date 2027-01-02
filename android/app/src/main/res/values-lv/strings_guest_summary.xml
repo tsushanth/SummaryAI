@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Saņemt kopsavilkumu tagad?</string>
+    <string name="guest_notice_body">Lai izveidotu kopsavilkumu, mēs augšupielādējam šo ierakstu savā serverī. Ja 24 stundu laikā neizveidosi kontu, mēs izdzēsīsim ierakstu un tā kopsavilkumu. Viens bezmaksas kopsavilkums vienam tālrunim.</string>
+    <string name="guest_notice_accept">Augšupielādēt un apkopot</string>
+    <string name="guest_sign_up_instead">Labāk reģistrēties</string>
+    <string name="guest_making_summary">Notiek kopsavilkuma veidošana…</string>
+    <string name="guest_summary_title">Tavs kopsavilkums</string>
+    <string name="guest_keep_button">Izveido kontu, lai to saglabātu</string>
+    <string name="guest_keep_line">Bez konta šis ieraksts un kopsavilkums tiks izdzēsti pēc 24 stundām.</string>
+    <string name="guest_too_short_title">Par īsu kopsavilkumam</string>
+    <string name="guest_too_short_line">Kopsavilkumam nepieciešams vismaz %1$d sekunžu ieraksts. Ieraksti vēlreiz un runā mazliet ilgāk.</string>
+    <string name="guest_failed_line">Neizdevās izveidot kopsavilkumu. Pārbaudi savienojumu un mēģini vēlreiz.</string>
+    <string name="guest_try_again">Mēģināt vēlreiz</string>
+    <string name="guest_keep_going_hint">Turpini: kopsavilkumam nepieciešamas vismaz %1$d sekundes.</string>
+</resources>

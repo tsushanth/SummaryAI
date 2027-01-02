@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">చర్య అంశాలు</string>
+    <string name="ui_notes">గమనికలు</string>
+    <string name="ui_loading">లోడ్ అవుతోంది</string>
+    <string name="ui_transcript_jump_to">%1$s కు వెళ్లండి</string>
+    <string name="ui_transcript_speaker_line">%2$s వద్ద %1$s: %3$s</string>
+    <string name="ui_speakers_label">వక్తలు</string>
+    <string name="ui_no_recordings_title">ఇంకా రికార్డింగ్‌లు లేవు</string>
+    <string name="ui_no_results_title">సరిపోలే రికార్డింగ్‌లు లేవు</string>
+    <string name="ui_clear_search">శోధనను తీసివేయండి</string>
+    <string name="ui_detailed_summary">వివరణాత్మక సారాంశం</string>
+</resources>

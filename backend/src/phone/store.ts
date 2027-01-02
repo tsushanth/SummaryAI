@@ -203,6 +203,11 @@ export function createSupabaseStore(db: SupabaseClient<any, any, any>, audioBuck
     async updateCall(id, patch) { check(await db.from('phone_calls').update(patch).eq('id', id), 'update_call'); },
     async listCalls(userId, limit, offset) {
       const r = await db.from('phone_calls').select(CALL_COLUMNS, { count: 'exact' }).eq('user_id', userId).order('created_at', { ascending: false }).range(offset, offset + limit - 1);
+      // PGRST103: the offset is past the last row. That is an empty page, not a 500.
+      if (r.error?.code === 'PGRST103') {
+        const counted = await db.from('phone_calls').select('id', { count: 'exact', head: true }).eq('user_id', userId);
+        return { calls: [], total: (check(counted, 'count_calls'), counted.count ?? 0) };
+      }
       return { calls: (check(r, 'list_calls') as unknown as CallRow[]) ?? [], total: r.count ?? 0 };
     },
     async claimRecording(callId, recordingSid) {

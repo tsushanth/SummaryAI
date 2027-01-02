@@ -101,11 +101,12 @@ interface RunRow {
   duration_seconds: number | null;
   joined_at: string | null;
   left_at: string | null;
+  error_code?: string | null;
   created_at: string;
 }
 
 /** Hours a run has used: joined..left span, else elapsed time if still in the call, else duration_seconds, else 0. One shared computation with the monthly allowance (runSeconds); a stale in-call run is charged the 6 h ceiling here (spend estimate). */
-export function runHours(r: Pick<RunRow, 'status' | 'duration_seconds' | 'joined_at' | 'left_at'>, nowMs: number): number {
+export function runHours(r: Pick<RunRow, 'status' | 'duration_seconds' | 'joined_at' | 'left_at' | 'error_code'>, nowMs: number): number {
   // runSeconds treats a run that never joined as zero (right for the allowance); for spend a known duration still counts.
   if (!r.joined_at) return r.duration_seconds && r.duration_seconds > 0 ? r.duration_seconds / 3600 : 0;
   return runSeconds(r, new Date(nowMs), STALE_HOURS * 60, 'ceiling') / 3600;
@@ -143,7 +144,7 @@ export async function checkAdmission(userId: string | undefined, cfg: AdmissionC
     const monthStart = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString();
     const { data, error } = await supabaseAdmin
       .from('bot_runs')
-      .select('user_id, status, live_stt_provider, duration_seconds, joined_at, left_at, created_at')
+      .select('user_id, status, live_stt_provider, duration_seconds, joined_at, left_at, error_code, created_at')
       .gte('created_at', monthStart)
       .limit(5000);
     if (error) throw new Error('lookup failed');

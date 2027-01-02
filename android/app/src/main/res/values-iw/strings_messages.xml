@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">נדרשת הרשאת מיקרופון כדי להאזין.</string>
+    <string name="voice_heard_nothing">לא שמעתי כלום.</string>
+    <string name="voice_recognition_unavailable">זיהוי דיבור אינו זמין בטלפון הזה.</string>
+    <string name="voice_listening_failed">ההאזנה נכשלה. יש לנסות שוב.</string>
+    <string name="speech_error_unavailable">זיהוי דיבור אינו זמין במכשיר הזה</string>
+    <string name="coach_unlock_credits_failed">לא ניתן לפתוח את הקרדיטים: %1$s</string>
+    <string name="coach_subscription_unavailable">המנוי עדיין לא זמין. יש לנסות שוב בעוד רגע.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">ဤမှတ်တမ်းကို မတွေ့ပါ။</string>
+    <string name="api_error_recording_not_transcribed">ဤမှတ်တမ်းကို စာသားပြောင်းနေဆဲဖြစ်သည်။ ခဏအကြာတွင် ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="api_error_transcript_unavailable">ဤမှတ်တမ်းအတွက် စာသားမှတ်တမ်း မရှိသေးပါ။</string>
+    <string name="api_error_todo_not_found">ဤလုပ်ငန်းကို မတွေ့ပါ။</string>
+    <string name="api_error_calendar_provider_unavailable">ဤပြက္ခဒိန်ဝန်ဆောင်မှုကို မသုံးနိုင်သေးပါ။</string>
+    <string name="api_error_not_found">သင်တောင်းဆိုသည့်အရာကို မတွေ့ပါ။</string>
+    <string name="api_error_rate_limited">တောင်းဆိုမှု များလွန်းနေသည်။ ခဏစောင့်ပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="api_error_unauthorized">ဆက်လက်ရန် ကျေးဇူးပြု၍ ထပ်မံ လော့ဂ်အင်ဝင်ပါ။</string>
+    <string name="api_error_forbidden">ယင်းကို ဝင်ရောက်ခွင့် မရှိပါ။</string>
+    <string name="api_error_invalid_request">ထိုတောင်းဆိုမှု မမှန်ကန်ပါ။ စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="api_error_server">ကျွန်ုပ်တို့ဘက်တွင် တစ်စုံတစ်ခု မှားယွင်းနေသည်။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="api_error_network">ဆာဗာသို့ ချိတ်ဆက်၍ မရပါ။ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="calendar_demo_mode_message">ပြက္ခဒိန်ချိတ်ဆက်မှုအတွက် Google ဖြင့် လော့ဂ်အင်ဝင်ရန် လိုအပ်သည်။ ဤလုပ်ဆောင်ချက်ကို သုံးရန် လော့ဂ်အောက်ထွက်ပြီး သင့် Google အကောင့်ဖြင့် ပြန်ဝင်ပါ။</string>
+    <string name="server_title_call_with">%1$s နှင့် ခေါ်ဆိုမှု</string>
+    <string name="server_title_call_to">%1$s သို့ ခေါ်ဆိုမှု</string>
+    <string name="server_speaker_numbered">စကားပြောသူ %1$d</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Հանդիպումը %1$s՞ է։ Հպեք՝ օգտագործելու համար։</string>
+    <string name="meeting_language_suggest_note">Լեզու ընտրելիս վերջնական սղագրությունը ամրագրվում է այդ լեզվով, իսկ ուղիղ ենթագրերը կարող են մի քանի րոպե ուշանալ։ Բազմալեզու հանդիպումների համար թողեք Ինքնորոշումը։</string>
+</resources>

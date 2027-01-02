@@ -373,7 +373,13 @@ class PhoneViewModel @Inject constructor(
     /** The microphone permission must already be granted. */
     fun acceptConsent() {
         val consent = _uiState.value.consent ?: return
-        val version = consentVersion ?: return
+        val version = consentVersion ?: run {
+            // The server's status had no consent version: Accept used to do nothing and leave the dialog up.
+            com.kreativekoala.summaryai.FailureReporter.failure("phone_consent", message = "No consent version in phone status") // i18n-ok: failure report
+            _uiState.update { it.copy(consent = null, message = PhoneMessage.Resource(R.string.phone_error_unavailable)) }
+            refresh()
+            return
+        }
         if (_uiState.value.starting) return
         _uiState.update { it.copy(consent = null, starting = true) }
         viewModelScope.launch {

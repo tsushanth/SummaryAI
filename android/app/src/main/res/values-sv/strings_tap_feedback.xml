@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Ingen app på den här telefonen kan öppna den här länken.</string>
+    <string name="tap_help_unavailable">Hjälpsidorna är inte klara än. Tryck på Skicka feedback om du vill fråga oss något.</string>
+    <string name="tap_feedback_unavailable">Feedbackformuläret kan inte öppnas just nu. Försök igen senare.</string>
+    <string name="tap_subscription_page_unavailable">Det gick inte att öppna Google Play. Öppna appen Play Store för att hantera din prenumeration.</string>
+    <string name="tap_mic_blocked">Mikrofonåtkomsten är avstängd för Meeting Mind. Tillåt den i Inställningar för att spela in.</string>
+    <string name="tap_no_file_picker">Ingen app på den här telefonen kan välja en fil.</string>
+    <string name="tap_playback_failed">Det gick inte att spela upp ljudet. Kontrollera anslutningen och försök igen.</string>
+    <string name="tap_recordings_load_failed">Det gick inte att läsa in dina inspelningar</string>
+    <string name="tap_todos_load_failed">Det gick inte att läsa in dina uppgifter</string>
+    <string name="tap_search_failed">Det går inte att söka just nu</string>
+    <string name="tap_load_failed_hint">Kontrollera anslutningen och försök igen.</string>
+    <string name="tap_finish_recording_first">Avsluta den pågående inspelningen först och försök sedan ladda upp igen.</string>
+    <string name="tap_favorite_failed">Det gick inte att uppdatera favoriter. Kontrollera anslutningen och försök igen.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Audio və ya video fayl yükləyin</string>
+    <string name="upload_file_too_big">Bu fayl çox uzun və ya çox böyükdür. Fayllar %1$d saata və 2 GB-a qədər ola bilər.</string>
+    <string name="upload_file_unreadable">Bu faylda oxuna bilən audio yoxdur. Zəhmət olmasa başqa fayl seçin.</string>
+    <string name="upload_file_no_space">Bu faylı hazırlamaq üçün telefonda kifayət qədər boş yer yoxdur.</string>
+</resources>

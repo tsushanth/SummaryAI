@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">音声ファイルまたは動画ファイルをアップロード</string>
+    <string name="upload_file_too_big">このファイルは長すぎるか大きすぎます。ファイルは最長 %1$d 時間、最大 2 GB までです。</string>
+    <string name="upload_file_unreadable">このファイルには読み取れる音声がありません。別のファイルを選んでください。</string>
+    <string name="upload_file_no_space">このファイルを準備するための空き容量がこのスマートフォンに足りません。</string>
+</resources>

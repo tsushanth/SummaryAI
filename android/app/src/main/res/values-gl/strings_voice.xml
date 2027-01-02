@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Engade ou pregunta por voz</string>
+    <string name="voice_entry_debrief">Escoitar o resumo</string>
+    <string name="voice_sheet_title">Mans libres</string>
+    <string name="voice_listening">Escoitando…</string>
+    <string name="voice_working">Un momento…</string>
+    <string name="voice_speaking">Falando…</string>
+    <string name="voice_heard_label">Entendín</string>
+    <string name="voice_save">Gardar</string>
+    <string name="voice_edit">Editar</string>
+    <string name="voice_cancel">Cancelar</string>
+    <string name="voice_undo">Desfacer</string>
+    <string name="voice_close">Feito</string>
+    <string name="voice_add_to_calendar">Engadir ao calendario</string>
+    <string name="voice_email_this">Enviar por correo</string>
+    <string name="voice_outward_note">Abre a túa app de calendario ou de correo. Non se envía nada ata que toques alí.</string>
+    <string name="voice_try_hint">Proba: \"engade unha tarefa para enviar a presentación antes do venres\", \"cales son as miñas tarefas abertas\" ou \"marca como feita a tarefa do orzamento\".</string>
+    <string name="voice_no_calendar_app">Non se atopou ningunha app de calendario.</string>
+    <string name="voice_no_mail_app">Non se atopou ningunha app de correo.</string>
+</resources>

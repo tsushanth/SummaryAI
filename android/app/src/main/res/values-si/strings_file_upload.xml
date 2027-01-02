@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">ශ්‍රව්‍ය හෝ වීඩියෝ ගොනුවක් උඩුගත කරන්න</string>
+    <string name="upload_file_too_big">මෙම ගොනුව ඉතා දිගු හෝ ඉතා විශාලයි. ගොනු පැය %1$d සහ 2 GB දක්වා විය හැක.</string>
+    <string name="upload_file_unreadable">මෙම ගොනුවේ කියවිය හැකි ශ්‍රව්‍යයක් නැත. කරුණාකර වෙනත් ගොනුවක් තෝරන්න.</string>
+    <string name="upload_file_no_space">මෙම ගොනුව සූදානම් කිරීමට මෙම දුරකථනයේ ප්‍රමාණවත් හිස් ඉඩක් නැත.</string>
+</resources>

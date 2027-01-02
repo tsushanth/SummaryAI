@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Nicio aplicație de pe acest telefon nu poate deschide acest link.</string>
+    <string name="tap_help_unavailable">Paginile de ajutor nu sunt încă gata. Atinge Trimite feedback ca să ne întrebi orice.</string>
+    <string name="tap_feedback_unavailable">Formularul de feedback nu se poate deschide acum. Încearcă din nou mai târziu.</string>
+    <string name="tap_subscription_page_unavailable">Nu s-a putut deschide Google Play. Deschide aplicația Play Store pentru a-ți gestiona abonamentul.</string>
+    <string name="tap_mic_blocked">Accesul la microfon este dezactivat pentru Meeting Mind. Permite-l în Setări pentru a înregistra.</string>
+    <string name="tap_no_file_picker">Nicio aplicație de pe acest telefon nu poate alege un fișier.</string>
+    <string name="tap_playback_failed">Nu s-a putut reda audio. Verifică conexiunea și încearcă din nou.</string>
+    <string name="tap_recordings_load_failed">Nu am putut încărca înregistrările tale</string>
+    <string name="tap_todos_load_failed">Nu am putut încărca sarcinile tale</string>
+    <string name="tap_search_failed">Nu se poate căuta acum</string>
+    <string name="tap_load_failed_hint">Verifică conexiunea și încearcă din nou.</string>
+    <string name="tap_finish_recording_first">Termină mai întâi înregistrarea curentă, apoi încearcă din nou încărcarea.</string>
+    <string name="tap_favorite_failed">Nu am putut actualiza favoritele. Verifică conexiunea și încearcă din nou.</string>
+</resources>

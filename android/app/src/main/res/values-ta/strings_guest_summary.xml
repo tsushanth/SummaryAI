@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">உங்கள் சுருக்கத்தை இப்போதே பெறவா?</string>
+    <string name="guest_notice_body">உங்கள் சுருக்கத்தை உருவாக்க, இந்தப் பதிவை எங்கள் சர்வரில் பதிவேற்றுகிறோம். 24 மணிநேரத்திற்குள் நீங்கள் கணக்கை உருவாக்காவிட்டால், பதிவையும் அதன் சுருக்கத்தையும் நீக்குவோம். ஒரு மொபைலுக்கு ஒரு இலவச சுருக்கம்.</string>
+    <string name="guest_notice_accept">பதிவேற்றிச் சுருக்கு</string>
+    <string name="guest_sign_up_instead">பதிலாகப் பதிவுசெய்</string>
+    <string name="guest_making_summary">உங்கள் சுருக்கம் உருவாக்கப்படுகிறது…</string>
+    <string name="guest_summary_title">உங்கள் சுருக்கம்</string>
+    <string name="guest_keep_button">இதை வைத்திருக்கக் கணக்கை உருவாக்குங்கள்</string>
+    <string name="guest_keep_line">கணக்கு இல்லாவிட்டால், இந்தப் பதிவும் சுருக்கமும் 24 மணிநேரத்தில் நீக்கப்படும்.</string>
+    <string name="guest_too_short_title">சுருக்கத்திற்கு மிகக் குறுகியது</string>
+    <string name="guest_too_short_line">சுருக்கத்திற்குக் குறைந்தது %1$d வினாடிகள் பதிவு தேவை. மீண்டும் பதிவுசெய்து சற்று நீண்ட நேரம் பேசுங்கள்.</string>
+    <string name="guest_failed_line">உங்கள் சுருக்கத்தை உருவாக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="guest_try_again">மீண்டும் முயலவும்</string>
+    <string name="guest_keep_going_hint">தொடர்ந்து பேசுங்கள்: சுருக்கத்திற்குக் குறைந்தது %1$d வினாடிகள் தேவை.</string>
+</resources>

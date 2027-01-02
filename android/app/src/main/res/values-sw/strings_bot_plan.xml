@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Muda zaidi wa boti</string>
+    <string name="bot_plan_includes">Mpango wa boti hukupa dakika %1$d za boti ya mkutano kwa mwezi, pamoja na dakika %2$d za bila malipo. Dakika zisizotumika hazihamishiwi mwezi unaofuata.</string>
+    <string name="bot_plan_still_free">Kurekodi mikutano mwenyewe, manukuu na muhtasari vitaendelea kuwa bila malipo bila mpango huu.</string>
+    <string name="bot_plan_terms">%1$s kwa mwezi. Husasishwa kila mwezi hadi utakapoghairi katika Google Play.</string>
+    <string name="bot_plan_buy">Jisajili kwa %1$s kwa mwezi</string>
+    <string name="bot_plan_not_now">Si sasa</string>
+    <string name="bot_plan_active">Mpango wako wa boti umewashwa. Dakika za boti zilizobaki mwezi huu: %1$d.</string>
+    <string name="bot_plan_pending">Google Play bado inachakata malipo yako. Utapata dakika za boti yakikamilika.</string>
+    <string name="bot_plan_store_error">Google Play haikuweza kukamilisha ununuzi. Jaribu tena baadaye.</string>
+    <string name="bot_plan_not_confirmed">Google Play ina ununuzi wako, lakini hatukuweza kuuthibitisha bado. Fungua skrini hii tena baada ya dakika chache.</string>
+    <string name="bot_plan_other_account">Usajili huu wa Google Play ni wa akaunti nyingine ya MeetingMind.</string>
+</resources>

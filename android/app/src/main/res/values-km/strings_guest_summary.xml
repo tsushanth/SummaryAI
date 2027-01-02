@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ទទួលសេចក្ដីសង្ខេបរបស់អ្នកឥឡូវនេះ?</string>
+    <string name="guest_notice_body">ដើម្បីបង្កើតសេចក្ដីសង្ខេប យើងផ្ទុកការថតនេះឡើងទៅម៉ាស៊ីនមេរបស់យើង។ ប្រសិនបើអ្នកមិនបង្កើតគណនីក្នុងរយៈពេល 24 ម៉ោងទេ យើងនឹងលុបការថត និងសេចក្ដីសង្ខេបរបស់វា។ សេចក្ដីសង្ខេបឥតគិតថ្លៃមួយ ក្នុងមួយទូរសព្ទ។</string>
+    <string name="guest_notice_accept">ផ្ទុកឡើង និងសង្ខេប</string>
+    <string name="guest_sign_up_instead">ចុះឈ្មោះជំនួសវិញ</string>
+    <string name="guest_making_summary">កំពុងបង្កើតសេចក្ដីសង្ខេបរបស់អ្នក…</string>
+    <string name="guest_summary_title">សេចក្ដីសង្ខេបរបស់អ្នក</string>
+    <string name="guest_keep_button">បង្កើតគណនី ដើម្បីរក្សាទុកវា</string>
+    <string name="guest_keep_line">បើគ្មានគណនីទេ ការថត និងសេចក្ដីសង្ខេបនេះនឹងត្រូវលុបក្នុងរយៈពេល 24 ម៉ោង។</string>
+    <string name="guest_too_short_title">ខ្លីពេកសម្រាប់សេចក្ដីសង្ខេប</string>
+    <string name="guest_too_short_line">សេចក្ដីសង្ខេបត្រូវការការថតយ៉ាងតិច %1$d វិនាទី។ សូមថតម្ដងទៀត ហើយនិយាយឱ្យយូរជាងនេះបន្តិច។</string>
+    <string name="guest_failed_line">យើងមិនអាចបង្កើតសេចក្ដីសង្ខេបរបស់អ្នកបានទេ។ សូមពិនិត្យការតភ្ជាប់ ហើយព្យាយាមម្ដងទៀត។</string>
+    <string name="guest_try_again">ព្យាយាមម្ដងទៀត</string>
+    <string name="guest_keep_going_hint">បន្តទៀត៖ សេចក្ដីសង្ខេបត្រូវការយ៉ាងតិច %1$d វិនាទី។</string>
+</resources>

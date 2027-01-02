@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">このスマートフォンには、このリンクを開けるアプリがありません。</string>
+    <string name="tap_help_unavailable">ヘルプページはまだ準備中です。ご質問は［フィードバックを送信］をタップしてください。</string>
+    <string name="tap_feedback_unavailable">現在フィードバックフォームを開けません。後でもう一度お試しください。</string>
+    <string name="tap_subscription_page_unavailable">Google Play を開けませんでした。Play Store アプリを開いて定期購入を管理してください。</string>
+    <string name="tap_mic_blocked">Meeting Mind のマイクへのアクセスがオフです。録音するには設定で許可してください。</string>
+    <string name="tap_no_file_picker">このスマートフォンには、ファイルを選択できるアプリがありません。</string>
+    <string name="tap_playback_failed">音声を再生できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="tap_recordings_load_failed">録音を読み込めませんでした</string>
+    <string name="tap_todos_load_failed">アクションアイテムを読み込めませんでした</string>
+    <string name="tap_search_failed">現在検索できません</string>
+    <string name="tap_load_failed_hint">接続を確認して、もう一度お試しください。</string>
+    <string name="tap_finish_recording_first">先に現在の録音を終了してから、もう一度アップロードしてください。</string>
+    <string name="tap_favorite_failed">お気に入りを更新できませんでした。接続を確認して、もう一度お試しください。</string>
+</resources>

@@ -12,6 +12,8 @@ primary_region = "iad"
     NEXT_PUBLIC_GOOGLE_CLIENT_ID = "753424767416-54viqmpd45g10oohm7vug13o8tdhb8qp.apps.googleusercontent.com"
     NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_z2oPrlsfqmjKzPHrXCyPxg_f7rOs8QJ"
     NEXT_PUBLIC_SUPABASE_URL = "https://mlofjzlmncgnhxbiuemf.supabase.co"
+    # PostHog public project key (write-only, ships in the browser bundle anyway), signed-in pages only. Off: remove the next line.
+    NEXT_PUBLIC_POSTHOG_KEY = "phc_rusZvdY7jczUGJWzQh2dZneuHN3uEiueYTimkNvNQGLR" # gitleaks:allow
 
 [http_service]
   internal_port = 8080
@@ -20,6 +22,13 @@ primary_region = "iad"
   auto_start_machines = true
   min_machines_running = 1
   processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/"
 
 [[vm]]
   cpu_kind = "shared"

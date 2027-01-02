@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ჩემი ნომერი</string>
+    <string name="phone_own_title">თქვენი საკუთარი ნომერი სატელეფონო აგენტით</string>
+    <string name="phone_own_intro">მიიღეთ ნომერი აშშ-ში ან კანადაში. საკუთარი სიტყვებით აღწერეთ, რა გსურთ, და აგენტი უპასუხებს ზარებს. ყოველი ზარის შეჯამებასა და ტრანსკრიპტს მიიღებთ.</string>
+    <string name="phone_trial_offer">უფასო საცდელი პერიოდი: %1$d დღე და %2$d აგენტის წუთი. გადახდა საჭირო არ არის.</string>
+    <string name="phone_number_country">ნომრის ქვეყანა</string>
+    <string name="phone_number_area_code">ზონის კოდი (არასავალდებულო)</string>
+    <string name="phone_number_get">ჩემი ნომრის მიღება</string>
+    <string name="phone_trial_confirm_title">დაიწყოთ უფასო საცდელი პერიოდი?</string>
+    <string name="phone_trial_confirm_body">ახლა თქვენთვის ახალი ნომერი შეიქმნება. საცდელი პერიოდი გრძელდება %1$d დღე და მოიცავს %2$d აგენტის წუთს. პერიოდის დასრულებისას ან წუთების ამოწურვისას ნომერი გათავისუფლდება და მისი აღდგენა შეუძლებელი იქნება.</string>
+    <string name="phone_trial_start">პერიოდის დაწყება</string>
+    <string name="phone_trial_status">უფასო საცდელი პერიოდი მოქმედებს %1$s-მდე. დარჩენილი აგენტის წუთები: %2$d</string>
+    <string name="phone_plan_status">დარჩენილი აგენტის წუთები: %1$d. დარჩენილი სასაუბრო წუთები: %2$d</string>
+    <string name="phone_plan_includes">ყოველ საანგარიშო პერიოდში შედის %1$d სასაუბრო წუთი და %2$d აგენტის წუთი.</string>
+    <string name="phone_subscribe">გამოწერა %1$s-ად</string>
+    <string name="phone_trial_end">საცდელი პერიოდის დასრულება</string>
+    <string name="phone_trial_end_title">დასრულდეს უფასო საცდელი პერიოდი?</string>
+    <string name="phone_trial_end_body">თქვენი ნომერი და აგენტი ახლავე წაიშლება. ნომრის აღდგენა შეუძლებელია. წარსული ზარები და ჩანაწერები შენარჩუნდება.</string>
+    <string name="phone_trial_ended">თქვენი უფასო საცდელი პერიოდი დასრულდა. წარსული ზარები და ჩანაწერები აპში შენარჩუნდება.</string>
+    <string name="phone_number_removing">თქვენი ნომერი იშლება.</string>
+    <string name="phone_own_number_label">თქვენი Meeting Mind ნომერი</string>
+    <string name="phone_number_answers_agent">ამ ნომერზე ზარებს თქვენი აგენტი უპასუხებს.</string>
+    <string name="phone_number_rings_you">ამ ნომერზე ზარები თქვენს ტელეფონზე შემოვა.</string>
+    <string name="phone_agent_title">სატელეფონო აგენტი</string>
+    <string name="phone_agent_prompt_label">რა უნდა გააკეთოს თქვენმა აგენტმა?</string>
+    <string name="phone_agent_prompt_hint">მაგალითად: მიიღე შეტყობინება და სთხოვე დამრეკს სახელი და უკან დასარეკი ნომერი.</string>
+    <string name="phone_agent_language">ენა, რომელზეც აგენტი ლაპარაკობს</string>
+    <string name="phone_agent_create">აგენტის შექმნა</string>
+    <string name="phone_agent_saving">თქვენი აგენტი მზადდება. ამას შეიძლება ერთი წუთი ან მეტი დასჭირდეს.</string>
+    <string name="phone_agent_delete">აგენტის წაშლა</string>
+    <string name="phone_agent_delete_title">წაიშალოს ეს აგენტი?</string>
+    <string name="phone_agent_delete_body">თქვენს ნომერზე ზარები სანაცვლოდ თქვენს ტელეფონზე შემოვა.</string>
+    <string name="phone_agent_left_out">აგენტი ესაუბრება, სვამს კითხვებს და იღებს შეტყობინებებს. აღწერაში მოცემული სხვა რამ გამოტოვებულია.</string>
+    <string name="phone_agent_results_hint">აგენტის მიერ პასუხგაცემული ზარები ტრანსკრიპტთან ერთად გამოჩნდება ზარების ჩანართში.</string>
+    <string name="phone_call_answered_by_agent">უპასუხა თქვენმა აგენტმა</string>
+    <string name="phone_result_collected">შეგროვებული მონაცემები</string>
+    <string name="phone_result_agent">აგენტი</string>
+    <string name="phone_result_caller">დამრეკი</string>
+    <string name="phone_error_trial_used">უფასო საცდელი პერიოდი უკვე გამოყენებულია.</string>
+    <string name="phone_error_trial_full">ამჟამად უფასო საცდელი ადგილი თავისუფალი არ არის. სცადეთ მოგვიანებით.</string>
+    <string name="phone_error_no_number_found">ამ ზონაში ნომერი მისაწვდომი არ არის. სცადეთ სხვა ზონის კოდი.</string>
+    <string name="phone_error_number_pending">თქვენი ნომერი მზადდება. შეამოწმეთ ერთ წუთში.</string>
+    <string name="phone_error_number_failed">ნომრის დაყენება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="phone_error_agent_failed">აგენტის დაყენება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="phone_error_agent_not_allowed">ეს აღწერა ვერ გამოიყენება. შეცვალეთ და სცადეთ ხელახლა.</string>
+    <string name="phone_error_agent_language">აირჩიეთ აგენტისთვის სხვა ენა.</string>
+    <string name="phone_error_agent_limit">აგენტის ცვლილებები ახლა აღარ არის შესაძლებელი. სცადეთ მოგვიანებით.</string>
+    <string name="phone_error_purchase">შესყიდვის დადასტურება ჯერ ვერ მოხერხდა. რამდენიმე წუთში ხელახლა გახსენით ეს ეკრანი.</string>
+    <string name="phone_error_purchase_in_use">ეს შესყიდვა სხვა ანგარიშს ეკუთვნის.</string>
+</resources>

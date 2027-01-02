@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Качване на аудио- или видеофайл</string>
+    <string name="upload_file_too_big">Този файл е твърде дълъг или твърде голям. Файловете може да са до %1$d часа и 2 GB.</string>
+    <string name="upload_file_unreadable">Този файл няма аудио, което може да бъде прочетено. Моля, изберете друг файл.</string>
+    <string name="upload_file_no_space">Няма достатъчно свободно място на този телефон, за да се подготви този файл.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Penja un fitxer d’àudio o de vídeo</string>
+    <string name="upload_file_too_big">Aquest fitxer és massa llarg o massa gran. Els fitxers poden tenir fins a %1$d hores i 2 GB.</string>
+    <string name="upload_file_unreadable">Aquest fitxer no té àudio que es pugui llegir. Tria un altre fitxer.</string>
+    <string name="upload_file_no_space">No hi ha prou espai lliure en aquest telèfon per preparar aquest fitxer.</string>
+</resources>

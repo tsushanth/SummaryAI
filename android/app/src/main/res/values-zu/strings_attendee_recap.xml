@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Thumela isifinyezo ku-imeyili kubahlanganyeli</string>
+    <string name="attendee_recap_hint">Uma kuvulwe, ngemva kokufingqwa kwesiphetho somhlangano osekhalendeni lakho, i-Meeting Mind ithumela ku-imeyili isifinyezo kanye nezinto okufanele zenziwe kubantu abamenyiwe (kuze kube ngu-15). Izimpendulo zifika kuwe, futhi noma ubani angakhipha ukubhalisela.</string>
+    <string name="attendee_recap_save_error">Ayikwazanga ukulondoloza ushintsho lwakho. Hlola uxhumano lwakho bese uzama futhi.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">לקבל את הסיכום עכשיו?</string>
+    <string name="guest_notice_body">כדי ליצור את הסיכום, אנחנו מעלים את ההקלטה הזו לשרת שלנו. אם לא ייווצר חשבון תוך 24 שעות, נמחק את ההקלטה ואת הסיכום שלה. סיכום חינמי אחד לכל טלפון.</string>
+    <string name="guest_notice_accept">העלאה וסיכום</string>
+    <string name="guest_sign_up_instead">הרשמה במקום זאת</string>
+    <string name="guest_making_summary">הסיכום בהכנה…</string>
+    <string name="guest_summary_title">הסיכום שלכם</string>
+    <string name="guest_keep_button">יצירת חשבון כדי לשמור אותו</string>
+    <string name="guest_keep_line">ללא חשבון, ההקלטה והסיכום יימחקו בעוד 24 שעות.</string>
+    <string name="guest_too_short_title">קצר מדי לסיכום</string>
+    <string name="guest_too_short_line">לסיכום נדרשות לפחות %1$d שניות של הקלטה. הקליטו שוב ודברו קצת יותר זמן.</string>
+    <string name="guest_failed_line">לא הצלחנו ליצור את הסיכום. בדקו את החיבור ונסו שוב.</string>
+    <string name="guest_try_again">ניסיון חוזר</string>
+    <string name="guest_keep_going_hint">המשיכו: לסיכום נדרשות לפחות %1$d שניות.</string>
+</resources>

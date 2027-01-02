@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripsjonsspråk</string>
+    <string name="meeting_language_auto">Automatisk gjenkjenning</string>
+    <string name="meeting_language_hint">Automatisk gjenkjenning fungerer for de fleste møter. Velg et språk hvis transkripsjonen blir feil. Valget ditt huskes.</string>
+    <string name="meeting_language_dialog_title">Transkripsjonsspråk</string>
+    <string name="meeting_language_change">Endre språk</string>
+    <string name="meeting_language_active">Språk: %1$s</string>
+    <string name="meeting_language_changed">Transkripsjonsspråket er satt til %1$s</string>
+    <string name="meeting_language_change_note">Gjelder tale fra nå av.</string>
+    <string name="meeting_language_switch_unavailable">Dette møtet kan ikke bytte språk mens det pågår</string>
+    <string name="meeting_language_switch_failed">Kunne ikke endre språket. Prøv igjen.</string>
+    <string name="meeting_language_hint_auto_english_live">Automatisk gjenkjenning finner språket for den endelige transkripsjonen. Direkteteksting forblir på engelsk med mindre du velger et språk.</string>
+    <string name="meeting_language_hint_delayed">Direkteteksting på dette språket kan komme %1$s minutter for sent. Den endelige transkripsjonen bruker også dette språket, så behold automatisk gjenkjenning for møter med flere språk.</string>
+    <string name="meeting_language_reason_fixed">Direktespråket ble satt da roboten ble med, og kan ikke endres under dette møtet.</string>
+    <string name="meeting_language_reason_not_live">Språket kan bare endres mens roboten er i møtet.</string>
+    <string name="meeting_language_switch_not_live">Roboten er ikke i møtet akkurat nå, så språket kan ikke endres.</string>
+    <string name="meeting_language_saved_not_live">Lagret %1$s for den endelige transkripsjonen, men direktetranskripsjonen kunne ikke byttes akkurat nå.</string>
+</resources>

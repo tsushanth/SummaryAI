@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">รับสรุปตอนนี้เลยไหม</string>
+    <string name="guest_notice_body">เพื่อสร้างสรุป เราจะอัปโหลดบันทึกเสียงนี้ไปยังเซิร์ฟเวอร์ของเรา หากคุณไม่สร้างบัญชีภายใน 24 ชั่วโมง เราจะลบบันทึกเสียงและสรุปนั้น สรุปฟรีหนึ่งครั้งต่อโทรศัพท์หนึ่งเครื่อง</string>
+    <string name="guest_notice_accept">อัปโหลดและสรุป</string>
+    <string name="guest_sign_up_instead">ลงทะเบียนแทน</string>
+    <string name="guest_making_summary">กำลังสร้างสรุป…</string>
+    <string name="guest_summary_title">สรุปของคุณ</string>
+    <string name="guest_keep_button">สร้างบัญชีเพื่อเก็บไว้</string>
+    <string name="guest_keep_line">หากไม่มีบัญชี บันทึกเสียงและสรุปนี้จะถูกลบใน 24 ชั่วโมง</string>
+    <string name="guest_too_short_title">สั้นเกินไปสำหรับการสรุป</string>
+    <string name="guest_too_short_line">การสรุปต้องมีการบันทึกอย่างน้อย %1$d วินาที บันทึกใหม่และพูดให้นานขึ้นอีกนิด</string>
+    <string name="guest_failed_line">เราสร้างสรุปไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="guest_try_again">ลองอีกครั้ง</string>
+    <string name="guest_keep_going_hint">พูดต่อไป: การสรุปต้องมีอย่างน้อย %1$d วินาที</string>
+</resources>

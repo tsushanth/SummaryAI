@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s haijaunganishwa tena, kwa hivyo mikutano mipya haionekani hapa. Iunganishe tena.</string>
+    <string name="calendar_reconnect">Unganisha tena</string>
+    <string name="calendar_no_video_meetings">Hakuna mkutano wenye kiungo cha video katika siku 14 zijazo. Mikutano isiyo na kiungo haionyeshwi.</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Įkelti garso arba vaizdo failą</string>
+    <string name="upload_file_too_big">Šis failas per ilgas arba per didelis. Failai gali būti iki %1$d valandų ir 2 GB.</string>
+    <string name="upload_file_unreadable">Šiame faile nėra garso, kurį būtų galima nuskaityti. Pasirinkite kitą failą.</string>
+    <string name="upload_file_no_space">Šiame telefone nepakanka laisvos vietos šiam failui paruošti.</string>
+</resources>

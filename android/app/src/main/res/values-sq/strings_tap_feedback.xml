@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Asnjë aplikacion në këtë telefon nuk mund ta hapë këtë lidhje.</string>
+    <string name="tap_help_unavailable">Faqet e ndihmës nuk janë gati ende. Trokit Dërgo koment për të na pyetur çdo gjë.</string>
+    <string name="tap_feedback_unavailable">Formulari i komenteve nuk mund të hapet tani. Provo përsëri më vonë.</string>
+    <string name="tap_subscription_page_unavailable">Google Play nuk u hap. Hap aplikacionin Play Store për të menaxhuar abonimin tënd.</string>
+    <string name="tap_mic_blocked">Qasja te mikrofoni është çaktivizuar për Meeting Mind. Lejoje te Cilësimet për të regjistruar.</string>
+    <string name="tap_no_file_picker">Asnjë aplikacion në këtë telefon nuk mund të zgjedhë një skedar.</string>
+    <string name="tap_playback_failed">Audioja nuk u luajt. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="tap_recordings_load_failed">Regjistrimet e tua nuk u ngarkuan</string>
+    <string name="tap_todos_load_failed">Detyrat e tua nuk u ngarkuan</string>
+    <string name="tap_search_failed">Kërkimi nuk funksionon tani</string>
+    <string name="tap_load_failed_hint">Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="tap_finish_recording_first">Përfundo fillimisht regjistrimin aktual, pastaj provo përsëri ngarkimin.</string>
+    <string name="tap_favorite_failed">Të preferuarat nuk u përditësuan. Kontrollo lidhjen dhe provo përsëri.</string>
+</resources>

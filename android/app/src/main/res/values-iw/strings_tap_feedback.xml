@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">אין בטלפון הזה אפליקציה שיכולה לפתוח את הקישור הזה.</string>
+    <string name="tap_help_unavailable">דפי העזרה עדיין לא מוכנים. הקישו על שליחת משוב כדי לשאול אותנו כל דבר.</string>
+    <string name="tap_feedback_unavailable">לא ניתן לפתוח את טופס המשוב כרגע. נסו שוב מאוחר יותר.</string>
+    <string name="tap_subscription_page_unavailable">לא ניתן היה לפתוח את Google Play. פתחו את אפליקציית Play Store כדי לנהל את המינוי.</string>
+    <string name="tap_mic_blocked">הגישה למיקרופון כבויה עבור Meeting Mind. אפשרו אותה בהגדרות כדי להקליט.</string>
+    <string name="tap_no_file_picker">אין בטלפון הזה אפליקציה שיכולה לבחור קובץ.</string>
+    <string name="tap_playback_failed">לא ניתן היה להשמיע את האודיו. בדקו את החיבור ונסו שוב.</string>
+    <string name="tap_recordings_load_failed">לא ניתן היה לטעון את ההקלטות שלכם</string>
+    <string name="tap_todos_load_failed">לא ניתן היה לטעון את המשימות שלכם</string>
+    <string name="tap_search_failed">לא ניתן לחפש כרגע</string>
+    <string name="tap_load_failed_hint">בדקו את החיבור ונסו שוב.</string>
+    <string name="tap_finish_recording_first">סיימו קודם את ההקלטה הנוכחית, ואז נסו להעלות שוב.</string>
+    <string name="tap_favorite_failed">לא ניתן היה לעדכן את המועדפים. בדקו את החיבור ונסו שוב.</string>
+</resources>

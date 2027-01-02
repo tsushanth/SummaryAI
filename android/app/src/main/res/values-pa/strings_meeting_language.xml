@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਭਾਸ਼ਾ</string>
+    <string name="meeting_language_auto">ਆਟੋ-ਡਿਟੈਕਟ</string>
+    <string name="meeting_language_hint">ਆਟੋ-ਡਿਟੈਕਟ ਜ਼ਿਆਦਾਤਰ ਮੀਟਿੰਗਾਂ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ। ਜੇ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਗਲਤ ਆਵੇ ਤਾਂ ਭਾਸ਼ਾ ਚੁਣੋ। ਤੁਹਾਡੀ ਚੋਣ ਯਾਦ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।</string>
+    <string name="meeting_language_dialog_title">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਭਾਸ਼ਾ</string>
+    <string name="meeting_language_change">ਭਾਸ਼ਾ ਬਦਲੋ</string>
+    <string name="meeting_language_active">ਭਾਸ਼ਾ: %1$s</string>
+    <string name="meeting_language_changed">ਟ੍ਰਾਂਸਕ੍ਰਿਪਸ਼ਨ ਭਾਸ਼ਾ %1$s ਤੇ ਸੈੱਟ ਕੀਤੀ ਗਈ</string>
+    <string name="meeting_language_change_note">ਹੁਣ ਤੋਂ ਬੋਲੀ ਜਾਣ ਵਾਲੀ ਗੱਲ ਉੱਤੇ ਲਾਗੂ ਹੁੰਦਾ ਹੈ।</string>
+    <string name="meeting_language_switch_unavailable">ਇਹ ਮੀਟਿੰਗ ਲਾਈਵ ਹੋਣ ਦੌਰਾਨ ਭਾਸ਼ਾ ਨਹੀਂ ਬਦਲ ਸਕਦੀ</string>
+    <string name="meeting_language_switch_failed">ਭਾਸ਼ਾ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="meeting_language_hint_auto_english_live">ਆਟੋ-ਡਿਟੈਕਟ ਅੰਤਿਮ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਲਈ ਭਾਸ਼ਾ ਲੱਭਦਾ ਹੈ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ ਭਾਸ਼ਾ ਨਹੀਂ ਚੁਣਦੇ, ਲਾਈਵ ਕੈਪਸ਼ਨ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਰਹਿੰਦੇ ਹਨ।</string>
+    <string name="meeting_language_hint_delayed">ਇਸ ਭਾਸ਼ਾ ਵਿੱਚ ਲਾਈਵ ਕੈਪਸ਼ਨ %1$s ਮਿੰਟ ਦੇਰ ਨਾਲ ਆ ਸਕਦੇ ਹਨ। ਅੰਤਿਮ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਵੀ ਇਹੀ ਭਾਸ਼ਾ ਵਰਤਦੀ ਹੈ, ਇਸ ਲਈ ਮਿਲੀਆਂ-ਜੁਲੀਆਂ ਭਾਸ਼ਾਵਾਂ ਵਾਲੀਆਂ ਮੀਟਿੰਗਾਂ ਲਈ ਆਟੋ-ਡਿਟੈਕਟ ਰੱਖੋ।</string>
+    <string name="meeting_language_reason_fixed">ਲਾਈਵ ਭਾਸ਼ਾ ਬੋਟ ਦੇ ਸ਼ਾਮਲ ਹੋਣ ਸਮੇਂ ਸੈੱਟ ਹੋਈ ਸੀ ਅਤੇ ਇਸ ਮੀਟਿੰਗ ਦੌਰਾਨ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕਦੀ।</string>
+    <string name="meeting_language_reason_not_live">ਭਾਸ਼ਾ ਸਿਰਫ਼ ਉਦੋਂ ਬਦਲੀ ਜਾ ਸਕਦੀ ਹੈ ਜਦੋਂ ਬੋਟ ਮੀਟਿੰਗ ਵਿੱਚ ਹੋਵੇ।</string>
+    <string name="meeting_language_switch_not_live">ਬੋਟ ਇਸ ਸਮੇਂ ਮੀਟਿੰਗ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਭਾਸ਼ਾ ਨਹੀਂ ਬਦਲੀ ਜਾ ਸਕਦੀ।</string>
+    <string name="meeting_language_saved_not_live">ਅੰਤਿਮ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਲਈ %1$s ਸੰਭਾਲ ਲਈ ਗਈ, ਪਰ ਲਾਈਵ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਇਸ ਸਮੇਂ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</string>
+</resources>

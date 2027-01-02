@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Stuur opsommings elders heen</string>
+    <string name="integrations_desc">Nadat elke vergadering verwerk is, kan MeetingMind die opsomming en aksiepunte na \'n Webhook, Slack of Notion stuur. Geheime word geënkripteer gestoor en word nooit weer gewys nie.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook-URL (https)</string>
+    <string name="integration_webhook_secret">Ondertekeningsgeheim (opsioneel)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack inkomende webhook-URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion-integrasiesleutel</string>
+    <string name="integration_notion_database">Notion-databasis-ID</string>
+    <string name="integration_connected">Gekoppel</string>
+    <string name="integration_last_delivery">Laaste aflewering: %1$s</string>
+    <string name="integration_leave_to_keep">Voer \'n nuwe waarde in om te vervang</string>
+    <string name="integration_save">Stoor</string>
+    <string name="integration_test">Stuur toets</string>
+    <string name="integration_remove">Verwyder</string>
+    <string name="integrations_saved">Gestoor.</string>
+    <string name="integrations_removed">Verwyder.</string>
+    <string name="integrations_test_delivered">Toets afgelewer.</string>
+    <string name="integrations_test_failed">Toets het misluk.</string>
+    <string name="integrations_load_failed">Kon nie integrasies laai nie.</string>
+    <string name="integrations_save_failed">Kon nie stoor nie.</string>
+    <string name="integrations_remove_failed">Kon nie verwyder nie.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Neem vergadering op</string>
+    <string name="widget_record_label">Neem op</string>
+    <string name="widget_description">Begin \'n opname vanaf jou tuisskerm</string>
+    <string name="analytics_title">Praatyd</string>
+    <string name="analytics_questions">Vrae: %1$d</string>
+    <string name="analytics_words">Woorde: %1$d</string>
+    <string name="analytics_longest_monologue">Langste monoloog: %1$s (%2$s)</string>
+</resources>

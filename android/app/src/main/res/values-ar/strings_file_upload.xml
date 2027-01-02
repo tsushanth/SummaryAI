@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">تحميل ملف صوتي أو فيديو</string>
+    <string name="upload_file_too_big">هذا الملف طويل جدًا أو كبير جدًا. يمكن أن تصل الملفات إلى %1$d ساعات و2 غيغابايت.</string>
+    <string name="upload_file_unreadable">لا يحتوي هذا الملف على صوت يمكن قراءته. يرجى اختيار ملف آخر.</string>
+    <string name="upload_file_no_space">لا توجد مساحة خالية كافية على هذا الهاتف لتجهيز هذا الملف.</string>
+</resources>

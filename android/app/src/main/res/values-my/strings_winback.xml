@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">ဘော့ အချိန်ပိုကို %1$d ရက် အခမဲ့ စမ်းသုံးပါ</string>
+    <string name="winback_terms">%1$d ရက် အခမဲ့၊ ထို့နောက် တစ်လလျှင် %2$s။ အခမဲ့ရက်များ မကုန်မီ မပယ်ဖျက်ပါက Google Play သည် သင့်ငွေပေးချေမှုနည်းလမ်းမှ ငွေကောက်ခံပါမည်။ Google Play တွင် အချိန်မရွေး ပယ်ဖျက်နိုင်သည်။</string>
+    <string name="winback_start">%1$d ရက် အခမဲ့ စတင်ရန်</string>
+</resources>

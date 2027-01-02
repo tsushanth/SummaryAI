@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">خلاصه جلسه را از طریق ایمیل برای شرکت‌کنندگان ارسال کنید</string>
+    <string name="attendee_recap_hint">وقتی روشن باشد، پس از خلاصه‌سازی یک جلسه از تقویم شما، Meeting Mind خلاصه و موارد اقدام را از طریق ایمیل برای افرادی که دعوت شده‌اند (حداکثر 15 نفر) ارسال می‌کند. پاسخ‌ها به شما می‌رسد و هر کسی می‌تواند اشتراک را لغو کند.</string>
+    <string name="attendee_recap_save_error">تغییر شما ذخیره نشد. اتصال خود را بررسی کنید و دوباره امتحان کنید.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Желиш резиме одмах?</string>
+    <string name="guest_notice_body">Да бисмо направили резиме, отпремамо овај снимак на наш сервер. Ако не направиш налог у року од 24 сата, бришемо снимак и његов резиме. Један бесплатан резиме по телефону.</string>
+    <string name="guest_notice_accept">Отпреми и сажми</string>
+    <string name="guest_sign_up_instead">Боље се региструј</string>
+    <string name="guest_making_summary">Правимо резиме…</string>
+    <string name="guest_summary_title">Твој резиме</string>
+    <string name="guest_keep_button">Направи налог да га задржиш</string>
+    <string name="guest_keep_line">Без налога, овај снимак и резиме се бришу за 24 сата.</string>
+    <string name="guest_too_short_title">Прекратко за резиме</string>
+    <string name="guest_too_short_line">За резиме је потребно бар %1$d с снимка. Сними поново и причај мало дуже.</string>
+    <string name="guest_failed_line">Нисмо успели да направимо резиме. Провери везу и покушај поново.</string>
+    <string name="guest_try_again">Покушај поново</string>
+    <string name="guest_keep_going_hint">Настави: за резиме је потребно бар %1$d с.</string>
+</resources>

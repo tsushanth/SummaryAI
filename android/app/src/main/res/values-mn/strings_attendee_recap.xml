@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Уулзалтын хураангуйг оролцогчдод имэйлээр илгээх</string>
+    <string name="attendee_recap_hint">Идэвхтэй үед, таны календарийн уулзалтыг хураангуйлсны дараа Meeting Mind хураангуй болон үүрэг даалгаврыг урьсан хүмүүст имэйлээр илгээнэ (дээд тал нь 15). Хариултууд танд очих ба хэн ч захиалгаас татгалзаж болно.</string>
+    <string name="attendee_recap_save_error">Таны өөрчлөлтийг хадгалах боломжгүй байна. Интернет холболтоо шалгаад дахин оролдоно уу.</string>
+</resources>

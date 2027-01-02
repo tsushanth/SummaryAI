@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Бұл жазба табылмады.</string>
+    <string name="api_error_recording_not_transcribed">Бұл жазба әлі транскрипцияланып жатыр. Біраздан кейін қайталап көріңіз.</string>
+    <string name="api_error_transcript_unavailable">Бұл жазбаның транскрипті әлі жоқ.</string>
+    <string name="api_error_todo_not_found">Бұл тапсырма табылмады.</string>
+    <string name="api_error_calendar_provider_unavailable">Бұл күнтізбе провайдері әлі қолжетімсіз.</string>
+    <string name="api_error_not_found">Сұраған нәрсеңізді таба алмадық.</string>
+    <string name="api_error_rate_limited">Тым көп сұрау. Біраз күтіп, қайталап көріңіз.</string>
+    <string name="api_error_unauthorized">Жалғастыру үшін қайта кіріңіз.</string>
+    <string name="api_error_forbidden">Сізде бұған қолжетімділік жоқ.</string>
+    <string name="api_error_invalid_request">Сұрау жарамсыз. Оны тексеріп, қайталап көріңіз.</string>
+    <string name="api_error_server">Біздің тарапта бір қате орын алды. Қайталап көріңіз.</string>
+    <string name="api_error_network">Серверге қосылу мүмкін болмады. Байланысты тексеріп, қайталап көріңіз.</string>
+    <string name="calendar_demo_mode_message">Күнтізбені біріктіру үшін Google арқылы кіру қажет. Бұл функцияны пайдалану үшін аккаунттан шығып, Google аккаунтыңызбен қайта кіріңіз.</string>
+    <string name="server_title_call_with">%1$s абонентімен қоңырау</string>
+    <string name="server_title_call_to">%1$s абонентіне қоңырау</string>
+    <string name="server_speaker_numbered">Спикер %1$d</string>
+</resources>

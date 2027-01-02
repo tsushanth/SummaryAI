@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d دن کے لیے مزید بوٹ وقت مفت آزمائیں</string>
+    <string name="winback_terms">%1$d دن مفت، پھر %2$s ماہانہ۔ مفت دن ختم ہونے سے پہلے منسوخ نہ کرنے پر Google Play آپ کے ادائیگی کے طریقے سے رقم وصول کرے گا۔ Google Play میں کسی بھی وقت منسوخ کریں۔</string>
+    <string name="winback_start">%1$d دن مفت شروع کریں</string>
+</resources>

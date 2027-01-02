@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">የድምፅ ወይም የቪዲዮ ፋይል ይስቀሉ</string>
+    <string name="upload_file_too_big">ይህ ፋይል በጣም ረጅም ወይም በጣም ትልቅ ነው። ፋይሎች እስከ %1$d ሰዓት እና 2 GB ሊሆኑ ይችላሉ።</string>
+    <string name="upload_file_unreadable">ይህ ፋይል ሊነበብ የሚችል ድምፅ የለውም። እባክዎ ሌላ ፋይል ይምረጡ።</string>
+    <string name="upload_file_no_space">ይህን ፋይል ለማዘጋጀት በዚህ ስልክ ላይ በቂ ነፃ ቦታ የለም።</string>
+</resources>

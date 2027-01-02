@@ -27,7 +27,7 @@
  */
 
 import { reportAlert } from '../lib/alerts.js';
-import { callbackProviderCode, OAuthExchangeError } from '../lib/oauthError.js';
+import { callbackProviderCode, needsReconnect, OAuthExchangeError, ReconnectNeededError } from '../lib/oauthError.js';
 import { calendarErrorText, providerRefusalCode } from '../lib/calendarReturn.js';
 import { Router, Request, Response } from 'express';
 import crypto from 'crypto';
@@ -35,6 +35,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import { encryptToken, decryptToken } from '../services/encryptionService.js';
 import {
   GoogleCalendarService,
+  calendarWasGranted,
   extractMeetingUrl,
   detectPlatformFromUrl,
   generateOAuthState,
@@ -52,7 +53,19 @@ import {
   CalendarConnectionResponse,
   CalendarConnectResponse,
   CalendarSyncResponse,
+  MeetingPlatform,
 } from '../types/meetings.js';
+import { cancelScheduledBot, hasBotBeenSent } from '../services/botSchedulerService.js';
+import {
+  botCanStillJoin,
+  meetingInfoFor,
+  queueCalendarBot,
+  reportMissedCalendarBots,
+  setConnectionAutoJoin,
+} from '../services/calendarAutoJoin.js';
+import { trackBotStep } from '../services/botEvents.js';
+import { registerLoop, reportLoopScanError, runLoopPass } from '../lib/loopMonitor.js';
+import { z } from 'zod';
 
 const router = Router();
 
@@ -63,6 +76,20 @@ export const calendarCallbackRouter = Router();
 const OAUTH_STATE_EXPIRY = 15 * 60 * 1000;
 
 type CalendarProviderName = 'google' | 'microsoft';
+
+// A direct visit has no OAuth response to deliver. In particular, do not tell an
+// open Meeting Mind tab or the Android app that its connection attempt failed.
+calendarCallbackRouter.get(['/callback/google', '/callback/microsoft'], (req, res, next) => {
+  if (Object.keys(req.query).length > 0) return next();
+  res.set('Cache-Control', 'no-store').type('text/plain').send(
+    'Start a new calendar connection in Meeting Mind. This page only receives the result of a sign-in.'
+  );
+});
+
+function missingCallbackReason(code: unknown, state: unknown): string {
+  if (!code && !state) return 'MISSING_PARAMS';
+  return code ? 'MISSING_STATE' : 'MISSING_CODE';
+}
 
 /**
  * Every OAuth callback failure goes to the failure reporter with a reason. Failures tied to a sign-in this server started
@@ -98,12 +125,46 @@ async function reportProviderRefusal(provider: CalendarProviderName, state: unkn
 
 /** First import after connecting. The connection is already saved, so a failure here only reports. */
 function startInitialSync(connection: CalendarConnection): void {
+  void trackBotStep('calendar_step', 'connected', connection.user_id, { provider: connection.provider, auto_join: connection.auto_join === true });
   syncCalendarConnection(connection).then(result => {
     console.log(`[Calendar] Initial ${connection.provider} sync complete: ${result.created} meetings created`);
-  }).catch(err => {
+    trackSync(connection, 'initial', result);
+  }).catch(async err => {
+    if (needsReconnect(err)) return handleSyncFailure(connection, err, 'initial');
     console.error(`[Calendar] Initial ${connection.provider} sync failed:`, err);
     reportAlert('calendar_sync_failed', 'INITIAL_SYNC_FAILED', { provider: connection.provider }, 0);
+    void trackBotStep('calendar_step', 'sync_failed', connection.user_id, { provider: connection.provider, trigger: 'initial' });
   });
+}
+
+type SyncTrigger = 'initial' | 'app' | 'app_open' | 'background';
+
+/** One sync outcome as a calendar_step row. "0 events" and "0 video meetings" are recorded too: they explain an empty list. */
+function trackSync(connection: CalendarConnection, trigger: SyncTrigger, c: SyncCounts): void {
+  void trackBotStep('calendar_step', 'sync_ok', connection.user_id, {
+    provider: connection.provider,
+    trigger,
+    events: c.events,
+    created: c.created,
+    scheduled: c.scheduled,
+    removed: c.removed,
+    auto_join: connection.auto_join === true,
+  });
+}
+
+/**
+ * Whether the connection would get auto-join if it is saved now: true for a new connection, the stored choice for one that
+ * is connected again. Null when that cannot be read (then the column is left alone).
+ */
+async function autoJoinForSave(userId: string, provider: CalendarProviderName): Promise<boolean | null> {
+  const { data, error } = await supabaseAdmin
+    .from('calendar_connections')
+    .select('auto_join')
+    .eq('user_id', userId)
+    .eq('provider', provider)
+    .maybeSingle();
+  if (error) return null;
+  return data ? (data as { auto_join?: boolean }).auto_join === true : true;
 }
 
 const escapeHtml = (v: string) =>
@@ -513,7 +574,7 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
   }
 
   if (!code || !state) {
-    reportCallbackFailure('google', 'MISSING_PARAMS', false);
+    reportCallbackFailure('google', missingCallbackReason(code, state), false);
     sendError('missing_params');
     return;
   }
@@ -563,6 +624,12 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
     // Exchange code for tokens
     stage = 'TOKEN_EXCHANGE_FAILED';
     const tokens = await GoogleCalendarService.exchangeCode(code as string);
+    if (!calendarWasGranted(tokens.scope)) {
+      // Saving it would show "connected" for a calendar that can never be read.
+      reportCallbackFailure('google', 'CALENDAR_NOT_GRANTED', true);
+      sendError('access_denied');
+      return;
+    }
     stage = 'USERINFO_FAILED';
 
     // Get user info from Google
@@ -579,12 +646,14 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
       Date.now() + tokens.expires_in * 1000
     ).toISOString();
 
-    // Upsert calendar connection
+    // Upsert calendar connection. A new connection gets auto-join; connecting again keeps the earlier choice.
     stage = 'SAVE_FAILED';
+    const autoJoin = await autoJoinForSave(userId, 'google');
     const { data: saved, error: upsertError } = await supabaseAdmin
       .from('calendar_connections')
       .upsert(
         {
+          ...(autoJoin === null ? {} : { auto_join: autoJoin }),
           user_id: userId,
           provider: 'google',
           access_token: encryptedAccessToken,
@@ -621,6 +690,7 @@ calendarCallbackRouter.get('/callback/google', async (req: Request, res: Respons
       refresh_token: encryptedRefreshToken,
       token_expires_at: tokenExpiresAt,
       sync_enabled: true,
+      auto_join: autoJoin === true,
       sync_token: null,
       last_synced_at: null,
       created_at: new Date().toISOString(),
@@ -673,7 +743,7 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
   }
 
   if (!code || !state) {
-    reportCallbackFailure('microsoft', 'MISSING_PARAMS', false);
+    reportCallbackFailure('microsoft', missingCallbackReason(code, state), false);
     sendError('missing_params');
     return;
   }
@@ -742,12 +812,14 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
       Date.now() + tokens.expires_in * 1000
     ).toISOString();
 
-    // Upsert calendar connection
+    // Upsert calendar connection. A new connection gets auto-join; connecting again keeps the earlier choice.
     stage = 'SAVE_FAILED';
+    const autoJoin = await autoJoinForSave(userId, 'microsoft');
     const { data: saved, error: upsertError } = await supabaseAdmin
       .from('calendar_connections')
       .upsert(
         {
+          ...(autoJoin === null ? {} : { auto_join: autoJoin }),
           user_id: userId,
           provider: 'microsoft',
           access_token: encryptedAccessToken,
@@ -784,6 +856,7 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
       refresh_token: encryptedRefreshToken,
       token_expires_at: tokenExpiresAt,
       sync_enabled: true,
+      auto_join: autoJoin === true,
       sync_token: null,
       last_synced_at: null,
       created_at: new Date().toISOString(),
@@ -803,7 +876,8 @@ calendarCallbackRouter.get('/callback/microsoft', async (req: Request, res: Resp
 
 /**
  * GET /api/calendar/connections
- * List connected calendars for the user
+ * List connected calendars for the user. Reads calendars that were not read lately first, so the apps, which ask for this
+ * before the list of meetings, show current meetings. sync_enabled false = the person has to connect this calendar again.
  * Allows guest access (returns empty list for unauthenticated users)
  */
 router.get(
@@ -817,26 +891,62 @@ router.get(
     }
 
     const userId = req.user.id;
+    await refreshStaleConnections(userId);
 
-    const { data, error } = await supabaseAdmin
-      .from('calendar_connections')
-      .select('id, provider, provider_email, sync_enabled, last_synced_at, created_at')
-      .eq('user_id', userId);
+    res.json({ connections: await connectionsFor(userId) });
+  })
+);
 
-    if (error) {
-      throw error;
+/** The user's connections as the apps see them, with the next recorded meeting of each. */
+async function connectionsFor(userId: string): Promise<CalendarConnectionResponse[]> {
+  const { data, error } = await supabaseAdmin
+    .from('calendar_connections')
+    .select('*')
+    .eq('user_id', userId);
+  if (error) throw error;
+  const rows = (data || []) as CalendarConnection[];
+  const info = await meetingInfoFor(userId, rows.map((c) => c.id));
+  return rows.map((c) => ({
+    id: c.id,
+    provider: c.provider,
+    provider_email: c.provider_email,
+    sync_enabled: c.sync_enabled,
+    last_synced_at: c.last_synced_at,
+    created_at: c.created_at,
+    auto_join: c.auto_join === true,
+    next_recorded_meeting: info.get(c.id)?.next_recorded_meeting ?? null,
+    upcoming_meetings: info.get(c.id)?.upcoming_meetings ?? 0,
+  }));
+}
+
+const AutoJoinSchema = z.object({ auto_join: z.boolean() });
+
+/**
+ * PATCH /api/calendar/connections/:provider  { auto_join: boolean }
+ * The off switch (and on switch) for recording every meeting from this calendar. Off cancels the queued bots of upcoming
+ * meetings from it; on queues the upcoming ones. Answers with the user's connections.
+ */
+router.patch(
+  '/connections/:provider',
+  authenticate,
+  asyncHandler(async (req: Request, res: Response) => {
+    const userId = req.user!.id;
+    const provider = req.params.provider;
+    if (provider !== 'google' && provider !== 'microsoft') {
+      throw Errors.badRequest('Invalid provider', undefined, 'CALENDAR_INVALID_PROVIDER');
     }
-
-    const connections: CalendarConnectionResponse[] = (data || []).map((c) => ({
-      id: c.id,
-      provider: c.provider,
-      provider_email: c.provider_email,
-      sync_enabled: c.sync_enabled,
-      last_synced_at: c.last_synced_at,
-      created_at: c.created_at,
-    }));
-
-    res.json({ connections });
+    const body = AutoJoinSchema.safeParse(req.body);
+    if (!body.success) throw Errors.badRequest('Invalid request body');
+    const { data: conn } = await supabaseAdmin
+      .from('calendar_connections')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('provider', provider)
+      .maybeSingle();
+    if (!conn || !(await setConnectionAutoJoin(userId, (conn as { id: string }).id, body.data.auto_join))) {
+      throw Errors.notFound('Calendar connection');
+    }
+    res.json({ connections: await connectionsFor(userId) });
   })
 );
 
@@ -886,6 +996,14 @@ router.delete(
       .single();
 
     if (connToDelete) {
+      // A queued bot must not join a meeting whose row is about to go.
+      const { data: queued } = await supabaseAdmin
+        .from('meetings')
+        .select('id')
+        .eq('calendar_connection_id', connToDelete.id)
+        .eq('status', 'bot_queued');
+      for (const m of (queued ?? []) as Array<{ id: string }>) await cancelScheduledBot(m.id);
+
       // Delete all meetings that came from this calendar connection
       // This ensures user data is properly removed when they disconnect
       const { error: meetingsError, count } = await supabaseAdmin
@@ -940,12 +1058,11 @@ router.post(
   asyncHandler(async (req: Request, res: Response) => {
     const userId = req.user!.id;
 
-    // Get all enabled connections
+    // Also the ones that need a reconnect: an access that works again switches itself back on
     const { data: connections, error: connError } = await supabaseAdmin
       .from('calendar_connections')
       .select('*')
-      .eq('user_id', userId)
-      .eq('sync_enabled', true);
+      .eq('user_id', userId);
 
     if (connError) {
       throw connError;
@@ -966,10 +1083,9 @@ router.post(
         syncedCount++;
         meetingsCreated += result.created;
         meetingsUpdated += result.updated;
+        trackSync(connection as CalendarConnection, 'app', result);
       } catch (syncError) {
-        console.error(`[Calendar] Sync failed for connection ${connection.id}:`, syncError);
-        // The response is still 200 ("synced: 0"), so this is the only signal. invalid_grant = the user's refresh token is dead.
-        reportAlert('calendar_sync_failed', /refresh token|expired/i.test(syncError instanceof Error ? syncError.message : '') ? 'TOKEN_REFRESH_FAILED' : 'SYNC_ERROR', { provider: (connection as { provider?: string }).provider });
+        await handleSyncFailure(connection as CalendarConnection, syncError, 'app');
       }
     }
 
@@ -989,15 +1105,56 @@ function reportMeetingWriteFailure(provider: string, code: string | undefined): 
   reportAlert('calendar_sync_failed', 'MEETING_WRITE_FAILED', { provider, code });
 }
 
-const syncsInFlight = new Map<string, Promise<{ created: number; updated: number }>>();
+/** Meetings change during the day; opening the app should not ask the provider every time. */
+const STALE_AFTER_MS = 10 * 60_000;
+/** A slow provider must not hold up the list: the read goes on and the next request shows it. */
+const REFRESH_WAIT_MS = 4_000;
+const lastAttempt = new Map<string, number>();
+
+/** Reads the person's calendars that were not read in the last ten minutes. Never throws. */
+async function refreshStaleConnections(userId: string): Promise<void> {
+  const { data, error } = await supabaseAdmin.from('calendar_connections').select('*').eq('user_id', userId);
+  if (error || !data) return;
+  const now = Date.now();
+  const recent = (at: string | number | null | undefined) => !!at && now - new Date(at).getTime() < STALE_AFTER_MS;
+  const stale = (data as CalendarConnection[]).filter((c) => !recent(c.last_synced_at) && !recent(lastAttempt.get(c.id)));
+  if (!stale.length) return;
+  if (lastAttempt.size > 10_000) lastAttempt.clear();
+  const reads = stale.map((c) => {
+    lastAttempt.set(c.id, now);
+    return syncCalendarConnection(c).then(
+      (r) => { if (r.created || r.removed || r.scheduled) trackSync(c, 'app_open', r); },
+      (e) => handleSyncFailure(c, e, 'app_open'),
+    );
+  });
+  let timer: NodeJS.Timeout | undefined;
+  await Promise.race([Promise.all(reads), new Promise<void>((r) => { timer = setTimeout(r, REFRESH_WAIT_MS); })]);
+  clearTimeout(timer);
+}
+
+/** A calendar that could not be read. When only the person can fix it, the connection is marked so the apps say so. Never throws. */
+async function handleSyncFailure(connection: CalendarConnection, err: unknown, trigger: SyncTrigger): Promise<void> {
+  console.error(`[Calendar] Sync failed for connection ${connection.id}:`, err);
+  const { provider } = connection;
+  if (!needsReconnect(err)) {
+    reportAlert('calendar_sync_failed', 'SYNC_ERROR', { provider, trigger });
+    void trackBotStep('calendar_step', 'sync_failed', connection.user_id, { provider, trigger });
+    return;
+  }
+  if (!connection.sync_enabled) return; // already marked and reported
+  reportAlert('calendar_sync_failed', 'RECONNECT_NEEDED', { provider, trigger });
+  void trackBotStep('calendar_step', 'reconnect_needed', connection.user_id, { provider, trigger });
+  const { error } = await supabaseAdmin.from('calendar_connections').update({ sync_enabled: false }).eq('id', connection.id);
+  if (error) console.error('[Calendar] Could not mark a broken connection:', error.code);
+}
+
+const syncsInFlight = new Map<string, Promise<SyncCounts>>();
 
 /**
  * Sync a single calendar connection (routes to appropriate provider). One run per connection at a time: the app can ask
  * for a sync while the first import is still running, and both would insert the same events.
  */
-function syncCalendarConnection(
-  connection: CalendarConnection
-): Promise<{ created: number; updated: number }> {
+function syncCalendarConnection(connection: CalendarConnection): Promise<SyncCounts> {
   let run = syncsInFlight.get(connection.id);
   if (!run) {
     const sync = connection.provider === 'microsoft' ? syncMicrosoftCalendarConnection : syncGoogleCalendarConnection;
@@ -1007,249 +1164,244 @@ function syncCalendarConnection(
   return run;
 }
 
-/**
- * Sync a Google calendar connection
- */
-async function syncGoogleCalendarConnection(
-  connection: CalendarConnection
-): Promise<{ created: number; updated: number }> {
-  let accessToken = decryptToken(connection.access_token);
-  let connectionUpdates: Partial<CalendarConnection> = {};
-
-  // Check if token needs refresh
-  if (new Date(connection.token_expires_at) < new Date()) {
-    if (!connection.refresh_token) {
-      throw new Error('Token expired and no refresh token available');
-    }
-
-    const refreshToken = decryptToken(connection.refresh_token);
-    const newTokens = await GoogleCalendarService.refreshToken(refreshToken);
-
-    accessToken = newTokens.access_token;
-    connectionUpdates = {
-      access_token: encryptToken(newTokens.access_token),
-      token_expires_at: new Date(Date.now() + newTokens.expires_in * 1000).toISOString(),
-    };
-  }
-
-  // Fetch events (next 14 days)
-  const events = await GoogleCalendarService.getUpcomingEvents(accessToken, 14);
-
-  let created = 0;
-  let updated = 0;
-
-  // Process events
-  for (const event of events) {
-    const joinUrl = extractMeetingUrl(event);
-
-    // Skip events without video meeting URLs
-    if (!joinUrl) continue;
-
-    const platform = detectPlatformFromUrl(joinUrl);
-    const scheduledStart = event.start.dateTime || event.start.date;
-    const scheduledEnd = event.end?.dateTime || event.end?.date;
-
-    if (!scheduledStart) continue;
-
-    // Check if meeting already exists
-    const { data: existing } = await supabaseAdmin
-      .from('meetings')
-      .select('id, calendar_event_etag')
-      .eq('user_id', connection.user_id)
-      .eq('calendar_event_id', event.id)
-      .limit(1)
-      .maybeSingle();
-
-    // Generate a generic title based on platform and date/time
-    // We do NOT store Google Calendar event titles to ensure data segregation
-    // per Google's OAuth verification requirements
-    const meetingDate = new Date(scheduledStart);
-    const genericTitle = `${platform.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Meeting - ${meetingDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
-
-    if (existing) {
-      // Update if etag changed
-      if (existing.calendar_event_etag !== event.etag) {
-        await supabaseAdmin
-          .from('meetings')
-          .update({
-            // Use generic title, NOT Google Calendar title (data segregation)
-            title: genericTitle,
-            // Do NOT store description from Google Calendar
-            description: null,
-            platform,
-            join_url: joinUrl,
-            scheduled_start: scheduledStart,
-            scheduled_end: scheduledEnd || null,
-            timezone: event.start.timeZone || 'UTC',
-            calendar_event_etag: event.etag,
-          })
-          .eq('id', existing.id);
-        updated++;
-      }
-    } else {
-      // Create new meeting
-      const { error: insertError } = await supabaseAdmin.from('meetings').insert({
-        user_id: connection.user_id,
-        source: 'calendar',
-        calendar_connection_id: connection.id,
-        calendar_event_id: event.id,
-        calendar_event_etag: event.etag,
-        // Use generic title, NOT Google Calendar title (data segregation)
-        title: genericTitle,
-        // Do NOT store description from Google Calendar
-        description: null,
-        platform,
-        join_url: joinUrl,
-        scheduled_start: scheduledStart,
-        scheduled_end: scheduledEnd || null,
-        timezone: event.start.timeZone || 'UTC',
-        auto_join: false,
-        status: 'scheduled',
-      });
-      if (insertError) reportMeetingWriteFailure(connection.provider, insertError.code);
-      else created++;
-    }
-  }
-
-  // Update connection with sync timestamp and any token updates
-  await supabaseAdmin
-    .from('calendar_connections')
-    .update({
-      ...connectionUpdates,
-      last_synced_at: new Date().toISOString(),
-    })
-    .eq('id', connection.id);
-
-  console.log(
-    `[Calendar] Synced Google connection ${connection.id}: ${created} created, ${updated} updated`
-  );
-
-  return { created, updated };
+/** One video meeting read from a provider, reduced to what we may store (no title, no description: data segregation). */
+interface ImportedEvent {
+  id: string;
+  etag: string | undefined;
+  joinUrl: string;
+  platform: MeetingPlatform;
+  start: string;
+  end: string | null;
+  timezone: string;
 }
 
+export interface SyncCounts {
+  created: number;
+  updated: number;
+  /** New or moved meetings the bot was queued for. */
+  scheduled: number;
+  /** Upcoming meetings that are no longer in the calendar (cancelled, deleted, link removed). */
+  removed: number;
+  events: number;
+}
+
+/** Providers return at most this many events per read; a full page may be cut short, so nothing is removed after one. */
+const EVENT_PAGE_LIMIT = 100;
+const SYNC_DAYS = 14;
+
+const genericTitle = (platform: string, start: string) =>
+  `${platform.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Meeting - ${new Date(start).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+
 /**
- * Sync a Microsoft calendar connection
+ * Writes the provider's upcoming video meetings for one connection: inserts new ones (queued for the bot when the connection
+ * has auto-join on), updates changed ones (and moves a queued bot with the meeting), and removes upcoming meetings that left the
+ * calendar. Meeting titles/descriptions are never stored (see the policy at the top of this file).
  */
-async function syncMicrosoftCalendarConnection(
-  connection: CalendarConnection
-): Promise<{ created: number; updated: number }> {
-  let accessToken = decryptToken(connection.access_token);
-  let connectionUpdates: Partial<CalendarConnection> = {};
+async function importEvents(connection: CalendarConnection, events: ImportedEvent[], complete: boolean): Promise<SyncCounts> {
+  const counts: SyncCounts = { created: 0, updated: 0, scheduled: 0, removed: 0, events: events.length };
+  const autoJoin = connection.auto_join === true;
 
-  // Check if token needs refresh
-  if (new Date(connection.token_expires_at) < new Date()) {
-    if (!connection.refresh_token) {
-      throw new Error('Token expired and no refresh token available');
-    }
-
-    const refreshToken = decryptToken(connection.refresh_token);
-    const newTokens = await MicrosoftCalendarService.refreshToken(refreshToken);
-
-    accessToken = newTokens.access_token;
-    connectionUpdates = {
-      access_token: encryptToken(newTokens.access_token),
-      token_expires_at: new Date(Date.now() + newTokens.expires_in * 1000).toISOString(),
-    };
-
-    // Microsoft may return a new refresh token
-    if (newTokens.refresh_token) {
-      connectionUpdates.refresh_token = encryptToken(newTokens.refresh_token);
-    }
-  }
-
-  // Fetch events (next 14 days)
-  const events = await MicrosoftCalendarService.getUpcomingEvents(accessToken, 14);
-
-  let created = 0;
-  let updated = 0;
-
-  // Process events
-  for (const event of events) {
-    const joinUrl = extractMicrosoftMeetingUrl(event);
-
-    // Skip events without video meeting URLs
-    if (!joinUrl) continue;
-
-    const platform = detectMicrosoftPlatformFromUrl(joinUrl);
-    const scheduledStart = event.start.dateTime;
-    const scheduledEnd = event.end?.dateTime;
-
-    if (!scheduledStart) continue;
-
-    // Check if meeting already exists (use changeKey as etag equivalent)
+  for (const ev of events) {
     const { data: existing } = await supabaseAdmin
       .from('meetings')
-      .select('id, calendar_event_etag')
+      .select('id, calendar_event_etag, auto_join, status, scheduled_start, join_offset_minutes')
       .eq('user_id', connection.user_id)
-      .eq('calendar_event_id', event.id)
+      .eq('calendar_event_id', ev.id)
       .limit(1)
       .maybeSingle();
-
-    // Generate a generic title based on platform and date/time
-    // We do NOT store Microsoft Calendar event subjects to ensure data segregation
-    // This is applied consistently across all calendar providers
-    const meetingDate = new Date(scheduledStart);
-    const genericTitle = `${platform.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())} Meeting - ${meetingDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+    const fields = {
+      // Generic title, NOT the calendar's (data segregation); never the description.
+      title: genericTitle(ev.platform, ev.start),
+      description: null,
+      platform: ev.platform,
+      join_url: ev.joinUrl,
+      scheduled_start: ev.start,
+      scheduled_end: ev.end,
+      timezone: ev.timezone,
+      calendar_event_etag: ev.etag,
+    };
 
     if (existing) {
-      // Update if changeKey changed
-      if (existing.calendar_event_etag !== event.changeKey) {
-        await supabaseAdmin
-          .from('meetings')
-          .update({
-            // Use generic title, NOT Microsoft Calendar subject (data segregation)
-            title: genericTitle,
-            // Do NOT store description from Microsoft Calendar
-            description: null,
-            platform,
-            join_url: joinUrl,
-            scheduled_start: scheduledStart,
-            scheduled_end: scheduledEnd || null,
-            timezone: event.start.timeZone || 'UTC',
-            calendar_event_etag: event.changeKey,
-          })
-          .eq('id', existing.id);
-        updated++;
+      if (existing.calendar_event_etag === ev.etag) continue;
+      const moved = new Date(existing.scheduled_start).getTime() !== new Date(ev.start).getTime();
+      await supabaseAdmin.from('meetings').update(fields).eq('id', existing.id);
+      counts.updated++;
+      // A bot already sent to Recall (status still bot_queued for the ~2 s before the worker records it) is never sent twice.
+      if (moved && existing.auto_join && existing.status === 'bot_queued' && !(await hasBotBeenSent(existing.id))) {
+        await cancelScheduledBot(existing.id);
+        if (botCanStillJoin(ev.start, ev.end)) {
+          if (await queueCalendarBot(existing.id, connection.user_id, ev.start, existing.join_offset_minutes, 'moved')) counts.scheduled++;
+        } else {
+          await supabaseAdmin.from('meetings').update({ status: 'scheduled', auto_join: false }).eq('id', existing.id);
+        }
       }
-    } else {
-      // Create new meeting
-      const { error: insertError } = await supabaseAdmin.from('meetings').insert({
+      continue;
+    }
+
+    const queue = autoJoin && botCanStillJoin(ev.start, ev.end);
+    const { data: inserted, error: insertError } = await supabaseAdmin
+      .from('meetings')
+      .insert({
+        ...fields,
         user_id: connection.user_id,
         source: 'calendar',
         calendar_connection_id: connection.id,
-        calendar_event_id: event.id,
-        calendar_event_etag: event.changeKey,
-        // Use generic title, NOT Microsoft Calendar subject (data segregation)
-        title: genericTitle,
-        // Do NOT store description from Microsoft Calendar
-        description: null,
-        platform,
-        join_url: joinUrl,
-        scheduled_start: scheduledStart,
-        scheduled_end: scheduledEnd || null,
-        timezone: event.start.timeZone || 'UTC',
-        auto_join: false,
-        status: 'scheduled',
-      });
-      if (insertError) reportMeetingWriteFailure(connection.provider, insertError.code);
-      else created++;
+        calendar_event_id: ev.id,
+        auto_join: queue,
+        status: queue ? 'bot_queued' : 'scheduled',
+      })
+      .select('id, join_offset_minutes')
+      .single();
+    if (insertError || !inserted) {
+      reportMeetingWriteFailure(connection.provider, insertError?.code);
+      continue;
     }
+    counts.created++;
+    if (queue && await queueCalendarBot(inserted.id, connection.user_id, ev.start, inserted.join_offset_minutes, 'sync')) counts.scheduled++;
   }
 
-  // Update connection with sync timestamp and any token updates
+  // Upcoming meetings that are no longer in the calendar: cancelled or deleted there, or their link was removed. Only after a
+  // read that cannot have been cut short, and only meetings that have not started and have no bot in them.
+  if (complete) {
+    const keep = new Set(events.map((e) => e.id));
+    const now = new Date();
+    const { data: upcoming } = await supabaseAdmin
+      .from('meetings')
+      .select('id, calendar_event_id')
+      .eq('calendar_connection_id', connection.id)
+      .in('status', ['scheduled', 'bot_queued'])
+      .gte('scheduled_start', now.toISOString())
+      .lte('scheduled_start', new Date(now.getTime() + SYNC_DAYS * 86_400_000).toISOString())
+      .limit(500);
+    for (const m of (upcoming ?? []) as Array<{ id: string; calendar_event_id: string | null }>) {
+      if (m.calendar_event_id && keep.has(m.calendar_event_id)) continue;
+      await cancelScheduledBot(m.id);
+      const { error } = await supabaseAdmin.from('meetings').delete().eq('id', m.id).in('status', ['scheduled', 'bot_queued']);
+      if (!error) counts.removed++;
+    }
+  }
+  return counts;
+}
+
+/** Token refresh shared by both providers. Returns the access token to use and the columns to save. */
+async function freshAccessToken(
+  connection: CalendarConnection,
+  refresh: (refreshToken: string) => Promise<{ access_token: string; expires_in: number; refresh_token?: string }>,
+): Promise<{ accessToken: string; updates: Partial<CalendarConnection> }> {
+  const accessToken = decryptToken(connection.access_token);
+  // A minute early, so a token that expires during the read is not used.
+  if (new Date(connection.token_expires_at).getTime() - 60_000 > Date.now()) return { accessToken, updates: {} };
+  if (!connection.refresh_token) throw new ReconnectNeededError('Token expired and no refresh token available');
+  const t = await refresh(decryptToken(connection.refresh_token));
+  const updates: Partial<CalendarConnection> = {
+    access_token: encryptToken(t.access_token),
+    token_expires_at: new Date(Date.now() + t.expires_in * 1000).toISOString(),
+  };
+  if (t.refresh_token) updates.refresh_token = encryptToken(t.refresh_token);
+  return { accessToken: t.access_token, updates };
+}
+
+async function finishSync(connection: CalendarConnection, updates: Partial<CalendarConnection>, counts: SyncCounts): Promise<SyncCounts> {
   await supabaseAdmin
     .from('calendar_connections')
-    .update({
-      ...connectionUpdates,
-      last_synced_at: new Date().toISOString(),
-    })
+    .update({ ...updates, sync_enabled: true, last_synced_at: new Date().toISOString() })
     .eq('id', connection.id);
-
   console.log(
-    `[Calendar] Synced Microsoft connection ${connection.id}: ${created} created, ${updated} updated`
+    `[Calendar] Synced ${connection.provider} connection ${connection.id}: ${counts.events} events, ${counts.created} created, ` +
+      `${counts.updated} updated, ${counts.scheduled} bots queued, ${counts.removed} removed`
   );
+  return counts;
+}
 
-  return { created, updated };
+/** Sync a Google calendar connection (primary calendar, next 14 days). */
+async function syncGoogleCalendarConnection(connection: CalendarConnection): Promise<SyncCounts> {
+  const { accessToken, updates } = await freshAccessToken(connection, (r) => GoogleCalendarService.refreshToken(r));
+  const raw = await GoogleCalendarService.getUpcomingEvents(accessToken, SYNC_DAYS);
+  const events: ImportedEvent[] = [];
+  for (const event of raw) {
+    const joinUrl = extractMeetingUrl(event);
+    const start = event.start?.dateTime || event.start?.date;
+    if (!joinUrl || !start) continue;
+    events.push({
+      id: event.id,
+      etag: event.etag,
+      joinUrl,
+      platform: detectPlatformFromUrl(joinUrl),
+      start,
+      end: event.end?.dateTime || event.end?.date || null,
+      timezone: event.start.timeZone || 'UTC',
+    });
+  }
+  return finishSync(connection, updates, await importEvents(connection, events, raw.length < EVENT_PAGE_LIMIT));
+}
+
+/** Graph returns UTC times without a zone suffix (Prefer: outlook.timezone="UTC"); store them unambiguously. */
+export const asUtc = (t: string): string => (/(Z|[+-]\d\d:?\d\d)$/.test(t) ? t : `${t}Z`);
+
+/** Sync a Microsoft calendar connection (default calendar view, next 14 days). */
+async function syncMicrosoftCalendarConnection(connection: CalendarConnection): Promise<SyncCounts> {
+  const { accessToken, updates } = await freshAccessToken(connection, (r) => MicrosoftCalendarService.refreshToken(r));
+  const raw = await MicrosoftCalendarService.getUpcomingEvents(accessToken, SYNC_DAYS);
+  const events: ImportedEvent[] = [];
+  for (const event of raw) {
+    if (event.isCancelled) continue;
+    const joinUrl = extractMicrosoftMeetingUrl(event);
+    const start = event.start?.dateTime;
+    if (!joinUrl || !start) continue;
+    events.push({
+      id: event.id,
+      etag: event.changeKey,
+      joinUrl,
+      platform: detectMicrosoftPlatformFromUrl(joinUrl),
+      start: asUtc(start),
+      end: event.end?.dateTime ? asUtc(event.end.dateTime) : null,
+      timezone: event.start.timeZone || 'UTC',
+    });
+  }
+  return finishSync(connection, updates, await importEvents(connection, events, raw.length < EVENT_PAGE_LIMIT));
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Background sync. Calendars used to be read only while the app was open, so a meeting added later never got a bot unless the
+// person happened to open the app before it. Every connection that can be read is now read on a timer.
+
+const CALENDAR_SYNC_LOOP = 'CalendarSync';
+export const CALENDAR_SYNC_INTERVAL_MS = 15 * 60_000;
+let calendarSyncTimer: NodeJS.Timeout | null = null;
+
+/** One pass: reads every readable connection not read in the last ten minutes, then runs the missed-bot outcome check. */
+export async function runCalendarSyncPass(): Promise<{ synced: number; failed: number }> {
+  const { data, error } = await supabaseAdmin.from('calendar_connections').select('*').eq('sync_enabled', true).limit(1000);
+  if (error) {
+    console.error('[CalendarSync] scan failed:', error.message);
+    reportLoopScanError(CALENDAR_SYNC_LOOP);
+    return { synced: 0, failed: 0 };
+  }
+  const now = Date.now();
+  let synced = 0;
+  let failed = 0;
+  for (const c of (data ?? []) as CalendarConnection[]) {
+    if (c.last_synced_at && now - new Date(c.last_synced_at).getTime() < STALE_AFTER_MS) continue;
+    try {
+      const counts = await syncCalendarConnection(c);
+      synced++;
+      if (counts.created || counts.removed || counts.scheduled) trackSync(c, 'background', counts);
+    } catch (e) {
+      failed++;
+      await handleSyncFailure(c, e, 'background');
+    }
+  }
+  await reportMissedCalendarBots();
+  return { synced, failed };
+}
+
+export function startCalendarSyncLoop(): void {
+  if (calendarSyncTimer) return;
+  registerLoop(CALENDAR_SYNC_LOOP, CALENDAR_SYNC_INTERVAL_MS);
+  setTimeout(() => { void runLoopPass(CALENDAR_SYNC_LOOP, runCalendarSyncPass); }, 120_000).unref?.();
+  calendarSyncTimer = setInterval(() => { void runLoopPass(CALENDAR_SYNC_LOOP, runCalendarSyncPass); }, CALENDAR_SYNC_INTERVAL_MS);
+  calendarSyncTimer.unref?.();
+  console.log(`[CalendarSync] started (interval ${CALENDAR_SYNC_INTERVAL_MS / 60_000} min)`);
 }
 
 export default router;

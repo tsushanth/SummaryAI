@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Jokia šio telefono programa negali atidaryti šios nuorodos.</string>
+    <string name="tap_help_unavailable">Pagalbos puslapiai dar nepasiekiami. Bakstelėkite Siųsti atsiliepimą ir klauskite mūsų bet ko.</string>
+    <string name="tap_feedback_unavailable">Atsiliepimų formos dabar atidaryti nepavyksta. Bandykite vėliau.</string>
+    <string name="tap_subscription_page_unavailable">Nepavyko atidaryti Google Play. Prenumeratą tvarkykite programoje Play Store.</string>
+    <string name="tap_mic_blocked">Mikrofono prieiga išjungta programai Meeting Mind. Norėdami įrašyti, leiskite ją Nustatymuose.</string>
+    <string name="tap_no_file_picker">Jokia šio telefono programa negali pasirinkti failo.</string>
+    <string name="tap_playback_failed">Nepavyko paleisti garso įrašo. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="tap_recordings_load_failed">Nepavyko įkelti jūsų įrašų</string>
+    <string name="tap_todos_load_failed">Nepavyko įkelti jūsų užduočių</string>
+    <string name="tap_search_failed">Dabar paieška neveikia</string>
+    <string name="tap_load_failed_hint">Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="tap_finish_recording_first">Pirmiausia baikite dabartinį įrašą, tada bandykite įkelti dar kartą.</string>
+    <string name="tap_favorite_failed">Nepavyko atnaujinti mėgstamiausių. Patikrinkite ryšį ir bandykite dar kartą.</string>
+</resources>

@@ -15,6 +15,8 @@ const db = {
   upsertError: null as null | { code: string },
   meetingError: null as null | { code: string },
   inserted: [] as any[],
+  upserted: [] as any[],
+  existingAutoJoin: undefined as undefined | boolean,
   connectionUpdates: [] as Array<{ id: unknown; values: any }>,
 };
 vi.mock('../src/lib/supabase.js', () => ({
@@ -34,13 +36,22 @@ vi.mock('../src/lib/supabase.js', () => ({
         }),
       });
       q.limit = () => q;
+      q.in = () => q; q.gte = () => q; q.lte = () => q;
       q.single = async () => {
         if (table === 'oauth_states') return db.state ? { data: db.state, error: null } : { data: null, error: { code: 'PGRST116' } };
         return { data: null, error: { code: 'PGRST116' } };
       };
-      q.maybeSingle = async () => ({ data: table === 'oauth_states' ? db.state : null, error: null });
-      q.upsert = () => ({ select: () => ({ single: async () => (db.upsertError ? { data: null, error: db.upsertError } : { data: { id: 'conn-1' }, error: null }) }) });
-      q.insert = async (row: any) => { if (!db.meetingError) db.inserted.push(row); return { error: db.meetingError }; };
+      q.maybeSingle = async () => {
+        if (table === 'oauth_states') return { data: db.state, error: null };
+        if (table === 'calendar_connections') return { data: db.existingAutoJoin === undefined ? null : { auto_join: db.existingAutoJoin }, error: null };
+        return { data: null, error: null };
+      };
+      q.upsert = (row: any) => { db.upserted.push(row); return { select: () => ({ single: async () => (db.upsertError ? { data: null, error: db.upsertError } : { data: { id: 'conn-1' }, error: null }) }) }; };
+      q.insert = (row: any) => {
+        if (!db.meetingError) db.inserted.push(row);
+        const result = db.meetingError ? { data: null, error: db.meetingError } : { data: { id: `m${db.inserted.length}`, join_offset_minutes: 1 }, error: null };
+        return Object.assign(Promise.resolve({ error: db.meetingError }), { select: () => ({ single: async () => result }) });
+      };
       q.update = (v: any) => { update = v; return q; };
       return q;
     },
@@ -52,7 +63,8 @@ const google = {
   getUserInfo: vi.fn(),
   getUpcomingEvents: vi.fn(),
 };
-vi.mock('../src/services/googleCalendarService.js', () => ({
+vi.mock('../src/services/googleCalendarService.js', async (orig) => ({
+  calendarWasGranted: ((await orig()) as any).calendarWasGranted,
   GoogleCalendarService: google,
   generateOAuthState: () => 's',
   parseOAuthState: (s: string) => (s === 'garbage' ? null : { userId: 'u', client: s.match(/^(web|app)-/)?.[1] }),
@@ -64,6 +76,10 @@ vi.mock('../src/services/microsoftCalendarService.js', () => ({
   extractMicrosoftMeetingUrl: () => null,
   detectMicrosoftPlatformFromUrl: () => 'teams',
 }));
+const scheduler = { scheduleBotJoin: vi.fn(), cancelScheduledBot: vi.fn(), hasBotBeenSent: vi.fn(async () => false) };
+vi.mock('../src/services/botSchedulerService.js', () => scheduler);
+const steps: Array<{ name: string; step: string; props: any }> = [];
+vi.mock('../src/services/botEvents.js', () => ({ trackBotStep: async (name: string, step: string, _u: string, props: any = {}) => { steps.push({ name, step, props }); } }));
 vi.mock('../src/services/encryptionService.js', () => ({ encryptToken: (v: string) => `enc:${v}`, decryptToken: (v: string) => v }));
 vi.mock('../src/config/index.js', () => ({ config: { NODE_ENV: 'test' } }));
 
@@ -88,7 +104,10 @@ const validState = () => { db.state = { user_id: 'u', expires_at: new Date(Date.
 
 beforeEach(() => {
   alerts.length = 0;
-  Object.assign(db, { state: null, upsertError: null, meetingError: null });
+  Object.assign(db, { state: null, upsertError: null, meetingError: null, existingAutoJoin: undefined });
+  db.upserted.length = 0; steps.length = 0;
+  scheduler.scheduleBotJoin.mockReset().mockResolvedValue('job');
+  scheduler.cancelScheduledBot.mockReset().mockResolvedValue(undefined);
   db.inserted.length = 0; db.connectionUpdates.length = 0;
   google.exchangeCode.mockReset().mockResolvedValue({ access_token: 'a', refresh_token: 'r', expires_in: 3600 });
   google.getUserInfo.mockReset().mockResolvedValue({ id: 'g', email: 'person@example.com' });
@@ -108,10 +127,25 @@ describe('every calendar callback failure is reported with a reason', () => {
       expect(only().ctx.provider_error).toMatch(/^access_denied( AADSTS65004)?$/);
       expect(JSON.stringify(only().ctx)).not.toContain('@');
     });
+    it(`${provider}: a bare visit cannot signal a failed sign-in to the app or opener`, async () => {
+      for (const ua of [ANDROID, DESKTOP]) {
+        const r = await callback('', provider, ua);
+        expect(r.location).toBeNull();
+        expect(r.body).toContain('Start a new calendar connection');
+        expect(r.body).not.toContain('postMessage');
+      }
+      expect(alerts).toHaveLength(0);
+    });
+    it(`${provider}: incomplete returns still report which parameter is missing without its value`, async () => {
+      for (const [query, reason] of [['state=abc', 'MISSING_CODE'], ['code=c', 'MISSING_STATE'], ['code=&state=', 'MISSING_PARAMS']] as const) {
+        alerts.length = 0;
+        const r = await callback(query, provider, DESKTOP);
+        expect(r.body).toContain('connect your calendar again');
+        expect(only()).toMatchObject({ code: `${P}_${reason}`, throttle: undefined });
+        expect(only().ctx).toEqual({ provider, reason });
+      }
+    });
     it(`${provider}: junk requests are reported but throttled`, async () => {
-      await callback('', provider);
-      expect(only()).toMatchObject({ code: `${P}_MISSING_PARAMS`, throttle: undefined });
-      alerts.length = 0;
       await callback('code=c&state=garbage', provider);
       expect(only()).toMatchObject({ code: `${P}_STATE_UNREADABLE`, throttle: undefined });
       alerts.length = 0;
@@ -154,6 +188,23 @@ describe('every calendar callback failure is reported with a reason', () => {
   });
 });
 
+describe('consent without the calendar box', () => {
+  const PROFILE = 'openid https://www.googleapis.com/auth/userinfo.email';
+  it('is not saved as connected: the person is told that access was not given', async () => {
+    validState();
+    google.exchangeCode.mockResolvedValue({ access_token: 'a', expires_in: 3600, scope: PROFILE });
+    const r = await callback('code=c&state=abc');
+    expect(r.location).toBe('summaryai://calendar/error?message=access_denied');
+    expect(only()).toMatchObject({ code: 'GOOGLE_CALENDAR_NOT_GRANTED' });
+    expect(google.getUpcomingEvents).not.toHaveBeenCalled();
+  });
+  it('either calendar permission is enough', async () => {
+    validState();
+    google.exchangeCode.mockResolvedValue({ access_token: 'a', expires_in: 3600, scope: `${PROFILE} https://www.googleapis.com/auth/calendar.events.readonly` });
+    expect((await callback('code=c&state=abc')).location).toContain('calendar/connected');
+  });
+});
+
 describe('a successful connection', () => {
   it('imports meetings under the saved connection id (it used an empty id, so nothing was imported)', async () => {
     validState();
@@ -162,6 +213,30 @@ describe('a successful connection', () => {
     expect(db.inserted).toMatchObject([{ calendar_connection_id: 'conn-1', source: 'calendar' }]);
     expect(db.connectionUpdates.map((u) => u.id)).toEqual(['conn-1']);
     expect(alerts).toEqual([]);
+  });
+  it('a NEW connection records every upcoming meeting: auto-join saved on, the meeting queued for the bot', async () => {
+    validState();
+    await callback('code=c&state=abc');
+    expect(db.upserted[0]).toMatchObject({ auto_join: true });
+    expect(db.inserted).toMatchObject([{ auto_join: true, status: 'bot_queued' }]);
+    expect(scheduler.scheduleBotJoin).toHaveBeenCalledWith('m1', 'u', '2027-01-01T10:00:00Z', 1);
+    expect(steps.map((s) => s.step)).toEqual(expect.arrayContaining(['connected', 'bot_scheduled', 'sync_ok']));
+    expect(steps.find((s) => s.step === 'sync_ok')!.props).toMatchObject({ trigger: 'initial', created: 1, scheduled: 1 });
+  });
+  it('connecting AGAIN keeps an earlier "off": no bot is queued', async () => {
+    db.existingAutoJoin = false;
+    validState();
+    await callback('code=c&state=abc');
+    expect(db.upserted[0]).toMatchObject({ auto_join: false });
+    expect(db.inserted).toMatchObject([{ auto_join: false, status: 'scheduled' }]);
+    expect(scheduler.scheduleBotJoin).not.toHaveBeenCalled();
+  });
+  it('a meeting that already ended is imported but never gets a bot', async () => {
+    google.getUpcomingEvents.mockResolvedValue([{ id: 'e1', etag: '1', start: { dateTime: '2020-01-01T10:00:00Z' }, end: { dateTime: '2020-01-01T11:00:00Z' } }]);
+    validState();
+    await callback('code=c&state=abc');
+    expect(db.inserted).toMatchObject([{ auto_join: false, status: 'scheduled' }]);
+    expect(scheduler.scheduleBotJoin).not.toHaveBeenCalled();
   });
   it('runs one sync per connection at a time, so an event is not imported twice', async () => {
     let release!: (events: unknown[]) => void;

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">העלאת קובץ אודיו או וידאו</string>
+    <string name="upload_file_too_big">הקובץ ארוך מדי או גדול מדי. קבצים יכולים להיות עד %1$d שעות ו-2GB.</string>
+    <string name="upload_file_unreadable">בקובץ הזה אין שמע שאפשר לקרוא. יש לבחור קובץ אחר.</string>
+    <string name="upload_file_no_space">אין מספיק מקום פנוי בטלפון הזה כדי להכין את הקובץ.</string>
+</resources>

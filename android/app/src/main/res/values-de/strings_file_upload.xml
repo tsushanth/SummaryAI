@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Audio- oder Videodatei hochladen</string>
+    <string name="upload_file_too_big">Diese Datei ist zu lang oder zu groß. Dateien dürfen bis zu %1$d Stunden lang und 2 GB groß sein.</string>
+    <string name="upload_file_unreadable">Diese Datei enthält keinen lesbaren Ton. Bitte wähle eine andere Datei.</string>
+    <string name="upload_file_no_space">Auf diesem Telefon ist nicht genug freier Speicher, um diese Datei vorzubereiten.</string>
+</resources>

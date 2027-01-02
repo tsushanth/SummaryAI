@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Lataa ääni- tai videotiedosto</string>
+    <string name="upload_file_too_big">Tämä tiedosto on liian pitkä tai liian suuri. Tiedostot voivat olla enintään %1$d tuntia ja 2 Gt.</string>
+    <string name="upload_file_unreadable">Tiedostossa ei ole luettavaa ääntä. Valitse toinen tiedosto.</string>
+    <string name="upload_file_no_space">Puhelimessa ei ole tarpeeksi vapaata tilaa tämän tiedoston valmisteluun.</string>
+</resources>

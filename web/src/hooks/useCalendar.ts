@@ -7,6 +7,7 @@ import {
   connectCalendar,
   disconnectCalendar,
   syncCalendars,
+  setCalendarAutoJoin,
 } from '@/lib/api/calendar';
 import { openCalendarSignIn } from '@/lib/calendarConnect';
 import type { CalendarProvider } from '@/types/api';
@@ -198,4 +199,23 @@ export function useSyncCalendars() {
     sync,
     isSyncing,
   };
+}
+
+/** The per-calendar auto-join switch. The server answers with the updated list, which replaces the cached one. */
+export function useCalendarAutoJoin() {
+  const [isToggling, setIsToggling] = useState(false);
+  const { refresh } = useCalendarConnections();
+  const toggle = useCallback(
+    async (provider: CalendarProvider, on: boolean) => {
+      setIsToggling(true);
+      try {
+        const updated = await setCalendarAutoJoin(provider, on);
+        await refresh(updated, { revalidate: false });
+      } finally {
+        setIsToggling(false);
+      }
+    },
+    [refresh]
+  );
+  return { toggle, isToggling };
 }

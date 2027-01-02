@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Իմ համարը</string>
+    <string name="phone_own_title">Ձեր սեփական համարը հեռախոսային գործակալով</string>
+    <string name="phone_own_intro">Ստացեք համար ԱՄՆ-ում կամ Կանադայում: Նկարագրեք՝ ինչ եք ուզում, ձեր բառերով, և գործակալը կպատասխանի զանգերին: Յուրաքանչյուր զանգի ամփոփումն ու սղագրությունը կստանաք:</string>
+    <string name="phone_trial_offer">Անվճար փորձաշրջան՝ %1$d օր և %2$d րոպե գործակալի համար: Վճարում պետք չէ:</string>
+    <string name="phone_number_country">Համարի երկիրը</string>
+    <string name="phone_number_area_code">Տարածքի կոդ (ըստ ցանկության)</string>
+    <string name="phone_number_get">Ստանալ իմ համարը</string>
+    <string name="phone_trial_confirm_title">Սկսե՞լ անվճար փորձաշրջանը:</string>
+    <string name="phone_trial_confirm_body">Ձեզ համար հիմա նոր համար է կարգավորվում: Փորձաշրջանը տևում է %1$d օր և ներառում է գործակալի %2$d րոպե: Երբ փորձաշրջանը ավարտվի կամ րոպեները սպառվեն, համարը ազատվում է և չի կարող վերականգնվել:</string>
+    <string name="phone_trial_start">Սկսել փորձաշրջանը</string>
+    <string name="phone_trial_status">Անվճար փորձաշրջան մինչև %1$s: Գործակալի մնացած րոպեներ՝ %2$d</string>
+    <string name="phone_plan_status">Գործակալի մնացած րոպեներ՝ %1$d: Զանգերի մնացած րոպեներ՝ %2$d</string>
+    <string name="phone_plan_includes">Ներառում է %1$d րոպե զանգերի և %2$d րոպե գործակալի համար յուրաքանչյուր վճարման ժամանակահատվածում:</string>
+    <string name="phone_subscribe">Բաժանորդագրվել %1$s-ով</string>
+    <string name="phone_trial_end">Ավարտել փորձաշրջանը</string>
+    <string name="phone_trial_end_title">Ավարտե՞լ անվճար փորձաշրջանը:</string>
+    <string name="phone_trial_end_body">Ձեր համարն ու գործակալը հիմա հեռացվում են: Համարը չի կարող վերականգնվել: Ձեր նախկին զանգերն ու ձայնագրությունները մնում են:</string>
+    <string name="phone_trial_ended">Ձեր անվճար փորձաշրջանն ավարտվել է: Ձեր նախկին զանգերն ու ձայնագրությունները մնում են հավելվածում:</string>
+    <string name="phone_number_removing">Ձեր համարը հեռացվում է:</string>
+    <string name="phone_own_number_label">Ձեր Meeting Mind համարը</string>
+    <string name="phone_number_answers_agent">Ձեր գործակալը պատասխանում է այս համարին արված զանգերին:</string>
+    <string name="phone_number_rings_you">Այս համարին արված զանգերը զնգում են ձեր հեռախոսին:</string>
+    <string name="phone_agent_title">Հեռախոսային գործակալ</string>
+    <string name="phone_agent_prompt_label">Ի՞նչ պետք է անի ձեր գործակալը:</string>
+    <string name="phone_agent_prompt_hint">Օրինակ՝ Ընդունիր հաղորդագրություն և հարցրու զանգողի անունը և հետ զանգելու համարը:</string>
+    <string name="phone_agent_language">Լեզուն, որով խոսում է գործակալը</string>
+    <string name="phone_agent_create">Ստեղծել գործակալ</string>
+    <string name="phone_agent_saving">Ձեր գործակալը կարգավորվում է: Սա կարող է տևել մեկ րոպե կամ ավելի:</string>
+    <string name="phone_agent_delete">Ջնջել գործակալը</string>
+    <string name="phone_agent_delete_title">Ջնջե՞լ այս գործակալը:</string>
+    <string name="phone_agent_delete_body">Ձեր համարին արված զանգերը փոխարենը կզնգան ձեր հեռախոսին:</string>
+    <string name="phone_agent_left_out">Գործակալը խոսում է, հարցեր է տալիս և ընդունում հաղորդագրություններ: Ձեր նկարագրության մյուս կետերը բաց են թողնվել:</string>
+    <string name="phone_agent_results_hint">Ձեր գործակալի պատասխանած զանգերը երևում են Զանգեր ներդիրում՝ սղագրությամբ:</string>
+    <string name="phone_call_answered_by_agent">Պատասխանել է ձեր գործակալը</string>
+    <string name="phone_result_collected">Հավաքված տվյալներ</string>
+    <string name="phone_result_agent">Գործակալ</string>
+    <string name="phone_result_caller">Զանգահարող</string>
+    <string name="phone_error_trial_used">Անվճար փորձաշրջանն արդեն օգտագործվել է:</string>
+    <string name="phone_error_trial_full">Անվճար փորձաշրջանի ազատ տեղ հիմա չկա: Խնդրում ենք ավելի ուշ նորից ստուգել:</string>
+    <string name="phone_error_no_number_found">Այդ տարածքում հասանելի համար չկա: Փորձեք մեկ այլ տարածքի կոդ:</string>
+    <string name="phone_error_number_pending">Ձեր համարը կարգավորվում է: Մեկ րոպե հետո նորից ստուգեք:</string>
+    <string name="phone_error_number_failed">Համարը չհաջողվեց կարգավորել։ Կրկին փորձեք։</string>
+    <string name="phone_error_agent_failed">Գործակալը չհաջողվեց կարգավորել։ Կրկին փորձեք։</string>
+    <string name="phone_error_agent_not_allowed">Այս նկարագրությունը հնարավոր չէ օգտագործել։ Փոխեք այն և կրկին փորձեք։</string>
+    <string name="phone_error_agent_language">Ընտրեք գործակալի համար այլ լեզու։</string>
+    <string name="phone_error_agent_limit">Այս պահին գործակալի հետագա փոփոխություններ հնարավոր չեն։ Փորձեք ավելի ուշ։</string>
+    <string name="phone_error_purchase">Գնումը դեռ չհաջողվեց հաստատել։ Մի քանի րոպեից նորից բացեք այս էկրանը։</string>
+    <string name="phone_error_purchase_in_use">Այդ գնումը պատկանում է մեկ այլ հաշվի։</string>
+</resources>

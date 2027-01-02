@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="weekly_stats_title">ಕಳೆದ 7 ದಿನಗಳು</string>
+    <string name="weekly_stats_meetings">ಮೀಟಿಂಗ್‌ಗಳು</string>
+    <string name="weekly_stats_hours">ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಗಂಟೆಗಳು</string>
+    <string name="weekly_stats_action_items">ಕ್ರಿಯಾ ಅಂಶಗಳು</string>
+</resources>

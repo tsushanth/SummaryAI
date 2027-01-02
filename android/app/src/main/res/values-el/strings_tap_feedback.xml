@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να ανοίξει αυτόν τον σύνδεσμο.</string>
+    <string name="tap_help_unavailable">Οι σελίδες βοήθειας δεν είναι έτοιμες ακόμη. Πατήστε Αποστολή σχολίων για να ρωτήσετε ό,τι θέλετε.</string>
+    <string name="tap_feedback_unavailable">Η φόρμα σχολίων δεν μπορεί να ανοίξει αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="tap_subscription_page_unavailable">Δεν ήταν δυνατό το άνοιγμα του Google Play. Ανοίξτε την εφαρμογή Play Store για να διαχειριστείτε τη συνδρομή σας.</string>
+    <string name="tap_mic_blocked">Η πρόσβαση στο μικρόφωνο είναι απενεργοποιημένη για το Meeting Mind. Επιτρέψτε την στις Ρυθμίσεις για εγγραφή.</string>
+    <string name="tap_no_file_picker">Καμία εφαρμογή σε αυτό το τηλέφωνο δεν μπορεί να επιλέξει αρχείο.</string>
+    <string name="tap_playback_failed">Δεν ήταν δυνατή η αναπαραγωγή του ήχου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="tap_recordings_load_failed">Δεν ήταν δυνατή η φόρτωση των εγγραφών σας</string>
+    <string name="tap_todos_load_failed">Δεν ήταν δυνατή η φόρτωση των ενεργειών σας</string>
+    <string name="tap_search_failed">Δεν ήταν δυνατή η αναζήτηση αυτή τη στιγμή</string>
+    <string name="tap_load_failed_hint">Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="tap_finish_recording_first">Ολοκληρώστε πρώτα την τρέχουσα εγγραφή και μετά δοκιμάστε ξανά τη μεταφόρτωση.</string>
+    <string name="tap_favorite_failed">Δεν ήταν δυνατή η ενημέρωση των αγαπημένων. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+</resources>

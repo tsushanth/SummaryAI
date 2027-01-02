@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">အစည်းအဝေး အနှစ်ချုပ် အဆင်သင့်ဖြစ်ပြီ</string>
+    <string name="summary_push_body">“%1$s”: အနှစ်ချုပ်နှင့် လုပ်ရန်များ ရောက်ပါပြီ။ ဖတ်ရန် တို့ပါ။</string>
+</resources>

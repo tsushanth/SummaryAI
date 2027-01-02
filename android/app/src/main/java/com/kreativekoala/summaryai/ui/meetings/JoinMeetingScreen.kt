@@ -11,7 +11,13 @@ import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.*
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,6 +29,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.kreativekoala.summaryai.R
+import com.kreativekoala.summaryai.ui.botplan.BotPlanSection
+import com.kreativekoala.summaryai.ui.botplan.BotPlanViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -30,9 +38,11 @@ fun JoinMeetingScreen(
     viewModel: JoinMeetingViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
     onMeetingJoined: (recordingId: String?) -> Unit,
-    showAsTab: Boolean = false
+    showAsTab: Boolean = false,
+    botPlan: BotPlanViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    LaunchedEffect(Unit) { botPlan.opened() }
 
     LaunchedEffect(Unit) {
         viewModel.loadCoachingState()
@@ -47,7 +57,8 @@ fun JoinMeetingScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
-            snackbarHostState.showSnackbar(it)
+            // Out of free bot time: the offer says the same and more. Everybody else gets the message as before.
+            if (!uiState.errorIsBotCap || !botPlan.refused()) snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }
     }
@@ -119,6 +130,9 @@ fun JoinMeetingScreen(
 
             Spacer(modifier = Modifier.height(32.dp))
 
+            // Draws nothing unless this month's bot time is used up and the plan is switched on.
+            BotPlanSection(botPlan)
+
             // Meeting URL input
             Text(
                 text = stringResource(R.string.meeting_url),
@@ -149,6 +163,21 @@ fun JoinMeetingScreen(
                     unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
                 )
             )
+
+            // A Zoom link without its passcode: advice only, the button still sends the bot.
+            if (ZoomLink.missingPasscode(uiState.meetingUrl)) {
+                Text(
+                    text = stringResource(R.string.zoom_no_passcode_warning),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                        .clip(MaterialTheme.shapes.small)
+                        .background(MaterialTheme.colorScheme.tertiaryContainer)
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                )
+            }
 
             Spacer(modifier = Modifier.height(20.dp))
 
@@ -274,9 +303,18 @@ fun JoinMeetingScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // Join Meeting button
+            // Join Meeting button. Sending a bot is when a notification is worth asking for (Android 13+): the bot may wait in
+            // a waiting room and the app tells the user to let it in. The bot is sent whatever the answer.
+            val context = LocalContext.current
+            val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+                viewModel.joinMeeting()
+            }
             Button(
-                onClick = viewModel::joinMeeting,
+                onClick = {
+                    val needsAsk = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    if (needsAsk) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS) else viewModel.joinMeeting()
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 52.dp),

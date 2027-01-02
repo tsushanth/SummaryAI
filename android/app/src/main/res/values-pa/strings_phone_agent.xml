@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">ਮੇਰਾ ਨੰਬਰ</string>
+    <string name="phone_own_title">ਫ਼ੋਨ ਏਜੰਟ ਨਾਲ ਤੁਹਾਡਾ ਆਪਣਾ ਨੰਬਰ</string>
+    <string name="phone_own_intro">ਸੰਯੁਕਤ ਰਾਜ ਜਾਂ ਕੈਨੇਡਾ ਦਾ ਨੰਬਰ ਲਓ। ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੀ ਚਾਹੁੰਦੇ ਹੋ, ਅਤੇ ਇੱਕ ਏਜੰਟ ਉਸ ਦੀਆਂ ਕਾਲਾਂ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ। ਤੁਹਾਨੂੰ ਹਰ ਕਾਲ ਦਾ ਸਾਰ ਅਤੇ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਮਿਲਦਾ ਹੈ।</string>
+    <string name="phone_trial_offer">ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼: %1$d ਦਿਨ ਅਤੇ %2$d ਏਜੰਟ ਮਿੰਟ। ਭੁਗਤਾਨ ਦੀ ਲੋੜ ਨਹੀਂ।</string>
+    <string name="phone_number_country">ਨੰਬਰ ਦਾ ਦੇਸ਼</string>
+    <string name="phone_number_area_code">ਏਰੀਆ ਕੋਡ (ਵਿਕਲਪਿਕ)</string>
+    <string name="phone_number_get">ਮੇਰਾ ਨੰਬਰ ਲਓ</string>
+    <string name="phone_trial_confirm_title">ਆਪਣੀ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ ਸ਼ੁਰੂ ਕਰਨੀ ਹੈ?</string>
+    <string name="phone_trial_confirm_body">ਤੁਹਾਡੇ ਲਈ ਹੁਣ ਇੱਕ ਨਵਾਂ ਨੰਬਰ ਸੈੱਟ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਅਜ਼ਮਾਇਸ਼ %1$d ਦਿਨ ਚੱਲਦੀ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ %2$d ਏਜੰਟ ਮਿੰਟ ਸ਼ਾਮਲ ਹਨ। ਜਦੋਂ ਅਜ਼ਮਾਇਸ਼ ਖ਼ਤਮ ਹੋ ਜਾਂਦੀ ਹੈ ਜਾਂ ਮਿੰਟ ਵਰਤ ਲਏ ਜਾਂਦੇ ਹਨ, ਤਾਂ ਨੰਬਰ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਵਾਪਸ ਨਹੀਂ ਮਿਲ ਸਕਦਾ।</string>
+    <string name="phone_trial_start">ਅਜ਼ਮਾਇਸ਼ ਸ਼ੁਰੂ ਕਰੋ</string>
+    <string name="phone_trial_status">%1$s ਤੱਕ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼। ਬਾਕੀ ਏਜੰਟ ਮਿੰਟ: %2$d</string>
+    <string name="phone_plan_status">ਬਾਕੀ ਏਜੰਟ ਮਿੰਟ: %1$d। ਬਾਕੀ ਕਾਲ ਮਿੰਟ: %2$d</string>
+    <string name="phone_plan_includes">ਹਰ ਬਿਲਿੰਗ ਮਿਆਦ ਵਿੱਚ %1$d ਕਾਲ ਮਿੰਟ ਅਤੇ %2$d ਏਜੰਟ ਮਿੰਟ ਸ਼ਾਮਲ ਹਨ।</string>
+    <string name="phone_subscribe">%1$s ਵਿੱਚ ਸਬਸਕ੍ਰਾਈਬ ਕਰੋ</string>
+    <string name="phone_trial_end">ਅਜ਼ਮਾਇਸ਼ ਖ਼ਤਮ ਕਰੋ</string>
+    <string name="phone_trial_end_title">ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ ਖ਼ਤਮ ਕਰਨੀ ਹੈ?</string>
+    <string name="phone_trial_end_body">ਤੁਹਾਡਾ ਨੰਬਰ ਅਤੇ ਏਜੰਟ ਹੁਣ ਹਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਨੰਬਰ ਵਾਪਸ ਨਹੀਂ ਮਿਲ ਸਕਦਾ। ਤੁਹਾਡੀਆਂ ਪੁਰਾਣੀਆਂ ਕਾਲਾਂ ਅਤੇ ਰਿਕਾਰਡਿੰਗਾਂ ਬਣੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="phone_trial_ended">ਤੁਹਾਡੀ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ ਖ਼ਤਮ ਹੋ ਗਈ ਹੈ। ਤੁਹਾਡੀਆਂ ਪੁਰਾਣੀਆਂ ਕਾਲਾਂ ਅਤੇ ਰਿਕਾਰਡਿੰਗਾਂ ਐਪ ਵਿੱਚ ਬਣੀਆਂ ਰਹਿੰਦੀਆਂ ਹਨ।</string>
+    <string name="phone_number_removing">ਤੁਹਾਡਾ ਨੰਬਰ ਹਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ।</string>
+    <string name="phone_own_number_label">ਤੁਹਾਡਾ Meeting Mind ਨੰਬਰ</string>
+    <string name="phone_number_answers_agent">ਤੁਹਾਡਾ ਏਜੰਟ ਇਸ ਨੰਬਰ \'ਤੇ ਆਈਆਂ ਕਾਲਾਂ ਦਾ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।</string>
+    <string name="phone_number_rings_you">ਇਸ ਨੰਬਰ \'ਤੇ ਆਈਆਂ ਕਾਲਾਂ ਤੁਹਾਡੇ ਫ਼ੋਨ \'ਤੇ ਵੱਜਦੀਆਂ ਹਨ।</string>
+    <string name="phone_agent_title">ਫ਼ੋਨ ਏਜੰਟ</string>
+    <string name="phone_agent_prompt_label">ਤੁਹਾਡਾ ਏਜੰਟ ਕੀ ਕਰੇ?</string>
+    <string name="phone_agent_prompt_hint">ਉਦਾਹਰਣ ਲਈ: ਸੁਨੇਹਾ ਲਓ, ਅਤੇ ਕਾਲ ਕਰਨ ਵਾਲੇ ਦਾ ਨਾਮ ਅਤੇ ਵਾਪਸ ਕਾਲ ਕਰਨ ਲਈ ਨੰਬਰ ਪੁੱਛੋ।</string>
+    <string name="phone_agent_language">ਏਜੰਟ ਦੀ ਬੋਲੀ ਦੀ ਭਾਸ਼ਾ</string>
+    <string name="phone_agent_create">ਏਜੰਟ ਬਣਾਓ</string>
+    <string name="phone_agent_saving">ਤੁਹਾਡਾ ਏਜੰਟ ਸੈੱਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਜਾਂ ਵੱਧ ਲੱਗ ਸਕਦਾ ਹੈ।</string>
+    <string name="phone_agent_delete">ਏਜੰਟ ਮਿਟਾਓ</string>
+    <string name="phone_agent_delete_title">ਇਹ ਏਜੰਟ ਮਿਟਾਉਣਾ ਹੈ?</string>
+    <string name="phone_agent_delete_body">ਤੁਹਾਡੇ ਨੰਬਰ \'ਤੇ ਆਈਆਂ ਕਾਲਾਂ ਇਸਦੀ ਬਜਾਏ ਤੁਹਾਡੇ ਫ਼ੋਨ \'ਤੇ ਵੱਜਣਗੀਆਂ।</string>
+    <string name="phone_agent_left_out">ਏਜੰਟ ਗੱਲ ਕਰਦਾ ਹੈ, ਸਵਾਲ ਪੁੱਛਦਾ ਹੈ ਅਤੇ ਸੁਨੇਹੇ ਲੈਂਦਾ ਹੈ। ਤੁਹਾਡੇ ਵੇਰਵੇ ਦੀਆਂ ਹੋਰ ਗੱਲਾਂ ਛੱਡ ਦਿੱਤੀਆਂ ਗਈਆਂ ਹਨ।</string>
+    <string name="phone_agent_results_hint">ਤੁਹਾਡੇ ਏਜੰਟ ਵੱਲੋਂ ਚੁੱਕੀਆਂ ਕਾਲਾਂ ਟ੍ਰਾਂਸਕ੍ਰਿਪਟ ਸਮੇਤ ਕਾਲਾਂ ਟੈਬ ਵਿੱਚ ਦਿਸਦੀਆਂ ਹਨ।</string>
+    <string name="phone_call_answered_by_agent">ਤੁਹਾਡੇ ਏਜੰਟ ਨੇ ਜਵਾਬ ਦਿੱਤਾ</string>
+    <string name="phone_result_collected">ਇਕੱਠੇ ਕੀਤੇ ਵੇਰਵੇ</string>
+    <string name="phone_result_agent">ਏਜੰਟ</string>
+    <string name="phone_result_caller">ਕਾਲ ਕਰਨ ਵਾਲਾ</string>
+    <string name="phone_error_trial_used">ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ ਪਹਿਲਾਂ ਹੀ ਵਰਤੀ ਜਾ ਚੁੱਕੀ ਹੈ।</string>
+    <string name="phone_error_trial_full">ਇਸ ਸਮੇਂ ਕੋਈ ਮੁਫ਼ਤ ਅਜ਼ਮਾਇਸ਼ ਸਥਾਨ ਖਾਲੀ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਦੇਖੋ।</string>
+    <string name="phone_error_no_number_found">ਉਸ ਖੇਤਰ ਵਿੱਚ ਕੋਈ ਨੰਬਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕੋਈ ਹੋਰ ਏਰੀਆ ਕੋਡ ਅਜ਼ਮਾਓ।</string>
+    <string name="phone_error_number_pending">ਤੁਹਾਡਾ ਨੰਬਰ ਸੈੱਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ। ਇੱਕ ਮਿੰਟ ਬਾਅਦ ਦੁਬਾਰਾ ਦੇਖੋ।</string>
+    <string name="phone_error_number_failed">ਨੰਬਰ ਸੈੱਟ ਅੱਪ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="phone_error_agent_failed">ਏਜੰਟ ਸੈੱਟ ਅੱਪ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="phone_error_agent_not_allowed">ਇਹ ਵੇਰਵਾ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਸਨੂੰ ਬਦਲੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="phone_error_agent_language">ਏਜੰਟ ਲਈ ਕੋਈ ਹੋਰ ਭਾਸ਼ਾ ਚੁਣੋ।</string>
+    <string name="phone_error_agent_limit">ਹੁਣ ਏਜੰਟ ਵਿੱਚ ਹੋਰ ਬਦਲਾਅ ਸੰਭਵ ਨਹੀਂ ਹਨ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="phone_error_purchase">ਖਰੀਦ ਦੀ ਪੁਸ਼ਟੀ ਅਜੇ ਨਹੀਂ ਹੋ ਸਕੀ। ਕੁਝ ਮਿੰਟਾਂ ਵਿੱਚ ਇਹ ਸਕ੍ਰੀਨ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ।</string>
+    <string name="phone_error_purchase_in_use">ਉਹ ਖਰੀਦ ਕਿਸੇ ਹੋਰ ਖਾਤੇ ਦੀ ਹੈ।</string>
+</resources>

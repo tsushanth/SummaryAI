@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Želiš povzetek zdaj?</string>
+    <string name="guest_notice_body">Za povzetek naložimo ta posnetek na naš strežnik. Če v 24 urah ne ustvariš računa, posnetek in njegov povzetek izbrišemo. En brezplačen povzetek na telefon.</string>
+    <string name="guest_notice_accept">Naloži in povzemi</string>
+    <string name="guest_sign_up_instead">Raje se registriraj</string>
+    <string name="guest_making_summary">Pripravljamo povzetek…</string>
+    <string name="guest_summary_title">Tvoj povzetek</string>
+    <string name="guest_keep_button">Ustvari račun, da ga obdržiš</string>
+    <string name="guest_keep_line">Brez računa se ta posnetek in povzetek izbrišeta čez 24 ur.</string>
+    <string name="guest_too_short_title">Prekratko za povzetek</string>
+    <string name="guest_too_short_line">Povzetek potrebuje vsaj %1$d s posnetka. Posnemi znova in govori malo dlje.</string>
+    <string name="guest_failed_line">Povzetka ni bilo mogoče pripraviti. Preveri povezavo in poskusi znova.</string>
+    <string name="guest_try_again">Poskusi znova</string>
+    <string name="guest_keep_going_hint">Nadaljuj: povzetek potrebuje vsaj %1$d s.</string>
+</resources>

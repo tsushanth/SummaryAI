@@ -35,6 +35,15 @@ export function countSpeechUnits(text: string): number {
   return spaced + Math.ceil(unspaced / 2);
 }
 
+/** From this length on, (almost) no words means we could not hear the recording, not that the person said too little. */
+export const LONG_AUDIO_SECONDS = 120;
+
+/** A long recording with fewer than one transcribed word per minute, zero included. Unknown length = false. */
+export function isBarelyHeard(durationSeconds: number | null | undefined, wordCount: number): boolean {
+  if (typeof durationSeconds !== 'number' || durationSeconds < LONG_AUDIO_SECONDS) return false;
+  return wordCount < durationSeconds / 60;
+}
+
 export type SummaryEligibility =
   | { eligible: true }
   | { eligible: false; reason: 'no_speech' | 'too_short'; code: string; message: string };
@@ -47,6 +56,10 @@ export function evaluateSummaryEligibility(
   if (input.isDocument) return { eligible: true };
 
   if (input.wordCount <= 0) {
+    return { eligible: false, reason: 'no_speech', code: NO_SPEECH_CODE, message: NO_SPEECH_MESSAGE };
+  }
+  // "Too short, say a little more" is wrong for a long recording we could not hear (3 words in 2.8 hours, 2026-12-10).
+  if (input.wordCount < limits.minSummaryWords && isBarelyHeard(input.durationSeconds, input.wordCount)) {
     return { eligible: false, reason: 'no_speech', code: NO_SPEECH_CODE, message: NO_SPEECH_MESSAGE };
   }
   // Genuinely thin = too few words, or a short clip that is not dense. A fast 25 s dictation with 80 words is kept.

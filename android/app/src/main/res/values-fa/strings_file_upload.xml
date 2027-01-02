@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">بارگذاری فایل صوتی یا ویدیویی</string>
+    <string name="upload_file_too_big">این فایل خیلی طولانی یا خیلی بزرگ است. فایل‌ها می‌توانند تا %1$d ساعت و ۲ گیگابایت باشند.</string>
+    <string name="upload_file_unreadable">این فایل صدایی ندارد که بتوان آن را خواند. لطفاً فایل دیگری انتخاب کنید.</string>
+    <string name="upload_file_no_space">فضای خالی کافی در این تلفن برای آماده‌سازی این فایل وجود ندارد.</string>
+</resources>

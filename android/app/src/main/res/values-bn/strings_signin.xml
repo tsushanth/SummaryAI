@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">সাইন-ইন গ্রহণ করা হয়নি (%1$s)। অনুগ্রহ করে আবার চেষ্টা করুন।</string>
+    <string name="calendar_return_connected">%1$s সংযুক্ত হয়েছে।</string>
+    <string name="calendar_return_cancelled">ক্যালেন্ডার সংযুক্ত হয়নি: অ্যাক্সেস দেওয়া হয়নি।</string>
+    <string name="calendar_return_expired">ক্যালেন্ডার সংযুক্ত হয়নি: সাইন-ইনে অনেক সময় লেগেছে অথবা এটি আগেই ব্যবহার করা হয়েছে। অনুগ্রহ করে আবার সংযুক্ত করুন।</string>
+    <string name="calendar_return_admin_approval">আপনার কাজের বা স্কুলের অ্যাকাউন্টে Meeting Mind অনুমোদনের জন্য একজন অ্যাডমিনিস্ট্রেটরের প্রয়োজন। আপনার আইটি টিমকে জিজ্ঞাসা করুন, অথবা একটি ব্যক্তিগত অ্যাকাউন্ট সংযুক্ত করুন।</string>
+    <string name="calendar_return_failed">ক্যালেন্ডার সংযুক্ত হয়নি। অনুগ্রহ করে কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="calendar_no_browser">সাইন-ইন পেজ খোলার জন্য কোনো ওয়েব ব্রাউজার পাওয়া যায়নি।</string>
+</resources>

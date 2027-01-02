@@ -87,6 +87,8 @@ export interface CalendarConnection {
   sync_token: string | null;
   last_synced_at: string | null;
   sync_enabled: boolean;
+  /** The bot joins every upcoming video meeting from this calendar (migration 052). Missing before the migration. */
+  auto_join?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -183,6 +185,9 @@ export const UpdateMeetingSchema = z.object({
   auto_join: z.boolean().optional(),
   join_offset_minutes: z.number().int().min(0).max(15).optional(),
   transcription_language: TranscriptionLanguageSchema.optional(),
+  /** A new start moves a queued bot (botSchedulerService.rescheduleBotJoin). Without scheduled_end the end keeps its duration. */
+  scheduled_start: z.string().datetime().optional(),
+  scheduled_end: z.string().datetime().nullable().optional(),
 });
 
 export const ListMeetingsSchema = z.object({
@@ -235,6 +240,12 @@ export interface CalendarConnectionResponse {
   sync_enabled: boolean;
   last_synced_at: string | null;
   created_at: string;
+  /** Additive. The bot joins every upcoming video meeting from this calendar. */
+  auto_join: boolean;
+  /** Additive. The soonest meeting from this calendar the bot will join, for "your next meeting will be recorded". */
+  next_recorded_meeting: { id: string; scheduled_start: string; platform: string } | null;
+  /** Additive. Upcoming video meetings imported from this calendar (next 14 days). */
+  upcoming_meetings: number;
 }
 
 export interface MeetingListItem {

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">सहभागीहरूलाई सारांश इमेल गर्नुहोस्</string>
+    <string name="attendee_recap_hint">सक्रिय हुँदा, तपाईंको क्यालेन्डरबाट बैठकको सारांश बनाइसकेपछि, Meeting Mind ले सारांश र कार्य-बुँदाहरू निमन्त्रणा पाएका व्यक्तिहरूलाई (15 जनासम्म) इमेल गर्छ। जवाफहरू तपाईंकहाँ आउँछन्, र जो कोहीले पनि सदस्यता रद्द गर्न सक्छन्।</string>
+    <string name="attendee_recap_save_error">तपाईंको परिवर्तन सुरक्षित गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
+</resources>

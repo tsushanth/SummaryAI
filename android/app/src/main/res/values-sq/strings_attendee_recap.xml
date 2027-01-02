@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Dërgo përmbledhjen me email te pjesëmarrësit</string>
+    <string name="attendee_recap_hint">Kur është i aktivizuar, pasi të përmblidhet një takim nga kalendari juaj, Meeting Mind dërgon me email përmbledhjen dhe detyrat te personat e ftuar (deri në 15). Përgjigjet vijnë te ju, dhe kushdo mund të çregjistrohet.</string>
+    <string name="attendee_recap_save_error">Ndryshimi juaj nuk mund të ruhej. Kontrolloni lidhjen dhe provoni përsëri.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Това беше много кратко</string>
+    <string name="recording_check_short_message">Записи под %1$d секунди не се качват. Продължете, за да добавите към този запис, или запишете отново, за да го замените.</string>
+    <string name="recording_check_silent_title">Не чухме нищо</string>
+    <string name="recording_check_silent_message">Проверете дали нищо не покрива микрофона и дали не е изключен. Продължете, за да добавите към този запис, или запишете отново, за да го замените.</string>
+    <string name="recording_check_keep_going">Продължи</string>
+    <string name="recording_check_record_again">Запиши отново</string>
+    <string name="recording_check_upload_anyway">Качи въпреки това</string>
+    <string name="delete_audio_title">Да се изтрие ли това аудио?</string>
+    <string name="delete_audio_message">Този запис не е качен. След изтриване не може да бъде възстановен.</string>
+</resources>

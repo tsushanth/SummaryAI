@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Ninguna aplicación de este teléfono puede abrir este enlace.</string>
+    <string name="tap_help_unavailable">Las páginas de ayuda aún no están listas. Toca Enviar comentarios para preguntarnos lo que quieras.</string>
+    <string name="tap_feedback_unavailable">El formulario de comentarios no se puede abrir ahora. Inténtalo de nuevo más tarde.</string>
+    <string name="tap_subscription_page_unavailable">No se pudo abrir Google Play. Abre la aplicación Play Store para gestionar tu suscripción.</string>
+    <string name="tap_mic_blocked">El acceso al micrófono está desactivado para Meeting Mind. Permítelo en Ajustes para grabar.</string>
+    <string name="tap_no_file_picker">Ninguna aplicación de este teléfono puede seleccionar un archivo.</string>
+    <string name="tap_playback_failed">No se pudo reproducir el audio. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="tap_recordings_load_failed">No se pudieron cargar tus grabaciones</string>
+    <string name="tap_todos_load_failed">No se pudieron cargar tus tareas</string>
+    <string name="tap_search_failed">No se puede buscar ahora</string>
+    <string name="tap_load_failed_hint">Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="tap_finish_recording_first">Termina primero la grabación actual y luego vuelve a intentar la subida.</string>
+    <string name="tap_favorite_failed">No se pudieron actualizar los favoritos. Comprueba tu conexión e inténtalo de nuevo.</string>
+</resources>

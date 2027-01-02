@@ -15,6 +15,7 @@
  */
 import { v4 as uuidv4 } from 'uuid';
 import { reportProviderFailure, reportProviderHttpFailure } from '../../lib/alerts.js';
+import { NO_BODY_COPY } from '../../lib/streamingFetch.js';
 import { countWords, type NormalizedTranscript, type SttOptions, type SttProvider, type TranscriptSegment } from './types.js';
 
 export const SONIOX_ASYNC_MODEL = 'stt-async-v6';
@@ -189,7 +190,7 @@ export function createSonioxProvider(o: SonioxProviderOptions = {}): SttProvider
     async function call(method: string, path: string, init: { headers?: Record<string, string>; body?: any } = {}): Promise<any> {
       let res: Response;
       try {
-        res = await fetch(`${baseUrl}${path}`, { method, headers: { ...auth, ...init.headers }, body: init.body, signal: controller.signal });
+        res = await fetch(`${baseUrl}${path}`, { method, headers: { ...auth, ...init.headers }, body: init.body, signal: controller.signal, ...NO_BODY_COPY });
       } catch (e) {
         return guard(e);
       }

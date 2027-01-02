@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Prova més temps de bot gratis durant %1$d dies</string>
+    <string name="winback_terms">Gratis durant %1$d dies, després %2$s al mes. Google Play cobra el teu mètode de pagament quan acaben els dies gratuïts, tret que cancel·lis abans. Cancel·la quan vulguis a Google Play.</string>
+    <string name="winback_start">Comença %1$d dies gratis</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Dapatkan ringkasanmu sekarang?</string>
+    <string name="guest_notice_body">Untuk membuat ringkasanmu, kami mengunggah rekaman ini ke server kami. Jika kamu tidak membuat akun dalam 24 jam, kami akan menghapus rekaman dan ringkasannya. Satu ringkasan gratis per ponsel.</string>
+    <string name="guest_notice_accept">Unggah dan ringkas</string>
+    <string name="guest_sign_up_instead">Daftar saja</string>
+    <string name="guest_making_summary">Membuat ringkasanmu…</string>
+    <string name="guest_summary_title">Ringkasanmu</string>
+    <string name="guest_keep_button">Buat akun untuk menyimpannya</string>
+    <string name="guest_keep_line">Tanpa akun, rekaman dan ringkasan ini akan dihapus dalam 24 jam.</string>
+    <string name="guest_too_short_title">Terlalu singkat untuk diringkas</string>
+    <string name="guest_too_short_line">Ringkasan memerlukan rekaman minimal %1$d detik. Rekam lagi dan bicaralah sedikit lebih lama.</string>
+    <string name="guest_failed_line">Kami tidak dapat membuat ringkasanmu. Periksa koneksimu dan coba lagi.</string>
+    <string name="guest_try_again">Coba lagi</string>
+    <string name="guest_keep_going_hint">Lanjutkan: ringkasan memerlukan minimal %1$d detik.</string>
+</resources>

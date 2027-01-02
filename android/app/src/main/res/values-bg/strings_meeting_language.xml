@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Език на транскрипцията</string>
+    <string name="meeting_language_auto">Автоматично разпознаване</string>
+    <string name="meeting_language_hint">Автоматичното разпознаване работи за повечето срещи. Изберете език, ако преписът е грешен. Изборът ви се запомня.</string>
+    <string name="meeting_language_dialog_title">Език на транскрипцията</string>
+    <string name="meeting_language_change">Смяна на езика</string>
+    <string name="meeting_language_active">Език: %1$s</string>
+    <string name="meeting_language_changed">Езикът на транскрипцията е зададен: %1$s</string>
+    <string name="meeting_language_change_note">Прилага се за речта от този момент нататък.</string>
+    <string name="meeting_language_switch_unavailable">Езикът на тази среща не може да се сменя на живо</string>
+    <string name="meeting_language_switch_failed">Езикът не можа да се смени. Моля, опитайте отново.</string>
+    <string name="meeting_language_hint_auto_english_live">Автоматичното разпознаване определя езика за крайния препис. Субтитрите на живо остават на английски, освен ако не изберете език.</string>
+    <string name="meeting_language_hint_delayed">Субтитрите на живо на този език може да закъснеят с %1$s минути. Крайният препис също използва този език, затова оставете автоматичното разпознаване за срещи на смесени езици.</string>
+    <string name="meeting_language_reason_fixed">Езикът на живо е зададен при присъединяването на бота и не може да се променя по време на тази среща.</string>
+    <string name="meeting_language_reason_not_live">Езикът може да се променя само докато ботът е в срещата.</string>
+    <string name="meeting_language_switch_not_live">Ботът в момента не е в срещата, затова езикът не може да се промени.</string>
+    <string name="meeting_language_saved_not_live">Запазено е %1$s за крайния препис, но преписът на живо не можа да бъде превключен в момента.</string>
+</resources>

@@ -29,6 +29,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import { reportProviderFailure, reportProviderHttpFailure } from '../../lib/alerts.js';
 import { deepgramLanguageParam } from '../../lib/transcriptionLanguage.js';
+import { NO_BODY_COPY } from '../../lib/streamingFetch.js';
 import { countWords, type NormalizedTranscript, type SttOptions, type SttProvider, type TranscriptSegment } from './types.js';
 
 export const READALOUD_MODEL = 'whisper-large-v3-turbo';
@@ -275,6 +276,7 @@ export function createReadaloudProvider(o: ReadaloudProviderOptions = {}): SttPr
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': contentType },
           body,
           signal: controller.signal,
+          ...NO_BODY_COPY,
         });
       } catch (e) {
         const err = timedOut ? Object.assign(new Error(`ReadAloud STT timed out after ${timeoutMs}ms`), { name: 'TimeoutError' }) : e;

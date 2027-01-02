@@ -7,6 +7,15 @@ export class OAuthExchangeError extends Error {
   }
 }
 
+/** The stored access no longer works (revoked, expired, or given without the calendar). Only the person can fix it, by connecting again. */
+export class ReconnectNeededError extends Error {}
+
+/** True when trying again later cannot help and the person has to connect the calendar again. */
+export function needsReconnect(err: unknown): boolean {
+  return err instanceof ReconnectNeededError ||
+    (err instanceof OAuthExchangeError && /^(invalid_grant|interaction_required|consent_required)\b/.test(err.providerCode));
+}
+
 const safe = (v: unknown): string => (typeof v === 'string' ? v.replace(/[^A-Za-z0-9._-]/g, '').slice(0, 60) : '');
 
 /** "invalid_grant", "invalid_client AADSTS7000222", or "HTTP_502" when the body is not an OAuth error. */

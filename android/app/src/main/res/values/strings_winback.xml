@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The win-back offer on the bot plan (Google Play offer tagged winback14), shown only when the server says the account is eligible. -->
+<resources>
+    <string name="winback_title">Try more bot time free for %1$d days</string>
+    <string name="winback_terms">Free for %1$d days, then %2$s a month. Google Play charges your payment method when the free days end unless you cancel before then. Cancel anytime in Google Play.</string>
+    <string name="winback_start">Start %1$d days free</string>
+</resources>

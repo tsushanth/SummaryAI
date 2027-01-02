@@ -53,6 +53,15 @@ class CalendarRepository @Inject constructor(
         }
     }
 
+    /** Turns automatic recording of a calendar's meetings on or off; returns the connection as the server now has it. */
+    suspend fun setAutoJoin(provider: String, autoJoin: Boolean): Result<CalendarConnection> = withContext(Dispatchers.IO) {
+        try {
+            Result.success(api.setCalendarAutoJoin(provider, CalendarAutoJoinRequest(autoJoin)).connection.toDomain())
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     /**
      * Trigger calendar sync
      */
@@ -72,5 +81,8 @@ private fun CalendarConnectionDto.toDomain() = CalendarConnection(
     provider = provider,
     providerEmail = providerEmail,
     syncEnabled = syncEnabled,
-    lastSyncedAt = lastSyncedAt
+    lastSyncedAt = lastSyncedAt,
+    autoJoin = autoJoin == true,
+    nextRecordedStart = nextRecordedMeeting?.scheduledStart,
+    upcomingMeetings = upcomingMeetings ?: 0
 )

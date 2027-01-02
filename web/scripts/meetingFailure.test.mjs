@@ -63,6 +63,13 @@ test('nothing is shown when the meeting did not fail or no reason was recorded',
   assert.equal(meetingFailureReason({ status: 'failed' }), null);
 });
 
+test('the paid plan wording is also read as the monthly allowance', () => {
+  const plan =
+    'You have used the 480 meeting-bot minutes of your plan for this month. The bot is available again on 2027-01-01 (UTC). Recording a meeting yourself still works.';
+  assert.equal(isBotCapMessage(plan), true);
+  assert.match(meetingFailureReason({ status: 'failed', error_message: plan }, 'en-US'), /resets on January 1, 2027/);
+});
+
 test('isBotCapMessage does not match ordinary failures', () => {
   assert.equal(isBotCapMessage('Failed to start bot'), false);
   assert.equal(isBotCapMessage(null), false);
@@ -77,7 +84,8 @@ test('contract: the backend still stores the text this matches on (skipped until
     return t.skip('backend/src/services/botUsageCap.ts is not in this checkout');
   }
   assert.ok(src.includes(`'${BOT_MONTHLY_CAP_REACHED}'`));
-  assert.ok(src.includes('meeting-bot minutes for this month'));
+  assert.ok(src.includes('free meeting-bot minutes`} for this month'));
+  assert.ok(src.includes('meeting-bot minutes of your plan`'));
   assert.ok(src.includes('available again on'));
 });
 

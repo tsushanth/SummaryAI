@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Ngarko një skedar audio ose video</string>
+    <string name="upload_file_too_big">Ky skedar është shumë i gjatë ose shumë i madh. Skedarët mund të jenë deri në %1$d orë dhe 2 GB.</string>
+    <string name="upload_file_unreadable">Ky skedar nuk ka audio që mund të lexohet. Zgjidh një skedar tjetër.</string>
+    <string name="upload_file_no_space">Nuk ka hapësirë të mjaftueshme të lirë në këtë telefon për të përgatitur këtë skedar.</string>
+</resources>
