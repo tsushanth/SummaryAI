@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2027-01-01 23:58 UTC web v72: getting-found SEO pass (main bd0af9dd, #394)
+
+- Web deploy (Fly) workflow run 53219107332 on main bd0af9dd (= origin/main at merge), meeting-mind-web v72, image `registry.fly.io/meeting-mind-web:deployment-01MB9TRYXPJWWFFXKESNXR0B9J`. Parity: `web/` tree `8108f647` on bd0af9dd = origin/main 84f20932 (later commits did not touch `web/`).
+- Changes: four use-case pages (`/use-cases/zoom-meeting-notes`, `google-meet-notes`, `teams-meeting-notes`, `meeting-summary-action-items`); Organization + WebSite + WebApplication JSON-LD on home, WebPage + BreadcrumbList + FAQPage on the use cases; 1200x630 share card (`app/opengraph-image.tsx`, `twitter-image.tsx`); home description 156 -> 137 chars; sitemap 4 -> 8 URLs; robots.txt also keeps `/api/` and `/admin` out; llms.txt refreshed; footer links the use cases and Scribe AI (sibling site).
+- Checked live: all 8 sitemap URLs 200, canonicals and og:image on every page, JSON-LD parses, unknown `/use-cases/x` 404, `/opengraph-image` 200 image/png. IndexNow (key file `bc8e4a201f3549b6a82eb3e81f40ce0f.txt`) POST of the 8 sitemap URLs: HTTP 200.
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MB1MT6W0FJADMCQTNK25F5CY` (v71).
+
 ## 2027-01-01 10:00 UTC Android 1.7.53 (106) to Play production at 100% (main 229214c5)
 
 - AAB built on the Mac mini from main 229214c5 (sha256 79ba0d7f10d2f6e3580fda23233af5d6d6dacf8cb22641f884653de75653a258), shared upload key. Play edit 17239901714100161526, production track read back: 1.7.53 [106] completed, sent for review.
