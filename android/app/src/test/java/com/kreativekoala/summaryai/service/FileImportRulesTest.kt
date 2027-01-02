@@ -75,6 +75,57 @@ class FileImportRulesTest {
         assertEquals(255, FileImportRules.titleFrom("a".repeat(400) + ".mp3")!!.length)
     }
 
+    @Test fun `the file is opened before its details, and lost access to the details still sends it`() {
+        var granted = true
+        val calls = mutableListOf<String>()
+        val source = FileImportRules.openSource(
+            open = { calls += "open"; if (!granted) throw SecurityException("revoked"); "audio".byteInputStream() },
+            // The share's screen closed meanwhile: the grant has ended when the name and size are asked for.
+            details = { calls += "details"; granted = false; throw SecurityException("revoked") },
+        )
+        assertEquals(listOf("open", "details"), calls)
+        assertTrue(source is FileImportRules.Source.Open)
+        source as FileImportRules.Source.Open
+        assertEquals("audio", source.input.readBytes().decodeToString())
+        assertEquals(FileImportRules.Details(), source.details)
+    }
+
+    @Test fun `no access to the file is a refusal, not a crash`() {
+        assertEquals(
+            FileImportRules.Source.NoAccess,
+            FileImportRules.openSource(open = { throw SecurityException("no grant") }, details = { FileImportRules.Details("a.m4a", 1) }),
+        )
+        assertEquals(
+            FileImportRules.Source.Unopenable,
+            FileImportRules.openSource(open = { null }, details = { FileImportRules.Details() }),
+        )
+        assertEquals(
+            FileImportRules.Source.Unopenable,
+            FileImportRules.openSource(open = { throw java.io.FileNotFoundException("gone") }, details = { FileImportRules.Details() }),
+        )
+        val ok = FileImportRules.openSource(open = { "x".byteInputStream() }, details = { FileImportRules.Details("a.m4a", 1) })
+        assertEquals(FileImportRules.Details("a.m4a", 1), (ok as FileImportRules.Source.Open).details)
+    }
+
+    @Test fun `reading the length or the audio track first leaves the whole file for the copy`() {
+        folder.newFile("shared.mp4").apply { writeText("0123456789") }.inputStream().use { input ->
+            input.skip(2) // a file inside a bigger one does not start at 0
+            val read = FileImportRules.readAndRewind(input.fd, shared = { input.readBytes().size }, separate = { -1 })
+            assertEquals(8, read)
+            // A failed extraction is rewound too: the whole video is sent instead.
+            runCatching {
+                FileImportRules.readAndRewind<Unit>(input.fd, shared = { input.read(); error("bad track") }, separate = {})
+            }
+            assertEquals("23456789", input.readBytes().decodeToString())
+        }
+    }
+
+    @Test fun `a file that cannot be rewound is left for the copy and opened separately`() {
+        // A descriptor without a position, like a pipe.
+        val read = FileImportRules.readAndRewind(java.io.FileDescriptor(), shared = { "shared" }, separate = { "separate" })
+        assertEquals("separate", read)
+    }
+
     @Test fun `length buckets never carry the exact length`() {
         assertEquals("unknown", FileImportRules.lengthBucket(null))
         assertEquals("under_30s", FileImportRules.lengthBucket(29))
