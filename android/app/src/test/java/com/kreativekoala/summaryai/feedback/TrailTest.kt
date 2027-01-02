@@ -48,7 +48,7 @@ class TrailTest {
     }
 
     @Test fun summaryWaitIsUploadEndToSummaryShownOnce() {
-        Trail.uploadFinished("rec1", nowMs = 1_000L)
+        Trail.uploadFinished("rec1", audioSeconds = 60, nowMs = 1_000L)
         assertEquals(41_000L, Trail.summaryWaitMs("rec1", nowMs = 42_000L))
         assertEquals("unknown after it was used", 0L, Trail.summaryWaitMs("rec1", nowMs = 50_000L))
         assertEquals("not seen by this process", 0L, Trail.summaryWaitMs("other", nowMs = 50_000L))
@@ -83,7 +83,37 @@ class TrailTest {
         val app = File(src, "MeetingMindApplication.kt").readText()
         val init = app.indexOf("Enjoy.init(")
         assertTrue(init in 0 until app.indexOf("SessionTrail.init(this)"))
-        assertTrue(app.contains("Enjoy.setContextProvider { com.kreativekoala.enjoy.SessionTrail.snapshot() }"))
+        assertTrue(app.contains("Enjoy.setContextProvider { com.kreativekoala.summaryai.feedback.Trail.context() }"))
+        val service = File(src, "service/AudioRecordingService.kt").readText()
+        assertTrue(service.contains("audioSeconds = durationSeconds,"))
+        assertTrue(service.contains("Trail.uploadFinished(it.id, durationSeconds)"))
+    }
+
+    /** A No after a long wait can only be judged slow or normal next to the recording's length. */
+    @Test fun uploadAndSummaryWaitsCarryTheRecordingLength() {
+        val key = Trail.AUDIO_SECONDS_KEY
+        Trail.end(Trail.UPLOAD, 90_000L, null, audioSeconds = 3_600)
+        assertEquals("upload", Trail.context()["last_action"]); assertEquals("3600", Trail.context()[key])
+
+        Trail.uploadFinished("long", audioSeconds = 3_600, nowMs = 1_000L)
+        Trail.uploadFinished("short", audioSeconds = 30, nowMs = 1_000L)
+        Trail.summaryShown("long", nowMs = 241_000L)
+        assertEquals("summary", Trail.context()["last_action"]); assertEquals("3600", Trail.context()[key])
+        Trail.summaryFailed("short", nowMs = 241_000L)
+        assertEquals("failed", Trail.context()["last_outcome"]); assertEquals("30", Trail.context()[key])
+
+        // No wait seen by this process, or no known length: no length either.
+        Trail.summaryShown("opened_later", nowMs = 300_000L)
+        assertFalse(Trail.context().containsKey(key))
+        Trail.end(Trail.UPLOAD, 5_000L, null, audioSeconds = 0)
+        assertFalse(Trail.context().containsKey(key))
+
+        // A later action, through Trail or straight on SessionTrail, does not inherit the length.
+        Trail.end(Trail.UPLOAD, 5_000L, null, audioSeconds = 30)
+        SessionTrail.record(Trail.RECORD, SessionTrail.OK, 0L)
+        assertFalse(Trail.context().containsKey(key))
+        Trail.end(Trail.EXPORT, 120L, null)
+        assertFalse(Trail.context().containsKey(key))
     }
 
     @Test fun summaryIsRecordedBeforeTheQuestionIsOffered() {
