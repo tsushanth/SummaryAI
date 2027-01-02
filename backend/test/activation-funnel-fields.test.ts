@@ -185,7 +185,7 @@ describe('the real default reads the environment', () => {
 describe('no new storage and no personal data', () => {
   it('the event names did not change (no database constraint change is needed)', async () => {
     const { ACTIVATION_EVENT_NAMES } = await import('../src/services/activationEvents.js');
-    expect([...ACTIVATION_EVENT_NAMES].sort()).toEqual(['first_recording_done', 'first_recording_started', 'landed', 'record_clicked', 'sample_viewed', 'signup_done', 'signup_started', 'summary_viewed', 'upload_chosen']);
+    expect([...ACTIVATION_EVENT_NAMES].sort()).toEqual(['ask_all_used', 'first_recording_done', 'first_recording_started', 'landed', 'live_caption_result', 'live_caption_started', 'purchase_step', 'record_clicked', 'sample_viewed', 'search_used', 'signup_done', 'signup_started', 'summary_viewed', 'todo_opened', 'upload_chosen']);
   });
   it('the module reads no address, user agent or header of its own', () => {
     const src = fs.readFileSync(here('../src/services/activationEvents.ts'), 'utf8');
