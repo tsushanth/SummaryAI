@@ -128,7 +128,7 @@ export function createCountryRecorder(deps: RecorderDeps) {
     done.delete(key); // try again on the next request
     if (e instanceof ColumnMissingError) {
       pausedUntil = deps.now() + 15 * 60_000;
-      deps.warn('[Country] profiles.country columns are missing (migration 058 not applied); paused 15 minutes');
+      deps.warn('[Country] profiles.country columns are missing (migration 041 not applied); paused 15 minutes');
       return;
     }
     failures += 1;
