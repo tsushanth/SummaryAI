@@ -199,6 +199,15 @@ class FunnelFieldsTest {
         assertTrue(props.size() <= 8)
     }
 
+    /** 'landed' is sent once, from the referrer callback; RecordSteps drops it if nothing is installed yet. */
+    @Test fun theStepReporterIsInstalledBeforeTheFirstOpenCapture() {
+        val src = File("src/main/java/com/kreativekoala/summaryai/service/activation/ActivationPlumbing.kt").readText()
+        val install = src.indexOf("RecordSteps.install(")
+        val start = src.indexOf("tracker.onAppStart(")
+        assertTrue(install >= 0 && start >= 0)
+        assertTrue("RecordSteps.install must come before tracker.onAppStart", install < start)
+    }
+
     @Test fun namesUsedAreOnesTheServerAlreadyAllows() {
         val server = File("../../backend/src/services/activationEvents.ts").readText()
         assertTrue(server.contains("'${RecordStepNames.LANDED}'"))

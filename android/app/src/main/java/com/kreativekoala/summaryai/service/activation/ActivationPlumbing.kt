@@ -91,7 +91,7 @@ object ActivationBootstrap {
             val info = app.packageManager.getPackageInfo(app.packageName, 0)
             installKind(info.firstInstallTime, info.lastUpdateTime)
         } catch (_: Exception) { "fresh" }
-        tracker.onAppStart(kind, PlayReferrerFetcher(app))
+        // Before onAppStart: the one-time 'landed' step goes through RecordSteps, which drops steps until it is installed.
         RecordSteps.install(
             RecordStepReporter(
                 prefs, BuildConfig.VERSION_NAME, TestInstall.isTest(app),
@@ -99,6 +99,7 @@ object ActivationBootstrap {
                 post = ::postStep,
             )
         )
+        tracker.onAppStart(kind, PlayReferrerFetcher(app))
     }
 
     private fun funnelHook() = FunnelHook(
