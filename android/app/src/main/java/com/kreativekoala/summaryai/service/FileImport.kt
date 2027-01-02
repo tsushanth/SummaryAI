@@ -2,6 +2,7 @@ package com.kreativekoala.summaryai.service
 
 import android.content.Context
 import android.content.Intent
+import android.content.res.AssetFileDescriptor
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
@@ -21,6 +22,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.File
+import java.io.FileDescriptor
+import java.io.FileInputStream
+import java.io.FileNotFoundException
+import java.io.IOException
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.text.SimpleDateFormat
@@ -137,6 +142,25 @@ object FileImportRules {
         return Source.Open(input, d)
     }
 
+    /**
+     * Runs [shared], which reads the already opened file [fd], then puts [fd] back where it was: everything that reads
+     * it (length, a video's audio track, the copy) moves the same position. A file that cannot be rewound (a pipe from
+     * a cloud app) is left untouched for the copy, and [separate] opens the file again instead.
+     */
+    fun <T> readAndRewind(fd: FileDescriptor, shared: () -> T, separate: () -> T): T {
+        val channel = FileInputStream(fd).channel // not closed: that would close fd
+        val start = try {
+            channel.position()
+        } catch (e: IOException) {
+            return separate()
+        }
+        return try {
+            shared()
+        } finally {
+            channel.position(start)
+        }
+    }
+
     /** Length bucket for the counts (never the exact length of someone's file). */
     fun lengthBucket(seconds: Int?): String = when {
         seconds == null -> "unknown"
@@ -236,21 +260,34 @@ class FileImporter @Inject constructor(
     }
 
     private fun prepare(uri: Uri, typedTitle: String, source: String, attempt: Long): ImportState {
-        val resolver = context.contentResolver
-        return when (val opened = FileImportRules.openSource({ resolver.openInputStream(uri) }, { queryDetails(uri) })) {
+        var descriptor: AssetFileDescriptor? = null
+        val open = { openDescriptor(uri)?.let { (afd, input) -> descriptor = afd; input } }
+        return when (val opened = FileImportRules.openSource(open, { queryDetails(uri) })) {
             FileImportRules.Source.NoAccess, FileImportRules.Source.Unopenable -> {
                 val why = if (opened === FileImportRules.Source.NoAccess) "no_access" else "open"
                 FileImportRules.event("file_unreadable", "source" to source, "why" to why)
                 ImportState.Refused(attempt, FileImportRules.Refusal.UNREADABLE)
             }
             is FileImportRules.Source.Open -> opened.input.use { input ->
-                prepareOpen(uri, input, opened.details, typedTitle, source, attempt)
+                prepareOpen(uri, descriptor!!, input, opened.details, typedTitle, source, attempt)
             }
+        }
+    }
+
+    /** What openInputStream does, keeping the descriptor; closing the stream closes it. */
+    private fun openDescriptor(uri: Uri): Pair<AssetFileDescriptor, InputStream>? {
+        val afd = context.contentResolver.openAssetFileDescriptor(uri, "r") ?: return null
+        return try {
+            afd to afd.createInputStream()
+        } catch (e: IOException) {
+            runCatching { afd.close() }
+            throw FileNotFoundException("Unable to create stream") // i18n-ok: exception text, not shown
         }
     }
 
     private fun prepareOpen(
         uri: Uri,
+        descriptor: AssetFileDescriptor,
         input: InputStream,
         details: FileImportRules.Details,
         typedTitle: String,
@@ -263,7 +300,12 @@ class FileImporter @Inject constructor(
         val mime = runCatching { resolver.getType(uri) }.getOrNull()
         val video = FileImportRules.isVideo(mime)
         val kind = if (video) "video" else "audio"
-        val seconds = FileImportRules.seconds(readDurationMs(uri))
+        val durationMs = FileImportRules.readAndRewind(
+            descriptor.fileDescriptor,
+            shared = { readDurationMs { it.setDataSourceFrom(descriptor) } },
+            separate = { readDurationMs { it.setDataSource(context, uri) } },
+        )
+        val seconds = FileImportRules.seconds(durationMs)
         val bucket = FileImportRules.lengthBucket(seconds)
         FileImportRules.event("file_picked", "source" to source, "kind" to kind, "length" to bucket)
 
@@ -280,7 +322,11 @@ class FileImporter @Inject constructor(
         var contentType = FileImportRules.contentTypeFor(mime)
         var how = "copy"
         if (video) {
-            val muxed = runCatching { extractAudio(uri, part) }.onFailure {
+            val muxed = FileImportRules.readAndRewind(
+                descriptor.fileDescriptor,
+                shared = { runCatching { extractAudio(part) { it.setDataSource(descriptor) } } },
+                separate = { runCatching { extractAudio(part) { it.setDataSource(context, uri, null) } } },
+            ).onFailure {
                 Log.w(TAG, "Audio extraction failed: ${it.javaClass.simpleName}")
                 part.delete()
             }.getOrNull()
@@ -366,10 +412,15 @@ class FileImporter @Inject constructor(
         }
     }
 
-    private fun readDurationMs(uri: Uri): Long? {
+    private fun MediaMetadataRetriever.setDataSourceFrom(afd: AssetFileDescriptor) {
+        if (afd.declaredLength < 0) setDataSource(afd.fileDescriptor)
+        else setDataSource(afd.fileDescriptor, afd.startOffset, afd.declaredLength)
+    }
+
+    private fun readDurationMs(setSource: (MediaMetadataRetriever) -> Unit): Long? {
         val r = MediaMetadataRetriever()
         return try {
-            r.setDataSource(context, uri)
+            setSource(r)
             r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
         } catch (e: Exception) {
             null
@@ -384,11 +435,11 @@ class FileImporter @Inject constructor(
         data class Done(val contentType: String) : Extracted()
     }
 
-    /** Copies the first audio track of [uri] into [out] as it is (no re-encoding). */
-    private fun extractAudio(uri: Uri, out: File): Extracted {
+    /** Copies the first audio track of the file given by [setSource] into [out] as it is (no re-encoding). */
+    private fun extractAudio(out: File, setSource: (MediaExtractor) -> Unit): Extracted {
         val extractor = MediaExtractor()
         try {
-            extractor.setDataSource(context, uri, null)
+            setSource(extractor)
             val track = (0 until extractor.trackCount).firstOrNull {
                 extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)?.startsWith("audio/") == true
             } ?: return Extracted.NoAudio

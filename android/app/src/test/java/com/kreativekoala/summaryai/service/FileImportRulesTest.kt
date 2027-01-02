@@ -107,6 +107,25 @@ class FileImportRulesTest {
         assertEquals(FileImportRules.Details("a.m4a", 1), (ok as FileImportRules.Source.Open).details)
     }
 
+    @Test fun `reading the length or the audio track first leaves the whole file for the copy`() {
+        folder.newFile("shared.mp4").apply { writeText("0123456789") }.inputStream().use { input ->
+            input.skip(2) // a file inside a bigger one does not start at 0
+            val read = FileImportRules.readAndRewind(input.fd, shared = { input.readBytes().size }, separate = { -1 })
+            assertEquals(8, read)
+            // A failed extraction is rewound too: the whole video is sent instead.
+            runCatching {
+                FileImportRules.readAndRewind<Unit>(input.fd, shared = { input.read(); error("bad track") }, separate = {})
+            }
+            assertEquals("23456789", input.readBytes().decodeToString())
+        }
+    }
+
+    @Test fun `a file that cannot be rewound is left for the copy and opened separately`() {
+        // A descriptor without a position, like a pipe.
+        val read = FileImportRules.readAndRewind(java.io.FileDescriptor(), shared = { "shared" }, separate = { "separate" })
+        assertEquals("separate", read)
+    }
+
     @Test fun `length buckets never carry the exact length`() {
         assertEquals("unknown", FileImportRules.lengthBucket(null))
         assertEquals("under_30s", FileImportRules.lengthBucket(29))
