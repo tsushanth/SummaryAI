@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Send oppsummeringen på e-post til deltakerne</string>
+    <string name="attendee_recap_hint">Når den er på, sender Meeting Mind oppsummeringen og handlingspunktene på e-post til de inviterte (opptil 15), etter at et møte fra kalenderen din er oppsummert. Svar kommer til deg, og alle kan melde seg av.</string>
+    <string name="attendee_recap_save_error">Kunne ikke lagre endringen. Sjekk tilkoblingen og prøv igjen.</string>
+</resources>

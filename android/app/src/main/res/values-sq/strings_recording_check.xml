@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Ishte shumë e shkurtër</string>
+    <string name="recording_check_short_message">Regjistrimet nën %1$d sekonda nuk ngarkohen. Vazhdoni për ta shtuar te ky, ose regjistroni përsëri për ta zëvendësuar.</string>
+    <string name="recording_check_silent_title">Nuk dëgjuam asgjë</string>
+    <string name="recording_check_silent_message">Kontrolloni që asgjë nuk e mbulon mikrofonin dhe që nuk është çaktivizuar. Vazhdoni për ta shtuar te ky regjistrim, ose regjistroni përsëri për ta zëvendësuar.</string>
+    <string name="recording_check_keep_going">Vazhdo</string>
+    <string name="recording_check_record_again">Regjistro përsëri</string>
+    <string name="recording_check_upload_anyway">Ngarko prapë</string>
+    <string name="delete_audio_title">Të fshihet ky audio?</string>
+    <string name="delete_audio_message">Ky regjistrim nuk është ngarkuar. Pasi të fshihet, nuk mund të rikuperohet.</string>
+</resources>

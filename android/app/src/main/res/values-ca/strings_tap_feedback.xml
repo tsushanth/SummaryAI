@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Cap aplicació d\'aquest telèfon pot obrir aquest enllaç.</string>
+    <string name="tap_help_unavailable">Les pàgines d\'ajuda encara no estan llestes. Toca Envia comentaris per preguntar-nos el que vulguis.</string>
+    <string name="tap_feedback_unavailable">El formulari de comentaris no es pot obrir ara mateix. Torna-ho a provar més tard.</string>
+    <string name="tap_subscription_page_unavailable">No s\'ha pogut obrir Google Play. Obre l\'aplicació Play Store per gestionar la teva subscripció.</string>
+    <string name="tap_mic_blocked">L\'accés al micròfon està desactivat per a Meeting Mind. Permet-lo a Configuració per gravar.</string>
+    <string name="tap_no_file_picker">Cap aplicació d\'aquest telèfon pot triar un fitxer.</string>
+    <string name="tap_playback_failed">No s\'ha pogut reproduir l\'àudio. Comprova la connexió i torna-ho a provar.</string>
+    <string name="tap_recordings_load_failed">No s\'han pogut carregar les teves gravacions</string>
+    <string name="tap_todos_load_failed">No s\'han pogut carregar les teves tasques</string>
+    <string name="tap_search_failed">Ara mateix no es pot cercar</string>
+    <string name="tap_load_failed_hint">Comprova la connexió i torna-ho a provar.</string>
+    <string name="tap_finish_recording_first">Acaba primer la gravació actual i després torna a provar la pujada.</string>
+    <string name="tap_favorite_failed">No s\'han pogut actualitzar els preferits. Comprova la connexió i torna-ho a provar.</string>
+</resources>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Мой нумар</string>
+    <string name="phone_own_title">Ваш уласны нумар з тэлефонным агентам</string>
+    <string name="phone_own_intro">Атрымайце нумар у ЗША або Канадзе. Апішыце сваімі словамі, што вам трэба, і агент будзе адказваць на выклікі. Вы атрымаеце рэзюмэ і расшыфроўку кожнага выкліку.</string>
+    <string name="phone_trial_offer">Бясплатны пробны перыяд: %1$d дн. і %2$d хв агента. Аплата не патрабуецца.</string>
+    <string name="phone_number_country">Краіна нумара</string>
+    <string name="phone_number_area_code">Код мясцовасці (неабавязкова)</string>
+    <string name="phone_number_get">Атрымаць мой нумар</string>
+    <string name="phone_trial_confirm_title">Пачаць бясплатны пробны перыяд?</string>
+    <string name="phone_trial_confirm_body">Новы нумар будзе наладжаны для вас зараз. Пробны перыяд доўжыцца %1$d дн. і ўключае %2$d хв агента. Калі пробны перыяд скончыцца або хвіліны будуць выкарыстаны, нумар будзе вызвалены, і аднавіць яго не атрымаецца.</string>
+    <string name="phone_trial_start">Пачаць пробны перыяд</string>
+    <string name="phone_trial_status">Бясплатны пробны перыяд да %1$s. Засталося хвілін агента: %2$d</string>
+    <string name="phone_plan_status">Засталося хвілін агента: %1$d. Засталося хвілін выклікаў: %2$d</string>
+    <string name="phone_plan_includes">Уключае %1$d хв выклікаў і %2$d хв агента ў кожным расліковым перыядзе.</string>
+    <string name="phone_subscribe">Падпісацца за %1$s</string>
+    <string name="phone_trial_end">Скончыць пробны перыяд</string>
+    <string name="phone_trial_end_title">Скончыць бясплатны пробны перыяд?</string>
+    <string name="phone_trial_end_body">Ваш нумар і агент будуць выдалены зараз. Аднавіць нумар не атрымаецца. Вашы мінулыя выклікі і запісы застануцца.</string>
+    <string name="phone_trial_ended">Ваш бясплатны пробны перыяд скончыўся. Вашы мінулыя выклікі і запісы застаюцца ў праграме.</string>
+    <string name="phone_number_removing">Ваш нумар выдаляецца.</string>
+    <string name="phone_own_number_label">Ваш нумар Meeting Mind</string>
+    <string name="phone_number_answers_agent">Ваш агент адказвае на выклікі на гэты нумар.</string>
+    <string name="phone_number_rings_you">Выклікі на гэты нумар гучаць на вашым тэлефоне.</string>
+    <string name="phone_agent_title">Тэлефонны агент</string>
+    <string name="phone_agent_prompt_label">Што павінен рабіць ваш агент?</string>
+    <string name="phone_agent_prompt_hint">Напрыклад: прымаць паведамленні і пытацца імя абанента і нумар для зваротнага выкліку.</string>
+    <string name="phone_agent_language">Мова, на якой гаворыць агент</string>
+    <string name="phone_agent_create">Стварыць агента</string>
+    <string name="phone_agent_saving">Наладжваем вашага агента. Гэта можа заняць хвіліну або больш.</string>
+    <string name="phone_agent_delete">Выдаліць агента</string>
+    <string name="phone_agent_delete_title">Выдаліць гэтага агента?</string>
+    <string name="phone_agent_delete_body">Выклікі на ваш нумар будуць гучаць на вашым тэлефоне.</string>
+    <string name="phone_agent_left_out">Агент размаўляе, задае пытанні і прымае паведамленні. Іншае з вашага апісання не ўлічана.</string>
+    <string name="phone_agent_results_hint">Выклікі, на якія адказаў ваш агент, з\'яўляюцца ўва ўкладцы «Выклікі» разам з расшыфроўкай.</string>
+    <string name="phone_call_answered_by_agent">Адказаў ваш агент</string>
+    <string name="phone_result_collected">Сабраныя даныя</string>
+    <string name="phone_result_agent">Агент</string>
+    <string name="phone_result_caller">Абанент</string>
+    <string name="phone_error_trial_used">Бясплатны пробны перыяд ужо выкарыстаны.</string>
+    <string name="phone_error_trial_full">Зараз няма вольных месцаў для бясплатнага пробнага перыяду. Праверце пазней.</string>
+    <string name="phone_error_no_number_found">У гэтай мясцовасці няма даступных нумароў. Паспрабуйце іншы код мясцовасці.</string>
+    <string name="phone_error_number_pending">Ваш нумар наладжваецца. Праверце праз хвіліну.</string>
+    <string name="phone_error_number_failed">Не атрымалася наладзіць нумар. Паспрабуйце яшчэ раз.</string>
+    <string name="phone_error_agent_failed">Не атрымалася наладзіць агента. Паспрабуйце яшчэ раз.</string>
+    <string name="phone_error_agent_not_allowed">Гэта апісанне нельга выкарыстоўваць. Змяніце яго і паспрабуйце яшчэ раз.</string>
+    <string name="phone_error_agent_language">Выберыце іншую мову для агента.</string>
+    <string name="phone_error_agent_limit">Зараз змяніць агента больш нельга. Паспрабуйце пазней.</string>
+    <string name="phone_error_purchase">Пакуль не атрымалася пацвердзіць пакупку. Адкрыйце гэты экран яшчэ раз праз некалькі хвілін.</string>
+    <string name="phone_error_purchase_in_use">Гэтая пакупка належыць іншаму акаўнту.</string>
+</resources>

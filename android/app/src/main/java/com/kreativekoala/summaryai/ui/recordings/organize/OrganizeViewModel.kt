@@ -1,6 +1,8 @@
 package com.kreativekoala.summaryai.ui.recordings.organize
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
+import com.kreativekoala.summaryai.R
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.data.api.models.CreateShareResponse
 import com.kreativekoala.summaryai.data.api.models.FolderDto
@@ -17,8 +19,13 @@ import javax.inject.Inject
 data class OrganizeUiState(
     val folders: List<FolderDto> = emptyList(),
     val busy: Boolean = false,
-    val error: String? = null,
+    /** A string resource, never the exception's text (the sheet used to show "HTTP 500 ..."). */
+    @StringRes val error: Int? = null,
 )
+
+/** What a failed organize or share call shows. The repository already rethrows cancellation, so this only sees real failures. */
+@StringRes
+internal fun organizeErrorText(@Suppress("UNUSED_PARAMETER") e: Throwable?): Int = R.string.something_went_wrong
 
 /** Folder assignment / tag editing for one recording (bottom sheet). */
 @HiltViewModel
@@ -49,7 +56,7 @@ class OrganizeViewModel @Inject constructor(
                     onDone(v)
                 },
                 onFailure = { e ->
-                    _state.update { it.copy(busy = false, error = e.message ?: "Something went wrong") }
+                    _state.update { it.copy(busy = false, error = organizeErrorText(e)) }
                 },
             )
         }
@@ -64,11 +71,11 @@ class OrganizeViewModel @Inject constructor(
             val created = repository.createFolder(name)
             val folder = created.getOrNull()
             if (folder == null) {
-                _state.update { it.copy(busy = false, error = created.exceptionOrNull()?.message ?: "Could not create folder") }
+                _state.update { it.copy(busy = false, error = organizeErrorText(created.exceptionOrNull())) }
                 return@launch
             }
             val moved = repository.moveToFolder(recordingId, folder.id)
-            _state.update { it.copy(busy = false, error = moved.exceptionOrNull()?.message) }
+            _state.update { it.copy(busy = false, error = moved.exceptionOrNull()?.let { e -> organizeErrorText(e) }) }
             reloadFolders()
             if (moved.isSuccess) onDone()
         }
@@ -82,7 +89,7 @@ data class PublicLinkUiState(
     val shares: List<ShareDto> = emptyList(),
     val created: CreateShareResponse? = null,
     val busy: Boolean = false,
-    val error: String? = null,
+    @StringRes val error: Int? = null,
 )
 
 /** Creates / lists / revokes public share links for one recording. */
@@ -98,7 +105,7 @@ class PublicLinkViewModel @Inject constructor(
         viewModelScope.launch {
             repository.getShares(recordingId).fold(
                 onSuccess = { s -> _state.update { it.copy(shares = s.filter { x -> x.revokedAt == null }) } },
-                onFailure = { e -> _state.update { it.copy(error = e.message) } },
+                onFailure = { e -> _state.update { it.copy(error = organizeErrorText(e)) } },
             )
         }
     }
@@ -108,7 +115,7 @@ class PublicLinkViewModel @Inject constructor(
             _state.update { it.copy(busy = true, error = null) }
             repository.createShare(recordingId, includeTranscript, expiresInDays).fold(
                 onSuccess = { r -> _state.update { it.copy(busy = false, created = r) } },
-                onFailure = { e -> _state.update { it.copy(busy = false, error = e.message ?: "Could not create link") } },
+                onFailure = { e -> _state.update { it.copy(busy = false, error = organizeErrorText(e)) } },
             )
             load(recordingId)
         }
@@ -119,7 +126,7 @@ class PublicLinkViewModel @Inject constructor(
             _state.update { it.copy(busy = true, error = null) }
             repository.revokeShare(recordingId, shareId).fold(
                 onSuccess = { _state.update { it.copy(busy = false) } },
-                onFailure = { e -> _state.update { it.copy(busy = false, error = e.message ?: "Could not revoke link") } },
+                onFailure = { e -> _state.update { it.copy(busy = false, error = organizeErrorText(e)) } },
             )
             load(recordingId)
         }

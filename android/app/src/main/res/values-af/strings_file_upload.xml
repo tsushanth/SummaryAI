@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Laai \'n oudio- of videolêer op</string>
+    <string name="upload_file_too_big">Hierdie lêer is te lank of te groot. Lêers kan tot %1$d uur en 2 GB wees.</string>
+    <string name="upload_file_unreadable">Hierdie lêer het geen oudio wat gelees kan word nie. Kies asseblief \'n ander lêer.</string>
+    <string name="upload_file_no_space">Nie genoeg vrye spasie op hierdie foon om hierdie lêer voor te berei nie.</string>
+</resources>

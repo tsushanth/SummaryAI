@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">በድምጽ ጨምር ወይም ጠይቅ</string>
+    <string name="voice_entry_debrief">ማጠቃለያውን አድምጥ</string>
+    <string name="voice_sheet_title">በእጅ-ነጻ</string>
+    <string name="voice_listening">በማዳመጥ ላይ…</string>
+    <string name="voice_working">አንድ አፍታ…</string>
+    <string name="voice_speaking">በመናገር ላይ…</string>
+    <string name="voice_heard_label">የሰማሁት</string>
+    <string name="voice_save">አስቀምጥ</string>
+    <string name="voice_edit">አርትዕ</string>
+    <string name="voice_cancel">ተወው</string>
+    <string name="voice_undo">ቀልብስ</string>
+    <string name="voice_close">ተጠናቋል</string>
+    <string name="voice_add_to_calendar">ወደ ቀን መቁጠሪያ ጨምር</string>
+    <string name="voice_email_this">ይህን በኢሜይል ላክ</string>
+    <string name="voice_outward_note">የቀን መቁጠሪያዎን ወይም የደብዳቤ መተግበሪያዎን ይከፍታል። እዚያ እስኪነኩ ድረስ ምንም አይላክም።</string>
+    <string name="voice_try_hint">ይሞክሩ፦ \"ሰነዱን እስከ ዓርብ እንዲላክ የተግባር ንጥል ጨምር\"፣ \"ክፍት ተግባሮቼ ምንድን ናቸው\" ወይም \"የበጀት ንጥሉን እንደተጠናቀቀ ምልክት አድርግ\"።</string>
+    <string name="voice_no_calendar_app">ምንም የቀን መቁጠሪያ መተግበሪያ አልተገኘም።</string>
+    <string name="voice_no_mail_app">ምንም የደብዳቤ መተግበሪያ አልተገኘም።</string>
+</resources>

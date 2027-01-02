@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">এটি খুব ছোট ছিল</string>
+    <string name="recording_check_short_message">%1$d সেকেন্ডের কম দৈর্ঘ্যের রেকর্ডিং আপলোড করা হয় না। এটির সাথে যোগ করতে চালিয়ে যান, অথবা এটি বদলাতে আবার রেকর্ড করুন।</string>
+    <string name="recording_check_silent_title">আমরা কিছুই শুনতে পাইনি</string>
+    <string name="recording_check_silent_message">মাইক্রোফোন কিছু দিয়ে ঢাকা নেই এবং বন্ধ করা নেই কি না দেখে নিন। এটির সাথে যোগ করতে চালিয়ে যান, অথবা এটি বদলাতে আবার রেকর্ড করুন।</string>
+    <string name="recording_check_keep_going">চালিয়ে যান</string>
+    <string name="recording_check_record_again">আবার রেকর্ড করুন</string>
+    <string name="recording_check_upload_anyway">তবুও আপলোড করুন</string>
+    <string name="delete_audio_title">এই অডিও মুছবেন?</string>
+    <string name="delete_audio_message">এই রেকর্ডিং আপলোড করা হয়নি। একবার মুছে ফেললে এটি আর ফিরে পাওয়া যাবে না।</string>
+</resources>

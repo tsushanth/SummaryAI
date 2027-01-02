@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">A telefonon nincs olyan alkalmazás, amely meg tudná nyitni ezt a linket.</string>
+    <string name="tap_help_unavailable">A súgóoldalak még nem érhetők el. Koppints a Visszajelzés küldése gombra, ha kérdezni szeretnél.</string>
+    <string name="tap_feedback_unavailable">A visszajelzési űrlap most nem nyitható meg. Kérjük, próbáld újra később.</string>
+    <string name="tap_subscription_page_unavailable">A Google Play megnyitása nem sikerült. Az előfizetés kezeléséhez nyisd meg a Play Store alkalmazást.</string>
+    <string name="tap_mic_blocked">A mikrofonhozzáférés ki van kapcsolva a Meeting Mind számára. A felvételhez engedélyezd a Beállításokban.</string>
+    <string name="tap_no_file_picker">A telefonon nincs olyan alkalmazás, amely ki tudna választani egy fájlt.</string>
+    <string name="tap_playback_failed">A hang lejátszása nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="tap_recordings_load_failed">A felvételeid betöltése nem sikerült</string>
+    <string name="tap_todos_load_failed">A teendőid betöltése nem sikerült</string>
+    <string name="tap_search_failed">A keresés most nem lehetséges</string>
+    <string name="tap_load_failed_hint">Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="tap_finish_recording_first">Előbb fejezd be a jelenlegi felvételt, majd próbáld újra a feltöltést.</string>
+    <string name="tap_favorite_failed">A kedvencek frissítése nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+</resources>

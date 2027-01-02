@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">이 휴대전화에서 이 링크를 열 수 있는 앱이 없습니다.</string>
+    <string name="tap_help_unavailable">도움말 페이지가 아직 준비되지 않았습니다. 궁금한 점은 의견 보내기를 눌러 문의해 주세요.</string>
+    <string name="tap_feedback_unavailable">지금은 의견 양식을 열 수 없습니다. 나중에 다시 시도해 주세요.</string>
+    <string name="tap_subscription_page_unavailable">Google Play를 열 수 없습니다. Play Store 앱을 열어 구독을 관리하세요.</string>
+    <string name="tap_mic_blocked">Meeting Mind의 마이크 접근이 꺼져 있습니다. 녹음하려면 설정에서 허용해 주세요.</string>
+    <string name="tap_no_file_picker">이 휴대전화에서 파일을 선택할 수 있는 앱이 없습니다.</string>
+    <string name="tap_playback_failed">오디오를 재생할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.</string>
+    <string name="tap_recordings_load_failed">녹음을 불러올 수 없습니다</string>
+    <string name="tap_todos_load_failed">할 일을 불러올 수 없습니다</string>
+    <string name="tap_search_failed">지금은 검색할 수 없습니다</string>
+    <string name="tap_load_failed_hint">연결 상태를 확인하고 다시 시도해 주세요.</string>
+    <string name="tap_finish_recording_first">먼저 현재 녹음을 마친 후 다시 업로드해 주세요.</string>
+    <string name="tap_favorite_failed">즐겨찾기를 업데이트할 수 없습니다. 연결 상태를 확인하고 다시 시도해 주세요.</string>
+</resources>

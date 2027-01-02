@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">या फोनवरील कोणतेही अ‍ॅप ही लिंक उघडू शकत नाही.</string>
+    <string name="tap_help_unavailable">मदत पृष्ठे अजून तयार नाहीत. आम्हाला काही विचारायचे असल्यास अभिप्राय पाठवा वर टॅप करा.</string>
+    <string name="tap_feedback_unavailable">अभिप्राय फॉर्म सध्या उघडता येत नाही. कृपया नंतर पुन्हा प्रयत्न करा.</string>
+    <string name="tap_subscription_page_unavailable">Google Play उघडता आले नाही. तुमची सदस्यता व्यवस्थापित करण्यासाठी Play Store अ‍ॅप उघडा.</string>
+    <string name="tap_mic_blocked">Meeting Mind साठी मायक्रोफोन अ‍ॅक्सेस बंद आहे. रेकॉर्ड करण्यासाठी सेटिंग्जमध्ये परवानगी द्या.</string>
+    <string name="tap_no_file_picker">या फोनवरील कोणतेही अ‍ॅप फाइल निवडू शकत नाही.</string>
+    <string name="tap_playback_failed">ऑडिओ प्ले करता आला नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="tap_recordings_load_failed">तुमचे रेकॉर्डिंग लोड करता आले नाहीत</string>
+    <string name="tap_todos_load_failed">तुमच्या कृती आयटम लोड करता आल्या नाहीत</string>
+    <string name="tap_search_failed">सध्या शोधता येत नाही</string>
+    <string name="tap_load_failed_hint">तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="tap_finish_recording_first">आधी सध्याचे रेकॉर्डिंग पूर्ण करा, मग पुन्हा अपलोड करण्याचा प्रयत्न करा.</string>
+    <string name="tap_favorite_failed">आवडते अपडेट करता आले नाही. तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.</string>
+</resources>

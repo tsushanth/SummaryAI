@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">മീറ്റിംഗ് സംഗ്രഹം തയ്യാർ</string>
+    <string name="summary_push_body">“%1$s”: സംഗ്രഹവും ചെയ്യേണ്ട കാര്യങ്ങളും എത്തി. വായിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+</resources>

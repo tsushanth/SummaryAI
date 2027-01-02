@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">ບໍ່ມີແອັບໃນໂທລະສັບນີ້ທີ່ສາມາດເປີດລິ້ງນີ້ໄດ້.</string>
+    <string name="tap_help_unavailable">ໜ້າຊ່ວຍເຫຼືອຍັງບໍ່ພ້ອມເທື່ອ. ແຕະ ສົ່ງຄຳຕິຊົມ ເພື່ອຖາມຫຍັງກໍໄດ້.</string>
+    <string name="tap_feedback_unavailable">ຕອນນີ້ເປີດແບບຟອມຄຳຕິຊົມບໍ່ໄດ້. ກະລຸນາລອງໃໝ່ພາຍຫຼັງ.</string>
+    <string name="tap_subscription_page_unavailable">ເປີດ Google Play ບໍ່ໄດ້. ເປີດແອັບ Play Store ເພື່ອຈັດການການສະໝັກສະມາຊິກຂອງທ່ານ.</string>
+    <string name="tap_mic_blocked">ການເຂົ້າເຖິງໄມໂຄຣໂຟນຖືກປິດສຳລັບ Meeting Mind. ອະນຸຍາດໃນການຕັ້ງຄ່າເພື່ອບັນທຶກສຽງ.</string>
+    <string name="tap_no_file_picker">ບໍ່ມີແອັບໃນໂທລະສັບນີ້ທີ່ສາມາດເລືອກໄຟລ໌ໄດ້.</string>
+    <string name="tap_playback_failed">ຫຼິ້ນສຽງບໍ່ໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="tap_recordings_load_failed">ໂຫຼດການບັນທຶກຂອງທ່ານບໍ່ໄດ້</string>
+    <string name="tap_todos_load_failed">ໂຫຼດລາຍການທີ່ຕ້ອງເຮັດຂອງທ່ານບໍ່ໄດ້</string>
+    <string name="tap_search_failed">ຕອນນີ້ຄົ້ນຫາບໍ່ໄດ້</string>
+    <string name="tap_load_failed_hint">ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="tap_finish_recording_first">ກະລຸນາບັນທຶກສຽງປັດຈຸບັນໃຫ້ຈົບກ່ອນ ແລ້ວຈຶ່ງລອງອັບໂຫຼດໃໝ່.</string>
+    <string name="tap_favorite_failed">ອັບເດດລາຍການທີ່ມັກບໍ່ໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+</resources>

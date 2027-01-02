@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">ຮັບບົດສະຫຼຸບຂອງເຈົ້າດຽວນີ້ບໍ?</string>
+    <string name="guest_notice_body">ເພື່ອສ້າງບົດສະຫຼຸບ, ພວກເຮົາຈະອັບໂຫຼດບັນທຶກສຽງນີ້ໄປຫາເຊີບເວີຂອງພວກເຮົາ. ຖ້າເຈົ້າບໍ່ສ້າງບັນຊີພາຍໃນ 24 ຊົ່ວໂມງ, ພວກເຮົາຈະລຶບບັນທຶກສຽງ ແລະ ບົດສະຫຼຸບຂອງມັນ. ບົດສະຫຼຸບຟຣີໜຶ່ງຄັ້ງຕໍ່ໂທລະສັບ.</string>
+    <string name="guest_notice_accept">ອັບໂຫຼດ ແລະ ສະຫຼຸບ</string>
+    <string name="guest_sign_up_instead">ລົງທະບຽນແທນ</string>
+    <string name="guest_making_summary">ກຳລັງສ້າງບົດສະຫຼຸບຂອງເຈົ້າ…</string>
+    <string name="guest_summary_title">ບົດສະຫຼຸບຂອງເຈົ້າ</string>
+    <string name="guest_keep_button">ສ້າງບັນຊີເພື່ອເກັບມັນໄວ້</string>
+    <string name="guest_keep_line">ຖ້າບໍ່ມີບັນຊີ, ບັນທຶກສຽງ ແລະ ບົດສະຫຼຸບນີ້ຈະຖືກລຶບພາຍໃນ 24 ຊົ່ວໂມງ.</string>
+    <string name="guest_too_short_title">ສັ້ນເກີນໄປສຳລັບບົດສະຫຼຸບ</string>
+    <string name="guest_too_short_line">ບົດສະຫຼຸບຕ້ອງການບັນທຶກສຽງຢ່າງໜ້ອຍ %1$d ວິນາທີ. ບັນທຶກໃໝ່ ແລະ ເວົ້າໃຫ້ດົນຂຶ້ນອີກໜ້ອຍໜຶ່ງ.</string>
+    <string name="guest_failed_line">ພວກເຮົາບໍ່ສາມາດສ້າງບົດສະຫຼຸບຂອງເຈົ້າໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ ແລ້ວລອງໃໝ່.</string>
+    <string name="guest_try_again">ລອງໃໝ່</string>
+    <string name="guest_keep_going_hint">ສືບຕໍ່ເວົ້າ: ບົດສະຫຼຸບຕ້ອງການຢ່າງໜ້ອຍ %1$d ວິນາທີ.</string>
+</resources>

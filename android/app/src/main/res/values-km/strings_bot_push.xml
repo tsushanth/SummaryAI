@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">បូតកិច្ចប្រជុំ</string>
+    <string name="bot_push_waiting_title">អនុញ្ញាតឱ្យបូតរបស់អ្នកចូល</string>
+    <string name="bot_push_waiting_body">បូត Meeting Mind របស់អ្នកកំពុងរង់ចាំការអនុញ្ញាតឱ្យចូល %1$s។</string>
+    <string name="bot_push_waiting_body_generic">បូត Meeting Mind របស់អ្នកកំពុងរង់ចាំការអនុញ្ញាតឱ្យចូលកិច្ចប្រជុំរបស់អ្នក។</string>
+    <string name="zoom_no_passcode_warning">តំណ Zoom នេះគ្មានលេខសម្ងាត់ទេ។ ប្រសិនបើកិច្ចប្រជុំត្រូវការ បូតមិនអាចចូលរួមបានទេ។ សូមចម្លងតំណអញ្ជើញដែលមានលេខសម្ងាត់។</string>
+    <string name="bot_allowance_refused_body">អ្នកបានប្រើនាទីបូតប្រជុំសម្រាប់ខែនេះអស់ហើយ ដូច្នេះបូតមិនបានចូលរួម %1$s ទេ។ ដំឡើងកម្រិតដើម្បីទទួលបានពេលវេលាបូតបន្ថែម។</string>
+    <string name="bot_allowance_warn80_body">អ្នកបានប្រើ 80%% នៃនាទីបូតប្រជុំសម្រាប់ខែនេះ (%1$d / %2$d)។ ដំឡើងកម្រិតដើម្បីទទួលបានពេលវេលាបូតបន្ថែម។</string>
+    <string name="bot_allowance_upgrade">ដំឡើងកម្រិត</string>
+</resources>

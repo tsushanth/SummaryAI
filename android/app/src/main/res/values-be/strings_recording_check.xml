@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Занадта кароткі запіс</string>
+    <string name="recording_check_short_message">Запісы карацей за %1$d с не загружаюцца. Працягніце, каб дадаць да гэтага запісу, або запішыце яшчэ раз, каб замяніць яго.</string>
+    <string name="recording_check_silent_title">Мы нічога не пачулі</string>
+    <string name="recording_check_silent_message">Праверце, што мікрafon нічым не закрыты і не выключаны. Працягніце, каб дадаць да гэтага запісу, або запішыце яшчэ раз, каб замяніць яго.</string>
+    <string name="recording_check_keep_going">Працягнуць</string>
+    <string name="recording_check_record_again">Запісаць яшчэ раз</string>
+    <string name="recording_check_upload_anyway">Усё роўна загрузіць</string>
+    <string name="delete_audio_title">Выдаліць гэты аудыёзапіс?</string>
+    <string name="delete_audio_message">Гэты запіс не быў загружаны. Пасля выдалення яго нельга будзе аднавіць.</string>
+</resources>

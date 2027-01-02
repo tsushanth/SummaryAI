@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Subukan ang dagdag na oras ng bot nang libre sa loob ng %1$d araw</string>
+    <string name="winback_terms">Libre sa loob ng %1$d araw, pagkatapos ay %2$s bawat buwan. Sisingilin ng Google Play ang paraan ng pagbabayad mo kapag natapos ang mga libreng araw, maliban kung magkansela ka bago noon. Magkansela anumang oras sa Google Play.</string>
+    <string name="winback_start">Simulan ang %1$d araw nang libre</string>
+</resources>

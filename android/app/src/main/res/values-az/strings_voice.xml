@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Səslə əlavə et və ya soruş</string>
+    <string name="voice_entry_debrief">Xülasəni dinlə</string>
+    <string name="voice_sheet_title">Əllərsiz rejim</string>
+    <string name="voice_listening">Dinlənilir…</string>
+    <string name="voice_working">Bir anlıq…</string>
+    <string name="voice_speaking">Səsləndirilir…</string>
+    <string name="voice_heard_label">Eşitdiyim</string>
+    <string name="voice_save">Saxla</string>
+    <string name="voice_edit">Redaktə et</string>
+    <string name="voice_cancel">Ləğv et</string>
+    <string name="voice_undo">Geri al</string>
+    <string name="voice_close">Hazırdır</string>
+    <string name="voice_add_to_calendar">Təqvimə əlavə et</string>
+    <string name="voice_email_this">E-poçtla göndər</string>
+    <string name="voice_outward_note">Təqvim və ya poçt tətbiqinizi açır. Orada toxunmayana qədər heç nə göndərilmir.</string>
+    <string name="voice_try_hint">Sınayın: \"cüməyə qədər təqdimatı göndərmək üçün fəaliyyət bəndi əlavə et\", \"açıq tapşırıqlarım hansılardır\" və ya \"büdcə bəndini tamamlandı kimi işarələ\".</string>
+    <string name="voice_no_calendar_app">Təqvim tətbiqi tapılmadı.</string>
+    <string name="voice_no_mail_app">Poçt tətbiqi tapılmadı.</string>
+</resources>

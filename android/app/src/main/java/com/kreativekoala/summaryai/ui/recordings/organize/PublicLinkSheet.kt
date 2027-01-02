@@ -111,7 +111,7 @@ fun PublicLinkSheet(
             }
 
             state.error?.let {
-                Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
             }
 
             if (state.shares.isNotEmpty()) {
@@ -143,5 +143,11 @@ private fun shareUrl(context: Context, url: String) {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, url)
     }
-    context.startActivity(Intent.createChooser(intent, "Share link").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    // Says "Couldn't share." instead of doing nothing when the share sheet cannot open.
+    com.kreativekoala.summaryai.ui.components.TapFeedback.startOrExplain(
+        context,
+        com.kreativekoala.summaryai.ShareMeetingLinkActivity.withoutSelf(Intent.createChooser(intent, "Share link"), context),
+        R.string.share_error_default,
+        "share_public_link",
+    )
 }

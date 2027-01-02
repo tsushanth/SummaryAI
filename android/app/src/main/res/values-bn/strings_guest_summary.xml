@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">এখনই তোমার সারাংশ পাবে?</string>
+    <string name="guest_notice_body">তোমার সারাংশ তৈরি করতে আমরা এই রেকর্ডিং আমাদের সার্ভারে আপলোড করি। তুমি 24 ঘণ্টার মধ্যে অ্যাকাউন্ট তৈরি না করলে আমরা রেকর্ডিং ও তার সারাংশ মুছে ফেলি। প্রতি ফোনে একটি ফ্রি সারাংশ।</string>
+    <string name="guest_notice_accept">আপলোড করে সারাংশ বানাও</string>
+    <string name="guest_sign_up_instead">বরং সাইন আপ করো</string>
+    <string name="guest_making_summary">তোমার সারাংশ তৈরি হচ্ছে…</string>
+    <string name="guest_summary_title">তোমার সারাংশ</string>
+    <string name="guest_keep_button">রাখতে অ্যাকাউন্ট তৈরি করো</string>
+    <string name="guest_keep_line">অ্যাকাউন্ট ছাড়া এই রেকর্ডিং ও সারাংশ 24 ঘণ্টার মধ্যে মুছে যাবে।</string>
+    <string name="guest_too_short_title">সারাংশের জন্য খুব ছোট</string>
+    <string name="guest_too_short_line">সারাংশের জন্য অন্তত %1$d সেকেন্ডের রেকর্ডিং লাগে। আবার রেকর্ড করো এবং একটু বেশি সময় কথা বলো।</string>
+    <string name="guest_failed_line">তোমার সারাংশ তৈরি করা যায়নি। সংযোগ দেখে আবার চেষ্টা করো।</string>
+    <string name="guest_try_again">আবার চেষ্টা করো</string>
+    <string name="guest_keep_going_hint">চালিয়ে যাও: সারাংশের জন্য অন্তত %1$d সেকেন্ড লাগে।</string>
+</resources>

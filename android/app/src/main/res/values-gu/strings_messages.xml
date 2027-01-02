@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">સાંભળવા માટે માઇક્રોફોનની પરવાનગી જરૂરી છે.</string>
+    <string name="voice_heard_nothing">મને કંઈ સંભળાયું નહીં.</string>
+    <string name="voice_recognition_unavailable">આ ફોન પર સ્પીચ રેકગ્નિશન ઉપલબ્ધ નથી.</string>
+    <string name="voice_listening_failed">સાંભળવામાં નિષ્ફળ. ફરી પ્રયાસ કરો.</string>
+    <string name="speech_error_unavailable">આ ડિવાઇસ પર સ્પીચ રેકગ્નિશન ઉપલબ્ધ નથી</string>
+    <string name="coach_unlock_credits_failed">ક્રેડિટ અનલૉક કરી શકાયા નથી: %1$s</string>
+    <string name="coach_subscription_unavailable">સબ્સ્ક્રિપ્શન હજી ઉપલબ્ધ નથી. કૃપા કરીને થોડીવારમાં ફરી પ્રયાસ કરો.</string>
+</resources>

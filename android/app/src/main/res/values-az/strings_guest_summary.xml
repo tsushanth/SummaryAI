@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Xülasəni indi almaq istəyirsən?</string>
+    <string name="guest_notice_body">Xülasəni hazırlamaq üçün bu qeydi serverimizə yükləyirik. 24 saat ərzində hesab yaratmasan, qeydi və onun xülasəsini silirik. Hər telefona bir pulsuz xülasə.</string>
+    <string name="guest_notice_accept">Yüklə və xülasə et</string>
+    <string name="guest_sign_up_instead">Əvəzinə qeydiyyatdan keç</string>
+    <string name="guest_making_summary">Xülasən hazırlanır…</string>
+    <string name="guest_summary_title">Sənin xülasən</string>
+    <string name="guest_keep_button">Saxlamaq üçün hesab yarat</string>
+    <string name="guest_keep_line">Hesab olmadan bu qeyd və xülasə 24 saat ərzində silinir.</string>
+    <string name="guest_too_short_title">Xülasə üçün çox qısadır</string>
+    <string name="guest_too_short_line">Xülasə üçün ən azı %1$d saniyəlik qeyd lazımdır. Yenidən qeyd et və bir az daha uzun danış.</string>
+    <string name="guest_failed_line">Xülasəni hazırlaya bilmədik. Bağlantını yoxla və yenidən cəhd et.</string>
+    <string name="guest_try_again">Yenidən cəhd et</string>
+    <string name="guest_keep_going_hint">Davam et: xülasə üçün ən azı %1$d saniyə lazımdır.</string>
+</resources>

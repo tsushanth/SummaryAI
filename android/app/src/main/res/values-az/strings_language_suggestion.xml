@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Görüş %1$s dilindədir? İstifadə etmək üçün toxunun.</string>
+    <string name="meeting_language_suggest_note">Dil seçmək yekun transkripti həmin dilə bağlayır, canlı subtitrlər isə bir neçə dəqiqə gecikə bilər. Qarışıq dilli görüşlər üçün Avtomatik aşkarlamanı saxlayın.</string>
+</resources>

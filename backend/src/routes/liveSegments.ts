@@ -13,6 +13,7 @@
  *   200 stored (also when every segment was a duplicate)   400 invalid schema   401 bad/missing/stale signature
  *   404 route disabled or unknown ref (permanent)          413 body too large   429 rate limited   500 retryable
  */
+import { runIsClosedByDeletion } from '../services/recallMediaDeletion.js';
 import express, { Router, Request, Response, NextFunction } from 'express';
 import { z } from 'zod';
 import { supabaseAdmin } from '../lib/supabase.js';
@@ -139,7 +140,7 @@ export function liveSegmentsRouter(opts: { nowSec?: () => number } = {}): Router
 
       // Look up by live_stt_ref, not recall_bot_id: recall_bot_id is only stored after Recall answers the create call.
       // Tolerates a database without migration 030 (live_stt_fallback): the fallback state is then simply absent.
-      const { data: botRun, error: botError } = await selectLiveRun('live_stt_ref', body.ref, 'recall_bot_id');
+      const { data: botRun, error: botError } = await selectLiveRun('live_stt_ref', body.ref, 'recall_bot_id, status, error_code');
       if (botError) {
         console.error(`${TAG} bot run lookup failed`);
         return fail(res, 500, 'INTERNAL', 'Lookup failed');
@@ -148,6 +149,8 @@ export function liveSegmentsRouter(opts: { nowSec?: () => number } = {}): Router
       if (!botRun || (provider !== 'soniox' && provider !== 'shadow')) {
         return fail(res, 404, 'UNKNOWN_REF', 'Unknown ref');
       }
+      // The person deleted the recording: nothing is stored for it any more.
+      if (runIsClosedByDeletion(botRun as { status?: string; error_code?: string })) { res.json({ ok: true, ignored: true }); return; }
       const shadow = provider === 'shadow';
       const ns = shadow ? 'shadow' : 'live';
 
@@ -218,12 +221,13 @@ export function liveSegmentsRouter(opts: { nowSec?: () => number } = {}): Router
       // In-meeting voice assistant, only when it is told to take its wake phrase from this stream. Newly stored segments only (a
       // retried batch must not ask twice), never awaited (the assistant must not slow down or fail the sink), nothing logged.
       const recallBotId = (botRun as { recall_bot_id?: string | null }).recall_bot_id;
-      if (insertedCount > 0 && !hiddenByFallback && recallBotId && loadVoiceAssistantConfig().wakeSource === 'live_stt') {
+      const vaCfg = loadVoiceAssistantConfig();
+      if (insertedCount > 0 && !hiddenByFallback && recallBotId && (vaCfg.wakeSource === 'live_stt' || (vaCfg.multilingual && !shadow))) {
         const stored = new Set((inserted ?? []).map((r: { source_key?: string }) => r.source_key));
         const fresh = recorded
           .filter((s) => stored.has(`${ns}:${body.ref}:${s.key}`))
           .sort((a, b) => a.seq - b.seq)
-          .map((s) => ({ text: s.segment_text, speakerName: s.speaker_name || null, isHost: s.is_host }));
+          .map((s) => ({ text: s.segment_text, speakerName: s.speaker_name || null, isHost: s.is_host, ...(vaCfg.multilingual && s.language ? { language: s.language } : {}) }));
         void import('../services/voiceAssistant/manager.js')
           .then((m) => m.getVoiceAssistantManager().handleLive(recallBotId, fresh))
           .catch(() => console.error(`${TAG} voice assistant forward failed`));

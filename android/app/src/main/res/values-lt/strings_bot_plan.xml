@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Daugiau roboto laiko</string>
+    <string name="bot_plan_includes">Roboto plane per mėnesį gaunate %1$d susitikimų roboto minučių, įskaitant %2$d nemokamų. Nepanaudotos minutės neperkeliamos.</string>
+    <string name="bot_plan_still_free">Susitikimų įrašymas patiems, transkripcijos ir santraukos lieka nemokami ir be šio plano.</string>
+    <string name="bot_plan_terms">%1$s per mėnesį. Atnaujinama kas mėnesį, kol atšauksite Google Play.</string>
+    <string name="bot_plan_buy">Prenumeruoti už %1$s per mėnesį</string>
+    <string name="bot_plan_not_now">Ne dabar</string>
+    <string name="bot_plan_active">Jūsų roboto planas įjungtas. Likusios roboto minutės šį mėnesį: %1$d.</string>
+    <string name="bot_plan_pending">Google Play dar apdoroja jūsų mokėjimą. Roboto minutes gausite, kai jis bus patvirtintas.</string>
+    <string name="bot_plan_store_error">Google Play nepavyko užbaigti pirkimo. Bandykite vėliau.</string>
+    <string name="bot_plan_not_confirmed">Google Play turi jūsų pirkimą, bet kol kas nepavyko jo patvirtinti. Po kelių minučių atidarykite šį ekraną dar kartą.</string>
+    <string name="bot_plan_other_account">Ši Google Play prenumerata priklauso kitai MeetingMind paskyrai.</string>
+</resources>

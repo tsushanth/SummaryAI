@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s tidak terhubung lagi, sehingga rapat baru tidak muncul di sini. Hubungkan lagi.</string>
+    <string name="calendar_reconnect">Hubungkan lagi</string>
+    <string name="calendar_no_video_meetings">Tidak ada rapat dengan tautan video dalam 14 hari ke depan. Rapat tanpa tautan tidak ditampilkan.</string>
+</resources>

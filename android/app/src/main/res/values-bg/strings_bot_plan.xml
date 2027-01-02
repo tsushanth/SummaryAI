@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Още време за бота</string>
+    <string name="bot_plan_includes">Планът за бота ви дава %1$d минути на бота за срещи на месец, включително %2$d безплатни. Неизползваните минути не се прехвърлят.</string>
+    <string name="bot_plan_still_free">Записването на срещи сами, транскрипциите и резюметата си остават безплатни и без плана.</string>
+    <string name="bot_plan_terms">%1$s на месец. Подновява се всеки месец, докато не го отмените в Google Play.</string>
+    <string name="bot_plan_buy">Абонирайте се за %1$s на месец</string>
+    <string name="bot_plan_not_now">Не сега</string>
+    <string name="bot_plan_active">Планът ви за бота е включен. Оставащи минути на бота този месец: %1$d.</string>
+    <string name="bot_plan_pending">Google Play все още обработва плащането ви. Ще получите минутите на бота, когато плащането мине.</string>
+    <string name="bot_plan_store_error">Google Play не успя да завърши покупката. Опитайте отново по-късно.</string>
+    <string name="bot_plan_not_confirmed">Google Play има покупката ви, но все още не можахме да я потвърдим. Отворете този екран отново след няколко минути.</string>
+    <string name="bot_plan_other_account">Този абонамент в Google Play принадлежи на друг акаунт в MeetingMind.</string>
+</resources>

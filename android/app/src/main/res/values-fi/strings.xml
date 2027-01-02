@@ -80,6 +80,7 @@
     <string name="overview">Yleiskatsaus</string>
     <string name="summary_not_available">Yhteenveto ei ole vielä saatavilla</string>
     <string name="summary_no_speech">Tästä tallenteesta ei havaittu puhetta, joten tiivistettävää ei ole.</string>
+    <string name="summary_no_speech_next">Varmista, ettei mikrofoni ole peitossa eikä toinen sovellus käytä sitä, ja tallenna sitten uudelleen tai lataa äänitiedosto.</string>
     <string name="chat_welcome_message">Hei! Mitä haluat tietää tallenteestasi?</string>
     <string name="suggested_question_key_points">Kokouksen pääkohdat</string>
     <string name="suggested_question_key_points_full">Mitkä olivat tässä kokouksessa käsitellyt pääkohdat?</string>
@@ -245,4 +246,11 @@
     <string name="language_portuguese">Português</string>
     <string name="language_italian">Italiano</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="mic_warning_title">Ääntä ei havaittu</string>
+    <string name="mic_warning_other_app">Toinen sovellus tai puhelu käyttää mikrofonia, joten tähän tallenteeseen ei tule ääntä. Jos haluat tallentaa verkkokokouksen, lähetä sen sijaan Meeting Mind -muistiinpanoavustaja.</string>
+    <string name="mic_warning_zero">Mikrofoni ei tallenna mitään. Tarkista, ettei se ole peitossa eikä poistettu käytöstä puhelimen tietosuoja-asetuksista.</string>
+    <string name="calendar_auto_join_label">Tallenna kaikki tämän kalenterin kokoukset</string>
+    <string name="calendar_next_meeting_recorded">Seuraava kokouksesi (%1$s) tallennetaan. Meeting Mind -muistiinpanoavustaja liittyy minuuttia etuajassa.</string>
+    <string name="calendar_no_upcoming_meetings">Ei verkkokokouksia seuraavan 14 päivän aikana. Uudet tallennetaan automaattisesti.</string>
+    <string name="calendar_auto_join_failed">Automaattista tallennusta ei voitu muuttaa. Tarkista yhteys ja yritä uudelleen.</string>
 </resources>

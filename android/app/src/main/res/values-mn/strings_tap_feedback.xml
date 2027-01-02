@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Энэ утсан дээрх ямар ч апп энэ холбоосыг нээж чадахгүй.</string>
+    <string name="tap_help_unavailable">Тусламжийн хуудас хараахан бэлэн болоогүй байна. Бидэнээс юу ч асуухын тулд Санал хүсэлт илгээх дээр дарна уу.</string>
+    <string name="tap_feedback_unavailable">Санал хүсэлтийн маягтыг одоо нээж чадсангүй. Дараа дахин оролдоно уу.</string>
+    <string name="tap_subscription_page_unavailable">Google Play-г нээж чадсангүй. Захиалгаа удирдахын тулд Play Store аппыг нээнэ үү.</string>
+    <string name="tap_mic_blocked">Meeting Mind-д микрофоны хандалт унтраалттай байна. Бичихийн тулд Тохиргоо хэсэгт зөвшөөрнө үү.</string>
+    <string name="tap_no_file_picker">Энэ утсан дээрх ямар ч апп файл сонгож чадахгүй.</string>
+    <string name="tap_playback_failed">Аудиог тоглуулж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="tap_recordings_load_failed">Таны бичлэгүүдийг ачаалж чадсангүй</string>
+    <string name="tap_todos_load_failed">Таны хийх ажлуудыг ачаалж чадсангүй</string>
+    <string name="tap_search_failed">Одоо хайх боломжгүй байна</string>
+    <string name="tap_load_failed_hint">Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="tap_finish_recording_first">Эхлээд одоогийн бичлэгийг дуусгаад, дараа нь дахин байршуулна уу.</string>
+    <string name="tap_favorite_failed">Дуртайг шинэчилж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+</resources>

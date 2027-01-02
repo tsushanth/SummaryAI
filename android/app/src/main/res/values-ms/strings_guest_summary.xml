@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Dapatkan ringkasan anda sekarang?</string>
+    <string name="guest_notice_body">Untuk membuat ringkasan anda, kami memuat naik rakaman ini ke pelayan kami. Jika anda tidak mencipta akaun dalam masa 24 jam, kami akan memadam rakaman itu dan ringkasannya. Satu ringkasan percuma bagi setiap telefon.</string>
+    <string name="guest_notice_accept">Muat naik dan ringkaskan</string>
+    <string name="guest_sign_up_instead">Daftar sahaja</string>
+    <string name="guest_making_summary">Membuat ringkasan anda…</string>
+    <string name="guest_summary_title">Ringkasan anda</string>
+    <string name="guest_keep_button">Cipta akaun untuk menyimpannya</string>
+    <string name="guest_keep_line">Tanpa akaun, rakaman dan ringkasan ini akan dipadam dalam masa 24 jam.</string>
+    <string name="guest_too_short_title">Terlalu pendek untuk diringkaskan</string>
+    <string name="guest_too_short_line">Ringkasan memerlukan sekurang-kurangnya %1$d saat rakaman. Rakam semula dan bercakap lebih lama sedikit.</string>
+    <string name="guest_failed_line">Kami tidak dapat membuat ringkasan anda. Semak sambungan anda dan cuba lagi.</string>
+    <string name="guest_try_again">Cuba lagi</string>
+    <string name="guest_keep_going_hint">Teruskan: ringkasan memerlukan sekurang-kurangnya %1$d saat.</string>
+</resources>

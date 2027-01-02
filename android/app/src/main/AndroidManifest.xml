@@ -77,6 +77,18 @@
             android:name="com.facebook.sdk.ClientToken"
             android:value="@string/facebook_client_token" />
 
+        <!-- Meeting-bot pushes (FCM, data-only): push/MeetingMindMessagingService.kt -->
+        <service
+            android:name=".push.MeetingMindMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="meeting_bot" />
+
         <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
@@ -107,6 +119,15 @@
                     android:path="/error" />
             </intent-filter>
 
+            <!-- "Share" an audio or video file to the app: it is uploaded like a recording (service/FileImport.kt).
+                 The share grants read access to that one file; no storage permission is used. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+
             <!-- Supabase auth callback -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -116,6 +137,24 @@
                     android:scheme="summaryai"
                     android:host="auth"
                     android:path="/callback" />
+            </intent-filter>
+        </activity>
+
+        <!-- Share target: "Share" a meeting link from Meet, Zoom, Teams, a browser or a chat into MeetingMind opens
+             Join Meeting with the link filled in (the person still taps Join). No UI of its own; it hands off to
+             MainActivity in the app's own task. -->
+        <activity
+            android:name=".ShareMeetingLinkActivity"
+            android:exported="true"
+            android:label="@string/share_link_record_with_meetingmind"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 

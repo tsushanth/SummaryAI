@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Porabili ste čas bota za sestanke za ta mesec. Ponastavi se %1$s. Sestanke lahko še vedno snemate sami.</string>
+    <string name="error_bot_cap_reached_no_date">Porabili ste čas bota za sestanke za ta mesec. Ponastavi se na začetku naslednjega meseca. Sestanke lahko še vedno snemate sami.</string>
+</resources>

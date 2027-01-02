@@ -53,3 +53,32 @@
 -dontwarn com.android.installreferrer.api.InstallReferrerClient$Builder
 -dontwarn com.android.installreferrer.api.InstallReferrerClient
 -dontwarn com.android.installreferrer.api.InstallReferrerStateListener
+
+# ---- R8 (minify + obfuscation) rules, added 2026-12 ----
+# Keep line numbers so Play can deobfuscate stack traces with mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+-keepattributes InnerClasses,EnclosingMethod
+
+# Gson models: Gson reads and writes field names by reflection and several
+# models have fields without @SerializedName. Keep every Retrofit/Gson model
+# whole (class, fields, constructors), not just its members.
+-keep class com.kreativekoala.summaryai.data.api.models.** { *; }
+-keep class com.kreativekoala.summaryai.data.api.coaching.** { *; }
+-keep class com.kreativekoala.summaryai.domain.model.** { *; }
+-keep class com.kreativekoala.summaryai.data.api.PushTokenRequest { *; }
+-keep class com.kreativekoala.summaryai.data.api.BotAllowance { *; }
+-keep class com.kreativekoala.summaryai.data.api.BotPlanPurchaseRequest { *; }
+-keep class com.kreativekoala.summaryai.data.api.BotEventRequest { *; }
+-keep class com.kreativekoala.summaryai.data.api.WinbackEligibility { *; }
+-keep class com.kreativekoala.summaryai.data.api.WinbackEventRequest { *; }
+-keep class com.kreativekoala.summaryai.data.repository.EndedFrame { *; }
+
+# Twilio Voice SDK: JNI calls back into these classes by name.
+-keep class com.twilio.** { *; }
+-keep class tvo.webrtc.** { *; }
+-dontwarn tvo.webrtc.**
+
+# TikTok Business SDK reflects on its own classes and on Play Billing.
+-keep class com.tiktok.** { *; }
+-dontwarn com.tiktok.**

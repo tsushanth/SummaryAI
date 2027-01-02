@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Prøv mer bottid gratis i %1$d dager</string>
+    <string name="winback_terms">Gratis i %1$d dager, deretter %2$s i måneden. Google Play belaster betalingsmåten din når de gratis dagene er over, med mindre du sier opp før det. Si opp når som helst i Google Play.</string>
+    <string name="winback_start">Start %1$d dager gratis</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">ამ ტელეფონზე არც ერთ აპს არ შეუძლია ამ ბმულის გახსნა.</string>
+    <string name="tap_help_unavailable">დახმარების გვერდები ჯერ მზად არ არის. შეგვეკითხეთ ნებისმიერი რამ — შეეხეთ „გამოხმაურების გაგზავნას“.</string>
+    <string name="tap_feedback_unavailable">გამოხმაურების ფორმა ახლა ვერ იხსნება. სცადეთ მოგვიანებით.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ვერ გაიხსნა. გამოწერის სამართავად გახსენით Play Store აპი.</string>
+    <string name="tap_mic_blocked">Meeting Mind-ისთვის მიკროფონზე წვდომა გამორთულია. ჩასაწერად ჩართეთ პარამეტრებში.</string>
+    <string name="tap_no_file_picker">ამ ტელეფონზე არც ერთ აპს არ შეუძლია ფაილის არჩევა.</string>
+    <string name="tap_playback_failed">აუდიოს დაკვრა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="tap_recordings_load_failed">თქვენი ჩანაწერები ვერ ჩაიტვირთა</string>
+    <string name="tap_todos_load_failed">თქვენი დავალებები ვერ ჩაიტვირთა</string>
+    <string name="tap_search_failed">ძიება ახლა ვერ ხერხდება</string>
+    <string name="tap_load_failed_hint">შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="tap_finish_recording_first">ჯერ დაასრულეთ მიმდინარე ჩაწერა, შემდეგ ისევ სცადეთ ატვირთვა.</string>
+    <string name="tap_favorite_failed">ფავორიტები ვერ განახლდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+</resources>

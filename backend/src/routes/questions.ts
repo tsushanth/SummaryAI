@@ -271,13 +271,19 @@ router.get(
     }
 
     // Fetch Q&A history
-    const { data: history, error, count } = await supabaseAdmin
-      .from('qa_history')
-      .select('*', { count: 'exact' })
-      .eq('recording_id', recordingId)
-      .eq('user_id', userId)
+    const historyQuery = <C extends string>(columns: C, options: { count: 'exact'; head?: boolean }) =>
+      supabaseAdmin.from('qa_history').select(columns, options).eq('recording_id', recordingId).eq('user_id', userId);
+    let { data: history, error, count } = await historyQuery('*', { count: 'exact' })
       .order('created_at', { ascending: false })
       .range(query.offset, query.offset + query.limit - 1);
+
+    // PGRST103: the offset is past the last row. That is an empty page, not a 500.
+    if (error?.code === 'PGRST103') {
+      const counted = await historyQuery('id', { count: 'exact', head: true });
+      history = [];
+      count = counted.count;
+      error = counted.error;
+    }
 
     if (error) {
       console.error('Failed to fetch Q&A history:', error);

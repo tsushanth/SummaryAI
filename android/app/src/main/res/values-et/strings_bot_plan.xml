@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Rohkem koosolekubotti aega</string>
+    <string name="bot_plan_includes">Koosolekubotti pakett annab Teile %1$d koosolekubotti minutit kuus, sealhulgas %2$d tasuta minutit. Kasutamata minutid ei kandu edasi.</string>
+    <string name="bot_plan_still_free">Koosolekute ise salvestamine, transkriptsioonid ja kokkuvõtted jäävad ilma selleta tasuta.</string>
+    <string name="bot_plan_terms">%1$s kuus. Uueneb igal kuul, kuni selle Google Plays tühistate.</string>
+    <string name="bot_plan_buy">Tellige hinnaga %1$s kuus</string>
+    <string name="bot_plan_not_now">Mitte praegu</string>
+    <string name="bot_plan_active">Teie koosolekubotti pakett on aktiivne. Koosolekubotti minuteid on sel kuul jäänud: %1$d.</string>
+    <string name="bot_plan_pending">Google Play töötleb Teie makset veel. Koosolekubotti minutid saate, kui makse on läbi läinud.</string>
+    <string name="bot_plan_store_error">Google Play ei saanud ostu lõpule viia. Proovige hiljem uuesti.</string>
+    <string name="bot_plan_not_confirmed">Teie ost on Google Plays olemas, kuid me ei saanud seda veel kinnitada. Avage see vaade mõne minuti pärast uuesti.</string>
+    <string name="bot_plan_other_account">See Google Play tellimus kuulub teisele MeetingMind kontole.</string>
+</resources>

@@ -1,5 +1,6 @@
 // Characterization (golden) test: what processRecordingAsync stores for a recorded Deepgram response.
 // Written BEFORE the STT provider extraction and must pass unchanged after it (default STT_PROVIDER = deepgram).
+import { downloadOf } from './helpers-download.js';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 
@@ -22,7 +23,7 @@ function builder(table: string) {
 vi.mock('../src/lib/supabase.js', () => ({
   supabaseAdmin: {
     from: vi.fn((t: string) => builder(t)),
-    storage: { from: () => ({ download: async () => ({ data: new Blob(['audio-bytes']), error: null }) }) },
+    storage: { from: () => ({ download: () => downloadOf({ data: new Blob(['audio-bytes']), error: null }) }) },
   },
 }));
 vi.mock('../src/config/index.js', () => ({

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Importer un fichier audio ou vidéo</string>
+    <string name="upload_file_too_big">Ce fichier est trop long ou trop volumineux. Les fichiers peuvent durer jusqu’à %1$d heures et peser 2 Go.</string>
+    <string name="upload_file_unreadable">Ce fichier ne contient aucun son lisible. Veuillez choisir un autre fichier.</string>
+    <string name="upload_file_no_space">Pas assez d’espace libre sur ce téléphone pour préparer ce fichier.</string>
+</resources>

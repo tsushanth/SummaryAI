@@ -33,7 +33,7 @@ class PendingUploadRetryTest {
     private fun claim(vararg files: File, user: String? = "user-1") = AutomaticUploadRetry.claim(files.toList(), user, now)
 
     @Test fun `sidecar keeps every field`() {
-        val meta = failed(attempts = 2, at = 42).copy(title = "a = b\nsecond line")
+        val meta = failed(attempts = 2, at = 42).copy(title = "a = b\nsecond line", clientRecordingId = "id-1")
         val file = recording(meta = meta)
         assertEquals(meta.copy(title = "a = b second line"), PendingUploadMeta.read(file))
     }
@@ -56,6 +56,12 @@ class PendingUploadRetryTest {
         assertEquals(1, claim?.meta?.automaticAttempts)
         assertEquals(1, PendingUploadMeta.read(file).automaticAttempts)
         assertNull("claimed twice", claim(file))
+    }
+
+    @Test fun `an automatic retry keeps the id of the first attempt`() {
+        val file = recording(meta = failed().copy(clientRecordingId = "id-1"))
+        assertEquals("id-1", claim(file)?.meta?.clientRecordingId)
+        assertEquals("id-1", PendingUploadMeta.read(file).clientRecordingId)
     }
 
     @Test fun `undo leaves it due again`() {

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Ovaj snimak nije pronađen.</string>
+    <string name="api_error_recording_not_transcribed">Ovaj snimak se još transkribuje. Pokušajte ponovo za trenutak.</string>
+    <string name="api_error_transcript_unavailable">Za ovaj snimak još nema transkripta.</string>
+    <string name="api_error_todo_not_found">Ovaj zadatak nije pronađen.</string>
+    <string name="api_error_calendar_provider_unavailable">Ovaj pružatelj kalendara još nije dostupan.</string>
+    <string name="api_error_not_found">Nismo pronašli ono što ste tražili.</string>
+    <string name="api_error_rate_limited">Previše zahtjeva. Sačekajte trenutak i pokušajte ponovo.</string>
+    <string name="api_error_unauthorized">Prijavite se ponovo da biste nastavili.</string>
+    <string name="api_error_forbidden">Nemate pristup ovome.</string>
+    <string name="api_error_invalid_request">Taj zahtjev nije valjan. Provjerite ga i pokušajte ponovo.</string>
+    <string name="api_error_server">Nešto je pošlo po zlu na našoj strani. Pokušajte ponovo.</string>
+    <string name="api_error_network">Nije moguće povezati se sa serverom. Provjerite vezu i pokušajte ponovo.</string>
+    <string name="calendar_demo_mode_message">Integracija kalendara zahtijeva prijavu putem Googlea. Odjavite se i prijavite svojim Google računom da biste koristili ovu funkciju.</string>
+    <string name="server_title_call_with">Poziv s korisnikom %1$s</string>
+    <string name="server_title_call_to">Poziv za %1$s</string>
+    <string name="server_speaker_numbered">Govornik %1$d</string>
+</resources>

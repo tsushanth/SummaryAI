@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ကို ချိတ်ဆက်မထားတော့သဖြင့် အစည်းအဝေးအသစ်များ ဤနေရာတွင် မပေါ်တော့ပါ။ ထပ်မံချိတ်ဆက်ပါ။</string>
+    <string name="calendar_reconnect">ထပ်မံချိတ်ဆက်ရန်</string>
+    <string name="calendar_no_video_meetings">လာမည့် ၁၄ ရက်အတွင်း ဗီဒီယိုလင့်ခ်ပါသော အစည်းအဝေး မရှိပါ။ လင့်ခ်မပါသော အစည်းအဝေးများကို မပြပါ။</string>
+</resources>

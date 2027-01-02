@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Корутундуну азыр аласыңбы?</string>
+    <string name="guest_notice_body">Корутунду түзүү үчүн бул жазууну серверибизге жүктөйбүз. 24 сааттын ичинде аккаунт түзбөсөң, жазууну жана анын корутундусун өчүрөбүз. Бир телефонго бир акысыз корутунду.</string>
+    <string name="guest_notice_accept">Жүктөө жана корутундулоо</string>
+    <string name="guest_sign_up_instead">Анын ордуна катталуу</string>
+    <string name="guest_making_summary">Корутунду түзүлүүдө…</string>
+    <string name="guest_summary_title">Сенин корутундуң</string>
+    <string name="guest_keep_button">Сактоо үчүн аккаунт түз</string>
+    <string name="guest_keep_line">Аккаунтсуз бул жазуу жана корутунду 24 сааттан кийин өчүрүлөт.</string>
+    <string name="guest_too_short_title">Корутунду үчүн өтө кыска</string>
+    <string name="guest_too_short_line">Корутунду үчүн кеминде %1$d секунд жазуу керек. Кайра жазып, бир аз узагыраак сүйлө.</string>
+    <string name="guest_failed_line">Корутунду түзүлгөн жок. Байланышты текшерип, кайра аракет кыл.</string>
+    <string name="guest_try_again">Кайталоо</string>
+    <string name="guest_keep_going_hint">Улант: корутунду үчүн кеминде %1$d секунд керек.</string>
+</resources>

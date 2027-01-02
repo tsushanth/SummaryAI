@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">現在取得摘要？</string>
+    <string name="guest_notice_body">為了產生摘要，我們會將這段錄音上傳到我們的伺服器。如果您在 24 小時內沒有建立帳戶，我們會刪除錄音及其摘要。每支手機可免費取得一份摘要。</string>
+    <string name="guest_notice_accept">上傳並產生摘要</string>
+    <string name="guest_sign_up_instead">改為註冊</string>
+    <string name="guest_making_summary">正在產生摘要…</string>
+    <string name="guest_summary_title">您的摘要</string>
+    <string name="guest_keep_button">建立帳戶以保留摘要</string>
+    <string name="guest_keep_line">沒有帳戶的話，這段錄音和摘要會在 24 小時後刪除。</string>
+    <string name="guest_too_short_title">錄音太短，無法產生摘要</string>
+    <string name="guest_too_short_line">產生摘要至少需要 %1$d 秒的錄音。請重新錄音，並多說一會兒。</string>
+    <string name="guest_failed_line">無法產生摘要。請檢查網路連線後重試。</string>
+    <string name="guest_try_again">重試</string>
+    <string name="guest_keep_going_hint">請繼續：產生摘要至少需要 %1$d 秒。</string>
+</resources>

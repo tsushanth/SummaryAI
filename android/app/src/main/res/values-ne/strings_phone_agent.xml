@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">मेरो नम्बर</string>
+    <string name="phone_own_title">फोन एजेन्टसहितको तपाईंको आफ्नै नम्बर</string>
+    <string name="phone_own_intro">संयुक्त राज्य अमेरिका वा क्यानडाको नम्बर लिनुहोस्। आफ्नै शब्दमा के चाहनुहुन्छ वर्णन गर्नुहोस्, र एजेन्टले त्यसका कलहरू उठाउँछ। तपाईंले हरेक कलको सारांश र ट्रान्सक्रिप्ट पाउनुहुन्छ।</string>
+    <string name="phone_trial_offer">निःशुल्क परीक्षण: %1$d दिन र %2$d एजेन्ट मिनेट। भुक्तानी आवश्यक छैन।</string>
+    <string name="phone_number_country">नम्बरको देश</string>
+    <string name="phone_number_area_code">एरिया कोड (ऐच्छिक)</string>
+    <string name="phone_number_get">मेरो नम्बर लिनुहोस्</string>
+    <string name="phone_trial_confirm_title">निःशुल्क परीक्षण सुरु गर्ने?</string>
+    <string name="phone_trial_confirm_body">अहिले तपाईंका लागि नयाँ नम्बर तयार गरिन्छ। परीक्षण %1$d दिन चल्छ र %2$d एजेन्ट मिनेट समावेश छ। परीक्षण सकिँदा वा मिनेट प्रयोग भएपछि नम्बर फिर्ता गरिन्छ र पुनः प्राप्त गर्न सकिँदैन।</string>
+    <string name="phone_trial_start">परीक्षण सुरु गर्नुहोस्</string>
+    <string name="phone_trial_status">%1$s सम्म निःशुल्क परीक्षण। बाँकी एजेन्ट मिनेट: %2$d</string>
+    <string name="phone_plan_status">बाँकी एजेन्ट मिनेट: %1$d। बाँकी कल मिनेट: %2$d</string>
+    <string name="phone_plan_includes">प्रत्येक बिलिङ अवधिमा %1$d कल मिनेट र %2$d एजेन्ट मिनेट समावेश छ।</string>
+    <string name="phone_subscribe">%1$s मा सदस्यता लिनुहोस्</string>
+    <string name="phone_trial_end">परीक्षण अन्त्य गर्नुहोस्</string>
+    <string name="phone_trial_end_title">निःशुल्क परीक्षण अन्त्य गर्ने?</string>
+    <string name="phone_trial_end_body">तपाईंको नम्बर र एजेन्ट अहिले हटाइन्छन्। नम्बर पुनः प्राप्त गर्न सकिँदैन। तपाईंका विगतका कल र रेकर्डिङ रहन्छन्।</string>
+    <string name="phone_trial_ended">तपाईंको निःशुल्क परीक्षण समाप्त भएको छ। विगतका कल र रेकर्डिङ एपमा रहन्छन्।</string>
+    <string name="phone_number_removing">तपाईंको नम्बर हटाइँदै छ।</string>
+    <string name="phone_own_number_label">तपाईंको Meeting Mind नम्बर</string>
+    <string name="phone_number_answers_agent">तपाईंको एजेन्टले यो नम्बरमा आएका कलहरू उठाउँछ।</string>
+    <string name="phone_number_rings_you">यो नम्बरमा आएका कलहरू तपाईंको फोनमा बज्छन्।</string>
+    <string name="phone_agent_title">फोन एजेन्ट</string>
+    <string name="phone_agent_prompt_label">तपाईंको एजेन्टले के गर्नुपर्छ?</string>
+    <string name="phone_agent_prompt_hint">उदाहरणका लागि: सन्देश लिनुहोस्, र फोन गर्नेको नाम तथा फर्केर फोन गर्ने नम्बर सोध्नुहोस्।</string>
+    <string name="phone_agent_language">एजेन्टले बोल्ने भाषा</string>
+    <string name="phone_agent_create">एजेन्ट बनाउनुहोस्</string>
+    <string name="phone_agent_saving">तपाईंको एजेन्ट तयार गरिँदै छ। एक मिनेट वा बढी लाग्न सक्छ।</string>
+    <string name="phone_agent_delete">एजेन्ट मेट्नुहोस्</string>
+    <string name="phone_agent_delete_title">यो एजेन्ट मेट्ने?</string>
+    <string name="phone_agent_delete_body">तपाईंको नम्बरमा आएका कलहरू बरु तपाईंको फोनमा बज्नेछन्।</string>
+    <string name="phone_agent_left_out">एजेन्टले कुरा गर्छ, प्रश्न सोध्छ र सन्देश लिन्छ। तपाईंको वर्णनका अन्य कुरा छोडिएका छन्।</string>
+    <string name="phone_agent_results_hint">तपाईंको एजेन्टले उठाएका कलहरू ट्रान्सक्रिप्टसहित कल ट्याबमा देखिन्छन्।</string>
+    <string name="phone_call_answered_by_agent">तपाईंको एजेन्टले उठायो</string>
+    <string name="phone_result_collected">सङ्कलन गरिएको विवरण</string>
+    <string name="phone_result_agent">एजेन्ट</string>
+    <string name="phone_result_caller">फोन गर्ने</string>
+    <string name="phone_error_trial_used">निःशुल्क परीक्षण पहिल्यै प्रयोग भइसकेको छ।</string>
+    <string name="phone_error_trial_full">अहिले निःशुल्क परीक्षणको कुनै स्थान खाली छैन। कृपया पछि फेरि जाँच गर्नुहोस्।</string>
+    <string name="phone_error_no_number_found">त्यो क्षेत्रमा कुनै नम्बर उपलब्ध छैन। अर्को एरिया कोड प्रयास गर्नुहोस्।</string>
+    <string name="phone_error_number_pending">तपाईंको नम्बर तयार गरिँदै छ। एक मिनेटपछि फेरि जाँच गर्नुहोस्।</string>
+    <string name="phone_error_number_failed">नम्बर सेटअप गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="phone_error_agent_failed">एजेन्ट सेटअप गर्न सकिएन। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="phone_error_agent_not_allowed">यो विवरण प्रयोग गर्न मिल्दैन। यसलाई परिवर्तन गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="phone_error_agent_language">एजेन्टका लागि अर्को भाषा छनोट गर्नुहोस्।</string>
+    <string name="phone_error_agent_limit">अहिले एजेन्टमा थप परिवर्तन गर्न सकिँदैन। पछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="phone_error_purchase">खरिद अहिलेसम्म पुष्टि गर्न सकिएन। केही मिनेटपछि यो स्क्रिन फेरि खोल्नुहोस्।</string>
+    <string name="phone_error_purchase_in_use">त्यो खरिद अर्को खातासँग सम्बन्धित छ।</string>
+</resources>

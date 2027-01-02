@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Fundavélmenni</string>
+    <string name="bot_push_waiting_title">Hleyptu vélmenninu inn</string>
+    <string name="bot_push_waiting_body">Meeting Mind-vélmennið þitt bíður eftir að fá aðgang að %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Meeting Mind-vélmennið þitt bíður eftir að fá aðgang að fundinum þínum.</string>
+    <string name="zoom_no_passcode_warning">Þessi Zoom-tengill er ekki með aðgangskóða. Ef fundurinn þarf slíkan kemst vélmennið ekki inn. Afritaðu boðstengilinn sem inniheldur aðgangskóðann.</string>
+    <string name="bot_allowance_refused_body">Þú hefur notað fundarvélmennismínútur þessa mánaðar, svo vélmennið tók ekki þátt í %1$s. Uppfærðu til að fá meiri tíma fyrir vélmennið.</string>
+    <string name="bot_allowance_warn80_body">Þú hefur notað 80%% af fundarvélmennismínútum þessa mánaðar (%1$d af %2$d). Uppfærðu til að fá meiri tíma fyrir vélmennið.</string>
+    <string name="bot_allowance_upgrade">Uppfæra</string>
+</resources>

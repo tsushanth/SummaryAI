@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Ավելացնել կամ հարցնել ձայնով</string>
+    <string name="voice_entry_debrief">Լսել ամփոփագիրը</string>
+    <string name="voice_sheet_title">Without ձեռքերի</string>
+    <string name="voice_listening">Լսում եմ…</string>
+    <string name="voice_working">Մեկ րոպե…</string>
+    <string name="voice_speaking">Խոսում եմ…</string>
+    <string name="voice_heard_label">Ես լսեցի</string>
+    <string name="voice_save">Պահել</string>
+    <string name="voice_edit">Խմբագրել</string>
+    <string name="voice_cancel">Չեղարկել</string>
+    <string name="voice_undo">Հետարկել</string>
+    <string name="voice_close">Պատրաստ է</string>
+    <string name="voice_add_to_calendar">Ավելացնել օրացույցում</string>
+    <string name="voice_email_this">Ուղարկել էլ. փոստով</string>
+    <string name="voice_outward_note">Բացում է ձեր օրացույցը կամ փոստի հավելվածը։ Ոչինչ չի ուղարկվի, քանի դեռ այնտեղ չեք հպել։</string>
+    <string name="voice_try_hint">Փորձեք՝ «ավելացրու անելիք՝ ուղարկել շնորհանդեսը ուրբաթ օրվա չափ», «որո՞նք են իմ բաց անելիքները» կամ «նշիր բյուջեի կետը որպես կատարված»։</string>
+    <string name="voice_no_calendar_app">Օրացույցի հավելված չի գտնվել։</string>
+    <string name="voice_no_mail_app">Փոստի հավելված չի գտնվել։</string>
+</resources>

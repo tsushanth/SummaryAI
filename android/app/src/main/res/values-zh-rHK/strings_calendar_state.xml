@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s 已不再連接，因此新會議不會顯示在這裏。請重新連接。</string>
+    <string name="calendar_reconnect">重新連接</string>
+    <string name="calendar_no_video_meetings">未來 14 天內沒有附帶視像連結的會議。沒有連結的會議不會顯示。</string>
+</resources>

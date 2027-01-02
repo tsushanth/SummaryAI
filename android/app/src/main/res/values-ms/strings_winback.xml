@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Cuba lebih masa bot secara percuma selama %1$d hari</string>
+    <string name="winback_terms">Percuma selama %1$d hari, kemudian %2$s sebulan. Google Play mengenakan caj pada kaedah pembayaran anda apabila hari percuma tamat, melainkan anda membatalkan sebelum itu. Batalkan pada bila-bila masa di Google Play.</string>
+    <string name="winback_start">Mulakan %1$d hari percuma</string>
+</resources>

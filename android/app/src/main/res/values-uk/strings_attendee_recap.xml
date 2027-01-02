@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Надсилати підсумок учасникам електронною поштою</string>
+    <string name="attendee_recap_hint">Коли ввімкнено, після того як зустріч із вашого календаря підсумовано, Meeting Mind надсилає підсумок і завдання для дій людям, яких запрошено (до 15). Відповіді надходять вам, а відписатися може будь-хто.</string>
+    <string name="attendee_recap_save_error">Не вдалося зберегти зміни. Перевірте з\'єднання та спробуйте ще раз.</string>
+</resources>

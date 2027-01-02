@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Jezik prepisa</string>
+    <string name="meeting_language_auto">Samodejno zaznavanje</string>
+    <string name="meeting_language_hint">Samodejno zaznavanje deluje pri večini sestankov. Jezik izberite, če je prepis napačen. Vaša izbira se zapomni.</string>
+    <string name="meeting_language_dialog_title">Jezik prepisa</string>
+    <string name="meeting_language_change">Spremeni jezik</string>
+    <string name="meeting_language_active">Jezik: %1$s</string>
+    <string name="meeting_language_changed">Jezik prepisa nastavljen na: %1$s</string>
+    <string name="meeting_language_change_note">Velja za govor od zdaj naprej.</string>
+    <string name="meeting_language_switch_unavailable">Tega sestanka med prenosom v živo ni mogoče preklopiti na drug jezik</string>
+    <string name="meeting_language_switch_failed">Jezika ni bilo mogoče spremeniti. Poskusite znova.</string>
+    <string name="meeting_language_hint_auto_english_live">Samodejno zaznavanje poišče jezik za končni prepis. Napisi v živo ostanejo v angleščini, razen če izberete jezik.</string>
+    <string name="meeting_language_hint_delayed">Napisi v živo v tem jeziku lahko zamujajo %1$s min. Tudi končni prepis uporablja ta jezik, zato za večjezične sestanke pustite samodejno zaznavanje.</string>
+    <string name="meeting_language_reason_fixed">Jezik v živo je bil nastavljen ob pridružitvi bota in ga med tem sestankom ni mogoče spremeniti.</string>
+    <string name="meeting_language_reason_not_live">Jezik je mogoče spremeniti le, ko je bot na sestanku.</string>
+    <string name="meeting_language_switch_not_live">Bot trenutno ni na sestanku, zato jezika ni mogoče spremeniti.</string>
+    <string name="meeting_language_saved_not_live">Jezik %1$s je shranjen za končni prepis, vendar prepisa v živo trenutno ni bilo mogoče preklopiti.</string>
+</resources>

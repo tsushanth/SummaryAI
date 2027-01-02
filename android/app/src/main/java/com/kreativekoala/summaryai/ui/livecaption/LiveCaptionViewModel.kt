@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.livecaption
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kreativekoala.summaryai.service.LiveSpeechRecognizer
@@ -52,6 +53,21 @@ class LiveCaptionViewModel @Inject constructor(
         initialValue = UiState(onDeviceAvailable = recognizer.supportsOnDevice),
     )
 
+    /** The running caption session; its outcome is sent once as live_caption_result when listening ends. */
+    private var session: LiveCaptionSession? = null
+
+    init {
+        viewModelScope.launch { recognizer.isRunning.collect { running -> if (!running) finishSession() } }
+    }
+
+    private fun finishSession() {
+        val s = session ?: return
+        session = null
+        s.onText(recognizer.transcript.value)
+        s.onError(recognizer.errorBucket.value)
+        s.finish()?.let { props -> FeatureEvents.track(FeatureEvents.LIVE_CAPTION_RESULT, *props.toList().toTypedArray()) }
+    }
+
     /** Toggle listening on/off. The recognizer handles its own restart loop. */
     fun toggle() {
         if (recognizer.isRunning.value) {
@@ -60,7 +76,11 @@ class LiveCaptionViewModel @Inject constructor(
             // The meeting language picker when set, else the phone's default locale (see LiveCaptionLanguage).
             viewModelScope.launch {
                 val tag = recognizer.pickerLanguageTag()
-                if (!recognizer.isRunning.value) recognizer.start(languageTag = tag)
+                if (!recognizer.isRunning.value) {
+                    session = LiveCaptionSession()
+                    recognizer.start(languageTag = tag)
+                    FeatureEvents.track(FeatureEvents.LIVE_CAPTION_STARTED)
+                }
             }
         }
     }
@@ -69,6 +89,7 @@ class LiveCaptionViewModel @Inject constructor(
         // Belt-and-suspenders: if the user navigates away without stopping,
         // make sure the microphone is released.
         if (recognizer.isRunning.value) recognizer.stop()
+        finishSession()
         super.onCleared()
     }
 }

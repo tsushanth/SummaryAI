@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">இது மிகவும் குறுகியது</string>
+    <string name="recording_check_short_message">%1$d வினாடிகளுக்குக் குறைவான பதிவுகள் பதிவேற்றப்படாது. இதில் சேர்க்கத் தொடரவும் அல்லது இதை மாற்ற மீண்டும் பதிவு செய்யவும்.</string>
+    <string name="recording_check_silent_title">எதுவும் கேட்கவில்லை</string>
+    <string name="recording_check_silent_message">மைக்ரோஃபோனை எதுவும் மறைக்கவில்லை என்பதையும், அது அணைக்கப்படவில்லை என்பதையும் சரிபார்க்கவும். இதில் சேர்க்கத் தொடரவும் அல்லது இதை மாற்ற மீண்டும் பதிவு செய்யவும்.</string>
+    <string name="recording_check_keep_going">தொடரவும்</string>
+    <string name="recording_check_record_again">மீண்டும் பதிவு செய்</string>
+    <string name="recording_check_upload_anyway">எப்படியும் பதிவேற்று</string>
+    <string name="delete_audio_title">இந்த ஆடியோவை நீக்கவா?</string>
+    <string name="delete_audio_message">இந்தப் பதிவு பதிவேற்றப்படவில்லை. நீக்கிய பிறகு மீட்டெடுக்க முடியாது.</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Žádná aplikace v tomto telefonu nedokáže otevřít tento odkaz.</string>
+    <string name="tap_help_unavailable">Stránky nápovědy zatím nejsou připravené. Klepněte na Odeslat zpětnou vazbu a zeptejte se nás na cokoli.</string>
+    <string name="tap_feedback_unavailable">Formulář zpětné vazby se teď nedá otevřít. Zkuste to prosím později.</string>
+    <string name="tap_subscription_page_unavailable">Google Play se nepodařilo otevřít. Předplatné spravujte v aplikaci Play Store.</string>
+    <string name="tap_mic_blocked">Přístup k mikrofonu je pro Meeting Mind vypnutý. Pro nahrávání ho povolte v Nastavení.</string>
+    <string name="tap_no_file_picker">Žádná aplikace v tomto telefonu nedokáže vybrat soubor.</string>
+    <string name="tap_playback_failed">Zvuk se nepodařilo přehrát. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="tap_recordings_load_failed">Nahrávky se nepodařilo načíst</string>
+    <string name="tap_todos_load_failed">Úkoly se nepodařilo načíst</string>
+    <string name="tap_search_failed">Vyhledávání teď nefunguje</string>
+    <string name="tap_load_failed_hint">Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="tap_finish_recording_first">Nejdřív dokončete aktuální nahrávání, pak zkuste nahrání souboru znovu.</string>
+    <string name="tap_favorite_failed">Oblíbené se nepodařilo aktualizovat. Zkontrolujte připojení a zkuste to znovu.</string>
+</resources>

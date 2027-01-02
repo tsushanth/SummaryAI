@@ -81,7 +81,8 @@ export function recordingBotFailureReason(recording: {
   return /^[a-z][a-z0-9]*(_[a-z0-9]+)+$/.test(recording.error_code ?? '') ? GENERIC_FAILURE : null;
 }
 
-const CAP_TEXT = /meeting-bot minutes for this month/i;
+// Free: "your 10 free meeting-bot minutes for this month"; plan: "the 480 meeting-bot minutes of your plan for this month".
+const CAP_TEXT = /meeting-bot minutes (of your plan )?for this month/i;
 const RESET_DATE = /available again on (\d{4}-\d{2}-\d{2})/i;
 
 /** 'YYYY-MM-DD' or an ISO timestamp. The allowance resets at the start of a UTC month, so the date is shown in UTC. */

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Бичвэрийн хэл</string>
+    <string name="meeting_language_auto">Автоматаар илрүүлэх</string>
+    <string name="meeting_language_hint">Автоматаар илрүүлэх нь ихэнх уулзалтад тохиромжтой. Бичвэр буруу гарвал хэл сонгоно уу. Таны сонголт санагдана.</string>
+    <string name="meeting_language_dialog_title">Бичвэрийн хэл</string>
+    <string name="meeting_language_change">Хэл солих</string>
+    <string name="meeting_language_active">Хэл: %1$s</string>
+    <string name="meeting_language_changed">Бичвэрийн хэлийг %1$s болгож тохирууллаа</string>
+    <string name="meeting_language_change_note">Одооноос хойших яриан дээр үйлчилнэ.</string>
+    <string name="meeting_language_switch_unavailable">Энэ уулзалтыг шууд явагдаж байх үед хэлийг солих боломжгүй</string>
+    <string name="meeting_language_switch_failed">Хэлийг солиж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="meeting_language_hint_auto_english_live">Автоматаар илрүүлэх нь эцсийн бичвэрийн хэлийг олно. Хэл сонгохгүй бол шууд тайлбар англи хэлээр байна.</string>
+    <string name="meeting_language_hint_delayed">Энэ хэл дээрх шууд тайлбар %1$s минут хоцорч ирж болно. Эцсийн бичвэр мөн энэ хэлийг ашиглах тул холимог хэлтэй уулзалтад Автоматаар илрүүлэхийг үлдээнэ үү.</string>
+    <string name="meeting_language_reason_fixed">Шууд хэлийг бот орох үед тохируулсан тул энэ уулзалтын үеэр солих боломжгүй.</string>
+    <string name="meeting_language_reason_not_live">Хэлийг зөвхөн бот уулзалтад байх үед солих боломжтой.</string>
+    <string name="meeting_language_switch_not_live">Бот одоо уулзалтад байхгүй тул хэлийг солих боломжгүй.</string>
+    <string name="meeting_language_saved_not_live">Эцсийн бичвэрт %1$s хэлийг хадгаллаа, гэвч шууд бичвэрийг одоо солиж чадсангүй.</string>
+</resources>

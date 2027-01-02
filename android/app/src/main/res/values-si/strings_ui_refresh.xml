@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">ක්‍රියාමාර්ග අයිතම</string>
+    <string name="ui_notes">සටහන්</string>
+    <string name="ui_loading">පූරණය වෙමින්</string>
+    <string name="ui_transcript_jump_to">%1$s වෙත යන්න</string>
+    <string name="ui_transcript_speaker_line">%2$s දී %1$s: %3$s</string>
+    <string name="ui_speakers_label">කථිකයන්</string>
+    <string name="ui_no_recordings_title">තවම පටිගත කිරීම් නැත</string>
+    <string name="ui_no_results_title">ගැළපෙන පටිගත කිරීම් නැත</string>
+    <string name="ui_clear_search">සෙවුම හිස් කරන්න</string>
+    <string name="ui_detailed_summary">සවිස්තරාත්මක සාරාංශය</string>
+</resources>

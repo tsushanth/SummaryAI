@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot de ședințe</string>
+    <string name="bot_push_waiting_title">Lăsați botul să intre</string>
+    <string name="bot_push_waiting_body">Botul Meeting Mind așteaptă să fie admis în %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Botul Meeting Mind așteaptă să fie admis în ședința dvs.</string>
+    <string name="zoom_no_passcode_warning">Acest link Zoom nu are cod de acces. Dacă ședința are nevoie de unul, botul nu se poate alătura. Copiați linkul de invitație care include codul.</string>
+    <string name="bot_allowance_refused_body">Ați folosit minutele botului de ședințe pentru luna aceasta, așa că botul nu s-a alăturat la %1$s. Treceți la un plan superior pentru mai mult timp de bot.</string>
+    <string name="bot_allowance_warn80_body">Ați folosit 80%% din minutele botului de ședințe pentru luna aceasta (%1$d din %2$d). Treceți la un plan superior pentru mai mult timp de bot.</string>
+    <string name="bot_allowance_upgrade">Upgrade</string>
+</resources>

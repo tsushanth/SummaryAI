@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">എന്തെങ്കിലും 30 സെക്കൻഡ് റെക്കോർഡ് ചെയ്യൂ, നിങ്ങൾ സംസാരിച്ചാലും മതി, നിങ്ങളുടെ സംഗ്രഹം ദൃശ്യമാകുന്നത് കാണൂ.</string>
+    <string name="first_run_mic_note">നിങ്ങൾ റെക്കോർഡ് ചെയ്യുമ്പോൾ മാത്രമേ ഞങ്ങൾ മൈക്രോഫോൺ ഉപയോഗിക്കൂ.</string>
+    <string name="first_run_record">റെക്കോർഡ് ചെയ്യാൻ ടാപ്പ് ചെയ്യുക</string>
+    <string name="first_run_see_sample">അല്ലെങ്കിൽ ആദ്യം ഒരു സാമ്പിൾ മീറ്റിംഗ് കാണുക</string>
+    <string name="sample_cta_title">ഇനി നിങ്ങളുടേത് പരീക്ഷിക്കൂ</string>
+    <string name="sample_cta_button">സ്വന്തമായി റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="sample_chat_locked">ചോദ്യങ്ങൾ ചോദിക്കാൻ നിങ്ങളുടെ സ്വന്തം മീറ്റിംഗ് റെക്കോർഡ് ചെയ്യുക.</string>
+    <string name="sample_badge">സാമ്പിൾ, സാങ്കൽപ്പികം</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">റെക്കോർഡിംഗ് ഈ ഫോണിൽ സേവ് ചെയ്തു</string>
+    <string name="guest_saved_line">ഇപ്പോൾ നിങ്ങളുടെ സംഗ്രഹം നേടുക. “സംഗ്രഹം നേടുക” ടാപ്പ് ചെയ്യുന്നതുവരെ ഒന്നും അപ്‌ലോഡ് ചെയ്യില്ല.</string>
+    <string name="guest_get_summary">സംഗ്രഹം നേടുക</string>
+    <string name="guest_record_another">മറ്റൊന്ന് റെക്കോർഡ് ചെയ്യുക</string>
+</resources>

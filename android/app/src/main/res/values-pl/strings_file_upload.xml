@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Prześlij plik audio lub wideo</string>
+    <string name="upload_file_too_big">Ten plik jest za długi lub za duży. Pliki mogą mieć do %1$d godzin i 2 GB.</string>
+    <string name="upload_file_unreadable">Ten plik nie zawiera dźwięku, który można odczytać. Wybierz inny plik.</string>
+    <string name="upload_file_no_space">Na tym telefonie brakuje wolnego miejsca, aby przygotować ten plik.</string>
+</resources>

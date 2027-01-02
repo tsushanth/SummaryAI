@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">အသံဖြင့် ထည့်ပါ သို့မဟုတ် မေးပါ</string>
+    <string name="voice_entry_debrief">အကျဉ်းချုပ် နားထောင်ရန်</string>
+    <string name="voice_sheet_title">လက်မသုံးဘဲ</string>
+    <string name="voice_listening">နားထောင်နေသည်…</string>
+    <string name="voice_working">ခဏစောင့်ပါ…</string>
+    <string name="voice_speaking">ပြောနေသည်…</string>
+    <string name="voice_heard_label">ကျွန်ုပ်ကြားသည်မှာ</string>
+    <string name="voice_save">သိမ်းရန်</string>
+    <string name="voice_edit">ပြင်ရန်</string>
+    <string name="voice_cancel">ပယ်ဖျက်ရန်</string>
+    <string name="voice_undo">နောက်ပြန်ရန်</string>
+    <string name="voice_close">ပြီးပြီ</string>
+    <string name="voice_add_to_calendar">ပြက္ခဒိန်တွင် ထည့်ရန်</string>
+    <string name="voice_email_this">ဤအရာကို အီးမေးလ်ပို့ရန်</string>
+    <string name="voice_outward_note">သင့်ပြက္ခဒိန် သို့မဟုတ် မေးလ်အက်ပ်ကို ဖွင့်ပေးပါမည်။ ထိုနေရာတွင် မနှိပ်မချင်း ဘာမျှ မပို့ပါ။</string>
+    <string name="voice_try_hint">ဥပမာ: \"သောကြာနေ့ရောက်မီ ဒက်ခ်ပို့ရန် လုပ်ဆောင်ချက်တစ်ခု ထည့်ပါ\"၊ \"ကျွန်ုပ်၏ ဆက်လုပ်ရန် လုပ်ဆောင်ချက်များ ဘာတွေလဲ\"၊ သို့မဟုတ် \"ဘတ်ဂျက်အချက်ကို ပြီးပြီဟု မှတ်ပါ\"။</string>
+    <string name="voice_no_calendar_app">ပြက္ခဒိန်အက်ပ် မတွေ့ပါ။</string>
+    <string name="voice_no_mail_app">မေးလ်အက်ပ် မတွေ့ပါ။</string>
+</resources>

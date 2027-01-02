@@ -46,13 +46,18 @@ fun StarAction(
 ) {
     // Local override until the parent's value catches up (the parent does not observe this change).
     var override by remember(recordingId, isFavorite) { mutableStateOf<Boolean?>(null) }
+    val context = androidx.compose.ui.platform.LocalContext.current
     val starred = override ?: isFavorite
     IconButton(
         enabled = enabled,
         onClick = {
             val target = !starred
             override = target
-            viewModel.set(recordingId, target) { confirmed -> override = confirmed ?: !target }
+            viewModel.set(recordingId, target) { confirmed ->
+                override = confirmed ?: !target
+                // The star flipped back: say why instead of reverting silently.
+                if (confirmed == null) com.kreativekoala.summaryai.ui.components.TapFeedback.show(context, R.string.tap_favorite_failed)
+            }
         },
     ) {
         Icon(

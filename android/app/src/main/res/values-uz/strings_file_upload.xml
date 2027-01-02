@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Audio yoki video fayl yuklash</string>
+    <string name="upload_file_too_big">Bu fayl juda uzun yoki juda katta. Fayllar %1$d soatgacha va 2 GB gacha bo‘lishi mumkin.</string>
+    <string name="upload_file_unreadable">Bu faylda o‘qiladigan ovoz yo‘q. Boshqa fayl tanlang.</string>
+    <string name="upload_file_no_space">Bu faylni tayyorlash uchun telefonda yetarli bo‘sh joy yo‘q.</string>
+</resources>

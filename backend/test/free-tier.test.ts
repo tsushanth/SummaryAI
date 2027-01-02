@@ -13,7 +13,7 @@ const state = {
 
 function chain(table: string) {
   const q: any = {};
-  for (const m of ['select', 'eq', 'in', 'limit', 'order']) q[m] = vi.fn(() => q);
+  for (const m of ['select', 'eq', 'in', 'is', 'gte', 'limit', 'order']) q[m] = vi.fn(() => q);
   q.single = () => {
     if (table === 'profiles') return Promise.resolve({ data: { subscription_status: state.profileStatus }, error: null });
     if (table === 'recordings') return Promise.resolve({ data: { id: 'rec-1', user_id: 'u' }, error: null });
@@ -144,7 +144,7 @@ describe('POST /api/recordings (no recording limit)', () => {
     await createRecording();
     expect(state.tablesRead).not.toContain('profiles');
     expect(state.tablesRead).not.toContain('subscriptions');
-    expect(state.tablesRead.filter((t) => t === 'recordings')).toHaveLength(1); // only the insert
+    expect(state.tablesRead.filter((t) => t === 'recordings')).toHaveLength(2); // the search for an earlier attempt, and the insert
   });
 
   it('still enforces the per-file size limit', async () => {

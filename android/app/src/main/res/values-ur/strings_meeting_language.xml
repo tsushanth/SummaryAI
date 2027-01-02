@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ٹرانسکرپشن کی زبان</string>
+    <string name="meeting_language_auto">خودکار شناخت</string>
+    <string name="meeting_language_hint">خودکار شناخت زیادہ تر میٹنگز کے لیے کام کرتی ہے۔ اگر ٹرانسکرپٹ غلط آئے تو زبان منتخب کریں۔ آپ کا انتخاب یاد رکھا جاتا ہے۔</string>
+    <string name="meeting_language_dialog_title">ٹرانسکرپشن کی زبان</string>
+    <string name="meeting_language_change">زبان تبدیل کریں</string>
+    <string name="meeting_language_active">زبان: %1$s</string>
+    <string name="meeting_language_changed">ٹرانسکرپشن کی زبان %1$s پر سیٹ کر دی گئی</string>
+    <string name="meeting_language_change_note">اب سے بولی جانے والی گفتگو پر لاگو ہوگا۔</string>
+    <string name="meeting_language_switch_unavailable">یہ میٹنگ لائیو ہونے کے دوران زبان تبدیل نہیں کر سکتی</string>
+    <string name="meeting_language_switch_failed">زبان تبدیل نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔</string>
+    <string name="meeting_language_hint_auto_english_live">خودکار شناخت حتمی ٹرانسکرپٹ کے لیے زبان تلاش کرتی ہے۔ جب تک آپ زبان منتخب نہ کریں، لائیو کیپشنز انگریزی میں رہتے ہیں۔</string>
+    <string name="meeting_language_hint_delayed">اس زبان میں لائیو کیپشنز %1$s منٹ تاخیر سے آ سکتے ہیں۔ حتمی ٹرانسکرپٹ بھی اسی زبان میں ہوگا، اس لیے ملی جلی زبانوں والی میٹنگز کے لیے خودکار شناخت رکھیں۔</string>
+    <string name="meeting_language_reason_fixed">لائیو زبان بوٹ کے شامل ہوتے وقت سیٹ ہوئی تھی اور اس میٹنگ کے دوران تبدیل نہیں کی جا سکتی۔</string>
+    <string name="meeting_language_reason_not_live">زبان صرف اس وقت تبدیل کی جا سکتی ہے جب بوٹ میٹنگ میں موجود ہو۔</string>
+    <string name="meeting_language_switch_not_live">بوٹ اس وقت میٹنگ میں نہیں ہے، اس لیے زبان تبدیل نہیں کی جا سکتی۔</string>
+    <string name="meeting_language_saved_not_live">حتمی ٹرانسکرپٹ کے لیے %1$s محفوظ کر لی گئی، لیکن لائیو ٹرانسکرپٹ اس وقت تبدیل نہیں ہو سکا۔</string>
+</resources>

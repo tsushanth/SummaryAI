@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">સારાંશ ઉપસ્થિતોને ઇમેઇલ દ્વારા મોકલો</string>
+    <string name="attendee_recap_hint">ચાલુ હોય ત્યારે, તમારા કૅલેન્ડરની મીટિંગનો સારાંશ બન્યા પછી, Meeting Mind સારાંશ અને ક્રિયા-આઇટમ્સ આમંત્રિત લોકોને ઇમેઇલ કરે છે (વધુમાં વધુ 15). જવાબ તમને મળે છે, અને કોઈ પણ વ્યક્તિ સબ્સ્ક્રિપ્શન રદ કરી શકે છે.</string>
+    <string name="attendee_recap_save_error">તમારો ફેરફાર સાચવી શકાયો નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+</resources>

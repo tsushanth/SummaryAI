@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Վերբեռնել աուդիո կամ վիդեո ֆայլ</string>
+    <string name="upload_file_too_big">Այս ֆայլը չափազանց երկար է կամ չափազանց մեծ։ Ֆայլերը կարող են լինել մինչև %1$d ժամ և 2 ԳԲ։</string>
+    <string name="upload_file_unreadable">Այս ֆայլում կարդացվող ձայն չկա։ Ընտրեք այլ ֆայլ։</string>
+    <string name="upload_file_no_space">Այս հեռախոսում բավարար ազատ տեղ չկա այս ֆայլը պատրաստելու համար։</string>
+</resources>

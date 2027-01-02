@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">%1$d દિવસ માટે મફતમાં વધુ બોટ સમય અજમાવો</string>
+    <string name="winback_terms">%1$d દિવસ મફત, પછી દર મહિને %2$s. મફત દિવસો પૂરા થાય ત્યારે, જો તમે તે પહેલાં રદ ન કરો, તો Google Play તમારી ચુકવણી પદ્ધતિમાંથી ચાર્જ લેશે. Google Play માં ગમે ત્યારે રદ કરો.</string>
+    <string name="winback_start">%1$d દિવસ મફત શરૂ કરો</string>
+</resources>

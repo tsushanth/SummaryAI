@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Alukho uhlelo lokusebenza kule foni olungavula lesi sixhumanisi.</string>
+    <string name="tap_help_unavailable">Amakhasi osizo awakalungi. Thepha u-Thumela impendulo ukuze usibuze noma yini.</string>
+    <string name="tap_feedback_unavailable">Ifomu lempendulo alikwazi ukuvuleka manje. Sicela uzame futhi ngemuva kwesikhathi.</string>
+    <string name="tap_subscription_page_unavailable">Ayikwazanga ukuvula i-Google Play. Vula uhlelo lokusebenza lwe-Play Store ukuphatha ukuthengisa kwakho.</string>
+    <string name="tap_mic_blocked">Ukufinyelela imakrofoni kuvaliwe ku-Meeting Mind. Kuvumele kuMasethingi ukuze uqophe.</string>
+    <string name="tap_no_file_picker">Alukho uhlelo lokusebenza kule foni olungakhetha ifayela.</string>
+    <string name="tap_playback_failed">Ayikwazanga ukudlala umsindo. Hlola uxhumo lwakho uphinde uzame futhi.</string>
+    <string name="tap_recordings_load_failed">Ayikwazanga ukulayisha amarekhodi akho</string>
+    <string name="tap_todos_load_failed">Ayikwazanga ukulayisha izinto zakho zokwenza</string>
+    <string name="tap_search_failed">Ayikwazi ukusesha manje</string>
+    <string name="tap_load_failed_hint">Hlola uxhumo lwakho uphinde uzame futhi.</string>
+    <string name="tap_finish_recording_first">Qala ngokuqeda ukuqopha kwamanje, bese uzame ukulayisha futhi.</string>
+    <string name="tap_favorite_failed">Ayikwazanga ukubuyekeza izintandokazi. Hlola uxhumo lwakho uphinde uzame futhi.</string>
+</resources>

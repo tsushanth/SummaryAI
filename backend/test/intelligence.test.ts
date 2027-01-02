@@ -30,6 +30,7 @@ function query(table: string) {
     select: () => q,
     eq: (c: string, v: any) => (filters.push((r) => r[c] === v), q),
     in: (c: string, vs: any[]) => (filters.push((r) => vs.includes(r[c])), q),
+    is: (c: string, v: null) => (filters.push((r) => (r[c] ?? null) === v), q),
     order: () => q,
     limit: (n: number) => ((lim = n), q),
     update: (p: Row) => ((mode = 'update'), (patch = p), q),

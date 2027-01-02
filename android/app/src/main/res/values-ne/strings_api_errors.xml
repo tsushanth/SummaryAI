@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">यो रेकर्डिङ फेला पार्न सकिएन।</string>
+    <string name="api_error_recording_not_transcribed">यो रेकर्डिङको ट्रान्सक्रिप्सन अझै हुँदैछ। कृपया केही बेरमा फेरि प्रयास गर्नुहोस्।</string>
+    <string name="api_error_transcript_unavailable">यो रेकर्डिङको ट्रान्सक्रिप्ट अझै छैन।</string>
+    <string name="api_error_todo_not_found">यो कार्य फेला पार्न सकिएन।</string>
+    <string name="api_error_calendar_provider_unavailable">यो पात्रो प्रदायक अझै उपलब्ध छैन।</string>
+    <string name="api_error_not_found">तपाईंले मागेको कुरा हामीले फेला पार्न सकेनौं।</string>
+    <string name="api_error_rate_limited">धेरै अनुरोध भए। कृपया केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="api_error_unauthorized">जारी राख्न कृपया फेरि साइन इन गर्नुहोस्।</string>
+    <string name="api_error_forbidden">तपाईंलाई यसमा पहुँच छैन।</string>
+    <string name="api_error_invalid_request">त्यो अनुरोध मान्य थिएन। कृपया जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="api_error_server">हाम्रो तर्फबाट केही गडबड भयो। कृपया फेरि प्रयास गर्नुहोस्।</string>
+    <string name="api_error_network">सर्भरमा पुग्न सकिएन। आफ्नो इन्टरनेट जडान जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="calendar_demo_mode_message">पात्रो इन्टिग्रेसनका लागि Google बाट साइन इन गर्नुपर्छ। यो सुविधा प्रयोग गर्न कृपया साइन आउट गरेर आफ्नो Google खाताबाट साइन इन गर्नुहोस्।</string>
+    <string name="server_title_call_with">%1$s सँगको कल</string>
+    <string name="server_title_call_to">%1$s लाई कल</string>
+    <string name="server_speaker_numbered">वक्ता %1$d</string>
+</resources>

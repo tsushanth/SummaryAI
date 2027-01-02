@@ -100,7 +100,13 @@ fun ShareExportSheet(
                 liveTranscript = liveStitched,
             )
             isGenerating = false
-            result.onFailure { e -> onError(e.message ?: defaultShareError) }
+            result.onFailure { e ->
+                // The sheet was closed mid-export: not a failure, and nothing to say.
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                // The exporter's own messages are IllegalStateException in the app's language. Anything else (a failed
+                // write, a system error) carries raw developer text: show the plain message instead.
+                onError(e.takeIf { it is IllegalStateException }?.message ?: defaultShareError)
+            }
             onDismiss()
         }
     }

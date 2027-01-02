@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Миний дугаар</string>
+    <string name="phone_own_title">Утасны туслахтай өөрийн дугаар</string>
+    <string name="phone_own_intro">АНУ эсвэл Канадын дугаар аваарай. Хүссэнээ өөрийн үгээр тайлбарлахад туслах дуудлагад хариулна. Дуудлага бүрийн хураангуй болон бичвэрийг авна.</string>
+    <string name="phone_trial_offer">Үнэгүй туршилт: %1$d хоног, %2$d минут туслах. Төлбөр шаардлагагүй.</string>
+    <string name="phone_number_country">Дугаарын улс</string>
+    <string name="phone_number_area_code">Бүсийн код (заавал биш)</string>
+    <string name="phone_number_get">Дугаар авах</string>
+    <string name="phone_trial_confirm_title">Үнэгүй туршилтыг эхлүүлэх үү?</string>
+    <string name="phone_trial_confirm_body">Танд одоо шинэ дугаар тохируулна. Туршилт %1$d хоног үргэлжилж, %2$d минут туслахыг агуулна. Туршилт дуусах эсвэл минут дуусах үед дугаарыг чөлөөлөх бөгөөд сэргээх боломжгүй.</string>
+    <string name="phone_trial_start">Туршилт эхлүүлэх</string>
+    <string name="phone_trial_status">Үнэгүй туршилт %1$s хүртэл. Үлдсэн туслах минут: %2$d</string>
+    <string name="phone_plan_status">Үлдсэн туслах минут: %1$d. Үлдсэн дуудлагын минут: %2$d</string>
+    <string name="phone_plan_includes">Төлбөрийн үе бүрт %1$d дуудлагын минут болон %2$d туслах минут багтана.</string>
+    <string name="phone_subscribe">%1$s-аар бүртгүүлэх</string>
+    <string name="phone_trial_end">Туршилтыг дуусгах</string>
+    <string name="phone_trial_end_title">Үнэгүй туршилтыг дуусгах уу?</string>
+    <string name="phone_trial_end_body">Таны дугаар болон туслахыг одоо хасна. Дугаарыг сэргээх боломжгүй. Өмнөх дуудлага, бичлэгүүд хэвээр үлдэнэ.</string>
+    <string name="phone_trial_ended">Таны үнэгүй туршилт дууслаа. Өмнөх дуудлага, бичлэгүүд аппад хэвээр үлдэнэ.</string>
+    <string name="phone_number_removing">Таны дугаарыг хасаж байна.</string>
+    <string name="phone_own_number_label">Таны Meeting Mind дугаар</string>
+    <string name="phone_number_answers_agent">Таны туслах энэ дугаарт ирсэн дуудлагад хариулна.</string>
+    <string name="phone_number_rings_you">Энэ дугаарт ирсэн дуудлага таны утсанд дуугарна.</string>
+    <string name="phone_agent_title">Утасны туслах</string>
+    <string name="phone_agent_prompt_label">Таны туслах юу хийх ёстой вэ?</string>
+    <string name="phone_agent_prompt_hint">Жишээ нь: Зурвас авч, залгасан хүний нэр болон эргэн залгах дугаарыг асуу.</string>
+    <string name="phone_agent_language">Туслахын ярих хэл</string>
+    <string name="phone_agent_create">Туслах үүсгэх</string>
+    <string name="phone_agent_saving">Таны туслахыг тохируулж байна. Нэг минут ба түүнээс удаж магадгүй.</string>
+    <string name="phone_agent_delete">Туслахыг устгах</string>
+    <string name="phone_agent_delete_title">Энэ туслахыг устгах уу?</string>
+    <string name="phone_agent_delete_body">Таны дугаарт ирсэн дуудлага оронд нь таны утсанд дуугарна.</string>
+    <string name="phone_agent_left_out">Туслах ярьж, асуулт асууж, зурвас авна. Таны тайлбар дахь бусад зүйлийг орхисон.</string>
+    <string name="phone_agent_results_hint">Таны туслахын хариулсан дуудлага бичвэрийн хамт Дуудлага табд харагдана.</string>
+    <string name="phone_call_answered_by_agent">Таны туслах хариулсан</string>
+    <string name="phone_result_collected">Цуглуулсан мэдээлэл</string>
+    <string name="phone_result_agent">Туслах</string>
+    <string name="phone_result_caller">Залгагч</string>
+    <string name="phone_error_trial_used">Үнэгүй туршилтыг аль хэдийн ашигласан байна.</string>
+    <string name="phone_error_trial_full">Одоогоор үнэгүй туршилтын чөлөөтэй байр алга. Дараа дахин шалгана уу.</string>
+    <string name="phone_error_no_number_found">Тухайн бүсэд боломжтой дугаар алга. Өөр бүсийн код туршиж үзнэ үү.</string>
+    <string name="phone_error_number_pending">Таны дугаарыг тохируулж байна. Нэг минутын дараа дахин шалгана уу.</string>
+    <string name="phone_error_number_failed">Дугаарыг тохируулж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="phone_error_agent_failed">Агентыг тохируулж чадсангүй. Дахин оролдоно уу.</string>
+    <string name="phone_error_agent_not_allowed">Энэ тайлбарыг ашиглах боломжгүй. Өөрчлөөд дахин оролдоно уу.</string>
+    <string name="phone_error_agent_language">Агентад өөр хэл сонгоно уу.</string>
+    <string name="phone_error_agent_limit">Одоогоор агентад өөр өөрчлөлт хийх боломжгүй. Дараа дахин оролдоно уу.</string>
+    <string name="phone_error_purchase">Худалдан авалтыг одоохондоо баталгаажуулж чадсангүй. Хэдэн минутын дараа энэ дэлгэцийг дахин нээнэ үү.</string>
+    <string name="phone_error_purchase_in_use">Тэр худалдан авалт өөр бүртгэлд харьяалагдана.</string>
+</resources>

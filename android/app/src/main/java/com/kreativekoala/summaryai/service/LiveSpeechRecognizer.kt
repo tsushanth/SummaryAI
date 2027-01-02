@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
+import com.kreativekoala.summaryai.ui.livecaption.LiveCaptionSession
 import android.util.Log
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +59,10 @@ class LiveSpeechRecognizer @Inject constructor(
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
 
+    /** Fixed bucket of the failure that stopped this session (LiveCaptionSession.ERROR_BUCKETS), null while fine. */
+    private val _errorBucket = MutableStateFlow<String?>(null)
+    val errorBucket: StateFlow<String?> = _errorBucket.asStateFlow()
+
     private var recognizer: SpeechRecognizer? = null
     private var currentLanguage: String = "en-US"
     /** Replaces an unsupported picked language by the default locale, once per session. */
@@ -91,6 +96,7 @@ class LiveSpeechRecognizer @Inject constructor(
         accumulated = ""
         _transcript.value = ""
         _errorMessage.value = null
+        _errorBucket.value = null
         languageFallback = LiveCaptionLanguage.Fallback(java.util.Locale.getDefault().toLanguageTag())
         currentLanguage = languageTag ?: java.util.Locale.getDefault().toLanguageTag()
         shouldKeepListening = true
@@ -112,6 +118,7 @@ class LiveSpeechRecognizer @Inject constructor(
     private fun beginRecognition() {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
             _errorMessage.value = appLocaleContext(context).getString(R.string.speech_error_unavailable)
+            _errorBucket.value = LiveCaptionSession.UNAVAILABLE
             shouldKeepListening = false
             _isRunning.value = false
             return
@@ -142,6 +149,7 @@ class LiveSpeechRecognizer @Inject constructor(
             .onFailure {
                 Log.e(TAG, "startListening failed", it)
                 _errorMessage.value = it.localizedMessage
+                _errorBucket.value = LiveCaptionSession.START_FAILED
                 shouldKeepListening = false
                 _isRunning.value = false
             }
@@ -217,6 +225,7 @@ class LiveSpeechRecognizer @Inject constructor(
                 // Real failure — surface and stop.
                 else -> {
                     _errorMessage.value = description
+                    _errorBucket.value = LiveCaptionSession.bucketOf(error)
                     shouldKeepListening = false
                     _isRunning.value = false
                 }

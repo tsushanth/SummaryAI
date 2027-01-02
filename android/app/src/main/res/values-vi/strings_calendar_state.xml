@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s không còn được kết nối nên các cuộc họp mới sẽ không hiển thị ở đây. Hãy kết nối lại.</string>
+    <string name="calendar_reconnect">Kết nối lại</string>
+    <string name="calendar_no_video_meetings">Không có cuộc họp nào có liên kết video trong 14 ngày tới. Các cuộc họp không có liên kết sẽ không được hiển thị.</string>
+</resources>

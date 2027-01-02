@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">கூடுதல் கூட்ட போட் நேரம்</string>
+    <string name="bot_plan_includes">கூட்ட போட் திட்டம் மாதத்திற்கு %1$d கூட்ட போட் நிமிடங்களை வழங்குகிறது, இதில் %2$d இலவச நிமிடங்களும் அடங்கும். பயன்படுத்தாத நிமிடங்கள் அடுத்த மாதத்திற்குச் செல்லாது.</string>
+    <string name="bot_plan_still_free">கூட்டங்களை நீங்களே பதிவு செய்வது, எழுத்தாக்கங்கள், சுருக்கங்கள் ஆகியவை இந்தத் திட்டம் இல்லாமலும் இலவசமாகவே இருக்கும்.</string>
+    <string name="bot_plan_terms">மாதத்திற்கு %1$s. Google Play இல் நீங்கள் ரத்து செய்யும் வரை ஒவ்வொரு மாதமும் புதுப்பிக்கப்படும்.</string>
+    <string name="bot_plan_buy">சந்தா செலுத்துங்கள்: மாதத்திற்கு %1$s</string>
+    <string name="bot_plan_not_now">இப்போது வேண்டாம்</string>
+    <string name="bot_plan_active">உங்கள் கூட்ட போட் திட்டம் செயலில் உள்ளது. இந்த மாதம் மீதமுள்ள போட் நிமிடங்கள்: %1$d.</string>
+    <string name="bot_plan_pending">Google Play இன்னும் உங்கள் கட்டணத்தைச் செயலாக்கி வருகிறது. அது முடிந்ததும் உங்களுக்குப் போட் நிமிடங்கள் கிடைக்கும்.</string>
+    <string name="bot_plan_store_error">Google Play வாங்குதலை முடிக்க முடியவில்லை. பிறகு மீண்டும் முயலுங்கள்.</string>
+    <string name="bot_plan_not_confirmed">Google Play இல் உங்கள் வாங்குதல் உள்ளது, ஆனால் எங்களால் இன்னும் அதை உறுதிப்படுத்த முடியவில்லை. சில நிமிடங்களுக்குப் பிறகு இந்தத் திரையை மீண்டும் திறங்கள்.</string>
+    <string name="bot_plan_other_account">இந்த Google Play சந்தா வேறொரு MeetingMind கணக்கிற்குரியது.</string>
+</resources>

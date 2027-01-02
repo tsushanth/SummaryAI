@@ -1,0 +1,3 @@
+• When a new version is out, the app can offer to update it without leaving the app.
+• Buttons that used to do nothing now tell you what happened, and lists that fail to load offer Retry instead of looking empty.
+• The share menu now says "Record with Meeting Mind".

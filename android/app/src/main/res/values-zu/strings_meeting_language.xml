@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Ulimi lokulotshwa</string>
+    <string name="meeting_language_auto">Thola ngokuzenzakalelayo</string>
+    <string name="meeting_language_hint">Ukuthola ngokuzenzakalelayo kusebenza kwemihlangano eminingi. Khetha ulimi uma umbhalo uphuma ungalungile. Ukukhetha kwakho kuyakhunjulwa.</string>
+    <string name="meeting_language_dialog_title">Ulimi lokulotshwa</string>
+    <string name="meeting_language_change">Shintsha ulimi</string>
+    <string name="meeting_language_active">Ulimi: %1$s</string>
+    <string name="meeting_language_changed">Ulimi lokulotshwa lusethwe ku-%1$s</string>
+    <string name="meeting_language_change_note">Kusebenza enkulumeni kusukela manje.</string>
+    <string name="meeting_language_switch_unavailable">Lo mhlangano awukwazi ukushintsha ulimi usaphila</string>
+    <string name="meeting_language_switch_failed">Ayikwazanga ukushintsha ulimi. Sicela uzame futhi.</string>
+    <string name="meeting_language_hint_auto_english_live">Ukuthola ngokuzenzakalelayo kuthola ulimi lombhalo wokugcina. Imibhalo ebukhoma isala ngesiNgisi ngaphandle kokuthi ukhetha ulimi.</string>
+    <string name="meeting_language_hint_delayed">Imibhalo ebukhoma kulolu limi ingafika sekubalelwe emizuzwini engu-%1$s. Umbhalo wokugcina nawo usebenzisa lolu limi, ngakho gcina i-Auto-detect kimihlangano enezilimi ezixubile.</string>
+    <string name="meeting_language_reason_fixed">Ulimi olubukhoma lusethwe lapho i-bot ijoyina futhi alukwazi ukushintshwa kulo mhlangano.</string>
+    <string name="meeting_language_reason_not_live">Ulimi lungashintshwa kuphela ngenkathi i-bot isemhlanganweni.</string>
+    <string name="meeting_language_switch_not_live">I-bot ayikho emhlanganweni njengamanje, ngakho ulimi alukwazi ukushintshwa.</string>
+    <string name="meeting_language_saved_not_live">Kugcinwe i-%1$s yombhalo wokugcina, kodwa umbhalo obukhoma awukwazanga ukushintshwa njengamanje.</string>
+</resources>

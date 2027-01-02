@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s აღარ არის დაკავშირებული, ამიტომ ახალი შეხვედრები აქ არ ჩანს. დააკავშირეთ ხელახლა.</string>
+    <string name="calendar_reconnect">ხელახლა დაკავშირება</string>
+    <string name="calendar_no_video_meetings">მომდევნო 14 დღეში ვიდეო ბმულის მქონე შეხვედრა არ არის. ბმულის გარეშე შეხვედრები არ ჩანს.</string>
+</resources>

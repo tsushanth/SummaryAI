@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s er ekki lengur tengt, þannig að nýir fundir birtast ekki hér. Tengdu aftur.</string>
+    <string name="calendar_reconnect">Tengja aftur</string>
+    <string name="calendar_no_video_meetings">Enginn fundur með myndfundartengli næstu 14 daga. Fundir án tengils eru ekki sýndir.</string>
+</resources>

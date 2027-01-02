@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">આ રેકોર્ડિંગ મળ્યું નથી.</string>
+    <string name="api_error_recording_not_transcribed">આ રેકોર્ડિંગનું ટ્રાન્સક્રિપ્શન હજી ચાલી રહ્યું છે. કૃપા કરીને થોડીવારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="api_error_transcript_unavailable">આ રેકોર્ડિંગ માટે હજી કોઈ ટ્રાન્સક્રિપ્ટ નથી.</string>
+    <string name="api_error_todo_not_found">આ કાર્ય મળ્યું નથી.</string>
+    <string name="api_error_calendar_provider_unavailable">આ કૅલેન્ડર પ્રદાતા હજી ઉપલબ્ધ નથી.</string>
+    <string name="api_error_not_found">તમે જે માંગ્યું તે અમને મળ્યું નથી.</string>
+    <string name="api_error_rate_limited">ઘણી બધી વિનંતીઓ. કૃપા કરીને થોડી રાહ જુઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="api_error_unauthorized">ચાલુ રાખવા માટે કૃપા કરીને ફરી સાઇન ઇન કરો.</string>
+    <string name="api_error_forbidden">તમારી પાસે આની ઍક્સેસ નથી.</string>
+    <string name="api_error_invalid_request">તે વિનંતી માન્ય નહોતી. કૃપા કરીને તપાસીને ફરી પ્રયાસ કરો.</string>
+    <string name="api_error_server">અમારી તરફથી કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.</string>
+    <string name="api_error_network">સર્વર સુધી પહોંચી શકાયું નથી. તમારું કનેક્શન તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="calendar_demo_mode_message">કૅલેન્ડર ઇન્ટિગ્રેશન માટે Google વડે સાઇન ઇન કરવું જરૂરી છે. આ સુવિધાનો ઉપયોગ કરવા કૃપા કરીને સાઇન આઉટ કરો અને તમારા Google એકાઉન્ટ વડે સાઇન ઇન કરો.</string>
+    <string name="server_title_call_with">%1$s સાથે કૉલ</string>
+    <string name="server_title_call_to">%1$s ને કૉલ</string>
+    <string name="server_speaker_numbered">વક્તા %1$d</string>
+</resources>

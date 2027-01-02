@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">El resum de la reunió està a punt</string>
+    <string name="summary_push_body">«%1$s»: el resum i les tasques ja són aquí. Toca per llegir.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Siųskite santraukas kitur</string>
+    <string name="integrations_desc">Kai kiekvienas susitikimas apdorojamas, MeetingMind gali išsiųsti santrauką ir veiksmų elementus į Webhook, Slack arba Notion. Slaptieji raktai saugomi užšifruoti ir daugiau niekada nerodomi.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">Pasirašymo slaptasis raktas (neprivaloma)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack Incoming Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion integracijos raktas</string>
+    <string name="integration_notion_database">Notion duomenų bazės ID</string>
+    <string name="integration_connected">Prijungta</string>
+    <string name="integration_last_delivery">Paskutinis pristatymas: %1$s</string>
+    <string name="integration_leave_to_keep">Įveskite naują reikšmę, kad pakeistumėte</string>
+    <string name="integration_save">Išsaugoti</string>
+    <string name="integration_test">Siųsti bandomąjį</string>
+    <string name="integration_remove">Pašalinti</string>
+    <string name="integrations_saved">Išsaugota.</string>
+    <string name="integrations_removed">Pašalinta.</string>
+    <string name="integrations_test_delivered">Bandomasis pranešimas pristatytas.</string>
+    <string name="integrations_test_failed">Bandymas nepavyko.</string>
+    <string name="integrations_load_failed">Nepavyko įkelti integracijų.</string>
+    <string name="integrations_save_failed">Nepavyko išsaugoti.</string>
+    <string name="integrations_remove_failed">Nepavyko pašalinti.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Įrašyti susitikimą</string>
+    <string name="widget_record_label">Įrašyti</string>
+    <string name="widget_description">Pradėkite įrašymą iš pagrindinio ekrano</string>
+    <string name="analytics_title">Kalbėjimo laikas</string>
+    <string name="analytics_questions">Klausimų: %1$d</string>
+    <string name="analytics_words">Žodžių: %1$d</string>
+    <string name="analytics_longest_monologue">Ilgiausias monologas: %1$s (%2$s)</string>
+</resources>

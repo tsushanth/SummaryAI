@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Più tempo bot</string>
+    <string name="bot_plan_includes">Il piano bot ti dà %1$d minuti al mese del bot della riunione, inclusi i %2$d gratuiti. I minuti non usati non si accumulano.</string>
+    <string name="bot_plan_still_free">Registrare le riunioni personalmente, le trascrizioni e i riassunti restano gratuiti anche senza il piano.</string>
+    <string name="bot_plan_terms">%1$s al mese. Si rinnova ogni mese finché non annulli su Google Play.</string>
+    <string name="bot_plan_buy">Abbonati a %1$s al mese</string>
+    <string name="bot_plan_not_now">Non ora</string>
+    <string name="bot_plan_active">Il tuo piano bot è attivo. Minuti del bot rimasti questo mese: %1$d.</string>
+    <string name="bot_plan_pending">Google Play sta ancora elaborando il pagamento. Riceverai i minuti del bot appena sarà completato.</string>
+    <string name="bot_plan_store_error">Google Play non è riuscito a completare l\'acquisto. Riprova più tardi.</string>
+    <string name="bot_plan_not_confirmed">Google Play ha il tuo acquisto, ma non siamo ancora riusciti a confermarlo. Riapri questa schermata tra qualche minuto.</string>
+    <string name="bot_plan_other_account">Questo abbonamento Google Play appartiene a un altro account MeetingMind.</string>
+</resources>

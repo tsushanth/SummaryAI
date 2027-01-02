@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Այս հեռախոսում ոչ մի հավելված չի կարող բացել այս հղումը։</string>
+    <string name="tap_help_unavailable">Օգնության էջերը դեռ պատրաստ չեն։ Հպեք «Ուղարկել կարծիք», որպեսզի մեզ ինչ-որ բան հարցնեք։</string>
+    <string name="tap_feedback_unavailable">Կարծիքի ձևն այս պահին չի բացվում։ Խնդրում ենք փորձել ավելի ուշ։</string>
+    <string name="tap_subscription_page_unavailable">Չհաջողվեց բացել Google Play-ը։ Բացեք Play Store հավելվածը՝ բաժանորդագրությունը կառավարելու համար։</string>
+    <string name="tap_mic_blocked">Meeting Mind-ի համար խոսափողի հասանելիությունն անջատված է։ Թույլատրեք այն Կարգավորումներում՝ ձայնագրելու համար։</string>
+    <string name="tap_no_file_picker">Այս հեռախոսում ոչ մի հավելված չի կարող ընտրել ֆայլ։</string>
+    <string name="tap_playback_failed">Չհաջողվեց նվագարկել աուդիոն։ Ստուգեք կապը և նորից փորձեք։</string>
+    <string name="tap_recordings_load_failed">Չհաջողվեց բեռնել ձեր ձայնագրությունները</string>
+    <string name="tap_todos_load_failed">Չհաջողվեց բեռնել ձեր առաջադրանքները</string>
+    <string name="tap_search_failed">Այս պահին որոնումը հնարավոր չէ</string>
+    <string name="tap_load_failed_hint">Ստուգեք կապը և նորից փորձեք։</string>
+    <string name="tap_finish_recording_first">Սկզբում ավարտեք ընթացիկ ձայնագրությունը, ապա նորից փորձեք վերբեռնել։</string>
+    <string name="tap_favorite_failed">Չհաջողվեց թարմացնել ընտրյալները։ Ստուգեք կապը և նորից փորձեք։</string>
+</resources>

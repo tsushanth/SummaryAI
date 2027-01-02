@@ -10,10 +10,12 @@ import {
 
 const fakeStore = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => void m.set(k, String(v)), m }; };
 
-test('event allow-list matches the backend contract exactly', () => {
+// The backend also accepts Android-only names (feature use and failure counts, migrations 054/055) the website never sends.
+test('every web event name is accepted by the backend contract', () => {
   const backend = fs.readFileSync(new URL('../../backend/src/services/activationEvents.ts', import.meta.url), 'utf8');
   const names = [...backend.match(/ACTIVATION_EVENT_NAMES = \[([\s\S]*?)\] as const/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
-  assert.deepEqual([...ACTIVATION_EVENT_NAMES], names);
+  for (const n of ACTIVATION_EVENT_NAMES) assert.ok(names.includes(n), n);
+  assert.deepEqual([...ACTIVATION_EVENT_NAMES], names.slice(0, ACTIVATION_EVENT_NAMES.length));
 });
 
 test('anon ids are valid, stable per storage, and regenerated if storage holds junk', () => {

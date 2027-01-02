@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.todos
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,6 +10,7 @@ import com.kreativekoala.summaryai.domain.model.Todo
 import com.kreativekoala.summaryai.domain.model.TodoPriority
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -26,6 +28,10 @@ data class TodosUiState(
     val isLoading: Boolean = false,
     val filter: TodoFilter = TodoFilter.PENDING,
     val error: String? = null,
+    /** The last load failed: an empty list then means "couldn't load", not "no action items". */
+    val loadFailed: Boolean = false,
+    /** A create/edit is on its way: a second Save tap would make a duplicate. */
+    val isSaving: Boolean = false,
     val showAddDialog: Boolean = false,
     val newTodoTitle: String = "",
     val newTodoNotes: String = "",
@@ -46,8 +52,14 @@ class TodosViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(TodosUiState())
     val uiState: StateFlow<TodosUiState> = _uiState.asStateFlow()
 
-    init {
-        loadTodos()
+    /**
+     * The screen came to the front (also the first time): reloads, so to-dos made elsewhere show up, such as the ones
+     * the backend makes from a recording's action items after the summary. After the first load the list stays on
+     * screen while it reloads.
+     */
+    fun onShown() {
+        FeatureEvents.track(FeatureEvents.TODO_OPENED)
+        loadTodos(quiet = true)
     }
 
     fun setFilter(filter: TodoFilter) {
@@ -126,7 +138,8 @@ class TodosViewModel @Inject constructor(
 
     fun createTodo() {
         val state = _uiState.value
-        if (state.newTodoTitle.isBlank()) return
+        if (state.newTodoTitle.isBlank() || state.isSaving) return
+        _uiState.value = state.copy(isSaving = true)
 
         viewModelScope.launch {
             val editingId = state.editingTodoId
@@ -152,11 +165,11 @@ class TodosViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = {
-                    _uiState.value = _uiState.value.copy(showAddDialog = false)
+                    _uiState.value = _uiState.value.copy(showAddDialog = false, isSaving = false)
                     loadTodos()
                 },
                 onFailure = { error ->
-                    _uiState.value = _uiState.value.copy(error = ApiErrors.userMessage(context, error))
+                    _uiState.value = _uiState.value.copy(isSaving = false, error = ApiErrors.userMessage(context, error))
                 }
             )
         }
@@ -196,9 +209,14 @@ class TodosViewModel @Inject constructor(
         }
     }
 
-    private fun loadTodos() {
-        viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+    private var loadedOnce = false
+    private var loading: Job? = null
+
+    /** [quiet]: what is on screen stays there while it loads, after the first time. A newer load replaces an older one. */
+    private fun loadTodos(quiet: Boolean = false) {
+        loading?.cancel()
+        loading = viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = !quiet || !loadedOnce)
 
             val isCompleted = when (_uiState.value.filter) {
                 TodoFilter.ALL -> null
@@ -210,15 +228,18 @@ class TodosViewModel @Inject constructor(
 
             result.fold(
                 onSuccess = { todos ->
+                    loadedOnce = true
                     _uiState.value = _uiState.value.copy(
                         todos = todos,
                         isLoading = false,
+                        loadFailed = false,
                         error = null
                     )
                 },
                 onFailure = { error ->
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
+                        loadFailed = true,
                         error = ApiErrors.userMessage(context, error)
                     )
                 }

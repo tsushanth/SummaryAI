@@ -15,15 +15,29 @@ test('a Zoom link without pwd= warns', () => {
   }
 });
 
-test('invite links, other platforms, look-alike hosts and non-URLs do not warn', () => {
-  for (const url of ['https://us05web.zoom.us/j/12345678901?pwd=AbC.1', 'https://meet.google.com/abc-defg-hij', 'https://notzoom.us/j/1', 'https://zoom.us.example.com/j/1', 'zoom']) {
+test('a vanity subdomain without pwd= warns, with pwd= does not; the warning is the owner\'s wording', () => {
+  assert.equal(zoomLinkWarning('https://company.zoom.us/j/98765432100'), ZOOM_NO_PASSCODE_WARNING);
+  assert.equal(zoomLinkWarning('https://company.zoom.us/j/98765432100?pwd=xyz'), null);
+  assert.equal(ZOOM_NO_PASSCODE_WARNING, "This Zoom link has no passcode. If the meeting needs one, the bot can't join. Copy the invite link that includes the passcode.");
+});
+
+test('Zoom links that are not /j/ or /my/ (webinars, registration) never warn: they can rightly have no passcode', () => {
+  for (const url of ['https://zoom.us/w/12345678901', 'https://us02web.zoom.us/webinar/register/WN_abc', 'https://zoom.us/s/12345678901']) {
     assert.equal(zoomLinkWarning(url), null, url);
   }
 });
 
-test('the default is the next quarter hour from the given moment, rolling over the hour and the day', () => {
-  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 18, 32, 15)), { date: '2026-11-23', time: '18:45' });
-  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 23, 50)), { date: '2026-11-24', time: '00:00' });
+test('invite links, other platforms, look-alike hosts and non-URLs do not warn', () => {
+  for (const url of ['https://us05web.zoom.us/j/12345678901?pwd=AbC.1', 'https://meet.google.com/abc-defg-hij', 'https://teams.microsoft.com/l/meetup-join/19%3ameeting_x', 'https://notzoom.us/j/1', 'https://zoom.us.example.com/j/1', 'zoom']) {
+    assert.equal(zoomLinkWarning(url), null, url);
+  }
+});
+
+test('the default is now, to the minute (not rounded up to the next quarter hour)', () => {
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 11, 26, 21, 3, 13)), { date: '2026-12-26', time: '21:03' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 18, 32, 59)), { date: '2026-11-23', time: '18:32' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 10, 23, 23, 59, 30)), { date: '2026-11-23', time: '23:59' });
+  assert.deepEqual(getDefaultDateTime(new Date(2026, 0, 5, 7, 0)), { date: '2026-01-05', time: '07:00' });
 });
 
 test('it does not modify the date it is given', () => {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Бул телефондогу эч бир колдонмо бул шилтемени ача албайт.</string>
+    <string name="tap_help_unavailable">Жардам беттери азырынча даяр эмес. Бизден бир нерсе сурагыңыз келсе, Пикир жөнөтүү баскычын басыңыз.</string>
+    <string name="tap_feedback_unavailable">Пикир формасы азыр ачылбай жатат. Кийинчерээк кайра аракет кылыңыз.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ачылган жок. Жазылууну башкаруу үчүн Play Store колдонмосун ачыңыз.</string>
+    <string name="tap_mic_blocked">Meeting Mind үчүн микрофонго кирүү өчүк. Жазуу үчүн аны Жөндөөлөрдөн уруксат кылыңыз.</string>
+    <string name="tap_no_file_picker">Бул телефондогу эч бир колдонмо файл тандай албайт.</string>
+    <string name="tap_playback_failed">Аудио ойнотулган жок. Байланышты текшерип, кайра аракет кылыңыз.</string>
+    <string name="tap_recordings_load_failed">Жазууларыңыз жүктөлгөн жок</string>
+    <string name="tap_todos_load_failed">Аракет тапшырмаларыңыз жүктөлгөн жок</string>
+    <string name="tap_search_failed">Азыр издөө мүмкүн эмес</string>
+    <string name="tap_load_failed_hint">Байланышты текшерип, кайра аракет кылыңыз.</string>
+    <string name="tap_finish_recording_first">Адегенде учурдагы жазууну аягына чыгарыңыз, анан жүктөп салууну кайра аракет кылыңыз.</string>
+    <string name="tap_favorite_failed">Сүйүктүүлөр жаңыртылган жок. Байланышты текшерип, кайра аракет кылыңыз.</string>
+</resources>

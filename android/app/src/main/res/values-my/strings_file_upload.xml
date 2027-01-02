@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">အသံ သို့မဟုတ် ဗီဒီယိုဖိုင် တင်ပါ</string>
+    <string name="upload_file_too_big">ဤဖိုင်သည် ရှည်လွန်း သို့မဟုတ် ကြီးလွန်းသည်။ ဖိုင်များသည် %1$d နာရီနှင့် 2 GB အထိ ဖြစ်နိုင်သည်။</string>
+    <string name="upload_file_unreadable">ဤဖိုင်တွင် ဖတ်နိုင်သော အသံမရှိပါ။ အခြားဖိုင်ကို ရွေးပါ။</string>
+    <string name="upload_file_no_space">ဤဖိုင်ကို ပြင်ဆင်ရန် ဤဖုန်းတွင် နေရာလွတ် မလုံလောက်ပါ။</string>
+</resources>

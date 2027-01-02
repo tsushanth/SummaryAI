@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="auth_error_server_rejected">Innloggingen ble ikke godkjent (%1$s). Prøv igjen.</string>
+    <string name="calendar_return_connected">%1$s er koblet til.</string>
+    <string name="calendar_return_cancelled">Kalenderen er ikke koblet til: tilgang ble ikke gitt.</string>
+    <string name="calendar_return_expired">Kalenderen er ikke koblet til: innloggingen tok for lang tid eller var allerede brukt. Koble til på nytt.</string>
+    <string name="calendar_return_admin_approval">Jobb- eller skolekontoen din krever at en administrator godkjenner Meeting Mind. Spør IT-avdelingen, eller koble til en personlig konto.</string>
+    <string name="calendar_return_failed">Kalenderen er ikke koblet til. Prøv igjen om noen minutter.</string>
+    <string name="calendar_no_browser">Fant ingen nettleser som kan åpne innloggingssiden.</string>
+</resources>

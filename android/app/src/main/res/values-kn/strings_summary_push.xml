@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">ನಿಮ್ಮ ಮೀಟಿಂಗ್ ಸಾರಾಂಶ ಸಿದ್ಧ</string>
+    <string name="summary_push_body">“%1$s”: ಸಾರಾಂಶ ಮತ್ತು ಕ್ರಿಯಾ ಅಂಶಗಳು ಬಂದಿವೆ. ಓದಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+</resources>

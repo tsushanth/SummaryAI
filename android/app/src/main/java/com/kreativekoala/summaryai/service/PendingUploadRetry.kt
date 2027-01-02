@@ -21,9 +21,31 @@ internal data class PendingUploadMeta(
     val retryAutomatically: Boolean = false,
     val automaticAttempts: Int = 0,
     val lastFailureMs: Long = 0,
+    /** Sent with every attempt to upload this file, so the server keeps one row for it. Made at the first attempt. */
+    val clientRecordingId: String? = null,
+    /**
+     * Recorded before the person had an account (record-first, 2026-12-25). Never uploaded while it is a guest recording:
+     * it waits on the phone until they sign up at "Get summary", then gets their account as owner and is sent.
+     */
+    val guest: Boolean = false,
+    /**
+     * Guest first summary (2026-12-27): this recording was already uploaded as the phone's one guest recording. After
+     * sign-up it is claimed (moved to the account on the server) instead of uploaded again, until [guestExpiresMs]
+     * (the server deletes it 24 h after the upload). The token is the phone's only proof it owns the guest recording.
+     */
+    val guestRecordingId: String? = null,
+    val guestToken: String? = null,
+    val guestExpiresMs: Long = 0,
+    /** The file's media type as sent to the server; null = the app's own recording (audio/mp4). */
+    val contentType: String? = null,
+    /** Picked or shared from another app (Upload a file), not recorded in the app. Counted in the upload events. */
+    val imported: Boolean = false,
 ) {
+    /** A guest upload the server still keeps for this phone (claim it rather than upload again). */
+    fun claimableGuestUpload(nowMs: Long): Boolean = guestRecordingId != null && guestToken != null && nowMs < guestExpiresMs
+
     /** False for another account's recording. True when no owner was recorded (see above). */
-    fun mayBeSentBy(userId: String?): Boolean = owner == null || owner == userId
+    fun mayBeSentBy(userId: String?): Boolean = !guest && (owner == null || owner == userId)
 
     fun writeFor(audio: File) {
         runCatching { fileFor(audio).writeText(encode()) }
@@ -36,6 +58,13 @@ internal data class PendingUploadMeta(
         append("auto_retry=").append(retryAutomatically).append('\n')
         append("auto_attempts=").append(automaticAttempts).append('\n')
         append("last_failure=").append(lastFailureMs).append('\n')
+        clientRecordingId?.let { append("client_id=").append(it).append('\n') }
+        if (guest) append("guest=true\n")
+        guestRecordingId?.let { append("guest_recording=").append(it).append('\n') }
+        guestToken?.let { append("guest_token=").append(it).append('\n') }
+        if (guestExpiresMs > 0) append("guest_expires=").append(guestExpiresMs).append('\n')
+        contentType?.let { append("content_type=").append(it.replace('\n', ' ').replace('\r', ' ')).append('\n') }
+        if (imported) append("imported=true\n")
     }
 
     companion object {
@@ -52,6 +81,13 @@ internal data class PendingUploadMeta(
                 retryAutomatically = values["auto_retry"] == "true",
                 automaticAttempts = values["auto_attempts"]?.toIntOrNull() ?: 0,
                 lastFailureMs = values["last_failure"]?.toLongOrNull() ?: 0,
+                clientRecordingId = values["client_id"],
+                guest = values["guest"] == "true",
+                guestRecordingId = values["guest_recording"],
+                guestToken = values["guest_token"],
+                guestExpiresMs = values["guest_expires"]?.toLongOrNull() ?: 0,
+                contentType = values["content_type"]?.takeIf { it.isNotBlank() },
+                imported = values["imported"] == "true",
             )
         }
     }
