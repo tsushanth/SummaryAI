@@ -2,6 +2,13 @@
 
 Newest first. Parity rule: what runs in production is on `main` (tree compared for the deployed paths). The live site meetingmind.org runs on Fly (`meeting-mind-web`); `web/deploy.sh` (Cloud Run) is not what serves it. Deploys are `fly deploy --remote-only` from a clean checkout of `origin/main`.
 
+## 2027-01-02 02:42 UTC web v73: failure reports from non-browser runtimes tagged robot_suspect (main d9e4c33f, #397)
+
+- Web deploy (Fly) workflow run 53236697373 on main d9e4c33f (= origin/main), meeting-mind-web v73, image `registry.fly.io/meeting-mind-web:deployment-01MBA4351QVQR1MR7030GPPZJJ`.
+- Change (fix-harness h-184aebe5e1): six React #446 reports on `/` and `/privacy` came from a crawler that eval'd the react-dom chunk (`eval_script:1:118757` = the throw in the live chunk) under a document without `getRootNode`. `WebFailureReporter` still sends such reports, now with `context.robot_suspect=true`, `robot_reason` and a short UA, so the worker stores them outside `events_real`. Nothing dropped; real-browser reports unchanged.
+- Checked live: the layout, error and global-error chunks carry the tag code; `/` and `/privacy` 200. Tests: web `npm test` 326/326, `tsc` clean.
+- Rollback: `flyctl deploy -a meeting-mind-web --image registry.fly.io/meeting-mind-web:deployment-01MB9TRYXPJWWFFXKESNXR0B9J` (v72).
+
 ## 2027-01-01 23:58 UTC web v72: getting-found SEO pass (main bd0af9dd, #394)
 
 - Web deploy (Fly) workflow run 53219107332 on main bd0af9dd (= origin/main at merge), meeting-mind-web v72, image `registry.fly.io/meeting-mind-web:deployment-01MB9TRYXPJWWFFXKESNXR0B9J`. Parity: `web/` tree `8108f647` on bd0af9dd = origin/main 84f20932 (later commits did not touch `web/`).
