@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">زمان بیشتر برای ربات</string>
+    <string name="bot_plan_includes">طرح ربات ماهانه %1$d دقیقه زمان ربات جلسه به شما می‌دهد که %2$d دقیقه رایگان هم در آن است. دقیقه‌های استفاده‌نشده به ماه بعد منتقل نمی‌شوند.</string>
+    <string name="bot_plan_still_free">ضبط جلسه‌ها توسط خودتان، متن‌ها و خلاصه‌ها بدون این طرح هم رایگان می‌مانند.</string>
+    <string name="bot_plan_terms">ماهانه %1$s. هر ماه تمدید می‌شود تا زمانی که در Google Play لغو کنید.</string>
+    <string name="bot_plan_buy">اشتراک با %1$s در ماه</string>
+    <string name="bot_plan_not_now">حالا نه</string>
+    <string name="bot_plan_active">طرح ربات شما فعال است. دقیقه‌های باقی‌مانده ربات در این ماه: %1$d.</string>
+    <string name="bot_plan_pending">Google Play هنوز در حال پردازش پرداخت شماست. پس از تکمیل آن، دقیقه‌های ربات را دریافت می‌کنید.</string>
+    <string name="bot_plan_store_error">Google Play نتوانست خرید را کامل کند. بعداً دوباره تلاش کنید.</string>
+    <string name="bot_plan_not_confirmed">خرید شما در Google Play ثبت شده، اما هنوز نتوانستیم آن را تأیید کنیم. چند دقیقه دیگر دوباره این صفحه را باز کنید.</string>
+    <string name="bot_plan_other_account">این اشتراک Google Play متعلق به حساب MeetingMind دیگری است.</string>
+</resources>

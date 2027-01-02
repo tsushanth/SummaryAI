@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">جلسه به زبان %1$s است؟ برای استفاده از آن ضربه بزنید.</string>
+    <string name="meeting_language_suggest_note">انتخاب زبان، متن نهایی را به همان زبان قفل می‌کند و زیرنویس زنده ممکن است چند دقیقه با تأخیر برسد. برای جلسه‌های چندزبانه، تشخیص خودکار را نگه دارید.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Bot de reuniones</string>
+    <string name="bot_push_waiting_title">Deja entrar a tu bot</string>
+    <string name="bot_push_waiting_body">Tu bot de Meeting Mind está esperando a que lo admitan en %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Tu bot de Meeting Mind está esperando a que lo admitan en tu reunión.</string>
+    <string name="zoom_no_passcode_warning">Este enlace de Zoom no tiene código de acceso. Si la reunión lo necesita, el bot no podrá unirse. Copia el enlace de invitación que incluye el código.</string>
+    <string name="bot_allowance_refused_body">Has usado los minutos del bot de reuniones de este mes, así que el bot no se unió a %1$s. Mejora tu plan para tener más tiempo de bot.</string>
+    <string name="bot_allowance_warn80_body">Has usado el 80 %% de los minutos del bot de reuniones de este mes (%1$d de %2$d). Mejora tu plan para tener más tiempo de bot.</string>
+    <string name="bot_allowance_upgrade">Mejorar</string>
+</resources>

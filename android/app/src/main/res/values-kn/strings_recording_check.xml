@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">ಇದು ತುಂಬಾ ಚಿಕ್ಕದಾಗಿತ್ತು</string>
+    <string name="recording_check_short_message">%1$d ಸೆಕೆಂಡ್‌ಗಳಿಗಿಂತ ಕಡಿಮೆ ಇರುವ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ. ಇದಕ್ಕೆ ಸೇರಿಸಲು ಮುಂದುವರಿಸಿ, ಅಥವಾ ಬದಲಾಯಿಸಲು ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</string>
+    <string name="recording_check_silent_title">ನಮಗೆ ಏನೂ ಕೇಳಿಸಲಿಲ್ಲ</string>
+    <string name="recording_check_silent_message">ಮೈಕ್ರೊಫೋನ್ ಅನ್ನು ಯಾವುದೂ ಮುಚ್ಚಿಲ್ಲ ಮತ್ತು ಅದು ಆಫ್ ಆಗಿಲ್ಲ ಎಂಬುದನ್ನು ಪರಿಶೀಲಿಸಿ. ಇದಕ್ಕೆ ಸೇರಿಸಲು ಮುಂದುವರಿಸಿ, ಅಥವಾ ಬದಲಾಯಿಸಲು ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</string>
+    <string name="recording_check_keep_going">ಮುಂದುವರಿಸಿ</string>
+    <string name="recording_check_record_again">ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="recording_check_upload_anyway">ಹೇಗಾದರೂ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="delete_audio_title">ಈ ಆಡಿಯೋ ಅಳಿಸಬೇಕೇ?</string>
+    <string name="delete_audio_message">ಈ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿಲ್ಲ. ಅಳಿಸಿದ ನಂತರ ಅದನ್ನು ಮರುಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+</resources>

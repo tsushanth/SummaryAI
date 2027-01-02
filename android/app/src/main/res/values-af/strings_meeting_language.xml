@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Transkripsietaal</string>
+    <string name="meeting_language_auto">Outomaties bespeur</string>
+    <string name="meeting_language_hint">Outomaties bespeur werk vir die meeste vergaderings. Kies \'n taal as die transkripsie verkeerd uitkom. Jou keuse word onthou.</string>
+    <string name="meeting_language_dialog_title">Transkripsietaal</string>
+    <string name="meeting_language_change">Verander taal</string>
+    <string name="meeting_language_active">Taal: %1$s</string>
+    <string name="meeting_language_changed">Transkripsietaal gestel op %1$s</string>
+    <string name="meeting_language_change_note">Geld vir spraak van nou af.</string>
+    <string name="meeting_language_switch_unavailable">Hierdie vergadering kan nie taal wissel terwyl dit regstreeks is nie</string>
+    <string name="meeting_language_switch_failed">Kon nie die taal verander nie. Probeer asseblief weer.</string>
+    <string name="meeting_language_hint_auto_english_live">Outomaties bespeur vind die taal vir die finale transkripsie. Regstreekse onderskrifte bly in Engels, tensy jy \'n taal kies.</string>
+    <string name="meeting_language_hint_delayed">Regstreekse onderskrifte in hierdie taal kan %1$s minute laat aankom. Die finale transkripsie gebruik ook hierdie taal, so hou Outomaties bespeur vir vergaderings met gemengde tale.</string>
+    <string name="meeting_language_reason_fixed">Die regstreekse taal is gestel toe die bot aangesluit het en kan nie tydens hierdie vergadering verander word nie.</string>
+    <string name="meeting_language_reason_not_live">Die taal kan net verander word terwyl die bot in die vergadering is.</string>
+    <string name="meeting_language_switch_not_live">Die bot is nie nou in die vergadering nie, so die taal kan nie verander word nie.</string>
+    <string name="meeting_language_saved_not_live">%1$s is vir die finale transkripsie gestoor, maar die regstreekse transkripsie kon nie nou oorgeskakel word nie.</string>
+</resources>

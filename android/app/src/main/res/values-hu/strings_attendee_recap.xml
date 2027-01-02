@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Összefoglaló e-mailben küldése a résztvevőknek</string>
+    <string name="attendee_recap_hint">Ha be van kapcsolva, a naptáradból származó megbeszélés összefoglalása után a Meeting Mind e-mailben elküldi az összefoglalót és a teendőket a meghívott személyeknek (legfeljebb 15). A válaszok neked érkeznek, bárki leiratkozhat.</string>
+    <string name="attendee_recap_save_error">A módosítást nem sikerült menteni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+</resources>

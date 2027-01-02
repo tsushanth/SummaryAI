@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">今すぐ要約を取得しますか？</string>
+    <string name="guest_notice_body">要約を作成するため、この録音を当社のサーバーにアップロードします。24時間以内にアカウントを作成しない場合、録音とその要約は削除されます。無料の要約はスマホ1台につき1回です。</string>
+    <string name="guest_notice_accept">アップロードして要約</string>
+    <string name="guest_sign_up_instead">代わりにサインアップ</string>
+    <string name="guest_making_summary">要約を作成しています…</string>
+    <string name="guest_summary_title">あなたの要約</string>
+    <string name="guest_keep_button">アカウントを作成して保存</string>
+    <string name="guest_keep_line">アカウントがない場合、この録音と要約は24時間後に削除されます。</string>
+    <string name="guest_too_short_title">要約するには短すぎます</string>
+    <string name="guest_too_short_line">要約には%1$d秒以上の録音が必要です。もう一度、少し長めに話して録音してください。</string>
+    <string name="guest_failed_line">要約を作成できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="guest_try_again">もう一度試す</string>
+    <string name="guest_keep_going_hint">そのまま続けてください：要約には%1$d秒以上必要です。</string>
+</resources>

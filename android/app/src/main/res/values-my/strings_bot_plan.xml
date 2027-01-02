@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">ဘော့ အချိန် ပိုမိုရယူရန်</string>
+    <string name="bot_plan_includes">ဘော့ အစီအစဉ်သည် တစ်လလျှင် အစည်းအဝေးဘော့ %1$d မိနစ် ပေးပါသည်။ အခမဲ့ %2$d မိနစ်လည်း ပါဝင်ပါသည်။ မသုံးသော မိနစ်များကို နောက်လသို့ ပြောင်းမပေးပါ။</string>
+    <string name="bot_plan_still_free">အစည်းအဝေးများကို ကိုယ်တိုင် အသံသွင်းခြင်း၊ စာသားမှတ်တမ်းများနှင့် အကျဉ်းချုပ်များသည် ၎င်းမပါဘဲ အခမဲ့ ဆက်ရနိုင်ပါသည်။</string>
+    <string name="bot_plan_terms">တစ်လလျှင် %1$s။ Google Play တွင် မပယ်ဖျက်မချင်း လတိုင်း အလိုအလျောက် သက်တမ်းတိုးပါမည်။</string>
+    <string name="bot_plan_buy">တစ်လ %1$s ဖြင့် စာရင်းသွင်းရန်</string>
+    <string name="bot_plan_not_now">ယခု မလုပ်သေးပါ</string>
+    <string name="bot_plan_active">သင့်ဘော့ အစီအစဉ် ဖွင့်ထားပါသည်။ ဤလအတွက် ကျန်သော ဘော့ မိနစ်: %1$d။</string>
+    <string name="bot_plan_pending">Google Play က သင့်ငွေပေးချေမှုကို ဆက်လက် လုပ်ဆောင်နေပါသည်။ ပြီးမြောက်သည်နှင့် ဘော့ မိနစ်များ ရရှိပါမည်။</string>
+    <string name="bot_plan_store_error">Google Play က ဝယ်ယူမှုကို မပြီးစီးစေနိုင်ပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="bot_plan_not_confirmed">Google Play တွင် သင့်ဝယ်ယူမှု ရှိသော်လည်း ကျွန်ုပ်တို့ မအတည်ပြုနိုင်သေးပါ။ မိနစ်အနည်းငယ်ကြာမှ ဤစာမျက်နှာကို ပြန်ဖွင့်ပါ။</string>
+    <string name="bot_plan_other_account">ဤ Google Play စာရင်းသွင်းမှုသည် အခြား MeetingMind အကောင့်နှင့် သက်ဆိုင်ပါသည်။</string>
+</resources>

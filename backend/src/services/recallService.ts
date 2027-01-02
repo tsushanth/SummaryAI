@@ -13,12 +13,16 @@ import {
 } from '../types/meetings.js';
 import { supabaseAdmin } from '../lib/supabase.js';
 import { config } from '../config/index.js';
+import { saveToTempFile } from '../lib/recordingFile.js';
 import { triggerProcessing } from './processingService.js';
 import { buildIngestUrl, liveSttEnvFrom, mintLiveSttRef, planLiveStt } from '../lib/liveStt.js';
 import { assertAdmitted, sonioxHasCapacity } from '../lib/liveSttAdmission.js';
 import { inc, logEvent } from '../lib/liveSttMetrics.js';
 import { planVoiceAssistant } from './voiceAssistant/recallIntegration.js';
+import { BOT_METADATA_KEY, BOT_METADATA_APP } from '../lib/recallStatus.js';
 import { isMissingColumn } from './meetingLanguage.js';
+import { BOT_DETECTION, BOT_DETECTION_WITH_NOTICES, SILENCE_DETECTION, SILENCE_DETECTION_WITH_NOTICES } from '../lib/botCapExempt.js';
+import { NOTICE, chatNoticesOn } from '../lib/botNotices.js';
 import {
   languageToStore,
   normalizeTranscriptionLanguage,
@@ -40,6 +44,9 @@ export const BOT_ANNOUNCEMENT_MESSAGE =
 /**
  * Recall.ai API Service
  */
+/** Recall's recording_config.retention (docs: storage-and-playback): media deleted 30 days after the recording is done. */
+export const RECALL_RETENTION = { type: 'timed', hours: 30 * 24 } as const;
+
 export class RecallService {
   private static get apiKey(): string {
     const key = config.RECALL_API_KEY;
@@ -96,6 +103,10 @@ export class RecallService {
   ): Promise<RecallBotResponse> {
     // Enable real-time by default if SERVICE_URL is configured
     const enableRealtime = options?.enableRealtimeTranscript ?? !!config.SERVICE_URL;
+    // Chat notices and the in-chat stop command (lib/botNotices.ts). Off: the request is exactly as before.
+    const notices = chatNoticesOn() && !!config.SERVICE_URL;
+    const CHAT_EVENTS = ['participant_events.chat_message', 'participant_events.join', 'participant_events.leave'];
+    const eventsWebhook = `${config.SERVICE_URL}/v1/webhooks/recall/transcript`;
 
     // Per-meeting transcription language (backend/LIVE_STT.md). Unknown codes are ignored here: the routes validate and reject
     // them before this point, and a bad value must never become a bot that fails to start.
@@ -162,7 +173,7 @@ export class RecallService {
           {
             type: 'webhook',
             url: `${config.SERVICE_URL}/v1/webhooks/recall/transcript`,
-            events: ['transcript.data', 'transcript.partial_data'],
+            events: ['transcript.data', 'transcript.partial_data', ...(notices ? CHAT_EVENTS : [])],
           },
         ];
         console.log(`[Recall] Real-time transcript enabled, webhook: ${config.SERVICE_URL}/v1/webhooks/recall/transcript`);
@@ -178,6 +189,12 @@ export class RecallService {
       }
     }
 
+    // Notices on but no Recall transcript webhook (Soniox-only, or real-time off): a webhook for the chat and participant events only.
+    if (notices) {
+      const eps = (recordingConfig.realtime_endpoints as Array<{ url?: string }> | undefined) ?? [];
+      if (!eps.some((e) => e.url === eventsWebhook)) recordingConfig.realtime_endpoints = [...eps, { type: 'webhook', url: eventsWebhook, events: CHAT_EVENTS }];
+    }
+
     // In-meeting voice assistant (docs/VOICE_ASSISTANT.md). Null (and a bot exactly as before) unless the flags and the user's
     // preference allow it and Recall's own real-time transcript is the live source.
     const assistant = await planVoiceAssistant({
@@ -185,8 +202,10 @@ export class RecallService {
       serviceUrl: config.SERVICE_URL,
       internalSecret: config.INTERNAL_SECRET,
       realtimeRecallTranscript: enableRealtime && plan.provider !== 'soniox',
+      liveStreamProvider: plan.provider,
+      meetingLanguage: language,
     });
-    if (assistant) {
+    if (assistant?.endpoint) {
       const eps = (recordingConfig.realtime_endpoints as unknown[] | undefined) ?? [];
       recordingConfig.realtime_endpoints = [...eps, assistant.endpoint];
       console.log('[Recall] Voice assistant endpoint added');
@@ -201,12 +220,19 @@ export class RecallService {
           noone_joined_timeout: 300, // 5 minutes
           everyone_left_timeout: 30, // 30 seconds
         }),
-        // Maximum session length (monthly cap). Only present when the caller passes a limit, so the default request is unchanged.
+        // Fixed session ceiling (services/botUsageCap.ts, 4 h). Only present when the caller passes one (exempt accounts: none).
         ...(options?.maxDurationSeconds && options.maxDurationSeconds > 0
           ? { in_call_recording_timeout: Math.floor(options.maxDurationSeconds) }
           : {}),
+        // Every bot sits the whole meeting: relaxed bot detection, silence detection at Recall's default (lib/botCapExempt.ts).
+        bot_detection: notices ? BOT_DETECTION_WITH_NOTICES : BOT_DETECTION,
+        silence_detection: notices ? SILENCE_DETECTION_WITH_NOTICES : SILENCE_DETECTION,
       },
-      recording_config: recordingConfig,
+      // Recall keeps the media 30 days (owner, 2026-12-23), then deletes it. Safe: every recording is copied to Supabase storage
+      // when it finishes and the app only reads that copy; the reconcilers that poll Recall run within hours.
+      recording_config: { ...recordingConfig, retention: RECALL_RETENTION },
+      // Lets the webhook tell our bots from ScribeAI's in the shared workspace (routes/webhooks.ts isOwnBot).
+      metadata: { [BOT_METADATA_KEY]: BOT_METADATA_APP },
     };
 
     // Only add join_at if specified (for scheduled bots)
@@ -216,7 +242,9 @@ export class RecallService {
 
     // Join announcement via Recall's automatic chat message (create-bot field `chat.on_bot_join`).
     // Platforms Recall cannot chat on (Webex, GoTo) ignore it.
-    if (config.MEETING_BOT_ANNOUNCE) {
+    if (notices) {
+      payload.chat = { on_bot_join: { send_to: 'everyone', message: NOTICE.join } };
+    } else if (config.MEETING_BOT_ANNOUNCE) {
       payload.chat = {
         on_bot_join: {
           send_to: 'everyone',
@@ -259,17 +287,7 @@ export class RecallService {
   }
 
   /**
-   * Cancel/delete a bot
-   */
-  static async cancelBot(botId: string): Promise<void> {
-    await this.request(`/bot/${botId}`, {
-      method: 'DELETE',
-    });
-    console.log(`[Recall] Cancelled bot: ${botId}`);
-  }
-
-  /**
-   * Account purge: permanently delete all recording media Recall stores for a bot
+   * Account purge and recording/meeting deletion: permanently delete all recording media Recall stores for a bot
    * (POST /bot/{id}/delete_media/). Documented responses: 200 ok, 400 bot still in progress, 409 deletion already
    * running. 404 (bot unknown / already purged) counts as done. 'in_progress' means "try again later".
    * Direct fetch on purpose: the shared request() alerts on every non-2xx, and 400/404/409 are expected here.
@@ -279,6 +297,7 @@ export class RecallService {
     const response = await fetch(`${RECALL_API_BASE}/bot/${botId}/delete_media/`, {
       method: 'POST',
       headers: { Authorization: `Token ${this.apiKey}`, 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(30_000),
     });
     if (response.ok) return 'deleted';
     if (response.status === 404) return 'not_found';
@@ -288,15 +307,27 @@ export class RecallService {
   }
 
   /**
-   * Account purge: best-effort stop. Cancels a bot that has not joined yet and asks a live bot to leave, so a deleted
+   * Account purge and recording/meeting deletion: best-effort stop. Cancels a bot that has not joined yet and asks a live bot to leave, so a deleted
    * account's bot does not keep recording. Never throws: a bot that already finished answers 4xx.
    */
+  /** Posts one message to everyone in the meeting chat. Throws on a Recall error (callers log it). */
+  static async sendChat(botId: string, message: string): Promise<void> {
+    if (!/^[A-Za-z0-9_-]+$/.test(botId)) throw new Error('bad bot id');
+    await this.request(`/bot/${botId}/send_chat_message/`, { method: 'POST', body: JSON.stringify({ to: 'everyone', message }) });
+  }
+
+  /** Removes the bot from the call; the recording up to now is processed as usual. Throws on a Recall error. */
+  static async leaveCall(botId: string): Promise<void> {
+    if (!/^[A-Za-z0-9_-]+$/.test(botId)) throw new Error('bad bot id');
+    await this.request(`/bot/${botId}/leave_call/`, { method: 'POST' });
+  }
+
   static async stopBot(botId: string): Promise<void> {
     if (!/^[A-Za-z0-9_-]+$/.test(botId)) return;
     const headers = { Authorization: `Token ${this.apiKey}`, 'Content-Type': 'application/json' };
     for (const [method, path] of [['DELETE', `/bot/${botId}`], ['POST', `/bot/${botId}/leave_call/`]] as const) {
       try {
-        await fetch(`${RECALL_API_BASE}${path}`, { method, headers });
+        await fetch(`${RECALL_API_BASE}${path}`, { method, headers, signal: AbortSignal.timeout(30_000) });
       } catch {
         /* best effort */
       }
@@ -512,14 +543,9 @@ export async function downloadAndStoreRecording(
   // Download from Recall
   const response = await fetch(recallMediaUrl);
 
-  if (!response.ok) {
+  if (!response.ok || !response.body) {
     throw new Error(`Failed to download recording: ${response.status}`);
   }
-
-  const audioBuffer = await response.arrayBuffer();
-  const fileSize = audioBuffer.byteLength;
-
-  console.log(`[Recall] Downloaded ${fileSize} bytes`);
 
   // Determine file extension from URL or default to mp3
   const ext = recallMediaUrl.includes('.mp4') ? 'mp4' : 'mp3';
@@ -528,17 +554,29 @@ export async function downloadAndStoreRecording(
   // Generate storage path
   const storagePath = `${userId}/${meetingId}.${ext}`;
 
-  // Upload to Supabase storage
-  const { error } = await supabaseAdmin.storage
-    .from(config.STORAGE_BUCKET_AUDIO)
-    .upload(storagePath, audioBuffer, {
-      contentType,
-      upsert: true,
-    });
+  // Through a temporary file, not memory: meetings run to hundreds of MB.
+  const file = await saveToTempFile(response.body);
+  const fileSize = file.blob.size;
+  console.log(`[Recall] Downloaded ${fileSize} bytes`);
 
-  if (error) {
-    console.error(`[Recall] Storage upload error:`, error);
-    throw new Error(`Failed to upload recording: ${error.message}`);
+  try {
+    // Upload to Supabase storage. A stream goes out as the raw body (a Blob would become a multipart form); with the length
+    // given the request is the same as it was with a buffer.
+    const { error } = await supabaseAdmin.storage
+      .from(config.STORAGE_BUCKET_AUDIO)
+      .upload(storagePath, file.blob.stream(), {
+        contentType,
+        upsert: true,
+        duplex: 'half',
+        headers: { 'content-length': String(fileSize) },
+      });
+
+    if (error) {
+      console.error(`[Recall] Storage upload error:`, error);
+      throw new Error(`Failed to upload recording: ${error.message}`);
+    }
+  } finally {
+    await file.remove();
   }
 
   console.log(`[Recall] Uploaded recording to: ${storagePath}`);
@@ -604,7 +642,16 @@ export async function fetchRecallMediaUrl(recallBotId: string): Promise<string |
 
 export type FinalizeBotRecordingResult =
   | { outcome: 'finalized'; recordingId: string }
-  | { outcome: 'no_media' };
+  | { outcome: 'no_media' }
+  /** The person deleted the recording (or the meeting) meanwhile: nothing was kept. */
+  | { outcome: 'deleted' };
+
+async function recordingWasDeleted(botRunId: string): Promise<boolean> {
+  const { data, error } = await supabaseAdmin.from('bot_runs').select('status, error_code').eq('id', botRunId).maybeSingle();
+  if (error) throw new Error(`Failed to read the bot run: ${error.message}`);
+  // No row: the meeting was deleted, and its runs with it.
+  return !data || (data.status === 'cancelled' && data.error_code === 'recording_deleted');
+}
 
 /**
  * Finalize a bot-sourced recording: fetch the media URL from Recall, download
@@ -628,6 +675,7 @@ export async function finalizeBotRecording(
   const mediaUrl = await fetchRecallMediaUrl(botRun.recall_bot_id);
 
   if (!mediaUrl) {
+    if (await recordingWasDeleted(botRun.id)) return { outcome: 'deleted' };
     console.error(`[Recall] No media URL found for bot ${botRun.id}`);
     return { outcome: 'no_media' };
   }
@@ -637,6 +685,13 @@ export async function finalizeBotRecording(
     meeting.user_id,
     meeting.id
   );
+
+  // A long download leaves time for the person to delete the recording: do not bring it back.
+  if (await recordingWasDeleted(botRun.id)) {
+    const { error } = await supabaseAdmin.storage.from(config.STORAGE_BUCKET_AUDIO).remove([storagePath]);
+    if (error) throw new Error(`Failed to remove the file of a deleted recording: ${error.message}`);
+    return { outcome: 'deleted' };
+  }
 
   const finalDuration = durationSecondsHint || durationSeconds;
 

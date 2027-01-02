@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Περισσότερος χρόνος bot</string>
+    <string name="bot_plan_includes">Το πακέτο bot σου δίνει %1$d λεπτά bot σύσκεψης τον μήνα, συμπεριλαμβανομένων των %2$d δωρεάν. Τα λεπτά που δεν χρησιμοποιείς δεν μεταφέρονται.</string>
+    <string name="bot_plan_still_free">Η ηχογράφηση συσκέψεων μόνος σου, οι απομαγνητοφωνήσεις και οι περιλήψεις παραμένουν δωρεάν χωρίς αυτό.</string>
+    <string name="bot_plan_terms">%1$s τον μήνα. Ανανεώνεται κάθε μήνα μέχρι να το ακυρώσεις στο Google Play.</string>
+    <string name="bot_plan_buy">Συνδρομή για %1$s τον μήνα</string>
+    <string name="bot_plan_not_now">Όχι τώρα</string>
+    <string name="bot_plan_active">Το πακέτο bot σου είναι ενεργό. Λεπτά bot που απομένουν αυτόν τον μήνα: %1$d.</string>
+    <string name="bot_plan_pending">Το Google Play επεξεργάζεται ακόμη την πληρωμή σου. Θα πάρεις τα λεπτά bot όταν ολοκληρωθεί.</string>
+    <string name="bot_plan_store_error">Το Google Play δεν μπόρεσε να ολοκληρώσει την αγορά. Δοκίμασε ξανά αργότερα.</string>
+    <string name="bot_plan_not_confirmed">Το Google Play έχει την αγορά σου, αλλά δεν μπορέσαμε να την επιβεβαιώσουμε ακόμη. Άνοιξε ξανά αυτή την οθόνη σε λίγα λεπτά.</string>
+    <string name="bot_plan_other_account">Αυτή η συνδρομή Google Play ανήκει σε άλλον λογαριασμό MeetingMind.</string>
+</resources>

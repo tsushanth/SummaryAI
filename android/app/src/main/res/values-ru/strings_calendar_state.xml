@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s больше не подключён, поэтому новые встречи здесь не отображаются. Подключите ещё раз.</string>
+    <string name="calendar_reconnect">Подключить снова</string>
+    <string name="calendar_no_video_meetings">В ближайшие 14 дней нет встреч со ссылкой на видеозвонок. Встречи без ссылки не показываются.</string>
+</resources>

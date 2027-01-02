@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">ເພີ່ມ ຫຼື ຖາມດ້ວຍສຽງ</string>
+    <string name="voice_entry_debrief">ຟັງສະຫຼຸບ</string>
+    <string name="voice_sheet_title">ບໍ່ໃຊ້ມື</string>
+    <string name="voice_listening">ກຳລັງຟັງ…</string>
+    <string name="voice_working">ຖ້າຢູ່ໄດ໋…</string>
+    <string name="voice_speaking">ກຳລັງເວົ້າ…</string>
+    <string name="voice_heard_label">ຂ້ອຍໄດ້ຍິນວ່າ</string>
+    <string name="voice_save">ບັນທຶກ</string>
+    <string name="voice_edit">ແກ້ໄຂ</string>
+    <string name="voice_cancel">ຍົກເລີກ</string>
+    <string name="voice_undo">ຍົກເລີກການກະທຳ</string>
+    <string name="voice_close">ແລ້ວໆ</string>
+    <string name="voice_add_to_calendar">ເພີ່ມໃສ່ປະຕິທິນ</string>
+    <string name="voice_email_this">ສົ່ງອີເມວອັນນີ້</string>
+    <string name="voice_outward_note">ຈະເປີດແອັບປະຕິທິນ ຫຼື ອີເມວຂອງທ່ານ. ຈະບໍ່ມີຫຍັງຖືກສົ່ງຈົນກວ່າທ່ານຈະແຕະຢູ່ບ່ອນນັ້ນ.</string>
+    <string name="voice_try_hint">ລອງເວົ້າ: \"ເພີ່ມລາຍການດຳເນີນການສົ່ງສະໄລດ໌ພາຍໃນວັນສຸກ\", \"ມີລາຍການດຳເນີນການໃດຄ້າງຢູ່ແດ່\", ຫຼື \"ໝາຍລາຍການງົບປະມານວ່າແລ້ວ\".</string>
+    <string name="voice_no_calendar_app">ບໍ່ພົບແອັບປະຕິທິນ.</string>
+    <string name="voice_no_mail_app">ບໍ່ພົບແອັບອີເມວ.</string>
+</resources>

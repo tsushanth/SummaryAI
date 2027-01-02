@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ለማዳመጥ የማይክሮፎን ፈቃድ ያስፈልጋል።</string>
+    <string name="voice_heard_nothing">ምንም አልሰማሁም።</string>
+    <string name="voice_recognition_unavailable">የንግግር ዕውቅና በዚህ ስልክ ላይ አይገኝም።</string>
+    <string name="voice_listening_failed">ማዳመጥ አልተሳካም። እንደገና ይሞክሩ።</string>
+    <string name="speech_error_unavailable">የንግግር ዕውቅና በዚህ መሣሪያ ላይ አይገኝም</string>
+    <string name="coach_unlock_credits_failed">ክሬዲቶችን መክፈት አልተቻለም፦ %1$s</string>
+    <string name="coach_subscription_unavailable">ደንበኝነት ምዝገባ ገና አይገኝም። እባክዎ ከትንሽ ጊዜ በኋላ እንደገና ይሞክሩ።</string>
+</resources>

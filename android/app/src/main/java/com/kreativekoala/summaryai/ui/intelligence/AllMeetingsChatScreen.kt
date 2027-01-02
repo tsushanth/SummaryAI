@@ -1,5 +1,6 @@
 package com.kreativekoala.summaryai.ui.intelligence
 
+import com.kreativekoala.summaryai.service.activation.FeatureEvents
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -86,9 +87,13 @@ class AllMeetingsChatViewModel @Inject constructor(
         viewModelScope.launch {
             repository.chat(q).fold(
                 onSuccess = { r ->
+                    FeatureEvents.track(FeatureEvents.ASK_ALL_USED, "answered" to true)
                     update(id) { it.copy(answer = r.answer.ifBlank { "…" }, citations = r.citations) }
                 },
-                onFailure = { update(id) { it.copy(failed = true) } }
+                onFailure = {
+                    FeatureEvents.track(FeatureEvents.ASK_ALL_USED, "answered" to false)
+                    update(id) { it.copy(failed = true) }
+                }
             )
         }
     }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">Транскрипция тили</string>
+    <string name="meeting_language_auto">Автоаныктоо</string>
+    <string name="meeting_language_hint">Автоаныктоо көпчүлүк жолугушууларга жарайт. Транскрипт туура чыкпаса, тилди тандаңыз. Тандооңуз эсте калат.</string>
+    <string name="meeting_language_dialog_title">Транскрипция тили</string>
+    <string name="meeting_language_change">Тилди өзгөртүү</string>
+    <string name="meeting_language_active">Тил: %1$s</string>
+    <string name="meeting_language_changed">Транскрипция тили %1$s болуп коюлду</string>
+    <string name="meeting_language_change_note">Азыртан тартып сүйлөгөн сөзгө колдонулат.</string>
+    <string name="meeting_language_switch_unavailable">Бул жолугушууда түз эфир учурунда тилди которууга болбойт</string>
+    <string name="meeting_language_switch_failed">Тилди өзгөртүү мүмкүн болгон жок. Кайра аракет кылыңыз.</string>
+    <string name="meeting_language_hint_auto_english_live">Автоаныктоо акыркы транскрипт үчүн тилди табат. Тилди тандабасаңыз, түз эфирдеги коштомо жазуулар англисче болот.</string>
+    <string name="meeting_language_hint_delayed">Бул тилдеги түз эфирдеги коштомо жазуулар %1$s мүнөткө кечигиши мүмкүн. Акыркы транскрипт да ушул тилди колдонот, андыктан аралаш тилдеги жолугушуулар үчүн Автоаныктоону калтырыңыз.</string>
+    <string name="meeting_language_reason_fixed">Түз эфирдин тили бот кошулганда коюлган жана бул жолугушуу учурунда өзгөртүлбөйт.</string>
+    <string name="meeting_language_reason_not_live">Тилди бот жолугушууда болгондо гана өзгөртүүгө болот.</string>
+    <string name="meeting_language_switch_not_live">Бот азыр жолугушууда эмес, ошондуктан тилди өзгөртүүгө болбойт.</string>
+    <string name="meeting_language_saved_not_live">Акыркы транскрипт үчүн %1$s сакталды, бирок түз транскриптти азыр которуу мүмкүн болгон жок.</string>
+</resources>

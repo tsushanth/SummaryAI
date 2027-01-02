@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Ovoz bilan qo\'shish yoki so\'rash</string>
+    <string name="voice_entry_debrief">Xulosani tinglash</string>
+    <string name="voice_sheet_title">Qo\'lsiz rejim</string>
+    <string name="voice_listening">Tinglanmoqda…</string>
+    <string name="voice_working">Bir lahza…</string>
+    <string name="voice_speaking">Gapirilmoqda…</string>
+    <string name="voice_heard_label">Men eshitdim</string>
+    <string name="voice_save">Saqlash</string>
+    <string name="voice_edit">Tahrirlash</string>
+    <string name="voice_cancel">Bekor qilish</string>
+    <string name="voice_undo">Qaytarish</string>
+    <string name="voice_close">Tayyor</string>
+    <string name="voice_add_to_calendar">Taqvimga qo\'shish</string>
+    <string name="voice_email_this">Elektron pochta orqali yuborish</string>
+    <string name="voice_outward_note">Taqvim yoki pochta ilovangizni ochadi. U yerda bosmaguningizcha hech narsa yuborilmaydi.</string>
+    <string name="voice_try_hint">Sinab ko\'ring: \"juma kuniga qadar taqdimotni yuborish vazifasini qo\'sh\", \"ochiq vazifalarim qaysilar\" yoki \"byudjet vazifasini bajarildi deb belgila\".</string>
+    <string name="voice_no_calendar_app">Taqvim ilovasi topilmadi.</string>
+    <string name="voice_no_mail_app">Pochta ilovasi topilmadi.</string>
+</resources>

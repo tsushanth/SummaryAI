@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">በዚህ ስልክ ላይ ይህን ሊንክ ሊከፍት የሚችል መተግበሪያ የለም።</string>
+    <string name="tap_help_unavailable">የእገዛ ገጾች ገና አልተዘጋጁም። ማንኛውንም ነገር ለመጠየቅ «አስተያየት ላክ» የሚለውን ይንኩ።</string>
+    <string name="tap_feedback_unavailable">የአስተያየት ቅጹ አሁን መክፈት አልተቻለም። እባክዎ ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="tap_subscription_page_unavailable">Google Playን መክፈት አልተቻለም። ምዝገባዎን ለማስተዳደር የPlay Store መተግበሪያን ይክፈቱ።</string>
+    <string name="tap_mic_blocked">ለMeeting Mind የማይክሮፎን መዳረሻ ጠፍቷል። ለመቅዳት በቅንብሮች ውስጥ ይፍቀዱ።</string>
+    <string name="tap_no_file_picker">በዚህ ስልክ ላይ ፋይል መምረጥ የሚችል መተግበሪያ የለም።</string>
+    <string name="tap_playback_failed">ኦዲዮውን ማጫወት አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
+    <string name="tap_recordings_load_failed">ቅጂዎችዎን መጫን አልተቻለም</string>
+    <string name="tap_todos_load_failed">የተግባር ዝርዝሮችዎን መጫን አልተቻለም</string>
+    <string name="tap_search_failed">አሁን መፈለግ አልተቻለም</string>
+    <string name="tap_load_failed_hint">ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
+    <string name="tap_finish_recording_first">መጀመሪያ አሁን ያለውን ቅጂ ያጠናቅቁ፣ ከዚያ ሰቀላውን እንደገና ይሞክሩ።</string>
+    <string name="tap_favorite_failed">ተወዳጆችን ማዘመን አልተቻለም። ግንኙነትዎን ይፈትሹና እንደገና ይሞክሩ።</string>
+</resources>

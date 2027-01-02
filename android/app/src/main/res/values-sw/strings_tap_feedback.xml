@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Hakuna programu kwenye simu hii inayoweza kufungua kiungo hiki.</string>
+    <string name="tap_help_unavailable">Kurasa za usaidizi bado hazijawa tayari. Gusa Tuma maoni ili utuulize chochote.</string>
+    <string name="tap_feedback_unavailable">Fomu ya maoni haiwezi kufunguka sasa hivi. Tafadhali jaribu tena baadaye.</string>
+    <string name="tap_subscription_page_unavailable">Imeshindwa kufungua Google Play. Fungua programu ya Play Store ili udhibiti usajili wako.</string>
+    <string name="tap_mic_blocked">Ufikiaji wa maikrofoni umezimwa kwa Meeting Mind. Uruhusu katika Mipangilio ili kurekodi.</string>
+    <string name="tap_no_file_picker">Hakuna programu kwenye simu hii inayoweza kuchagua faili.</string>
+    <string name="tap_playback_failed">Imeshindwa kucheza sauti. Angalia muunganisho wako kisha ujaribu tena.</string>
+    <string name="tap_recordings_load_failed">Imeshindwa kupakia rekodi zako</string>
+    <string name="tap_todos_load_failed">Imeshindwa kupakia majukumu yako</string>
+    <string name="tap_search_failed">Imeshindwa kutafuta sasa hivi</string>
+    <string name="tap_load_failed_hint">Angalia muunganisho wako kisha ujaribu tena.</string>
+    <string name="tap_finish_recording_first">Maliza kwanza kurekodi kunakoendelea, kisha ujaribu kupakia tena.</string>
+    <string name="tap_favorite_failed">Imeshindwa kusasisha vipendwa. Angalia muunganisho wako kisha ujaribu tena.</string>
+</resources>

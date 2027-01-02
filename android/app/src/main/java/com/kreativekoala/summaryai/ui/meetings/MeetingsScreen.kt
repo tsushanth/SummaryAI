@@ -23,9 +23,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.data.LanguageCatalog
+import com.kreativekoala.summaryai.domain.model.CalendarConnection
 import com.kreativekoala.summaryai.domain.model.Meeting
 import com.kreativekoala.summaryai.ui.components.MmCard
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
@@ -45,6 +49,11 @@ fun MeetingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val listState = rememberLazyListState()
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.onShown() }
+    }
 
     // Handle tab re-selection - scroll to top for visual feedback
     val tabReselection = LocalTabReselection.current
@@ -92,15 +101,19 @@ fun MeetingsScreen(
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                uiState.brokenCalendar?.let { broken ->
+                    item { CalendarReconnectCard(broken, onReconnect = onConnectCalendarClick) }
+                }
+
                 // Calendar connected banner - iOS style
                 if (uiState.hasCalendarConnected) {
                     item {
                         CalendarConnectedBanner(
-                            email = uiState.calendarConnections.firstOrNull()?.providerEmail ?: "Connected",
+                            email = uiState.calendarConnections.firstOrNull { it.syncEnabled }?.providerEmail ?: "Connected",
                             onRefresh = viewModel::refresh
                         )
                     }
-                } else {
+                } else if (uiState.brokenCalendar == null) {
                     item {
                         ConnectCalendarCardIOS(onClick = onConnectCalendarClick)
                     }
@@ -196,6 +209,22 @@ private fun CalendarConnectedBanner(
                     tint = MaterialTheme.colorScheme.onSecondaryContainer
                 )
             }
+        }
+    }
+}
+
+/** The person believes the calendar is connected, so this says it is not and what to do. */
+@Composable
+internal fun CalendarReconnectCard(connection: CalendarConnection, onReconnect: () -> Unit) {
+    MmCard(containerColor = MaterialTheme.colorScheme.errorContainer) {
+        Text(
+            text = stringResource(R.string.calendar_needs_reconnect, connection.providerDisplayName),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onErrorContainer,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp)
+        )
+        TextButton(onClick = onReconnect, modifier = Modifier.padding(horizontal = 4.dp)) {
+            Text(stringResource(R.string.calendar_reconnect), color = MaterialTheme.colorScheme.onErrorContainer)
         }
     }
 }
@@ -341,7 +370,7 @@ private fun EmptyMeetingsContentIOS() {
     MmEmptyState(
         icon = Icons.Default.EventAvailable,
         title = stringResource(R.string.no_upcoming_meetings),
-        message = stringResource(R.string.meetings_empty_hint)
+        message = stringResource(R.string.calendar_no_video_meetings)
     )
 }
 

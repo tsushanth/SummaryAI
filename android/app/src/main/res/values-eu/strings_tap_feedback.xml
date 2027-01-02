@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Telefono honetako ezein aplikaziok ezin du esteka hau ireki.</string>
+    <string name="tap_help_unavailable">Laguntza-orriak ez daude prest oraindik. Sakatu Bidali iritzia edozer galdetzeko.</string>
+    <string name="tap_feedback_unavailable">Iritzi-inprimakia ezin da ireki orain. Saiatu berriro geroago.</string>
+    <string name="tap_subscription_page_unavailable">Ezin izan da Google Play ireki. Ireki Play Store aplikazioa harpidetza kudeatzeko.</string>
+    <string name="tap_mic_blocked">Meeting Mind aplikazioaren mikrofonoranzko sarbidea desaktibatuta dago. Baimendu Ezarpenetan grabatzeko.</string>
+    <string name="tap_no_file_picker">Telefono honetako ezein aplikaziok ezin du fitxategirik hautatu.</string>
+    <string name="tap_playback_failed">Ezin izan da audioa erreproduzitu. Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="tap_recordings_load_failed">Ezin izan dira zure grabaketak kargatu</string>
+    <string name="tap_todos_load_failed">Ezin izan dira zure egitekoak kargatu</string>
+    <string name="tap_search_failed">Ezin da bilatu orain</string>
+    <string name="tap_load_failed_hint">Egiaztatu konexioa eta saiatu berriro.</string>
+    <string name="tap_finish_recording_first">Amaitu lehenengo uneko grabaketa, eta saiatu berriro igotzen.</string>
+    <string name="tap_favorite_failed">Ezin izan dira gogokoak eguneratu. Egiaztatu konexioa eta saiatu berriro.</string>
+</resources>

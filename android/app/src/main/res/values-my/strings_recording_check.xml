@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">အလွန်တိုနေပါသည်</string>
+    <string name="recording_check_short_message">%1$d စက္ကန့်အောက် အသံသွင်းချက်များကို အပ်လုဒ်မလုပ်ပါ။ ဤအသံသွင်းချက်သို့ ဆက်ထည့်ရန် ဆက်လုပ်ပါ၊ သို့မဟုတ် အစားထိုးရန် ပြန်သွင်းပါ။</string>
+    <string name="recording_check_silent_title">ဘာအသံမျှ မကြားရပါ</string>
+    <string name="recording_check_silent_message">မိုက်ခရိုဖုန်းကို ဘာမျှ ဖုံးမထားကြောင်းနှင့် ပိတ်မထားကြောင်း စစ်ကြည့်ပါ။ ဤအသံသွင်းချက်သို့ ဆက်ထည့်ရန် ဆက်လုပ်ပါ၊ သို့မဟုတ် အစားထိုးရန် ပြန်သွင်းပါ။</string>
+    <string name="recording_check_keep_going">ဆက်လုပ်ရန်</string>
+    <string name="recording_check_record_again">ပြန်သွင်းရန်</string>
+    <string name="recording_check_upload_anyway">ဘာပဲဖြစ်ဖြစ် အပ်လုဒ်လုပ်ရန်</string>
+    <string name="delete_audio_title">ဤအသံကို ဖျက်မလား။</string>
+    <string name="delete_audio_message">ဤအသံသွင်းချက်ကို အပ်လုဒ်မလုပ်ရသေးပါ။ ဖျက်ပြီးပါက ပြန်ယူ၍ မရနိုင်ပါ။</string>
+</resources>

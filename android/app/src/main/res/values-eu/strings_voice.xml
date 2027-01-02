@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_entry_todos">Gehitu edo galdetu ahotsez</string>
+    <string name="voice_entry_debrief">Entzun laburpena</string>
+    <string name="voice_sheet_title">Esku libreak</string>
+    <string name="voice_listening">Entzuten…</string>
+    <string name="voice_working">Une bat…</string>
+    <string name="voice_speaking">Hitz egiten…</string>
+    <string name="voice_heard_label">Hau entzun dut</string>
+    <string name="voice_save">Gorde</string>
+    <string name="voice_edit">Editatu</string>
+    <string name="voice_cancel">Utzi</string>
+    <string name="voice_undo">Desegin</string>
+    <string name="voice_close">Eginda</string>
+    <string name="voice_add_to_calendar">Gehitu egutegira</string>
+    <string name="voice_email_this">Bidali posta elektronikoz</string>
+    <string name="voice_outward_note">Zure egutegia edo posta aplikazioa irekiko da. Ez da ezer bidaliko han ukitu arte.</string>
+    <string name="voice_try_hint">Probatu: \"gehitu ekintza bat aurkezpena ostiralerako bidaltzeko\", \"zeintzuk dira nire ekintza irekiak\" edo \"markatu aurrekontuaren ekintza eginda bezala\".</string>
+    <string name="voice_no_calendar_app">Ez da egutegi-aplikaziorik aurkitu.</string>
+    <string name="voice_no_mail_app">Ez da posta-aplikaziorik aurkitu.</string>
+</resources>

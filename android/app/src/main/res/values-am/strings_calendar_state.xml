@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ከእንግዲህ አልተገናኘም፣ ስለዚህ አዲስ ስብሰባዎች እዚህ አይታዩም። እንደገና ያገናኙት።</string>
+    <string name="calendar_reconnect">እንደገና አገናኝ</string>
+    <string name="calendar_no_video_meetings">በሚቀጥሉት 14 ቀናት ውስጥ የቪዲዮ አገናኝ ያለው ስብሰባ የለም። አገናኝ የሌላቸው ስብሰባዎች አይታዩም።</string>
+</resources>

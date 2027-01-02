@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Saada kokkuvõte osalejatele e-posti teel</string>
+    <string name="attendee_recap_hint">Kui see on sees, saadab Meeting Mind pärast teie kalendris oleva koosoleku kokkuvõtte valmimist kokkuvõtte ja tegevusülesanded e-posti teel kutsutud inimestele (kuni 15). Vastused tulevad teile ja igaüks saab tellimusest loobuda.</string>
+    <string name="attendee_recap_save_error">Teie muudatust ei õnnestunud salvestada. Kontrollige ühendust ja proovige uuesti.</string>
+</resources>

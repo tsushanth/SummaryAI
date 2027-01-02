@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Θέλεις τη σύνοψή σου τώρα;</string>
+    <string name="guest_notice_body">Για να φτιάξουμε τη σύνοψή σου, ανεβάζουμε αυτή την ηχογράφηση στον διακομιστή μας. Αν δεν δημιουργήσεις λογαριασμό μέσα σε 24 ώρες, διαγράφουμε την ηχογράφηση και τη σύνοψή της. Μία δωρεάν σύνοψη ανά τηλέφωνο.</string>
+    <string name="guest_notice_accept">Ανέβασμα και σύνοψη</string>
+    <string name="guest_sign_up_instead">Εγγραφή αντί για αυτό</string>
+    <string name="guest_making_summary">Φτιάχνουμε τη σύνοψή σου…</string>
+    <string name="guest_summary_title">Η σύνοψή σου</string>
+    <string name="guest_keep_button">Δημιούργησε λογαριασμό για να την κρατήσεις</string>
+    <string name="guest_keep_line">Χωρίς λογαριασμό, αυτή η ηχογράφηση και η σύνοψη διαγράφονται σε 24 ώρες.</string>
+    <string name="guest_too_short_title">Πολύ σύντομη για σύνοψη</string>
+    <string name="guest_too_short_line">Οι συνόψεις χρειάζονται τουλάχιστον %1$d δευτερόλεπτα ηχογράφησης. Ηχογράφησε ξανά και μίλα λίγο περισσότερο.</string>
+    <string name="guest_failed_line">Δεν μπορέσαμε να φτιάξουμε τη σύνοψή σου. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.</string>
+    <string name="guest_try_again">Δοκίμασε ξανά</string>
+    <string name="guest_keep_going_hint">Συνέχισε: οι συνόψεις χρειάζονται τουλάχιστον %1$d δευτερόλεπτα.</string>
+</resources>

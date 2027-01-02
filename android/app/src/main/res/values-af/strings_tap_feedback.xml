@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Geen toepassing op hierdie foon kan hierdie skakel oopmaak nie.</string>
+    <string name="tap_help_unavailable">Hulpbladsye is nog nie gereed nie. Tik op Stuur terugvoer om ons enigiets te vra.</string>
+    <string name="tap_feedback_unavailable">Die terugvoervorm kan nie nou oopmaak nie. Probeer asseblief later weer.</string>
+    <string name="tap_subscription_page_unavailable">Kon nie Google Play oopmaak nie. Maak die Play Store-toepassing oop om jou intekening te bestuur.</string>
+    <string name="tap_mic_blocked">Mikrofoontoegang is af vir Meeting Mind. Laat dit toe in Instellings om op te neem.</string>
+    <string name="tap_no_file_picker">Geen toepassing op hierdie foon kan \'n lêer kies nie.</string>
+    <string name="tap_playback_failed">Kon nie die oudio speel nie. Kontroleer jou verbinding en probeer weer.</string>
+    <string name="tap_recordings_load_failed">Kon nie jou opnames laai nie</string>
+    <string name="tap_todos_load_failed">Kon nie jou aksiepunte laai nie</string>
+    <string name="tap_search_failed">Kan nie nou soek nie</string>
+    <string name="tap_load_failed_hint">Kontroleer jou verbinding en probeer weer.</string>
+    <string name="tap_finish_recording_first">Voltooi eers die huidige opname, probeer dan weer oplaai.</string>
+    <string name="tap_favorite_failed">Kon nie gunstelinge opdateer nie. Kontroleer jou verbinding en probeer weer.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="first_run_prompt">Запішыце 30 секунд чаго заўгодна, хоць бы сваю гутарку, і паглядзіце, як з\'явіцца рэзюмэ.</string>
+    <string name="first_run_mic_note">Мы выкарыстоўваем мікрафон толькі падчас вашага запісу.</string>
+    <string name="first_run_record">Націсніце, каб запісаць</string>
+    <string name="first_run_see_sample">Або спачатку паглядзіце прыклад сустрэчы</string>
+    <string name="sample_cta_title">Цяпер паспрабуйце самі</string>
+    <string name="sample_cta_button">Запісаць сваю</string>
+    <string name="sample_chat_locked">Запішыце сваю сустрэчу, каб задаваць пытанні пра яе.</string>
+    <string name="sample_badge">Прыклад, выдуманы</string>
+    <!-- record-first 2026-12-25: machine-translated, needs native review -->
+    <string name="guest_saved_title">Запіс захаваны на гэтым тэлефоне</string>
+    <string name="guest_saved_line">Атрымай зводку зараз. Нічога не загружаецца, пакуль ты не націснеш «Атрымаць зводку».</string>
+    <string name="guest_get_summary">Атрымаць зводку</string>
+    <string name="guest_record_another">Запісаць яшчэ</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Xülasələri başqa yerə göndərin</string>
+    <string name="integrations_desc">Hər görüş emal olunduqdan sonra MeetingMind xülasəni və tapşırıqları webhook, Slack və ya Notion-a göndərə bilər. Gizli açarlar şifrələnmiş saxlanılır və bir daha göstərilmir.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https)</string>
+    <string name="integration_webhook_secret">İmzalama açarı (ixtiyari)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack incoming webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion inteqrasiya tokeni</string>
+    <string name="integration_notion_database">Notion verilənlər bazasının ID-si</string>
+    <string name="integration_connected">Qoşulub</string>
+    <string name="integration_last_delivery">Son çatdırılma: %1$s</string>
+    <string name="integration_leave_to_keep">Əvəz etmək üçün yeni dəyər daxil edin</string>
+    <string name="integration_save">Yadda saxla</string>
+    <string name="integration_test">Sınaq göndər</string>
+    <string name="integration_remove">Sil</string>
+    <string name="integrations_saved">Yadda saxlanıldı.</string>
+    <string name="integrations_removed">Silindi.</string>
+    <string name="integrations_test_delivered">Sınaq çatdırıldı.</string>
+    <string name="integrations_test_failed">Sınaq uğursuz oldu.</string>
+    <string name="integrations_load_failed">İnteqrasiyalar yüklənmədi.</string>
+    <string name="integrations_save_failed">Yadda saxlanmadı.</string>
+    <string name="integrations_remove_failed">Silinmədi.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Görüşü yaz</string>
+    <string name="widget_record_label">Yaz</string>
+    <string name="widget_description">Əsas ekrandan yazıya başlayın</string>
+    <string name="analytics_title">Danışıq vaxtı</string>
+    <string name="analytics_questions">Suallar: %1$d</string>
+    <string name="analytics_words">Sözlər: %1$d</string>
+    <string name="analytics_longest_monologue">Ən uzun monoloq: %1$s (%2$s)</string>
+</resources>

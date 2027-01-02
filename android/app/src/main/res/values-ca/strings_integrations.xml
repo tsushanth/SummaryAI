@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">Envia els resums a altres llocs</string>
+    <string name="integrations_desc">Després de processar cada reunió, MeetingMind pot enviar el resum i les tasques pendents a un Webhook, Slack o Notion. Els secrets es desen xifrats i no es tornen a mostrar mai.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">URL del Webhook (https)</string>
+    <string name="integration_webhook_secret">Secret de signatura (opcional)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">URL del webhook d\'entrada de Slack</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Testimoni d\'integració de Notion</string>
+    <string name="integration_notion_database">ID de la base de dades de Notion</string>
+    <string name="integration_connected">Connectat</string>
+    <string name="integration_last_delivery">Últim lliurament: %1$s</string>
+    <string name="integration_leave_to_keep">Introduïu un valor nou per substituir-lo</string>
+    <string name="integration_save">Desa</string>
+    <string name="integration_test">Envia una prova</string>
+    <string name="integration_remove">Elimina</string>
+    <string name="integrations_saved">Desat.</string>
+    <string name="integrations_removed">Eliminat.</string>
+    <string name="integrations_test_delivered">Prova lliurada.</string>
+    <string name="integrations_test_failed">La prova ha fallat.</string>
+    <string name="integrations_load_failed">No s\'han pogut carregar les integracions.</string>
+    <string name="integrations_save_failed">No s\'ha pogut desar.</string>
+    <string name="integrations_remove_failed">No s\'ha pogut eliminar.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">Grava la reunió</string>
+    <string name="widget_record_label">Grava</string>
+    <string name="widget_description">Inicieu una gravació des de la pantalla d\'inici</string>
+    <string name="analytics_title">Temps de paraula</string>
+    <string name="analytics_questions">Preguntes: %1$d</string>
+    <string name="analytics_words">Paraules: %1$d</string>
+    <string name="analytics_longest_monologue">Monòleg més llarg: %1$s (%2$s)</string>
+</resources>

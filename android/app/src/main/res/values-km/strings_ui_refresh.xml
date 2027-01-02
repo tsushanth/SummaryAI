@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="ui_action_items">ធាតុសកម្មភាព</string>
+    <string name="ui_notes">កំណត់ចំណាំ</string>
+    <string name="ui_loading">កំពុងផ្ទុក</string>
+    <string name="ui_transcript_jump_to">ទៅកាន់ %1$s</string>
+    <string name="ui_transcript_speaker_line">%1$s នៅ %2$s: %3$s</string>
+    <string name="ui_speakers_label">អ្នកនិយាយ</string>
+    <string name="ui_no_recordings_title">មិនទាន់មានការថតសំឡេងទេ</string>
+    <string name="ui_no_results_title">រកមិនឃើញការថតសំឡេងដែលត្រូវគ្នា</string>
+    <string name="ui_clear_search">សម្អាតការស្វែងរក</string>
+    <string name="ui_detailed_summary">សេចក្តីសង្ខេបលម្អិត</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Xulosani hozir olasanmi?</string>
+    <string name="guest_notice_body">Xulosa tayyorlash uchun bu yozuvni serverimizga yuklaymiz. Agar 24 soat ichida hisob yaratmasang, yozuv va uning xulosasini oʻchirib tashlaymiz. Har bir telefonga bitta bepul xulosa.</string>
+    <string name="guest_notice_accept">Yuklash va xulosa qilish</string>
+    <string name="guest_sign_up_instead">Oʻrniga roʻyxatdan oʻtish</string>
+    <string name="guest_making_summary">Xulosa tayyorlanmoqda…</string>
+    <string name="guest_summary_title">Sening xulosang</string>
+    <string name="guest_keep_button">Saqlab qolish uchun hisob yarat</string>
+    <string name="guest_keep_line">Hisobsiz bu yozuv va xulosa 24 soatdan keyin oʻchiriladi.</string>
+    <string name="guest_too_short_title">Xulosa uchun juda qisqa</string>
+    <string name="guest_too_short_line">Xulosa uchun kamida %1$d soniyalik yozuv kerak. Qaytadan yozib ol va biroz uzoqroq gapir.</string>
+    <string name="guest_failed_line">Xulosani tayyorlay olmadik. Internet aloqasini tekshir va qayta urinib koʻr.</string>
+    <string name="guest_try_again">Qayta urinish</string>
+    <string name="guest_keep_going_hint">Davom et: xulosa uchun kamida %1$d soniya kerak.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">Состанок на %1$s? Допрете за да го користите.</string>
+    <string name="meeting_language_suggest_note">Изборот на јазик го фиксира конечниот транскрипт на тој јазик, а титловите во живо може да задocнат неколку минути. За состаноци со мешани јазици оставете Автоматско откривање.</string>
+</resources>

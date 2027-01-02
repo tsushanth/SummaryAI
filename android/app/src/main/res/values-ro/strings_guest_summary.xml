@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Primești rezumatul acum?</string>
+    <string name="guest_notice_body">Ca să facem rezumatul, încărcăm această înregistrare pe serverul nostru. Dacă nu îți creezi un cont în 24 de ore, ștergem înregistrarea și rezumatul ei. Un rezumat gratuit per telefon.</string>
+    <string name="guest_notice_accept">Încarcă și rezumă</string>
+    <string name="guest_sign_up_instead">Înscrie-te în schimb</string>
+    <string name="guest_making_summary">Pregătim rezumatul…</string>
+    <string name="guest_summary_title">Rezumatul tău</string>
+    <string name="guest_keep_button">Creează un cont ca să-l păstrezi</string>
+    <string name="guest_keep_line">Fără cont, această înregistrare și rezumatul se șterg în 24 de ore.</string>
+    <string name="guest_too_short_title">Prea scurtă pentru un rezumat</string>
+    <string name="guest_too_short_line">Rezumatele au nevoie de cel puțin %1$d secunde de înregistrare. Înregistrează din nou și vorbește puțin mai mult.</string>
+    <string name="guest_failed_line">Nu am putut face rezumatul. Verifică conexiunea și încearcă din nou.</string>
+    <string name="guest_try_again">Încearcă din nou</string>
+    <string name="guest_keep_going_hint">Continuă: rezumatele au nevoie de cel puțin %1$d secunde.</string>
+</resources>

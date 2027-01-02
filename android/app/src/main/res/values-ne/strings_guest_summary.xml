@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">तिम्रो सारांश अहिले लिने?</string>
+    <string name="guest_notice_body">तिम्रो सारांश बनाउन, हामी यो रेकर्डिङ हाम्रो सर्भरमा अपलोड गर्छौं। तिमीले 24 घण्टाभित्र खाता बनाएनौ भने, हामी रेकर्डिङ र यसको सारांश मेटाउँछौं। प्रति फोन एउटा निःशुल्क सारांश।</string>
+    <string name="guest_notice_accept">अपलोड गरेर सारांश बनाऊ</string>
+    <string name="guest_sign_up_instead">बरु साइन अप गर</string>
+    <string name="guest_making_summary">तिम्रो सारांश बन्दैछ…</string>
+    <string name="guest_summary_title">तिम्रो सारांश</string>
+    <string name="guest_keep_button">यसलाई राख्न खाता बनाऊ</string>
+    <string name="guest_keep_line">खाता बिना, यो रेकर्डिङ र सारांश 24 घण्टामा मेटिन्छ।</string>
+    <string name="guest_too_short_title">सारांशका लागि धेरै छोटो</string>
+    <string name="guest_too_short_line">सारांशका लागि कम्तीमा %1$d सेकेन्ड रेकर्डिङ चाहिन्छ। फेरि रेकर्ड गर र अलि लामो बोल।</string>
+    <string name="guest_failed_line">हामीले तिम्रो सारांश बनाउन सकेनौं। कनेक्सन जाँच र फेरि प्रयास गर।</string>
+    <string name="guest_try_again">फेरि प्रयास गर</string>
+    <string name="guest_keep_going_hint">बोलिरहू: सारांशका लागि कम्तीमा %1$d सेकेन्ड चाहिन्छ।</string>
+</resources>

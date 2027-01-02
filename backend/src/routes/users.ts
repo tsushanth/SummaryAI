@@ -8,6 +8,7 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import type { ErrorResponse } from '../types/api.js';
 import { runAccountPurge } from '../services/accountPurge.js';
 import { createPurgeDeps } from '../services/accountPurgeAdapters.js';
+import { checkDeleteBilling, createDeleteBillingDeps } from '../services/accountDeleteBilling.js';
 
 const router = Router();
 
@@ -19,11 +20,13 @@ router.use(authenticate);
  * Delete the current user's account and everything stored for it: storage objects, Recall.ai meeting media, Twilio
  * recordings, database rows, then the auth user (last). See services/accountPurge.ts for the order and failure policy.
  *
- * Responses (the clients only check that the call did not throw, and sign out afterwards):
+ * Responses (web shows the error message. Android up to 1.7.26 ignores the status and signs out on ANY response):
  *   200 { success: true, purge: { status: 'complete' } }          everything deleted
  *   202 { success: true, purge: { status: 'pending_external' } }  account deleted; some provider cleanup is queued for retry
  *   202 { success: true, purge: { status: 'in_progress' } }       another request for this user is already running
  *   200 { success: true, purge: { status: 'dry_run', plan } }     ACCOUNT_PURGE_DRY_RUN=true: counted, NOTHING deleted
+ *   409 STRIPE_SUBSCRIPTION_ACTIVE                                Stripe can still charge this user; nothing deleted, cancel first
+ *   503 BILLING_CHECK_FAILED                                      could not ask Stripe or read the profile; nothing deleted, retry
  *   503 EXTERNAL_DELETE_FAILED                                    provider cleanup failed and no durable retry ledger exists;
  *                                                                 the account is intact, retry the request
  *   500 DELETE_FAILED                                             could not delete the auth user; safe to retry
@@ -45,6 +48,26 @@ router.delete('/account', async (req: Request, res: Response) => {
   console.log('[Users] Delete account request received');
 
   try {
+    const billing = await checkDeleteBilling(userId, createDeleteBillingDeps());
+    if (billing === 'stripe_active') {
+      res.status(409).json({
+        error: {
+          code: 'STRIPE_SUBSCRIPTION_ACTIVE',
+          message: 'You still have a subscription that is billed through Stripe, and deleting your account does not cancel it. Cancel it first at meetingmind.org/subscription, then delete your account. Nothing was deleted.',
+        },
+      } satisfies ErrorResponse);
+      return;
+    }
+    if (billing === 'unknown') {
+      res.status(503).json({
+        error: {
+          code: 'BILLING_CHECK_FAILED',
+          message: 'We could not check your subscription, so your account was not deleted. Please try again in a few minutes.',
+        },
+      } satisfies ErrorResponse);
+      return;
+    }
+
     const result = await runAccountPurge(userId, createPurgeDeps());
     const purge = { status: result.status, pending: result.pending, ...(result.plan ? { plan: result.plan } : {}) };
 

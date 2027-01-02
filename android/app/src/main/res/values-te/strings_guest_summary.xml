@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">మీ సారాంశం ఇప్పుడే పొందాలా?</string>
+    <string name="guest_notice_body">మీ సారాంశం తయారు చేయడానికి, మేము ఈ రికార్డింగ్‌ను మా సర్వర్‌కు అప్‌లోడ్ చేస్తాము. మీరు 24 గంటల్లో ఖాతా సృష్టించకపోతే, రికార్డింగ్‌ను మరియు దాని సారాంశాన్ని తొలగిస్తాము. ఒక్కో ఫోన్‌కు ఒక ఉచిత సారాంశం.</string>
+    <string name="guest_notice_accept">అప్‌లోడ్ చేసి సారాంశం చేయండి</string>
+    <string name="guest_sign_up_instead">బదులుగా సైన్ అప్ చేయండి</string>
+    <string name="guest_making_summary">మీ సారాంశం తయారవుతోంది…</string>
+    <string name="guest_summary_title">మీ సారాంశం</string>
+    <string name="guest_keep_button">దీన్ని ఉంచుకోవడానికి ఖాతా సృష్టించండి</string>
+    <string name="guest_keep_line">ఖాతా లేకపోతే, ఈ రికార్డింగ్ మరియు సారాంశం 24 గంటల్లో తొలగించబడతాయి.</string>
+    <string name="guest_too_short_title">సారాంశానికి చాలా చిన్నది</string>
+    <string name="guest_too_short_line">సారాంశానికి కనీసం %1$d సెకన్ల రికార్డింగ్ అవసరం. మళ్లీ రికార్డ్ చేసి కొంచెం ఎక్కువసేపు మాట్లాడండి.</string>
+    <string name="guest_failed_line">మీ సారాంశం తయారు చేయలేకపోయాము. మీ కనెక్షన్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="guest_try_again">మళ్లీ ప్రయత్నించండి</string>
+    <string name="guest_keep_going_hint">కొనసాగించండి: సారాంశానికి కనీసం %1$d సెకన్లు అవసరం.</string>
+</resources>

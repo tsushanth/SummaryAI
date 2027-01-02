@@ -7,6 +7,7 @@ import { ActivationAuthWatch } from '@/components/auth/ActivationAuthWatch';
 import { RibbonMark } from '@/components/ui/ribbon-mark';
 import Link from 'next/link';
 import { Loader2 } from 'lucide-react';
+import CloudflareBeacon from '@/components/analytics/CloudflareBeacon';
 
 export default function AuthPage() {
   return (
@@ -53,6 +54,7 @@ export default function AuthPage() {
       <Link href="/" className="flex min-h-[44px] items-center rounded-sm text-sm text-muted-foreground hover:text-foreground">
         Back to home
       </Link>
+      <CloudflareBeacon />
     </main>
   );
 }

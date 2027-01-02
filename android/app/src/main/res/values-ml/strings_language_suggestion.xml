@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_suggest_action">മീറ്റിംഗ് %1$s ഭാഷയിലാണോ? ഉപയോഗിക്കാൻ ടാപ്പ് ചെയ്യുക.</string>
+    <string name="meeting_language_suggest_note">ഒരു ഭാഷ തിരഞ്ഞെടുത്താൽ അന്തിമ ട്രാൻസ്ക്രിപ്റ്റ് ആ ഭാഷയിൽ ഉറപ്പിക്കും, തത്സമയ അടിക്കുറിപ്പുകൾ വരാൻ ഏതാനും മിനിറ്റുകൾ വൈകാം. ഒന്നിലധികം ഭാഷകളുള്ള മീറ്റിംഗുകൾക്ക് സ്വയം കണ്ടെത്തൽ നിലനിർത്തുക.</string>
+</resources>

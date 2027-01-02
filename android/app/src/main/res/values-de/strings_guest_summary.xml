@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Zusammenfassung jetzt erhalten?</string>
+    <string name="guest_notice_body">Für deine Zusammenfassung laden wir diese Aufnahme auf unseren Server hoch. Wenn du nicht innerhalb von 24 Stunden ein Konto erstellst, löschen wir die Aufnahme und ihre Zusammenfassung. Eine kostenlose Zusammenfassung pro Handy.</string>
+    <string name="guest_notice_accept">Hochladen und zusammenfassen</string>
+    <string name="guest_sign_up_instead">Stattdessen registrieren</string>
+    <string name="guest_making_summary">Deine Zusammenfassung wird erstellt…</string>
+    <string name="guest_summary_title">Deine Zusammenfassung</string>
+    <string name="guest_keep_button">Konto erstellen, um sie zu behalten</string>
+    <string name="guest_keep_line">Ohne Konto werden diese Aufnahme und die Zusammenfassung nach 24 Stunden gelöscht.</string>
+    <string name="guest_too_short_title">Zu kurz für eine Zusammenfassung</string>
+    <string name="guest_too_short_line">Zusammenfassungen brauchen mindestens %1$d Sekunden Aufnahme. Nimm noch einmal auf und sprich etwas länger.</string>
+    <string name="guest_failed_line">Wir konnten deine Zusammenfassung nicht erstellen. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="guest_try_again">Erneut versuchen</string>
+    <string name="guest_keep_going_hint">Weiter so: Zusammenfassungen brauchen mindestens %1$d Sekunden.</string>
+</resources>

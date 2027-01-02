@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">আরও বটের সময়</string>
+    <string name="bot_plan_includes">বট প্ল্যানে প্রতি মাসে %1$d মিনিট মিটিং বটের সময় পাবেন, এর মধ্যে %2$d মিনিট বিনামূল্যের। অব্যবহৃত মিনিট পরের মাসে যোগ হয় না।</string>
+    <string name="bot_plan_still_free">নিজে মিটিং রেকর্ড করা, ট্রান্সক্রিপ্ট ও সামারি এই প্ল্যান ছাড়াই বিনামূল্যে থাকবে।</string>
+    <string name="bot_plan_terms">প্রতি মাসে %1$s। Google Play-তে বাতিল না করা পর্যন্ত প্রতি মাসে নবায়ন হবে।</string>
+    <string name="bot_plan_buy">প্রতি মাসে %1$s দিয়ে সাবস্ক্রাইব করুন</string>
+    <string name="bot_plan_not_now">এখন নয়</string>
+    <string name="bot_plan_active">আপনার বট প্ল্যান চালু আছে। এই মাসে বটের মিনিট বাকি: %1$d।</string>
+    <string name="bot_plan_pending">Google Play এখনও আপনার পেমেন্ট প্রসেস করছে। পেমেন্ট সম্পন্ন হলে আপনি বটের মিনিট পাবেন।</string>
+    <string name="bot_plan_store_error">Google Play কেনাকাটা সম্পন্ন করতে পারেনি। পরে আবার চেষ্টা করুন।</string>
+    <string name="bot_plan_not_confirmed">Google Play-তে আপনার কেনাকাটা আছে, কিন্তু আমরা এখনও তা নিশ্চিত করতে পারিনি। কয়েক মিনিট পরে এই স্ক্রিনটি আবার খুলুন।</string>
+    <string name="bot_plan_other_account">এই Google Play সাবস্ক্রিপশন অন্য একটি MeetingMind অ্যাকাউন্টের।</string>
+</resources>

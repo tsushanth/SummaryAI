@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Хураангуйгаа одоо авах уу?</string>
+    <string name="guest_notice_body">Хураангуй гаргахын тулд бид энэ бичлэгийг серверт байршуулна. Хэрэв та 24 цагийн дотор бүртгэл үүсгэхгүй бол бид бичлэг болон түүний хураангуйг устгана. Нэг утсанд нэг үнэгүй хураангуй.</string>
+    <string name="guest_notice_accept">Байршуулж хураангуйлах</string>
+    <string name="guest_sign_up_instead">Оронд нь бүртгүүлэх</string>
+    <string name="guest_making_summary">Хураангуйг гаргаж байна…</string>
+    <string name="guest_summary_title">Таны хураангуй</string>
+    <string name="guest_keep_button">Хадгалахын тулд бүртгэл үүсгээрэй</string>
+    <string name="guest_keep_line">Бүртгэлгүй бол энэ бичлэг болон хураангуй 24 цагийн дараа устгагдана.</string>
+    <string name="guest_too_short_title">Хураангуй гаргахад хэтэрхий богино</string>
+    <string name="guest_too_short_line">Хураангуй гаргахад дор хаяж %1$d секундын бичлэг хэрэгтэй. Дахин бичиж, арай удаан яриарай.</string>
+    <string name="guest_failed_line">Хураангуйг гаргаж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="guest_try_again">Дахин оролдох</string>
+    <string name="guest_keep_going_hint">Үргэлжлүүлээрэй: хураангуй гаргахад дор хаяж %1$d секунд хэрэгтэй.</string>
+</resources>

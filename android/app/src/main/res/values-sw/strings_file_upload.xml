@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">Pakia faili la sauti au video</string>
+    <string name="upload_file_too_big">Faili hili ni refu sana au kubwa sana. Faili zinaweza kuwa hadi saa %1$d na GB 2.</string>
+    <string name="upload_file_unreadable">Faili hili halina sauti inayoweza kusomwa. Tafadhali chagua faili jingine.</string>
+    <string name="upload_file_no_space">Hakuna nafasi ya kutosha kwenye simu hii kuandaa faili hili.</string>
+</resources>

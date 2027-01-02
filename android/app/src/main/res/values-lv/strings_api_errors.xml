@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Šo ierakstu neizdevās atrast.</string>
+    <string name="api_error_recording_not_transcribed">Šis ieraksts joprojām tiek transkribēts. Lūdzu, pēc brīža mēģiniet vēlreiz.</string>
+    <string name="api_error_transcript_unavailable">Šim ierakstam vēl nav transkripcijas.</string>
+    <string name="api_error_todo_not_found">Šo uzdevumu neizdevās atrast.</string>
+    <string name="api_error_calendar_provider_unavailable">Šis kalendāra pakalpojumu sniedzējs vēl nav pieejams.</string>
+    <string name="api_error_not_found">Neizdevās atrast pieprasīto.</string>
+    <string name="api_error_rate_limited">Pārāk daudz pieprasījumu. Lūdzu, uzgaidiet brīdi un mēģiniet vēlreiz.</string>
+    <string name="api_error_unauthorized">Lūdzu, pierakstieties vēlreiz, lai turpinātu.</string>
+    <string name="api_error_forbidden">Jums nav piekļuves šim saturam.</string>
+    <string name="api_error_invalid_request">Pieprasījums nebija derīgs. Lūdzu, pārbaudiet to un mēģiniet vēlreiz.</string>
+    <string name="api_error_server">Mūsu pusē radās kļūda. Lūdzu, mēģiniet vēlreiz.</string>
+    <string name="api_error_network">Neizdevās sasniegt serveri. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="calendar_demo_mode_message">Kalendāra integrācijai nepieciešams pierakstīties ar Google. Lūdzu, izrakstieties un pierakstieties ar savu Google kontu, lai izmantotu šo funkciju.</string>
+    <string name="server_title_call_with">Zvans ar %1$s</string>
+    <string name="server_title_call_to">Zvans uz %1$s</string>
+    <string name="server_speaker_numbered">Runātājs %1$d</string>
+</resources>

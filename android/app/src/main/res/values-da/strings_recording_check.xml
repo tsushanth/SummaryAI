@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Den var meget kort</string>
+    <string name="recording_check_short_message">Optagelser under %1$d sekunder bliver ikke uploadet. Fortsæt for at tilføje til denne, eller optag igen for at erstatte den.</string>
+    <string name="recording_check_silent_title">Vi kunne ikke høre noget</string>
+    <string name="recording_check_silent_message">Tjek, at intet dækker mikrofonen, og at den ikke er slået fra. Fortsæt for at tilføje til denne optagelse, eller optag igen for at erstatte den.</string>
+    <string name="recording_check_keep_going">Fortsæt</string>
+    <string name="recording_check_record_again">Optag igen</string>
+    <string name="recording_check_upload_anyway">Upload alligevel</string>
+    <string name="delete_audio_title">Slet denne lyd?</string>
+    <string name="delete_audio_message">Denne optagelse er ikke blevet uploadet. Når den er slettet, kan den ikke gendannes.</string>
+</resources>

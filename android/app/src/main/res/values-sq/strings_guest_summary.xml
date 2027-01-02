@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Merr përmbledhjen tani?</string>
+    <string name="guest_notice_body">Për të bërë përmbledhjen, e ngarkojmë këtë regjistrim në serverin tonë. Nëse nuk krijon llogari brenda 24 orëve, e fshijmë regjistrimin dhe përmbledhjen e tij. Një përmbledhje falas për çdo telefon.</string>
+    <string name="guest_notice_accept">Ngarko dhe përmblidh</string>
+    <string name="guest_sign_up_instead">Më mirë regjistrohu</string>
+    <string name="guest_making_summary">Po bëjmë përmbledhjen…</string>
+    <string name="guest_summary_title">Përmbledhja jote</string>
+    <string name="guest_keep_button">Krijo llogari për ta mbajtur</string>
+    <string name="guest_keep_line">Pa llogari, ky regjistrim dhe përmbledhja fshihen pas 24 orësh.</string>
+    <string name="guest_too_short_title">Shumë i shkurtër për përmbledhje</string>
+    <string name="guest_too_short_line">Përmbledhjet kërkojnë të paktën %1$d sekonda regjistrim. Regjistro përsëri dhe fol pak më gjatë.</string>
+    <string name="guest_failed_line">Nuk arritëm ta bëjmë përmbledhjen. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="guest_try_again">Provo përsëri</string>
+    <string name="guest_keep_going_hint">Vazhdo: përmbledhjet kërkojnë të paktën %1$d sekonda.</string>
+</resources>

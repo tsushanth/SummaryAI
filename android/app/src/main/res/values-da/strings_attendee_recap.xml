@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Send resumé til deltagerne via e-mail</string>
+    <string name="attendee_recap_hint">Når den er slået til, sender Meeting Mind, efter et møde fra din kalender er blevet opsummeret, resuméet og handlingspunkterne via e-mail til de inviterede (op til 15). Svar kommer til dig, og alle kan afmelde sig.</string>
+    <string name="attendee_recap_save_error">Din ændring kunne ikke gemmes. Tjek din forbindelse, og prøv igen.</string>
+</resources>

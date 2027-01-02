@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bot_push_channel_name">Boti ya mkutano</string>
+    <string name="bot_push_waiting_title">Ruhusu boti yako iingie</string>
+    <string name="bot_push_waiting_body">Boti yako ya Meeting Mind inasubiri kuruhusiwa kuingia %1$s.</string>
+    <string name="bot_push_waiting_body_generic">Boti yako ya Meeting Mind inasubiri kuruhusiwa kuingia kwenye mkutano wako.</string>
+    <string name="zoom_no_passcode_warning">Kiungo hiki cha Zoom hakina nambari ya siri. Ikiwa mkutano unaihitaji, boti haiwezi kujiunga. Nakili kiungo cha mwaliko chenye nambari ya siri.</string>
+    <string name="bot_allowance_refused_body">Umetumia dakika za boti ya mikutano za mwezi huu, kwa hivyo boti haikujiunga na %1$s. Pandisha daraja upate muda zaidi wa boti.</string>
+    <string name="bot_allowance_warn80_body">Umetumia 80%% ya dakika za boti ya mikutano za mwezi huu (%1$d kati ya %2$d). Pandisha daraja upate muda zaidi wa boti.</string>
+    <string name="bot_allowance_upgrade">Pandisha daraja</string>
+</resources>

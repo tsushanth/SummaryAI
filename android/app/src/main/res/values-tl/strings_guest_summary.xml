@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Kunin na ang summary mo?</string>
+    <string name="guest_notice_body">Para magawa ang summary mo, ia-upload namin ang recording na ito sa server namin. Kung hindi ka gagawa ng account sa loob ng 24 na oras, buburahin namin ang recording at ang summary nito. Isang libreng summary bawat phone.</string>
+    <string name="guest_notice_accept">I-upload at i-summarize</string>
+    <string name="guest_sign_up_instead">Mag-sign up na lang</string>
+    <string name="guest_making_summary">Ginagawa ang summary mo…</string>
+    <string name="guest_summary_title">Ang summary mo</string>
+    <string name="guest_keep_button">Gumawa ng account para itago ito</string>
+    <string name="guest_keep_line">Kung walang account, mabubura ang recording at summary na ito pagkalipas ng 24 na oras.</string>
+    <string name="guest_too_short_title">Masyadong maikli para sa summary</string>
+    <string name="guest_too_short_line">Kailangan ng summary ng hindi bababa sa %1$d segundong recording. Mag-record ulit at magsalita nang mas matagal.</string>
+    <string name="guest_failed_line">Hindi namin nagawa ang summary mo. I-check ang connection mo at subukan ulit.</string>
+    <string name="guest_try_again">Subukan ulit</string>
+    <string name="guest_keep_going_hint">Ituloy mo: kailangan ng summary ng hindi bababa sa %1$d segundo.</string>
+</resources>

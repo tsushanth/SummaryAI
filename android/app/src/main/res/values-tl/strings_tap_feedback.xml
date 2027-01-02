@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Walang app sa teleponong ito na makakapagbukas ng link na ito.</string>
+    <string name="tap_help_unavailable">Hindi pa handa ang mga pahina ng tulong. I-tap ang Magpadala ng feedback para magtanong sa amin ng kahit ano.</string>
+    <string name="tap_feedback_unavailable">Hindi mabuksan ang feedback form ngayon. Pakisubukan ulit mamaya.</string>
+    <string name="tap_subscription_page_unavailable">Hindi mabuksan ang Google Play. Buksan ang Play Store app para pamahalaan ang subscription mo.</string>
+    <string name="tap_mic_blocked">Naka-off ang access sa mikropono para sa Meeting Mind. Payagan ito sa Mga Setting para makapag-record.</string>
+    <string name="tap_no_file_picker">Walang app sa teleponong ito na makakapili ng file.</string>
+    <string name="tap_playback_failed">Hindi ma-play ang audio. Tingnan ang koneksyon mo at subukan ulit.</string>
+    <string name="tap_recordings_load_failed">Hindi ma-load ang mga recording mo</string>
+    <string name="tap_todos_load_failed">Hindi ma-load ang mga action item mo</string>
+    <string name="tap_search_failed">Hindi makapaghanap ngayon</string>
+    <string name="tap_load_failed_hint">Tingnan ang koneksyon mo at subukan ulit.</string>
+    <string name="tap_finish_recording_first">Tapusin muna ang kasalukuyang recording, saka subukang mag-upload ulit.</string>
+    <string name="tap_favorite_failed">Hindi ma-update ang mga paborito. Tingnan ang koneksyon mo at subukan ulit.</string>
+</resources>

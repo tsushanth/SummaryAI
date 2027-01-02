@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">ಹೆಚ್ಚಿನ ಬಾಟ್ ಸಮಯ</string>
+    <string name="bot_plan_includes">ಬಾಟ್ ಪ್ಲಾನ್ ನಿಮಗೆ ತಿಂಗಳಿಗೆ %1$d ಮೀಟಿಂಗ್ ಬಾಟ್ ನಿಮಿಷಗಳನ್ನು ನೀಡುತ್ತದೆ, ಅದರಲ್ಲಿ %2$d ಉಚಿತ ನಿಮಿಷಗಳೂ ಸೇರಿವೆ. ಬಳಸದ ನಿಮಿಷಗಳು ಮುಂದಿನ ತಿಂಗಳಿಗೆ ವರ್ಗವಾಗುವುದಿಲ್ಲ.</string>
+    <string name="bot_plan_still_free">ನೀವೇ ಸಭೆಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡುವುದು, ಲಿಪ್ಯಂತರಗಳು ಮತ್ತು ಸಾರಾಂಶಗಳು ಇದಿಲ್ಲದೆಯೂ ಉಚಿತವಾಗಿಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="bot_plan_terms">ತಿಂಗಳಿಗೆ %1$s. ನೀವು Google Play ನಲ್ಲಿ ರದ್ದುಗೊಳಿಸುವವರೆಗೆ ಪ್ರತಿ ತಿಂಗಳು ನವೀಕರಣವಾಗುತ್ತದೆ.</string>
+    <string name="bot_plan_buy">ತಿಂಗಳಿಗೆ %1$s ಗೆ ಚಂದಾದಾರರಾಗಿ</string>
+    <string name="bot_plan_not_now">ಈಗ ಬೇಡ</string>
+    <string name="bot_plan_active">ನಿಮ್ಮ ಬಾಟ್ ಪ್ಲಾನ್ ಸಕ್ರಿಯವಾಗಿದೆ. ಈ ತಿಂಗಳು ಉಳಿದಿರುವ ಬಾಟ್ ನಿಮಿಷಗಳು: %1$d.</string>
+    <string name="bot_plan_pending">Google Play ಇನ್ನೂ ನಿಮ್ಮ ಪಾವತಿಯನ್ನು ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುತ್ತಿದೆ. ಅದು ಪೂರ್ಣಗೊಂಡಾಗ ನಿಮಗೆ ಬಾಟ್ ನಿಮಿಷಗಳು ಸಿಗುತ್ತವೆ.</string>
+    <string name="bot_plan_store_error">Google Play ಖರೀದಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="bot_plan_not_confirmed">Google Play ನಲ್ಲಿ ನಿಮ್ಮ ಖರೀದಿ ಇದೆ, ಆದರೆ ನಮಗೆ ಅದನ್ನು ಇನ್ನೂ ಖಚಿತಪಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕೆಲವು ನಿಮಿಷಗಳ ನಂತರ ಈ ಪರದೆಯನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
+    <string name="bot_plan_other_account">ಈ Google Play ಚಂದಾದಾರಿಕೆ ಬೇರೆ MeetingMind ಖಾತೆಗೆ ಸೇರಿದೆ.</string>
+</resources>

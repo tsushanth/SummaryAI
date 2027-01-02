@@ -24,6 +24,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import android.app.Activity
+import kotlinx.coroutines.delay
+import com.kreativekoala.summaryai.domain.model.RecordingStatus
+import com.kreativekoala.summaryai.service.review.ReviewAsk
+import com.kreativekoala.summaryai.service.review.isOwnSummaryShown
 import com.kreativekoala.summaryai.R
 import com.kreativekoala.summaryai.util.serverTitle
 import com.kreativekoala.summaryai.ui.components.MmEmptyState
@@ -35,6 +44,7 @@ import com.kreativekoala.summaryai.ui.recordings.share.ShareExportSheet
 import kotlinx.coroutines.launch
 import com.kreativekoala.summaryai.data.sample.SampleMeeting
 import com.kreativekoala.summaryai.service.activation.Activation
+import com.kreativekoala.summaryai.service.activation.SummaryViews
 import com.kreativekoala.summaryai.ui.coaching.CoachingLivePanel
 import com.kreativekoala.summaryai.ui.coaching.CoachingPhase
 import com.kreativekoala.summaryai.ui.meetings.BotStatusCard
@@ -50,7 +60,8 @@ fun RecordingDetailScreen(
     recordingId: String,
     viewModel: RecordingDetailViewModel = hiltViewModel(),
     onNavigateBack: () -> Unit,
-    onRecordYours: () -> Unit = {}
+    onRecordYours: () -> Unit = {},
+    onViewTodos: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val detail = uiState.recordingDetail
@@ -63,12 +74,44 @@ fun RecordingDetailScreen(
         uiState.selectedTab == DetailTab.SUMMARY
     LaunchedEffect(summaryShown, isSample) {
         if (summaryShown) Activation.track { summaryViewed(sample = isSample) }
+        if (summaryShown && !isSample) com.kreativekoala.summaryai.service.activation.GuestFlow.track { summaryViewed() }
+    }
+    // Server-side funnel (activation_events): summary_viewed / sample_viewed, once per recording per process.
+    val onSummaryTab = detail != null && uiState.selectedTab == DetailTab.SUMMARY
+    val hasSummary = detail?.summary != null
+    val hasNoSpeech = detail?.transcript?.hasNoSpeech == true
+    LaunchedEffect(recordingId, onSummaryTab, hasSummary, hasNoSpeech) {
+        SummaryViews.report(recordingId, onSummaryTab, hasSummary, hasNoSpeech, isSample)
     }
 
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showMoreMenu by remember { mutableStateOf(false) }
     var showShareSheet by remember { mutableStateOf(false) }
     var showSpeakerEditor by remember { mutableStateOf(false) }
+
+    // Play review: once the user's own summary has stayed on screen, with nothing open over it, no audio playing and no
+    // live coach. Only while this screen is in front, so a summary that arrives in the background waits for the return.
+    val activity = LocalContext.current as? Activity
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val coachBusy = coachingState.phase == CoachingPhase.STARTING || coachingState.phase == CoachingPhase.LIVE ||
+        coachingState.phase == CoachingPhase.RECONNECTING
+    val summaryAtRest = isOwnSummaryShown(detail, isSample, uiState.selectedTab == DetailTab.SUMMARY) &&
+        !showDeleteDialog && !showMoreMenu && !showShareSheet && !showSpeakerEditor &&
+        !uiState.isDeleting && !uiState.audioPlayerState.isPlaying && !coachBusy
+    LaunchedEffect(summaryAtRest, recordingId, lifecycleOwner) {
+        if (!summaryAtRest) return@LaunchedEffect
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            delay(ReviewAsk.SETTLE_MILLIS)
+            ReviewAsk.onSummaryOnScreen(activity, recordingId)
+        }
+    }
+    val processingFailed = detail?.recording?.status == RecordingStatus.FAILED
+    LaunchedEffect(processingFailed) {
+        if (processingFailed) {
+            ReviewAsk.onVisibleError()
+            if (!isSample) com.kreativekoala.summaryai.feedback.Trail.summaryFailed(recordingId)
+        }
+    }
 
     // Handle deletion
     LaunchedEffect(uiState.deleted) {
@@ -82,6 +125,7 @@ fun RecordingDetailScreen(
     val scope = rememberCoroutineScope()
     LaunchedEffect(uiState.error) {
         uiState.error?.let {
+            ReviewAsk.onVisibleError()
             snackbarHostState.showSnackbar(it)
             viewModel.clearError()
         }
@@ -262,7 +306,9 @@ fun RecordingDetailScreen(
                                 )
                             }
                         },
-                        actionItemsFooter = if (isSample) null else { { ActionItemsToTodosButton() } }
+                        actionItemsFooter = if (isSample) null else {
+                            { ActionItemsToTodosButton(detail.recording.actionItemTodosAt, onViewTodos) }
+                        }
                     )
                     DetailTab.TRANSCRIPT -> TranscriptTab(
                         transcript = detail.transcript,

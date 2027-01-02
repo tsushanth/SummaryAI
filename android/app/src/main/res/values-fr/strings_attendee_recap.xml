@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Envoyer le récapitulatif par e-mail aux participants</string>
+    <string name="attendee_recap_hint">Lorsque cette option est activée, une fois qu’une réunion de ton agenda a été résumée, Meeting Mind envoie par e-mail le résumé et les actions à suivre aux personnes invitées (15 au maximum). Les réponses te parviennent, et chacun peut se désabonner.</string>
+    <string name="attendee_recap_save_error">Impossible d’enregistrer ta modification. Vérifie ta connexion et réessaie.</string>
+</resources>

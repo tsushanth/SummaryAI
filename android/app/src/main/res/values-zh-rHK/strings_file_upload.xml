@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">上載音訊或影片檔案</string>
+    <string name="upload_file_too_big">此檔案太長或太大。檔案最長 %1$d 小時、最大 2 GB。</string>
+    <string name="upload_file_unreadable">此檔案沒有可讀取的音訊。請選擇其他檔案。</string>
+    <string name="upload_file_no_space">此手機的可用空間不足，無法準備此檔案。</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="weekly_stats_title">Pēdējās 7 dienas</string>
+    <string name="weekly_stats_meetings">Sapulces</string>
+    <string name="weekly_stats_hours">Ierakstītās stundas</string>
+    <string name="weekly_stats_action_items">Uzdevumi</string>
+</resources>

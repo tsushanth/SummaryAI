@@ -4,6 +4,8 @@ import './globals.css';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 import WebFailureReporter from '@/components/WebFailureReporter'
 import { OutreachCapture } from '@/components/OutreachAttribution'
+import GaugemintTag from '@/components/analytics/GaugemintTag'
+import FirstSourceCapture from '@/components/analytics/FirstSourceCapture'
 
 // UI + headings: a grotesk with newsroom roots. Reading text (summaries, transcripts): a text serif.
 const sans = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
@@ -19,8 +21,9 @@ const serif = Newsreader({
 export const metadata: Metadata = {
   metadataBase: new URL('https://meetingmind.org'),
   title: 'Meeting Mind: AI meeting notes, summaries and action items',
+  // <= 155 characters (search snippets cut the rest).
   description:
-    'Free AI meeting notes for Android and the web. Record or join a call, get a transcript, a summary and who owes what, and ask questions across your meetings.',
+    'Free AI meeting notes for Zoom, Google Meet, Teams and in-person meetings. Get a transcript, a summary and action items. Android and web.',
   openGraph: {
     title: 'Meeting Mind: AI meeting notes, summaries and action items',
     description:
@@ -29,7 +32,8 @@ export const metadata: Metadata = {
     type: 'website',
     url: '/',
   },
-  twitter: { card: 'summary' },
+  // The image comes from app/opengraph-image.tsx and app/twitter-image.tsx (1200x630).
+  twitter: { card: 'summary_large_image' },
   icons: {
     icon: '/favicon.png',
     apple: '/favicon.png',
@@ -55,6 +59,8 @@ export default function RootLayout({
       <body className={`${sans.variable} ${serif.variable} font-sans`}>
         <WebFailureReporter />
         <OutreachCapture />
+        <FirstSourceCapture />
+        <GaugemintTag />
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Trimite rezumatul prin e-mail participanților</string>
+    <string name="attendee_recap_hint">Când este activat, după ce o întâlnire din calendarul tău este rezumată, Meeting Mind trimite rezumatul și elementele de acțiune prin e-mail persoanelor invitate (maximum 15). Răspunsurile ajung la tine, iar oricine poate să se dezaboneze.</string>
+    <string name="attendee_recap_save_error">Nu am putut salva modificarea. Verifică-ți conexiunea și încearcă din nou.</string>
+</resources>

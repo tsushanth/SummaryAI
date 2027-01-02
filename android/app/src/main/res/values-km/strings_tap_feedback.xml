@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">គ្មានកម្មវិធីណានៅលើទូរសព្ទនេះអាចបើកតំណនេះបានទេ។</string>
+    <string name="tap_help_unavailable">ទំព័រជំនួយមិនទាន់រួចរាល់នៅឡើយទេ។ ចុច ផ្ញើមតិកែលម្អ ដើម្បីសួរអ្វីក៏បានមកយើង។</string>
+    <string name="tap_feedback_unavailable">មិនអាចបើកទម្រង់បែបបទមតិកែលម្អបានទេពេលនេះ។ សូមព្យាយាមម្តងទៀតនៅពេលក្រោយ។</string>
+    <string name="tap_subscription_page_unavailable">មិនអាចបើក Google Play បានទេ។ សូមបើកកម្មវិធី Play Store ដើម្បីគ្រប់គ្រងការជាវរបស់អ្នក។</string>
+    <string name="tap_mic_blocked">ការចូលប្រើមីក្រូហ្វូនត្រូវបានបិទសម្រាប់ Meeting Mind។ សូមអនុញ្ញាតវាក្នុងការកំណត់ ដើម្បីថត។</string>
+    <string name="tap_no_file_picker">គ្មានកម្មវិធីណានៅលើទូរសព្ទនេះអាចជ្រើសរើសឯកសារបានទេ។</string>
+    <string name="tap_playback_failed">មិនអាចចាក់សំឡេងបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="tap_recordings_load_failed">មិនអាចផ្ទុកការថតរបស់អ្នកបានទេ</string>
+    <string name="tap_todos_load_failed">មិនអាចផ្ទុកធាតុសកម្មភាពរបស់អ្នកបានទេ</string>
+    <string name="tap_search_failed">មិនអាចស្វែងរកបានទេពេលនេះ</string>
+    <string name="tap_load_failed_hint">សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+    <string name="tap_finish_recording_first">សូមបញ្ចប់ការថតបច្ចុប្បន្នជាមុនសិន បន្ទាប់មកព្យាយាមផ្ទុកឡើងម្តងទៀត។</string>
+    <string name="tap_favorite_failed">មិនអាចធ្វើបច្ចុប្បន្នភាពរបស់ចូលចិត្តបានទេ។ សូមពិនិត្យការតភ្ជាប់របស់អ្នក ហើយព្យាយាមម្តងទៀត។</string>
+</resources>

@@ -5,6 +5,7 @@
 import { Router } from 'express';
 import healthRoutes from './health.js';
 import recordingsRoutes from './recordings.js';
+import uploadRelayRouter from './uploadRelay.js';
 import todosRoutes from './todos.js';
 import intelligenceRoutes from './intelligence.js';
 import usersRoutes from './users.js';
@@ -18,10 +19,15 @@ import { supabaseAdmin } from '../lib/supabase.js';
 import subscriptionsRoutes from './subscriptions.js';
 import attributionRoutes from './attribution.js';
 import activationRoutes from './activation.js';
+import guestRoutes from './guest.js';
+import botAllowanceRoutes from './botAllowance.js';
+import offersRoutes from './offers.js';
+import pushTokensRoutes from './pushTokens.js';
 import coachingRoutes from './coaching.js';
 import { foldersRouter, tagsRouter } from './folders.js';
 import { recordingSharesRouter, publicSharesRouter } from './shares.js';
 import { summaryEmailRouter } from './summaryEmail.js';
+import { attendeeRecapUserRouter, recapUnsubscribeRouter } from './attendeeRecap.js';
 import searchRoutes from './search.js';
 import integrationsRoutes from './integrations.js';
 import statsRoutes from './stats.js';
@@ -63,6 +69,9 @@ router.use('/api/attribution', attributionRoutes);
 // Activation funnel (flag ACTIVATION_EVENTS_ENABLED, off by default; events are anonymous, attribution authenticates itself)
 router.use('/api/activation', activationRoutes);
 
+// Guest first summary: one recording per device before sign-up (guest token; limits in services/guestSummary.ts)
+router.use('/api/guest', guestRoutes);
+
 // Calendar OAuth callback (no auth required - browser redirect)
 router.use('/api/calendar', calendarCallbackRouter);
 
@@ -78,11 +87,16 @@ router.use('/internal/worker', meetingsWorkerRouter);
 
 // Public share links (no auth - unguessable token, rate limited)
 router.use('/api/public/shares', publicSharesRouter);
+// Attendee recap opt-out (no auth; signed token). Pending owner approval, see services/attendeeRecap.ts.
+router.use('/api/public/recap-unsubscribe', recapUnsubscribeRouter);
 
 // API routes (require auth)
+// Audio passed on to Supabase Storage for phones whose network stalls direct uploads (see uploadRelay.ts).
+router.use('/api/uploads/relay', uploadRelayRouter);
 router.use('/api', intelligenceRoutes);
 router.use('/api/recordings/:id/shares', recordingSharesRouter);
 router.use('/api/recordings/:id/email-summary', summaryEmailRouter);
+router.use('/api/attendee-recap', attendeeRecapUserRouter);
 router.use('/api/folders', foldersRouter);
 router.use('/api/tags', tagsRouter);
 router.use('/api/search', searchRoutes);
@@ -93,6 +107,9 @@ router.use('/api/meetings', meetingsRoutes);
 router.use('/api/calendar', calendarRoutes);
 router.use('/api/phone', phoneRoutes);
 router.use('/api/subscriptions', subscriptionsRoutes);
+router.use('/api/bot-allowance', botAllowanceRoutes);
+router.use('/api/offers', offersRoutes);
+router.use('/api/push-tokens', pushTokensRoutes);
 router.use('/api/coaching', coachingRoutes);
 router.use('/api/integrations', integrationsRoutes);
 router.use('/api/stats', statsRoutes);

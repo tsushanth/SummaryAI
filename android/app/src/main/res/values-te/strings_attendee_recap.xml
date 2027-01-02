@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">హాజరైనవారికి సారాంశాన్ని ఇమెయిల్ చేయండి</string>
+    <string name="attendee_recap_hint">ఆన్‌లో ఉన్నప్పుడు, మీ క్యాలెండర్‌లోని మీటింగ్ సారాంశం రూపొందించిన తర్వాత, Meeting Mind సారాంశాన్ని మరియు చర్య అంశాలను ఆహ్వానించబడిన వ్యక్తులకు ఇమెయిల్ ద్వారా పంపుతుంది (గరిష్టంగా 15). ప్రత్యుత్తరాలు మీకు వస్తాయి, ఎవరైనా సభ్యత్వాన్ని రద్దు చేయవచ్చు.</string>
+    <string name="attendee_recap_save_error">మీ మార్పును సేవ్ చేయలేకపోయాం. మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+</resources>

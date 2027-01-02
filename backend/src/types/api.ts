@@ -19,6 +19,8 @@ export interface CreateRecordingRequest {
   recording_type?: string;
   output_language?: string;
   summary_template?: string;
+  /** The app's own id for the recording, the same on every attempt to upload it. */
+  client_recording_id?: string;
 }
 
 /**
@@ -92,6 +94,8 @@ export interface UploadInfo {
 export interface CreateRecordingResponse {
   recording: Recording;
   upload: UploadInfo;
+  /** The audio of this recording is already here: skip the upload and call complete-upload. */
+  already_uploaded: boolean;
 }
 
 /**

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">Invia il riepilogo via email ai partecipanti</string>
+    <string name="attendee_recap_hint">Se attivo, dopo che una riunione del tuo calendario viene riassunta, Meeting Mind invia via email il riepilogo e le azioni da svolgere alle persone invitate (fino a 15). Le risposte arrivano a te e chiunque può annullare l\\\'iscrizione.</string>
+    <string name="attendee_recap_save_error">Impossibile salvare la modifica. Controlla la connessione e riprova.</string>
+</resources>

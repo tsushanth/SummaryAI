@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">ተጨማሪ የቦት ጊዜ</string>
+    <string name="bot_plan_includes">የቦት እቅዱ በወር %1$d የስብሰባ ቦት ደቂቃዎችን ይሰጥዎታል፤ %2$d ነጻ ደቂቃዎችንም ጨምሮ። ያልተጠቀሙባቸው ደቂቃዎች ወደ ቀጣዩ ወር አይተላለፉም።</string>
+    <string name="bot_plan_still_free">ስብሰባዎችን እራስዎ መቅረጽ፣ ጽሑፎች እና ማጠቃለያዎች ያለዚህ ነጻ ሆነው ይቀጥላሉ።</string>
+    <string name="bot_plan_terms">በወር %1$s። በGoogle Play እስኪሰርዙ ድረስ በየወሩ ይታደሳል።</string>
+    <string name="bot_plan_buy">በወር %1$s ይመዝገቡ</string>
+    <string name="bot_plan_not_now">አሁን አይደለም</string>
+    <string name="bot_plan_active">የቦት እቅድዎ በርቷል። በዚህ ወር የቀሩ የቦት ደቂቃዎች፦ %1$d።</string>
+    <string name="bot_plan_pending">Google Play ክፍያዎን አሁንም እያስኬደ ነው። ክፍያው ሲጠናቀቅ የቦት ደቂቃዎቹን ያገኛሉ።</string>
+    <string name="bot_plan_store_error">Google Play ግዢውን ማጠናቀቅ አልቻለም። በኋላ እንደገና ይሞክሩ።</string>
+    <string name="bot_plan_not_confirmed">Google Play ግዢዎን ተቀብሏል፣ ነገር ግን እስካሁን ማረጋገጥ አልቻልንም። ከጥቂት ደቂቃዎች በኋላ ይህን ማያ ገጽ እንደገና ይክፈቱ።</string>
+    <string name="bot_plan_other_account">ይህ የGoogle Play ምዝገባ የሌላ MeetingMind መለያ ነው።</string>
+</resources>

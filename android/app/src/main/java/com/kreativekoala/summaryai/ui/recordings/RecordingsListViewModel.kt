@@ -18,6 +18,8 @@ import com.kreativekoala.summaryai.domain.model.RecordingType
 import com.kreativekoala.summaryai.data.repository.RecordingsFilter
 import com.kreativekoala.summaryai.data.repository.UNFILED_FOLDER_ID
 import com.kreativekoala.summaryai.service.AudioRecordingService
+import com.kreativekoala.summaryai.service.GuestRecordings
+import com.kreativekoala.summaryai.service.activation.RecordSteps
 import com.kreativekoala.summaryai.service.PendingUploadMeta
 import com.kreativekoala.summaryai.ui.recordings.organize.DateRangeSelection
 import com.kreativekoala.summaryai.ui.recordings.organize.buildRecordingsFilter
@@ -55,6 +57,8 @@ data class RecordingsListUiState(
     val isRefreshing: Boolean = false,
     val selectedTab: RecordingsTab = RecordingsTab.ALL,
     val error: String? = null,
+    /** The last full (page 1) load failed: an empty list then means "couldn't load", not "no recordings". */
+    val loadFailed: Boolean = false,
     val hasMore: Boolean = true,
     val currentPage: Int = 1,
     // Organization. Folder / tag / date range / favorites are applied by the API (paged), not over loaded items.
@@ -76,7 +80,20 @@ data class RecordingsListUiState(
 
     // For backwards compatibility
     val recordings: List<Recording> get() = filteredRecordings
+
+    /** What the list area shows when there is nothing to list. */
+    val emptyKind: RecordingsEmptyKind
+        get() = when {
+            recordings.isNotEmpty() -> RecordingsEmptyKind.NOT_EMPTY
+            isLoading -> RecordingsEmptyKind.LOADING
+            loadFailed && allRecordings.isEmpty() -> RecordingsEmptyKind.LOAD_FAILED
+            allRecordings.isNotEmpty() || hasActiveFilter || selectedTab != RecordingsTab.ALL -> RecordingsEmptyKind.FILTERED_EMPTY
+            else -> RecordingsEmptyKind.NO_RECORDINGS
+        }
 }
+
+/** "Nothing here" and "couldn't load" are different messages (owner rule 2026-12-29). */
+enum class RecordingsEmptyKind { NOT_EMPTY, LOADING, LOAD_FAILED, FILTERED_EMPTY, NO_RECORDINGS }
 
 data class PendingUpload(
     val file: File,
@@ -141,6 +158,12 @@ class RecordingsListViewModel @Inject constructor(
     }
 
     fun refreshPendingUploads() {
+        // Record-first: a guest recording still on the phone after sign-up (the app died before its upload started) gets
+        // this account now and is sent by the automatic retry.
+        tokenManager.userId?.let { userId ->
+            val claimed = GuestRecordings.claim(context, userId)
+            if (claimed.isNotEmpty()) RecordSteps.step("guest_claimed_later", "count" to claimed.size)
+        }
         _pendingUploads.value = AudioRecordingService.listPendingUploads(context, tokenManager.userId)
             .map { file -> readPendingUpload(file) }
     }
@@ -155,7 +178,17 @@ class RecordingsListViewModel @Inject constructor(
     }
 
     fun retryPendingUpload(pending: PendingUpload) {
-        context.startForegroundService(uploadIntent(pending))
+        // The service refuses an upload while a recording runs; without this the row vanished and nothing was sent.
+        if (AudioRecordingService.busyFiles.recording != null) {
+            _uiState.value = _uiState.value.copy(error = context.getString(R.string.tap_finish_recording_first))
+            return
+        }
+        val started = runCatching { context.startForegroundService(uploadIntent(pending)) }
+        if (started.isFailure) {
+            com.kreativekoala.summaryai.FailureReporter.failure("pending_upload_retry", started.exceptionOrNull(), message = "Upload retry did not start") // i18n-ok: failure report
+            _uiState.value = _uiState.value.copy(error = reason(started.exceptionOrNull()))
+            return
+        }
         // Optimistically remove from banner; if it fails again the next refresh will re-list it.
         _pendingUploads.value = _pendingUploads.value.filterNot { it.file == pending.file }
     }
@@ -264,7 +297,7 @@ class RecordingsListViewModel @Inject constructor(
         viewModelScope.launch {
             organizeRepository.createFolder(name).fold(
                 onSuccess = { loadFolders() },
-                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_create_folder, it.message)) }
+                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_create_folder, reason(it))) }
             )
         }
     }
@@ -273,7 +306,7 @@ class RecordingsListViewModel @Inject constructor(
         viewModelScope.launch {
             organizeRepository.renameFolder(folder.id, name).fold(
                 onSuccess = { loadFolders() },
-                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_rename_folder, it.message)) }
+                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_rename_folder, reason(it))) }
             )
         }
     }
@@ -288,7 +321,7 @@ class RecordingsListViewModel @Inject constructor(
                     loadFolders()
                     if (wasSelected) reloadForFilterChange() else loadRecordings()
                 },
-                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_delete_folder, it.message)) }
+                onFailure = { _uiState.value = _uiState.value.copy(error = context.getString(R.string.recordings_error_delete_folder, reason(it))) }
             )
         }
     }
@@ -345,7 +378,7 @@ class RecordingsListViewModel @Inject constructor(
                     }
                     _uiState.value = _uiState.value.copy(
                         allRecordings = revertedRecordings,
-                        error = context.getString(R.string.recordings_error_update_favorite, error.message)
+                        error = context.getString(R.string.recordings_error_update_favorite, reason(error))
                     )
                     applyFilter()
                 }
@@ -370,7 +403,7 @@ class RecordingsListViewModel @Inject constructor(
                     val revertedRecordings = _uiState.value.allRecordings + recording
                     _uiState.value = _uiState.value.copy(
                         allRecordings = revertedRecordings,
-                        error = context.getString(R.string.recordings_error_delete_recording, error.message)
+                        error = context.getString(R.string.recordings_error_delete_recording, reason(error))
                     )
                     applyFilter()
                 }
@@ -430,6 +463,7 @@ class RecordingsListViewModel @Inject constructor(
                         isLoading = false,
                         isRefreshing = false,
                         hasMore = recordings.size >= 20,
+                        loadFailed = false,
                         error = null
                     )
                     applyFilter()
@@ -441,7 +475,10 @@ class RecordingsListViewModel @Inject constructor(
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
                         isRefreshing = false,
-                        error = error.message
+                        // A failed next page is asked for again on the next scroll instead of being skipped.
+                        currentPage = if (append) (_uiState.value.currentPage - 1).coerceAtLeast(1) else _uiState.value.currentPage,
+                        loadFailed = if (append) _uiState.value.loadFailed else true,
+                        error = reason(error)
                     )
                 }
             )
@@ -481,6 +518,10 @@ class RecordingsListViewModel @Inject constructor(
     fun clearError() {
         _uiState.value = _uiState.value.copy(error = null)
     }
+
+    /** Text for a failure in the app's language; never null, so the snackbar always shows. */
+    private fun reason(t: Throwable?): String =
+        t?.let { com.kreativekoala.summaryai.util.ApiErrors.userMessage(context, it) } ?: context.getString(R.string.something_went_wrong)
 
     override fun onCleared() {
         super.onCleared()

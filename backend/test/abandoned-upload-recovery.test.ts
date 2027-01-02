@@ -25,6 +25,9 @@ vi.mock('../src/lib/loopMonitor.js', () => ({
 const reportRecordingFailure = vi.fn();
 vi.mock('../src/lib/recordingFailure.js', () => ({ reportRecordingFailure: (...a: any[]) => reportRecordingFailure(...a) }));
 
+const testers = new Set<string>();
+vi.mock('../src/services/testTraffic.js', () => ({ testAccountsAmong: async () => testers }));
+
 const { sweepAbandonedUploads, ABANDONED_UPLOAD_CODE, ABANDONED_UPLOAD_MESSAGE } =
   await import('../src/services/abandonedUploadRecovery.js');
 const { reportLoopScanError } = await import('../src/lib/loopMonitor.js');
@@ -53,12 +56,21 @@ describe('sweepAbandonedUploads', () => {
   });
 
   it('reports each upload it gives up on, with the reason and the size', async () => {
-    updateResult = { data: [{ id: 'a', file_size_bytes: 71297094, duration_seconds: null, content_type: 'audio/mp4' }, { id: 'b' }], error: null };
+    updateResult = { data: [{ id: 'a', user_id: 'person', file_size_bytes: 71297094, duration_seconds: null, content_type: 'audio/mp4' }, { id: 'b' }], error: null };
     await sweepAbandonedUploads(NOW);
     expect(reportRecordingFailure).toHaveBeenCalledTimes(2);
     expect(reportRecordingFailure.mock.calls[0]).toEqual(['FAILED_UPLOAD', {
       source: 'upload', stage: 'uploading', reason: 'NOT_COMPLETED_NO_LENGTH', sizeBytes: 71297094, durationSeconds: null, contentType: 'audio/mp4',
-    }]);
+    }, 'person']);
+    expect(filter('select')[0].args[0]).toContain('user_id');
+  });
+
+  it('does not report an upload of a test account, and still marks it failed', async () => {
+    testers.add('robot');
+    updateResult = { data: [{ id: 'a', user_id: 'robot' }, { id: 'b', user_id: 'person' }], error: null };
+    expect(await sweepAbandonedUploads(NOW)).toBe(2);
+    expect(reportRecordingFailure.mock.calls.map((c) => c[2])).toEqual(['person']);
+    testers.clear();
   });
 
   it('never deletes rows or audio', async () => {

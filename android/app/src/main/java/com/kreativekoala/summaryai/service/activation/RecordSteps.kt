@@ -10,12 +10,15 @@ import java.util.UUID
  *
  * The server accepts only its own event names, so the record flow reuses them:
  *   record_clicked           step = tap | mic_granted | mic_denied | start_failed | stop_ok | held_short |
- *                                   held_silent | keep_going | record_again | upload_anyway | check_dismissed
+ *                                   held_silent | keep_going | record_again | upload_anyway | check_dismissed |
+ *                                   auto_start | live_silent_warning
  *   first_recording_started  every recording that really started (again = true after "Record again")
  *   first_recording_done     every upload that finished: ok, seconds, auto
  *
  * Same privacy contract as [ActivationTracker]: a random id made for this purpose, numbers, booleans and short
- * words only. No account, title or audio.
+ * words only. No title or audio. When the user is signed in, the POST carries their access token (see
+ * [stepAuthHeader]) and the server stores the verified account id in `activation_events.user_id`; the body never
+ * holds an account id or email.
  */
 object RecordStepNames {
     const val CLICKED = "record_clicked"

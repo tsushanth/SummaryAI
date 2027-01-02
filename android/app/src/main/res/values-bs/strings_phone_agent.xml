@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="phone_tab_my_number">Moj broj</string>
+    <string name="phone_own_title">Vaš vlastiti broj s telefonskim agentom</string>
+    <string name="phone_own_intro">Nabavite broj u Sjedinjenim Američkim Državama ili Kanadi. Opišite vlastitim riječima šta želite, a agent odgovara na pozive. Dobijate sažetak i transkript svakog poziva.</string>
+    <string name="phone_trial_offer">Besplatna probna verzija: %1$d dana s %2$d minuta agenta. Plaćanje nije potrebno.</string>
+    <string name="phone_number_country">Država broja</string>
+    <string name="phone_number_area_code">Pozivni broj područja (opcionalno)</string>
+    <string name="phone_number_get">Nabavi moj broj</string>
+    <string name="phone_trial_confirm_title">Započeti besplatnu probnu verziju?</string>
+    <string name="phone_trial_confirm_body">Novi broj se sada postavlja za vas. Probna verzija traje %1$d dana i uključuje %2$d minuta agenta. Kada probna verzija istekne ili se minute iskoriste, broj se oslobađa i ne može se povratiti.</string>
+    <string name="phone_trial_start">Započni probnu verziju</string>
+    <string name="phone_trial_status">Besplatna probna verzija do %1$s. Preostalo minuta agenta: %2$d</string>
+    <string name="phone_plan_status">Preostalo minuta agenta: %1$d. Preostalo minuta poziva: %2$d</string>
+    <string name="phone_plan_includes">Uključuje %1$d minuta poziva i %2$d minuta agenta u svakom obračunskom periodu.</string>
+    <string name="phone_subscribe">Pretplati se za %1$s</string>
+    <string name="phone_trial_end">Završi probnu verziju</string>
+    <string name="phone_trial_end_title">Završiti besplatnu probnu verziju?</string>
+    <string name="phone_trial_end_body">Vaš broj i agent se sada uklanjaju. Broj se ne može povratiti. Vaši prošli pozivi i snimci ostaju.</string>
+    <string name="phone_trial_ended">Vaša besplatna probna verzija je završena. Vaši prošli pozivi i snimci ostaju u aplikaciji.</string>
+    <string name="phone_number_removing">Vaš broj se uklanja.</string>
+    <string name="phone_own_number_label">Vaš Meeting Mind broj</string>
+    <string name="phone_number_answers_agent">Vaš agent odgovara na pozive na ovaj broj.</string>
+    <string name="phone_number_rings_you">Pozivi na ovaj broj zvone na vašem telefonu.</string>
+    <string name="phone_agent_title">Telefonski agent</string>
+    <string name="phone_agent_prompt_label">Šta treba da radi vaš agent?</string>
+    <string name="phone_agent_prompt_hint">Na primjer: Primi poruku i pitaj pozivatelja za ime i broj za povratni poziv.</string>
+    <string name="phone_agent_language">Jezik kojim agent govori</string>
+    <string name="phone_agent_create">Kreiraj agenta</string>
+    <string name="phone_agent_saving">Postavljamo vašeg agenta. To može potrajati minutu ili više.</string>
+    <string name="phone_agent_delete">Izbriši agenta</string>
+    <string name="phone_agent_delete_title">Izbrisati ovog agenta?</string>
+    <string name="phone_agent_delete_body">Pozivi na vaš broj umjesto toga će zvoniti na vašem telefonu.</string>
+    <string name="phone_agent_left_out">Agent govori, postavlja pitanja i prima poruke. Ostalo iz vašeg opisa je izostavljeno.</string>
+    <string name="phone_agent_results_hint">Pozivi na koje odgovori vaš agent pojavljuju se u kartici Pozivi zajedno s transkriptom.</string>
+    <string name="phone_call_answered_by_agent">Odgovorio vaš agent</string>
+    <string name="phone_result_collected">Prikupljeni podaci</string>
+    <string name="phone_result_agent">Agent</string>
+    <string name="phone_result_caller">Pozivatelj</string>
+    <string name="phone_error_trial_used">Besplatna probna verzija je već iskorištena.</string>
+    <string name="phone_error_trial_full">Trenutno nema slobodnog mjesta za besplatnu probnu verziju. Provjerite ponovo kasnije.</string>
+    <string name="phone_error_no_number_found">Nijedan broj nije dostupan u tom području. Pokušajte s drugim pozivnim brojem područja.</string>
+    <string name="phone_error_number_pending">Vaš broj se postavlja. Provjerite ponovo za minutu.</string>
+    <string name="phone_error_number_failed">Broj nije bilo moguće postaviti. Pokušajte ponovo.</string>
+    <string name="phone_error_agent_failed">Agenta nije bilo moguće postaviti. Pokušajte ponovo.</string>
+    <string name="phone_error_agent_not_allowed">Ovaj opis se ne može koristiti. Promijenite ga i pokušajte ponovo.</string>
+    <string name="phone_error_agent_language">Odaberite drugi jezik za agenta.</string>
+    <string name="phone_error_agent_limit">Trenutno nisu moguće dodatne izmjene agenta. Pokušajte ponovo kasnije.</string>
+    <string name="phone_error_purchase">Kupovina još nije mogla biti potvrđena. Ponovo otvorite ovaj ekran za nekoliko minuta.</string>
+    <string name="phone_error_purchase_in_use">Ta kupovina pripada drugom računu.</string>
+</resources>

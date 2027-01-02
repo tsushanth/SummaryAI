@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Du har brukt opp denne månedens tid for møteboten. Den nullstilles %1$s. Du kan fortsatt ta opp møter selv.</string>
+    <string name="error_bot_cap_reached_no_date">Du har brukt opp denne månedens tid for møteboten. Den nullstilles ved starten av neste måned. Du kan fortsatt ta opp møter selv.</string>
+</resources>

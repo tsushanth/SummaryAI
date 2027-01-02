@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="error_bot_cap_reached">Išnaudojote šio mėnesio susitikimų roboto laiką. Jis atsinaujins %1$s. Susitikimus vis tiek galite įrašyti patys.</string>
+    <string name="error_bot_cap_reached_no_date">Išnaudojote šio mėnesio susitikimų roboto laiką. Jis atsinaujins kito mėnesio pradžioje. Susitikimus vis tiek galite įrašyti patys.</string>
+</resources>

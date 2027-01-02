@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">오디오 또는 동영상 파일 업로드</string>
+    <string name="upload_file_too_big">이 파일은 너무 길거나 너무 큽니다. 파일은 최대 %1$d시간, 2GB까지 가능합니다.</string>
+    <string name="upload_file_unreadable">이 파일에는 읽을 수 있는 오디오가 없습니다. 다른 파일을 선택해 주세요.</string>
+    <string name="upload_file_no_space">이 파일을 준비할 여유 공간이 휴대전화에 부족합니다.</string>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="integrations_title">സംഗ്രഹങ്ങൾ മറ്റൊരിടത്തേക്ക് അയയ്ക്കുക</string>
+    <string name="integrations_desc">ഓരോ മീറ്റിംഗും പ്രോസസ് ചെയ്ത ശേഷം, MeetingMind-ന് സംഗ്രഹവും ആക്ഷൻ ഇനങ്ങളും ഒരു Webhook, Slack അല്ലെങ്കിൽ Notion-ലേക്ക് അയയ്ക്കാനാകും. രഹസ്യ കീകൾ എൻക്രിപ്റ്റ് ചെയ്താണ് സൂക്ഷിക്കുന്നത്, അവ ഒരിക്കലും വീണ്ടും കാണിക്കില്ല.</string>
+    <string name="integration_webhook">Webhook</string>
+    <string name="integration_webhook_url">Webhook URL (https) വിലാസം</string>
+    <string name="integration_webhook_secret">സൈനിംഗ് സീക്രട്ട് (ഓപ്ഷണൽ)</string>
+    <string name="integration_slack">Slack</string>
+    <string name="integration_slack_url">Slack ഇൻകമിംഗ് Webhook URL</string>
+    <string name="integration_notion">Notion</string>
+    <string name="integration_notion_token">Notion ഇന്റഗ്രേഷൻ ടോക്കൺ</string>
+    <string name="integration_notion_database">Notion ഡാറ്റാബേസ് ID</string>
+    <string name="integration_connected">കണക്റ്റ് ചെയ്തു</string>
+    <string name="integration_last_delivery">അവസാന ഡെലിവറി: %1$s</string>
+    <string name="integration_leave_to_keep">മാറ്റിസ്ഥാപിക്കാൻ പുതിയ മൂല്യം നൽകുക</string>
+    <string name="integration_save">സേവ് ചെയ്യുക</string>
+    <string name="integration_test">ടെസ്റ്റ് അയയ്ക്കുക</string>
+    <string name="integration_remove">നീക്കം ചെയ്യുക</string>
+    <string name="integrations_saved">സേവ് ചെയ്തു.</string>
+    <string name="integrations_removed">നീക്കം ചെയ്തു.</string>
+    <string name="integrations_test_delivered">ടെസ്റ്റ് ഡെലിവർ ചെയ്തു.</string>
+    <string name="integrations_test_failed">ടെസ്റ്റ് പരാജയപ്പെട്ടു.</string>
+    <string name="integrations_load_failed">ഇന്റഗ്രേഷനുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="integrations_save_failed">സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="integrations_remove_failed">നീക്കം ചെയ്യാൻ കഴിഞ്ഞില്ല.</string>
+    <string name="integrations_message_with_detail">%1$s %2$s</string>
+    <string name="settings_integrations_subtitle">Webhook, Slack, Notion</string>
+    <string name="tile_record_label">മീറ്റിംഗ് റെക്കോർഡ് ചെയ്യുക</string>
+    <string name="widget_record_label">റെക്കോർഡ്</string>
+    <string name="widget_description">ഹോം സ്ക്രീനിൽ നിന്ന് റെക്കോർഡിംഗ് ആരംഭിക്കുക</string>
+    <string name="analytics_title">സംസാര സമയം</string>
+    <string name="analytics_questions">ചോദ്യങ്ങൾ: %1$d</string>
+    <string name="analytics_words">വാക്കുകൾ: %1$d</string>
+    <string name="analytics_longest_monologue">ഏറ്റവും നീണ്ട ഒറ്റയാൾ സംസാരം: %1$s (%2$s)</string>
+</resources>

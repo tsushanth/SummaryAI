@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The paid bot plan, shown only when the month's free bot time is used up (docs/BOT_PLAN.md). -->
+<resources>
+    <string name="bot_plan_title">More bot time</string>
+    <string name="bot_plan_includes">The bot plan gives you %1$d meeting bot minutes a month, including the %2$d free ones. Unused minutes do not carry over.</string>
+    <string name="bot_plan_still_free">Recording meetings yourself, transcripts and summaries stay free without it.</string>
+    <string name="bot_plan_terms">%1$s a month. Renews every month until you cancel in Google Play.</string>
+    <string name="bot_plan_buy">Subscribe for %1$s a month</string>
+    <string name="bot_plan_not_now">Not now</string>
+    <string name="bot_plan_active">Your bot plan is on. Bot minutes left this month: %1$d.</string>
+    <string name="bot_plan_pending">Google Play is still processing your payment. You get the bot minutes when it goes through.</string>
+    <string name="bot_plan_store_error">Google Play could not complete the purchase. Try again later.</string>
+    <string name="bot_plan_not_confirmed">Google Play has your purchase, but we could not confirm it yet. Open this screen again in a few minutes.</string>
+    <string name="bot_plan_other_account">This Google Play subscription belongs to another MeetingMind account.</string>
+</resources>

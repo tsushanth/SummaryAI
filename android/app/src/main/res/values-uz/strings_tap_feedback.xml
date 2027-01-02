@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Bu telefondagi hech bir ilova bu havolani ocha olmaydi.</string>
+    <string name="tap_help_unavailable">Yordam sahifalari hali tayyor emas. Bizdan istalgan narsani so‘rash uchun Fikr yuborish tugmasini bosing.</string>
+    <string name="tap_feedback_unavailable">Fikr-mulohaza shakli hozir ochilmayapti. Keyinroq qayta urinib ko‘ring.</string>
+    <string name="tap_subscription_page_unavailable">Google Play ochilmadi. Obunangizni boshqarish uchun Play Store ilovasini oching.</string>
+    <string name="tap_mic_blocked">Meeting Mind uchun mikrofonga ruxsat o‘chirilgan. Yozib olish uchun Sozlamalarda ruxsat bering.</string>
+    <string name="tap_no_file_picker">Bu telefondagi hech bir ilova fayl tanlay olmaydi.</string>
+    <string name="tap_playback_failed">Audio ijro etilmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.</string>
+    <string name="tap_recordings_load_failed">Yozuvlaringiz yuklanmadi</string>
+    <string name="tap_todos_load_failed">Vazifalaringiz yuklanmadi</string>
+    <string name="tap_search_failed">Hozir qidirib bo‘lmadi</string>
+    <string name="tap_load_failed_hint">Internet aloqasini tekshirib, qayta urinib ko‘ring.</string>
+    <string name="tap_finish_recording_first">Avval joriy yozuvni tugating, keyin yuklashni qayta urinib ko‘ring.</string>
+    <string name="tap_favorite_failed">Sevimlilar yangilanmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.</string>
+</resources>

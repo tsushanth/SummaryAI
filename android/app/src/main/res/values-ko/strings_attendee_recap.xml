@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- attendee recap: machine-translated from the owner-approved English (2026-12-30), needs native review -->
+    <string name="attendee_recap_title">참석자에게 요약본 이메일로 보내기</string>
+    <string name="attendee_recap_hint">켜면 캘린더 미팅이 요약된 후, Meeting Mind가 초대된 사람들(최대 15명)에게 요약과 할 일을 이메일로 보내요. 답장은 회원님께 전달되고, 누구나 구독을 취소할 수 있어요.</string>
+    <string name="attendee_recap_save_error">변경 사항을 저장하지 못했어요. 연결 상태를 확인하고 다시 시도해 보세요.</string>
+</resources>

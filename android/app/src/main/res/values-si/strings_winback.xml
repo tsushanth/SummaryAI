@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">වැඩි බොට් කාලය දින %1$d ක් නොමිලේ උත්සාහ කරන්න</string>
+    <string name="winback_terms">දින %1$d ක් නොමිලේ, පසුව මසකට %2$s. නොමිලේ දින අවසන් වීමට පෙර අවලංගු නොකළහොත් Google Play ඔබේ ගෙවීම් ක්‍රමයෙන් අය කරයි. Google Play තුළ ඕනෑම වේලාවක අවලංගු කරන්න.</string>
+    <string name="winback_start">දින %1$d ක් නොමිලේ අරඹන්න</string>
+</resources>

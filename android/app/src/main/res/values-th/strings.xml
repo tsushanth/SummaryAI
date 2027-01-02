@@ -273,6 +273,7 @@
     <string name="no_recordings_in_filter">ไม่มีรายการในตัวกรองนี้</string>
     <string name="no_recordings_in_filter_subtitle">ยังไม่มีการบันทึกที่ตรงกัน เลือก “ทั้งหมด” เพื่อดูทุกรายการ</string>
     <string name="summary_no_speech">ไม่พบเสียงพูดในการบันทึกนี้ จึงไม่มีเนื้อหาให้สรุป</string>
+    <string name="summary_no_speech_next">ตรวจสอบว่าไมโครโฟนไม่ได้ถูกปิดบังหรือถูกแอปอื่นใช้งานอยู่ แล้วบันทึกใหม่หรืออัปโหลดไฟล์เสียง</string>
     <string name="error_load_recording_failed">ไม่สามารถโหลดการบันทึกนี้ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
 
     <!-- wave2: machine-translated, needs native review -->
@@ -282,4 +283,11 @@
     <string name="voice_assistant_load_error">โหลดการตั้งค่านี้ไม่ได้ โปรดตรวจสอบการเชื่อมต่อของคุณ</string>
     <string name="voice_assistant_save_error">บันทึกการเปลี่ยนแปลงของคุณไม่ได้ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="onboarding_transcribe_desc">ได้ข้อความถอดเสียงที่แม่นยำพร้อมระบุตัวผู้พูดในกว่า 30 ภาษา</string>
+    <string name="mic_warning_title">ไม่พบเสียง</string>
+    <string name="mic_warning_other_app">แอปอื่นหรือสายโทรศัพท์กำลังใช้ไมโครโฟนอยู่ การบันทึกนี้จึงไม่มีเสียง หากต้องการบันทึกการประชุมออนไลน์ ให้ส่งผู้ช่วยจดโน้ต Meeting Mind ไปแทน</string>
+    <string name="mic_warning_zero">ไมโครโฟนไม่ได้รับเสียงใดๆ ตรวจสอบว่าไม่มีสิ่งใดปิดไมโครโฟนอยู่ และไม่ได้ปิดไว้ในการตั้งค่าความเป็นส่วนตัวของโทรศัพท์</string>
+    <string name="calendar_auto_join_label">บันทึกทุกการประชุมจากปฏิทินนี้</string>
+    <string name="calendar_next_meeting_recorded">การประชุมครั้งถัดไปของคุณ (%1$s) จะถูกบันทึก ผู้ช่วยจดโน้ต Meeting Mind จะเข้าร่วมก่อนเวลาหนึ่งนาที</string>
+    <string name="calendar_no_upcoming_meetings">ไม่มีการประชุมออนไลน์ใน 14 วันข้างหน้า การประชุมใหม่จะถูกบันทึกโดยอัตโนมัติ</string>
+    <string name="calendar_auto_join_failed">เปลี่ยนการบันทึกอัตโนมัติไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
 </resources>

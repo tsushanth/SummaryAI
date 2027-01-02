@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Không có ứng dụng nào trên điện thoại này có thể mở liên kết này.</string>
+    <string name="tap_help_unavailable">Các trang trợ giúp chưa sẵn sàng. Hãy nhấn Gửi phản hồi để hỏi chúng tôi bất cứ điều gì.</string>
+    <string name="tap_feedback_unavailable">Hiện không thể mở biểu mẫu phản hồi. Vui lòng thử lại sau.</string>
+    <string name="tap_subscription_page_unavailable">Không thể mở Google Play. Hãy mở ứng dụng Play Store để quản lý gói đăng ký của bạn.</string>
+    <string name="tap_mic_blocked">Quyền truy cập micrô đang tắt đối với Meeting Mind. Hãy cho phép trong Cài đặt để ghi âm.</string>
+    <string name="tap_no_file_picker">Không có ứng dụng nào trên điện thoại này có thể chọn tệp.</string>
+    <string name="tap_playback_failed">Không thể phát âm thanh. Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="tap_recordings_load_failed">Không thể tải bản ghi âm của bạn</string>
+    <string name="tap_todos_load_failed">Không thể tải các mục hành động của bạn</string>
+    <string name="tap_search_failed">Hiện không thể tìm kiếm</string>
+    <string name="tap_load_failed_hint">Hãy kiểm tra kết nối và thử lại.</string>
+    <string name="tap_finish_recording_first">Hãy kết thúc bản ghi âm hiện tại trước, rồi thử tải lên lại.</string>
+    <string name="tap_favorite_failed">Không thể cập nhật mục yêu thích. Hãy kiểm tra kết nối và thử lại.</string>
+</resources>

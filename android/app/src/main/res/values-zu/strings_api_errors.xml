@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Leli rekhodi alitholakalanga.</string>
+    <string name="api_error_recording_not_transcribed">Leli rekhodi lisabhalwa phansi. Sicela uzame futhi emizuzwini embalwa.</string>
+    <string name="api_error_transcript_unavailable">Leli rekhodi alikabi nombhalo.</string>
+    <string name="api_error_todo_not_found">Lo msebenzi awutholakalanga.</string>
+    <string name="api_error_calendar_provider_unavailable">Lo mhlinzeki wekhalenda akakatholakali okwamanje.</string>
+    <string name="api_error_not_found">Asikutholanga osikucelile.</string>
+    <string name="api_error_rate_limited">Izicelo eziningi kakhulu. Sicela ulinde isikhashana uzame futhi.</string>
+    <string name="api_error_unauthorized">Sicela ungene futhi ukuze uqhubeke.</string>
+    <string name="api_error_forbidden">Awunakho ukufinyelela kulokhu.</string>
+    <string name="api_error_invalid_request">Isicelo asivumelekile. Sicela usihlole uzame futhi.</string>
+    <string name="api_error_server">Kukhona okungahambanga kahle ohlangothini lwethu. Sicela uzame futhi.</string>
+    <string name="api_error_network">Ayikwazanga ukufinyelela iseva. Hlola uxhumano lwakho uzame futhi.</string>
+    <string name="calendar_demo_mode_message">Ukuhlanganiswa kwekhalenda kudinga ukungena nge-Google. Sicela uphume bese ungena nge-akhawunti yakho ye-Google ukuze usebenzise lesi sici.</string>
+    <string name="server_title_call_with">Ucingo no-%1$s</string>
+    <string name="server_title_call_to">Ucingo oluya ku-%1$s</string>
+    <string name="server_speaker_numbered">Okhulumayo %1$d</string>
+</resources>

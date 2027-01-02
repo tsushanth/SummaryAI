@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="calendar_needs_reconnect">%1$s ez dago konektatuta jada, beraz bilera berriak ez dira hemen agertzen. Konektatu berriro.</string>
+    <string name="calendar_reconnect">Konektatu berriro</string>
+    <string name="calendar_no_video_meetings">Ez dago bideo-estekarik duen bilerarik hurrengo 14 egunetan. Esteka gabeko bilerak ez dira erakusten.</string>
+</resources>

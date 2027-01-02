@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">សេចក្ដីសង្ខេបកិច្ចប្រជុំរបស់អ្នករួចរាល់</string>
+    <string name="summary_push_body">“%1$s”៖ សេចក្ដីសង្ខេប និងកិច្ចការត្រូវធ្វើបានមកដល់។ ចុចដើម្បីអាន។</string>
+</resources>

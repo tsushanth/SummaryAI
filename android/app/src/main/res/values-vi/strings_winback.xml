@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Dùng thử thêm thời gian bot miễn phí trong %1$d ngày</string>
+    <string name="winback_terms">Miễn phí %1$d ngày, sau đó %2$s mỗi tháng. Google Play sẽ tính phí phương thức thanh toán của bạn khi hết những ngày miễn phí, trừ khi bạn hủy trước đó. Hủy bất cứ lúc nào trong Google Play.</string>
+    <string name="winback_start">Bắt đầu %1$d ngày miễn phí</string>
+</resources>

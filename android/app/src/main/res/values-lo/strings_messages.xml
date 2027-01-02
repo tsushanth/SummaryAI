@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="voice_mic_permission_needed">ຕ້ອງມີສິດໄມໂຄຣໂຟນເພື່ອຟັງ.</string>
+    <string name="voice_heard_nothing">ຂ້ອຍບໍ່ໄດ້ຍິນຫຍັງເລີຍ.</string>
+    <string name="voice_recognition_unavailable">ໂທລະສັບນີ້ບໍ່ຮອງຮັບການຮັບຮູ້ສຽງເວົ້າ.</string>
+    <string name="voice_listening_failed">ການຟັງບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່.</string>
+    <string name="speech_error_unavailable">ອຸປະກອນນີ້ບໍ່ຮອງຮັບການຮັບຮູ້ສຽງເວົ້າ</string>
+    <string name="coach_unlock_credits_failed">ບໍ່ສາມາດປົດລັອກເຄຣດິດໄດ້: %1$s</string>
+    <string name="coach_subscription_unavailable">ການສະໝັກສະມາຊິກຍັງບໍ່ພ້ອມໃຊ້ງານ. ກະລຸນາລອງໃໝ່ໃນອີກຈັກໜ້ອຍ.</string>
+</resources>

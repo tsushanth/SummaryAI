@@ -7,6 +7,9 @@ import com.kreativekoala.summaryai.data.api.SummaryAIApi
 import com.kreativekoala.summaryai.data.api.UploadDiagnostics
 import com.kreativekoala.summaryai.data.api.models.*
 import com.kreativekoala.summaryai.di.UploadClient
+import com.kreativekoala.summaryai.di.RelayUploadClient
+import com.kreativekoala.summaryai.data.api.StorageRelay
+import com.kreativekoala.summaryai.data.api.UploadRetryPolicy
 import com.kreativekoala.summaryai.service.AutomaticUploadRetry
 import com.kreativekoala.summaryai.service.activation.Activation
 import com.kreativekoala.summaryai.data.sample.SampleMeeting
@@ -41,8 +44,12 @@ class RecordingsRepository @Inject constructor(
     private val api: SummaryAIApi,
     @UploadClient private val uploadClient: OkHttpClient,
     private val sampleStore: SampleMeetingStore,
-    private val outputLanguage: OutputLanguageSource
+    private val outputLanguage: OutputLanguageSource,
+    @RelayUploadClient private val relayClient: OkHttpClient,
 ) {
+    /** Where the upload relay lives; tests point it at a local server. */
+    internal var apiBaseUrl: String = com.kreativekoala.summaryai.BuildConfig.API_BASE_URL
+
     /**
      * Get paginated list of recordings
      */
@@ -79,6 +86,8 @@ class RecordingsRepository @Inject constructor(
                     createdAt = sampleStore.createdAt()
                 )
             )
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e // the list screen was left mid-load: not a failed fetch
         } catch (e: Exception) {
             Log.e(TAG, "Failed to fetch recordings", e)
             Result.failure(e)
@@ -111,17 +120,24 @@ class RecordingsRepository @Inject constructor(
 
     /**
      * Upload a new recording. [onRetryableFailure] is called before a failed result when the audio did not reach the
-     * server and the same upload may work later (see [AutomaticUploadRetry.worthRetrying]).
+     * server and the same upload may work later (see [AutomaticUploadRetry.worthRetrying]). [clientRecordingId] must be
+     * the same on every attempt for this file and never used for another one.
      */
     suspend fun uploadRecording(
         title: String,
         audioFile: File,
         durationSeconds: Int,
+        clientRecordingId: String? = null,
         onRetryableFailure: () -> Unit = {},
+        /** Called before a failed result with the stage that failed (create, storage_put, complete): an id, never content. */
+        onFailureStage: (String) -> Unit = {},
+        /** The file's media type; a picked or shared file may be mp3, wav, webm and so on (the server sniffs the audio). */
+        contentType: String = "audio/mp4",
         onProgress: (Float) -> Unit = {}
     ): Result<Recording> = withContext(Dispatchers.IO) {
         var stage = "create"
         var putDiagnostics: UploadDiagnostics? = null
+        var putStatus: Int? = null
         val fileSize = audioFile.length()
         try {
             Log.d(TAG, "Creating recording - title: $title, duration: $durationSeconds, size: $fileSize")
@@ -132,36 +148,54 @@ class RecordingsRepository @Inject constructor(
                     title = title,
                     durationSeconds = durationSeconds,
                     fileSizeBytes = fileSize,
-                    outputLanguage = outputLanguage.current()
+                    contentType = contentType,
+                    outputLanguage = outputLanguage.current(),
+                    clientRecordingId = clientRecordingId
                 )
             )
             Log.d(TAG, "Recording created: id=${createResponse.recording.id}")
 
-            // Step 2: Upload file to storage
-            stage = "storage_put"
-            val uploadInfo = createResponse.upload
-            val body = ProgressRequestBody(
-                delegate = audioFile.asRequestBody("audio/mp4".toMediaType()),
-                onProgress = onProgress
-            )
-            val request = Request.Builder()
-                .url(uploadInfo.url)
-                .apply {
-                    uploadInfo.headers.forEach { (key, value) ->
-                        addHeader(key, value)
+            // Step 2: Upload file to storage, unless an earlier attempt already got it there
+            if (createResponse.alreadyUploaded) {
+                onProgress(1f)
+            } else {
+                stage = "storage_put"
+                val uploadInfo = createResponse.upload
+                val body = ProgressRequestBody(
+                    delegate = audioFile.asRequestBody(contentType.toMediaType()),
+                    onProgress = onProgress
+                )
+                val request = Request.Builder()
+                    .url(uploadInfo.url)
+                    .apply {
+                        uploadInfo.headers.forEach { (key, value) ->
+                            addHeader(key, value)
+                        }
                     }
-                }
-                .put(body)
-                .build()
+                    .put(body)
+                    .build()
 
-            val uploader = RetryingUploader(uploadClient) { d ->
-                putDiagnostics = d
-                // Host and numbers only, never the URL (it carries the signed token).
-                Log.w(TAG, "Upload attempt failed: ${d.toLogLine()}")
-            }
-            uploader.execute(request, fileSize).use { uploadResponse ->
-                if (!uploadResponse.isSuccessful) {
-                    throw Exception("Upload failed: ${uploadResponse.code}")
+                val onAttemptFailed: (UploadDiagnostics) -> Unit = { d ->
+                    putDiagnostics = d
+                    // Host and numbers only, never the URL (it carries the signed token).
+                    Log.w(TAG, "Upload attempt failed: ${d.toLogLine()}")
+                }
+                // A broken connection gets one direct try, then goes through the API's relay (see StorageRelay);
+                // storage answering 5xx is still retried directly.
+                val direct = RetryingUploader(uploadClient, UploadRetryPolicy(maxIoAttempts = 1), onAttemptFailed = onAttemptFailed)
+                val uploadResponse = try {
+                    direct.execute(request, fileSize)
+                } catch (e: java.io.IOException) {
+                    if (!StorageRelay.worthRelaying(e)) throw e
+                    val relayRequest = StorageRelay.request(apiBaseUrl, uploadInfo.url, contentType, body)
+                    RetryingUploader(relayClient, stage = "relay_put", onAttemptFailed = onAttemptFailed)
+                        .execute(relayRequest, fileSize)
+                }
+                uploadResponse.use { uploadResponse ->
+                    if (!uploadResponse.isSuccessful) {
+                        putStatus = uploadResponse.code
+                        throw Exception("Upload failed: ${uploadResponse.code}")
+                    }
                 }
             }
 
@@ -177,6 +211,7 @@ class RecordingsRepository @Inject constructor(
             Result.success(completeResponse.recording.toDomain())
         } catch (e: Exception) {
             if (AutomaticUploadRetry.worthRetrying(stage, e, putDiagnostics?.status)) onRetryableFailure()
+            onFailureStage(putStatus?.let { "${stage}_http_$it" } ?: stage)
             // Stable message per stage + exception class (no titles, ids or URLs) so the reporter dedupes it.
             if (e !is kotlinx.coroutines.CancellationException) {
                 com.kreativekoala.summaryai.FailureReporter.failure(
@@ -187,6 +222,113 @@ class RecordingsRepository @Inject constructor(
                 )
             }
             Result.failure(e)
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Guest first summary (2026-12-27): the phone's one recording summarized before sign-up (backend routes/guest.ts)
+    // ---------------------------------------------------------------------------------------------------------------
+
+    /** Whether this phone may still make its guest upload. Null when the server could not be asked. */
+    suspend fun guestEligibility(deviceId: String): GuestEligibilityResponse? = withContext(Dispatchers.IO) {
+        runCatching { api.guestEligibility(deviceId) }.getOrNull()
+    }
+
+    /**
+     * Uploads [audioFile] as this phone's guest recording and starts its summary. [onStarted] gets the recording id, token
+     * and expiry as soon as the server made them (before the audio is sent), so a retry after a failure or app death
+     * resumes the same guest recording ([savedToken]) instead of using up another try.
+     */
+    suspend fun uploadGuestRecording(
+        deviceId: String,
+        title: String,
+        audioFile: File,
+        durationSeconds: Int,
+        clientRecordingId: String?,
+        savedToken: String?,
+        onStarted: (recordingId: String, token: String, expiresAtMs: Long) -> Unit,
+        onProgress: (Float) -> Unit = {},
+    ): Result<String> = withContext(Dispatchers.IO) {
+        var stage = "guest_create"
+        val fileSize = audioFile.length()
+        try {
+            val created = api.createGuestRecording(
+                GuestCreateRequest(
+                    deviceId = deviceId,
+                    title = title,
+                    durationSeconds = durationSeconds,
+                    fileSizeBytes = fileSize,
+                    outputLanguage = outputLanguage.current(),
+                    clientRecordingId = clientRecordingId,
+                ),
+                token = savedToken,
+            )
+            val recordingId = created.recording.id
+            val token = created.guestToken
+            onStarted(recordingId, token, parseIsoMs(created.guestExpiresAt) ?: (System.currentTimeMillis() + 24 * 3600_000L))
+
+            stage = "guest_put"
+            val body = ProgressRequestBody(delegate = audioFile.asRequestBody("audio/mp4".toMediaType()), onProgress = onProgress)
+            val request = Request.Builder()
+                .url(created.upload.url)
+                .apply { created.upload.headers.forEach { (k, v) -> addHeader(k, v) } }
+                .put(body)
+                .build()
+            val direct = RetryingUploader(uploadClient, UploadRetryPolicy(maxIoAttempts = 1))
+            val response = try {
+                direct.execute(request, fileSize)
+            } catch (e: java.io.IOException) {
+                if (!StorageRelay.worthRelaying(e)) throw e
+                val relay = StorageRelay.request(apiBaseUrl, created.upload.url, "audio/mp4", body).newBuilder()
+                    .header("X-Guest-Token", token)
+                    .header("X-Guest-Recording", recordingId)
+                    .build()
+                RetryingUploader(relayClient, stage = "relay_put").execute(relay, fileSize)
+            }
+            response.use { if (!it.isSuccessful) throw Exception("Upload failed: ${it.code}") }
+
+            stage = "guest_complete"
+            val done = api.completeGuestUpload(recordingId, token, CompleteUploadRequest(fileSizeBytes = fileSize))
+            if (!done.isSuccessful) throw HttpException(done)
+            Result.success(recordingId)
+        } catch (e: Exception) {
+            if (e !is kotlinx.coroutines.CancellationException) {
+                com.kreativekoala.summaryai.FailureReporter.failure(
+                    flow = "guest_upload",
+                    t = e,
+                    message = "Guest upload failed at $stage: ${e.javaClass.simpleName}", // i18n-ok: failure report, not shown
+                    context = mapOf("stage" to stage, "status" to ((e as? HttpException)?.code()?.toString() ?: "none")),
+                )
+            }
+            Result.failure(e)
+        }
+    }
+
+    /** The guest recording with its summary once ready, and why there is none ([GuestRecording.summaryStatus]). */
+    suspend fun getGuestRecording(recordingId: String, token: String): Result<GuestRecording> = withContext(Dispatchers.IO) {
+        runCatching {
+            val r = api.getGuestRecording(recordingId, token)
+            GuestRecording(
+                recording = r.recording.toDomain(),
+                summary = r.summary?.toDomain(),
+                summaryStatus = r.summaryStatus ?: "processing",
+                expiresAtMs = r.guestExpiresAt?.let { parseIsoMs(it) },
+            )
+        }
+    }
+
+    /**
+     * Signed in now: moves the guest recording to the account on the server. [GuestClaim.Gone] when the server no longer
+     * has it (24 h passed, or the token is not known): the phone's copy must then be uploaded as a normal recording.
+     */
+    suspend fun claimGuestRecording(recordingId: String, token: String): GuestClaim = withContext(Dispatchers.IO) {
+        try {
+            GuestClaim.Claimed(api.claimGuestRecording(recordingId, token).recording.toDomain())
+        } catch (e: HttpException) {
+            if (e.code() == 404 || e.code() == 410) GuestClaim.Gone else GuestClaim.Failed(e)
+        } catch (e: Exception) {
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            GuestClaim.Failed(e)
         }
     }
 
@@ -226,7 +368,9 @@ class RecordingsRepository @Inject constructor(
             return@withContext Result.success(Unit)
         }
         try {
-            api.deleteRecording(id)
+            val response = api.deleteRecording(id)
+            // 404: already gone, which is what the person asked for. Any other refusal must not look like a delete.
+            if (!response.isSuccessful && response.code() != 404) throw HttpException(response)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -351,7 +495,8 @@ private fun RecordingDto.toDomain() = Recording(
     meetingId = meetingId,
     tags = tags ?: emptyList(),
     folderId = folderId,
-    summaryTemplate = summaryTemplate
+    summaryTemplate = summaryTemplate,
+    actionItemTodosAt = actionItemTodosAt
 )
 
 private fun GetRecordingResponse.toDomain() = RecordingDetail(
@@ -385,3 +530,20 @@ private fun SummaryDto.toDomain() = Summary(
     actionItems = actionItems?.mapNotNull { it.title ?: it.task } ?: emptyList(),
     topics = topics ?: emptyList()
 )
+
+data class GuestRecording(
+    val recording: Recording,
+    val summary: Summary?,
+    /** ready | processing | too_short | no_speech | failed_upload | failed | unavailable (server summary_status) */
+    val summaryStatus: String,
+    val expiresAtMs: Long?,
+)
+
+sealed class GuestClaim {
+    data class Claimed(val recording: Recording) : GuestClaim()
+    /** The server no longer has the guest recording: upload the phone's copy instead. */
+    object Gone : GuestClaim()
+    data class Failed(val error: Throwable) : GuestClaim()
+}
+
+internal fun parseIsoMs(iso: String): Long? = runCatching { java.time.Instant.parse(iso).toEpochMilli() }.getOrNull()

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- guest first summary 2026-12-27: machine-translated, needs native review -->
+    <string name="guest_notice_title">Vil du have dit resumé nu?</string>
+    <string name="guest_notice_body">For at lave dit resumé uploader vi denne optagelse til vores server. Hvis du ikke opretter en konto inden for 24 timer, sletter vi optagelsen og dens resumé. Ét gratis resumé pr. telefon.</string>
+    <string name="guest_notice_accept">Upload og opsummér</string>
+    <string name="guest_sign_up_instead">Tilmeld dig i stedet</string>
+    <string name="guest_making_summary">Laver dit resumé…</string>
+    <string name="guest_summary_title">Dit resumé</string>
+    <string name="guest_keep_button">Opret en konto for at beholde det</string>
+    <string name="guest_keep_line">Uden en konto slettes denne optagelse og dette resumé om 24 timer.</string>
+    <string name="guest_too_short_title">For kort til et resumé</string>
+    <string name="guest_too_short_line">Resuméer kræver mindst %1$d sekunders optagelse. Optag igen, og tal lidt længere.</string>
+    <string name="guest_failed_line">Vi kunne ikke lave dit resumé. Tjek din forbindelse, og prøv igen.</string>
+    <string name="guest_try_again">Prøv igen</string>
+    <string name="guest_keep_going_hint">Fortsæt: resuméer kræver mindst %1$d sekunder.</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">මෙම පටිගත කිරීම සොයාගත නොහැකි විය.</string>
+    <string name="api_error_recording_not_transcribed">මෙම පටිගත කිරීම තවමත් ප්‍රතිලේඛනය වෙමින් පවතී. කරුණාකර මද වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="api_error_transcript_unavailable">මෙම පටිගත කිරීමට තවම ප්‍රතිලේඛනයක් නැත.</string>
+    <string name="api_error_todo_not_found">මෙම කාර්යය සොයාගත නොහැකි විය.</string>
+    <string name="api_error_calendar_provider_unavailable">මෙම දින දර්ශන සපයන්නා තවම ලබා ගත නොහැක.</string>
+    <string name="api_error_not_found">ඔබ ඉල්ලූ දේ අපට සොයාගත නොහැකි විය.</string>
+    <string name="api_error_rate_limited">ඉල්ලීම් ඉතා වැඩියි. කරුණාකර මද වේලාවක් රැඳී නැවත උත්සාහ කරන්න.</string>
+    <string name="api_error_unauthorized">දිගටම කරගෙන යාමට කරුණාකර නැවත පිවිසෙන්න.</string>
+    <string name="api_error_forbidden">මේ සඳහා ඔබට ප්‍රවේශය නැත.</string>
+    <string name="api_error_invalid_request">එම ඉල්ලීම වලංගු නොවීය. කරුණාකර පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="api_error_server">අපේ පැත්තෙන් යම් දෝෂයක් සිදු විය. කරුණාකර නැවත උත්සාහ කරන්න.</string>
+    <string name="api_error_network">සේවාදායකයට සම්බන්ධ වීමට නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="calendar_demo_mode_message">දින දර්ශන ඒකාබද්ධතාවයට Google සමඟ පිවිසීම අවශ්‍ය වේ. මෙම විශේෂාංගය භාවිත කිරීමට කරුණාකර ඉවත් වී ඔබේ Google ගිණුමෙන් නැවත පිවිසෙන්න.</string>
+    <string name="server_title_call_with">%1$s සමඟ ඇමතුම</string>
+    <string name="server_title_call_to">%1$s වෙත ඇමතුම</string>
+    <string name="server_speaker_numbered">කථිකයා %1$d</string>
+</resources>

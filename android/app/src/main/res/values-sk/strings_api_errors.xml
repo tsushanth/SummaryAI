@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="api_error_recording_not_found">Táto nahrávka sa nenašla.</string>
+    <string name="api_error_recording_not_transcribed">Táto nahrávka sa ešte prepisuje. Skúste to znova o chvíľu.</string>
+    <string name="api_error_transcript_unavailable">Pre túto nahrávku zatiaľ neexistuje prepis.</string>
+    <string name="api_error_todo_not_found">Táto úloha sa nenašla.</string>
+    <string name="api_error_calendar_provider_unavailable">Tento poskytovateľ kalendára zatiaľ nie je k dispozícii.</string>
+    <string name="api_error_not_found">Nenašli sme, čo ste hľadali.</string>
+    <string name="api_error_rate_limited">Príliš veľa požiadaviek. Chvíľu počkajte a skúste to znova.</string>
+    <string name="api_error_unauthorized">Ak chcete pokračovať, prihláste sa znova.</string>
+    <string name="api_error_forbidden">Nemáte k tomu prístup.</string>
+    <string name="api_error_invalid_request">Táto požiadavka nebola platná. Skontrolujte ju a skúste to znova.</string>
+    <string name="api_error_server">Na našej strane sa niečo pokazilo. Skúste to znova.</string>
+    <string name="api_error_network">Nepodarilo sa spojiť so serverom. Skontrolujte pripojenie a skúste to znova.</string>
+    <string name="calendar_demo_mode_message">Integrácia kalendára vyžaduje prihlásenie cez Google. Odhláste sa a prihláste sa svojím účtom Google, aby ste mohli túto funkciu používať.</string>
+    <string name="server_title_call_with">Hovor s kontaktom %1$s</string>
+    <string name="server_title_call_to">Hovor na číslo %1$s</string>
+    <string name="server_speaker_numbered">Rečník %1$d</string>
+</resources>

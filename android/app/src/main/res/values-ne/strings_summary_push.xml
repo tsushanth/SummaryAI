@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Summary-ready push (push/SummaryPushNotifications.kt; owner-approved wording 2026-12-25). Also the Settings switch label. -->
+    <string name="summary_push_title">तपाईंको बैठकको सारांश तयार छ</string>
+    <string name="summary_push_body">“%1$s”: सारांश र गर्नुपर्ने कामहरू आए। पढ्न ट्याप गर्नुहोस्।</string>
+</resources>

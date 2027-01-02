@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="recording_check_short_title">Tas bija ļoti īsi</string>
+    <string name="recording_check_short_message">Ieraksti, kas ir īsāki par %1$d sekundēm, netiek augšupielādēti. Turpiniet, lai papildinātu šo ierakstu, vai ierakstiet vēlreiz, lai to aizstātu.</string>
+    <string name="recording_check_silent_title">Mēs neko nedzirdējām</string>
+    <string name="recording_check_silent_message">Pārbaudiet, vai nekas nenosedz mikrofonu un vai tas nav izslēgts. Turpiniet, lai papildinātu šo ierakstu, vai ierakstiet vēlreiz, lai to aizstātu.</string>
+    <string name="recording_check_keep_going">Turpināt</string>
+    <string name="recording_check_record_again">Ierakstīt vēlreiz</string>
+    <string name="recording_check_upload_anyway">Tāpat augšupielādēt</string>
+    <string name="delete_audio_title">Dzēst šo audio?</string>
+    <string name="delete_audio_message">Šis ieraksts nav augšupielādēts. Pēc dzēšanas to nevarēs atjaunot.</string>
+</resources>

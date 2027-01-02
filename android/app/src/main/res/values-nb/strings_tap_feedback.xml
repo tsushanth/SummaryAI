@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Ingen apper på denne telefonen kan åpne denne lenken.</string>
+    <string name="tap_help_unavailable">Hjelpesidene er ikke klare ennå. Trykk på Send tilbakemelding for å spørre oss om hva som helst.</string>
+    <string name="tap_feedback_unavailable">Tilbakemeldingsskjemaet kan ikke åpnes akkurat nå. Prøv igjen senere.</string>
+    <string name="tap_subscription_page_unavailable">Kunne ikke åpne Google Play. Åpne Play Store-appen for å administrere abonnementet ditt.</string>
+    <string name="tap_mic_blocked">Mikrofontilgang er slått av for Meeting Mind. Tillat det i Innstillinger for å ta opp.</string>
+    <string name="tap_no_file_picker">Ingen apper på denne telefonen kan velge en fil.</string>
+    <string name="tap_playback_failed">Kunne ikke spille av lyden. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="tap_recordings_load_failed">Kunne ikke laste opptakene dine</string>
+    <string name="tap_todos_load_failed">Kunne ikke laste gjøremålene dine</string>
+    <string name="tap_search_failed">Kan ikke søke akkurat nå</string>
+    <string name="tap_load_failed_hint">Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="tap_finish_recording_first">Fullfør det pågående opptaket først, og prøv deretter opplastingen på nytt.</string>
+    <string name="tap_favorite_failed">Kunne ikke oppdatere favoritter. Sjekk tilkoblingen og prøv igjen.</string>
+</resources>

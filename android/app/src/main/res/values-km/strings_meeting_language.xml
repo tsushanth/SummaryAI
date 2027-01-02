@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- i18n-1206: machine-translated, needs native review -->
+    <string name="meeting_language_label">ភាសាប្រតិចារិក</string>
+    <string name="meeting_language_auto">រកឃើញដោយស្វ័យប្រវត្តិ</string>
+    <string name="meeting_language_hint">រកឃើញដោយស្វ័យប្រវត្តិ ដំណើរការសម្រាប់ការប្រជុំភាគច្រើន។ សូមជ្រើសរើសភាសា ប្រសិនបើប្រតិចារិកមិនត្រឹមត្រូវ។ ជម្រើសរបស់អ្នកនឹងត្រូវបានចងចាំ។</string>
+    <string name="meeting_language_dialog_title">ភាសាប្រតិចារិក</string>
+    <string name="meeting_language_change">ប្ដូរភាសា</string>
+    <string name="meeting_language_active">ភាសា៖ %1$s</string>
+    <string name="meeting_language_changed">បានកំណត់ភាសាប្រតិចារិកជា %1$s</string>
+    <string name="meeting_language_change_note">អនុវត្តចំពោះការនិយាយចាប់ពីពេលនេះតទៅ។</string>
+    <string name="meeting_language_switch_unavailable">ការប្រជុំនេះមិនអាចប្ដូរភាសាបានទេ ខណៈកំពុងផ្សាយផ្ទាល់</string>
+    <string name="meeting_language_switch_failed">មិនអាចប្ដូរភាសាបានទេ។ សូមព្យាយាមម្ដងទៀត។</string>
+    <string name="meeting_language_hint_auto_english_live">រកឃើញដោយស្វ័យប្រវត្តិ រកភាសាសម្រាប់ប្រតិចារិកចុងក្រោយ។ អក្សររត់ផ្ទាល់នៅជាភាសាអង់គ្លេស លុះត្រាតែអ្នកជ្រើសរើសភាសា។</string>
+    <string name="meeting_language_hint_delayed">អក្សររត់ផ្ទាល់ជាភាសានេះអាចមកយឺត %1$s នាទី។ ប្រតិចារិកចុងក្រោយក៏ប្រើភាសានេះដែរ ដូច្នេះសូមរក្សា រកឃើញដោយស្វ័យប្រវត្តិ សម្រាប់ការប្រជុំច្រើនភាសា។</string>
+    <string name="meeting_language_reason_fixed">ភាសាផ្ទាល់ត្រូវបានកំណត់ពេលបូតចូល ហើយមិនអាចប្ដូរក្នុងអំឡុងការប្រជុំនេះបានទេ។</string>
+    <string name="meeting_language_reason_not_live">អាចប្ដូរភាសាបានតែនៅពេលបូតស្ថិតក្នុងការប្រជុំប៉ុណ្ណោះ។</string>
+    <string name="meeting_language_switch_not_live">បូតមិននៅក្នុងការប្រជុំនៅពេលនេះទេ ដូច្នេះមិនអាចប្ដូរភាសាបានទេ។</string>
+    <string name="meeting_language_saved_not_live">បានរក្សាទុក %1$s សម្រាប់ប្រតិចារិកចុងក្រោយ ប៉ុន្តែមិនអាចប្ដូរប្រតិចារិកផ្ទាល់បានទេនៅពេលនេះ។</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tap_no_app_for_link">Mikään tämän puhelimen sovellus ei voi avata tätä linkkiä.</string>
+    <string name="tap_help_unavailable">Ohjesivut eivät ole vielä valmiita. Napauta Lähetä palautetta, niin voit kysyä meiltä mitä tahansa.</string>
+    <string name="tap_feedback_unavailable">Palautelomaketta ei voi avata nyt. Yritä myöhemmin uudelleen.</string>
+    <string name="tap_subscription_page_unavailable">Google Playta ei voitu avata. Hallitse tilaustasi avaamalla Play Store -sovellus.</string>
+    <string name="tap_mic_blocked">Mikrofonin käyttö on pois päältä Meeting Mind -sovelluksessa. Salli se Asetuksissa, jotta voit tallentaa.</string>
+    <string name="tap_no_file_picker">Mikään tämän puhelimen sovellus ei voi valita tiedostoa.</string>
+    <string name="tap_playback_failed">Ääntä ei voitu toistaa. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="tap_recordings_load_failed">Tallenteita ei voitu ladata</string>
+    <string name="tap_todos_load_failed">Tehtäviä ei voitu ladata</string>
+    <string name="tap_search_failed">Haku ei onnistu nyt</string>
+    <string name="tap_load_failed_hint">Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="tap_finish_recording_first">Lopeta ensin nykyinen tallennus ja yritä sitten lataamista uudelleen.</string>
+    <string name="tap_favorite_failed">Suosikkeja ei voitu päivittää. Tarkista yhteytesi ja yritä uudelleen.</string>
+</resources>

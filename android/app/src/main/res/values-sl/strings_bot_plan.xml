@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- machine-translated, needs native review -->
+    <string name="bot_plan_title">Več časa bota</string>
+    <string name="bot_plan_includes">Paket z botom vam omogoča %1$d minut bota za sestanke na mesec, vključno z %2$d brezplačnimi. Neporabljene minute se ne prenesejo.</string>
+    <string name="bot_plan_still_free">Samostojno snemanje sestankov, prepisi in povzetki ostanejo brezplačni tudi brez njega.</string>
+    <string name="bot_plan_terms">%1$s na mesec. Obnovi se vsak mesec, dokler ga ne prekličete v Google Play.</string>
+    <string name="bot_plan_buy">Naročite se za %1$s na mesec</string>
+    <string name="bot_plan_not_now">Ne zdaj</string>
+    <string name="bot_plan_active">Vaš paket z botom je vklopljen. Preostale minute bota ta mesec: %1$d.</string>
+    <string name="bot_plan_pending">Google Play še obdeluje vaše plačilo. Minute bota boste dobili, ko bo zaključeno.</string>
+    <string name="bot_plan_store_error">Google Play ni mogel dokončati nakupa. Poskusite znova pozneje.</string>
+    <string name="bot_plan_not_confirmed">Google Play ima vaš nakup, vendar ga še nismo mogli potrditi. Ta zaslon znova odprite čez nekaj minut.</string>
+    <string name="bot_plan_other_account">Ta naročnina na Google Play pripada drugemu računu MeetingMind.</string>
+</resources>

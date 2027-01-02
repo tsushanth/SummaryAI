@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="winback_title">Пробајте повеќе време за ботот бесплатно %1$d дена</string>
+    <string name="winback_terms">Бесплатно %1$d дена, потоа %2$s месечно. Google Play го задолжува вашиот начин на плаќање кога ќе завршат бесплатните денови, освен ако не откажете пред тоа. Откажете во секое време во Google Play.</string>
+    <string name="winback_start">Започнете %1$d дена бесплатно</string>
+</resources>

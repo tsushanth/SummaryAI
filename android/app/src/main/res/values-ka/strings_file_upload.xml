@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upload_file_button">აუდიო ან ვიდეო ფაილის ატვირთვა</string>
+    <string name="upload_file_too_big">ეს ფაილი ზედმეტად გრძელი ან დიდია. ფაილები შეიძლება იყოს %1$d საათამდე და 2 GB-მდე.</string>
+    <string name="upload_file_unreadable">ამ ფაილში წასაკითხი აუდიო არ არის. აირჩიეთ სხვა ფაილი.</string>
+    <string name="upload_file_no_space">ამ ტელეფონზე არ არის საკმარისი თავისუფალი ადგილი ამ ფაილის მოსამზადებლად.</string>
+</resources>

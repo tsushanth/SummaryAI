@@ -237,6 +237,7 @@
     <string name="no_recordings_in_filter">Nichts in diesem Filter</string>
     <string name="no_recordings_in_filter_subtitle">Dazu gibt es noch keine Aufnahmen. Wählen Sie „Alle“, um alles zu sehen.</string>
     <string name="summary_no_speech">In dieser Aufnahme wurde keine Sprache erkannt, daher gibt es nichts zusammenzufassen.</string>
+    <string name="summary_no_speech_next">Achte darauf, dass das Mikrofon nicht verdeckt ist und keine andere App es nutzt. Nimm dann erneut auf oder lade eine Audiodatei hoch.</string>
     <string name="error_load_recording_failed">Diese Aufnahme konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.</string>
 
     <!-- wave2: machine-translated, needs native review -->
@@ -246,4 +247,11 @@
     <string name="voice_assistant_load_error">Diese Einstellung konnte nicht geladen werden. Prüfe deine Verbindung.</string>
     <string name="voice_assistant_save_error">Deine Änderung konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="onboarding_transcribe_desc">Erhalte präzise Transkripte mit Sprechererkennung in mehr als 30 Sprachen</string>
+    <string name="mic_warning_title">Kein Ton erkannt</string>
+    <string name="mic_warning_other_app">Eine andere App oder ein Anruf nutzt das Mikrofon, daher hat diese Aufnahme keinen Ton. Um ein Online-Meeting aufzunehmen, schicke stattdessen den Meeting Mind Notizassistenten.</string>
+    <string name="mic_warning_zero">Das Mikrofon nimmt nichts auf. Prüfe, ob es abgedeckt oder in den Datenschutzeinstellungen deines Telefons deaktiviert ist.</string>
+    <string name="calendar_auto_join_label">Jedes Meeting aus diesem Kalender aufnehmen</string>
+    <string name="calendar_next_meeting_recorded">Dein nächstes Meeting (%1$s) wird aufgenommen. Der Meeting Mind Notizassistent tritt eine Minute früher bei.</string>
+    <string name="calendar_no_upcoming_meetings">Keine Online-Meetings in den nächsten 14 Tagen. Neue werden automatisch aufgenommen.</string>
+    <string name="calendar_auto_join_failed">Automatische Aufnahme konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.</string>
 </resources>
